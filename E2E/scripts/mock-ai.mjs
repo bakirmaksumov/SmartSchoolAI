@@ -27,6 +27,7 @@ const defaults = () => ({
   tutorDelayMs: 15,
   ocrDelayMs: 0,    // hold the OCR answer back, to leave time to look at the waiting screen
   evalDelayMs: 0,   // the same for the step-grading answer
+  cambridgeDelayMs: 0, // hold a Cambridge paper / mark scheme reading back, to see the progress and the game
   ocr: { detectedProblem: "", steps: [{ number: 1, text: "$x = 1$" }] },
   // Scripted model answers. When unset the mock behaves as an agreeable grader: every step "correct".
   evalReply: null,    // { steps: [{ number, text?, status, explanation }], overall, expectedAnswer, summary }
@@ -157,6 +158,7 @@ async function chatCompletions(req, res) {
     return json(res, 200, completion(JSON.stringify(script.cambridgeTopicsReply ?? { topics: [] })));
   }
   if (seen.kind === "cambridge-paper" || seen.kind === "cambridge-ms") {
+    await sleep(script.cambridgeDelayMs);
     if (script.cambridgeStatus) return json(res, script.cambridgeStatus, { error: { message: "mock AI failure" } });
     const reply = seen.kind === "cambridge-paper" ? script.cambridgePaperReply : script.cambridgeSchemeReply;
     return json(res, 200, completion(JSON.stringify(reply ?? (seen.kind === "cambridge-paper" ? { questions: [] } : { rows: [] }))));

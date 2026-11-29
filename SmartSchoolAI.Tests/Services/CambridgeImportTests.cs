@@ -19,6 +19,33 @@ public class CambridgeImportTests : IDisposable
     private readonly FakeWebHostEnvironment _env = new();
     public void Dispose() { _factory.Dispose(); _env.Dispose(); }
 
+    [Fact]
+    public async Task The_expected_reading_time_comes_from_earlier_readings_per_page()
+    {
+        var svc = Svc();
+        var i = new CambridgeImport { OwnerId = Owner, OwnerEmail = OwnerEmail, PaperSha256 = new string('a', 64), PaperFileName = "p.pdf",
+                                      PaperPages = 20, PaperStage = ImportStage.Running, StageStartedAt = DateTime.UtcNow.AddSeconds(-30) };
+        _factory.Context.CambridgeImports.Add(i);
+        await _factory.Context.SaveChangesAsync();
+
+        // No history yet: a default of 6 s per page (+5 s).
+        var first = await svc.TimingAsync(i, "paper");
+        Assert.Equal(125, first.Estimate);
+        Assert.InRange(first.Elapsed, 29, 40);
+
+        // Earlier papers of 10 pages took 40 s, 50 s and 60 s: the median is 5 s per page, so 20 pages ≈ 105 s.
+        foreach (var ms in new[] { 40_000, 50_000, 60_000 })
+        {
+            var past = new CambridgeImport { OwnerId = Owner, OwnerEmail = OwnerEmail, PaperSha256 = Guid.NewGuid().ToString("N") + Guid.NewGuid().ToString("N"),
+                                             PaperFileName = "old.pdf", PaperPages = 10 };
+            _factory.Context.CambridgeImports.Add(past);
+            _factory.Context.AiCallLogs.Add(new AiCallLog { Stage = "cambridge-paper", Succeeded = true, DurationMs = ms, CacheKey = past.Id.ToString(), Model = "m" });
+        }
+        _factory.Context.AiCallLogs.Add(new AiCallLog { Stage = "cambridge-paper", Succeeded = false, DurationMs = 900_000, CacheKey = Guid.NewGuid().ToString(), Model = "m" });
+        await _factory.Context.SaveChangesAsync();
+        Assert.Equal(105, (await svc.TimingAsync(i, "paper")).Estimate);
+    }
+
     // ── Test documents ───────────────────────────────────────────────────────────────────────────────────────────
     private static byte[] PaperPdf(string code = "9709/12", string session = "May/June 2026", string marker = "") => TestPdf.Build(
         $"TEST DATA - not a Cambridge paper {marker}\nCambridge International AS & A Level\nMATHEMATICS {code}\nPaper 1 Pure Mathematics 1 {session}\n1 hour 50 minutes",

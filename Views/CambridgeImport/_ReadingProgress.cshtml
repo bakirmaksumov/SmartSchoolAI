@@ -1,0 +1,52 @@
+@* The progress of an AI reading (Question Paper or Mark Scheme): what is happening, how far it is (an estimate from
+   earlier readings on this installation, shown as one), and a game to pass the wait. cambridge-import.js keeps it
+   up to date from /Status; when the reading ends the page reloads — or, while a game is open, offers "See the result". *@
+@model (string Stage, Guid ImportId, string Title, int Pages, SmartSchoolAI.Services.CambridgeImportService.StageTiming? Timing)
+@{
+    var steps = Model.Stage == "paper"
+        ? new[] { "Sending the paper to the reader", "Reading the pages", "Recognising questions, parts and marks", "Writing formulas and finding figures", "Linking topics" }
+        : new[] { "Sending the mark scheme to the reader", "Reading the marking rows", "Writing answers and formulas", "Matching rows to the parts" };
+}
+<div class="card mb-4 ci-progress" id="@(Model.Stage == "paper" ? "paperStatus" : "schemeStatus")" data-poll="@Model.Stage" data-import="@Model.ImportId"
+     data-elapsed="@(Model.Timing?.Elapsed ?? 0)" data-estimate="@(Model.Timing?.Estimate ?? 60)" data-steps="@string.Join("|", steps)" role="status" aria-live="polite">
+  <div class="card-body">
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+      <span class="spinner-border spinner-border-sm text-primary" aria-hidden="true"></span>
+      <span class="fw-semibold me-auto">@Model.Title</span>
+      <button type="button" class="btn btn-sm btn-outline-primary" data-play-game><i class="bx bx-joystick me-1" aria-hidden="true"></i>Play a game while you wait</button>
+    </div>
+    <div class="small mb-1" data-progress-step>@steps[0]…</div>
+    <div class="progress" style="height: .6rem" role="progressbar" aria-label="Reading progress (estimate)" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-bar>
+      <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 2%"></div>
+    </div>
+    <div class="d-flex flex-wrap gap-2 small text-muted mt-1">
+      <span data-progress-time>Starting…</span>
+      <span class="ms-auto">@(Model.Pages > 0 ? $"{Model.Pages} page{(Model.Pages == 1 ? "" : "s")} · " : "")the time is an estimate from earlier readings</span>
+    </div>
+    <div class="small text-muted mt-2">You can leave this page — the draft is saved and the reading continues.</div>
+  </div>
+</div>
+
+<div class="modal fade" id="importGameModal" tabindex="-1" aria-labelledby="importGameTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header pb-2">
+        <h5 class="modal-title" id="importGameTitle">A game while the reader works</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center">
+        <div class="small text-muted mb-2" data-game-progress>@Model.Title</div>
+        <div class="progress mb-3" style="height: .4rem"><div class="progress-bar" data-game-bar style="width: 2%"></div></div>
+        <div class="wg-board"></div>
+        <div class="wg-game-status small text-muted mt-2" aria-live="polite"></div>
+        <div class="alert alert-success mt-3 mb-0 d-none" data-game-done role="status">
+          <i class="bx bx-check-circle me-1" aria-hidden="true"></i>Done — the reading has finished.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-game-new>New game</button>
+        <button type="button" class="btn btn-primary d-none" data-game-result>See the result</button>
+      </div>
+    </div>
+  </div>
+</div>

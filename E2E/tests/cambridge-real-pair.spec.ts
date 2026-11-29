@@ -60,6 +60,7 @@ test("real pair: paper read by AI, mismatching scheme refused, matching scheme m
   await teacher.goto("/CambridgeImport");
   await teacher.locator("#paperFile").setInputFiles(resolve(dir!, "paper.pdf"));
   await teacher.locator('#paperUploadForm button[type="submit"]').click();
+  await teacher.waitForURL(/CambridgeImport\/[0-9a-f-]+\/Paper/);
   importId = teacher.url().match(/CambridgeImport\/([0-9a-f-]+)/)![1];
   await expect(teacher.locator("[data-part]").first()).toBeVisible({ timeout: 600_000 });
   summary.details = {

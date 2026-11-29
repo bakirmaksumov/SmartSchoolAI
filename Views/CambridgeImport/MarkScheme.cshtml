@@ -67,11 +67,7 @@
 
     @if (running)
     {
-      <div class="d-flex align-items-center gap-3 mb-3" id="schemeStatus" data-poll="markScheme" data-import="@Model.Id" role="status" aria-live="polite">
-        <span class="spinner-border text-primary" aria-hidden="true"></span>
-        <div><div class="fw-semibold">Reading the Mark Scheme and matching it to the parts…</div>
-          <div class="small text-muted">You can leave this page; the draft is saved.</div></div>
-      </div>
+      <partial name="_ReadingProgress" model="@(("markScheme", Model.Id, "Reading the Mark Scheme and matching it to the parts", Model.MarkSchemePages, ViewBag.Timing as SmartSchoolAI.Services.CambridgeImportService.StageTiming))" />
     }
     else if (Model.MarkSchemeStage == ImportStage.Failed)
     {
@@ -94,7 +90,7 @@
 
     @if (!running)
     {
-      <form method="post" action="/CambridgeImport/@Model.Id/MarkScheme" enctype="multipart/form-data" id="schemeUploadForm" class="row g-2 align-items-end">
+      <form method="post" action="/CambridgeImport/@Model.Id/MarkScheme" enctype="multipart/form-data" id="schemeUploadForm" class="row g-2 align-items-end" data-upload-form>
         @Html.AntiForgeryToken()
         <div class="col-md-8">
           <label class="form-label" for="schemeFile">@(scheme is null ? "Mark Scheme (PDF)" : "Replace the Mark Scheme (PDF)")</label>
@@ -102,6 +98,12 @@
         </div>
         <div class="col-md-4"><button type="submit" class="btn btn-@(scheme is null ? "primary" : "outline-primary") w-100" id="uploadScheme">
           <i class="bx bx-upload me-1" aria-hidden="true"></i>@(scheme is null ? "Read the mark scheme" : "Replace PDF")</button></div>
+        <div class="col-12"><div class="mt-2" data-upload hidden>
+            <div class="small mb-1" data-upload-text>Uploading…</div>
+            <div class="progress" style="height: .5rem" role="progressbar" aria-label="Upload progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-upload-progress>
+              <div class="progress-bar" data-upload-bar style="width: 0%"></div>
+            </div>
+          </div></div>
       </form>
     }
   </div>

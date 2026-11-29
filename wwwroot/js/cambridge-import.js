@@ -6,17 +6,90 @@
   "use strict";
   const token = () => document.querySelector('input[name="__RequestVerificationToken"]')?.value || "";
 
-  // ── Waiting for a reading ──────────────────────────────────────────────────────────────────────────────────────
+  // ── Uploading a PDF: the real upload progress, then the page the server answers with ──────────────────────────
+  document.querySelectorAll("form[data-upload-form]").forEach(form => form.addEventListener("submit", e => {
+    if (!window.XMLHttpRequest || !window.FormData || !form.checkValidity()) return;   // the plain form post still works
+    e.preventDefault();
+    const box = form.querySelector("[data-upload]"), bar = form.querySelector("[data-upload-bar]");
+    const text = form.querySelector("[data-upload-text]"), meter = form.querySelector("[data-upload-progress]");
+    form.querySelectorAll('button[type="submit"]').forEach(b => b.disabled = true);
+    if (box) box.hidden = false;
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", form.action);
+    xhr.setRequestHeader("X-Upload-Progress", "1");     // answered with the next page's address (see the controller)
+    xhr.upload.addEventListener("progress", ev => {
+      if (!ev.lengthComputable) return;
+      const pct = Math.round(100 * ev.loaded / ev.total);
+      if (bar) bar.style.width = pct + "%";
+      if (meter) meter.setAttribute("aria-valuenow", String(pct));
+      if (text) text.textContent = pct < 100
+        ? `Uploading… ${pct}% (${(ev.loaded / 1048576).toFixed(1)} of ${(ev.total / 1048576).toFixed(1)} MB)`
+        : "Uploaded — checking the file…";
+    });
+    xhr.addEventListener("load", () => {
+      // The server answers with the step that follows; open it there. Anything else: post the form the plain way.
+      let next = null;
+      try { next = JSON.parse(xhr.responseText).redirect; } catch { /* not JSON */ }
+      if (xhr.status >= 200 && xhr.status < 300 && typeof next === "string" && next.startsWith("/")) location.href = next;
+      else form.submit();
+    });
+    xhr.addEventListener("error", () => form.submit());
+    xhr.send(new FormData(form));
+  }));
+
+  // ── Waiting for a reading: progress, a game, and the result when it is ready ──────────────────────────────────
   const poll = document.querySelector("[data-poll]");
   if (poll) {
-    const which = poll.dataset.poll;            // "paper" | "markScheme"
+    const which = poll.dataset.poll;            // "paper" | "markScheme" | "topics"
     const url = `/CambridgeImport/${poll.dataset.import}/Status`;
+    const steps = (poll.dataset.steps || "").split("|").filter(Boolean);
+    let elapsed = Number(poll.dataset.elapsed || 0), estimate = Number(poll.dataset.estimate || 60), since = Date.now();
+    const bar = poll.querySelector("[data-progress-bar]"), stepEl = poll.querySelector("[data-progress-step]");
+    const timeEl = poll.querySelector("[data-progress-time]");
+    const fmt = s => s < 60 ? `${Math.round(s)} s` : `${Math.floor(s / 60)} min ${String(Math.round(s % 60)).padStart(2, "0")} s`;
+
+    // Fills towards ~80% at the estimate and keeps creeping after it, never claiming 100% before the server does.
+    const draw = () => {
+      const t = elapsed + (Date.now() - since) / 1000, r = t / Math.max(estimate, 1);
+      const pct = Math.min(97, Math.round(100 * (1 - Math.exp(-1.6 * r))));
+      const fill = bar?.querySelector(".progress-bar");
+      if (fill) fill.style.width = Math.max(2, pct) + "%";
+      bar?.setAttribute("aria-valuenow", String(pct));
+      document.querySelectorAll("[data-game-bar]").forEach(b => b.style.width = Math.max(2, pct) + "%");
+      if (stepEl && steps.length) stepEl.textContent = steps[Math.min(steps.length - 1, Math.floor(Math.min(r, 0.999) * steps.length))] + "…";
+      if (timeEl) timeEl.textContent = t < estimate
+        ? `${fmt(t)} so far · about ${fmt(Math.max(5, estimate - t))} left`
+        : `${fmt(t)} so far · taking a little longer than usual, still working`;
+    };
+    if (bar) { draw(); setInterval(draw, 1000); }
+
+    // A game in a window while the reader works (waiting-game.js); the result never interrupts a game.
+    const modalEl = document.getElementById("importGameModal");
+    let modal = null, game = null, finished = false;
+    if (modalEl && window.bootstrap && window.WaitingGame) {
+      modal = new bootstrap.Modal(modalEl);
+      game = WaitingGame.attach(modalEl.querySelector(".wg-board"), modalEl.querySelector(".wg-game-status"));
+      document.querySelector("[data-play-game]")?.addEventListener("click", () => { game.newGame(); modal.show(); });
+      modalEl.querySelector("[data-game-new]")?.addEventListener("click", () => game.restart());
+      modalEl.querySelector("[data-game-result]")?.addEventListener("click", () => location.reload());
+      modalEl.addEventListener("hidden.bs.modal", () => { game.stop(); if (finished) location.reload(); });
+    } else document.querySelector("[data-play-game]")?.remove();
+
+    const done = () => {
+      finished = true;
+      if (modal && modalEl.classList.contains("show")) {
+        modalEl.querySelector("[data-game-done]")?.classList.remove("d-none");
+        modalEl.querySelector("[data-game-result]")?.classList.remove("d-none");
+        document.querySelectorAll("[data-game-bar]").forEach(b => b.style.width = "100%");
+      } else location.reload();
+    };
     const tick = async () => {
       try {
         const r = await fetch(url, { headers: { Accept: "application/json" }, cache: "no-store" });
         if (r.ok) {
           const s = await r.json();
-          if (s[which] !== "Running" && s[which] !== "NotStarted") { location.reload(); return; }
+          if (s[which] !== "Running" && s[which] !== "NotStarted") { done(); return; }
+          if (s.timing) { elapsed = s.timing.elapsed; estimate = s.timing.estimate; since = Date.now(); }
         }
       } catch { /* offline for a moment: keep waiting */ }
       setTimeout(tick, 2000);

@@ -112,10 +112,27 @@ test("import: the paper and its mark scheme are read", async () => {
   await mock("/__script", { cambridgePaperReply: paperReply, cambridgeSchemeReply: schemeReply });
   await register(teacher, "Drawing Teacher", `${stamp}.teacher@example.test`);
 
+  // The reading takes a while: the page shows how far it is, and a game can fill the wait.
+  await mock("/__script", { cambridgeDelayMs: 8000 });
   await teacher.goto("/CambridgeImport");
   await teacher.locator("#paperFile").setInputFiles(paperPdf());
   await teacher.locator('#paperUploadForm button[type="submit"]').click();
+  await teacher.waitForURL(/CambridgeImport\/[0-9a-f-]+\/Paper/);           // uploaded with progress, then opened
   importId = teacher.url().match(/CambridgeImport\/([0-9a-f-]+)/)![1];
+  const status = teacher.locator("#paperStatus");
+  await expect(status).toBeVisible();
+  await expect(status.locator("[data-progress-step]")).toContainText(/Sending the paper|Reading the pages|Recognising/);
+  await expect(status.locator("[data-progress-time]")).toContainText(/so far/);
+  await expect.poll(async () => Number(await status.locator("[data-progress-bar]").getAttribute("aria-valuenow"))).toBeGreaterThan(0);
+  await status.locator("[data-play-game]").click();
+  const game = teacher.locator("#importGameModal");
+  await expect(game).toBeVisible();
+  await expect(game.locator(".wg-board")).not.toBeEmpty();
+  await shot(teacher, "cambridge-reading-game", false);
+  // The result does not interrupt the game: it waits behind "See the result".
+  await expect(game.locator("[data-game-done]")).toBeVisible({ timeout: 30_000 });
+  await game.locator("[data-game-result]").click();
+  await mock("/__script", { cambridgeDelayMs: 0 });
   await expect(teacher.locator("[data-part]")).toHaveCount(4, { timeout: 30_000 });
   // Step 1 already shows which parts are drawn, and that one is unclear.
   await expect(teacher.locator('[data-part="8(b)"] [data-drawn]')).toHaveText(/drawn answer/);

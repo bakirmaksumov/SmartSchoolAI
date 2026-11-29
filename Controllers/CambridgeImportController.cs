@@ -94,6 +94,7 @@ public class CambridgeImportController : Controller
 
     [HttpPost("Start")]
     [ValidateAntiForgeryToken]
+    [UploadRedirectAsJson]
     [RequestSizeLimit(MaxPdfBytes + 1024 * 1024)]
     public async Task<IActionResult> Start(IFormFile? paper)
     {
@@ -130,6 +131,10 @@ public class CambridgeImportController : Controller
             paper = i.PaperStage.ToString(), paperError = i.PaperError,
             markScheme = i.MarkSchemeStage.ToString(), markSchemeError = i.MarkSchemeError,
             topics = i.TopicStage.ToString(), topicsError = i.TopicError,
+            // For the progress bar of the stage that is running: seconds so far and the expected total.
+            timing = i.PaperStage == ImportStage.Running ? await _imports.TimingAsync(i, "paper")
+                   : i.MarkSchemeStage == ImportStage.Running ? await _imports.TimingAsync(i, "markScheme")
+                   : i.TopicStage == ImportStage.Running ? await _imports.TimingAsync(i, "topics") : null,
         });
     }
 
@@ -140,6 +145,7 @@ public class CambridgeImportController : Controller
         var i = await Mine(id);
         if (i is null) return NotFound();
         if (i.PaperStage == ImportStage.Done) await _imports.RefreshTopicsAsync(i);
+        if (i.PaperStage is ImportStage.Running or ImportStage.NotStarted) ViewBag.Timing = await _imports.TimingAsync(i, "paper");
         ViewBag.Step = 1;
         ViewBag.Figures = FigureKeys(i);
         ViewBag.TopicBasis = await _imports.TopicBasisAsync(i);
@@ -211,12 +217,14 @@ public class CambridgeImportController : Controller
         var i = await Mine(id);
         if (i is null) return NotFound();
         if (i.PaperStage != ImportStage.Done) return RedirectToAction(nameof(Paper), new { id });
+        if (i.MarkSchemeStage == ImportStage.Running) ViewBag.Timing = await _imports.TimingAsync(i, "markScheme");
         ViewBag.Step = 2;
         return View(i);
     }
 
     [HttpPost("{id:guid}/MarkScheme")]
     [ValidateAntiForgeryToken]
+    [UploadRedirectAsJson]
     [RequestSizeLimit(MaxPdfBytes + 1024 * 1024)]
     public async Task<IActionResult> UploadMarkScheme(Guid id, IFormFile? markScheme)
     {
@@ -437,5 +445,25 @@ public class CambridgeImportController : Controller
             foreach (var p in i.Parts.Where(p => p.QuestionNumber == qn && p.FigureKey is null)) p.FigureKey = key;
         await HttpContext.RequestServices.GetRequiredService<AppDbContext>().SaveChangesAsync();
         return Json(new { ok = true, url = Url.Action(nameof(Figure), new { id, key }) + "?v=" + DateTime.UtcNow.Ticks });
+    }
+}
+
+/// <summary>
+/// For an upload sent by the page's progress bar (header <c>X-Upload-Progress: 1</c>): answers a redirect with
+/// <c>{ "redirect": url }</c> instead, so the browser opens the next page itself — a redirect followed inside the upload
+/// request would use up the one-time message (TempData) meant for that page. A plain form post is unchanged.
+/// </summary>
+public sealed class UploadRedirectAsJsonAttribute : Microsoft.AspNetCore.Mvc.Filters.ResultFilterAttribute
+{
+    public override void OnResultExecuting(Microsoft.AspNetCore.Mvc.Filters.ResultExecutingContext context)
+    {
+        if (context.HttpContext.Request.Headers["X-Upload-Progress"] != "1") return;
+        var url = context.Result switch
+        {
+            RedirectToActionResult r => (context.Controller as Controller)?.Url.Action(r.ActionName, r.ControllerName, r.RouteValues),
+            RedirectResult r => r.Url,
+            _ => null,
+        };
+        if (url is not null) context.Result = new JsonResult(new { redirect = url });
     }
 }

@@ -406,6 +406,52 @@ public class CambridgeImportService
         await _db.SaveChangesAsync(CancellationToken.None);
     }
 
+    // ── How long a reading takes ─────────────────────────────────────────────────────────────────────────────────
+    /// <summary>Seconds since the running stage started, and how long it is expected to take in all.</summary>
+    public sealed record StageTiming(int Elapsed, int Estimate);
+
+    private static readonly Dictionary<string, (string AiStage, double DefaultPerPage, int DefaultTotal)> Stages = new()
+    {
+        ["paper"]      = ("cambridge-paper", 6.0, 0),
+        ["markScheme"] = ("cambridge-mark-scheme", 5.0, 0),
+        ["topics"]     = ("cambridge-topics", 0, 20),
+    };
+
+    /// <summary>
+    /// The expected duration of a reading, from the recent successful readings of the same kind on this installation
+    /// (median seconds per PDF page, times this file's pages), or a default while there is no history yet. It is an
+    /// estimate: the page shows it as one.
+    /// </summary>
+    public async Task<StageTiming> TimingAsync(CambridgeImport i, string stage)
+    {
+        var elapsed = i.StageStartedAt is { } t ? (int)Math.Max(0, (DateTime.UtcNow - t).TotalSeconds) : 0;
+        if (!Stages.TryGetValue(stage, out var s)) return new StageTiming(elapsed, 60);
+        var pages = stage == "paper" ? i.PaperPages : stage == "markScheme" ? i.MarkSchemePages : 0;
+
+        var recent = await _db.AiCallLogs.AsNoTracking()
+            .Where(l => l.Stage == s.AiStage && l.Succeeded && l.DurationMs > 0 && l.CacheKey != null)
+            .OrderByDescending(l => l.CreatedAt).Take(30)
+            .Select(l => new { l.CacheKey, l.DurationMs }).ToListAsync();
+        double estimate;
+        if (pages > 0)
+        {
+            var ids = recent.Select(r => Guid.TryParse(r.CacheKey, out var g) ? g : Guid.Empty).Where(g => g != Guid.Empty).ToList();
+            var pagesById = await _db.CambridgeImports.IgnoreQueryFilters().AsNoTracking().Where(x => ids.Contains(x.Id))
+                .Select(x => new { x.Id, Pages = stage == "paper" ? x.PaperPages : x.MarkSchemePages }).ToDictionaryAsync(x => x.Id, x => x.Pages);
+            var perPage = recent
+                .Select(r => Guid.TryParse(r.CacheKey, out var g) && pagesById.TryGetValue(g, out var n) && n > 0 ? r.DurationMs / 1000.0 / n : (double?)null)
+                .Where(x => x is not null).Select(x => x!.Value).OrderBy(x => x).ToList();
+            var median = perPage.Count > 0 ? perPage[perPage.Count / 2] : s.DefaultPerPage;
+            estimate = median * pages + 5;
+        }
+        else
+        {
+            var totals = recent.Select(r => r.DurationMs / 1000.0).OrderBy(x => x).ToList();
+            estimate = (totals.Count > 0 ? totals[totals.Count / 2] : s.DefaultTotal) + 3;
+        }
+        return new StageTiming(elapsed, (int)Math.Clamp(Math.Round(estimate), 15, 900));
+    }
+
     // ── Suggest missing topics ───────────────────────────────────────────────────────────────────────────────────
     /// <summary>The parts a suggestion would fill: no topic yet and not decided by the teacher.</summary>
     public static List<CambridgeImportPart> OpenTopicParts(CambridgeImport i) =>
