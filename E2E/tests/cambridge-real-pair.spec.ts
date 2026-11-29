@@ -92,7 +92,7 @@ test("real pair: paper read by AI, mismatching scheme refused, matching scheme m
 
   // Step 3: what needs review, and why.
   await teacher.locator("#continueToReview").click();
-  summary.review = await teacher.locator("#partList tbody tr").evaluateAll(rs => rs.map(r => ({
+  summary.review = await teacher.locator("#partList tbody tr[data-row]").evaluateAll(rs => rs.map(r => ({
     number: r.getAttribute("data-row"), status: r.getAttribute("data-status"),
   })));
   // Every part as the teacher first sees it, before any edit: key, criteria, status, reason and answer format.
@@ -118,7 +118,7 @@ test("real pair: paper read by AI, mismatching scheme refused, matching scheme m
     summary.firstReason = await teacher.locator("#reviewReason").innerText().catch(() => null);
   } else {
     // Nothing to review: show a part with the shared figure instead.
-    await teacher.locator('#partList tr[data-row="9(b)"] a, #partList tbody tr a').first().click();
+    await teacher.locator('#partList tr[data-row="9(b)"] a, #partList tbody tr[data-row] a').first().click();
   }
   await shot(teacher, "real-step3-review", false);   // the screen as the teacher sees it, action bar at the bottom
   const nested = teacher.locator('#partList tr[data-row="10(b)(i)"] a');

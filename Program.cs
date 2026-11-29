@@ -306,6 +306,12 @@ using (var scope = app.Services.CreateScope())
         BackupSqliteDatabase(db, app.Environment);
 
     db.Database.Migrate();
+
+    // Cambridge syllabus editions bundled with the app, added only where the database has none for those years.
+    // Syllabus:SeedOnStart=false turns it off (the browser tests start from an empty syllabus library).
+    if (app.Configuration.GetValue("Syllabus:SeedOnStart", true))
+        await SyllabusSeed.ApplyAsync(db, Path.Combine(app.Environment.ContentRootPath, "Data", "Seed"),
+        scope.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger("SyllabusSeed"));
 }
 
 static void BackupSqliteDatabase(AppDbContext db, IWebHostEnvironment env)

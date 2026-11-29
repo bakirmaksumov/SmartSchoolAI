@@ -249,8 +249,46 @@ else
           </tr>
         </thead>
         <tbody>
+          @{ string? openGroup = null; }
           @foreach (var q in Model)
           {
+            // Parts of one exam question sit together under a question row: Question 11 → (a), (b).
+            // A question without parts ("Question 2") stays one ordinary row.
+            var inGroup = q.SourceGroupKey is not null
+                          && (Model.Count(x => x.SourceGroupKey == q.SourceGroupKey) > 1
+                              || (q.SourceKey ?? "").EndsWith(")"));
+            if (!inGroup) { openGroup = null; }
+            if (inGroup && q.SourceGroupKey != openGroup)
+            {
+              openGroup = q.SourceGroupKey;
+              var members = Model.Where(x => x.SourceGroupKey == openGroup).ToList();
+              var qNumber = openGroup!.Contains('#') ? openGroup[(openGroup.LastIndexOf('#') + 1)..] : "";
+              var paperLabel = q.SourceLabel is { } srcLabel && srcLabel.Contains(" · Q") ? srcLabel[..srcLabel.LastIndexOf(" · Q")] : q.SourceLabel;
+              var totalMarks = members.Sum(x => x.Marks ?? 0);
+              var stemText = members.Select(x => x.Stem).FirstOrDefault(x => !string.IsNullOrWhiteSpace(x));
+              <tr class="lib-q-row" data-question-group="@openGroup">
+                <td colspan="5">
+                  <div class="d-flex flex-wrap align-items-baseline gap-2">
+                    <span class="fw-semibold"><i class="bx bx-git-repo-forked me-1 text-muted" aria-hidden="true"></i>Question @qNumber</span>
+                    <span class="small text-muted">@paperLabel · @members.Count part@(members.Count == 1 ? "" : "s")@(totalMarks > 0 ? $" · {totalMarks} marks" : "")</span>
+                  </div>
+                  @if (stemText is not null) { <div class="small text-muted math-text lib-q-stem" data-q-stem>@(stemText.Length > 160 ? stemText[..160] + " …" : stemText)</div> }
+                </td>
+                <td>
+                  @if (pickerMode)
+                  {
+                    <form method="post" action="/ContentLibrary/AttachQuestionGroup">
+                      @Html.AntiForgeryToken()
+                      <input type="hidden" name="groupKey" value="@openGroup" />
+                      <input type="hidden" name="assignmentId" value="@assignmentId" />
+                      <button type="submit" class="btn btn-sm btn-primary text-nowrap" data-add-question title="Add every part of this question, under its shared text">
+                        <i class="bx bx-plus me-1"></i>Add whole question
+                      </button>
+                    </form>
+                  }
+                </td>
+              </tr>
+            }
             var (typeIcon, typeLabel) = q.Type switch
             {
               SmartSchoolAI.Models.QuestionType.ShortAnswer    => ("bx-text",    "Short Answer"),
@@ -266,9 +304,15 @@ else
               SmartSchoolAI.Models.DifficultyLevel.Hard   => ("danger",  "Hard",   "🌶🌶🌶"),
               _ => ("secondary", q.Difficulty.ToString(), "")
             };
-            <tr>
+            <tr data-qid="@q.Id" class="@(inGroup ? "lib-q-part" : "")">
               <td>
-                <div class="fw-semibold math-text" data-question-title>@q.Title</div>
+                @if (inGroup && q.SourceKey is { } sk && sk.Contains(':'))
+                {
+                  var partNo = sk[(sk.LastIndexOf(':') + 1)..];
+                  var qNo = openGroup![(openGroup.LastIndexOf('#') + 1)..];
+                  <span class="badge bg-label-primary lib-part-label me-1" data-part-label>@(partNo.StartsWith(qNo) && partNo.Length > qNo.Length ? partNo[qNo.Length..] : partNo)</span>
+                }
+                <div class="fw-semibold math-text @(inGroup ? "d-inline" : "")" data-question-title>@q.Title</div>
                 @if (!string.IsNullOrEmpty(q.Explanation))
                 {
                   <small class="text-muted">
@@ -301,8 +345,16 @@ else
                   var sourceQuestion = sourceParts.Length > 1 && sourceParts[^1].StartsWith("Q") ? sourceParts[^1][1..] : null;
                   var sourcePaper = sourceQuestion is null ? q.SourceLabel : string.Join(" · ", sourceParts[..^1]);
                   <div class="lib-source mt-1" data-source-label title="From @q.SourceLabel">
+                    @if (inGroup)
+                    {
+                      @* The paper and the question are on the question row above; here only this part's marks. *@
+                      if (q.Marks is > 0) { <div class="lib-source-question">@q.Marks mark@(q.Marks == 1 ? "" : "s")</div> }
+                    }
+                    else
+                    {
                     <div class="lib-source-paper">@sourcePaper</div>
-                    @if (sourceQuestion is not null || q.Marks is > 0)
+                    }
+                    @if (!inGroup && (sourceQuestion is not null || q.Marks is > 0))
                     {
                       <div class="lib-source-question">@(sourceQuestion is null ? "" : $"Question {sourceQuestion}")@(sourceQuestion is not null && q.Marks is > 0 ? " · " : "")@(q.Marks is > 0 ? $"{q.Marks} mark{(q.Marks == 1 ? "" : "s")}" : "")</div>
                     }

@@ -7,3 +7,9 @@
 /* Where a library question came from (Cambridge paper import): paper, then question and marks */
 .lib-source { font-size: .75rem; line-height: 1.35; color: #697a8d; border-left: 2px solid #d9dee3; padding-left: .4rem; max-width: 12rem; }
 .lib-source-paper { font-weight: 600; color: #566a7f; }
+/* Exam questions in the library: the question row, its parts indented under it */
+tr.lib-q-row td { background: #f8f9fa; border-top: 2px solid #e4e6e8; }
+.lib-q-stem { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 44rem; }
+tr.lib-q-part td:first-child { padding-left: 2rem; position: relative; }
+tr.lib-q-part td:first-child::before { content: ""; position: absolute; left: 1rem; top: 0; bottom: 0; border-left: 2px solid #e4e6e8; }
+.lib-part-label { text-transform: none; }

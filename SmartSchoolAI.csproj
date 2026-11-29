@@ -20,6 +20,11 @@
     <Content Remove="SmartSchoolAI.Tests\**" />
     <None Remove="SmartSchoolAI.Tests\**" />
     <EmbeddedResource Remove="SmartSchoolAI.Tests\**" />
+    <!-- Local data (uploads, imports, backups, logs) never goes into a build or a publish. -->
+    <Content Remove="App_Data\**" />
+    <None Remove="App_Data\**" />
+    <!-- The Cambridge syllabus topic lists the app adds on start (SyllabusSeed). -->
+    <Content Update="Data\Seed\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

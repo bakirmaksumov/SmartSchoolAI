@@ -379,17 +379,61 @@
     lineNodes(String(str == null ? '' : str).replace(/\s*\r?\n\s*/g, ' '), target);
   }
 
+  /**
+   * Matrices and column vectors as a model often writes them: the row break "\\" arrives as a single "\" (lost to
+   * JSON escaping), so "\begin{pmatrix} 0 \ -2 \end{pmatrix}" would show as one row. Inside a matrix a lone
+   * backslash before a space is a row break; a trailing one is dropped.
+   */
+  function fixMatrices(latex) {
+    return String(latex).replace(/\\begin\{([pbvBV]?matrix)\}([\s\S]*?)\\end\{\1\}/g, function (all, env, body) {
+      var rows = body.replace(/(^|[^\\])\\(?=\s)/g, '$1\\\\').replace(/\\\\\s*$/, '');
+      return '\\begin{' + env + '}' + rows + '\\end{' + env + '}';
+    });
+  }
+
+  /**
+   * Cambridge mark schemes list the elements of a "B2,1,0" mark in braces: "{Stretch} {factor 3} {in y-direction}".
+   * In criteria text (outside maths) each brace group is shown as its own small label instead of bare braces.
+   */
+  function markElements(root) {
+    if (!root || typeof document === 'undefined') return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        // Skip maths spans and labels inside the root (the root itself may carry the math-text class).
+        var inside = n.parentNode && n.parentNode.closest ? n.parentNode.closest('.math-text, .katex, .ms-element') : null;
+        return inside && inside !== root ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) if (/\{[^{}$\\]+\}/.test(walker.currentNode.nodeValue)) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      var frag = document.createDocumentFragment();
+      var parts = node.nodeValue.split(/(\{[^{}$\\]+\})/);
+      parts.forEach(function (p) {
+        var m = /^\{([^{}$\\]+)\}$/.exec(p);
+        if (m) {
+          var s = el('span', 'ms-element');
+          s.textContent = m[1].trim();
+          s.title = 'One element of the mark';
+          frag.appendChild(s);
+        } else if (p) frag.appendChild(document.createTextNode(p));
+      });
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+
   /** KaTeX for the spans convert() could not handle. A no-op when KaTeX is not loaded. */
   function typeset(root) {
     if (!root || !global.katex) return;
     root.querySelectorAll('.math-complex').forEach(function (node) {
       try {
-        global.katex.render(node.getAttribute('data-latex') || '', node, {
+        global.katex.render(fixMatrices(node.getAttribute('data-latex') || ''), node, {
           throwOnError: false, displayMode: node.getAttribute('data-display') === '1'
         });
       } catch (e) { /* keep the original source text */ }
     });
   }
 
-  global.MathText = { toReadable: convert, inline: inline, renderInto: renderInto, inlineInto: inlineInto, typeset: typeset };
+  global.MathText = { toReadable: convert, inline: inline, renderInto: renderInto, inlineInto: inlineInto, typeset: typeset,
+                      markElements: markElements, fixMatrices: fixMatrices };
 })(typeof window !== 'undefined' ? window : globalThis);

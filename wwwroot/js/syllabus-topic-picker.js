@@ -52,10 +52,18 @@
           <label class="form-label small mb-1" for="${id}-component">Component</label>
           <select class="form-select form-select-sm" id="${id}-component" data-sp-component></select>
         </div>
-        <label class="form-label small mb-1" for="${id}-search">Topic</label>
+        <div class="alert alert-warning small mb-2" data-sp-none hidden role="status">
+          No Cambridge syllabus is published yet, so there are no topics to choose. An administrator imports and
+          publishes the syllabus PDF under <em>Syllabus</em>; its topics then appear here.
+        </div>
+        <div class="mb-2" data-sp-select-wrap>
+          <label class="form-label small mb-1" for="${id}-select">Topic</label>
+          <select class="form-select form-select-sm" id="${id}-select" data-sp-select></select>
+        </div>
+        <label class="form-label small mb-1" for="${id}-search">Or search by words</label>
         <input type="text" class="form-control form-control-sm" id="${id}-search" data-sp-search autocomplete="off"
                role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="${id}-list"
-               placeholder="Type part of a topic, e.g. quad">
+               placeholder="e.g. quad, chain rule, 1.7, arithmetic progression">
         <ul class="list-unstyled sp-list mb-0 mt-1" id="${id}-list" role="listbox" aria-label="Syllabus topics" data-sp-list></ul>
         <div class="small text-muted mt-1" data-sp-empty hidden role="status"></div>
         <div class="text-end mt-1"><button type="button" class="btn btn-sm btn-outline-secondary" data-sp-cancel>Cancel</button></div>
@@ -63,7 +71,8 @@
     const $ = s => root.querySelector(s);
     const hidden = $("[data-sp-value]"), openBtn = $("[data-sp-open]"), chosen = $("[data-sp-chosen]"),
           panel = $("[data-sp-panel]"), versionSel = $("[data-sp-version]"), compSel = $("[data-sp-component]"),
-          search = $("[data-sp-search]"), list = $("[data-sp-list]"), empty = $("[data-sp-empty]");
+          search = $("[data-sp-search]"), list = $("[data-sp-list]"), empty = $("[data-sp-empty]"),
+          topicSel = $("[data-sp-select]"), none = $("[data-sp-none]");
     let versions = [], active = -1, results = [];
 
     function version() { return versions.find(v => v.id === versionSel.value) || versions[0]; }
@@ -74,24 +83,37 @@
         (v ? v.components.map(c => `<option value="${c.id}">${c.number} · ${escapeHtml(c.title)}</option>`).join("") : "");
     }
 
+    function fillTopics() {
+      const v = version();
+      topicSel.innerHTML = `<option value="">Choose a topic…</option>` + (v ? v.components
+        .filter(c => !compSel.value || c.id === compSel.value)
+        .map(c => `<optgroup label="${escapeHtml(c.number + " · " + c.title)}">` +
+          c.topics.map(t => `<option value="${t.id}">${escapeHtml(((t.number ? t.number + " " : "") + t.title))}</option>`).join("") +
+          `</optgroup>`).join("") : "");
+      topicSel.value = hidden.value && [...topicSel.options].some(o => o.value === hidden.value) ? hidden.value : "";
+    }
+
     function render() {
       const v = version();
-      const q = search.value.trim().toLowerCase();
+      const words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
       results = [];
       if (v) for (const c of v.components) {
         if (compSel.value && c.id !== compSel.value) continue;
-        for (const t of c.topics)
-          if (!q || t.title.toLowerCase().includes(q) || (t.number || "").startsWith(q)) results.push({ v, c, t });
+        for (const t of c.topics) {
+          const hay = `${t.number || ""} ${t.title} ${c.title}`.toLowerCase();
+          if (words.every(w => hay.includes(w))) results.push({ v, c, t });
+        }
       }
       active = results.length ? 0 : -1;
       list.innerHTML = results.map((r, i) =>
         `<li role="option" id="${id}-opt-${i}" class="sp-option" data-index="${i}" aria-selected="${i === active}">
-           <span class="fw-semibold">${escapeHtml(r.t.title)}</span> <span class="text-muted">· ${escapeHtml(r.c.title)}</span>
+           <span class="text-muted">${escapeHtml(r.t.number || "")}</span> <span class="fw-semibold">${escapeHtml(r.t.title)}</span> <span class="text-muted">· ${escapeHtml(r.c.title)}</span>
          </li>`).join("");
       empty.hidden = results.length > 0;
       empty.textContent = results.length ? "" :
-        (compSel.value ? "No topic matches in this component. Change the search or choose All components."
-                       : "No topic matches. Try a shorter part of the name.");
+        (versions.length === 0 ? ""
+          : compSel.value ? "No topic matches in this component. Change the search or choose All components."
+                          : "No topic matches. Try fewer or shorter words.");
       highlight();
     }
 
@@ -120,13 +142,18 @@
       const current = findTopic(versions, hidden.value);
       if (current) versionSel.value = current.v.id;
       fillComponents();
-      compSel.value = current ? current.c.id : "";
+      const wanted = root.dataset.component ? version()?.components.find(c => String(c.number) === root.dataset.component) : null;
+      compSel.value = current ? current.c.id : wanted ? wanted.id : "";
       search.value = "";
       panel.hidden = false;
       openBtn.hidden = true;
       chosen.hidden = true;
+      const nothing = versions.length === 0;
+      none.hidden = !nothing;
+      [compSel.parentElement, $("[data-sp-select-wrap]"), search, search.previousElementSibling, list].forEach(e => e.hidden = nothing);
+      fillTopics();
       render();
-      search.focus();
+      (nothing ? $("[data-sp-cancel]") : search).focus();
     }
 
     function choose(i) {
@@ -145,8 +172,13 @@
     $("[data-sp-change]").addEventListener("click", open);
     $("[data-sp-remove]").addEventListener("click", () => { show(""); openBtn.focus(); });
     $("[data-sp-cancel]").addEventListener("click", cancel);
-    versionSel.addEventListener("change", () => { fillComponents(); render(); });
-    compSel.addEventListener("change", render);
+    versionSel.addEventListener("change", () => { fillComponents(); fillTopics(); render(); });
+    compSel.addEventListener("change", () => { fillTopics(); render(); });
+    topicSel.addEventListener("change", () => {
+      if (!topicSel.value) return;
+      show(topicSel.value);
+      $("[data-sp-change]").focus();
+    });
     search.addEventListener("input", render);
     search.addEventListener("keydown", e => {
       if (e.key === "ArrowDown") { e.preventDefault(); if (results.length) { active = (active + 1) % results.length; highlight(); } }

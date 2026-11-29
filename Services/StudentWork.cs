@@ -96,7 +96,7 @@ public static class StudentWork
         var draft     = attempts.Where(r => !r.IsSubmitted).OrderByDescending(r => r.AttemptNumber).FirstOrDefault();
         var latest    = submitted.FirstOrDefault();
         var feedback  = submitted.FirstOrDefault(FeedbackReady);
-        var blocked   = GradingService.IsPastDeadline(a, enrollment) || a.Status != AssignmentStatus.Active;
+        var blocked   = GradingService.IsPastDeadline(a, enrollment, now) || a.Status != AssignmentStatus.Active;
         var attemptsLeft = a.AllowsUnlimitedAttempts || submitted.Count < a.MaxAttempts;
         var overdue   = latest is null && due is { } d && d < now;
 

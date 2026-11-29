@@ -17,6 +17,7 @@
       if (el.classList.contains('math-block')) MathText.renderInto(el, raw);
       else MathText.inlineInto(el, raw);
       if (MathText.typeset) MathText.typeset(el);
+      if (el.classList.contains('math-criteria') && MathText.markElements) MathText.markElements(el);
     });
   }
 

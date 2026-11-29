@@ -94,12 +94,12 @@ public class GradingService
     /// <see cref="Assignment.Deadline"/>. Classroom practice can always be
     /// resubmitted freely — only Homework is deadline-gated.
     /// </summary>
-    public static bool IsPastDeadline(Assignment assignment, AssignmentStudent enrollment)
+    public static bool IsPastDeadline(Assignment assignment, AssignmentStudent enrollment, DateTime? now = null)
     {
         var effectiveDeadline = enrollment.DueDateOverride ?? assignment.Deadline;
         return assignment.Type == AssignmentType.Homework &&
                effectiveDeadline.HasValue &&
-               effectiveDeadline.Value < DateTime.UtcNow &&
+               effectiveDeadline.Value < (now ?? DateTime.UtcNow) &&
                !assignment.AllowLateSubmission;
     }
 

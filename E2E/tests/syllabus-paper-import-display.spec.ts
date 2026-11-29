@@ -188,8 +188,16 @@ test("step 1: the paper is read into nested parts with topics; a topic is fixed;
   await expect(stem).toHaveAttribute("data-latex-source", /x\^\{2\}/);
   expect(await stem.innerText()).not.toMatch(/[$\^{}]/);
 
-  // Choose the topic for 12(c) with the keyboard.
+  // The topic picker opens on the paper's component, with every topic in a drop-down and a search by words.
   await part(teacher, "12(c)").locator("[data-change-topic]").click();
+  const picker12c = part(teacher, "12(c)");
+  await expect(picker12c.locator("[data-sp-component] option:checked")).toContainText("Pure Mathematics 1");
+  await expect(picker12c.locator("[data-sp-select] option")).toContainText(["Choose a topic…", "1.1 Quadratics"]);
+  await picker12c.locator("[data-sp-search]").fill("geometry coord");                    // words in any order
+  await expect(picker12c.locator(".sp-option")).toHaveCount(1);
+  await expect(picker12c.locator(".sp-option")).toContainText("Coordinate geometry");
+  await picker12c.locator("[data-sp-search]").fill("");
+  // Choose the topic for 12(c) with the keyboard.
   const search = part(teacher, "12(c)").locator("[data-sp-search]");
   await search.fill("integ");
   await search.press("Enter");
@@ -241,6 +249,25 @@ test("step 3: nested part, shared figure, alternative method and a disputed row;
   await teacher.locator("#continueToReview").click();
   await expect(teacher.locator("#reviewTabs")).toContainText("Needs review (2)");
 
+  // A tree: each question with its shared text, its parts under it; a question folds away and back.
+  const q10 = teacher.locator('#partList tr.ci-q-row[data-question="10"]');
+  await expect(q10).toContainText("Question 10");
+  await expect(q10.locator("[data-q-summary]")).toContainText("3 parts");
+  await expect(q10.locator("[data-q-stem]")).toContainText("The circle");
+  await expect(row(teacher, "10(b)(ii)").locator("a")).toHaveText("(b)(ii)");
+  await expect(teacher.locator('#partList tr.ci-q-row[data-question="2"]')).toHaveCount(0);   // a question without parts stays one row
+  await q10.locator("[data-q-toggle]").click();
+  await expect(row(teacher, "10(a)")).toBeHidden();
+  await q10.locator("[data-q-toggle]").click();
+  await expect(row(teacher, "10(a)")).toBeVisible();
+  // The question's checkbox selects its clear-cut parts.
+  const q12box = teacher.locator('#partList input[data-bulk-group="12"]');
+  await q12box.check();
+  await expect(row(teacher, "12(a)").locator("input[data-bulk]")).toBeChecked();
+  await expect(teacher.locator("#confirmSelected")).toContainText("Confirm 1 selected");
+  await q12box.uncheck();
+  await expect(teacher.locator("#confirmSelected")).toContainText("Confirm 0 selected");
+
   // Nested part with an alternative method kept apart from the main method.
   await row(teacher, "10(b)(ii)").locator("a").click();
   await expect(teacher.locator("#detailStatus")).toHaveText(/Matched/);
@@ -254,7 +281,7 @@ test("step 3: nested part, shared figure, alternative method and a disputed row;
 
   // The disputed row: marks differ. View source, then fix and confirm it.
   await teacher.locator("#needsReviewTab").click();
-  await expect(teacher.locator("#partList tbody tr")).toHaveCount(2);
+  await expect(teacher.locator("#partList tbody tr[data-row]")).toHaveCount(2);
   await row(teacher, "12(b)").locator("a").focus();
   await teacher.keyboard.press("Enter");                                   // keyboard navigation through the list
   await expect(teacher.locator("#reviewReason")).toContainText("Marks differ: paper [4], mark scheme 3.");
@@ -287,8 +314,8 @@ test("step 3: nested part, shared figure, alternative method and a disputed row;
   // View questions opens exactly what was saved.
   await teacher.locator("#viewQuestions").click();
   await expect(teacher.locator("#importedFilter")).toBeVisible();
-  await expect(teacher.locator("table tbody tr")).toHaveCount(5);
-  await expect(teacher.locator("table tbody tr [data-source-label]").first()).toContainText("9709/12 · May/June 2026");
+  await expect(teacher.locator("table tbody tr[data-qid]")).toHaveCount(5);
+  await expect(teacher.locator("table tbody tr.lib-q-row").first()).toContainText("9709/12 · May/June 2026");
 });
 
 test("later: the rest is finished without duplicates; a second save and another teacher change nothing", async () => {
@@ -316,7 +343,7 @@ test("later: the rest is finished without duplicates; a second save and another 
   const token = await teacher.locator('input[name="__RequestVerificationToken"]').first().inputValue();
   await teacher.request.post(`/CambridgeImport/${importId}/Save`, { form: { __RequestVerificationToken: token } });
   await teacher.goto(`/ContentLibrary?cambridgeImport=${importId}`);
-  await expect(teacher.locator("table tbody tr")).toHaveCount(7);
+  await expect(teacher.locator("table tbody tr[data-qid]")).toHaveCount(7);
   // Uploading the same paper again opens this import instead of a new one.
   await teacher.goto("/CambridgeImport");
   await teacher.locator("#paperFile").setInputFiles(paperPdf());
@@ -369,6 +396,19 @@ test("saved parts in an assignment: the student sees stem, formulas and figure; 
   // The teacher's view of the part: key and criteria are what the marker uses.
   const json = await (await teacher.request.get(`/Assignments/Edit/${assignmentId}`)).text();
   expect(json).toContain("reject");
+
+  // The library shows the parts of one question together, and the whole question can be added at once.
+  const whole = await createDraftAssignment(teacher, `Whole question ${stamp.slice(-4)}`, className);
+  await teacher.goto(`/ContentLibrary?assignmentId=${whole}&cambridgeImport=${importId}`);
+  const q12row = teacher.locator('tr.lib-q-row[data-question-group$="#12"]');
+  await expect(q12row).toContainText("Question 12");
+  await expect(q12row).toContainText("3 parts · 9 marks");
+  const labels = await teacher.locator("tr.lib-q-part [data-part-label]").allInnerTexts();
+  expect(labels.slice(labels.indexOf("(a)"))).toEqual(expect.arrayContaining(["(a)", "(b)", "(c)"]));
+  await q12row.locator("[data-add-question]").click();
+  await expect(teacher).toHaveURL(new RegExp(`/Assignments/Edit/${whole}`, "i"));
+  await expect(teacher.locator(".alert-success")).toContainText("Added 3 parts of the question");
+  await expect(teacher.locator(".question-card")).toHaveCount(4);                  // the shared question + (a), (b), (c)
 });
 
 test("phone width: the review list and a part open one at a time, and the list position comes back", async () => {
@@ -434,6 +474,11 @@ test("topics: a past paper without topics gets them from the nearest edition, wi
   await expect(part(teacher, "1(b)").locator("[data-topic-label]")).toContainText("1.1 Quadratics");
   await expect(part(teacher, "4(c)").locator("[data-topic-label]")).toContainText("Integration");          // kept
   await expect(part(teacher, "4(a)").locator("[data-topic-note]")).toContainText("Unsure: possibly 1.7 Differentiation");
+  // The unsure one is chosen from the drop-down.
+  await part(teacher, "4(a)").locator("[data-change-topic]").click();
+  await part(teacher, "4(a)").locator("[data-sp-select]").selectOption({ label: "1.7 Differentiation" });
+  await expect(part(teacher, "4(a)").locator("[data-topic-label]")).toContainText("1.7 Differentiation");
+  await expect(teacher.locator("#topicCount")).toContainText("4 of 4 parts have a topic");
   await shot(teacher, "cambridge-topics-suggested");
   // Stored text only: the paper was read once and no mark scheme was read; 4(c) was not even asked about.
   expect(await (await fetch(`${mockAi}/__requests?kind=cambridge-paper`)).json()).toHaveLength(2);
@@ -453,10 +498,17 @@ test("imported maths is shown as maths in the library list and previewed on the 
   for (const text of await titles.allInnerTexts()) expect(text, "library list").not.toMatch(/\$|\\frac|\^\{/);
   for (const text of await teacher.locator("[data-answer-key]").allInnerTexts()) expect(text, "answer column").not.toMatch(/\$|\\frac/);
   await expect(titles.filter({ hasText: "State the coordinates of C" })).toHaveAttribute("data-latex-source", /\$C\$/);
-  // Where each question came from, readable: the paper, then the question and its marks.
-  const source = teacher.locator("table tbody tr").filter({ hasText: "Calculate the value of" }).locator("[data-source-label]");
-  await expect(source.locator(".lib-source-paper")).toHaveText("9709/12 · May/June 2026");
-  await expect(source.locator(".lib-source-question")).toHaveText("Question 12(b) · 4 marks");
+  // Where each question came from, readable: the paper on the question row, each part with its marks; a question
+  // without parts is one ordinary row with the paper and the question.
+  await expect(teacher.locator('tr.lib-q-row[data-question-group$="#12"]')).toContainText("Question 12");
+  await expect(teacher.locator('tr.lib-q-row[data-question-group$="#12"]')).toContainText("9709/12 · May/June 2026");
+  const part12b = teacher.locator("table tbody tr[data-qid]").filter({ hasText: "Calculate the value of" });
+  await expect(part12b.locator("[data-part-label]")).toHaveText("(b)");
+  await expect(part12b.locator(".lib-source-question")).toHaveText("4 marks");
+  await expect(teacher.locator('tr.lib-q-row[data-question-group$="#2"]')).toHaveCount(0);
+  const q2 = teacher.locator("table tbody tr[data-qid]").filter({ hasText: "Solve the equation" }).locator("[data-source-label]");
+  await expect(q2.locator(".lib-source-paper")).toHaveText("9709/12 · May/June 2026");
+  await expect(q2.locator(".lib-source-question")).toHaveText("Question 2 · 4 marks");
   // Notation from real Cambridge papers reads as maths (degrees, ordinals, an inverse function of a fraction).
   const readable = await teacher.evaluate((cases: string[]) => cases.map(c => (window as any).MathText.inline(c).text), [
     String.raw`rotated through $360^\circ$ about the $x$-axis`,

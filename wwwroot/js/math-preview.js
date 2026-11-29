@@ -16,10 +16,13 @@
   function update(preview, src) {
     var text = sourceText(src);
     var body = preview.querySelector('[data-preview-body]') || preview;
-    if (text == null || !/[$\\^_]/.test(text)) { preview.hidden = true; return; }
+    var criteria = preview.hasAttribute('data-criteria');
+    // Shown when there is maths — or, for marking criteria, Cambridge's braced elements ({Stretch} {factor 3}).
+    if (text == null || (!/[$\\^_]/.test(text) && !(criteria && /\{[^{}]+\}/.test(text)))) { preview.hidden = true; return; }
     preview.hidden = false;
     window.MathText.renderInto(body, text.trim());
     if (window.MathText.typeset) window.MathText.typeset(body);
+    if (criteria && window.MathText.markElements) window.MathText.markElements(body);
   }
 
   function init() {

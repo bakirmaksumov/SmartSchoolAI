@@ -91,15 +91,24 @@
     let chosen = load();
     const boxes = [...document.querySelectorAll("input[data-bulk]")];
     const all = document.getElementById("selectAllMatched");
+    const groups = [...document.querySelectorAll("input[data-bulk-group]")];
+    const inGroup = g => boxes.filter(b => b.closest("tr")?.dataset.q === g.dataset.bulkGroup);
     const update = () => {
       boxes.forEach(b => { if (b.checked) chosen.add(b.value); else chosen.delete(b.value); });
       save(chosen);
       bulk.disabled = chosen.size === 0;
       bulk.querySelector("[data-count]").textContent = chosen.size;
       if (all) all.checked = boxes.length > 0 && boxes.every(b => b.checked);
+      groups.forEach(g => {
+        const mine = inGroup(g), n = mine.filter(b => b.checked).length;
+        g.checked = mine.length > 0 && n === mine.length;
+        g.indeterminate = n > 0 && n < mine.length;
+      });
     };
     boxes.forEach(b => { b.checked = chosen.has(b.value); b.addEventListener("change", update); });
     all?.addEventListener("change", e => { boxes.forEach(b => b.checked = e.target.checked); update(); });
+    // A question's checkbox selects all its matched parts at once.
+    groups.forEach(g => g.addEventListener("change", () => { inGroup(g).forEach(b => b.checked = g.checked); update(); }));
     update();
     bulkForm.addEventListener("submit", () => {
       const onPage = new Set(boxes.map(b => b.value));
@@ -112,6 +121,13 @@
       try { sessionStorage.removeItem(key); } catch { }
     });
   }
+
+  // The question tree: fold a question's parts away and back.
+  document.querySelectorAll("[data-q-toggle]").forEach(btn => btn.addEventListener("click", () => {
+    const open = btn.getAttribute("aria-expanded") !== "true";
+    btn.setAttribute("aria-expanded", String(open));
+    document.querySelectorAll(`#partList tr.ci-q-part[data-q="${btn.dataset.qToggle}"]`).forEach(tr => tr.hidden = !open);
+  }));
 
   // Back to the list on a phone: return to the row the teacher came from.
   const selected = document.querySelector("tr.is-selected");

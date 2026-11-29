@@ -72,7 +72,8 @@ const schemeReply = {
     { question: "1(a)", appliesTo: ["1(a)"], answer: "Gradient of $DE = 2.1$", codes: "B1", marks: 1, final: true, page: 2 },
     { question: "8(a)", appliesTo: ["8(a)"], answer: "$-1 \\le f(x) \\le 3$", codes: "B1", marks: 1, final: true, page: 2 },
     { question: "8(b)", appliesTo: ["8(b)"], answer: "Reflection of the curve in $y = x$", codes: "B1 B1", marks: 2, final: true, guidance: "B1 shape, B1 symmetry in y = x", page: 2 },
-    { question: "8(c)", appliesTo: ["8(c)"], answer: "The curve translated up by 1", codes: "B1", marks: 1, final: true, page: 2 },
+    // As models write Cambridge's elements in braces and a column vector whose row break lost a backslash.
+    { question: "8(c)", appliesTo: ["8(c)"], answer: String.raw`{Translation} $\begin{pmatrix} 0 \ 1 \ \end{pmatrix}$`, codes: "B1", marks: 1, final: true, page: 2 },
   ],
 };
 
@@ -160,6 +161,16 @@ test("a drawn answer: an unclear format is chosen on review; the clear one is al
   await expect(teacher.locator("#formatDrawn")).toBeChecked();             // drawing proposed
   await expect(teacher.locator("#confirmPart")).toBeDisabled();            // not before the format is chosen
   await shot(teacher, "cambridge-answer-format", false);
+  // Criteria: each braced element is a label, and the column vector is typeset in two rows.
+  await expect(teacher.locator("#detailCriteria .ms-element")).toHaveText("Translation");
+  await expect(teacher.locator("#detailCriteria .katex annotation")).toHaveText(/0 \\\\ 1/);
+  expect(await teacher.locator("#detailCriteria").innerText()).not.toMatch(/[{}]|\\begin/);
+  if (shots) await teacher.locator("#detailCriteria").screenshot({ path: resolve(shots, "cambridge-criteria.png") });
+  // With no syllabus published, the topic picker says so instead of "No topic matches".
+  await teacher.locator("#partDetail [data-change-topic]").click();
+  await expect(teacher.locator("#partDetail [data-sp-none]")).toBeVisible();
+  await expect(teacher.locator("#partDetail [data-sp-search]")).toBeHidden();
+  await teacher.locator("#partDetail [data-sp-cancel]").click();
   await teacher.locator("#formatDrawn").check();
   await teacher.locator("#saveFormat").click();
   await expect(teacher.locator("#formatQuestion")).toHaveCount(0);

@@ -199,7 +199,7 @@ else if (Model.PaperStage == ImportStage.Failed)
                 <button type="button" class="btn btn-sm btn-link p-0 ms-2" data-change-topic>Choose topic</button>
               }
               <div class="mt-1" data-picker-slot hidden>
-                <div data-syllabus-picker-lazy data-name="syllabusTopicId" data-value="@p.SyllabusTopicId"></div>
+                <div data-syllabus-picker-lazy data-name="syllabusTopicId" data-value="@p.SyllabusTopicId" data-component="@Model.Component"></div>
               </div>
             </form>
           </div>

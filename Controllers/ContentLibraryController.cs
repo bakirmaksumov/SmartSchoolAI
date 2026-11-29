@@ -215,6 +215,7 @@ public class ContentLibraryController : Controller
         var (questions, pageInfo) = await query
             .OrderByDescending(q => q.CreatedAt).ThenByDescending(q => q.Id)
             .ToPageAsync(page);
+        questions = GroupExamParts(questions);
         ViewBag.Page = pageInfo;
         ViewBag.SyllabusLabels = await Syllabus.LabelsAsync(questions.Where(q => q.SyllabusTopicId.HasValue).Select(q => q.SyllabusTopicId!.Value));
         ViewBag.SyllabusCatalog = await Syllabus.CatalogAsync();
@@ -460,6 +461,48 @@ public class ContentLibraryController : Controller
         await _db.SaveChangesAsync();
 
         TempData["Success"] = $"'{question.Title}' added to assignment.";
+        return RedirectToAction("Edit", "Assignments", new { id = assignmentId });
+    }
+
+    /// <summary>The parts of one exam question (same <see cref="Question.SourceGroupKey"/>) next to each other and in
+    /// their order, where the first of them appears; everything else keeps its place.</summary>
+    internal static List<Question> GroupExamParts(List<Question> page)
+    {
+        var groups = page.Where(q => q.SourceGroupKey != null).GroupBy(q => q.SourceGroupKey!)
+                         .ToDictionary(g => g.Key, g => g.OrderBy(q => q.SourceKey, StringComparer.Ordinal).ToList());
+        var done = new HashSet<string>();
+        var result = new List<Question>();
+        foreach (var q in page)
+        {
+            if (q.SourceGroupKey is null) { result.Add(q); continue; }
+            if (done.Add(q.SourceGroupKey)) result.AddRange(groups[q.SourceGroupKey]);
+        }
+        return result;
+    }
+
+    // ── POST /ContentLibrary/AttachQuestionGroup — every part of one exam question at once ─────────────────────
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> AttachQuestionGroup(string groupKey, Guid assignmentId)
+    {
+        var parts = await _db.Questions.UsableBy(CurrentUserEmail)
+            .Where(q => q.SourceGroupKey == groupKey && q.CreatedByEmail == CurrentUserEmail).ToListAsync();
+        var assignment = await _db.Assignments.AccessibleBy(CurrentUserId).FirstOrDefaultAsync(a => a.Id == assignmentId);
+        if (parts.Count == 0 || assignment is null) return NotFound();
+        var submitted = await _db.StudentResults.AnyAsync(r => r.AssignmentId == assignmentId && r.IsSubmitted);
+        if (!assignment.AllowsQuestionEditing(submitted))
+        {
+            TempData["Error"] = "This assignment's questions can no longer be changed.";
+            return RedirectToAction(nameof(Index), new { assignmentId });
+        }
+        var list = JsonSerializer.Deserialize<List<JsonElement>>(assignment.Questions ?? "[]") ?? new List<JsonElement>();
+        var added = await LibraryToAssignment.AddAsync(_env, assignment.Id, list,
+            parts.OrderBy(q => q.SourceKey, StringComparer.Ordinal));
+        assignment.Questions = JsonSerializer.Serialize(list);
+        assignment.UpdatedAt = DateTime.UtcNow;
+        await _db.SaveChangesAsync();
+        TempData["Success"] = added == 0 ? "Every part of this question is already in the assignment."
+                                         : $"Added {added} part{(added == 1 ? "" : "s")} of the question, under its shared text.";
         return RedirectToAction("Edit", "Assignments", new { id = assignmentId });
     }
 
