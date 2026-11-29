@@ -307,6 +307,10 @@ using (var scope = app.Services.CreateScope())
 
     db.Database.Migrate();
 
+    // A first administrator from the server's settings (Admin__BootstrapEmail / Admin__BootstrapPassword), new accounts only.
+    await AdminBootstrap.ApplyAsync(db, app.Configuration,
+        scope.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger("AdminBootstrap"));
+
     // Cambridge syllabus editions bundled with the app, added only where the database has none for those years.
     // Syllabus:SeedOnStart=false turns it off (the browser tests start from an empty syllabus library).
     if (app.Configuration.GetValue("Syllabus:SeedOnStart", true))
