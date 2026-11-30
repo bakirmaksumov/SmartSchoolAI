@@ -9,5 +9,7 @@ services:
       OpenRouter__BaseUrl: http://host.docker.internal:5199
       RateLimit__LoginPermitLimit: "1000"
       RateLimit__AiPermitLimit: "1000"
+      # The browser tests start from an empty syllabus library (see SyllabusSeed).
+      Syllabus__SeedOnStart: "false"
     extra_hosts:
       - "host.docker.internal:host-gateway"

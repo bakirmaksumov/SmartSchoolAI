@@ -30,11 +30,23 @@
           Cambridge International AS &amp; A Level Mathematics (9709). The questions are read with AI, and each subpart gets
           a suggested syllabus topic for you to check. You can add the Mark Scheme now or days later — the draft is kept.
         </p>
-        <form method="post" action="/CambridgeImport/Start" enctype="multipart/form-data" id="paperUploadForm">
+        <form method="post" action="/CambridgeImport/Start" enctype="multipart/form-data" id="paperUploadForm" data-upload-form>
           @Html.AntiForgeryToken()
           <label class="form-label" for="paperFile">Question Paper (PDF)</label>
-          <input class="form-control mb-3" type="file" id="paperFile" name="paper" accept="application/pdf,.pdf" required />
+          <div class="ci-drop mb-3" data-drop>
+            <i class="bx bx-cloud-upload ci-drop-icon" aria-hidden="true"></i>
+            <div class="fw-semibold">Drag and drop the PDF here</div>
+            <div class="small text-muted mb-2">or choose it from your computer</div>
+            <input class="form-control" type="file" id="paperFile" name="paper" accept="application/pdf,.pdf" required />
+            <div class="small mt-2" data-drop-note aria-live="polite"></div>
+          </div>
           <button type="submit" class="btn btn-primary"><i class="bx bx-upload me-1" aria-hidden="true"></i>Read the paper</button>
+          <div class="mt-2" data-upload hidden>
+            <div class="small mb-1" data-upload-text>Uploading…</div>
+            <div class="progress" style="height: .5rem" role="progressbar" aria-label="Upload progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-upload-progress>
+              <div class="progress-bar" data-upload-bar style="width: 0%"></div>
+            </div>
+          </div>
         </form>
       </div>
     </div>
@@ -63,3 +75,7 @@
     </div>
   </div>
 </div>
+
+@section Scripts {
+  <script src="~/js/cambridge-import.js" asp-append-version="true"></script>
+}

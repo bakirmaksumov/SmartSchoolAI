@@ -6,17 +6,126 @@
   "use strict";
   const token = () => document.querySelector('input[name="__RequestVerificationToken"]')?.value || "";
 
-  // ── Waiting for a reading ──────────────────────────────────────────────────────────────────────────────────────
+  // ── Dropping a PDF on the upload box: it fills the file input as if it had been chosen ─────────────────────────
+  const drops = document.querySelectorAll("[data-drop]");
+  const isPdf = f => f && (f.type === "application/pdf" || /\.pdf$/i.test(f.name));
+  drops.forEach(zone => {
+    const input = zone.querySelector('input[type="file"]'), note = zone.querySelector("[data-drop-note]");
+    if (!input) return;
+    const show = () => {
+      const f = input.files && input.files[0];
+      zone.classList.toggle("has-file", !!f);
+      if (note) { note.className = "small mt-2 text-success"; note.textContent = f ? `Ready: ${f.name} (${(f.size / 1048576).toFixed(1)} MB)` : ""; }
+    };
+    input.addEventListener("change", show);
+    let depth = 0;
+    zone.addEventListener("dragenter", e => { e.preventDefault(); depth++; zone.classList.add("is-over"); });
+    zone.addEventListener("dragover", e => { e.preventDefault(); if (e.dataTransfer) e.dataTransfer.dropEffect = "copy"; });
+    zone.addEventListener("dragleave", () => { if (--depth <= 0) { depth = 0; zone.classList.remove("is-over"); } });
+    zone.addEventListener("drop", e => {
+      e.preventDefault(); depth = 0; zone.classList.remove("is-over");
+      const files = e.dataTransfer && e.dataTransfer.files;
+      const f = files && files[0];
+      if (!isPdf(f) || files.length !== 1) {
+        if (note) { note.className = "small mt-2 text-danger"; note.textContent = "Drop one PDF file."; }
+        return;
+      }
+      const dt = new DataTransfer();
+      dt.items.add(f);
+      input.files = dt.files;
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+  });
+  // A file dropped next to the box must not make the browser leave the page to open the PDF.
+  if (drops.length) ["dragover", "drop"].forEach(t => window.addEventListener(t, e => { if (!e.target.closest?.("[data-drop]")) e.preventDefault(); }));
+
+  // ── Uploading a PDF: the real upload progress, then the page the server answers with ──────────────────────────
+  document.querySelectorAll("form[data-upload-form]").forEach(form => form.addEventListener("submit", e => {
+    if (!window.XMLHttpRequest || !window.FormData || !form.checkValidity()) return;   // the plain form post still works
+    e.preventDefault();
+    const box = form.querySelector("[data-upload]"), bar = form.querySelector("[data-upload-bar]");
+    const text = form.querySelector("[data-upload-text]"), meter = form.querySelector("[data-upload-progress]");
+    form.querySelectorAll('button[type="submit"]').forEach(b => b.disabled = true);
+    if (box) box.hidden = false;
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", form.action);
+    xhr.setRequestHeader("X-Upload-Progress", "1");     // answered with the next page's address (see the controller)
+    xhr.upload.addEventListener("progress", ev => {
+      if (!ev.lengthComputable) return;
+      const pct = Math.round(100 * ev.loaded / ev.total);
+      if (bar) bar.style.width = pct + "%";
+      if (meter) meter.setAttribute("aria-valuenow", String(pct));
+      if (text) text.textContent = pct < 100
+        ? `Uploading… ${pct}% (${(ev.loaded / 1048576).toFixed(1)} of ${(ev.total / 1048576).toFixed(1)} MB)`
+        : "Uploaded — checking the file…";
+    });
+    xhr.addEventListener("load", () => {
+      // The server answers with the step that follows; open it there. Anything else: post the form the plain way.
+      let next = null;
+      try { next = JSON.parse(xhr.responseText).redirect; } catch { /* not JSON */ }
+      if (xhr.status >= 200 && xhr.status < 300 && typeof next === "string" && next.startsWith("/")) location.href = next;
+      else form.submit();
+    });
+    xhr.addEventListener("error", () => form.submit());
+    xhr.send(new FormData(form));
+  }));
+
+  // ── Waiting for a reading: progress, a game, and the result when it is ready ──────────────────────────────────
   const poll = document.querySelector("[data-poll]");
   if (poll) {
-    const which = poll.dataset.poll;            // "paper" | "markScheme"
+    const which = poll.dataset.poll;            // "paper" | "markScheme" | "topics"
     const url = `/CambridgeImport/${poll.dataset.import}/Status`;
+    const steps = (poll.dataset.steps || "").split("|").filter(Boolean);
+    let elapsed = Number(poll.dataset.elapsed || 0), estimate = Number(poll.dataset.estimate || 60), since = Date.now();
+    const bar = poll.querySelector("[data-progress-bar]"), stepEl = poll.querySelector("[data-progress-step]");
+    const timeEl = poll.querySelector("[data-progress-time]");
+    const fmt = s => s < 60 ? `${Math.round(s)} s` : `${Math.floor(s / 60)} min ${String(Math.round(s % 60)).padStart(2, "0")} s`;
+
+    // Fills towards ~80% at the estimate and keeps creeping after it, never claiming 100% before the server does.
+    const draw = () => {
+      const t = elapsed + (Date.now() - since) / 1000, r = t / Math.max(estimate, 1);
+      const pct = Math.min(97, Math.round(100 * (1 - Math.exp(-1.6 * r))));
+      const fill = bar?.querySelector(".progress-bar");
+      if (fill) fill.style.width = Math.max(2, pct) + "%";
+      bar?.setAttribute("aria-valuenow", String(pct));
+      document.querySelectorAll("[data-game-bar]").forEach(b => b.style.width = Math.max(2, pct) + "%");
+      if (stepEl && steps.length) stepEl.textContent = steps[Math.min(steps.length - 1, Math.floor(Math.min(r, 0.999) * steps.length))] + "…";
+      if (timeEl) timeEl.textContent = t < estimate
+        ? `${fmt(t)} so far · about ${fmt(Math.max(5, estimate - t))} left`
+        : `${fmt(t)} so far · taking a little longer than usual, still working`;
+    };
+    if (bar) { draw(); setInterval(draw, 1000); }
+
+    // A game in a window while the reader works (waiting-game.js); the result never interrupts a game.
+    const modalEl = document.getElementById("importGameModal");
+    let modal = null, game = null, finished = false;
+    if (modalEl && window.bootstrap && window.WaitingGame) {
+      // The window is rendered inside the page card; Bootstrap puts its dark backdrop at the end of <body>, so left
+      // where it is the window would sit under the backdrop (greyed out, nothing clickable). Move it to <body>.
+      document.body.appendChild(modalEl);
+      modal = new bootstrap.Modal(modalEl);
+      game = WaitingGame.attach(modalEl.querySelector(".wg-board"), modalEl.querySelector(".wg-game-status"));
+      document.querySelector("[data-play-game]")?.addEventListener("click", () => { game.newGame(); modal.show(); });
+      modalEl.querySelector("[data-game-new]")?.addEventListener("click", () => game.restart());
+      modalEl.querySelector("[data-game-result]")?.addEventListener("click", () => location.reload());
+      modalEl.addEventListener("hidden.bs.modal", () => { game.stop(); if (finished) location.reload(); });
+    } else document.querySelector("[data-play-game]")?.remove();
+
+    const done = () => {
+      finished = true;
+      if (modal && modalEl.classList.contains("show")) {
+        modalEl.querySelector("[data-game-done]")?.classList.remove("d-none");
+        modalEl.querySelector("[data-game-result]")?.classList.remove("d-none");
+        document.querySelectorAll("[data-game-bar]").forEach(b => b.style.width = "100%");
+      } else location.reload();
+    };
     const tick = async () => {
       try {
         const r = await fetch(url, { headers: { Accept: "application/json" }, cache: "no-store" });
         if (r.ok) {
           const s = await r.json();
-          if (s[which] !== "Running" && s[which] !== "NotStarted") { location.reload(); return; }
+          if (s[which] !== "Running" && s[which] !== "NotStarted") { done(); return; }
+          if (s.timing) { elapsed = s.timing.elapsed; estimate = s.timing.estimate; since = Date.now(); }
         }
       } catch { /* offline for a moment: keep waiting */ }
       setTimeout(tick, 2000);
@@ -91,15 +200,24 @@
     let chosen = load();
     const boxes = [...document.querySelectorAll("input[data-bulk]")];
     const all = document.getElementById("selectAllMatched");
+    const groups = [...document.querySelectorAll("input[data-bulk-group]")];
+    const inGroup = g => boxes.filter(b => b.closest("tr")?.dataset.q === g.dataset.bulkGroup);
     const update = () => {
       boxes.forEach(b => { if (b.checked) chosen.add(b.value); else chosen.delete(b.value); });
       save(chosen);
       bulk.disabled = chosen.size === 0;
       bulk.querySelector("[data-count]").textContent = chosen.size;
       if (all) all.checked = boxes.length > 0 && boxes.every(b => b.checked);
+      groups.forEach(g => {
+        const mine = inGroup(g), n = mine.filter(b => b.checked).length;
+        g.checked = mine.length > 0 && n === mine.length;
+        g.indeterminate = n > 0 && n < mine.length;
+      });
     };
     boxes.forEach(b => { b.checked = chosen.has(b.value); b.addEventListener("change", update); });
     all?.addEventListener("change", e => { boxes.forEach(b => b.checked = e.target.checked); update(); });
+    // A question's checkbox selects all its matched parts at once.
+    groups.forEach(g => g.addEventListener("change", () => { inGroup(g).forEach(b => b.checked = g.checked); update(); }));
     update();
     bulkForm.addEventListener("submit", () => {
       const onPage = new Set(boxes.map(b => b.value));
@@ -112,6 +230,13 @@
       try { sessionStorage.removeItem(key); } catch { }
     });
   }
+
+  // The question tree: fold a question's parts away and back.
+  document.querySelectorAll("[data-q-toggle]").forEach(btn => btn.addEventListener("click", () => {
+    const open = btn.getAttribute("aria-expanded") !== "true";
+    btn.setAttribute("aria-expanded", String(open));
+    document.querySelectorAll(`#partList tr.ci-q-part[data-q="${btn.dataset.qToggle}"]`).forEach(tr => tr.hidden = !open);
+  }));
 
   // Back to the list on a phone: return to the row the teacher came from.
   const selected = document.querySelector("tr.is-selected");

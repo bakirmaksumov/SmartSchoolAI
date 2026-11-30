@@ -48,7 +48,27 @@
 /* The theme fades every card in on load; on the review screen each click reloads the page, so the list would fade in
    again every time — show it at once instead. */
 .ci-review .card { animation: none; }
-.ci-part-cell { max-width: 8.5rem; }
-.ci-row-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 8.5rem; }
+.ci-part-cell { max-width: 7.5rem; }
+/* The question tree: a question row, its parts indented under it with a guide line */
+.ci-list-table tr.ci-q-row td { background: #f8f9fa; border-top: 2px solid #e4e6e8; }
+.ci-q-toggle { border: 0; background: none; padding: .15rem 0; color: inherit; display: inline-flex; align-items: center; gap: .25rem; }
+.ci-q-toggle .bx { transition: transform .15s; }
+.ci-q-toggle[aria-expanded="false"] .bx { transform: rotate(-90deg); }
+.ci-q-stem { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 28rem; }
+.ci-list-table tr.ci-q-part td.ci-part-cell { padding-left: 1.6rem; position: relative; }
+.ci-list-table tr.ci-q-part td.ci-part-cell::before { content: ""; position: absolute; left: .7rem; top: 0; bottom: 0; border-left: 2px solid #e4e6e8; }
+.ci-row-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 6.5rem; }
 /* Keep the main button clear of the floating chat button in the bottom-right corner. */
 .ci-actionbar { padding-right: 4.75rem; }
+
+/* Keep the status readable in the narrow list: the topic chip gives way first */
+.ci-list-table .syllabus-chip { max-width: 6.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; }
+.ci-list-table .ci-status { white-space: nowrap; }
+
+/* Drop a PDF on the upload box (cambridge-import.js); the file input inside still works the usual way */
+.ci-drop { border: 2px dashed var(--bs-border-color, #d9dee3); border-radius: .5rem; padding: 1.25rem 1rem; text-align: center;
+  background: var(--bs-tertiary-bg, #f8f9fa); transition: border-color .15s, background-color .15s; }
+.ci-drop-icon { font-size: 2.25rem; color: var(--bs-primary, #696cff); display: block; margin-bottom: .25rem; }
+.ci-drop.is-over { border-color: var(--bs-primary, #696cff); background: rgba(105, 108, 255, .08); }
+.ci-drop.has-file { border-style: solid; border-color: var(--bs-success, #71dd37); }
+.ci-drop .form-control { max-width: 28rem; margin: 0 auto; }

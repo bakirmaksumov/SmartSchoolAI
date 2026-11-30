@@ -243,6 +243,21 @@ test("after the teacher marks it: Feedback → question 3 with photo, marks, the
   // The teacher marks question 3 and comments.
   const resultId = new URL(resultUrl).searchParams.get("resultId")!;
   await teacher.goto(`/Assignments/SubmissionDetail?resultId=${resultId}`);
+  // Working typed on a keyboard ("2x^2+3") reads as maths on this page, not as the typed carets: the page's own
+  // scripts render a working block shaped like a real student's.
+  const working = await teacher.evaluate(() => {
+    const el = document.createElement("div");
+    el.className = "math-text math-block";
+    el.textContent = "f(x)=2(2x^2+3)^2, x≥0\n8x^4+24x^2+21=34x^2+19\nx^{10}, e^(n+1), x^-1";
+    document.body.appendChild(el);
+    (window as any).MathDisplay.apply(el.parentElement);
+    const text = el.innerText; el.remove();
+    return text;
+  });
+  expect(working).toContain("f(x)=2(2x²+3)², x≥0");
+  expect(working).toContain("8x⁴+24x²+21=34x²+19");
+  expect(working).toContain("x¹⁰, eⁿ⁺¹, x⁻¹");
+  expect(working).not.toContain("^");
   await teacher.locator('#q2 .grade-points').fill("3");
   await teacher.locator('#q2 .grade-correct[value="true"]').check({ force: true });
   await teacher.locator('#q2 .grade-comment').fill("Good factorising.");

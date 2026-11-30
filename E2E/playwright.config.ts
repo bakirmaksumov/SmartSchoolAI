@@ -50,6 +50,8 @@ function appServer(url: string, extraEnv: Record<string, string>) {
       RateLimit__LoginPermitLimit: "1000",
       // The AI limiter ends up keyed by IP (see Program.cs), so every test user shares one bucket.
       RateLimit__AiPermitLimit: "1000",
+      // The tests import the syllabus themselves; no bundled editions (see SyllabusSeed).
+      Syllabus__SeedOnStart: "false",
       ...extraEnv
     } as Record<string, string>
   };

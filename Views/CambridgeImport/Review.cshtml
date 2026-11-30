@@ -66,17 +66,41 @@
             {
               <tr><td colspan="5" class="text-muted small py-3" id="emptyFilter">Nothing needs review. Switch to All parts to see everything.</td></tr>
             }
-            @foreach (var p in shown)
+            @* A tree: each question with its shared text, and its parts under it — (a), (b), (b)(i) belong together. *@
+            @foreach (var q in shown.GroupBy(p => p.QuestionNumber))
             {
+              var parts = q.ToList();
+              var all = Model.Parts.Where(x => x.QuestionNumber == q.Key).ToList();
+              var single = all.Count == 1 && all[0].Number == q.Key.ToString();
+              var groupBulk = parts.Count(x => x.Status == ImportPartStatus.Matched && x.PendingReplacement == null && x.FormatQuestion == null);
+              if (!single)
+              {
+                var counts = all.GroupBy(StatusText).Select(g => $"{g.Count()} {g.Key.ToLowerInvariant()}");
+                var stem = all.Select(x => x.Stem).FirstOrDefault(x => !string.IsNullOrWhiteSpace(x));
+                <tr class="ci-q-row" data-question="@q.Key">
+                  <td>@if (groupBulk > 0) { <input class="form-check-input" type="checkbox" data-bulk-group="@q.Key" aria-label="Select the matched parts of question @q.Key" /> }</td>
+                  <td colspan="4">
+                    <button type="button" class="ci-q-toggle" data-q-toggle="@q.Key" aria-expanded="true" aria-controls="@string.Join(" ", parts.Select(x => "row-" + x.Id))">
+                      <i class="bx bx-chevron-down" aria-hidden="true"></i><span class="fw-semibold">Question @q.Key</span>
+                    </button>
+                    <span class="small text-muted ms-1" data-q-summary>@all.Count parts · @string.Join(" · ", counts)</span>
+                    @if (stem is not null) { <div class="ci-q-stem small text-muted math-text" data-q-stem>@Short(stem)</div> }
+                  </td>
+                </tr>
+              }
+              @foreach (var p in parts)
+              {
               var canBulk = p.Status == ImportPartStatus.Matched && p.PendingReplacement == null;
-              <tr id="row-@p.Id" class="@(part?.Id == p.Id ? "is-selected" : "")" data-row="@p.Number" data-status="@StatusText(p)">
+              var label = single ? p.Number : p.Number.Substring(q.Key.ToString().Length);
+              <tr id="row-@p.Id" class="@(part?.Id == p.Id ? "is-selected" : "") @(single ? "" : "ci-q-part")" data-row="@p.Number" data-q="@q.Key" data-status="@StatusText(p)">
                 <td>@if (canBulk) { <input class="form-check-input" type="checkbox" name="partIds" value="@p.Id" data-bulk aria-label="Select @p.Number" /> }</td>
-                <td class="ci-part-cell"><a class="ci-row-link" href="@Link(p)" @(part?.Id == p.Id ? "aria-current=true" : null)>@p.Number</a>
+                <td class="ci-part-cell"><a class="ci-row-link" href="@Link(p)" aria-label="Part @p.Number" title="@p.Number" @(part?.Id == p.Id ? "aria-current=true" : null)>@label</a>
                   <div class="ci-row-text small text-muted math-text" data-row-text>@Short(p.Text)</div></td>
                 <td>@if (p.SyllabusTopic is { } t) { <span class="badge bg-label-info syllabus-chip">@t.Title</span> } else { <span class="small text-warning">choose</span> }</td>
                 <td class="text-end">@(p.Marks?.ToString() ?? "—")</td>
                 <td><span class="badge @StatusBadge(p) ci-status"><i class="bx @StatusIcon(p) me-1" aria-hidden="true"></i>@StatusText(p)</span></td>
               </tr>
+              }
             }
           </tbody>
         </table>
@@ -126,7 +150,7 @@
           @if (part.SyllabusTopic is { } pt) { <span data-topic-label>@Model.SyllabusCode · @pt.Component.Title · @pt.Title</span> }
           else { <span class="text-warning" data-topic-label>No topic yet</span> }
           @if (part.Status != ImportPartStatus.Saved) { <button type="button" class="btn btn-sm btn-link p-0 ms-2" data-change-topic>Change topic</button> }
-          <div class="mt-1" data-picker-slot hidden><div data-syllabus-picker-lazy data-name="syllabusTopicId" data-value="@part.SyllabusTopicId"></div></div>
+          <div class="mt-1" data-picker-slot hidden><div data-syllabus-picker-lazy data-name="syllabusTopicId" data-value="@part.SyllabusTopicId" data-component="@Model.Component"></div></div>
         </form>
 
         <!-- Question -->
@@ -171,7 +195,7 @@
           else { <span class="math-text">@part.AnswerKey</span> }
         </div>
         <h6 class="text-muted text-uppercase small mb-1">Marking criteria</h6>
-        <div class="border rounded p-2 mb-2 small math-text math-block" id="detailCriteria">@(part.Criteria ?? "No criteria matched.")</div>
+        <div class="border rounded p-2 mb-2 small math-text math-block math-criteria" id="detailCriteria">@(part.Criteria ?? "No criteria matched.")</div>
         <div class="ci-source-links small mb-3" id="sourceLinks">
           View source:
           @if (part.PaperPage is > 0) { <a href="/CambridgeImport/@Model.Id/File/paper#page=@part.PaperPage" target="_blank" rel="noopener" class="ms-1"><i class="bx bx-link-external" aria-hidden="true"></i> Question Paper p.@part.PaperPage</a> }
@@ -183,8 +207,8 @@
           <div class="alert alert-info" id="pendingReplacement">
             <div class="fw-semibold mb-2">A new reading of the mark scheme differs from your version. Which one should be kept?</div>
             <div class="ci-diff mb-2 small">
-              <div><div class="text-muted mb-1">Your version</div><div class="math-text math-block">@part.AnswerKey</div><hr class="my-1" /><div class="math-text math-block">@part.Criteria</div></div>
-              <div><div class="text-muted mb-1">New reading</div><div class="math-text math-block">@pending.AnswerKey</div><hr class="my-1" /><div class="math-text math-block">@pending.Criteria</div></div>
+              <div><div class="text-muted mb-1">Your version</div><div class="math-text math-block">@part.AnswerKey</div><hr class="my-1" /><div class="math-text math-block math-criteria">@part.Criteria</div></div>
+              <div><div class="text-muted mb-1">New reading</div><div class="math-text math-block">@pending.AnswerKey</div><hr class="my-1" /><div class="math-text math-block math-criteria">@pending.Criteria</div></div>
             </div>
             <form method="post" action="/CambridgeImport/@Model.Id/Resolve" class="d-flex flex-wrap gap-2">
               @Html.AntiForgeryToken()
@@ -215,7 +239,8 @@
               <textarea class="form-control mb-1" id="editAnswerKey" name="answerKey" rows="2">@part.AnswerKey</textarea>
               <div class="math-preview mb-2" data-preview-of="#editAnswerKey" hidden><div class="math-preview-label">How students see it</div><div class="math-block" data-preview-body></div></div>
               <label class="form-label small" for="editCriteria">Marking criteria</label>
-              <textarea class="form-control mb-2" id="editCriteria" name="criteria" rows="6">@part.Criteria</textarea>
+              <textarea class="form-control mb-1" id="editCriteria" name="criteria" rows="6">@part.Criteria</textarea>
+              <div class="math-preview mb-2" data-preview-of="#editCriteria" data-criteria hidden><div class="math-preview-label">How it reads</div><div class="math-block" data-preview-body></div></div>
               <div class="d-flex flex-wrap gap-2 align-items-end">
                 <div><label class="form-label small" for="editMarks">Marks</label>
                   <input class="form-control form-control-sm" id="editMarks" name="marks" type="number" min="1" max="100" value="@part.Marks" style="width:6rem" /></div>

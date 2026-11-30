@@ -349,6 +349,27 @@ public class GradingServiceTests : IDisposable
         Assert.Contains("mark it yourself", answer.ReviewNote);
     }
 
+    [Fact]
+    public void SketchExpectation_ImportedQuestionWithOnlyAMarkScheme_GivesTheSchemeToTheModel()
+    {
+        // As a Cambridge part arrives: no answer key, the marking points in the mark scheme.
+        var text = HandwritingAnalysisService.SketchExpectation(null, "B1 Reflection of the curve in y = x\nB1 Passes through the origin");
+
+        Assert.Contains("Mark scheme", text);
+        Assert.Contains("Reflection of the curve in y = x", text);
+        Assert.DoesNotContain("not provided", text);
+    }
+
+    [Fact]
+    public void SketchExpectation_KeyAndScheme_BothGiven_NeitherGives_TheModelWorksItOut()
+    {
+        var both = HandwritingAnalysisService.SketchExpectation("y = x reflection", "B1 shape");
+        Assert.Contains("Expected answer: y = x reflection", both);
+        Assert.Contains("B1 shape", both);
+
+        Assert.Contains("not provided", HandwritingAnalysisService.SketchExpectation(" ", null));
+    }
+
     // ── GetOrCreateResultAsync ───────────────────────────────────────────────────
 
     [Fact]

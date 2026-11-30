@@ -18,15 +18,7 @@
 
 @if (running)
 {
-  <div class="card mb-4" id="paperStatus" data-poll="paper" data-import="@Model.Id" role="status" aria-live="polite">
-    <div class="card-body d-flex align-items-center gap-3">
-      <span class="spinner-border text-primary" aria-hidden="true"></span>
-      <div>
-        <div class="fw-semibold">Reading the Question Paper…</div>
-        <div class="small text-muted">This usually takes a minute. You can leave this page — the draft is saved and the reading continues.</div>
-      </div>
-    </div>
-  </div>
+  <partial name="_ReadingProgress" model="@(("paper", Model.Id, "Reading the Question Paper", Model.PaperPages, ViewBag.Timing as SmartSchoolAI.Services.CambridgeImportService.StageTiming))" />
 }
 else if (Model.PaperStage == ImportStage.Failed)
 {
@@ -199,7 +191,7 @@ else if (Model.PaperStage == ImportStage.Failed)
                 <button type="button" class="btn btn-sm btn-link p-0 ms-2" data-change-topic>Choose topic</button>
               }
               <div class="mt-1" data-picker-slot hidden>
-                <div data-syllabus-picker-lazy data-name="syllabusTopicId" data-value="@p.SyllabusTopicId"></div>
+                <div data-syllabus-picker-lazy data-name="syllabusTopicId" data-value="@p.SyllabusTopicId" data-component="@Model.Component"></div>
               </div>
             </form>
           </div>

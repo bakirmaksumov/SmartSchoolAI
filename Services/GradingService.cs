@@ -94,12 +94,12 @@ public class GradingService
     /// <see cref="Assignment.Deadline"/>. Classroom practice can always be
     /// resubmitted freely — only Homework is deadline-gated.
     /// </summary>
-    public static bool IsPastDeadline(Assignment assignment, AssignmentStudent enrollment)
+    public static bool IsPastDeadline(Assignment assignment, AssignmentStudent enrollment, DateTime? now = null)
     {
         var effectiveDeadline = enrollment.DueDateOverride ?? assignment.Deadline;
         return assignment.Type == AssignmentType.Homework &&
                effectiveDeadline.HasValue &&
-               effectiveDeadline.Value < DateTime.UtcNow &&
+               effectiveDeadline.Value < (now ?? DateTime.UtcNow) &&
                !assignment.AllowLateSubmission;
     }
 
@@ -502,7 +502,8 @@ public class GradingService
             {
                 return await _handwriting.GradeSketchAsync(
                     item.QuestionText, item.Question.AnswerKey, item.Question.MaxPoints, item.Png, item.Answer.AnswerValue,
-                    new AiCallContext("sketch", null, null, null, item.Answer.StudentResultId, item.Answer.QuestionIndex.ToString()));
+                    new AiCallContext("sketch", null, null, null, item.Answer.StudentResultId, item.Answer.QuestionIndex.ToString()),
+                    item.Question.MarkScheme);
             }
             catch (Exception ex)
             {

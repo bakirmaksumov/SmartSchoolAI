@@ -25,6 +25,7 @@ builder.Services.AddScoped<PdfImportService>();
 builder.Services.AddScoped<SyllabusService>();
 builder.Services.AddScoped<ICambridgeAiReader, OpenRouterCambridgeReader>();
 builder.Services.AddScoped<CambridgeImportService>();
+builder.Services.AddScoped<NotificationService>();
 // Checking student work: photo reading (OpenRouter:Grading:RecognitionModel) and marking
 // (OpenRouter:Grading:GradingModel). Every call is logged with its tokens and cost; finished stages are stored.
 builder.Services.AddSingleton<GradingModels>();
@@ -305,6 +306,16 @@ using (var scope = app.Services.CreateScope())
         BackupSqliteDatabase(db, app.Environment);
 
     db.Database.Migrate();
+
+    // A first administrator from the server's settings (Admin__BootstrapEmail / Admin__BootstrapPassword), new accounts only.
+    await AdminBootstrap.ApplyAsync(db, app.Configuration,
+        scope.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger("AdminBootstrap"));
+
+    // Cambridge syllabus editions bundled with the app, added only where the database has none for those years.
+    // Syllabus:SeedOnStart=false turns it off (the browser tests start from an empty syllabus library).
+    if (app.Configuration.GetValue("Syllabus:SeedOnStart", true))
+        await SyllabusSeed.ApplyAsync(db, Path.Combine(app.Environment.ContentRootPath, "Data", "Seed"),
+        scope.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger("SyllabusSeed"));
 }
 
 static void BackupSqliteDatabase(AppDbContext db, IWebHostEnvironment env)
