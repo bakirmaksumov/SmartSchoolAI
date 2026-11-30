@@ -37,3 +37,8 @@
 
 /* The activity list stays one line per action: long assignment and class names are cut, with the full name on hover */
 .admin-context { max-width: 16rem; }
+
+/* On a phone a long event name wraps inside its badge instead of pushing the table sideways */
+@media (max-width: 767.98px) {
+  .admin-table .badge { white-space: normal; text-align: left; line-height: 1.3; }
+}

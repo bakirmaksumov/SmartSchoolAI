@@ -180,7 +180,7 @@
   {
     <div class="table-responsive">
       <table class="table admin-table mb-0">
-        <thead><tr><th>Time</th><th>Student</th><th>Event</th><th>Context</th></tr></thead>
+        <thead><tr><th>Time</th><th>Student</th><th>Event</th><th class="d-none d-md-table-cell">Context</th></tr></thead>
         <tbody>
           @foreach (var r in Model.Recent)
           {
@@ -189,7 +189,7 @@
               <td><a href="/Admin/Account/@r.StudentId">@r.StudentName</a></td>
               <td><span class="badge bg-label-@r.Tone"><i class="bx @r.Icon me-1"></i>@r.Action</span>
                 <span class="small text-muted ms-1">@r.Outcome · @(r.Source == AdminInsights.Sources.Browser ? "seen in the page" : "server")</span></td>
-              <td class="small">@r.ClassName · @r.AssignmentTitle@(r.Question is { } q ? $" · Q{q + 1}" : "")</td>
+              <td class="small d-none d-md-table-cell">@r.ClassName · @r.AssignmentTitle@(r.Question is { } q ? $" · Q{q + 1}" : "")</td>
             </tr>
           }
         </tbody>
