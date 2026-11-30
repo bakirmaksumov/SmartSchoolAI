@@ -46,6 +46,9 @@ builder.Services.AddScoped<SubmissionService>();
 // The student's actions per attempt (copy / paste, hints, the AI tutor) for the teacher's Activity tab, and the daily
 // clean-up of details past ActivityLog:DetailRetentionDays.
 builder.Services.AddScoped<ActivityLogService>();
+// The administrator's school-wide numbers, lists and activity feed.
+builder.Services.AddScoped<AdminInsights>();
+builder.Services.AddMemoryCache();
 builder.Services.AddHostedService<ActivityRetentionSweep>();
 // Marks submissions whose AI marking was cut short by a restart (GradingPending still set).
 builder.Services.AddHostedService<PendingMarkingSweep>();
@@ -63,6 +66,8 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.ExpireTimeSpan     = TimeSpan.FromHours(8);
         options.Cookie.HttpOnly    = true;
         options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+        // A deactivated account is signed out on its next request, not when its cookie expires.
+        options.Events.OnValidatePrincipal = AccountStatusGuard.ValidateAsync;
     });
 
 builder.Services.AddAuthorization();
@@ -285,9 +290,7 @@ app.MapControllerRoute(
 // Anonymous, returns no data, and does no heavy work.
 app.MapGet("/health/ready", async (AppDbContext db, CancellationToken cancellationToken) =>
 {
-    var canConnect = false;
-    try { canConnect = await db.Database.CanConnectAsync(cancellationToken); }
-    catch (Exception) { /* reported as not ready below */ }
+    var canConnect = await Readiness.DatabaseReadyAsync(db, cancellationToken);
 
     return canConnect
         ? Results.Ok(new { status = "ready" })

@@ -113,19 +113,65 @@
           }
           else
           {
-            <!-- ── TEACHER / ADMIN SECTION ── -->
+            var ctrl = ViewContext.RouteData.Values["controller"]?.ToString();
+            var act = ViewContext.RouteData.Values["action"]?.ToString();
+            var isAdmin = User.IsInRole("Admin");
+            if (isAdmin)
+            {
+              <!-- ── ADMINISTRATION (the whole school) ── -->
+              <li class="menu-header small text-uppercase" id="adminMenu">
+                <span class="menu-header-text">Administration</span>
+              </li>
+              @foreach (var (action, label, icon, actions) in new (string, string, string, string[])[]
+              {
+                  ("Index", "Overview", "bx-home-circle", new[] { "Index", "Submissions" }),
+                  ("Users", "Users", "bx-user", new[] { "Users", "Account" }),
+                  ("Classes", "Classes", "bx-group", new[] { "Classes" }),
+                  ("Activity", "Student Activity", "bx-line-chart", new[] { "Activity" }),
+                  ("Reports", "Reports", "bx-bar-chart-alt-2", new[] { "Reports" }),
+                  ("System", "System", "bx-cog", new[] { "System" }),
+              })
+              {
+                <li class="menu-item @(ctrl == "Admin" && actions.Contains(act) ? "active" : "")" data-admin-menu="@action">
+                  <a href="@(action == "Index" ? "/Admin" : $"/Admin/{action}")" class="menu-link">
+                    <i class="menu-icon tf-icons bx @icon"></i>
+                    <div>@label</div>
+                  </a>
+                </li>
+              }
+              <!-- Syllabus library (import and publish syllabus topics) -->
+              <li class="menu-item @(ctrl == "Syllabus" ? "active" : "")" data-admin-menu="Syllabus">
+                <a href="/Syllabus" class="menu-link">
+                  <i class="menu-icon tf-icons bx bx-book-bookmark"></i>
+                  <div>Syllabus Library</div>
+                </a>
+              </li>
+            }
 
-            <!-- Dashboard -->
-            <li class="menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "active" : "")">
-              <a href="/" class="menu-link">
-                <i class="menu-icon tf-icons bx bx-home-circle"></i>
-                <div>Dashboard</div>
-              </a>
-            </li>
+            <!-- ── TEACHER SECTION (an administrator's own classes, when they also teach) ── -->
+            @if (!isAdmin)
+            {
+              <!-- Dashboard -->
+              <li class="menu-item @(ctrl == "Home" ? "active" : "")">
+                <a href="/" class="menu-link">
+                  <i class="menu-icon tf-icons bx bx-home-circle"></i>
+                  <div>Dashboard</div>
+                </a>
+              </li>
+            }
 
             <li class="menu-header small text-uppercase">
-              <span class="menu-header-text">Teacher</span>
+              <span class="menu-header-text">@(isAdmin ? "Teaching" : "Teacher")</span>
             </li>
+            @if (isAdmin)
+            {
+              <li class="menu-item @(ctrl == "Home" ? "active" : "")">
+                <a href="/?view=teaching" class="menu-link">
+                  <i class="menu-icon tf-icons bx bx-chalkboard"></i>
+                  <div>Teacher dashboard</div>
+                </a>
+              </li>
+            }
 
             <!-- My Classes -->
             <li class="menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Classes"
@@ -168,23 +214,6 @@
               </a>
             </li>
 
-            @if (User.IsInRole("Admin"))
-            {
-              <!-- Syllabus library (import and publish syllabus topics) -->
-              <li class="menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Syllabus" ? "active" : "")">
-                <a href="/Syllabus" class="menu-link">
-                  <i class="menu-icon tf-icons bx bx-book-bookmark"></i>
-                  <div>Syllabus library</div>
-                </a>
-              </li>
-              <!-- Admin Panel -->
-              <li class="menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Admin" ? "active" : "")">
-                <a href="/Admin" class="menu-link">
-                  <i class="menu-icon tf-icons bx bx-shield-quarter"></i>
-                  <div>Admin Panel</div>
-                </a>
-              </li>
-            }
           }
 
           <!-- ── ACCOUNT SECTION (shared) ── -->

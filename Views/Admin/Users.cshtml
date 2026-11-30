@@ -1,0 +1,87 @@
+@model SmartSchoolAI.ViewModels.AdminUsersViewModel
+@using SmartSchoolAI.Services
+@{
+    ViewData["Title"] = "Users";
+    string RoleTone(string r) => r switch { "Admin" => "danger", "Teacher" => "primary", _ => "info" };
+}
+@section Styles { <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" /> }
+
+<div class="admin-head">
+  <div>
+    <h4 class="fw-bold"><a href="/Admin" class="text-muted fw-light">Administration /</a> Users</h4>
+    <div class="text-muted admin-scope">
+      @string.Join(" · ", Model.RoleCounts.OrderBy(k => k.Key).Select(k => $"{k.Value} {k.Key.ToLower()}{(k.Value == 1 ? "" : "s")}"))
+    </div>
+  </div>
+</div>
+
+@if (Model.ActiveInLabel is not null)
+{
+  <div class="alert alert-info py-2 small d-flex justify-content-between align-items-center" id="activeFilter">
+    <span><i class="bx bx-filter-alt me-1"></i>@Model.ActiveInLabel</span>
+    <a href="/Admin/Users?role=Student@(Model.ClassId is { } c0 ? $"&classId={c0}" : "")">Show all students</a>
+  </div>
+}
+
+<form method="get" class="card card-body mb-3" id="userFilters">
+  <div class="row g-2 align-items-end">
+    <div class="col-12 col-md-4"><label class="form-label small" for="q">Search name or email</label>
+      <input type="search" class="form-control form-control-sm" id="q" name="q" value="@Model.Q" placeholder="e.g. Amira or @@school.uz" /></div>
+    <div class="col-6 col-md-2"><label class="form-label small" for="role">Role</label>
+      <select class="form-select form-select-sm" id="role" name="role">
+        <option value="">All roles</option>
+        @foreach (var r in new[] { "Student", "Teacher", "Admin" }) { <option value="@r" selected="@(r == Model.Role)">@r</option> }
+      </select></div>
+    <div class="col-6 col-md-2"><label class="form-label small" for="status">Status</label>
+      <select class="form-select form-select-sm" id="status" name="status">
+        <option value="">Any</option>
+        <option value="active" selected="@(Model.Status == "active")">Active</option>
+        <option value="inactive" selected="@(Model.Status == "inactive")">Deactivated</option>
+        <option value="must-change" selected="@(Model.Status == "must-change")">Must change password</option>
+      </select></div>
+    <div class="col-12 col-md-2"><label class="form-label small" for="classId">Class</label>
+      <select class="form-select form-select-sm" id="classId" name="classId">
+        <option value="">All classes</option>
+        @foreach (var c in Model.Classes) { <option value="@c.Id" selected="@(c.Id == Model.ClassId)">@c.Name</option> }
+      </select></div>
+    <div class="col-12 col-md-2 d-flex gap-2">
+      @if (Model.ActiveIn is not null) { <input type="hidden" name="activeIn" value="@Model.ActiveIn" /> }
+      <button class="btn btn-sm btn-primary flex-fill" type="submit">Search</button>
+      <a class="btn btn-sm btn-outline-secondary" href="/Admin/Users">Clear</a>
+    </div>
+  </div>
+</form>
+
+<div class="card">
+  @if (Model.Rows.Count == 0)
+  {
+    <div class="admin-empty" data-empty><i class="bx bx-user-x"></i>No users match these filters.</div>
+  }
+  else
+  {
+    <div class="table-responsive">
+      <table class="table admin-table mb-0" id="userTable">
+        <thead><tr><th>Name</th><th>Role</th><th>Classes</th><th>Last sign-in</th><th>Status</th></tr></thead>
+        <tbody>
+          @foreach (var u in Model.Rows)
+          {
+            <tr data-user="@u.Id" data-email="@u.Email">
+              <td><a href="/Admin/Account/@u.Id" class="fw-semibold">@u.Name</a><div class="small text-muted">@u.Email</div></td>
+              <td><span class="badge bg-label-@RoleTone(u.Role)">@u.Role</span></td>
+              <td class="small">
+                @if (u.Classes.Count == 0) { <span class="text-muted">—</span> }
+                else { @string.Join(", ", u.Classes.Take(3))@(u.Classes.Count > 3 ? $" +{u.Classes.Count - 3}" : "") }
+              </td>
+              <td class="small text-nowrap-sm">@SchoolTime.Show(u.LastLoginAt, "dd MMM yyyy, HH:mm", "Never")</td>
+              <td>
+                @if (u.IsActive) { <span class="badge bg-label-success">Active</span> } else { <span class="badge bg-label-secondary">Deactivated</span> }
+                @if (u.MustChangePassword) { <span class="badge bg-label-warning ms-1">Must change password</span> }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <partial name="_Pager" model="Model.Page" />
+  }
+</div>

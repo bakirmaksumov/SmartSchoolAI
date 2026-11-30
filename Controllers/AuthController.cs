@@ -29,13 +29,28 @@ public class AuthController : Controller
     // ── LOGIN ──────────────────────────────────────────────────────────────────
 
     [HttpGet]
-    public IActionResult Login()
+    public IActionResult Login(string? returnUrl = null)
     {
         if (User.Identity?.IsAuthenticated == true)
             return RedirectToAction("Index", "Home");
 
         ViewBag.ReCaptchaSiteKey = _reCaptchaService.SiteKey;
+        ViewBag.ReturnUrl = SafeReturnUrl(returnUrl);
         return View();
+    }
+
+    /// <summary>
+    /// The page to open after signing in, when the sign-in page was reached from one: only an address on this site
+    /// ("/Admin/Users", never "//other.site" or "https://…"), and never the sign-in or sign-out pages themselves.
+    /// </summary>
+    public static string? SafeReturnUrl(string? returnUrl)
+    {
+        if (string.IsNullOrWhiteSpace(returnUrl) || returnUrl.Length > 1000) return null;
+        if (!returnUrl.StartsWith('/') || returnUrl.StartsWith("//") || returnUrl.StartsWith("/\\")) return null;
+        if (returnUrl.Contains('\\') || returnUrl.Any(char.IsControl)) return null;
+        var path = returnUrl.Split('?', '#')[0];
+        if (path == "/" || path.StartsWith("/Auth/", StringComparison.OrdinalIgnoreCase)) return null;
+        return returnUrl;
     }
 
     // Neither role has a self-service reset flow — a student's teacher can
@@ -50,9 +65,11 @@ public class AuthController : Controller
     [ValidateAntiForgeryToken]
     [EnableRateLimiting("login")]
     public async Task<IActionResult> Login(
-        string email, string password, bool rememberMe, [Bind(Prefix = "g-recaptcha-response")] string? reCaptchaToken)
+        string email, string password, bool rememberMe, [Bind(Prefix = "g-recaptcha-response")] string? reCaptchaToken,
+        string? returnUrl = null)
     {
         ViewBag.ReCaptchaSiteKey = _reCaptchaService.SiteKey;
+        ViewBag.ReturnUrl = SafeReturnUrl(returnUrl);
 
         if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
         {
@@ -103,8 +120,13 @@ public class AuthController : Controller
 
         ActivityLog.Record(_env, "Login", user.Role.Name, user.Id);
 
+        // A new password comes first, whatever page was asked for.
         if (user.MustChangePassword)
             return RedirectToAction(nameof(ChangePassword));
+
+        // Back to the page that sent the user here — when it is a page of this site.
+        if (SafeReturnUrl(returnUrl) is { } back)
+            return LocalRedirect(back);
 
         if (user.Role.Name == Role.Student)
             return RedirectToAction("Index", "Student");

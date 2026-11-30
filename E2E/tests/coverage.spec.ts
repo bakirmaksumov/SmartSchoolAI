@@ -258,17 +258,18 @@ test("admin can search teachers and the reset-password server check rejects shor
   try {
     await signInAs(admin, "admin");
 
-    await admin.goto("/Admin");
-    await admin.locator('input[name="search"]').fill(accounts.teacher.name);
-    await admin.locator('form[method="get"] button[type="submit"]').click();
+    await admin.goto("/Admin/Users");
+    await admin.locator("#q").fill(accounts.teacher.name);
+    await admin.locator('#userFilters button[type="submit"]').click();
     await expect(admin.locator("tr", { hasText: accounts.teacher.email })).toBeVisible();
 
-    await admin.locator('input[name="search"]').fill("zzz-nobody-matches-this");
-    await admin.locator('form[method="get"] button[type="submit"]').click();
-    await expect(admin.getByText("No teachers found.")).toBeVisible();
+    await admin.locator("#q").fill("zzz-nobody-matches-this");
+    await admin.locator('#userFilters button[type="submit"]').click();
+    await expect(admin.getByText("No users match these filters.")).toBeVisible();
 
-    await admin.goto(`/Admin?search=${encodeURIComponent(accounts.teacher.email)}`);
-    await admin.locator("tr", { hasText: accounts.teacher.email }).getByRole("button", { name: /Reset password/ }).click();
+    await admin.goto(`/Admin/Users?q=${encodeURIComponent(accounts.teacher.email)}`);
+    await admin.locator("tr", { hasText: accounts.teacher.email }).getByRole("link").first().click();
+    await admin.locator("#resetPasswordButton").click();
     await admin.locator("#resetPasswordInput").evaluate((el: HTMLInputElement) => {
       el.removeAttribute("minlength");
       el.value = "short";
@@ -303,8 +304,9 @@ test("admin reset reveals the new password once", async ({ browser }) => {
     await teacherPage.locator('button[type="submit"]').click();
 
     await signInAs(admin, "admin");
-    await admin.goto(`/Admin?search=${encodeURIComponent(email)}`);
-    await admin.locator("tr", { hasText: email }).getByRole("button", { name: /Reset password/ }).click();
+    await admin.goto(`/Admin/Users?q=${encodeURIComponent(email)}`);
+    await admin.locator("tr", { hasText: email }).getByRole("link").first().click();
+    await admin.locator("#resetPasswordButton").click();
     await admin.locator("#resetPasswordInput").fill(newPassword);
     await admin.locator("#resetPasswordModal").getByRole("button", { name: /Reset password/ }).click();
     await expect(admin.locator("body")).toContainText(newPassword);

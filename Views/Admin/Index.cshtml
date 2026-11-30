@@ -1,120 +1,222 @@
-@model List<SmartSchoolAI.Models.User>
+@model SmartSchoolAI.Services.AdminInsights.Overview
+@using SmartSchoolAI.Services
 @{
-    ViewData["Title"] = "Admin Panel";
-    var search = ViewBag.Search as string;
+    ViewData["Title"] = "Admin Overview";
+    var s = Model.Scope;
+    string Icon(string key) => key switch { "students" => "bx-group", "active" => "bx-check-circle", "submissions" => "bx-file", _ => "bx-error" };
+    string Tone(string key) => key switch { "students" => "primary", "active" => "success", "submissions" => "info", _ => "warning" };
+    string Q(params (string K, string? V)[] p)
+    {
+        var parts = new List<string> { $"period={s.Period}" };
+        if (s.ClassId is { } c) parts.Add($"classId={c}");
+        parts.AddRange(p.Where(x => !string.IsNullOrEmpty(x.V)).Select(x => $"{x.K}={Uri.EscapeDataString(x.V!)}"));
+        return string.Join("&", parts);
+    }
+    var total = Model.Days.Sum(d => d.Count);
 }
+@section Styles { <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" /> }
 
-<div class="row mb-4">
-  <div class="col">
-    <h4 class="fw-bold py-3 mb-0">
-      <span class="text-muted fw-light">SmartSchool AI /</span> Admin Panel
-    </h4>
-    <p class="text-muted mb-0">Reset a teacher's password when they're locked out and have no self-service recovery.</p>
+<div class="admin-head">
+  <div>
+    <h4 class="fw-bold">Administration</h4>
+    <div class="text-muted admin-scope" id="adminScope">School data · @s.Describe</div>
   </div>
+  <form method="get" action="/Admin" class="admin-filters" id="overviewFilters">
+    <label class="small text-muted" for="period">Period</label>
+    <select class="form-select form-select-sm" id="period" name="period" onchange="this.form.submit()">
+      @foreach (var p in AdminInsights.Periods)
+      {
+        <option value="@p.Key" selected="@(p.Key == s.Period)">@p.Label</option>
+      }
+    </select>
+    <label class="small text-muted" for="classId">Class</label>
+    <select class="form-select form-select-sm" id="classId" name="classId" onchange="this.form.submit()">
+      <option value="">All classes</option>
+      @foreach (var c in Model.Classes)
+      {
+        <option value="@c.Id" selected="@(c.Id == s.ClassId)">@c.Name@(c.IsArchived ? " (archived)" : "")</option>
+      }
+    </select>
+    <noscript><button class="btn btn-sm btn-primary">Apply</button></noscript>
+  </form>
 </div>
 
-<div class="card mb-4">
-  <div class="card-body">
-    <form method="get" class="row g-2 align-items-end">
-      <div class="col-md-5">
-        <label class="form-label small text-muted mb-1">Search</label>
-        <div class="input-group">
-          <span class="input-group-text"><i class="bx bx-search"></i></span>
-          <input type="text" class="form-control" name="search" value="@search"
-                 placeholder="Name or email…" />
+<div class="row g-3 mb-4" id="adminMetrics">
+  @foreach (var m in Model.Metrics)
+  {
+    <div class="col-sm-6 col-xl-3">
+      <a class="card admin-metric" href="@m.Url" data-metric="@m.Key" aria-describedby="def-@m.Key">
+        <div class="card-body">
+          <div class="d-flex align-items-center gap-3 mb-2">
+            <span class="avatar flex-shrink-0"><span class="avatar-initial rounded bg-label-@Tone(m.Key)"><i class="bx @Icon(m.Key)"></i></span></span>
+            <span class="fw-semibold">@m.Label</span>
+          </div>
+          <div class="admin-metric-value" data-metric-value>@m.Value</div>
+          <div class="admin-metric-def text-muted mt-2" id="def-@m.Key">@m.Definition</div>
         </div>
-      </div>
-      <div class="col-md-2">
-        <button type="submit" class="btn btn-outline-primary w-100">Search</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<div class="card">
-  <div class="card-header">
-    <h5 class="mb-0"><i class="bx bx-chalkboard me-2"></i>Teachers (@Model.Count)</h5>
-  </div>
-  <div class="card-body p-0">
-    @if (!Model.Any())
-    {
-      <p class="text-muted text-center py-4 mb-0">No teachers found.</p>
-    }
-    else
-    {
-      <div class="table-responsive">
-        <table class="table table-hover mb-0">
-          <thead class="table-light">
-            <tr>
-              <th>Teacher</th>
-              <th>Email</th>
-              <th>School</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            @foreach (var t in Model)
-            {
-              <tr>
-                <td>
-                  <div class="d-flex align-items-center">
-                    <div class="avatar avatar-sm me-2">
-                      <span class="avatar-initial rounded-circle bg-label-primary">@t.FullName.Substring(0, 1)</span>
-                    </div>
-                    <strong>@t.FullName</strong>
-                  </div>
-                </td>
-                <td class="text-muted small">@t.Email</td>
-                <td class="text-muted small">@(t.School ?? "—")</td>
-                <td>
-                  <button type="button" class="btn btn-sm btn-outline-warning"
-                          onclick="openResetPassword('@t.Id', '@t.FullName')">
-                    <i class="bx bx-lock-open-alt me-1"></i>Reset password
-                  </button>
-                </td>
-              </tr>
-            }
-          </tbody>
-        </table>
-      </div>
-    }
-  </div>
-</div>
-
-<!-- ══ RESET PASSWORD MODAL ═══════════════════════════════════════════ -->
-<div class="modal fade" id="resetPasswordModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
-    <form method="post" asp-controller="Admin" asp-action="ResetTeacherPassword" class="modal-content">
-      @Html.AntiForgeryToken()
-      <input type="hidden" name="teacherId" id="resetTeacherId" />
-
-      <div class="modal-header">
-        <h5 class="modal-title mb-0"><i class="bx bx-lock-open-alt me-2"></i>Reset password</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-      </div>
-      <div class="modal-body">
-        <p class="mb-3">
-          Set a new password for <strong id="resetTeacherName"></strong>.
-          Their old password stops working straight away, so pass them the new one.
-        </p>
-        <label class="form-label">New password <span class="text-danger">*</span></label>
-        <input type="text" class="form-control" name="newPassword" id="resetPasswordInput"
-               minlength="8" required />
-        <div class="form-text">At least 8 characters. Shown as plain text so you can pass it on.</div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
-        <button type="submit" class="btn btn-warning"><i class="bx bx-reset me-1"></i>Reset password</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<script>
-  function openResetPassword(teacherId, name) {
-    document.getElementById('resetTeacherId').value   = teacherId;
-    document.getElementById('resetTeacherName').textContent = name;
-    document.getElementById('resetPasswordInput').value = '';
-    new bootstrap.Modal(document.getElementById('resetPasswordModal')).show();
+      </a>
+    </div>
   }
-</script>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-lg-7">
+    <div class="card h-100" id="submissionsByDay">
+      <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <h5 class="mb-0">Submissions by day</h5>
+        <span class="text-muted small">@total in the period · @SchoolTime.Label</span>
+      </div>
+      <div class="card-body">
+        @if (!Model.AnySubmissionsEver)
+        {
+          <div class="admin-empty" data-chart-state="no-data">
+            <i class="bx bx-data"></i>
+            No work has been handed in @(s.ClassId is null ? "in the school" : "in this class") yet, so there is nothing to chart.
+          </div>
+        }
+        else
+        {
+          @if (total == 0)
+          {
+            <div class="alert alert-secondary py-2 small mb-3" data-chart-state="zero">
+              No submissions in this period. Earlier work exists — choose a longer period to see it.
+            </div>
+          }
+          <div id="dayChart" class="admin-chart" role="img" aria-label="Submissions per day; the table below lists the same numbers"></div>
+          <details class="mt-2">
+            <summary class="small text-muted">Show as a table</summary>
+            <div class="table-responsive mt-2">
+              <table class="table table-sm admin-table mb-0" id="dayTable">
+                <thead><tr><th>Day</th><th class="text-end">Submissions</th></tr></thead>
+                <tbody>
+                  @foreach (var d in Model.Days)
+                  {
+                    <tr data-day="@d.Day.ToString("yyyy-MM-dd")"><td>@d.Day.ToString("ddd dd MMM")</td><td class="text-end"><a href="@d.Url">@d.Count</a></td></tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </details>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card h-100" id="needsAttention">
+      <div class="card-header"><h5 class="mb-0">Needs attention</h5></div>
+      <div class="card-body">
+        <a class="admin-attention-item" href="/Admin/Submissions?@Q(("state", "review"), ("period", "all"))" data-attention="review">
+          <i class="bx bx-file text-warning" aria-hidden="true"></i>
+          <span class="flex-grow-1"><span class="fw-semibold d-block">@Model.ReviewTotal submission@(Model.ReviewTotal == 1 ? "" : "s") awaiting review</span>
+            <span class="small text-muted">The teachers' review queue, now.</span></span>
+          <i class="bx bx-chevron-right" aria-hidden="true"></i>
+        </a>
+        @if (Model.ReviewByTeacher.Count > 0)
+        {
+          <ul class="list-unstyled small mb-3 ms-2" id="reviewByTeacher">
+            @foreach (var t in Model.ReviewByTeacher.Take(5))
+            {
+              <li class="d-flex justify-content-between gap-2 py-1 border-bottom" data-teacher="@t.TeacherId">
+                <span>Responsible: <a href="/Admin/Account/@t.TeacherId">@t.Name</a></span>
+                <a href="/Admin/Submissions?@Q(("state", "review"), ("period", "all"), ("teacherId", t.TeacherId.ToString()))">@t.Count waiting</a>
+              </li>
+            }
+          </ul>
+        }
+        @if (Model.MarkingFailed > 0)
+        {
+          <a class="admin-attention-item" href="/Admin/Submissions?@Q(("state", "failed"), ("period", "all"))" data-attention="failed">
+            <i class="bx bx-error-circle text-danger" aria-hidden="true"></i>
+            <span class="flex-grow-1"><span class="fw-semibold d-block">@Model.MarkingFailed submission@(Model.MarkingFailed == 1 ? "" : "s") where AI marking did not finish</span>
+              <span class="small text-muted">Saved; the teacher marks them or the AI retries.</span></span>
+            <i class="bx bx-chevron-right" aria-hidden="true"></i>
+          </a>
+        }
+        @if (Model.MarkingRunning > 0)
+        {
+          <a class="admin-attention-item" href="/Admin/Submissions?@Q(("state", "marking"), ("period", "all"))" data-attention="marking">
+            <i class="bx bx-loader-circle text-info" aria-hidden="true"></i>
+            <span class="flex-grow-1"><span class="fw-semibold d-block">@Model.MarkingRunning being marked by AI now</span></span>
+            <i class="bx bx-chevron-right" aria-hidden="true"></i>
+          </a>
+        }
+        @if (Model.FailedImports > 0)
+        {
+          <a class="admin-attention-item" href="/Admin/System#imports" data-attention="imports">
+            <i class="bx bx-upload text-danger" aria-hidden="true"></i>
+            <span class="flex-grow-1"><span class="fw-semibold d-block">@Model.FailedImports failed import@(Model.FailedImports == 1 ? "" : "s")</span>
+              <span class="small text-muted">Cambridge paper imports that stopped with an error.</span></span>
+            <i class="bx bx-chevron-right" aria-hidden="true"></i>
+          </a>
+        }
+        @if (Model.AiFailures > 0)
+        {
+          <a class="admin-attention-item" href="/Admin/System?period=@s.Period#ai" data-attention="ai">
+            <i class="bx bx-bot text-danger" aria-hidden="true"></i>
+            <span class="flex-grow-1"><span class="fw-semibold d-block">@Model.AiFailures failed AI call@(Model.AiFailures == 1 ? "" : "s") in the period</span></span>
+            <i class="bx bx-chevron-right" aria-hidden="true"></i>
+          </a>
+        }
+        @if (Model.ReviewTotal == 0 && Model.MarkingFailed == 0 && Model.FailedImports == 0 && Model.AiFailures == 0)
+        {
+          <p class="text-muted small mb-0" data-attention="none"><i class="bx bx-check me-1"></i>Nothing else needs attention.</p>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card mb-4" id="recentActivity">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h5 class="mb-0">Recent student activity</h5>
+    <a href="/Admin/Activity@(s.ClassId is { } cid ? $"?classId={cid}" : "")" class="small fw-semibold">View activity <i class="bx bx-chevron-right"></i></a>
+  </div>
+  @if (Model.Recent.Count == 0)
+  {
+    <div class="admin-empty" data-recent-state="empty"><i class="bx bx-time"></i>No student activity has been recorded yet.</div>
+  }
+  else
+  {
+    <div class="table-responsive">
+      <table class="table admin-table mb-0">
+        <thead><tr><th>Time</th><th>Student</th><th>Event</th><th>Context</th></tr></thead>
+        <tbody>
+          @foreach (var r in Model.Recent)
+          {
+            <tr data-recent-row>
+              <td class="text-nowrap-sm">@SchoolTime.Show(r.At, "dd MMM, HH:mm")</td>
+              <td><a href="/Admin/Account/@r.StudentId">@r.StudentName</a></td>
+              <td><span class="badge bg-label-@r.Tone"><i class="bx @r.Icon me-1"></i>@r.Action</span>
+                <span class="small text-muted ms-1">@r.Outcome · @(r.Source == AdminInsights.Sources.Browser ? "seen in the page" : "server")</span></td>
+              <td class="small">@r.ClassName · @r.AssignmentTitle@(r.Question is { } q ? $" · Q{q + 1}" : "")</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
+
+@section Scripts {
+  <script src="~/sneat/vendor/libs/apex-charts/apexcharts.js"></script>
+  <script>
+    (function () {
+      const el = document.getElementById("dayChart");
+      if (!el || !window.ApexCharts) return;
+      const days = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Days.Select(d => new { label = d.Day.ToString("ddd dd MMM"), count = d.Count, url = d.Url })));
+      const style = getComputedStyle(document.documentElement);
+      const color = (style.getPropertyValue("--bs-primary") || "#696cff").trim();
+      new ApexCharts(el, {
+        chart: { type: "bar", height: 260, toolbar: { show: false }, fontFamily: "inherit",
+                 events: { dataPointSelection: (e, ctx, cfg) => { const d = days[cfg.dataPointIndex]; if (d) location.href = d.url; } } },
+        series: [{ name: "Submissions", data: days.map(d => d.count) }],
+        xaxis: { categories: days.map(d => d.label), labels: { rotate: -45, hideOverlappingLabels: true } },
+        yaxis: { min: 0, forceNiceScale: true, labels: { formatter: v => Math.round(v) } },
+        colors: [color], plotOptions: { bar: { borderRadius: 4, columnWidth: days.length > 31 ? "90%" : "55%" } },
+        dataLabels: { enabled: false }, grid: { strokeDashArray: 4 },
+        tooltip: { y: { formatter: v => `${v} submission${v === 1 ? "" : "s"} — click to open the list` } }
+      }).render();
+    })();
+  </script>
+}

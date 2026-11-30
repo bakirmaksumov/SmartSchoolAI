@@ -23,10 +23,14 @@ public class HomeController : Controller
     private Guid CurrentUserId =>
         Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
-    public async Task<IActionResult> Index()
+    // An administrator's home is the school-wide Admin Overview; "?view=teaching" opens this teacher dashboard for the
+    // administrator's own classes (when they also teach).
+    public async Task<IActionResult> Index(string? view = null)
     {
         if (User.IsInRole("Student"))
             return RedirectToAction("Index", "Student");
+        if (User.IsInRole(Role.Admin) && view != "teaching")
+            return RedirectToAction("Index", "Admin");
 
         var teacherId = CurrentUserId;
 

@@ -1,0 +1,39 @@
+/* The administrator's workspace (Views/Admin). Built on the Sneat theme of the rest of SmartSchoolAI. */
+
+.admin-head { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-bottom: 1.25rem; }
+.admin-head h4 { margin: 0; }
+.admin-head .admin-filters { margin-left: auto; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.admin-head .admin-filters .form-select { width: auto; min-width: 9.5rem; }
+.admin-scope { font-size: .8125rem; }
+
+/* Metric cards: the whole card opens the list it counts */
+.admin-metric { display: block; height: 100%; color: inherit; transition: box-shadow .15s, transform .15s; }
+.admin-metric:hover, .admin-metric:focus-visible { box-shadow: 0 .25rem 1rem rgba(67, 89, 113, .2); transform: translateY(-1px); color: inherit; }
+.admin-metric .admin-metric-value { font-size: 2rem; font-weight: 700; line-height: 1.1; }
+.admin-metric .admin-metric-def { font-size: .75rem; line-height: 1.35; }
+
+.admin-chart { min-height: 260px; }
+.admin-empty { padding: 2rem 1rem; text-align: center; color: var(--bs-secondary-color, #8592a3); }
+.admin-empty i { font-size: 2rem; display: block; margin-bottom: .5rem; }
+
+.admin-attention-item { display: flex; align-items: center; gap: .75rem; padding: .75rem; border-radius: .5rem;
+  background: var(--bs-tertiary-bg, #f5f5f9); color: inherit; margin-bottom: .5rem; }
+.admin-attention-item:hover { background: rgba(105, 108, 255, .08); color: inherit; }
+.admin-attention-item .bx { font-size: 1.5rem; }
+
+.admin-table td, .admin-table th { vertical-align: middle; }
+.admin-table .text-nowrap-sm { white-space: nowrap; }
+.admin-source { font-size: .75rem; }
+.admin-pill { font-size: .75rem; }
+.admin-def { font-size: .8125rem; }
+
+.admin-tabs .nav-link { white-space: nowrap; }
+
+@media (max-width: 575.98px) {
+  .admin-head .admin-filters { margin-left: 0; width: 100%; }
+  .admin-head .admin-filters .form-select, .admin-head .admin-filters .form-control { flex: 1 1 8rem; min-width: 0; }
+  .admin-metric .admin-metric-value { font-size: 1.5rem; }
+}
+
+/* The activity list stays one line per action: long assignment and class names are cut, with the full name on hover */
+.admin-context { max-width: 16rem; }

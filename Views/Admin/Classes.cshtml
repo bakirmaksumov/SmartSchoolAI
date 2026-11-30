@@ -1,0 +1,53 @@
+@model SmartSchoolAI.ViewModels.AdminClassesViewModel
+@{
+    ViewData["Title"] = "Classes";
+}
+@section Styles { <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" /> }
+
+<div class="admin-head">
+  <div>
+    <h4 class="fw-bold"><a href="/Admin" class="text-muted fw-light">Administration /</a> Classes</h4>
+    <div class="text-muted admin-scope">@Model.Page.Total class@(Model.Page.Total == 1 ? "" : "es") · view only</div>
+  </div>
+  <form method="get" class="admin-filters" id="classFilters">
+    <input type="search" class="form-control form-control-sm" name="q" value="@Model.Q" placeholder="Class, subject or teacher" aria-label="Search classes" />
+    <select class="form-select form-select-sm" name="status" aria-label="Class status">
+      <option value="active" selected="@(Model.Status == "active")">Active</option>
+      <option value="archived" selected="@(Model.Status == "archived")">Archived</option>
+      <option value="all" selected="@(Model.Status == "all")">All</option>
+    </select>
+    <button class="btn btn-sm btn-primary" type="submit">Search</button>
+  </form>
+</div>
+
+<div class="card">
+  @if (Model.Rows.Count == 0)
+  {
+    <div class="admin-empty" data-empty><i class="bx bx-group"></i>No classes match.</div>
+  }
+  else
+  {
+    <div class="table-responsive">
+      <table class="table admin-table mb-0" id="classTable">
+        <thead><tr><th>Class</th><th>Responsible teachers</th><th class="text-end">Students</th><th class="text-end">Assignments</th><th class="text-end">Submissions (30 days)</th><th class="text-end">Awaiting review</th><th></th></tr></thead>
+        <tbody>
+          @foreach (var c in Model.Rows)
+          {
+            <tr data-class="@c.Id">
+              <td><span class="fw-semibold">@c.Name</span>@if (c.Archived) { <span class="badge bg-label-secondary ms-1">Archived</span> }
+                <div class="small text-muted">@c.Subject@(string.IsNullOrEmpty(c.AcademicYear) ? "" : $" · {c.AcademicYear}")</div></td>
+              <td class="small"><a href="/Admin/Account/@c.TeacherId">@c.Teacher</a> <span class="text-muted">(owner)</span>
+                @foreach (var co in c.CoTeachers) { <div><a href="/Admin/Account/@co.Id">@co.Name</a> <span class="text-muted">(co-teacher)</span></div> }</td>
+              <td class="text-end"><a href="/Admin/Users?role=Student&classId=@c.Id">@c.Students</a></td>
+              <td class="text-end">@c.Assignments</td>
+              <td class="text-end"><a href="/Admin/Submissions?classId=@c.Id&period=30d">@c.Submissions30d</a></td>
+              <td class="text-end">@if (c.AwaitingReview > 0) { <a href="/Admin/Submissions?classId=@c.Id&state=review" class="text-warning fw-semibold">@c.AwaitingReview</a> } else { <span>0</span> }</td>
+              <td class="text-end text-nowrap-sm"><a class="btn btn-sm btn-outline-primary" href="/Admin/Activity?classId=@c.Id">Activity</a></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <partial name="_Pager" model="Model.Page" />
+  }
+</div>

@@ -1,0 +1,162 @@
+@model SmartSchoolAI.ViewModels.AdminSystemViewModel
+@using SmartSchoolAI.Services
+@{
+    ViewData["Title"] = "System";
+    var s = Model.Scope;
+}
+@section Styles { <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" /> }
+
+<div class="admin-head">
+  <div>
+    <h4 class="fw-bold"><a href="/Admin" class="text-muted fw-light">Administration /</a> System</h4>
+    <div class="text-muted admin-scope">AI and imports: @s.Describe</div>
+  </div>
+  <form method="get" class="admin-filters">
+    <select class="form-select form-select-sm" name="period" aria-label="Period" onchange="this.form.submit()">
+      @foreach (var p in AdminInsights.Periods) { <option value="@p.Key" selected="@(p.Key == s.Period)">@p.Label</option> }
+    </select>
+  </form>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-6 col-xl-4">
+    <div class="card h-100" id="readiness"><div class="card-body">
+      <h6 class="text-muted text-uppercase small">Application</h6>
+      <div class="d-flex align-items-center gap-2 mb-2">
+        @if (Model.DatabaseReady) { <span class="badge bg-success" data-ready="yes">Ready</span><span>Serving, database reachable</span> }
+        else { <span class="badge bg-danger" data-ready="no">Not ready</span><span>Database unavailable</span> }
+      </div>
+      <dl class="row small mb-0">
+        <dt class="col-6">Health check</dt><dd class="col-6"><a href="/health/ready" target="_blank" rel="noopener">/health/ready</a></dd>
+        <dt class="col-6">Pending migrations</dt><dd class="col-6">@Model.PendingMigrations</dd>
+        <dt class="col-6">Last migration</dt><dd class="col-6 text-break">@(Model.LastMigration ?? "—")</dd>
+        <dt class="col-6">Version</dt><dd class="col-6">@Model.AppVersion</dd>
+        <dt class="col-6">Build</dt><dd class="col-6">@SchoolTime.Show(Model.BuiltAt, "dd MMM yyyy, HH:mm")</dd>
+        <dt class="col-6">School clock</dt><dd class="col-6">@Model.TimeZone</dd>
+      </dl>
+    </div></div>
+  </div>
+  <div class="col-md-6 col-xl-4">
+    <div class="card h-100" id="submissionHealth"><div class="card-body">
+      <h6 class="text-muted text-uppercase small">Submissions</h6>
+      <p class="mb-1"><span class="fw-bold" data-count="marking">@Model.MarkingRunning</span> being marked by AI now</p>
+      <p class="mb-2"><a href="/Admin/Submissions?state=failed"><span class="fw-bold" data-count="failed">@Model.MarkingFailedTotal</span> saved where AI marking did not finish</a></p>
+      <p class="small text-muted mb-0">The hand-in is saved first, the marks after; a submission whose marking stopped stays saved and is retried after a restart or marked by the teacher.</p>
+    </div></div>
+  </div>
+  <div class="col-md-12 col-xl-4">
+    <div class="card h-100" id="aiSummary"><div class="card-body">
+      <h6 class="text-muted text-uppercase small">AI (@s.PeriodLabel.ToLower())</h6>
+      <p class="mb-1"><span class="fw-bold" data-count="ai-calls">@Model.AiCalls</span> calls · <span class="fw-bold @(Model.AiFailed > 0 ? "text-danger" : "")" data-count="ai-failed">@Model.AiFailed</span> failed</p>
+      <p class="mb-2">Cost: $@Model.AiCost.ToString("0.####", System.Globalization.CultureInfo.InvariantCulture)</p>
+      <p class="mb-0 small"><a href="/Syllabus">Syllabus Library</a>: @Model.SyllabusPublished published of @Model.SyllabusVersions edition@(Model.SyllabusVersions == 1 ? "" : "s")</p>
+    </div></div>
+  </div>
+</div>
+
+<div class="card mb-3" id="submissionErrors">
+  <div class="card-header"><h6 class="mb-0">Submission errors</h6></div>
+  <div class="card-body">
+    @if (Model.MarkingFailed.Count == 0 && Model.LoggedFailures.Count == 0)
+    {
+      <p class="text-muted small mb-0" data-empty>No submission errors recorded.</p>
+    }
+    @if (Model.MarkingFailed.Count > 0)
+    {
+      <h6 class="small text-uppercase text-muted">Saved, AI marking did not finish</h6>
+      <div class="table-responsive mb-3">
+        <table class="table table-sm admin-table mb-0">
+          <thead><tr><th>Submitted</th><th>Student</th><th>Assignment</th><th>Reference (server log)</th></tr></thead>
+          <tbody>
+            @foreach (var r in Model.MarkingFailed)
+            {
+              <tr><td class="text-nowrap-sm">@SchoolTime.Show(r.SubmittedAt, "dd MMM, HH:mm")</td><td><a href="/Admin/Account/@r.StudentId?tab=work">@r.StudentName</a></td>
+                <td class="small">@r.AssignmentTitle · @r.ClassName</td><td><code>result=@r.ResultId</code></td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+    @if (Model.LoggedFailures.Count > 0)
+    {
+      <h6 class="small text-uppercase text-muted">From the activity log file (bounded, newest first)</h6>
+      <div class="table-responsive">
+        <table class="table table-sm admin-table mb-0" id="loggedFailures">
+          <thead><tr><th>Time</th><th>Event</th><th>Reference (server log)</th></tr></thead>
+          <tbody>
+            @foreach (var e in Model.LoggedFailures)
+            {
+              <tr><td class="text-nowrap-sm">@SchoolTime.Show(e.At, "dd MMM, HH:mm:ss")</td>
+                <td>@(e.Action switch { "SubmitFailed" => "Hand-in could not be saved", "SubmitRejected" => "Hand-in refused (not allowed)", "SubmitGradingFailed" => "Saved; AI marking failed", _ => e.Action })</td>
+                <td><code>@e.Detail</code></td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>
+
+<div class="card mb-3" id="ai">
+  <div class="card-header"><h6 class="mb-0">AI calls by stage</h6></div>
+  @if (Model.AiStages.Count == 0)
+  {
+    <div class="card-body text-muted small" data-empty>No AI calls in this period.</div>
+  }
+  else
+  {
+    <div class="table-responsive">
+      <table class="table table-sm admin-table mb-0">
+        <thead><tr><th>Stage</th><th class="text-end">Calls</th><th class="text-end">Failed</th><th class="text-end">Avg time</th><th class="text-end">Cost</th></tr></thead>
+        <tbody>
+          @foreach (var st in Model.AiStages)
+          {
+            <tr><td>@st.Stage</td><td class="text-end">@st.Calls</td><td class="text-end @(st.Failed > 0 ? "text-danger" : "")">@st.Failed</td>
+              <td class="text-end">@((st.AvgMs / 1000.0).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)) s</td>
+              <td class="text-end">$@st.Cost.ToString("0.####", System.Globalization.CultureInfo.InvariantCulture)</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    @if (Model.AiFailures.Count > 0)
+    {
+      <div class="card-body pt-3">
+        <h6 class="small text-uppercase text-muted">Latest failures</h6>
+        <ul class="list-unstyled small mb-0">
+          @foreach (var f in Model.AiFailures)
+          {
+            <li class="py-1 border-bottom">@SchoolTime.Show(f.At, "dd MMM, HH:mm") · @f.Stage · @f.Failure · <span class="text-muted">@f.Model</span> · reference <code>@f.Reference.ToString()[..8]</code>@(f.GenerationId is null ? "" : $" · provider id {f.GenerationId}")</li>
+          }
+        </ul>
+      </div>
+    }
+  }
+</div>
+
+<div class="card" id="imports">
+  <div class="card-header d-flex flex-wrap justify-content-between gap-2">
+    <h6 class="mb-0">Cambridge paper imports</h6>
+    <span class="small text-muted">@Model.ImportCounts.GetValueOrDefault("ok") finished or waiting · @Model.ImportCounts.GetValueOrDefault("running") running · <span data-count="imports-failed">@Model.ImportCounts.GetValueOrDefault("failed")</span> failed</span>
+  </div>
+  @if (Model.Imports.Count == 0)
+  {
+    <div class="card-body text-muted small" data-empty>No running or failed imports.</div>
+  }
+  else
+  {
+    <div class="table-responsive">
+      <table class="table table-sm admin-table mb-0">
+        <thead><tr><th>Paper</th><th>Teacher</th><th>Step</th><th>State</th><th>What happened</th><th>Reference</th></tr></thead>
+        <tbody>
+          @foreach (var i in Model.Imports)
+          {
+            <tr data-import="@i.Id"><td>@i.Label</td><td>@i.Owner</td><td>@i.Stage</td>
+              <td><span class="badge bg-label-@(i.State == "failed" ? "danger" : "info")">@(i.State == "failed" ? "Failed" : "Running")</span></td>
+              <td class="small">@(i.Error ?? "—")</td><td><code>import=@i.Id</code></td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  <div class="card-body small text-muted pt-2">The papers and their keys stay with the teacher who imported them; this page shows only their state.</div>
+</div>

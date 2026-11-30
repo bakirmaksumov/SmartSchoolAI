@@ -51,21 +51,22 @@ test("a new teacher registers, and the admin finds them and resets their passwor
 
   await signInAs(admin, "admin");
   await admin.goto("/Admin");
-  await expect(admin.getByRole("heading", { name: /Teachers \(\d+\)/ })).toBeVisible();
+  await expect(admin.getByRole("heading", { name: "Administration" })).toBeVisible();
 
-  // The search narrows the list to this one teacher.
-  await admin.goto(`/Admin?search=${encodeURIComponent(teacherEmail)}`);
-  await expect(admin.getByRole("heading", { name: "Teachers (1)" })).toBeVisible();
-  const row = admin.locator("tr", { hasText: teacherEmail });
+  // The search narrows the list to this one teacher; the reset is on the teacher's card.
+  await admin.goto(`/Admin/Users?role=Teacher&q=${encodeURIComponent(teacherEmail)}`);
+  const row = admin.locator("#userTable tbody tr", { hasText: teacherEmail });
   await expect(row).toHaveCount(1);
+  await expect(admin.locator("#userTable tbody tr")).toHaveCount(1);
 
-  await row.getByRole("button", { name: /Reset password/ }).click();
+  await row.getByRole("link").first().click();
+  await admin.locator("#resetPasswordButton").click();
   await admin.locator("#resetPasswordInput").fill("Reset-By-Admin-1");
   await admin.locator("#resetPasswordModal").getByRole("button", { name: /Reset password/ }).click();
 
   // The new password is shown once, to the admin only, and is gone on the next visit.
   await expect(admin.locator("body")).toContainText("Reset-By-Admin-1");
-  await admin.goto("/Admin");
+  await admin.reload();
   await expect(admin.locator("body")).not.toContainText("Reset-By-Admin-1");
 });
 

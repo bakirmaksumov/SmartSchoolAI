@@ -33,6 +33,10 @@
 
           <form method="post" asp-action="Login" asp-controller="Auth">
             @Html.AntiForgeryToken()
+            @if (ViewBag.ReturnUrl is string back)
+            {
+              <input type="hidden" name="returnUrl" value="@back" />
+            }
 
             <div class="mb-3">
               <label class="form-label" for="email">Email</label>

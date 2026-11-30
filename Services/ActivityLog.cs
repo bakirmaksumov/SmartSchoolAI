@@ -50,6 +50,38 @@ public static class ActivityLog
         }
     }
 
+    /// <summary>One line of the trail: time, action, the actor's role and id, and the ids it names.</summary>
+    public sealed record Entry(DateTime At, string Action, string ActorRole, string ActorId, string Detail);
+
+    /// <summary>
+    /// The newest lines whose action matches, from the live file and its one backup (both bounded in size). For the
+    /// administrator's System page: the lines hold ids only, never content.
+    /// </summary>
+    public static List<Entry> ReadRecent(IWebHostEnvironment env, Func<string, bool> actionMatches, int max)
+    {
+        var path = LogPath(env);
+        var entries = new List<Entry>();
+        foreach (var file in new[] { path + ".1", path })
+        {
+            try
+            {
+                if (!File.Exists(file)) continue;
+                string[] lines;
+                lock (Gate) lines = File.ReadAllLines(file);
+                foreach (var line in lines)
+                {
+                    var p = line.Split('\t');
+                    if (p.Length < 4 || !actionMatches(p[1])) continue;
+                    if (!DateTime.TryParse(p[0], System.Globalization.CultureInfo.InvariantCulture,
+                            System.Globalization.DateTimeStyles.AdjustToUniversal | System.Globalization.DateTimeStyles.AssumeUniversal, out var at)) continue;
+                    entries.Add(new Entry(at, p[1], p[2], p[3], p.Length > 4 ? p[4] : ""));
+                }
+            }
+            catch (IOException) { /* a busy file is skipped; the page still shows the rest */ }
+        }
+        return entries.OrderByDescending(e => e.At).Take(max).ToList();
+    }
+
     private static string LogPath(IWebHostEnvironment env) =>
         Path.Combine(env.ContentRootPath, "App_Data", "logs", FileName);
 
