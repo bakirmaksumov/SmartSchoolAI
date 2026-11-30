@@ -84,6 +84,20 @@ test("an admin lands on Admin Overview with the admin menu; a page asked for bef
   await expect(admin.getByRole("heading", { name: "Administration" })).toBeVisible();
   for (const item of ["Index", "Users", "Classes", "Activity", "Reports", "System", "Syllabus"])
     await expect(admin.locator(`[data-admin-menu="${item}"]`)).toBeVisible();
+  // Only pages an administrator may open: no teacher pages (they are the Teacher role's), and A* Math to preview.
+  const menu = admin.locator("#layout-menu");
+  for (const href of ["/Classes", "/Classes/Students", "/Assignments", "/ContentLibrary", "/Analytics"])
+    await expect(menu.locator(`a[href="${href}"]`)).toHaveCount(0);
+  await expect(menu.locator('[data-menu="amath"] a')).toHaveAttribute("href", "/AMath");
+  // Every item of the menu opens its own page, not the Overview again.
+  for (const [item, path] of [["Users", /\/Admin\/Users$/], ["Classes", /\/Admin\/Classes$/], ["Activity", /\/Admin\/Activity$/],
+                              ["Reports", /\/Admin\/Reports$/], ["System", /\/Admin\/System$/], ["Syllabus", /\/Syllabus$/]] as const) {
+    await admin.locator(`[data-admin-menu="${item}"] a`).click();
+    await expect(admin).toHaveURL(path);
+  }
+  await menu.locator('[data-menu="amath"] a').click();
+  await expect(admin).toHaveURL(/\/AMath$/);
+  await admin.goto("/");
   await expect(admin.locator("#adminMetrics [data-metric]")).toHaveCount(4);
   await expect(admin.locator("#adminScope")).toContainText("Tashkent time");
 });
