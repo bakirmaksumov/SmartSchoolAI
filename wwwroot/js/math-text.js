@@ -257,11 +257,23 @@
   // Maths the model forgot to delimit ("\left(x-2\right)^2+3" in a sentence).
   var BARE = /[^\s$]*\\[A-Za-z]+[^\s$]*/g;
   function convertBare(prose) {
-    return prose.replace(BARE, function (token) {
+    return caretPowers(prose.replace(BARE, function (token) {
       var tail = /[.,;:!?]+$/.exec(token);
       var core = tail ? token.slice(0, token.length - tail[0].length) : token;
       var r = convert(core);
       return r.ok ? r.text + (tail ? tail[0] : '') : token;
+    }));
+  }
+
+  // Powers typed on a keyboard, as students write their working ("2x^2+3", "(x+1)^2", "x^{10}", "e^(n+1)", "x^-1"):
+  // shown as superscripts. A power that has no superscript form ("x^(1/2)", "2^x") is left as typed.
+  var CARET = /\^\s*(\{[^{}\n]{1,20}\}|\([^()\n]{1,20}\)|[−-]?\d+(?:\.\d+)?)/g;
+  function caretPowers(text) {
+    if (text.indexOf('^') < 0) return text;
+    return text.replace(CARET, function (all, exp) {
+      var inner = exp[0] === '{' || exp[0] === '(' ? exp.slice(1, -1) : exp;   // the brackets only group the power
+      var mapped = mapAll(inner.replace(/\s+/g, ''), SUP);
+      return mapped === null ? all : mapped;
     });
   }
 
