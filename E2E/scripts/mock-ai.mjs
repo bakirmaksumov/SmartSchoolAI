@@ -33,6 +33,7 @@ const defaults = () => ({
   evalReply: null,    // { steps: [{ number, text?, status, explanation }], overall, expectedAnswer, summary }
   verifyReply: null,  // { overall, agrees, confidence, notes, steps?: [{ number, status, explanation }] }
   answerReply: null,  // { correct, feedback } — or an array, one entry per call (the last repeats)
+  answerDelayMs: 0, // hold a typed-answer check back, to see a hand-in that is saved while its marking runs
   answerStatus: null, // an HTTP error status for typed-answer grading (e.g. 500): the AI "fails"
   evalStatus: null,   // the same for marking steps / a photographed solution (e.g. 503)
   tutorStatus: null,  // the same for the AI tutor's streamed reply (e.g. 503)
@@ -138,6 +139,7 @@ async function chatCompletions(req, res) {
   }
 
   if (seen.kind === "answer") {
+    await sleep(script.answerDelayMs);
     if (script.answerStatus) return json(res, script.answerStatus, { error: { message: "mock AI failure" } });
     // "Item 2:" -> the question index the app is asking about.
     const index = Number(/Item (\d+):/.exec(seen.user)?.[1] ?? 0);

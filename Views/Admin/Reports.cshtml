@@ -1,0 +1,86 @@
+@model SmartSchoolAI.ViewModels.AdminReportsViewModel
+@using SmartSchoolAI.Services
+@{
+    ViewData["Title"] = "Reports";
+    var s = Model.Scope;
+    string Color(string st) => st switch
+    {
+        "open" => "#8592a3", "overdue" => "#ff3e1d", "marking" => "#03c3ec", "failed" => "#b51f0f", "review" => "#ffab00", "teacher" => "#71dd37", _ => "#2e9e3e"
+    };
+}
+@section Styles { <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" /> }
+
+<div class="admin-head">
+  <div>
+    <h4 class="fw-bold"><a href="/Admin" class="text-muted fw-light">Administration /</a> Reports</h4>
+    <div class="text-muted admin-scope">Work given in the period · @s.Describe</div>
+  </div>
+  <form method="get" class="admin-filters" id="reportFilters">
+    <select class="form-select form-select-sm" name="period" aria-label="Period" onchange="this.form.submit()">
+      @foreach (var p in AdminInsights.Periods) { <option value="@p.Key" selected="@(p.Key == s.Period)">@p.Label</option> }
+    </select>
+    <select class="form-select form-select-sm" name="classId" aria-label="Class" onchange="this.form.submit()">
+      <option value="">All classes</option>
+      @foreach (var c in Model.ClassOptions) { <option value="@c.Id" selected="@(c.Id == s.ClassId)">@c.Name</option> }
+    </select>
+    <noscript><button class="btn btn-sm btn-primary">Apply</button></noscript>
+  </form>
+</div>
+
+<div class="card mb-3" id="statusReport">
+  <div class="card-header d-flex flex-wrap justify-content-between gap-2">
+    <h5 class="mb-0">Where the work stands</h5>
+    <span class="small text-muted" data-given-total>@Model.Given piece@(Model.Given == 1 ? "" : "s") of work (student × assignment)</span>
+  </div>
+  <div class="card-body">
+    @if (Model.Given == 0)
+    {
+      <div class="admin-empty" data-empty><i class="bx bx-bar-chart-alt-2"></i>No work was given to students in this period.</div>
+    }
+    else
+    {
+      <div class="progress mb-3" style="height: 1.5rem" role="img" aria-label="Status of the work given, by share">
+        @foreach (var st in AdminInsights.PairStates.Order.Where(x => Model.Totals[x] > 0))
+        {
+          <div class="progress-bar" style="width: @((100.0 * Model.Totals[st] / Model.Given).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture))%; background: @Color(st)" title="@AdminInsights.PairStates.Label(st): @Model.Totals[st]"></div>
+        }
+      </div>
+      <div class="d-flex flex-wrap gap-3 small" id="statusLegend">
+        @foreach (var st in AdminInsights.PairStates.Order)
+        {
+          <span data-status="@st"><span class="d-inline-block rounded me-1" style="width: .75rem; height: .75rem; background: @Color(st)"></span>@AdminInsights.PairStates.Label(st): <strong data-status-count>@Model.Totals[st]</strong></span>
+        }
+      </div>
+    }
+  </div>
+</div>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table admin-table mb-0" id="classReport">
+      <thead>
+        <tr><th>Class</th><th class="text-end">Students</th><th class="text-end">Work given</th><th class="text-end">Submitted</th>
+          <th class="text-end">Awaiting review</th><th class="text-end">AI marking (running / not finished)</th><th class="text-end">Not submitted (open / overdue)</th></tr>
+      </thead>
+      <tbody>
+        @foreach (var c in Model.Classes)
+        {
+          <tr data-class="@c.ClassId">
+            <td>@c.ClassName@(c.Archived ? " (archived)" : "")<div class="small text-muted">@c.TeacherName</div></td>
+            <td class="text-end">@c.Students</td>
+            <td class="text-end">@c.Given</td>
+            <td class="text-end"><a href="/Admin/Submissions?classId=@c.ClassId">@c.Submitted</a>@(c.Given > 0 ? $" ({100 * c.Submitted / c.Given}%)" : "")</td>
+            <td class="text-end"><a href="/Admin/Submissions?classId=@c.ClassId&state=review">@c.ByState["review"]</a></td>
+            <td class="text-end">@c.ByState["marking"] / @c.ByState["failed"]</td>
+            <td class="text-end">@c.ByState["open"] / @c.ByState["overdue"]</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
+<p class="text-muted small mt-2" id="reportSource">
+  Source: the assignments given to students (one row per student and assignment, given in the period and not a draft) and each
+  student's newest handed-in attempt. Every piece of work is in exactly one status. "Awaiting review" uses the teachers' review queue rule;
+  the submitted count includes work still being marked. Times on the school's clock (@SchoolTime.Label).
+</p>

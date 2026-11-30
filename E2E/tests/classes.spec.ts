@@ -139,9 +139,9 @@ test("admin resets a teacher password and the teacher signs in with it", async (
     await teacher.locator('button[type="submit"]').click();
 
     await signInAs(admin, "admin");
-    await admin.goto("/Admin");
-    await admin.goto(`/Admin?search=${encodeURIComponent(email)}`);
-    await admin.locator("tr", { hasText: email }).getByRole("button", { name: /Reset password/ }).click();
+    await admin.goto(`/Admin/Users?q=${encodeURIComponent(email)}`);
+    await admin.locator("tr", { hasText: email }).getByRole("link").first().click();
+    await admin.locator("#resetPasswordButton").click();
     await admin.locator("#resetPasswordInput").fill("Reset-By-Admin-1");
     await admin.locator("#resetPasswordModal").getByRole("button", { name: /Reset password/ }).click();
 

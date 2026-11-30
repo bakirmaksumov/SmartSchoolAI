@@ -59,8 +59,8 @@ test("each role lands on its own home page and logout ends the session", async (
   await page.goto("/Auth/Logout");
 
   await signInAs(page, "admin");
-  await page.goto("/Admin");
-  await expect(page.getByRole("heading", { name: /Admin Panel/ })).toBeVisible();
+  await page.goto("/Admin/Users?role=Teacher");
+  await expect(page.getByRole("heading", { name: /Users/ })).toBeVisible();
   await expect(page.getByText("E2E Teacher", { exact: true })).toBeVisible();
 });
 
@@ -80,7 +80,7 @@ test("student cannot open admin or content library, and sees no teacher class da
 test("teacher cannot open the admin panel", async ({ page }) => {
   await signInAs(page, "teacher");
   await page.goto("/Admin");
-  await expect(page.getByRole("heading", { name: /Admin Panel/ })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Administration" })).toHaveCount(0);
 });
 
 test("new teacher registers, signs in and sees an empty dashboard", async ({ page }) => {

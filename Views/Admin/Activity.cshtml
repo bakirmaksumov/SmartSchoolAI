@@ -1,0 +1,95 @@
+@model SmartSchoolAI.ViewModels.AdminActivityViewModel
+@using SmartSchoolAI.Services
+@{
+    ViewData["Title"] = "Student Activity";
+    var f = Model.Feed;
+}
+@section Styles { <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" /> }
+
+<div class="admin-head">
+  <div>
+    <h4 class="fw-bold"><a href="/Admin" class="text-muted fw-light">Administration /</a> Student Activity</h4>
+    <div class="text-muted admin-scope">@f.Total action@(f.Total == 1 ? "" : "s") match · newest first · @SchoolTime.Label</div>
+  </div>
+</div>
+
+<form method="get" class="card card-body mb-3" id="activityFilters">
+  <div class="row g-2 align-items-end">
+    @if (Model.StudentId is { } sid)
+    {
+      <div class="col-12">
+        <input type="hidden" name="studentId" value="@sid" />
+        <span class="badge bg-label-primary" id="studentFilter">Student: @(Model.StudentName ?? "unknown")</span>
+        <a class="small ms-2" href="/Admin/Activity">All students</a>
+      </div>
+    }
+    <div class="col-6 col-md-2"><label class="form-label small" for="classId">Class</label>
+      <select class="form-select form-select-sm" id="classId" name="classId">
+        <option value="">All</option>
+        @foreach (var c in Model.Classes) { <option value="@c.Id" selected="@(c.Id == Model.ClassId)">@c.Name</option> }
+      </select></div>
+    <div class="col-6 col-md-3"><label class="form-label small" for="assignmentId">Assignment</label>
+      <select class="form-select form-select-sm" id="assignmentId" name="assignmentId">
+        <option value="">All</option>
+        @foreach (var a in Model.Assignments) { <option value="@a.Id" selected="@(a.Id == Model.AssignmentId)">@a.Title</option> }
+      </select></div>
+    <div class="col-6 col-md-2"><label class="form-label small" for="from">From</label>
+      <input type="date" class="form-control form-control-sm" id="from" name="from" value="@Model.From" /></div>
+    <div class="col-6 col-md-2"><label class="form-label small" for="to">To</label>
+      <input type="date" class="form-control form-control-sm" id="to" name="to" value="@Model.To" /></div>
+    <div class="col-6 col-md-1"><label class="form-label small" for="kind">Action</label>
+      <select class="form-select form-select-sm" id="kind" name="kind">
+        <option value="">All</option>
+        @foreach (var a in AdminInsights.Actions) { <option value="@a.Key" selected="@(a.Key == Model.Action)">@a.Label</option> }
+      </select></div>
+    <div class="col-6 col-md-1"><label class="form-label small" for="outcome">Outcome</label>
+      <select class="form-select form-select-sm" id="outcome" name="outcome">
+        <option value="">All</option>
+        @foreach (var o in AdminInsights.Outcomes) { <option value="@o.Key" selected="@(o.Key == Model.Outcome)">@o.Label</option> }
+      </select></div>
+    <div class="col-12 col-md-1"><button class="btn btn-sm btn-primary w-100" type="submit">Apply</button></div>
+  </div>
+</form>
+
+<div class="row g-2 mb-3" id="activityTotals">
+  @foreach (var (key, label, value, note) in new[]
+  {
+      ("copy", "Copy / cut", f.Copies.ToString(), "observed in the page"),
+      ("paste", "Paste", f.Pastes.ToString(), $"{f.PastesBlocked} blocked"),
+      ("hints", "Hints", $"{f.HintsReceived} given / {f.HintsRequested} requested", "requested and given are separate facts"),
+      ("tutor", "AI Tutor requests", f.TutorRequests.ToString(), "messages and requests the server answered or refused"),
+      ("submissions", "Work submitted", f.Submissions.ToString(), "saved attempts"),
+  })
+  {
+    <div class="col-6 col-md">
+      <div class="card h-100"><div class="card-body py-2 px-3">
+        <div class="small text-muted">@label</div>
+        <div class="fw-bold fs-5" data-total="@key">@value</div>
+        <div class="small text-muted">@note</div>
+      </div></div>
+    </div>
+  }
+</div>
+
+<div class="card">
+  @if (f.Rows.Count == 0)
+  {
+    <div class="admin-empty" data-empty>
+      <i class="bx bx-time"></i>
+      No actions match these filters.
+      <div class="small mt-2" id="journalWindow">The activity log is collected since @SchoolTime.Show(f.CollectingSince, "dd MMM yyyy"); details are kept @f.RetentionDays days, then only per-attempt totals remain@(f.PurgedAttempts > 0 ? $" ({f.PurgedAttempts} attempt(s) summarised)" : ""). Starting an attempt and viewing pages are not recorded, so no row here does not mean no activity.</div>
+    </div>
+  }
+  else
+  {
+    <partial name="_FeedTable" model="(f.Rows, Model.StudentId is null)" />
+    <partial name="_Pager" model="Model.Page" />
+  }
+</div>
+
+<div class="text-muted small mt-2" id="activitySources">
+  <p class="mb-1"><i class="bx bx-globe me-1"></i><strong>Browser (observed in the page)</strong>: copy, cut, paste and opening the AI Tutor, as the student's page reported them. They are observations — the page cannot tell a shortcut from a menu — and any decision about marks stays with the teacher.</p>
+  <p class="mb-1"><i class="bx bx-server me-1"></i><strong>Server</strong>: a hint request and AI Tutor requests with the result the server saw (given, answered, limit reached, refused, error); opening the tutor after the hand-in.</p>
+  <p class="mb-0"><i class="bx bx-server me-1"></i><strong>Server · saved attempt</strong>: a hand-in, one row per saved attempt — a repeated request for the same Submit is the same attempt.
+    Nothing the student copied, typed or asked is stored or shown here.</p>
+</div>

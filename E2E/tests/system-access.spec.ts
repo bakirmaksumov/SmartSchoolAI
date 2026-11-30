@@ -16,7 +16,7 @@ const teacherPages = [
   "/ContentLibrary/Create", "/ContentLibrary/GetQuestions"
 ];
 const studentPages = ["/Student", "/Student/Classes"];
-const adminPages = ["/Admin", "/Admin?search=e2e"];
+const adminPages = ["/Admin", "/Admin/Users?q=e2e", "/Admin/Submissions", "/Admin/Classes", "/Admin/Activity", "/Admin/Reports", "/Admin/System"];
 const publicPages = ["/Auth/Login", "/Auth/Register", "/Auth/StudentRegister", "/Auth/ForgotPassword"];
 
 const matrix: Record<Visitor, Expectations> = {

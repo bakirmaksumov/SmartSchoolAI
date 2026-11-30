@@ -1,0 +1,222 @@
+@model SmartSchoolAI.ViewModels.AdminAccountViewModel
+@using SmartSchoolAI.Services
+@{
+    var u = Model.Account;
+    ViewData["Title"] = u.FullName;
+    var isStudent = u.Role.Name == "Student";
+    string Tab(string key) => Model.Tab == key ? "active" : "";
+    string AuditText(string a) => a switch
+    {
+        "RESET_PASSWORD" => "Password reset (must change at next sign-in)", "DEACTIVATE" => "Account deactivated", "RESTORE" => "Account restored", _ => a
+    };
+}
+@section Styles { <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" /> }
+
+<div class="admin-head">
+  <div>
+    <h4 class="fw-bold"><a href="/Admin/Users" class="text-muted fw-light">Users /</a> @u.FullName</h4>
+    <div class="d-flex flex-wrap gap-2 align-items-center mt-1" id="accountBadges">
+      <span class="badge bg-label-primary">@u.Role.Name</span>
+      @if (u.IsActive) { <span class="badge bg-label-success" data-account-status="active">Active</span> }
+      else { <span class="badge bg-label-secondary" data-account-status="inactive">Deactivated</span> }
+      @if (u.MustChangePassword) { <span class="badge bg-label-warning">Must change password</span> }
+      <span class="text-muted small">@u.Email</span>
+    </div>
+  </div>
+  <div class="admin-filters" id="accountActions">
+    @if (!Model.IsSelf)
+    {
+      <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#resetPasswordModal" id="resetPasswordButton">
+        <i class="bx bx-key me-1"></i>Reset password
+      </button>
+      @if (u.IsActive && !Model.IsLastActiveAdmin)
+      {
+        <form method="post" action="/Admin/Deactivate" onsubmit="return confirm('Deactivate @u.FullName.Replace("'", "")? They cannot sign in, and open sessions end at their next request. Their classes, work and results are kept.');">
+          @Html.AntiForgeryToken()
+          <input type="hidden" name="userId" value="@u.Id" />
+          <button class="btn btn-sm btn-outline-danger" id="deactivateButton"><i class="bx bx-block me-1"></i>Deactivate</button>
+        </form>
+      }
+      else if (!u.IsActive)
+      {
+        <form method="post" action="/Admin/Restore">
+          @Html.AntiForgeryToken()
+          <input type="hidden" name="userId" value="@u.Id" />
+          <button class="btn btn-sm btn-outline-success" id="restoreButton"><i class="bx bx-revision me-1"></i>Restore</button>
+        </form>
+      }
+    }
+    else
+    {
+      <span class="text-muted small">This is your account — change your password on <a href="/Profile">My Profile</a>.</span>
+    }
+  </div>
+</div>
+
+@if (isStudent)
+{
+  <ul class="nav nav-tabs admin-tabs mb-3" id="accountTabs" role="tablist">
+    <li class="nav-item"><a class="nav-link @Tab("overview")" href="/Admin/Account/@u.Id" data-tab="overview">Overview</a></li>
+    <li class="nav-item"><a class="nav-link @Tab("work")" href="/Admin/Account/@u.Id?tab=work" data-tab="work">Assignments &amp; attempts</a></li>
+    <li class="nav-item"><a class="nav-link @Tab("activity")" href="/Admin/Account/@u.Id?tab=activity" data-tab="activity">Activity</a></li>
+  </ul>
+}
+
+@if (Model.Tab == "overview")
+{
+  <div class="row g-3">
+    <div class="col-lg-5">
+      <div class="card h-100"><div class="card-body">
+        <h6 class="text-muted text-uppercase small">Account</h6>
+        <dl class="row mb-0 small" id="accountFacts">
+          <dt class="col-5">Last sign-in</dt><dd class="col-7" data-fact="last-login">@SchoolTime.Show(u.LastLoginAt, "dd MMM yyyy, HH:mm", "Never")</dd>
+          <dt class="col-5">Created</dt><dd class="col-7">@SchoolTime.Show(u.CreatedAt, "dd MMM yyyy")</dd>
+          <dt class="col-5">Status</dt><dd class="col-7" data-fact="status">@(u.IsActive ? "Active — can sign in" : "Deactivated — cannot sign in")</dd>
+          <dt class="col-5">Password</dt><dd class="col-7">@(u.MustChangePassword ? "Must be changed at the next sign-in" : "Set by the user")</dd>
+          @if (isStudent)
+          {
+            <dt class="col-5">Assignments given</dt><dd class="col-7" data-fact="given">@Model.AssignmentsGiven</dd>
+            <dt class="col-5">Attempts handed in</dt><dd class="col-7" data-fact="submitted">@Model.Submitted</dd>
+            <dt class="col-5">Awaiting review</dt><dd class="col-7" data-fact="review">@Model.AwaitingReview</dd>
+          }
+          else
+          {
+            <dt class="col-5">Assignments in their classes</dt><dd class="col-7">@Model.TeacherAssignments</dd>
+            <dt class="col-5">Review queue</dt>
+            <dd class="col-7" data-fact="queue">@Model.TeacherReviewQueue
+              @if (Model.TeacherReviewQueue > 0) { <a href="/Admin/Submissions?state=review&teacherId=@u.Id" class="ms-1">open</a> }
+            </dd>
+          }
+        </dl>
+      </div></div>
+    </div>
+    <div class="col-lg-7">
+      <div class="card h-100"><div class="card-body">
+        <h6 class="text-muted text-uppercase small">Classes</h6>
+        @if (Model.Classes.Count == 0)
+        {
+          <p class="text-muted small mb-0">Not in any class.</p>
+        }
+        else
+        {
+          <ul class="list-unstyled mb-0" id="accountClasses">
+            @foreach (var c in Model.Classes)
+            {
+              <li class="d-flex flex-wrap justify-content-between gap-2 py-1 border-bottom small">
+                <span><span class="fw-semibold">@c.Name</span>@(c.Archived ? " (archived)" : "") · <span class="text-muted">@c.Role@(c.Role == "Student" ? $" · teacher {c.Teacher}" : "")</span></span>
+                <a href="/Admin/Activity?classId=@c.Id@(isStudent ? $"&studentId={u.Id}" : "")">Activity</a>
+              </li>
+            }
+          </ul>
+        }
+      </div></div>
+    </div>
+  </div>
+
+  <div class="card mt-3" id="accountAudit">
+    <div class="card-header"><h6 class="mb-0">Administrator actions on this account</h6></div>
+    @if (Model.Audit.Count == 0)
+    {
+      <div class="card-body text-muted small">None recorded.</div>
+    }
+    else
+    {
+      <ul class="list-group list-group-flush small">
+        @foreach (var a in Model.Audit)
+        {
+          <li class="list-group-item d-flex justify-content-between flex-wrap gap-2" data-audit="@a.Action">
+            <span>@AuditText(a.Action)</span><span class="text-muted">@a.Actor · @SchoolTime.Show(a.At, "dd MMM yyyy, HH:mm")</span>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+}
+else if (Model.Tab == "work")
+{
+  <div class="card" id="accountWork">
+    @if (Model.Work.Count == 0)
+    {
+      <div class="admin-empty"><i class="bx bx-task"></i>No published work has been given to this student.</div>
+    }
+    else
+    {
+      <div class="table-responsive">
+        <table class="table admin-table mb-0">
+          <thead><tr><th>Assignment</th><th>Due</th><th>Attempt</th><th>Handed in</th><th>Review</th><th>Student sees result</th></tr></thead>
+          <tbody>
+            @foreach (var w in Model.Work)
+            {
+              var attempts = w.Attempts.Count == 0 ? new List<SmartSchoolAI.ViewModels.AdminAttemptRow?> { null } : w.Attempts.Cast<SmartSchoolAI.ViewModels.AdminAttemptRow?>().ToList();
+              var first = true;
+              foreach (var a in attempts)
+              {
+                <tr data-work="@w.AssignmentId" data-attempt="@(a?.Attempt.ToString() ?? "none")">
+                  @if (first)
+                  {
+                    <td rowspan="@attempts.Count">@w.Title<div class="small text-muted">@w.ClassName · @w.Status</div></td>
+                    <td rowspan="@attempts.Count" class="small text-nowrap-sm">@SchoolTime.Show(w.Due, "dd MMM, HH:mm", "No due date")@(w.PersonalDue ? " (personal)" : "")</td>
+                  }
+                  @if (a is null)
+                  {
+                    <td>—</td><td data-submitted="no"><span class="text-muted">Not started</span></td><td>—</td><td>—</td>
+                  }
+                  else
+                  {
+                    <td>#@a.Attempt</td>
+                    <td data-submitted="@(a.Submitted ? "yes" : "no")">
+                      @if (a.Submitted) { <span>Yes · @SchoolTime.Show(a.SubmittedAt, "dd MMM, HH:mm")</span> }
+                      else { <span class="text-muted">No — saved draft (started @SchoolTime.Show(a.StartedAt, "dd MMM, HH:mm"))</span> }
+                    </td>
+                    <td>@if (a.State is { } st) { <span class="badge bg-label-@AdminInsights.States.Tone(st)" data-review-state>@AdminInsights.States.Label(st)</span> } else { <span>—</span> }</td>
+                    <td data-visible="@(a.Submitted && a.VisibleToStudent ? "yes" : "no")">@(a.Submitted ? (a.VisibleToStudent ? $"Yes · {a.Score}%" : "Not yet") : "—")</td>
+                  }
+                </tr>
+                first = false;
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+  <p class="text-muted small mt-2">Handed in, review and visibility are separate facts: an attempt can be saved and handed in while its marking still runs or waits for the teacher; the student sees the result only once nothing waits.</p>
+}
+else if (Model.Tab == "activity" && Model.Activity is { } feed)
+{
+  <div class="card" id="accountActivity">
+    @if (feed.Rows.Count == 0)
+    {
+      <div class="admin-empty"><i class="bx bx-time"></i>No recorded activity for this student. The activity log is collected since @SchoolTime.Show(feed.CollectingSince, "dd MMM yyyy"); details are kept @feed.RetentionDays days.</div>
+    }
+    else
+    {
+      <partial name="_FeedTable" model="(feed.Rows, false)" />
+      <partial name="_Pager" model="Model.ActivityPage" />
+    }
+  </div>
+  <p class="small mt-2"><a href="/Admin/Activity?studentId=@u.Id">Open in Student Activity with filters</a></p>
+}
+
+@if (!Model.IsSelf)
+{
+  <div class="modal fade" id="resetPasswordModal" tabindex="-1" aria-labelledby="resetPasswordTitle" aria-hidden="true">
+    <div class="modal-dialog"><div class="modal-content">
+      <form method="post" action="/Admin/ResetPassword">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="userId" value="@u.Id" />
+        <div class="modal-header"><h5 class="modal-title" id="resetPasswordTitle">Reset password for @u.FullName</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body">
+          <label class="form-label" for="resetPasswordInput">New temporary password</label>
+          <input type="text" class="form-control" id="resetPasswordInput" name="newPassword" minlength="8" required autocomplete="off" />
+          <div class="form-text">At least 8 characters. It is shown once after saving; @u.FullName must choose a new one at the next sign-in.</div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Reset password</button>
+        </div>
+      </form>
+    </div></div>
+  </div>
+}
