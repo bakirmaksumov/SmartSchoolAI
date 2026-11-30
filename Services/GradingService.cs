@@ -502,7 +502,8 @@ public class GradingService
             {
                 return await _handwriting.GradeSketchAsync(
                     item.QuestionText, item.Question.AnswerKey, item.Question.MaxPoints, item.Png, item.Answer.AnswerValue,
-                    new AiCallContext("sketch", null, null, null, item.Answer.StudentResultId, item.Answer.QuestionIndex.ToString()));
+                    new AiCallContext("sketch", null, null, null, item.Answer.StudentResultId, item.Answer.QuestionIndex.ToString()),
+                    item.Question.MarkScheme);
             }
             catch (Exception ex)
             {

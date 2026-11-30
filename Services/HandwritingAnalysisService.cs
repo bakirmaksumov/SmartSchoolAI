@@ -143,15 +143,33 @@ public class HandwritingAnalysisService
     /// Throws when the AI call fails; returns the model's verdict otherwise.
     /// </summary>
     public async Task<SketchVerdictDto> GradeSketchAsync(
-        string questionText, string? answerKey, decimal maxMarks, byte[] png, string? writtenAnswer, AiCallContext? context = null)
+        string questionText, string? answerKey, decimal maxMarks, byte[] png, string? writtenAnswer, AiCallContext? context = null,
+        string? markScheme = null)
     {
         var userText =
             $"Question:\n{questionText}\n\n" +
             $"Marks available: {maxMarks:0.##}\n" +
-            $"Expected answer / mark scheme: {(string.IsNullOrWhiteSpace(answerKey) ? "(not provided — work out what the sketch should show)" : answerKey)}\n" +
+            SketchExpectation(answerKey, markScheme) +
             (string.IsNullOrWhiteSpace(writtenAnswer) ? "" : $"The student also wrote: {writtenAnswer}\n") +
             "\nThe image is the student's drawing.";
+        return await GradeSketchCoreAsync(userText, png, context);
+    }
 
+    /// <summary>
+    /// What the drawing should show, for the prompt: the answer key and the mark scheme (an imported Cambridge question
+    /// keeps its marking points in the mark scheme and often has no key at all). Neither → the model works it out.
+    /// </summary>
+    public static string SketchExpectation(string? answerKey, string? markScheme)
+    {
+        var key = string.IsNullOrWhiteSpace(answerKey) ? null : answerKey.Trim();
+        var scheme = string.IsNullOrWhiteSpace(markScheme) ? null : markScheme.Trim();
+        if (key is null && scheme is null) return "Expected answer / mark scheme: (not provided — work out what the sketch should show)\n";
+        return (key is null ? "" : $"Expected answer: {key}\n") +
+               (scheme is null ? "" : $"Mark scheme (award the marks it describes):\n{scheme}\n");
+    }
+
+    private async Task<SketchVerdictDto> GradeSketchCoreAsync(string userText, byte[] png, AiCallContext? context)
+    {
         var reply = await _ai.CompleteAsync(_config["OpenRouter:VisionModel"] ?? "qwen/qwen2.5-vl-72b-instruct", new object[]
         {
             new { role = "system", content = SketchSystemPrompt },
