@@ -36,6 +36,14 @@
             @if (ViewBag.ReturnUrl is string back)
             {
               <input type="hidden" name="returnUrl" value="@back" />
+              <script>
+                // The part of the address after "#" (a lesson slide: #s-51) never reaches the server, but the browser
+                // keeps it on this page: carry it back with the page that asked for sign-in. Letters, digits and "-" only.
+                (function () {
+                  var field = document.currentScript.previousElementSibling;
+                  if (/^#[A-Za-z0-9-]{1,40}$/.test(location.hash) && field && field.value.indexOf('#') < 0) field.value += location.hash;
+                })();
+              </script>
             }
 
             <div class="mb-3">

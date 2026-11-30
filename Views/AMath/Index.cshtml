@@ -1,0 +1,51 @@
+@model SmartSchoolAI.ViewModels.AMathIndexViewModel
+@{
+    ViewData["Title"] = "A* Math";
+}
+@section Styles { <link rel="stylesheet" href="~/amath/amath.css" asp-append-version="true" /> }
+
+<div class="amath" id="amath-course">
+  <nav aria-label="Breadcrumb" class="am-crumbs"><span aria-current="page">A* Math</span></nav>
+  <h1 class="am-title">A* Math</h1>
+  <p class="text-muted mb-4">Interactive chapters for Cambridge International AS &amp; A Level Mathematics: theory, worked examples, investigations, practice and a self-check at the end of each chapter.</p>
+  @if (Model.Preview)
+  {
+    <div class="alert alert-info py-2 small" role="note"><i class="bx bx-show me-1" aria-hidden="true"></i>You are previewing the course. Lessons work as for a student; nothing you do is saved.</div>
+  }
+
+  @foreach (var group in Model.Chapters.GroupBy(c => c.Chapter.Course))
+  {
+    <h2 class="h5 mb-3" id="@group.First().Chapter.Key">@group.Key</h2>
+    @foreach (var card in group)
+    {
+      var ch = card.Chapter;
+      var pct = card.Total == 0 ? 0 : 100 * card.Completed / card.Total;
+      <article class="am-card am-chapter-card mb-3" data-chapter-card="@ch.Key">
+        <div>
+          <div class="d-flex flex-wrap gap-2 align-items-center mb-1">
+            <h3 class="h5 mb-0">@ch.Title</h3>
+            @if (card.Syllabus is { } t)
+            {
+              <span class="am-chip" data-topic-id="@t.TopicId">@t.Code · @t.Number @t.Title</span>
+            }
+          </div>
+          <p class="text-muted small mb-2">@ch.Summary</p>
+          @if (!Model.Preview)
+          {
+            <div class="d-flex align-items-center gap-2 small">
+              <div class="am-meter flex-grow-1" style="max-width: 16rem" role="progressbar" aria-label="Activities completed" aria-valuemin="0" aria-valuemax="@card.Total" aria-valuenow="@card.Completed"><span style="width: @pct%"></span></div>
+              <span data-completed>@card.Completed of @card.Total activities completed</span>
+            </div>
+            @if (card.LastSlide is { } last)
+            {
+              <div class="small text-muted mt-1" data-last-slide>Last time: slide @last.Number of @ch.Slides.Count · @last.Label</div>
+            }
+          }
+        </div>
+        <a class="am-btn am-btn-primary" href="@ch.Path" data-start>
+          @(Model.Preview ? "Preview lesson" : card.Started ? "Continue lesson" : "Start lesson") <i class="bx bx-chevron-right" aria-hidden="true"></i>
+        </a>
+      </article>
+    }
+  }
+</div>

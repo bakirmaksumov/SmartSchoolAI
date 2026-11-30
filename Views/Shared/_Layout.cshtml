@@ -110,6 +110,14 @@
                 <div>My Classes</div>
               </a>
             </li>
+
+            <!-- A* Math: the interactive course -->
+            <li class="menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "AMath" ? "active" : "")" data-menu="amath">
+              <a href="/AMath" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-calculator"></i>
+                <div>A* Math</div>
+              </a>
+            </li>
           }
           else
           {
@@ -148,30 +156,30 @@
               </li>
             }
 
-            <!-- ── TEACHER SECTION (an administrator's own classes, when they also teach) ── -->
-            @if (!isAdmin)
-            {
-              <!-- Dashboard -->
-              <li class="menu-item @(ctrl == "Home" ? "active" : "")">
-                <a href="/" class="menu-link">
-                  <i class="menu-icon tf-icons bx bx-home-circle"></i>
-                  <div>Dashboard</div>
-                </a>
-              </li>
-            }
-
-            <li class="menu-header small text-uppercase">
-              <span class="menu-header-text">@(isAdmin ? "Teaching" : "Teacher")</span>
-            </li>
             @if (isAdmin)
             {
-              <li class="menu-item @(ctrl == "Home" ? "active" : "")">
-                <a href="/?view=teaching" class="menu-link">
-                  <i class="menu-icon tf-icons bx bx-chalkboard"></i>
-                  <div>Teacher dashboard</div>
+              <!-- A* Math: administrators preview the lessons (nothing is saved) -->
+              <li class="menu-item @(ctrl == "AMath" ? "active" : "")" data-menu="amath">
+                <a href="/AMath" class="menu-link">
+                  <i class="menu-icon tf-icons bx bx-calculator"></i>
+                  <div>A* Math</div>
                 </a>
               </li>
             }
+            else
+            {
+            <!-- ── TEACHER SECTION ── an administrator's account is not a teacher's: these pages are the Teacher role's only -->
+            <!-- Dashboard -->
+            <li class="menu-item @(ctrl == "Home" ? "active" : "")">
+              <a href="/" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-home-circle"></i>
+                <div>Dashboard</div>
+              </a>
+            </li>
+
+            <li class="menu-header small text-uppercase">
+              <span class="menu-header-text">Teacher</span>
+            </li>
 
             <!-- My Classes -->
             <li class="menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Classes"
@@ -206,6 +214,14 @@
               </a>
             </li>
 
+            <!-- A* Math: teachers preview the lessons (nothing is saved) -->
+            <li class="menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "AMath" ? "active" : "")" data-menu="amath">
+              <a href="/AMath" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-calculator"></i>
+                <div>A* Math</div>
+              </a>
+            </li>
+
             <!-- Analytics -->
             <li class="menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Analytics" ? "active" : "")">
               <a href="/Analytics" class="menu-link">
@@ -213,7 +229,7 @@
                 <div>Analytics</div>
               </a>
             </li>
-
+            }
           }
 
           <!-- ── ACCOUNT SECTION (shared) ── -->

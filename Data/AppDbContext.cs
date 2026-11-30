@@ -41,10 +41,21 @@ public class AppDbContext : DbContext
     public DbSet<SyllabusTopic>     SyllabusTopics     { get; set; }
     public DbSet<CambridgeImport>     CambridgeImports     { get; set; }
     public DbSet<CambridgeImportPart> CambridgeImportParts { get; set; }
+    public DbSet<AMathProgress>       AMathProgress        { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+
+        // A* Math: one progress row per student and chapter; removing the student removes it.
+        modelBuilder.Entity<AMathProgress>(e =>
+        {
+            e.HasIndex(x => new { x.StudentId, x.ChapterKey }).IsUnique();
+            e.Property(x => x.ChapterKey).HasMaxLength(64);
+            e.Property(x => x.LastSlide).HasMaxLength(32);
+            e.HasOne(x => x.Student).WithMany().HasForeignKey(x => x.StudentId).OnDelete(DeleteBehavior.Cascade);
+            e.HasQueryFilter(x => x.Student.DeletedAt == null);
+        });
 
         // Finished AI stages are looked up by their key; one row per key, so two racing requests cannot both store one.
         modelBuilder.Entity<AiStageResult>(e =>

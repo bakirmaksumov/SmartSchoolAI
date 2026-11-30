@@ -1,0 +1,198 @@
+/* A* Math — loaded only on /AMath pages. Everything is scoped to .amath so the rest of SmartSchoolAI is untouched.
+   Lesson styles are those of the client's published chapter (A-Math/dist/client/quadratics-chapter.html), scoped and
+   adapted to the SmartSchoolAI layout (contents on the left, the lesson on the right, Previous / Next below). */
+
+.amath {
+  --am-page: #f5f5f9; --am-sheet: #fff; --am-ink: #182b48; --am-muted: #5d6b7e; --am-border: #d8e2ed; --am-blue: #264b9b;
+  --am-soft: #eef3fc; --am-green: #0f7a66; --am-mint: #e3f4ee; --am-gold: #815112; --am-sand: #fff2d9; --am-accent: #0f766e;
+  --am-serif: "STIX Two Text", Cambria, Georgia, serif;
+  color: var(--am-ink);
+}
+html.dark-style .amath {
+  --am-page: #232333; --am-sheet: #2b2c40; --am-ink: #e6e9f4; --am-muted: #b4bdd0; --am-border: #444564; --am-blue: #a8c6ff;
+  --am-soft: #2f3c5c; --am-green: #8fdcc7; --am-mint: #20403a; --am-gold: #f2d79f; --am-sand: #43392a; --am-accent: #5fd0bd;
+}
+
+/* ── Course page ─────────────────────────────────────────────────────────── */
+.amath .am-crumbs { font-size: .9rem; color: var(--am-muted); margin-bottom: .25rem; }
+.amath .am-crumbs a { color: inherit; }
+.amath .am-crumbs [aria-current] { color: var(--am-accent); font-weight: 600; }
+.amath .am-title { font-weight: 700; margin: 0 0 1rem; }
+.amath .am-card { background: var(--am-sheet); border: 1px solid var(--am-border); border-radius: 14px; }
+.amath .am-chapter-card { padding: 1.25rem; display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center; }
+.amath .am-chip { display: inline-block; font-size: .75rem; font-weight: 600; padding: .2rem .55rem; border-radius: 999px; background: var(--am-mint); color: var(--am-green); }
+.amath .am-btn { display: inline-flex; align-items: center; gap: .4rem; border-radius: 8px; padding: .55rem 1rem; font-weight: 600; border: 1px solid var(--am-accent); }
+.amath .am-btn-primary { background: var(--am-accent); color: #fff; }
+.amath .am-btn-primary:hover { filter: brightness(1.08); color: #fff; }
+.amath .am-btn-outline { background: var(--am-sheet); color: var(--am-ink); border-color: var(--am-border); }
+.amath .am-btn-outline:hover { border-color: var(--am-accent); }
+.amath .am-btn:disabled { opacity: .5; }
+.amath .am-meter { height: .5rem; background: var(--am-soft); border-radius: 999px; overflow: hidden; }
+.amath .am-meter > span { display: block; height: 100%; background: var(--am-accent); border-radius: 999px; transition: width .2s; }
+
+/* ── Chapter: header, progress, layout ───────────────────────────────────── */
+.amath .am-progress { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: .75rem 1rem; margin-bottom: 1rem; }
+.amath .am-progress .am-meter { flex: 1 1 10rem; min-width: 6rem; }
+.amath .am-position { font-weight: 600; white-space: nowrap; }
+.amath .am-done { font-size: .85rem; color: var(--am-muted); white-space: nowrap; }
+.amath .am-save { display: inline-flex; align-items: center; gap: .35rem; font-size: .85rem; color: var(--am-muted); white-space: nowrap; }
+.amath .am-save[data-state="saved"] .bx { color: #2e9e5b; }
+.amath .am-save[data-state="error"], .amath .am-save[data-state="conflict"] { color: #c0392b; }
+.amath .am-save button { border: 0; background: none; color: inherit; text-decoration: underline; font-weight: 600; padding: 0; }
+.amath .am-preview { font-size: .85rem; }
+
+.amath .am-body { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1rem; align-items: start; }
+.amath .am-contents { padding: .75rem 0; position: sticky; top: 5.5rem; max-height: calc(100vh - 7rem); overflow: auto; }
+.amath .am-contents h2 { font-size: 1.05rem; font-weight: 700; margin: 0 1rem .5rem; }
+.amath .am-toc { list-style: none; margin: 0; padding: 0; }
+.amath .am-toc a, .amath .am-toc summary { display: flex; align-items: center; gap: .5rem; padding: .45rem 1rem; color: var(--am-ink); text-decoration: none; font-size: .92rem; border-top: 1px solid var(--am-border); }
+.amath .am-toc summary { font-weight: 600; list-style: none; }
+.amath .am-toc summary::-webkit-details-marker { display: none; }
+.amath .am-toc summary::before { content: "\203A"; display: inline-block; width: .8rem; transition: transform .15s; }
+.amath .am-toc details[open] > summary::before { transform: rotate(90deg); }
+.amath .am-toc ul { list-style: none; margin: 0; padding: 0 .5rem .35rem 1.6rem; position: relative; }
+.amath .am-toc ul a { border-top: 0; padding: .35rem .6rem; border-radius: 6px; }
+.amath .am-toc ul a::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; border: 1.5px solid var(--am-muted); flex: none; background: var(--am-sheet); }
+.amath .am-toc ul a[data-done="true"]::before { background: var(--am-accent); border-color: var(--am-accent); }
+.amath .am-toc a[aria-current="page"] { background: var(--am-mint); color: var(--am-green); font-weight: 700; }
+.amath .am-toc ul a[aria-current="page"]::before { background: var(--am-accent); border-color: var(--am-accent); }
+.amath .am-toc a:hover { background: var(--am-soft); }
+
+.amath .am-stage { padding: clamp(1rem, 2.2vw, 1.75rem); min-height: 24rem; }
+.amath .am-bar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: 1rem; }
+.amath .am-bar .am-spacer { flex: 1; }
+.amath .am-contents-toggle { display: none; }
+
+@media (max-width: 991.98px) {
+  .amath .am-body { grid-template-columns: minmax(0, 1fr); }
+  .amath .am-body > .am-contents { display: none; }
+  .amath .am-contents-toggle { display: inline-flex; }
+}
+@media (max-width: 575.98px) {
+  .amath .am-bar .am-btn { padding: .5rem .7rem; }
+  .amath .am-progress { gap: .35rem .75rem; }
+}
+.amath-offcanvas .am-contents { position: static; max-height: none; padding: 0; }
+
+/* ── The lesson (scoped from the original chapter) ───────────────────────── */
+.amath-lesson { font-size: 16px; line-height: 1.55; }
+.amath-lesson button, .amath-lesson select, .amath-lesson input, .amath-lesson textarea { font: inherit; color: inherit; }
+.amath-lesson button, .amath-lesson summary { cursor: pointer; }
+.amath-lesson button:disabled { cursor: default; opacity: .55; }
+.amath-lesson a { color: var(--am-blue); }
+.amath-lesson :focus-visible { outline: 3px solid #6696da; outline-offset: 3px; }
+.amath-lesson [hidden] { display: none !important; }
+.amath-lesson .kicker, .amath-lesson .figure-head figcaption, .amath-lesson .eyebrow, .amath-lesson .stat-name { font-size: 11px; letter-spacing: .11em; text-transform: uppercase; font-weight: 750; }
+.amath-lesson .kicker { display: inline-block; color: var(--am-green); background: var(--am-mint); padding: .3rem .65rem; border-radius: 8px; margin: 0 0 .6rem; letter-spacing: .04em; text-transform: none; font-size: .82rem; font-weight: 600; }
+.amath-lesson h1, .amath-lesson h2, .amath-lesson h3, .amath-lesson p, .amath-lesson figure { margin: 0; }
+.amath-lesson h1 { font-size: clamp(1.6rem, 2.6vw, 2.25rem); font-weight: 700; line-height: 1.15; color: var(--am-ink); text-wrap: balance; }
+.amath-lesson h1:focus { outline: none; }
+.amath-lesson h2 { font-size: 1.25rem; font-weight: 650; line-height: 1.25; color: var(--am-ink); }
+.amath-lesson .brief { font-size: 1.02rem; color: var(--am-muted); max-width: 86ch; margin: .6rem 0 1.25rem; }
+.amath-lesson .labgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 1rem; align-items: start; }
+.amath-lesson .figurecard, .amath-lesson .taskcard, .amath-lesson .reasonbox, .amath-lesson .method { background: var(--am-sheet); border: 1px solid var(--am-border); border-radius: 14px; overflow: hidden; }
+.amath-lesson .figurecard { padding: 16px; }
+.amath-lesson .figure-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.amath-lesson .figure-head::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #4c87ad; }
+.amath-lesson .figure-head figcaption { font-weight: 650; font-size: 14px; color: var(--am-ink); }
+.amath-lesson .figure-wrap { background-color: #f6f9fb; background-image: radial-gradient(#cfdae4 .85px, transparent .85px); background-size: 12px 12px; border: 1px solid #dce6ef; border-radius: 9px; overflow: hidden; color-scheme: light; }
+.amath-lesson .figure-wrap + .figure-wrap { margin-top: 10px; }
+.amath-lesson svg.figure { width: 100%; height: auto; display: block; color: #243b58; font: 13px system-ui, sans-serif; }
+.amath-lesson svg.figure[data-chart] { cursor: crosshair; touch-action: pan-y; }
+.amath-lesson svg.figure .large-label { font: 500 25px var(--am-serif); }
+.amath-lesson .statbar { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--am-border); }
+.amath-lesson .statbar > div { background: var(--am-soft); border-radius: 8px; padding: .55rem .75rem; }
+.amath-lesson .stat-name, .amath-lesson .caption, .amath-lesson .minor-note { color: var(--am-muted); }
+.amath-lesson .stat-name { letter-spacing: .06em; font-size: 10px; }
+.amath-lesson .statbar strong { display: block; font-size: clamp(18px, 1.8vw, 23px); font-weight: 650; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.amath-lesson .caption, .amath-lesson .minor-note { font-size: 13px; margin-top: 9px; }
+.amath-lesson .taskcard, .amath-lesson .reasonbox { padding: clamp(16px, 2.1vw, 24px); }
+.amath-lesson .eyebrow { color: var(--am-green); margin: 0 0 6px; }
+.amath-lesson .controls { margin: 17px 0; }
+.amath-lesson .slider { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3px; font-size: 15px; font-weight: 650; margin-block: 10px; }
+.amath-lesson .slider output { font: 600 14px system-ui, sans-serif; border: 1px solid var(--am-border); border-radius: 8px; color: var(--am-ink); background: var(--am-sheet); padding: 6px 14px; min-width: 4.5rem; text-align: center; }
+.amath-lesson input[type=range] { width: 100%; grid-column: 1 / -1; accent-color: var(--am-accent); min-height: 32px; margin: 0; cursor: ew-resize; }
+.amath-lesson .actions, .amath-lesson .orderlist { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.amath-lesson .secondary, .amath-lesson .pick, .amath-lesson .switches button { border: 1px solid var(--am-border); background: var(--am-sheet); border-radius: 8px; }
+.amath-lesson .primary, .amath-lesson .secondary, .amath-lesson .pick, .amath-lesson .switches button { font-weight: 600; font-size: 14px; line-height: 1.4; padding: 9px 13px; min-height: 40px; }
+.amath-lesson .primary { border: 1px solid var(--am-accent); background: var(--am-accent); color: #fff; border-radius: 8px; }
+.amath-lesson .primary:hover { filter: brightness(1.08); }
+.amath-lesson .secondary:hover, .amath-lesson .pick:hover, .amath-lesson .switches button:hover { border-color: #8cabc9; }
+.amath-lesson .text-button { border: 0; background: none; color: var(--am-blue); font-weight: 600; font-size: 14px; padding: 3px 0; text-decoration: underline; text-underline-offset: 3px; }
+.amath-lesson .switches { padding: 0; border: 0; margin: 10px 0; }
+.amath-lesson .switches legend { font-size: 14px; margin-bottom: 5px; float: none; }
+.amath-lesson .switches button { margin: 0 4px 4px 0; min-width: 40px; }
+.amath-lesson [aria-pressed=true].pick, .amath-lesson .switches [aria-pressed=true] { background: var(--am-soft); border-color: var(--am-blue); color: var(--am-blue); }
+.amath-lesson .feedback { font-size: 14px; border-left: 3px solid #c7933d; padding: 9px 11px; background: var(--am-sand); color: var(--am-gold); margin-top: 11px; border-radius: 4px; }
+.amath-lesson .feedback.good, .amath-lesson .found { background: var(--am-mint); color: var(--am-green); }
+.amath-lesson .feedback.good { border-color: #3a9174; }
+.amath-lesson .found { display: inline-block; border-radius: 5px; padding: 3px 7px; margin: 9px 4px 0 0; font-size: 13px; }
+.amath-lesson .hint { font-size: 14px; color: var(--am-muted); padding-top: 10px; }
+.amath-lesson .reasonbox, .amath-lesson .method { margin-top: 16px; }
+.amath-lesson .reasonbox h2 { font-size: clamp(18px, 1.9vw, 23px); max-width: 83ch; margin-bottom: 12px; }
+.amath-lesson .picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 8px; align-items: stretch; }
+.amath-lesson .pick { display: flex; gap: 9px; align-items: center; justify-content: flex-start; text-align: left; font-weight: 500; }
+.amath-lesson .pick .letter { font: 650 12px system-ui, sans-serif; color: var(--am-muted); min-width: 1.2em; }
+.amath-lesson .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.amath-lesson .chips .pick { justify-content: center; min-width: 46px; }
+.amath-lesson .numeric { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; }
+.amath-lesson .numeric label { font-size: 13px; font-weight: 600; color: var(--am-muted); }
+.amath-lesson .numeric input { display: block; border: 1px solid var(--am-border); border-radius: 6px; margin-top: 4px; padding: 8px 10px; width: 134px; background: var(--am-sheet); }
+.amath-lesson .orderlist { list-style: none; padding: 0; margin: 8px 0 11px; align-items: stretch; }
+.amath-lesson .orderlist li { font-size: 13px; background: var(--am-soft); border-radius: 6px; padding: 6px 9px; }
+.amath-lesson .method { padding: 12px 18px; }
+.amath-lesson .method summary { font-weight: 600; color: var(--am-blue); width: fit-content; font-size: 14px; }
+.amath-lesson .method ol { margin: 12px 0; padding-left: 22px; }
+.amath-lesson .method li + li { margin-top: 6px; }
+.amath-lesson math { font-size: 1.08em; }
+.amath-lesson [data-garden-handle] { cursor: ns-resize; touch-action: none; }
+.amath-lesson .onward { display: block; margin-top: 10px; }
+.amath-lesson .reading-card, .amath-lesson .study-question, .amath-lesson .opening-model { margin: 14px 0; padding: clamp(16px, 2.2vw, 24px); background: var(--am-sheet); border: 1px solid var(--am-border); border-radius: 12px; min-width: 0; overflow-wrap: break-word; }
+.amath-lesson .reading-card h2, .amath-lesson .opening-model h2 { margin: 0 0 10px; }
+.amath-lesson .reading-card p, .amath-lesson .opening-model p, .amath-lesson .worked-list p, .amath-lesson .study-solution { margin: 7px 0; max-width: 75ch; line-height: 1.65; }
+.amath-lesson .rule { padding: 14px 18px; border-left: 4px solid var(--am-blue); border-radius: 5px; background: var(--am-soft); margin: 12px 0 15px; font: 500 clamp(18px, 1.9vw, 25px) var(--am-serif); overflow-x: auto; }
+.amath-lesson .readgrid, .amath-lesson .topic-menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.amath-lesson .readgrid .reading-card { margin: 0; }
+.amath-lesson .topic-menu { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.amath-lesson .study-link { display: inline-block; font-size: 14px; text-underline-offset: 3px; padding: 6px 0; }
+.amath-lesson .opening-model { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; align-items: center; }
+.amath-lesson .overview-graph { width: 100%; height: auto; max-height: 230px; }
+.amath-lesson .overview-graph text { font-size: 12px; fill: var(--am-muted); text-anchor: middle; stroke: none; }
+.amath-lesson .overview-graph .grid path { stroke: var(--am-border); }
+.amath-lesson .overview-graph .axes { stroke: var(--am-muted); fill: none; }
+.amath-lesson .overview-graph .curve { stroke: var(--am-blue); stroke-width: 3; fill: none; }
+.amath-lesson .overview-graph circle { fill: var(--am-green); stroke: var(--am-sheet); stroke-width: 2; }
+.amath-lesson .vocab-equation { display: block; font: 19px var(--am-serif); margin: 7px 0; }
+.amath-lesson .reading-card summary::marker { color: var(--am-blue); }
+.amath-lesson .worked-list { list-style: decimal; padding-left: 24px; }
+.amath-lesson .worked-list li { padding: 8px 0; border-top: 1px solid var(--am-border); }
+.amath-lesson .equation { font: 500 20px var(--am-serif); padding: 5px 0; overflow-x: auto; }
+.amath-lesson .student-work { margin: 12px 0; padding: 16px 22px; border-left: 4px solid var(--am-gold); background: var(--am-sand); color: var(--am-gold); font: 500 21px/1.55 var(--am-serif); }
+.amath-lesson .study-question h3 { font: 600 18px/1.55 var(--am-serif); margin: 0 0 10px; color: var(--am-ink); }
+.amath-lesson .study-question .actions { margin-top: 12px; }
+.amath-lesson .study-inputs { display: flex; gap: 11px; flex-wrap: wrap; }
+.amath-lesson .study-inputs label, .amath-lesson .reflection small { font-size: 13px; color: var(--am-muted); }
+.amath-lesson .study-inputs input, .amath-lesson .reflection textarea { display: block; background: var(--am-sheet); border: 1px solid var(--am-border); border-radius: 6px; margin: 4px 0; padding: 8px 10px; color: var(--am-ink); }
+.amath-lesson .study-inputs input { width: 132px; font-size: 16px; }
+.amath-lesson .reflection { display: block; font-weight: 600; }
+.amath-lesson .reflection textarea { width: 100%; min-height: 80px; }
+.amath-lesson .quiz-score { font-weight: 650; color: var(--am-green); background: var(--am-mint); padding: 10px 16px; border-radius: 6px; }
+.amath-lesson .area-graph .vertex { font-weight: 700; }
+
+@media (max-width: 1199.98px) { .amath-lesson .labgrid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) {
+  .amath-lesson .opening-model, .amath-lesson .readgrid { grid-template-columns: minmax(0, 1fr); }
+  .amath-lesson .topic-menu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .amath-lesson .overview-graph { max-height: 175px; }
+  .amath-lesson .picks { grid-template-columns: minmax(0, 1fr); }
+  .amath-lesson .figurecard { padding: 12px; }
+  .amath-lesson .reading-card, .amath-lesson .study-question { margin-block: 10px; }
+  .amath-lesson .readgrid .reading-card { margin: 0; }
+}
+
+/* Phone: the contents button on its own row, Previous and Next side by side below it */
+@media (max-width: 575.98px) {
+  .amath .am-bar .am-spacer { display: none; }
+  .amath .am-bar .am-contents-toggle { flex: 1 1 100%; justify-content: center; }
+  .amath .am-bar #previous, .amath .am-bar #next { flex: 1 1 0; justify-content: center; }
+}
