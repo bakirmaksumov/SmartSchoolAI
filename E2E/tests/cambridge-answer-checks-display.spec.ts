@@ -97,6 +97,35 @@ async function register(page: Page, name: string, email: string, invite?: string
   await page.locator('button[type="submit"]').click();
   await signIn(page, email, password);
 }
+// Drops a PDF on an upload box the way a file dragged from the desktop arrives.
+async function dropPdf(page: Page, zone: string, f: { name: string; buffer: Buffer }): Promise<void> {
+  const dt = await page.evaluateHandle(({ name, b64 }) => {
+    const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+    const t = new DataTransfer();
+    t.items.add(new File([bytes], name, { type: "application/pdf" }));
+    return t;
+  }, { name: f.name, b64: f.buffer.toString("base64") });
+  await page.dispatchEvent(zone, "dragenter", { dataTransfer: dt });
+  await expect(page.locator(zone)).toHaveClass(/is-over/);
+  await page.dispatchEvent(zone, "drop", { dataTransfer: dt });
+  await expect(page.locator(zone)).toHaveClass(/has-file/);
+  await expect(page.locator(`${zone} [data-drop-note]`)).toContainText(f.name);
+}
+// The game window is on top and usable: not covered by the dark backdrop (a covered button cannot be clicked).
+async function playGame(page: Page): Promise<void> {
+  await page.locator("[data-play-game]").click();
+  const game = page.locator("#importGameModal");
+  await expect(game).toBeVisible();
+  expect(await game.evaluate(m => m.parentElement === document.body)).toBe(true);
+  await expect(game.locator(".wg-board button").first()).toBeVisible();
+  const onTop = await game.locator(".wg-board").evaluate(b => {
+    const r = b.getBoundingClientRect();
+    return b.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+  });
+  expect(onTop, "the game board is under the backdrop").toBe(true);
+  await game.locator("[data-game-new]").click({ timeout: 5000 });
+  await expect(game.locator(".wg-board button").first()).toBeVisible();
+}
 const row = (page: Page, number: string) => page.locator(`#partList tr[data-row="${number}"]`);
 
 test.beforeAll(async ({ browser }) => {
@@ -115,7 +144,9 @@ test("import: the paper and its mark scheme are read", async () => {
   // The reading takes a while: the page shows how far it is, and a game can fill the wait.
   await mock("/__script", { cambridgeDelayMs: 8000 });
   await teacher.goto("/CambridgeImport");
-  await teacher.locator("#paperFile").setInputFiles(paperPdf());
+  // The PDF can be dragged onto the box as well as chosen with the button.
+  await expect(teacher.locator("#paperUploadForm [data-drop]")).toContainText("Drag and drop the PDF here");
+  await dropPdf(teacher, "#paperUploadForm [data-drop]", paperPdf());
   await teacher.locator('#paperUploadForm button[type="submit"]').click();
   await teacher.waitForURL(/CambridgeImport\/[0-9a-f-]+\/Paper/);           // uploaded with progress, then opened
   importId = teacher.url().match(/CambridgeImport\/([0-9a-f-]+)/)![1];
@@ -124,10 +155,8 @@ test("import: the paper and its mark scheme are read", async () => {
   await expect(status.locator("[data-progress-step]")).toContainText(/Sending the paper|Reading the pages|Recognising/);
   await expect(status.locator("[data-progress-time]")).toContainText(/so far/);
   await expect.poll(async () => Number(await status.locator("[data-progress-bar]").getAttribute("aria-valuenow"))).toBeGreaterThan(0);
-  await status.locator("[data-play-game]").click();
+  await playGame(teacher);
   const game = teacher.locator("#importGameModal");
-  await expect(game).toBeVisible();
-  await expect(game.locator(".wg-board")).not.toBeEmpty();
   await shot(teacher, "cambridge-reading-game", false);
   // The result does not interrupt the game: it waits behind "See the result".
   await expect(game.locator("[data-game-done]")).toBeVisible({ timeout: 30_000 });
@@ -141,8 +170,16 @@ test("import: the paper and its mark scheme are read", async () => {
   await expect.poll(async () => (await teacher.request.get(`/CambridgeImport/${importId}/Figure/q8`)).status(), { timeout: 20_000 }).toBe(200);
 
   await teacher.locator("#continueToMarkScheme").click();
-  await teacher.locator("#schemeFile").setInputFiles(schemePdf());
+  // Step 2 the same way: dropped, and a game while it is read (the window was under the backdrop here).
+  await mock("/__script", { cambridgeDelayMs: 6000 });
+  await dropPdf(teacher, "#schemeUploadForm [data-drop]", schemePdf());
   await teacher.locator("#uploadScheme").click();
+  await expect(teacher.locator("#schemeStatus")).toBeVisible({ timeout: 15_000 });
+  await playGame(teacher);
+  await shot(teacher, "cambridge-scheme-game", false);
+  await expect(teacher.locator("#importGameModal [data-game-done]")).toBeVisible({ timeout: 30_000 });
+  await teacher.locator("#importGameModal [data-game-result]").click();
+  await mock("/__script", { cambridgeDelayMs: 0 });
   await expect(teacher.locator("#schemeSummary")).toBeVisible({ timeout: 30_000 });
   await expect(teacher.locator("#schemeSummary [data-matched]")).toHaveText("2");
   await expect(teacher.locator("#schemeSummary [data-needs-review]")).toHaveText("2");

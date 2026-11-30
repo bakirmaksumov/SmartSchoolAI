@@ -94,7 +94,13 @@
         @Html.AntiForgeryToken()
         <div class="col-md-8">
           <label class="form-label" for="schemeFile">@(scheme is null ? "Mark Scheme (PDF)" : "Replace the Mark Scheme (PDF)")</label>
-          <input class="form-control" type="file" id="schemeFile" name="markScheme" accept="application/pdf,.pdf" required />
+          <div class="ci-drop" data-drop>
+            <i class="bx bx-cloud-upload ci-drop-icon" aria-hidden="true"></i>
+            <div class="fw-semibold">Drag and drop the PDF here</div>
+            <div class="small text-muted mb-2">or choose it from your computer</div>
+            <input class="form-control" type="file" id="schemeFile" name="markScheme" accept="application/pdf,.pdf" required />
+            <div class="small mt-2" data-drop-note aria-live="polite"></div>
+          </div>
         </div>
         <div class="col-md-4"><button type="submit" class="btn btn-@(scheme is null ? "primary" : "outline-primary") w-100" id="uploadScheme">
           <i class="bx bx-upload me-1" aria-hidden="true"></i>@(scheme is null ? "Read the mark scheme" : "Replace PDF")</button></div>

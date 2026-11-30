@@ -6,6 +6,39 @@
   "use strict";
   const token = () => document.querySelector('input[name="__RequestVerificationToken"]')?.value || "";
 
+  // ── Dropping a PDF on the upload box: it fills the file input as if it had been chosen ─────────────────────────
+  const drops = document.querySelectorAll("[data-drop]");
+  const isPdf = f => f && (f.type === "application/pdf" || /\.pdf$/i.test(f.name));
+  drops.forEach(zone => {
+    const input = zone.querySelector('input[type="file"]'), note = zone.querySelector("[data-drop-note]");
+    if (!input) return;
+    const show = () => {
+      const f = input.files && input.files[0];
+      zone.classList.toggle("has-file", !!f);
+      if (note) { note.className = "small mt-2 text-success"; note.textContent = f ? `Ready: ${f.name} (${(f.size / 1048576).toFixed(1)} MB)` : ""; }
+    };
+    input.addEventListener("change", show);
+    let depth = 0;
+    zone.addEventListener("dragenter", e => { e.preventDefault(); depth++; zone.classList.add("is-over"); });
+    zone.addEventListener("dragover", e => { e.preventDefault(); if (e.dataTransfer) e.dataTransfer.dropEffect = "copy"; });
+    zone.addEventListener("dragleave", () => { if (--depth <= 0) { depth = 0; zone.classList.remove("is-over"); } });
+    zone.addEventListener("drop", e => {
+      e.preventDefault(); depth = 0; zone.classList.remove("is-over");
+      const files = e.dataTransfer && e.dataTransfer.files;
+      const f = files && files[0];
+      if (!isPdf(f) || files.length !== 1) {
+        if (note) { note.className = "small mt-2 text-danger"; note.textContent = "Drop one PDF file."; }
+        return;
+      }
+      const dt = new DataTransfer();
+      dt.items.add(f);
+      input.files = dt.files;
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+  });
+  // A file dropped next to the box must not make the browser leave the page to open the PDF.
+  if (drops.length) ["dragover", "drop"].forEach(t => window.addEventListener(t, e => { if (!e.target.closest?.("[data-drop]")) e.preventDefault(); }));
+
   // ── Uploading a PDF: the real upload progress, then the page the server answers with ──────────────────────────
   document.querySelectorAll("form[data-upload-form]").forEach(form => form.addEventListener("submit", e => {
     if (!window.XMLHttpRequest || !window.FormData || !form.checkValidity()) return;   // the plain form post still works
@@ -67,6 +100,9 @@
     const modalEl = document.getElementById("importGameModal");
     let modal = null, game = null, finished = false;
     if (modalEl && window.bootstrap && window.WaitingGame) {
+      // The window is rendered inside the page card; Bootstrap puts its dark backdrop at the end of <body>, so left
+      // where it is the window would sit under the backdrop (greyed out, nothing clickable). Move it to <body>.
+      document.body.appendChild(modalEl);
       modal = new bootstrap.Modal(modalEl);
       game = WaitingGame.attach(modalEl.querySelector(".wg-board"), modalEl.querySelector(".wg-game-status"));
       document.querySelector("[data-play-game]")?.addEventListener("click", () => { game.newGame(); modal.show(); });

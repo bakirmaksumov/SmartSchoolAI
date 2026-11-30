@@ -64,3 +64,11 @@
 /* Keep the status readable in the narrow list: the topic chip gives way first */
 .ci-list-table .syllabus-chip { max-width: 6.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; }
 .ci-list-table .ci-status { white-space: nowrap; }
+
+/* Drop a PDF on the upload box (cambridge-import.js); the file input inside still works the usual way */
+.ci-drop { border: 2px dashed var(--bs-border-color, #d9dee3); border-radius: .5rem; padding: 1.25rem 1rem; text-align: center;
+  background: var(--bs-tertiary-bg, #f8f9fa); transition: border-color .15s, background-color .15s; }
+.ci-drop-icon { font-size: 2.25rem; color: var(--bs-primary, #696cff); display: block; margin-bottom: .25rem; }
+.ci-drop.is-over { border-color: var(--bs-primary, #696cff); background: rgba(105, 108, 255, .08); }
+.ci-drop.has-file { border-style: solid; border-color: var(--bs-success, #71dd37); }
+.ci-drop .form-control { max-width: 28rem; margin: 0 auto; }
