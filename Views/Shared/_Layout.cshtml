@@ -110,6 +110,14 @@
                 <div>My Classes</div>
               </a>
             </li>
+
+            <!-- A* Math: the interactive course -->
+            <li class="menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "AMath" ? "active" : "")" data-menu="amath">
+              <a href="/AMath" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-calculator"></i>
+                <div>A* Math</div>
+              </a>
+            </li>
           }
           else
           {
@@ -203,6 +211,14 @@
               <a href="/ContentLibrary" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-book-open"></i>
                 <div>Content Library</div>
+              </a>
+            </li>
+
+            <!-- A* Math: teachers and administrators preview the lessons (nothing is saved) -->
+            <li class="menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "AMath" ? "active" : "")" data-menu="amath">
+              <a href="/AMath" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-calculator"></i>
+                <div>A* Math</div>
               </a>
             </li>
 
