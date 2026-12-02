@@ -33,14 +33,14 @@ Pages: printed page in the coursebook, PDF page in brackets. Exit tests are orig
 | 10 | Differential equations | ready | pp. 262–264 (PDF 274–276) | pp. 343–344 (PDF 355–356) | 17 | 30 | 0 | 2 | 138 | keys complete, sources unique |
 | 11 | Complex numbers | ready | pp. 297–299 (PDF 309–311) | pp. 347–349 (PDF 359–361) | 16 | 43 | 3 | 5 | 132 | keys complete, sources unique |
 
-## Probability & Statistics 1 — 3 of 8 chapters ready
+## Probability & Statistics 1 — 4 of 8 chapters ready
 
 | Ch | Title | Status | Review exercise | Answers | Questions | Parts | Drawing parts | Teacher-marked parts | Marks | Checks |
 |---:|---|---|---|---|---:|---:|---:|---:|---:|---|
 | 1 | Representation of data | ready | pp. 24–25 (PDF 36–37) | pp. 225–226 (PDF 237–238) | 9 | 18 | 2 | 5 | 39 | keys complete, sources unique |
 | 2 | Measures of central tendency | ready | pp. 51–53 (PDF 63–65) | pp. 228–228 (PDF 240–240) | 15 | 31 | 2 | 6 | 69 | keys complete, sources unique |
 | 3 | Measures of variation | ready | pp. 83–85 (PDF 95–97) | pp. 230–230 (PDF 242–242) | 18 | 34 | 0 | 2 | 105 | keys complete, sources unique |
-| 4 | Probability | planned | p. 118 (PDF 130) | pp. 234–234 (PDF 246–246) | 0 | 0 | 0 | 0 | 0 | — |
+| 4 | Probability | ready | pp. 118–121 (PDF 130–133) | pp. 234–234 (PDF 246–246) | 20 | 38 | 0 | 2 | 107 | keys complete, sources unique |
 | 5 | Permutations and combinations | planned | p. 143 (PDF 155) | pp. 236–236 (PDF 248–248) | 0 | 0 | 0 | 0 | 0 | — |
 | 6 | Probability distributions | planned | p. 162 (PDF 174) | pp. 239–239 (PDF 251–251) | 0 | 0 | 0 | 0 | 0 | — |
 | 7 | The binomial and geometric distributions | planned | p. 185 (PDF 197) | pp. 241–241 (PDF 253–253) | 0 | 0 | 0 | 0 | 0 | — |

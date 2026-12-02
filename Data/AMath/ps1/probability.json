@@ -1,0 +1,174 @@
+{
+  "key": "ps1-probability",
+  "title": "Probability",
+  "summary": "Experiments, events and outcomes; mutually exclusive events and the addition law; independent events and the multiplication law; conditional probability with tables, Venn diagrams and tree diagrams.",
+  "overview": {
+    "lead": "Probability measures how likely an event is, from 0 (impossible) to 1 (certain). Counting equally likely outcomes, adding for “or”, multiplying for “and”, and dividing for “given that” solve most problems — once the situation is organised in a table, a Venn diagram or a tree.",
+    "goals": [
+      "find probabilities from equally likely outcomes, tables and relative frequencies",
+      "use $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$ and recognise mutually exclusive events",
+      "use $P(A \\cap B) = P(A)P(B)$ for independent events and test independence",
+      "find conditional probabilities $P(A \\mid B) = \\dfrac{P(A \\cap B)}{P(B)}$",
+      "use tree diagrams for events in sequence, including selection without replacement"
+    ],
+    "figures": [
+      { "xMin": -1, "xMax": 9, "yMin": -0.5, "yMax": 6.5, "axes": false, "grid": false, "alt": "A Venn diagram: two overlapping circles A and B inside a rectangle, with the overlap A ∩ B",
+        "curves": [ { "fn": "3+2.5sqrt(1-((x-3)/2.5)^2)", "from": 0.5, "to": 5.5, "accent": true }, { "fn": "3-2.5sqrt(1-((x-3)/2.5)^2)", "from": 0.5, "to": 5.5, "accent": true },
+          { "fn": "3+2.5sqrt(1-((x-5)/2.5)^2)", "from": 2.5, "to": 7.5 }, { "fn": "3-2.5sqrt(1-((x-5)/2.5)^2)", "from": 2.5, "to": 7.5 } ],
+        "segments": [ [ 0, 0, 8, 0 ], [ 8, 0, 8, 6 ], [ 8, 6, 0, 6 ], [ 0, 6, 0, 0 ] ],
+        "labels": [ { "x": 1.6, "y": 5.2, "text": "A" }, { "x": 6.2, "y": 5.2, "text": "B" }, { "x": 4, "y": 3, "text": "A ∩ B", "anchor": "middle" }, { "x": 7.6, "y": 0.4, "text": "S", "anchor": "end" } ],
+        "caption": "$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$: the overlap is counted once." }
+    ]
+  },
+  "vocab": [
+    [ "Sample space", "$S$", "The set of all possible outcomes." ],
+    [ "Event", "$A \\subseteq S$", "A set of outcomes." ],
+    [ "Complement", "$P(A') = 1 - P(A)$", "“Not $A$”." ],
+    [ "Mutually exclusive", "$P(A \\cap B) = 0$", "The events cannot happen together." ],
+    [ "Independent", "$P(A \\cap B) = P(A)P(B)$", "One event does not change the probability of the other." ],
+    [ "Conditional probability", "$P(A \\mid B) = \\dfrac{P(A \\cap B)}{P(B)}$", "The probability of $A$ when $B$ is known to have happened." ]
+  ],
+  "warmupBrief": "Fractions and counting.",
+  "warmup": [
+    { "prompt": "A fair die is rolled. Find P(a number greater than 4).", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "1/3" } ],
+      "hint": "5 or 6.", "solution": "$\\tfrac26 = \\tfrac13$." },
+    { "prompt": "Two coins are tossed. Find P(two heads).", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "1/4" } ],
+      "hint": "HH, HT, TH, TT.", "solution": "$\\tfrac14$." },
+    { "prompt": "Evaluate $\\dfrac{20}{33} \\times \\dfrac{19}{32}$ as a fraction.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "380/1056" } ],
+      "hint": "Multiply tops and bottoms.", "solution": "$\\tfrac{380}{1056} = \\tfrac{95}{264}$." }
+  ],
+  "sections": [
+    {
+      "id": "4.1", "title": "Experiments, events and outcomes",
+      "theory": {
+        "lead": "For equally likely outcomes, probability is a ratio of counts. From an experiment, the relative frequency estimates it.",
+        "rule": "$P(A) = \\dfrac{n(A)}{n(S)}, \\qquad P(A') = 1 - P(A)$",
+        "ideas": [
+          [ "Possibility diagrams", "Two dice: a $6 \\times 6$ grid of 36 equally likely outcomes." ],
+          [ "Relative frequency", "Proportion of trials in which the event happened; more trials give a better estimate." ],
+          [ "Expected number", "$n \\times P(A)$: 0.5% of 8400 components is 42." ],
+          [ "“At least one”", "Often easiest as $1 - P(\\text{none})$." ]
+        ]
+      },
+      "worked": {
+        "title": "Two dice",
+        "problem": "Two fair dice are rolled. Find the probability that the sum is at most 5.",
+        "steps": [ [ "Outcomes with sum 2, 3, 4, 5: $1 + 2 + 3 + 4 = 10$", "Count in the grid." ], [ "$\\tfrac{10}{36} = \\tfrac{5}{18}$", "Divide by 36." ] ]
+      },
+      "practice": [
+        { "prompt": "Two dice: find P(the absolute difference is at least 3).", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "1/3" } ],
+          "hint": "Differences 3, 4, 5: $6 + 4 + 2$.", "solution": "$\\tfrac{12}{36}$." },
+        { "prompt": "Four people each choose a day of the week at random. Find P(at least two choose the same day).", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "1561/2401" } ],
+          "hint": "$1 - \\tfrac{7 \\cdot 6 \\cdot 5 \\cdot 4}{7^4}$.", "solution": "$1 - \\tfrac{840}{2401} = \\tfrac{1561}{2401}$." }
+      ]
+    },
+    {
+      "id": "4.2", "title": "Mutually exclusive events and the addition law",
+      "theory": {
+        "lead": "To find “$A$ or $B$”, add — but take away the overlap so it is not counted twice.",
+        "rule": "$P(A \\cup B) = P(A) + P(B) - P(A \\cap B); \\qquad \\text{exclusive: } P(A \\cup B) = P(A) + P(B)$",
+        "ideas": [
+          [ "Exclusive", "One outcome showing both (e.g. dice 1 and 4 with sum 5 and difference 3) proves events are not exclusive." ],
+          [ "Venn diagrams", "Fill the centre first, then the overlaps, then the rest." ],
+          [ "From tables", "A zero cell for “high GDP and high birth rate” means those events are exclusive." ],
+          [ "Complements", "$P((A \\cup B)') = 1 - P(A \\cup B)$." ]
+        ]
+      },
+      "worked": {
+        "title": "Overlap",
+        "problem": "$P(A) = 0.5$, $P(B) = 0.4$, $P(A \\cap B) = 0.15$. Find $P(A \\cup B)$ and $P(\\text{neither})$.",
+        "steps": [ [ "$0.5 + 0.4 - 0.15 = 0.75$", "Addition law." ], [ "$1 - 0.75 = 0.25$", "Complement." ] ]
+      },
+      "practice": [
+        { "prompt": "$P(A) = 0.3$, $P(B) = 0.45$, and $A$ and $B$ are mutually exclusive. Find $P(A \\cup B)$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "0.75" } ],
+          "hint": "No overlap.", "solution": "$0.75$." }
+      ]
+    },
+    {
+      "id": "4.3", "title": "Independent events and the multiplication law",
+      "theory": {
+        "lead": "Events are independent when one tells you nothing about the other; then “and” means multiply.",
+        "rule": "$A, B \\text{ independent} \\iff P(A \\cap B) = P(A) \\times P(B)$",
+        "ideas": [
+          [ "Testing", "Compare $P(A \\cap B)$ with $P(A)P(B)$." ],
+          [ "Repeated trials", "Three devices working independently: multiply their probabilities." ],
+          [ "Complements", "If $A$ and $B$ are independent, so are $A'$ and $B'$: $P((A \\cup B)') = P(A')P(B')$." ],
+          [ "Exclusive is not independent", "Exclusive events with non-zero probabilities are always dependent." ]
+        ]
+      },
+      "worked": {
+        "title": "Neither event",
+        "problem": "$A$ and $B$ are independent, $P(A) = 0.35$, $P(B) = 0.6$. Find $P((A \\cup B)')$.",
+        "steps": [ [ "$P(A')P(B') = 0.65 \\times 0.4$", "Independent complements." ], [ "$= 0.26$", "Multiply." ] ]
+      },
+      "practice": [
+        { "prompt": "Devices give 1, 2 or 3 volts with probabilities 0.2, 0.5, 0.3, independently. Find P(two devices give a total of 4 volts).", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "0.37" } ],
+          "hint": "1+3, 3+1, 2+2.", "solution": "$2(0.2)(0.3) + 0.5^2 = 0.37$." },
+        { "prompt": "Two dice: A = “sum at most 5”, B = “difference at least 3”. $P(A \\cap B) = \\tfrac{1}{18}$. Are A and B independent?", "inputs": [ { "kind": "choice", "options": [ "Yes", "No" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "$P(A)P(B) = \\tfrac{5}{18} \\times \\tfrac13$.", "solution": "$\\tfrac{5}{54} \\ne \\tfrac{1}{18}$: not independent." }
+      ]
+    },
+    {
+      "id": "4.4", "title": "Conditional probability",
+      "theory": {
+        "lead": "“Given that $B$” shrinks the sample space to $B$: count (or weigh) only the outcomes inside it.",
+        "rule": "$P(A \\mid B) = \\dfrac{P(A \\cap B)}{P(B)}$",
+        "ideas": [
+          [ "From a table", "Restrict to the given row or column, then divide." ],
+          [ "From a Venn diagram", "Divide the overlap by the whole of the given set." ],
+          [ "Independence again", "$A$ and $B$ independent $\\iff P(A \\mid B) = P(A)$." ],
+          [ "Two selections", "“Two people, both from the given group” — multiply within the restricted group, without replacement." ]
+        ]
+      },
+      "worked": {
+        "title": "From a two-way table",
+        "problem": "Of 110 countries without a medium GDP, 40 have a low birth rate. Find P(low birth rate | not medium GDP).",
+        "steps": [ [ "$\\tfrac{40}{110} = \\tfrac{4}{11}$", "Restrict to the 110." ] ]
+      },
+      "practice": [
+        { "prompt": "Of 70 guests, 22 booked at least two meals, and 13 of those booked lunch. Two of the 22 are chosen. Find P(both booked lunch).", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "26/77" } ],
+          "hint": "$\\tfrac{13}{22} \\times \\tfrac{12}{21}$.", "solution": "$\\tfrac{156}{462} = \\tfrac{26}{77}$." }
+      ]
+    },
+    {
+      "id": "4.5", "title": "Dependent events and conditional probability",
+      "theory": {
+        "lead": "A tree diagram shows events in sequence. Multiply along branches for “and”, add the end results for “or”, and divide for “given that” — reasoning backwards when needed.",
+        "rule": "$P(B \\mid A) \\text{ on the second branches}; \\quad P(A \\mid B) = \\dfrac{P(A)P(B \\mid A)}{P(B)}$",
+        "ideas": [
+          [ "Without replacement", "Second-stage probabilities change: $\\tfrac{3}{8}$ then $\\tfrac{2}{7}$." ],
+          [ "Reverse conditioning", "Given the second outcome, find the first: divide the relevant path by the total of all paths ending that way." ],
+          [ "Unknown branches", "Form equations from given totals, e.g. $0.4x + 0.6(2x) = 0.052$." ],
+          [ "Check", "Branches from each point add to 1." ]
+        ],
+        "figures": [ { "xMin": -0.3, "xMax": 6.3, "yMin": -0.5, "yMax": 6.5, "axes": false, "grid": false, "alt": "A tree diagram: toast 0.75 or roll 0.25, then jam or no jam with probabilities 0.6/0.4 and 0.3/0.7",
+          "segments": [ [ 0, 3, 2.5, 4.8 ], [ 0, 3, 2.5, 1.2 ], [ 3.3, 4.8, 5.5, 5.8 ], [ 3.3, 4.8, 5.5, 3.8 ], [ 3.3, 1.2, 5.5, 2.2 ], [ 3.3, 1.2, 5.5, 0.2 ] ],
+          "labels": [ { "x": 2.9, "y": 4.7, "text": "toast", "anchor": "middle" }, { "x": 2.9, "y": 1.1, "text": "roll", "anchor": "middle" }, { "x": 1, "y": 4.3, "text": "0.75" }, { "x": 1, "y": 1.5, "text": "0.25" },
+            { "x": 5.6, "y": 5.7, "text": "jam" }, { "x": 5.6, "y": 3.7, "text": "no jam" }, { "x": 5.6, "y": 2.1, "text": "jam" }, { "x": 5.6, "y": 0.1, "text": "no jam" },
+            { "x": 4.2, "y": 5.6, "text": "0.6" }, { "x": 4.2, "y": 4, "text": "0.4" }, { "x": 4.2, "y": 2, "text": "0.3" }, { "x": 4.2, "y": 0.4, "text": "0.7" } ] } ]
+      },
+      "worked": {
+        "title": "Reasoning backwards",
+        "problem": "Using the tree, find P(toast | no jam).",
+        "steps": [ [ "$P(\\text{no jam}) = 0.75(0.4) + 0.25(0.7) = 0.475$", "Both paths." ], [ "$\\dfrac{0.3}{0.475} = \\dfrac{12}{19}$", "Toast path ÷ total." ] ]
+      },
+      "practice": [
+        { "prompt": "A bag has 3 black and 5 white pieces. Two are taken without replacement. Find P(both black).", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "3/28" } ],
+          "hint": "$\\tfrac38 \\times \\tfrac27$.", "solution": "$\\tfrac{6}{56} = \\tfrac{3}{28}$." }
+      ],
+      "mistake": {
+        "title": "Confusing P(A | B) with P(B | A)",
+        "work": "P(toast | no jam) is the branch “no jam after toast”, 0.4.",
+        "fix": "0.4 is P(no jam | toast). Reversing the condition needs $\\dfrac{P(\\text{toast and no jam})}{P(\\text{no jam})} = \\tfrac{12}{19}$.",
+        "question": { "prompt": "What is P(no jam | toast)?", "inputs": [ { "kind": "choice", "options": [ "0.4", "12/19", "0.475" ] } ], "answers": [ { "value": 0 } ],
+          "hint": "Read the branch.", "solution": "$0.4$." }
+      }
+    }
+  ],
+  "formulas": [
+    [ "Complement", "$P(A') = 1 - P(A)$", "4.1" ],
+    [ "Addition law", "$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$", "4.2" ],
+    [ "Independence", "$P(A \\cap B) = P(A)P(B)$", "4.3" ],
+    [ "Conditional", "$P(A \\mid B) = \\dfrac{P(A \\cap B)}{P(B)}$", "4.4" ]
+  ]
+}
