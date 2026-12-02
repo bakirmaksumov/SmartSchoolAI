@@ -33,11 +33,11 @@ Pages: printed page in the coursebook, PDF page in brackets. Exit tests are orig
 | 10 | Differential equations | ready | pp. 262–264 (PDF 274–276) | pp. 343–344 (PDF 355–356) | 17 | 30 | 0 | 2 | 138 | keys complete, sources unique |
 | 11 | Complex numbers | ready | pp. 297–299 (PDF 309–311) | pp. 347–349 (PDF 359–361) | 16 | 43 | 3 | 5 | 132 | keys complete, sources unique |
 
-## Probability & Statistics 1 — 0 of 8 chapters ready
+## Probability & Statistics 1 — 1 of 8 chapters ready
 
 | Ch | Title | Status | Review exercise | Answers | Questions | Parts | Drawing parts | Teacher-marked parts | Marks | Checks |
 |---:|---|---|---|---|---:|---:|---:|---:|---:|---|
-| 1 | Representation of data | planned | p. 24 (PDF 36) | pp. 225–226 (PDF 237–238) | 0 | 0 | 0 | 0 | 0 | — |
+| 1 | Representation of data | ready | pp. 24–25 (PDF 36–37) | pp. 225–226 (PDF 237–238) | 9 | 18 | 2 | 5 | 39 | keys complete, sources unique |
 | 2 | Measures of central tendency | planned | p. 51 (PDF 63) | pp. 228–228 (PDF 240–240) | 0 | 0 | 0 | 0 | 0 | — |
 | 3 | Measures of variation | planned | p. 83 (PDF 95) | pp. 230–230 (PDF 242–242) | 0 | 0 | 0 | 0 | 0 | — |
 | 4 | Probability | planned | p. 118 (PDF 130) | pp. 234–234 (PDF 246–246) | 0 | 0 | 0 | 0 | 0 | — |

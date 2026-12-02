@@ -115,7 +115,10 @@ public sealed class ExitTest
                 var text = Text(given);
                 if (MathAnswer.Number(text) is not { } g) return false;
                 var accepted = key["values"] is JsonArray alts ? alts.Select(a => (string)a!).ToList() : new List<string> { (string)key["value"]! };
-                return accepted.Any(a => MathAnswer.Number(a) is { } k && MathAnswer.SameNumber(g, k, dp, sf));
+                // tol: a reading from a graph, accepted within ± tol of the key.
+                var tol = (double?)key["tol"];
+                return accepted.Any(a => MathAnswer.Number(a) is { } k
+                    && (tol is { } t ? Math.Abs(g - k) <= t + 1e-9 : MathAnswer.SameNumber(g, k, dp, sf)));
             }
             case "numbers":
             {

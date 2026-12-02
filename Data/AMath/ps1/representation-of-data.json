@@ -1,0 +1,681 @@
+{
+  "key": "ps1-representation-of-data",
+  "title": "Representation of data",
+  "summary": "Types of data; stem-and-leaf diagrams; histograms with frequency density; cumulative frequency graphs; choosing and comparing representations.",
+  "overview": {
+    "lead": "Before calculating anything, look at the data. A stem-and-leaf diagram keeps every value; a histogram shows the shape of grouped continuous data, with area standing for frequency; a cumulative frequency graph lets you read off medians, quartiles and “how many more than”.",
+    "goals": [
+      "classify data as qualitative or quantitative, discrete or continuous",
+      "draw and read stem-and-leaf diagrams, including back-to-back ones",
+      "use class boundaries and frequency density to draw histograms",
+      "draw cumulative frequency graphs and estimate from them",
+      "choose a suitable representation and compare data sets"
+    ],
+    "figures": [
+      {
+        "xMin": 15,
+        "xMax": 75,
+        "yMin": -0.5,
+        "yMax": 13,
+        "xStep": 10,
+        "yStep": 2,
+        "xLabel": "mass (g)",
+        "yLabel": "frequency density",
+        "alt": "A histogram with unequal class widths: 20–30, 30–40, 40–45, 45–50, 50–60 and 60–70 grams",
+        "segments": [
+          [
+            20,
+            0,
+            20,
+            3
+          ],
+          [
+            20,
+            3,
+            30,
+            3
+          ],
+          [
+            30,
+            0,
+            30,
+            4
+          ],
+          [
+            30,
+            4,
+            40,
+            4
+          ],
+          [
+            40,
+            0,
+            40,
+            8
+          ],
+          [
+            40,
+            8,
+            45,
+            8
+          ],
+          [
+            45,
+            0,
+            45,
+            8
+          ],
+          [
+            45,
+            8,
+            50,
+            8
+          ],
+          [
+            50,
+            0,
+            50,
+            8
+          ],
+          [
+            50,
+            3.5,
+            60,
+            3.5
+          ],
+          [
+            60,
+            0,
+            60,
+            3.5
+          ],
+          [
+            60,
+            1.5,
+            70,
+            1.5
+          ],
+          [
+            70,
+            0,
+            70,
+            1.5
+          ],
+          [
+            20,
+            0,
+            70,
+            0
+          ]
+        ],
+        "caption": "Height is frequency density, so the area of each bar is its frequency: the narrow 40–45 g class holds $5 \\times 8 = 40$ items."
+      }
+    ]
+  },
+  "vocab": [
+    [
+      "Qualitative / quantitative",
+      "colour / mass",
+      "Descriptive categories, or numerical values."
+    ],
+    [
+      "Discrete / continuous",
+      "goals scored / time",
+      "Separate values, or any value in a range."
+    ],
+    [
+      "Class boundaries",
+      "$17\\text{–}19 \\to 16.5$ to $19.5$",
+      "Where one class ends and the next begins, allowing for rounding."
+    ],
+    [
+      "Frequency density",
+      "$\\dfrac{\\text{frequency}}{\\text{class width}}$",
+      "The height of a histogram bar."
+    ],
+    [
+      "Cumulative frequency",
+      "number of values $<$ each upper boundary",
+      "A running total, plotted at upper class boundaries."
+    ],
+    [
+      "Stem-and-leaf diagram",
+      "$2 \\mid 1\\ 3\\ 7$",
+      "Each value split into a stem and a leaf, with a key."
+    ]
+  ],
+  "warmupBrief": "Totals and rates from tables.",
+  "warmup": [
+    {
+      "prompt": "A class contains 24 values and has width 4. What is its frequency density?",
+      "inputs": [
+        {
+          "label": "=",
+          "kind": "number"
+        }
+      ],
+      "answers": [
+        {
+          "value": "6"
+        }
+      ],
+      "hint": "Frequency ÷ width.",
+      "solution": "$6$."
+    },
+    {
+      "prompt": "Cumulative frequencies are 12 (below 20) and 42 (below 40). How many values lie between 20 and 40?",
+      "inputs": [
+        {
+          "label": "=",
+          "kind": "number"
+        }
+      ],
+      "answers": [
+        {
+          "value": "30"
+        }
+      ],
+      "hint": "Subtract.",
+      "solution": "$30$."
+    },
+    {
+      "prompt": "What is the midpoint of the class $16.5 \\le x < 19.5$?",
+      "inputs": [
+        {
+          "label": "=",
+          "kind": "number"
+        }
+      ],
+      "answers": [
+        {
+          "value": "18"
+        }
+      ],
+      "hint": "Average of the boundaries.",
+      "solution": "$18$."
+    }
+  ],
+  "sections": [
+    {
+      "id": "1.1",
+      "title": "Types of data",
+      "theory": {
+        "lead": "The type of data decides which diagrams and calculations make sense.",
+        "rule": "$\\text{data} \\to \\text{qualitative} \\text{ or } \\text{quantitative} \\ (\\text{discrete or continuous})$",
+        "ideas": [
+          [
+            "Discrete",
+            "Counts: number of cars, shoe sizes."
+          ],
+          [
+            "Continuous",
+            "Measurements: lengths, times, masses — always rounded when recorded."
+          ],
+          [
+            "Rounded data",
+            "“1.86 litres to 2 d.p.” means $1.855 \\le x < 1.865$."
+          ],
+          [
+            "Grouping",
+            "Large data sets are grouped into classes, losing individual values."
+          ]
+        ]
+      },
+      "worked": {
+        "title": "Class boundaries",
+        "problem": "Lengths are recorded to the nearest cm in classes $17\\text{–}19$, $20\\text{–}22$, …. Find the boundaries, width and mid-value of $17\\text{–}19$.",
+        "steps": [
+          [
+            "Boundaries $16.5$ and $19.5$",
+            "Halfway between classes."
+          ],
+          [
+            "Width $3$, mid-value $18$",
+            "Difference and average."
+          ]
+        ]
+      },
+      "practice": [
+        {
+          "prompt": "Times are recorded to the nearest second in classes $10\\text{–}14$, $15\\text{–}19$, …. Find the upper boundary of $15\\text{–}19$.",
+          "inputs": [
+            {
+              "label": "=",
+              "kind": "number"
+            }
+          ],
+          "answers": [
+            {
+              "value": "19.5"
+            }
+          ],
+          "hint": "Halfway to the next class.",
+          "solution": "$19.5$."
+        },
+        {
+          "prompt": "The number of pupils in a class is:",
+          "inputs": [
+            {
+              "kind": "choice",
+              "options": [
+                "Qualitative",
+                "Discrete quantitative",
+                "Continuous quantitative"
+              ]
+            }
+          ],
+          "answers": [
+            {
+              "value": 1
+            }
+          ],
+          "hint": "A count.",
+          "solution": "Discrete."
+        }
+      ]
+    },
+    {
+      "id": "1.2",
+      "title": "Representation of discrete data: stem-and-leaf diagrams",
+      "theory": {
+        "lead": "A stem-and-leaf diagram is an ordered list drawn sideways: it shows the shape and keeps every value.",
+        "rule": "$\\text{Key: } 2 \\mid 1 \\text{ represents } 21$",
+        "ideas": [
+          [
+            "Always a key",
+            "Without it, $2 \\mid 1$ could mean 21, 2.1 or 210."
+          ],
+          [
+            "Ordered leaves",
+            "Leaves increase away from the stem."
+          ],
+          [
+            "Split stems",
+            "Rows for leaves 0–4 and 5–9 spread out crowded data; empty rows must still be shown."
+          ],
+          [
+            "Back-to-back",
+            "Two data sets share one stem, leaves going left and right."
+          ]
+        ]
+      },
+      "worked": {
+        "title": "Reading a diagram",
+        "problem": "$0 \\mid 8\\ 9$; $1 \\mid 1\\ 2\\ 4\\ 4$; $1 \\mid 5\\ 6\\ 6\\ 7$; $2 \\mid 0\\ 3$ (Key $1 \\mid 5$ = 15). How many values are more than 10 but at most 15?",
+        "steps": [
+          [
+            "$11, 12, 14, 14, 15$",
+            "Read along the rows."
+          ],
+          [
+            "$5$ values",
+            "Count."
+          ]
+        ]
+      },
+      "practice": [
+        {
+          "prompt": "In that diagram, what is the largest value?",
+          "inputs": [
+            {
+              "label": "=",
+              "kind": "number"
+            }
+          ],
+          "answers": [
+            {
+              "value": "23"
+            }
+          ],
+          "hint": "Last leaf of the last row.",
+          "solution": "$23$."
+        },
+        {
+          "prompt": "How many values are in the diagram?",
+          "inputs": [
+            {
+              "label": "=",
+              "kind": "number"
+            }
+          ],
+          "answers": [
+            {
+              "value": "12"
+            }
+          ],
+          "hint": "Count the leaves.",
+          "solution": "$2 + 4 + 4 + 2 = 12$."
+        }
+      ]
+    },
+    {
+      "id": "1.3",
+      "title": "Representation of continuous data: histograms",
+      "theory": {
+        "lead": "In a histogram the area of each bar represents frequency. With unequal class widths, the height must be the frequency density.",
+        "rule": "$\\text{frequency density} = \\dfrac{\\text{frequency}}{\\text{class width}}$",
+        "ideas": [
+          [
+            "Use boundaries",
+            "Bars run between class boundaries with no gaps."
+          ],
+          [
+            "Scale problems",
+            "If a bar of height $h$ represents a known frequency, find the cm per unit of frequency density."
+          ],
+          [
+            "From cumulative data",
+            "Subtract consecutive cumulative frequencies first."
+          ],
+          [
+            "Shape",
+            "Histograms show skew and spread at a glance."
+          ]
+        ]
+      },
+      "worked": {
+        "title": "Frequency densities",
+        "problem": "Classes $30\\text{–}40$ g (40 items) and $40\\text{–}45$ g (40 items). Find their frequency densities.",
+        "steps": [
+          [
+            "$\\tfrac{40}{10} = 4$ and $\\tfrac{40}{5} = 8$",
+            "The narrow class is twice as tall."
+          ]
+        ]
+      },
+      "practice": [
+        {
+          "prompt": "A class $5 \\le t < 8$ has frequency 12. On a histogram the class $4 \\le t < 5$ (frequency 40) has height 8 cm. Find the height for $5 \\le t < 8$.",
+          "inputs": [
+            {
+              "label": "height (cm) =",
+              "kind": "number"
+            }
+          ],
+          "answers": [
+            {
+              "value": "0.8"
+            }
+          ],
+          "hint": "Densities 40 and 4.",
+          "solution": "$8 \\times \\tfrac{4}{40} = 0.8$ cm."
+        },
+        {
+          "prompt": "A bar of width 5 and height 3.2 (frequency density). What frequency does it represent?",
+          "inputs": [
+            {
+              "label": "=",
+              "kind": "number"
+            }
+          ],
+          "answers": [
+            {
+              "value": "16"
+            }
+          ],
+          "hint": "Area.",
+          "solution": "$16$."
+        }
+      ],
+      "mistake": {
+        "title": "Plotting frequency instead of frequency density",
+        "work": "Classes 0–10 (frequency 20) and 10–40 (frequency 30): bars of heights 20 and 30.",
+        "fix": "The wide bar then looks far bigger than it is. Heights should be $2$ and $1$, so that areas are 20 and 30.",
+        "question": {
+          "prompt": "What height should the class 10–40 (frequency 30) have?",
+          "inputs": [
+            {
+              "kind": "choice",
+              "options": [
+                "30",
+                "3",
+                "1"
+              ]
+            }
+          ],
+          "answers": [
+            {
+              "value": 2
+            }
+          ],
+          "hint": "30 ÷ 30.",
+          "solution": "$1$."
+        }
+      }
+    },
+    {
+      "id": "1.4",
+      "title": "Representation of continuous data: cumulative frequency graphs",
+      "theory": {
+        "lead": "Plot cumulative frequency against upper class boundaries and join with a smooth curve (or straight lines). Read across from a frequency to estimate a value, or up from a value to estimate a count.",
+        "rule": "$\\text{median at } \\tfrac n2, \\quad Q_1 \\text{ at } \\tfrac n4, \\quad Q_3 \\text{ at } \\tfrac{3n}{4}$",
+        "ideas": [
+          [
+            "Start at zero",
+            "Plot $(\\text{lowest boundary}, 0)$."
+          ],
+          [
+            "“More than”",
+            "Subtract the reading from the total."
+          ],
+          [
+            "Percentiles",
+            "The 75th percentile is read at $0.75n$."
+          ],
+          [
+            "Estimates",
+            "Readings assume values spread evenly within classes."
+          ]
+        ],
+        "figures": [
+          {
+            "xMin": 0,
+            "xMax": 105,
+            "yMin": -5,
+            "yMax": 215,
+            "xStep": 20,
+            "yStep": 50,
+            "xLabel": "rooms occupied",
+            "yLabel": "cumulative frequency",
+            "alt": "A cumulative frequency curve for 200 days, rising steeply between 40 and 60 rooms",
+            "curves": [
+              {
+                "points": [
+                  [
+                    0.5,
+                    0
+                  ],
+                  [
+                    20.5,
+                    12
+                  ],
+                  [
+                    40.5,
+                    42
+                  ],
+                  [
+                    50.5,
+                    100
+                  ],
+                  [
+                    60.5,
+                    152
+                  ],
+                  [
+                    70.5,
+                    182
+                  ],
+                  [
+                    100.5,
+                    200
+                  ]
+                ],
+                "accent": true
+              }
+            ],
+            "points": [
+              {
+                "x": 20.5,
+                "y": 12
+              },
+              {
+                "x": 40.5,
+                "y": 42
+              },
+              {
+                "x": 50.5,
+                "y": 100
+              },
+              {
+                "x": 60.5,
+                "y": 152
+              },
+              {
+                "x": 70.5,
+                "y": 182
+              },
+              {
+                "x": 100.5,
+                "y": 200
+              }
+            ],
+            "lines": [
+              {
+                "y": 150,
+                "label": "0.75n"
+              }
+            ]
+          }
+        ]
+      },
+      "worked": {
+        "title": "Reading a quartile",
+        "problem": "Cumulative frequencies at upper boundaries $50.5$ and $60.5$ are $100$ and $152$ (out of 200). Estimate the upper quartile.",
+        "steps": [
+          [
+            "$Q_3$ at $150$",
+            "$0.75 \\times 200$."
+          ],
+          [
+            "$50.5 + \\tfrac{50}{52} \\times 10 \\approx 60.1$",
+            "Interpolate in the class."
+          ]
+        ]
+      },
+      "practice": [
+        {
+          "prompt": "With cumulative frequencies 12 at 20.5 and 42 at 40.5 (out of 200), estimate how many values exceed 30.5.",
+          "inputs": [
+            {
+              "label": "≈",
+              "kind": "number"
+            }
+          ],
+          "answers": [
+            {
+              "value": "173",
+              "tol": 3
+            }
+          ],
+          "hint": "About 27 are below 30.5.",
+          "solution": "$200 - 27 = 173$."
+        },
+        {
+          "prompt": "For 80 values, at which cumulative frequency do you read the median?",
+          "inputs": [
+            {
+              "label": "=",
+              "kind": "number"
+            }
+          ],
+          "answers": [
+            {
+              "value": "40"
+            }
+          ],
+          "hint": "$\\tfrac n2$.",
+          "solution": "$40$."
+        }
+      ]
+    },
+    {
+      "id": "1.5",
+      "title": "Comparing different data representations",
+      "theory": {
+        "lead": "Each diagram suits some questions and hides others.",
+        "rule": "$\\text{stem-and-leaf: raw values} \\quad \\text{histogram: shape} \\quad \\text{cumulative frequency: medians and counts}$",
+        "ideas": [
+          [
+            "Small data sets",
+            "Stem-and-leaf diagrams keep exact values."
+          ],
+          [
+            "Grouped data",
+            "Histograms and cumulative frequency graphs lose individual values."
+          ],
+          [
+            "What a diagram cannot show",
+            "A histogram of daily sunshine cannot tell you which days were sunny."
+          ],
+          [
+            "Totals",
+            "Compare the areas (or final cumulative frequencies) to check nothing is missing."
+          ]
+        ]
+      },
+      "worked": {
+        "title": "Checking a histogram",
+        "problem": "A histogram for August (31 days) has bars of width 2 and densities 1, 2, 4, 7. Is any data missing?",
+        "steps": [
+          [
+            "Area $= 2(1 + 2 + 4 + 7) = 28$",
+            "Frequencies."
+          ],
+          [
+            "$28 < 31$: three days are missing",
+            "Compare with the total."
+          ]
+        ]
+      },
+      "practice": [
+        {
+          "prompt": "Which representation lets you find the exact median of 15 values?",
+          "inputs": [
+            {
+              "kind": "choice",
+              "options": [
+                "Histogram",
+                "Stem-and-leaf diagram",
+                "Cumulative frequency graph"
+              ]
+            }
+          ],
+          "answers": [
+            {
+              "value": 1
+            }
+          ],
+          "hint": "Which keeps every value?",
+          "solution": "Stem-and-leaf."
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    [
+      "Frequency density",
+      "$\\dfrac{\\text{frequency}}{\\text{class width}}$",
+      "1.3"
+    ],
+    [
+      "Area",
+      "bar area $\\propto$ frequency",
+      "1.3"
+    ],
+    [
+      "Quartiles from cf",
+      "$Q_1, Q_2, Q_3$ at $\\tfrac n4, \\tfrac n2, \\tfrac{3n}4$",
+      "1.4"
+    ]
+  ]
+}

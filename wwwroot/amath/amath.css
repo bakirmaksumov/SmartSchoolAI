@@ -279,3 +279,10 @@ html.dark-style .amath {
 .amath .am-review-mark { margin-top: .5rem; display: grid; gap: .3rem; }
 .amath .am-review-mark input { width: 5rem; border: 1px solid var(--am-border); border-radius: 6px; padding: .25rem .4rem; }
 .amath .am-v1 { padding-left: 1.2rem; }
+
+/* Data tables in questions (statistics): frequency tables, stem-and-leaf diagrams. */
+.amath .am-table-wrap { overflow-x: auto; margin: .5rem 0 .75rem; }
+.amath .am-table { border-collapse: collapse; font-size: .95rem; min-width: 12rem; }
+.amath .am-table caption { caption-side: top; font-size: .85rem; color: var(--am-muted); padding-bottom: .25rem; }
+.amath .am-table th, .amath .am-table td { border: 1px solid var(--am-border); padding: .3rem .6rem; text-align: center; }
+.amath .am-table thead th, .amath .am-table tbody th { background: var(--am-soft); font-weight: 600; }

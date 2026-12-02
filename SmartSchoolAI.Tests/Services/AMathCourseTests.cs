@@ -177,7 +177,14 @@ public class AMathCourseTests : IDisposable
                     };
                     Assert.True(ExitTest.Correct(input, given, key), $"{test.ChapterKey} {part.Id}.{input.Id}");
                     if (input.Kind == "number")
-                        Assert.False(ExitTest.Correct(input, JsonValue.Create(((MathAnswer.Number((string?)key["value"] ?? (string)key["values"]![0]!) ?? 0) + 1).ToString(System.Globalization.CultureInfo.InvariantCulture)), key), $"{test.ChapterKey} {part.Id}.{input.Id} accepts a wrong value");
+                    {
+                        // "Nearby": 1 away, or just outside the tolerance of a graph reading.
+                        var away = 1 + 2 * ((double?)key["tol"] ?? 0);
+                        var wrong = (MathAnswer.Number((string?)key["value"] ?? (string)key["values"]![0]!) ?? 0) + away;
+                        Assert.False(ExitTest.Correct(input, JsonValue.Create(wrong.ToString(System.Globalization.CultureInfo.InvariantCulture)), key), $"{test.ChapterKey} {part.Id}.{input.Id} accepts a wrong value");
+                        if (key["tol"] is not null)
+                            Assert.True(ExitTest.Correct(input, JsonValue.Create(((MathAnswer.Number((string)key["value"]!) ?? 0) + (double)key["tol"]! * 0.9).ToString(System.Globalization.CultureInfo.InvariantCulture)), key), $"{test.ChapterKey} {part.Id}.{input.Id} rejects a reading within its tolerance");
+                    }
                 }
     }
 

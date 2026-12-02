@@ -76,7 +76,7 @@ test("the course page: two groups, four books, every chapter in the order of its
   await expect(student.locator('[data-book="ps1"] [data-chapter-card]')).toHaveCount(8);
   await expect(student.locator('[data-book="ps2"] [data-chapter-card]')).toHaveCount(6);
   await expect(student.locator('[data-chapter-card="pm23-further-algebra"] [data-syllabus]')).toHaveText("3.1");
-  await expect(student.locator('[data-chapter-card="ps1-representation-of-data"] [data-status="planned"]')).toBeVisible();
+  await expect(student.locator('[data-chapter-card="ps1-central-tendency"] [data-status="planned"]')).toBeVisible();
   await expect(student.locator('[data-chapter-card="pm1-functions"] [data-start]')).toHaveText(/Start lesson/);
   await shot(student, "course-catalog");
 });
@@ -213,7 +213,7 @@ test("the teacher's preview: the drawing tool works, nothing is saved or handed 
 test("every ready chapter on the lesson engine: all its slides open, graphs drawn, no errors", async () => {
   test.setTimeout(240_000);
   const errors = watchErrors(student);
-  for (const path of ["/AMath/pm1/Functions", "/AMath/pm1/CoordinateGeometry", "/AMath/pm1/CircularMeasure", "/AMath/pm1/Trigonometry", "/AMath/pm1/Series", "/AMath/pm1/Differentiation", "/AMath/pm1/FurtherDifferentiation", "/AMath/pm1/Integration", "/AMath/pm23/Algebra", "/AMath/pm23/LogarithmsAndExponentials", "/AMath/pm23/Trigonometry", "/AMath/pm23/Differentiation", "/AMath/pm23/Integration", "/AMath/pm23/NumericalSolutions", "/AMath/pm23/FurtherAlgebra", "/AMath/pm23/FurtherCalculus", "/AMath/pm23/Vectors", "/AMath/pm23/DifferentialEquations", "/AMath/pm23/ComplexNumbers"]) {
+  for (const path of ["/AMath/pm1/Functions", "/AMath/pm1/CoordinateGeometry", "/AMath/pm1/CircularMeasure", "/AMath/pm1/Trigonometry", "/AMath/pm1/Series", "/AMath/pm1/Differentiation", "/AMath/pm1/FurtherDifferentiation", "/AMath/pm1/Integration", "/AMath/pm23/Algebra", "/AMath/pm23/LogarithmsAndExponentials", "/AMath/pm23/Trigonometry", "/AMath/pm23/Differentiation", "/AMath/pm23/Integration", "/AMath/pm23/NumericalSolutions", "/AMath/pm23/FurtherAlgebra", "/AMath/pm23/FurtherCalculus", "/AMath/pm23/Vectors", "/AMath/pm23/DifferentialEquations", "/AMath/pm23/ComplexNumbers", "/AMath/ps1/RepresentationOfData"]) {
     await student.goto(path + "#s-1");
     const total = await student.evaluate(() => JSON.parse(document.getElementById("amath-config")!.textContent!).slides.length);
     let graphs = 0;
@@ -226,6 +226,13 @@ test("every ready chapter on the lesson engine: all its slides open, graphs draw
     }
     expect(graphs, `${path}: curves drawn across its slides`).toBeGreaterThan(0);
   }
+  // Statistics questions carry data tables, drawn as real tables under the question (not raw text).
+  await student.goto("/AMath/ps1/RepresentationOfData#s-1");
+  const last = await student.evaluate(() => JSON.parse(document.getElementById("amath-config")!.textContent!).slides.length);
+  await student.goto(`/AMath/ps1/RepresentationOfData#s-${last}`);
+  await expect(student.locator('#case [data-question="q1"] table.am-table th', { hasText: "Cumulative frequency" })).toBeVisible();
+  await expect(student.locator('#case [data-question="q4"] table.am-table caption')).toHaveText("Key: 1 | 5 represents 15");
+  expect(await student.locator("#case table.am-table").count()).toBe(5);
   expect(errors).toEqual([]);
 });
 

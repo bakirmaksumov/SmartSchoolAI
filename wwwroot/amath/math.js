@@ -152,7 +152,8 @@
     if (kind === 'numbers') return sameSet(numbers(given), key.values.map(number), key);
     if (kind === 'expression') return (key.values || [key.value]).some(k => sameExpression(given, k, !!key.plusC));
     const g = number(given);
-    return g !== null && (key.values || [key.value]).some(k => { const v = number(k); return v !== null && sameNumber(g, v, key); });
+    return g !== null && (key.values || [key.value]).some(k => { const v = number(k);
+      return v !== null && (typeof key.tol === 'number' ? Math.abs(g - v) <= key.tol + 1e-9 : sameNumber(g, v, key)); });
   }
 
   // ── Formulas ───────────────────────────────────────────────────────────────────────────────────────────────────
@@ -235,6 +236,14 @@
     for (const t of spec.labels || []) g += `<text class="am-point-label" x="${f.X(t.x)}" y="${f.Y(t.y)}" text-anchor="${t.anchor || 'start'}">${esc(t.text)}</text>`;
     return g;
   }
+  /** A data table for a question: { head?: [..], rows: [[..]], caption? }. Cells may contain $TeX$; text is escaped. */
+  function table(t) {
+    if (!t || !Array.isArray(t.rows)) return '';
+    const cell = (tag, c) => `<${tag}>${esc(c)}</${tag}>`;
+    return `<div class="am-table-wrap"><table class="am-table">${t.caption ? `<caption>${esc(t.caption)}</caption>` : ''}
+      ${t.head ? `<thead><tr>${t.head.map(c => cell('th', c)).join('')}</tr></thead>` : ''}
+      <tbody>${t.rows.map(r => `<tr>${r.map((c, i) => cell(i === 0 && t.rowHeads ? 'th' : 'td', c)).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }
   /** A graph as an SVG string; `inner` adds layers (the drawing editor's). */
   function plot(spec, extra = {}) {
     const f = frame(spec);
@@ -245,5 +254,5 @@
       ${spec.title ? `<title>${esc(spec.title)}</title>` : ''}${axes(spec, f)}<g clip-path="url(#${clip})">${figure(spec, f)}</g>${extra.inner || ''}</svg>`;
   }
 
-  window.AMathMath = { parse, number, numbers, sameNumber, sameSet, sameExpression, check, tex, plot, frame, esc, fmt };
+  window.AMathMath = { parse, number, numbers, sameNumber, sameSet, sameExpression, check, tex, plot, table, frame, esc, fmt };
 })();

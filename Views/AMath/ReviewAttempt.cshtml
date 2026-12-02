@@ -45,6 +45,7 @@
       const root = document.getElementById('review-root');
       const shown = v => v === undefined || v === '' ? '<em>no answer</em>' : esc(String(v));
       root.innerHTML = d.test.questions.map(q => `<section class="study-question" data-question="${q.id}"><h3>${q.number}. ${q.stem || ''}</h3>
+        ${q.table ? m.table(q.table) : ''}
         ${q.figure ? `<figure class="am-figure">${m.plot(q.figure)}</figure>` : ''}
         ${q.parts.map(p => {
           const r = d.results[p.id] || {}, ans = d.answers[p.id] || {}, manual = r.status === 'review' || r.status === 'reviewed';
