@@ -1,0 +1,256 @@
+{
+  "key": "pm1-series",
+  "title": "Series",
+  "summary": "The binomial expansion of (a + b)ⁿ, binomial coefficients, arithmetic and geometric progressions, and the sum to infinity.",
+  "overview": {
+    "lead": "A series adds up the terms of a sequence. This chapter has two families: the binomial expansion, which multiplies out $(a + b)^n$ term by term, and progressions — arithmetic ones that grow by adding, geometric ones that grow (or shrink) by multiplying.",
+    "goals": [
+      "expand $(a + b)^n$ using Pascal’s triangle or $\\binom{n}{r}$",
+      "find a particular term, such as the term independent of $x$",
+      "use the $n$th term and the sum of an arithmetic progression",
+      "use the $n$th term and the sum of a geometric progression",
+      "find the sum to infinity of a convergent geometric progression"
+    ],
+    "figures": [
+      { "xMin": 0, "xMax": 9, "yMin": 0, "yMax": 2.5, "yStep": 0.5, "alt": "Partial sums of 1 + 1/2 + 1/4 + … climbing towards 2",
+        "lines": [ { "y": 2, "label": "S∞ = 2" } ],
+        "points": [ { "x": 1, "y": 1 }, { "x": 2, "y": 1.5 }, { "x": 3, "y": 1.75 }, { "x": 4, "y": 1.875 }, { "x": 5, "y": 1.9375 }, { "x": 6, "y": 1.96875 }, { "x": 7, "y": 1.984 }, { "x": 8, "y": 1.992 } ],
+        "labels": [ { "x": 1.2, "y": 0.75, "text": "S₁ = 1" }, { "x": 6.2, "y": 1.7, "text": "Sₙ → 2" } ],
+        "caption": "The sums $S_n$ of $1 + \\tfrac12 + \\tfrac14 + \\dots$ get ever closer to $2$." }
+    ]
+  },
+  "vocab": [
+    [ "Binomial", "$a + b$", "An expression with two terms." ],
+    [ "Pascal’s triangle", "$1 \\quad 4 \\quad 6 \\quad 4 \\quad 1$", "Each number is the sum of the two above it; row $n$ gives the coefficients of $(a + b)^n$." ],
+    [ "Binomial coefficient", "$\\binom{n}{r} = \\dfrac{n!}{r!\\,(n - r)!}$", "The number in row $n$, position $r$ of Pascal’s triangle; also written ${}^nC_r$." ],
+    [ "Arithmetic progression", "$5, 8, 11, 14, \\dots$", "Each term is the one before plus a fixed common difference $d$." ],
+    [ "Geometric progression", "$3, 6, 12, 24, \\dots$", "Each term is the one before times a fixed common ratio $r$." ],
+    [ "Sum to infinity", "$S_\\infty = \\dfrac{a}{1 - r}$", "The limit of $S_n$ for a geometric progression with $|r| < 1$." ],
+    [ "Convergent", "$|r| < 1$", "A series whose sums settle towards a limit." ]
+  ],
+  "warmupBrief": "Powers and factorials, the building blocks of the chapter.",
+  "warmup": [
+    { "prompt": "Evaluate $(-2)^5$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "-32" } ],
+      "hint": "An odd power keeps the sign.", "solution": "$-32$." },
+    { "prompt": "Simplify $(3x^2)^3$.", "inputs": [ { "label": "=", "kind": "expression" } ], "answers": [ { "value": "27x^6" } ],
+      "hint": "Cube the 3 and the $x^2$.", "solution": "$27x^6$." },
+    { "prompt": "Evaluate $\\dfrac{6!}{2!\\,4!}$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "15" } ],
+      "hint": "$\\tfrac{720}{2 \\times 24}$.", "solution": "$15$." }
+  ],
+  "sections": [
+    {
+      "id": "6.1", "title": "Binomial expansion of (a + b)ⁿ",
+      "theory": {
+        "lead": "Multiplying out $(a + b)^n$ gives $n + 1$ terms; the powers of $a$ go down as the powers of $b$ go up, and the coefficients come from Pascal’s triangle.",
+        "rule": "$(a + b)^4 = a^4 + 4a^3b + 6a^2b^2 + 4ab^3 + b^4$",
+        "ideas": [
+          [ "Pascal’s triangle", "Rows $1;\\ 1\\ 1;\\ 1\\ 2\\ 1;\\ 1\\ 3\\ 3\\ 1;\\ 1\\ 4\\ 6\\ 4\\ 1$ — each entry is the sum of the two above." ],
+          [ "Powers add to $n$", "In every term of $(a + b)^n$ the powers of $a$ and $b$ add up to $n$." ],
+          [ "Brackets on each term", "With $(2 + 3x)^4$, write $(3x)^2 = 9x^2$, not $3x^2$." ],
+          [ "Negative terms", "$(a - b)^n$ is $(a + (-b))^n$: the signs alternate." ]
+        ]
+      },
+      "worked": {
+        "title": "A full expansion",
+        "problem": "Expand $(2 + x)^4$.",
+        "steps": [
+          [ "Row 4: $1, 4, 6, 4, 1$", "The coefficients." ],
+          [ "$2^4 + 4(2^3)x + 6(2^2)x^2 + 4(2)x^3 + x^4$", "Powers of 2 falling, powers of $x$ rising." ],
+          [ "$16 + 32x + 24x^2 + 8x^3 + x^4$", "Simplified." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Find the coefficient of $x^2$ in the expansion of $(1 + 3x)^4$.", "inputs": [ { "label": "coefficient =", "kind": "number" } ], "answers": [ { "value": "54" } ],
+          "hint": "$6 \\times (3x)^2$.", "solution": "$6 \\times 9 = 54$." },
+        { "prompt": "Find the coefficient of $x^3$ in the expansion of $(2 - x)^5$.", "inputs": [ { "label": "coefficient =", "kind": "number" } ], "answers": [ { "value": "-40" } ],
+          "hint": "Row 5: $1, 5, 10, 10, 5, 1$; the $x^3$ term is $10 \\times 2^2 \\times (-x)^3$.", "solution": "$10 \\times 4 \\times (-1) = -40$." }
+      ],
+      "mistake": {
+        "title": "Not raising the whole term",
+        "work": "In $(1 + 2x)^3$ the $x^2$ term is $3 \\times 2x^2 = 6x^2$.",
+        "fix": "The whole of $2x$ is squared: $3 \\times (2x)^2 = 3 \\times 4x^2 = 12x^2$.",
+        "question": { "prompt": "What is the coefficient of $x^2$ in $(1 + 2x)^3$?", "inputs": [ { "kind": "choice", "options": [ "$6$", "$12$", "$36$" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "Square $2x$ first.", "solution": "$3 \\times 4 = 12$." }
+      }
+    },
+    {
+      "id": "6.2", "title": "Binomial coefficients",
+      "theory": {
+        "lead": "For large $n$, Pascal’s triangle is slow. The binomial coefficient gives any entry directly, and with it any single term of an expansion.",
+        "rule": "$(a + b)^n = \\displaystyle\\sum_{r=0}^{n} \\binom{n}{r} a^{n-r} b^r, \\qquad \\binom{n}{r} = \\frac{n!}{r!\\,(n - r)!}$",
+        "ideas": [
+          [ "The general term", "The term in $b^r$ is $\\binom{n}{r} a^{n-r} b^r$." ],
+          [ "$(1 + x)^n$", "$1 + nx + \\dfrac{n(n - 1)}{2}x^2 + \\dfrac{n(n - 1)(n - 2)}{6}x^3 + \\dots$" ],
+          [ "Term independent of $x$", "Write the power of $x$ in the general term, set it to $0$ and solve for $r$." ],
+          [ "Symmetry", "$\\binom{n}{r} = \\binom{n}{n - r}$, for example $\\binom{8}{6} = \\binom{8}{2} = 28$." ]
+        ]
+      },
+      "worked": {
+        "title": "The term independent of x",
+        "problem": "Find the term independent of $x$ in the expansion of $\\left(x + \\dfrac{2}{x}\\right)^6$.",
+        "steps": [
+          [ "$\\binom{6}{r} x^{6-r} \\left(\\dfrac{2}{x}\\right)^r = \\binom{6}{r} 2^r x^{6-2r}$", "The general term." ],
+          [ "$6 - 2r = 0 \\Rightarrow r = 3$", "No $x$ left." ],
+          [ "$\\binom{6}{3} \\times 2^3 = 20 \\times 8 = 160$", "The term." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Evaluate $\\binom{7}{3}$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "35" } ],
+          "hint": "$\\dfrac{7 \\times 6 \\times 5}{3 \\times 2 \\times 1}$.", "solution": "$35$." },
+        { "prompt": "Find the coefficient of $x^2$ in the expansion of $\\left(x - \\dfrac{3}{x}\\right)^6$.", "inputs": [ { "label": "coefficient =", "kind": "number" } ], "answers": [ { "value": "135" } ],
+          "hint": "General term $\\binom{6}{r}(-3)^r x^{6-2r}$; set $6 - 2r = 2$.", "solution": "$r = 2$: $15 \\times 9 = 135$." },
+        { "prompt": "Find the coefficient of $x^2$ in the expansion of $(1 + x)^{10}$.", "inputs": [ { "label": "coefficient =", "kind": "number" } ], "answers": [ { "value": "45" } ],
+          "hint": "$\\binom{10}{2}$.", "solution": "$\\tfrac{10 \\times 9}{2} = 45$." }
+      ]
+    },
+    {
+      "id": "6.3", "title": "Arithmetic progressions",
+      "theory": {
+        "lead": "An arithmetic progression (AP) adds the same common difference each time, so plotted against $n$ its terms lie on a straight line.",
+        "rule": "$u_n = a + (n - 1)d, \\qquad S_n = \\tfrac{n}{2}\\big(2a + (n - 1)d\\big) = \\tfrac{n}{2}(a + l)$",
+        "ideas": [
+          [ "Why $n - 1$", "The first term has no $d$ added; the $n$th term has $n - 1$ of them." ],
+          [ "Gauss’s trick", "Write the sum forwards and backwards and add: each pair makes $a + l$, and there are $n$ pairs, so $2S_n = n(a + l)$." ],
+          [ "Two facts, two unknowns", "Two pieces of information about an AP give simultaneous equations in $a$ and $d$." ],
+          [ "$1 + 2 + \\dots + n$", "$= \\tfrac12 n(n + 1)$." ]
+        ],
+        "figures": [ { "xMin": 0, "xMax": 7, "yMin": 0, "yMax": 22, "yStep": 5, "alt": "The terms 5, 8, 11, 14, 17, 20 lying on a straight line",
+          "curves": [ { "fn": "2+3x", "from": 0.5, "to": 6.5, "dashed": true } ],
+          "points": [ { "x": 1, "y": 5, "label": "5" }, { "x": 2, "y": 8, "label": "8" }, { "x": 3, "y": 11, "label": "11" }, { "x": 4, "y": 14, "label": "14" }, { "x": 5, "y": 17, "label": "17" }, { "x": 6, "y": 20, "label": "20" } ],
+          "caption": "An AP with $a = 5$, $d = 3$: the terms rise by the same step." } ]
+      },
+      "worked": {
+        "title": "A term and a sum",
+        "problem": "For the AP $5, 8, 11, \\dots$ find the 20th term and the sum of the first 20 terms.",
+        "steps": [
+          [ "$a = 5,\\ d = 3$", "Read from the sequence." ],
+          [ "$u_{20} = 5 + 19 \\times 3 = 62$", "$n - 1 = 19$ steps." ],
+          [ "$S_{20} = \\tfrac{20}{2}(5 + 62) = 670$", "First plus last, times $\\tfrac n2$." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "An AP has first term $40$ and common difference $-3$. Find the 15th term.", "inputs": [ { "label": "u₁₅ =", "kind": "number" } ], "answers": [ { "value": "-2" } ],
+          "hint": "$40 + 14 \\times (-3)$.", "solution": "$-2$." },
+        { "prompt": "Find $1 + 2 + 3 + \\dots + 100$.", "inputs": [ { "label": "sum =", "kind": "number" } ], "answers": [ { "value": "5050" } ],
+          "hint": "$\\tfrac{n}{2}(a + l)$.", "solution": "$50 \\times 101 = 5050$." },
+        { "prompt": "An AP has first term $3$ and the sum of its first $10$ terms is $120$. Find the common difference.", "inputs": [ { "label": "d =", "kind": "number" } ], "answers": [ { "value": "2" } ],
+          "hint": "$5(6 + 9d) = 120$.", "solution": "$6 + 9d = 24$, $d = 2$." }
+      ],
+      "mistake": {
+        "title": "Adding $n$ differences instead of $n - 1$",
+        "work": "The AP $7, 11, 15, \\dots$ has 10th term $7 + 10 \\times 4 = 47$.",
+        "fix": "From the 1st term to the 10th there are 9 steps: $7 + 9 \\times 4 = 43$.",
+        "question": { "prompt": "What is the 10th term of $7, 11, 15, \\dots$?", "inputs": [ { "kind": "choice", "options": [ "$47$", "$43$", "$40$" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "$a + (n - 1)d$.", "solution": "$7 + 36 = 43$." }
+      }
+    },
+    {
+      "id": "6.4", "title": "Geometric progressions",
+      "theory": {
+        "lead": "A geometric progression (GP) multiplies by the same common ratio each time, so its terms grow or shrink exponentially.",
+        "rule": "$u_n = ar^{n-1}, \\qquad S_n = \\dfrac{a(1 - r^n)}{1 - r} = \\dfrac{a(r^n - 1)}{r - 1} \\quad (r \\ne 1)$",
+        "ideas": [
+          [ "Finding $r$", "Divide any term by the one before: $r = \\dfrac{u_2}{u_1}$." ],
+          [ "Two terms given", "Divide one equation by the other: $\\dfrac{ar^4}{ar} = r^3$ removes $a$." ],
+          [ "Where $S_n$ comes from", "$S_n - rS_n = a - ar^n$: almost every term cancels." ],
+          [ "Which form", "Use $\\dfrac{a(r^n - 1)}{r - 1}$ when $r > 1$ to keep the numbers positive." ]
+        ],
+        "figures": [ { "xMin": 0, "xMax": 6, "yMin": 0, "yMax": 50, "yStep": 10, "alt": "The terms 3, 6, 12, 24, 48 on an exponential curve",
+          "curves": [ { "fn": "3*2^(x-1)", "from": 0.5, "to": 5.1, "dashed": true } ],
+          "points": [ { "x": 1, "y": 3, "label": "3" }, { "x": 2, "y": 6, "label": "6" }, { "x": 3, "y": 12, "label": "12" }, { "x": 4, "y": 24, "label": "24" }, { "x": 5, "y": 48, "label": "48", "dx": -24 } ],
+          "caption": "A GP with $a = 3$, $r = 2$: each term doubles." } ]
+      },
+      "worked": {
+        "title": "A term and a sum",
+        "problem": "For the GP $3, 6, 12, \\dots$ find the 8th term and the sum of the first 8 terms.",
+        "steps": [
+          [ "$a = 3,\\ r = 2$", "$\\tfrac63 = 2$." ],
+          [ "$u_8 = 3 \\times 2^7 = 384$", "Seven multiplications." ],
+          [ "$S_8 = \\dfrac{3(2^8 - 1)}{2 - 1} = 765$", "The $r > 1$ form." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "The 2nd term of a GP is $12$ and the 5th term is $96$. Find the common ratio and the first term.", "inputs": [ { "label": "r =", "kind": "number" }, { "label": "a =", "kind": "number" } ], "answers": [ { "value": "2" }, { "value": "6" } ],
+          "hint": "$\\dfrac{ar^4}{ar} = r^3 = 8$.", "solution": "$r = 2$, $a = \\tfrac{12}{2} = 6$." },
+        { "prompt": "Find the sum of the first 6 terms of the GP $1, 3, 9, \\dots$", "inputs": [ { "label": "S₆ =", "kind": "number" } ], "answers": [ { "value": "364" } ],
+          "hint": "$\\dfrac{3^6 - 1}{3 - 1}$.", "solution": "$\\tfrac{728}{2} = 364$." }
+      ]
+    },
+    {
+      "id": "6.5", "title": "Infinite geometric series",
+      "theory": {
+        "lead": "When $|r| < 1$ the term $r^n$ shrinks to zero, so $S_n$ settles on a limit: the sum to infinity.",
+        "rule": "$S_\\infty = \\dfrac{a}{1 - r}, \\qquad \\text{valid only for } |r| < 1$",
+        "ideas": [
+          [ "Why", "$S_n = \\dfrac{a(1 - r^n)}{1 - r}$ and $r^n \\to 0$ when $|r| < 1$." ],
+          [ "Convergence condition", "If $r$ depends on $x$, solve $-1 < r < 1$ to find where the series converges." ],
+          [ "Negative ratio", "With $r < 0$ the sums overshoot and undershoot alternately, closing in on $S_\\infty$." ],
+          [ "No limit", "For $|r| \\ge 1$ the sums grow without bound or keep oscillating: there is no sum to infinity." ]
+        ],
+        "figures": [ { "xMin": 0, "xMax": 9, "yMin": 0, "yMax": 26, "yStep": 5, "alt": "Partial sums of 24 − 12 + 6 − … oscillating towards 16",
+          "lines": [ { "y": 16, "label": "S∞ = 16" } ],
+          "points": [ { "x": 1, "y": 24 }, { "x": 2, "y": 12 }, { "x": 3, "y": 18 }, { "x": 4, "y": 15 }, { "x": 5, "y": 16.5 }, { "x": 6, "y": 15.75 }, { "x": 7, "y": 16.125 }, { "x": 8, "y": 15.94 } ],
+          "caption": "$r = -\\tfrac12$: the sums swing either side of $16$, ever closer." } ]
+      },
+      "worked": {
+        "title": "A sum to infinity",
+        "problem": "Find the sum to infinity of $24 - 12 + 6 - \\dots$",
+        "steps": [
+          [ "$r = \\dfrac{-12}{24} = -\\tfrac12$", "$|r| < 1$, so it converges." ],
+          [ "$S_\\infty = \\dfrac{24}{1 - (-\\tfrac12)} = \\dfrac{24}{1.5} = 16$", "Careful with the double negative." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Find the sum to infinity of $5 + \\tfrac53 + \\tfrac59 + \\dots$", "inputs": [ { "label": "S∞ =", "kind": "number" } ], "answers": [ { "value": "7.5" } ],
+          "hint": "$r = \\tfrac13$.", "solution": "$\\dfrac{5}{2/3} = 7.5$." },
+        { "prompt": "A GP has first term $8$ and sum to infinity $20$. Find the common ratio.", "inputs": [ { "label": "r =", "kind": "number" } ], "answers": [ { "value": "0.6" } ],
+          "hint": "$\\dfrac{8}{1 - r} = 20$.", "solution": "$1 - r = 0.4$, $r = 0.6$." }
+      ],
+      "mistake": {
+        "title": "Using $S_\\infty$ when $|r| \\ge 1$",
+        "work": "$3 + 6 + 12 + \\dots$ has $S_\\infty = \\dfrac{3}{1 - 2} = -3$.",
+        "fix": "Here $r = 2$: the sums grow without limit, so there is no sum to infinity. The formula only applies for $|r| < 1$.",
+        "question": { "prompt": "What is the sum to infinity of $3 + 6 + 12 + \\dots$?", "inputs": [ { "kind": "choice", "options": [ "$-3$", "$6$", "It has none" ] } ], "answers": [ { "value": 2 } ],
+          "hint": "Check $|r|$.", "solution": "$r = 2$, so the series diverges." }
+      }
+    },
+    {
+      "id": "6.6", "title": "Further arithmetic and geometric series",
+      "theory": {
+        "lead": "Exam questions mix the two kinds of progression, link them to other topics, or set them in context: savings, salaries, distances.",
+        "rule": "$\\text{AP: } b - a = c - b \\qquad \\text{GP: } \\dfrac{b}{a} = \\dfrac{c}{b} \\iff b^2 = ac$",
+        "ideas": [
+          [ "Three consecutive terms", "Use the equal difference or the equal ratio to form an equation." ],
+          [ "In context", "Decide first: a fixed amount added each time is an AP, a fixed percentage is a GP ($r = 1.05$ for $+5\\%$)." ],
+          [ "Counting $n$", "Check whether the first year or day is $n = 1$; off-by-one errors are common." ],
+          [ "Trigonometric terms", "Terms like $\\sin^2 x$ follow the same rules; use identities to simplify $d$ or $r$." ]
+        ]
+      },
+      "worked": {
+        "title": "Three terms of a GP",
+        "problem": "The first three terms of a GP are $k + 4$, $k$ and $k - 3$. Find $k$ and the sum to infinity.",
+        "steps": [
+          [ "$k^2 = (k + 4)(k - 3) = k^2 + k - 12$", "Equal ratios: $b^2 = ac$." ],
+          [ "$k = 12$", "The $k^2$ terms cancel." ],
+          [ "$16, 12, 9$: $r = \\tfrac34$", "The terms." ],
+          [ "$S_\\infty = \\dfrac{16}{1 - \\frac34} = 64$", "$|r| < 1$." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "A saver puts in $200$ dollars in month 1 and $15$ dollars more each month than the month before. How much is put in altogether over 24 months?", "inputs": [ { "label": "total (dollars) =", "kind": "number" } ], "answers": [ { "value": "8940" } ],
+          "hint": "An AP: $S_{24} = 12(400 + 23 \\times 15)$.", "solution": "$12 \\times 745 = 8940$." },
+        { "prompt": "A salary of $30\\,000$ dollars rises by $5\\%$ each year. Find the total earned over 10 years, to the nearest dollar.", "inputs": [ { "label": "total (dollars) =", "kind": "number" } ], "answers": [ { "value": "30000*(1.05^10-1)/0.05", "dp": 0 } ],
+          "hint": "A GP with $r = 1.05$.", "solution": "$\\dfrac{30\\,000(1.05^{10} - 1)}{0.05} \\approx 377\\,337$." }
+      ]
+    }
+  ],
+  "formulas": [
+    [ "Binomial expansion", "$(a + b)^n = \\sum_{r=0}^{n} \\binom{n}{r} a^{n-r} b^r$", "6.2" ],
+    [ "Binomial coefficient", "$\\binom{n}{r} = \\dfrac{n!}{r!\\,(n - r)!}$", "6.2" ],
+    [ "AP $n$th term", "$u_n = a + (n - 1)d$", "6.3" ],
+    [ "AP sum", "$S_n = \\tfrac{n}{2}\\big(2a + (n - 1)d\\big)$", "6.3" ],
+    [ "GP $n$th term", "$u_n = ar^{n-1}$", "6.4" ],
+    [ "GP sum", "$S_n = \\dfrac{a(1 - r^n)}{1 - r}$", "6.4" ],
+    [ "Sum to infinity", "$S_\\infty = \\dfrac{a}{1 - r},\\ |r| < 1$", "6.5" ]
+  ]
+}
