@@ -17,7 +17,7 @@ Pages: printed page in the coursebook, PDF page in brackets. Exit tests are orig
 | 8 | Further differentiation | ready | pp. 235–237 (PDF 247–249) | pp. 312–313 (PDF 324–325) | 13 | 26 | 0 | 5 | 87 | keys complete, sources unique |
 | 9 | Integration | ready | pp. 276–279 (PDF 288–291) | pp. 315–316 (PDF 327–328) | 15 | 27 | 1 | 2 | 111 | keys complete, sources unique |
 
-## Pure Mathematics 2 & 3 — 8 of 11 chapters ready
+## Pure Mathematics 2 & 3 — 9 of 11 chapters ready
 
 | Ch | Title | Status | Review exercise | Answers | Questions | Parts | Drawing parts | Teacher-marked parts | Marks | Checks |
 |---:|---|---|---|---|---:|---:|---:|---:|---:|---|
@@ -29,7 +29,7 @@ Pages: printed page in the coursebook, PDF page in brackets. Exit tests are orig
 | 6 | Numerical solutions of equations | ready | pp. 155–157 (PDF 167–169) | pp. 331–332 (PDF 343–344) | 11 | 31 | 2 | 14 | 77 | keys complete, sources unique |
 | 7 | Further algebra | ready | pp. 182–183 (PDF 194–195) | pp. 335–335 (PDF 347–347) | 16 | 19 | 0 | 0 | 87 | keys complete, sources unique |
 | 8 | Further calculus | ready | pp. 203–205 (PDF 215–217) | pp. 337–337 (PDF 349–349) | 13 | 23 | 0 | 5 | 101 | keys complete, sources unique |
-| 9 | Vectors | planned | p. 240 (PDF 252) | pp. 341–342 (PDF 353–354) | 0 | 0 | 0 | 0 | 0 | — |
+| 9 | Vectors | ready | pp. 240–243 (PDF 252–255) | pp. 341–342 (PDF 353–354) | 12 | 39 | 0 | 10 | 127 | keys complete, sources unique |
 | 10 | Differential equations | planned | p. 262 (PDF 274) | pp. 343–344 (PDF 355–356) | 0 | 0 | 0 | 0 | 0 | — |
 | 11 | Complex numbers | planned | p. 297 (PDF 309) | pp. 347–349 (PDF 359–361) | 0 | 0 | 0 | 0 | 0 | — |
 
