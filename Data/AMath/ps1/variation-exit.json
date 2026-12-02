@@ -1,0 +1,1341 @@
+{
+  "chapter": "ps1-variation",
+  "version": 1,
+  "title": "Exit test · Measures of variation",
+  "intro": "Eighteen questions, one for each question of the chapter’s review exercise. Standard deviations to 3 significant figures unless stated. For quartiles of a list of n values, use the (n + 1)/4 and 3(n + 1)/4 positions. Diagrams and explanations are marked by your teacher.",
+  "source": {
+    "book": "ps1",
+    "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+    "chapter": 3,
+    "exercise": "End-of-chapter review exercise 3",
+    "printed": [
+      83,
+      85
+    ],
+    "pdf": [
+      95,
+      97
+    ],
+    "answers": {
+      "printed": [
+        230,
+        230
+      ],
+      "pdf": [
+        242,
+        242
+      ]
+    },
+    "reproduction": "equivalent"
+  },
+  "notes": "Original questions written for SmartSchoolAI, one per item of the source exercise, same skills with different data; every statistic in the keys was recomputed.",
+  "questions": [
+    {
+      "id": "q1",
+      "number": 1,
+      "stem": "Four boys and six girls count the money in their pockets. Each boy has 1.50 dollars, and the mean for the ten children is 2.70 dollars.",
+      "source": {
+        "question": "1",
+        "printed": 83,
+        "pdf": 95
+      },
+      "parts": [
+        {
+          "id": "q1a",
+          "label": "(a)",
+          "prompt": "Find the girls’ total, in dollars.",
+          "marks": 1,
+          "inputs": [
+            {
+              "id": "v",
+              "kind": "number",
+              "label": "="
+            }
+          ],
+          "key": {
+            "v": {
+              "value": "21"
+            }
+          },
+          "source": {
+            "item": "1(a)"
+          },
+          "solution": "$27 - 6 = 21$."
+        },
+        {
+          "id": "q1b",
+          "label": "(b)",
+          "prompt": "The six girls have equal amounts. Find the standard deviation of the ten amounts.",
+          "marks": 3,
+          "inputs": [
+            {
+              "id": "v",
+              "kind": "number",
+              "label": "σ ="
+            }
+          ],
+          "key": {
+            "v": {
+              "value": "sqrt(0.96)",
+              "sf": 3
+            }
+          },
+          "source": {
+            "item": "1(b)"
+          },
+          "solution": "Girls have 3.50 each: $\\tfrac{\\sum x^2}{10} = 8.25$, variance $8.25 - 2.7^2 = 0.96$, $\\sigma \\approx 0.980$ dollars."
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "number": 2,
+      "stem": "Ana was to record the times of all 24 runners in a race, but missed the first $x$ runners to finish; she recorded the times of all the others.",
+      "source": {
+        "question": "2",
+        "printed": 83,
+        "pdf": 95
+      },
+      "parts": [
+        {
+          "id": "q2a",
+          "label": "(a)",
+          "prompt": "For which value(s) of $x$ could she calculate the variance of all 24 times?",
+          "marks": 1,
+          "inputs": [
+            {
+              "id": "x",
+              "kind": "numbers",
+              "label": "x ="
+            }
+          ],
+          "key": {
+            "x": {
+              "values": [
+                "0"
+              ]
+            }
+          },
+          "source": {
+            "item": "2(a)"
+          },
+          "solution": "Every time is needed: $x = 0$."
+        },
+        {
+          "id": "q2b",
+          "label": "(b)",
+          "prompt": "For which values of $x$ could she find the interquartile range?",
+          "marks": 2,
+          "inputs": [
+            {
+              "id": "x",
+              "kind": "numbers",
+              "label": "x ="
+            }
+          ],
+          "key": {
+            "x": {
+              "values": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            }
+          },
+          "source": {
+            "item": "2(b)"
+          },
+          "solution": "$Q_1$ uses the 6th and 7th fastest times (position 6.25), so the first 5 can be missing: $x = 0, 1, 2, 3, 4, 5$."
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "number": 3,
+      "stem": "The quiz marks of 11 students are listed in ascending order, and the range equals the interquartile range.",
+      "source": {
+        "question": "3",
+        "printed": 83,
+        "pdf": 95
+      },
+      "parts": [
+        {
+          "id": "q3",
+          "label": "",
+          "prompt": "Find the greatest possible number of distinct marks.",
+          "marks": 2,
+          "inputs": [
+            {
+              "id": "n",
+              "kind": "number",
+              "label": "="
+            }
+          ],
+          "key": {
+            "n": {
+              "value": "7"
+            }
+          },
+          "source": {
+            "item": "3"
+          },
+          "solution": "$Q_1 = x_3$, $Q_3 = x_9$. Range = IQR forces $x_1 = x_2 = x_3$ and $x_9 = x_{10} = x_{11}$, leaving at most the 7 values $x_3, \\dots, x_9$ distinct."
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "number": 4,
+      "stem": "The depths of snow, $x$ m, at 40 points on a course satisfy $\\sum x = \\sum x^2$ (numerically).",
+      "source": {
+        "question": "4",
+        "printed": 83,
+        "pdf": 95
+      },
+      "parts": [
+        {
+          "id": "q4a",
+          "label": "(a)",
+          "prompt": "The mean depth is 0.9 m. Find the standard deviation.",
+          "marks": 2,
+          "inputs": [
+            {
+              "id": "v",
+              "kind": "number",
+              "label": "σ ="
+            }
+          ],
+          "key": {
+            "v": {
+              "value": "0.3"
+            }
+          },
+          "source": {
+            "item": "4(a)"
+          },
+          "solution": "$\\sum x = 36 = \\sum x^2$: variance $0.9 - 0.81 = 0.09$."
+        },
+        {
+          "id": "q4b",
+          "label": "(b)",
+          "prompt": "Overnight snow adds 2 cm everywhere. What happens to the mean and to the standard deviation?",
+          "marks": 2,
+          "inputs": [
+            {
+              "id": "c",
+              "kind": "choice",
+              "label": "",
+              "options": [
+                "Both increase by 0.02 m",
+                "The mean increases by 0.02 m; the SD is unchanged",
+                "Neither changes"
+              ]
+            }
+          ],
+          "key": {
+            "c": {
+              "value": 1
+            }
+          },
+          "source": {
+            "item": "4(b)"
+          },
+          "solution": "Adding a constant shifts the mean but not the spread."
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "number": 5,
+      "stem": "The box plots summarise a class’s percentage scores in three tests this term (first test at the bottom).",
+      "source": {
+        "question": "5",
+        "printed": 83,
+        "pdf": 95
+      },
+      "figure": {
+        "xMin": 25,
+        "xMax": 100,
+        "yMin": 0,
+        "yMax": 7,
+        "xStep": 10,
+        "xLabel": "score (%)",
+        "grid": false,
+        "alt": "Three box plots. First: 30, 45, 55, 62, 70. Second: 40, 50, 60, 70, 80. Third: 50, 62, 66, 78, 95.",
+        "segments": [
+          [
+            30,
+            1.5,
+            45,
+            1.5
+          ],
+          [
+            62,
+            1.5,
+            70,
+            1.5
+          ],
+          [
+            45,
+            1,
+            62,
+            1
+          ],
+          [
+            45,
+            2,
+            62,
+            2
+          ],
+          [
+            45,
+            1,
+            45,
+            2
+          ],
+          [
+            62,
+            1,
+            62,
+            2
+          ],
+          [
+            55,
+            1,
+            55,
+            2
+          ],
+          [
+            40,
+            3.5,
+            50,
+            3.5
+          ],
+          [
+            70,
+            3.5,
+            80,
+            3.5
+          ],
+          [
+            50,
+            3,
+            70,
+            3
+          ],
+          [
+            50,
+            4,
+            70,
+            4
+          ],
+          [
+            50,
+            3,
+            50,
+            4
+          ],
+          [
+            70,
+            3,
+            70,
+            4
+          ],
+          [
+            60,
+            3,
+            60,
+            4
+          ],
+          [
+            50,
+            5.5,
+            62,
+            5.5
+          ],
+          [
+            78,
+            5.5,
+            95,
+            5.5
+          ],
+          [
+            62,
+            5,
+            78,
+            5
+          ],
+          [
+            62,
+            6,
+            78,
+            6
+          ],
+          [
+            62,
+            5,
+            62,
+            6
+          ],
+          [
+            78,
+            5,
+            78,
+            6
+          ],
+          [
+            66,
+            5,
+            66,
+            6
+          ]
+        ],
+        "labels": [
+          {
+            "x": 27,
+            "y": 1.4,
+            "text": "1st"
+          },
+          {
+            "x": 27,
+            "y": 3.4,
+            "text": "2nd"
+          },
+          {
+            "x": 27,
+            "y": 5.4,
+            "text": "3rd"
+          }
+        ],
+        "yTicks": false
+      },
+      "parts": [
+        {
+          "id": "q5a",
+          "label": "(a)",
+          "prompt": "Describe the progress made by the class this term.",
+          "marks": 2,
+          "inputs": [
+            {
+              "id": "why",
+              "kind": "text",
+              "placeholder": "Your answer…"
+            }
+          ],
+          "key": {},
+          "source": {
+            "item": "5(a)"
+          },
+          "criteria": "B1 medians rise (55, 60, 66): scores improved. B1 a comment on spread, e.g. the top scores rose most.",
+          "solution": "Medians rose from 55 to 60 to 66; minimum and maximum also rose, so the class improved."
+        },
+        {
+          "id": "q5b",
+          "label": "(b)",
+          "prompt": "Which test’s scores are least skewed?",
+          "marks": 1,
+          "inputs": [
+            {
+              "id": "c",
+              "kind": "choice",
+              "label": "",
+              "options": [
+                "1st",
+                "2nd",
+                "3rd"
+              ]
+            }
+          ],
+          "key": {
+            "c": {
+              "value": 1
+            }
+          },
+          "source": {
+            "item": "5(b)"
+          },
+          "solution": "The 2nd: median central in the box, equal whiskers."
+        },
+        {
+          "id": "q5c",
+          "label": "(c)",
+          "prompt": "What type of skew do the other two tests have?",
+          "marks": 2,
+          "inputs": [
+            {
+              "id": "a",
+              "kind": "choice",
+              "label": "1st test",
+              "options": [
+                "negative",
+                "positive"
+              ]
+            },
+            {
+              "id": "b",
+              "kind": "choice",
+              "label": "3rd test",
+              "options": [
+                "negative",
+                "positive"
+              ]
+            }
+          ],
+          "key": {
+            "a": {
+              "value": 0
+            },
+            "b": {
+              "value": 1
+            }
+          },
+          "source": {
+            "item": "5(c)"
+          },
+          "solution": "1st: median nearer $Q_3$, negative. 3rd: median nearer $Q_1$ and long upper whisker, positive."
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "number": 6,
+      "stem": "Lengths of 70 snakes of two kinds.",
+      "table": {
+        "head": [
+          "Kind",
+          "Number",
+          "Mean (cm)",
+          "SD (cm)"
+        ],
+        "rows": [
+          [
+            "A",
+            "50",
+            "98.4",
+            "5.6"
+          ],
+          [
+            "B",
+            "20",
+            "80.2",
+            "3.9"
+          ]
+        ],
+        "rowHeads": true
+      },
+      "source": {
+        "question": "6",
+        "printed": 83,
+        "pdf": 95
+      },
+      "parts": [
+        {
+          "id": "q6a",
+          "label": "(a)",
+          "prompt": "Find the mean length of all 70 snakes.",
+          "marks": 3,
+          "inputs": [
+            {
+              "id": "v",
+              "kind": "number",
+              "label": "="
+            }
+          ],
+          "key": {
+            "v": {
+              "value": "93.2"
+            }
+          },
+          "source": {
+            "item": "6(a)"
+          },
+          "solution": "$\\tfrac{4920 + 1604}{70} = 93.2$ cm."
+        },
+        {
+          "id": "q6b",
+          "label": "(b)",
+          "prompt": "By first finding $\\sum x^2$ for each kind, find the standard deviation of all 70 lengths.",
+          "marks": 5,
+          "inputs": [
+            {
+              "id": "v",
+              "kind": "number",
+              "label": "σ ="
+            }
+          ],
+          "key": {
+            "v": {
+              "value": "9.71317",
+              "sf": 3
+            }
+          },
+          "source": {
+            "item": "6(b)"
+          },
+          "solution": "$\\sum x^2$: $50(5.6^2 + 98.4^2) = 485\\,696$ and $20(3.9^2 + 80.2^2) = 128\\,945$. Variance $\\tfrac{614\\,641}{70} - 93.2^2 \\approx 94.35$; $\\sigma \\approx 9.71$ cm."
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "number": 7,
+      "stem": "The scores of 11 darts players: 61, 45, 52, 58, 180, 49, 47, 55, 60, 53, 50.",
+      "source": {
+        "question": "7",
+        "printed": 84,
+        "pdf": 96
+      },
+      "parts": [
+        {
+          "id": "q7a",
+          "label": "(a)",
+          "prompt": "Find the range, the interquartile range and the standard deviation.",
+          "marks": 4,
+          "inputs": [
+            {
+              "id": "r",
+              "kind": "number",
+              "label": "range ="
+            },
+            {
+              "id": "i",
+              "kind": "number",
+              "label": "IQR ="
+            },
+            {
+              "id": "s",
+              "kind": "number",
+              "label": "σ ="
+            }
+          ],
+          "key": {
+            "r": {
+              "value": "135"
+            },
+            "i": {
+              "value": "11"
+            },
+            "s": {
+              "value": "36.8421",
+              "sf": 3
+            }
+          },
+          "source": {
+            "item": "7(a)"
+          },
+          "solution": "Ordered: 45, 47, 49, …, 61, 180. Range 135; $Q_1 = 49$, $Q_3 = 60$; $\\sigma \\approx 36.8$."
+        },
+        {
+          "id": "q7b",
+          "label": "(b)",
+          "prompt": "Which measure best summarises the variation? Why?",
+          "marks": 2,
+          "inputs": [
+            {
+              "id": "c",
+              "kind": "choice",
+              "label": "",
+              "options": [
+                "Range",
+                "Interquartile range",
+                "Standard deviation"
+              ]
+            }
+          ],
+          "key": {
+            "c": {
+              "value": 1
+            }
+          },
+          "source": {
+            "item": "7(b)"
+          },
+          "solution": "The IQR: the outlier 180 inflates both the range and the SD."
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "number": 8,
+      "stem": "The heights of 30 people have mean 168.4 cm and standard deviation 5.12 cm. A person of height 158.2 cm leaves the group.",
+      "source": {
+        "question": "8",
+        "printed": 84,
+        "pdf": 96
+      },
+      "parts": [
+        {
+          "id": "q8i",
+          "label": "(i)",
+          "prompt": "Find the mean height of the remaining 29 people, to 2 decimal places.",
+          "marks": 2,
+          "inputs": [
+            {
+              "id": "v",
+              "kind": "number",
+              "label": "="
+            }
+          ],
+          "key": {
+            "v": {
+              "value": "4893.8/29",
+              "dp": 2
+            }
+          },
+          "source": {
+            "item": "8(i)"
+          },
+          "solution": "$\\tfrac{5052 - 158.2}{29} \\approx 168.75$ cm."
+        },
+        {
+          "id": "q8ii",
+          "label": "(ii)",
+          "prompt": "Find $\\sum x^2$ for the original 30 people, and the standard deviation of the remaining 29.",
+          "marks": 4,
+          "inputs": [
+            {
+              "id": "s",
+              "kind": "number",
+              "label": "Σx² ="
+            },
+            {
+              "id": "v",
+              "kind": "number",
+              "label": "σ ="
+            }
+          ],
+          "key": {
+            "s": {
+              "value": "851543.232",
+              "dp": 1
+            },
+            "v": {
+              "value": "4.83808",
+              "sf": 3
+            }
+          },
+          "source": {
+            "item": "8(ii)"
+          },
+          "solution": "$30(5.12^2 + 168.4^2) = 851\\,543.232$; new $\\sum x^2 = 826\\,515.992$; $\\sigma = \\sqrt{\\tfrac{826\\,515.992}{29} - 168.75^2} \\approx 4.84$ cm."
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "number": 9,
+      "stem": "120 people read an article; the times taken, to the nearest second, are summarised below.",
+      "table": {
+        "head": [
+          "Time (s)",
+          "1–20",
+          "21–30",
+          "31–40",
+          "41–50",
+          "51–80"
+        ],
+        "rows": [
+          [
+            "People",
+            "6",
+            "22",
+            "40",
+            "32",
+            "20"
+          ]
+        ],
+        "rowHeads": true
+      },
+      "source": {
+        "question": "9",
+        "printed": 84,
+        "pdf": 96
+      },
+      "parts": [
+        {
+          "id": "q9",
+          "label": "",
+          "prompt": "Calculate estimates of the mean and standard deviation of the reading times.",
+          "marks": 5,
+          "inputs": [
+            {
+              "id": "m",
+              "kind": "number",
+              "label": "mean ="
+            },
+            {
+              "id": "s",
+              "kind": "number",
+              "label": "σ ="
+            }
+          ],
+          "key": {
+            "m": {
+              "value": "40.0833",
+              "sf": 3
+            },
+            "s": {
+              "value": "14.3263",
+              "sf": 3
+            }
+          },
+          "source": {
+            "item": "9"
+          },
+          "solution": "Mid-values 10.5, 25.5, 35.5, 45.5, 65.5: mean $\\approx 40.1$ s, $\\sigma \\approx 14.3$ s."
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "number": 10,
+      "stem": "The masses, in kg, of the 15 rowers in each of two clubs.",
+      "table": {
+        "rows": [
+          [
+            "Club A",
+            "95 99 103 86 101 110 114 98 121 83 117 94 85 106 92"
+          ],
+          [
+            "Club B",
+            "74 80 93 102 97 78 112 107 82 85 87 116 81 114 96"
+          ]
+        ],
+        "rowHeads": true
+      },
+      "source": {
+        "question": "10",
+        "printed": 84,
+        "pdf": 96
+      },
+      "parts": [
+        {
+          "id": "q10i",
+          "label": "(i)",
+          "prompt": "Draw a back-to-back stem-and-leaf diagram, club A on the left. Type it as lines such as “9 8 5 3 | 8 | 0 1 2 5 7”.",
+          "marks": 4,
+          "inputs": [
+            {
+              "id": "d",
+              "kind": "text",
+              "placeholder": "Your diagram…"
+            }
+          ],
+          "key": {},
+          "source": {
+            "item": "10(i)"
+          },
+          "criteria": "B1 stems 7 to 12 with a key. B1 A’s leaves on the left, ordered outwards. B1 B’s leaves on the right, ordered. B1 all 30 values correct.",
+          "solution": "Stems 7–12; e.g. row 8: A leaves 6 5 3 | 8 | B leaves 0 1 2 5 7."
+        },
+        {
+          "id": "q10ii",
+          "label": "(ii)",
+          "prompt": "Find the interquartile range of club A’s masses.",
+          "marks": 2,
+          "inputs": [
+            {
+              "id": "v",
+              "kind": "number",
+              "label": "="
+            }
+          ],
+          "key": {
+            "v": {
+              "value": "18"
+            }
+          },
+          "source": {
+            "item": "10(ii)"
+          },
+          "solution": "$Q_1 = 92$, $Q_3 = 110$."
+        },
+        {
+          "id": "q10iii",
+          "label": "(iii)",
+          "prompt": "A new rower joins club B, making the mean of its 16 masses 95.5 kg. Find the new rower’s mass.",
+          "marks": 3,
+          "inputs": [
+            {
+              "id": "v",
+              "kind": "number",
+              "label": "="
+            }
+          ],
+          "key": {
+            "v": {
+              "value": "124"
+            }
+          },
+          "source": {
+            "item": "10(iii)"
+          },
+          "solution": "$16 \\times 95.5 - 1404 = 124$ kg."
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "number": 11,
+      "stem": "The heights, $x$ cm, of 90 children satisfy $\\sum(x - 140) = -315$, and the standard deviation of $x$ is 7.2.",
+      "source": {
+        "question": "11",
+        "printed": 84,
+        "pdf": 96
+      },
+      "parts": [
+        {
+          "id": "q11i",
+          "label": "(i)",
+          "prompt": "Find the mean height.",
+          "marks": 2,
+          "inputs": [
+            {
+              "id": "v",
+              "kind": "number",
+              "label": "="
+            }
+          ],
+          "key": {
+            "v": {
+              "value": "136.5"
+            }
+          },
+          "source": {
+            "item": "11(i)"
+          },
+          "solution": "$140 - 3.5$."
+        },
+        {
+          "id": "q11ii",
+          "label": "(ii)",
+          "prompt": "Find $\\sum(x - 140)^2$.",
+          "marks": 2,
+          "inputs": [
+            {
+              "id": "v",
+              "kind": "number",
+              "label": "="
+            }
+          ],
+          "key": {
+            "v": {
+              "value": "5768.1"
+            }
+          },
+          "source": {
+            "item": "11(ii)"
+          },
+          "solution": "$90(7.2^2 + 3.5^2) = 5768.1$."
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "number": 12,
+      "stem": "40 values satisfy $\\sum(x - 50) = -160$ and $\\sum(x - 50)^2 = 3240$.",
+      "source": {
+        "question": "12",
+        "printed": 84,
+        "pdf": 96
+      },
+      "parts": [
+        {
+          "id": "q12i",
+          "label": "(i)",
+          "prompt": "Find the mean and the standard deviation.",
+          "marks": 3,
+          "inputs": [
+            {
+              "id": "m",
+              "kind": "number",
+              "label": "mean ="
+            },
+            {
+              "id": "s",
+              "kind": "number",
+              "label": "σ ="
+            }
+          ],
+          "key": {
+            "m": {
+              "value": "46"
+            },
+            "s": {
+              "value": "sqrt(65)",
+              "sf": 3
+            }
+          },
+          "source": {
+            "item": "12(i)"
+          },
+          "solution": "Mean $50 - 4 = 46$; variance $81 - 16 = 65$, $\\sigma \\approx 8.06$."
+        },
+        {
+          "id": "q12ii",
+          "label": "(ii)",
+          "prompt": "A value of 34 is added. Find the standard deviation of all 41 values.",
+          "marks": 4,
+          "inputs": [
+            {
+              "id": "s",
+              "kind": "number",
+              "label": "σ ="
+            }
+          ],
+          "key": {
+            "s": {
+              "value": "8.17564",
+              "sf": 3
+            }
+          },
+          "source": {
+            "item": "12(ii)"
+          },
+          "solution": "Coded: $\\sum = -176$, $\\sum^2 = 3496$: variance $\\tfrac{3496}{41} - \\left(\\tfrac{176}{41}\\right)^2 \\approx 66.84$, $\\sigma \\approx 8.18$."
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "number": 13,
+      "stem": "",
+      "source": {
+        "question": "13",
+        "printed": 85,
+        "pdf": 97
+      },
+      "parts": [
+        {
+          "id": "q13",
+          "label": "",
+          "prompt": "The ages, $x$ years, of 120 bicycles satisfy $\\sum x = 540$ and $\\sum x^2 = 3150$. Find $\\sum(x - \\bar x)^2$.",
+          "marks": 4,
+          "inputs": [
+            {
+              "id": "v",
+              "kind": "number",
+              "label": "="
+            }
+          ],
+          "key": {
+            "v": {
+              "value": "720"
+            }
+          },
+          "source": {
+            "item": "13"
+          },
+          "solution": "$\\sum x^2 - n\\bar x^2 = 3150 - 120 \\times 4.5^2 = 720$."
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "number": 14,
+      "stem": "Data: 140, 158, 171, 186, 203, 240, 252. The value 240 is increased by 50%.",
+      "source": {
+        "question": "14",
+        "printed": 85,
+        "pdf": 97
+      },
+      "parts": [
+        {
+          "id": "q14",
+          "label": "",
+          "prompt": "Find the percentage increase in the standard deviation and in the interquartile range, to 3 significant figures.",
+          "marks": 5,
+          "inputs": [
+            {
+              "id": "s",
+              "kind": "number",
+              "label": "SD: % ="
+            },
+            {
+              "id": "i",
+              "kind": "number",
+              "label": "IQR: % ="
+            }
+          ],
+          "key": {
+            "s": {
+              "value": "81.2236",
+              "sf": 3
+            },
+            "i": {
+              "value": "1200/82",
+              "sf": 3
+            }
+          },
+          "source": {
+            "item": "14"
+          },
+          "solution": "SD: $38.46 \\to 69.71$, up about 81.2%. IQR ($Q_1 = 158$, $Q_3$ the 6th value): $82 \\to 94$, up about 14.6%. The SD reacts far more to one extreme value."
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "number": 15,
+      "stem": "",
+      "source": {
+        "question": "15",
+        "printed": 85,
+        "pdf": 97
+      },
+      "parts": [
+        {
+          "id": "q15",
+          "label": "",
+          "prompt": "A shop has 60 posters, each with width : height $= 1 : 3$. Their mean perimeter is 200 cm and the sum of the squares of the widths is 39 000 cm². Find the standard deviation of the widths.",
+          "marks": 4,
+          "inputs": [
+            {
+              "id": "v",
+              "kind": "number",
+              "label": "σ ="
+            }
+          ],
+          "key": {
+            "v": {
+              "value": "5"
+            }
+          },
+          "source": {
+            "item": "15"
+          },
+          "solution": "Perimeter $8w$, so the mean width is 25; variance $650 - 625 = 25$."
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "number": 16,
+      "stem": "The six best guesses of the number of sweets in a jar were 168, 210, 228, 192, 207 and 165.",
+      "source": {
+        "question": "16",
+        "printed": 85,
+        "pdf": 97
+      },
+      "parts": [
+        {
+          "id": "q16a",
+          "label": "(a)",
+          "prompt": "Find the mean and, using $\\sqrt{\\tfrac{\\sum(x - \\bar x)^2}{n}}$, the standard deviation.",
+          "marks": 4,
+          "inputs": [
+            {
+              "id": "m",
+              "kind": "number",
+              "label": "mean ="
+            },
+            {
+              "id": "s",
+              "kind": "number",
+              "label": "σ ="
+            }
+          ],
+          "key": {
+            "m": {
+              "value": "195"
+            },
+            "s": {
+              "value": "22.7156",
+              "sf": 3
+            }
+          },
+          "source": {
+            "item": "16(a)"
+          },
+          "solution": "Deviations −27, 15, 33, −3, 12, −30; squares sum 3096: $\\sigma = \\sqrt{516} \\approx 22.7$."
+        },
+        {
+          "id": "q16b",
+          "label": "(b)",
+          "prompt": "The jar held 198 sweets. Write down the mean and standard deviation of the errors (guess − 198).",
+          "marks": 4,
+          "inputs": [
+            {
+              "id": "m",
+              "kind": "number",
+              "label": "mean ="
+            },
+            {
+              "id": "s",
+              "kind": "number",
+              "label": "σ ="
+            }
+          ],
+          "key": {
+            "m": {
+              "value": "-3"
+            },
+            "s": {
+              "value": "22.7156",
+              "sf": 3
+            }
+          },
+          "source": {
+            "item": "16(b)"
+          },
+          "solution": "Subtracting 198 shifts the mean to −3 and leaves the SD unchanged."
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "number": 17,
+      "stem": "Numbers of women in senior posts at 20 service companies ($w_S$) and 15 industrial companies ($w_I$): $\\sum(w_S - 6)^2 = 30$, $\\sum(w_S - 6) = 12$, $\\sum(w_I - 2)^2 = 20$, $\\sum(w_I - 2) = -3$.",
+      "source": {
+        "question": "17",
+        "printed": 85,
+        "pdf": 97
+      },
+      "parts": [
+        {
+          "id": "q17a",
+          "label": "(a)",
+          "prompt": "Find the two means.",
+          "marks": 3,
+          "inputs": [
+            {
+              "id": "s",
+              "kind": "number",
+              "label": "service ="
+            },
+            {
+              "id": "i",
+              "kind": "number",
+              "label": "industrial ="
+            }
+          ],
+          "key": {
+            "s": {
+              "value": "6.6"
+            },
+            "i": {
+              "value": "1.8"
+            }
+          },
+          "source": {
+            "item": "17(a)"
+          },
+          "solution": "$6 + \\tfrac{12}{20}$ and $2 - \\tfrac{3}{15}$; $6.6 > 2 \\times 1.8$."
+        },
+        {
+          "id": "q17b",
+          "label": "(b)",
+          "prompt": "Find $\\sum w_S^2$ and $\\sum w_I^2$.",
+          "marks": 5,
+          "inputs": [
+            {
+              "id": "s",
+              "kind": "number",
+              "label": "Σw_S² ="
+            },
+            {
+              "id": "i",
+              "kind": "number",
+              "label": "Σw_I² ="
+            }
+          ],
+          "key": {
+            "s": {
+              "value": "894"
+            },
+            "i": {
+              "value": "68"
+            }
+          },
+          "source": {
+            "item": "17(b)"
+          },
+          "solution": "$\\sum w^2 = \\sum(w - b)^2 + 2b\\sum w - nb^2$: $30 + 12(132) - 720 = 894$; $20 + 4(27) - 60 = 68$."
+        },
+        {
+          "id": "q17c",
+          "label": "(c)",
+          "prompt": "Find the standard deviation for all 35 companies together.",
+          "marks": 3,
+          "inputs": [
+            {
+              "id": "v",
+              "kind": "number",
+              "label": "σ ="
+            }
+          ],
+          "key": {
+            "v": {
+              "value": "2.61690",
+              "sf": 3
+            }
+          },
+          "source": {
+            "item": "17(c)"
+          },
+          "solution": "$\\sqrt{\\tfrac{962}{35} - \\left(\\tfrac{159}{35}\\right)^2} \\approx 2.62$."
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "number": 18,
+      "stem": "Ages of the 4 members of band A: $\\sum(a - 20)^2 = 9.32$, $\\sum(a - 20) = -4$. Ages of the 6 members of band B: $\\sum(b - 17)^2 = 8.1$, $\\sum(b - 17) = 1.2$.",
+      "source": {
+        "question": "18",
+        "printed": 85,
+        "pdf": 97
+      },
+      "parts": [
+        {
+          "id": "q18a",
+          "label": "(a)",
+          "prompt": "Find the difference between the mean ages.",
+          "marks": 3,
+          "inputs": [
+            {
+              "id": "v",
+              "kind": "number",
+              "label": "="
+            }
+          ],
+          "key": {
+            "v": {
+              "value": "1.8"
+            }
+          },
+          "source": {
+            "item": "18(a)"
+          },
+          "solution": "$19 - 17.2 = 1.8$ years."
+        },
+        {
+          "id": "q18b",
+          "label": "(b)",
+          "prompt": "Find the variance of the ages of all 10 members, to 3 significant figures.",
+          "marks": 7,
+          "inputs": [
+            {
+              "id": "v",
+              "kind": "number",
+              "label": "="
+            }
+          ],
+          "key": {
+            "v": {
+              "value": "2.0956",
+              "sf": 3
+            }
+          },
+          "source": {
+            "item": "18(b)"
+          },
+          "solution": "$\\sum a^2 = 1449.32$, $\\sum b^2 = 1782.9$; variance $\\tfrac{3232.22}{10} - 17.92^2 \\approx 2.10$ years²."
+        }
+      ]
+    }
+  ]
+}
