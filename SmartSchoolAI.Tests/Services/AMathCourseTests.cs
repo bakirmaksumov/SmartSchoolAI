@@ -125,6 +125,14 @@ public class AMathCourseTests : IDisposable
     }
 
     [Theory]
+    [InlineData("sec(x)^2", "1/cos(x)^2", true)]
+    [InlineData("-cot(x)/2", "-cos(x)/(2sin(x))", true)]
+    [InlineData("cosec(x)", "1/sin(x)", true)]
+    [InlineData("csc(2x)", "1/sin(2x)", true)]
+    [InlineData("cos(x)", "1/sin(x)", false)]
+    public void ReciprocalTrigonometry_IsUnderstood(string given, string key, bool same) => Assert.Equal(same, MathAnswer.SameExpression(given, key));
+
+    [Theory]
     [InlineData("x^4 - x^2 + c", true)]
     [InlineData("x^4 - x^2 + C", true)]
     [InlineData("x^4 - x^2", true)]

@@ -9,6 +9,7 @@
 
   // ── Expressions ────────────────────────────────────────────────────────────────────────────────────────────────
   const FUNCS = { sqrt: Math.sqrt, ln: Math.log, log: Math.log10, lg: Math.log10, exp: Math.exp, sin: Math.sin, cos: Math.cos, tan: Math.tan,
+    sec: x => 1 / Math.cos(x), cosec: x => 1 / Math.sin(x), csc: x => 1 / Math.sin(x), cot: x => 1 / Math.tan(x),
     abs: Math.abs, arcsin: Math.asin, arccos: Math.acos, arctan: Math.atan };
   const FUNC_NAMES = Object.keys(FUNCS).sort((a, b) => b.length - a.length);
 
