@@ -30,6 +30,8 @@ public static class MathAnswer
     public static string Normalise(string? raw)
     {
         var s = (raw ?? "").Trim();
+        // sin⁻¹ x, sin^-1(x), sin^(-1) x: the inverse functions.
+        s = System.Text.RegularExpressions.Regex.Replace(s, @"(sin|cos|tan)\s*(\^\s*\(?\s*[-−]\s*1\s*\)?|⁻¹)", "arc$1");
         var sb = new StringBuilder();
         foreach (var ch in s)
         {

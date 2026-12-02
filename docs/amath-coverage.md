@@ -3,7 +3,7 @@
 Generated from `Data/AMath` by `AMathCoverage` (the test `Coverage_TableIsUpToDate` keeps it current; run it with `AMATH_WRITE_COVERAGE=1` to rewrite this file).
 Pages: printed page in the coursebook, PDF page in brackets. Exit tests are original questions equivalent to the chapter's End-of-chapter review exercise, one per source item; the source items are not reproduced.
 
-## Pure Mathematics 1 — 4 of 9 chapters ready
+## Pure Mathematics 1 — 5 of 9 chapters ready
 
 | Ch | Title | Status | Review exercise | Answers | Questions | Parts | Drawing parts | Teacher-marked parts | Marks | Checks |
 |---:|---|---|---|---|---:|---:|---:|---:|---:|---|
@@ -11,7 +11,7 @@ Pages: printed page in the coursebook, PDF page in brackets. Exit tests are orig
 | 2 | Functions | ready | pp. 67–69 (PDF 79–81) | pp. 295–296 (PDF 307–308) | 13 | 42 | 5 | 5 | 111 | keys complete, sources unique |
 | 3 | Coordinate geometry | ready | pp. 92–94 (PDF 104–106) | pp. 297–298 (PDF 309–310) | 17 | 37 | 0 | 4 | 136 | keys complete, sources unique |
 | 4 | Circular measure | ready | pp. 112–115 (PDF 124–127) | pp. 300–300 (PDF 312–312) | 10 | 22 | 0 | 2 | 69 | keys complete, sources unique |
-| 5 | Trigonometry | planned | p. 153 (PDF 165) | pp. 305–305 (PDF 317–317) | 0 | 0 | 0 | 0 | 0 | — |
+| 5 | Trigonometry | ready | pp. 153–155 (PDF 165–167) | pp. 305–305 (PDF 317–317) | 17 | 34 | 3 | 8 | 90 | keys complete, sources unique |
 | 6 | Series | planned | p. 183 (PDF 195) | pp. 308–308 (PDF 320–320) | 0 | 0 | 0 | 0 | 0 | — |
 | 7 | Differentiation | planned | p. 209 (PDF 221) | pp. 310–311 (PDF 322–323) | 0 | 0 | 0 | 0 | 0 | — |
 | 8 | Further differentiation | planned | p. 235 (PDF 247) | pp. 312–313 (PDF 324–325) | 0 | 0 | 0 | 0 | 0 | — |

@@ -15,6 +15,7 @@
   function normalise(raw) {
     return String(raw ?? '').trim()
       .replace(/[−–—]/g, '-').replace(/[×·⋅]/g, '*').replace(/÷/g, '/').replace(/²/g, '^2').replace(/³/g, '^3').replace(/⁴/g, '^4')
+      .replace(/(sin|cos|tan)\s*(\^\s*\(?\s*-\s*1\s*\)?|⁻¹)/g, 'arc$1')
       .replace(/½/g, '(1/2)').replace(/π/g, 'pi').replace(/√/g, 'sqrt').replace(/∞/g, 'inf').replace(/\*\*/g, '^').replace(/theta/g, 'θ');
   }
   function pow(b, e) {
@@ -162,6 +163,7 @@
   const fmt = n => { const r = Math.round(n * 1000) / 1000; return (Object.is(r, -0) ? 0 : r).toString().replace('-', '−'); };
   /** The geometry of a graph: its window, scale and the mapping between graph and picture coordinates. */
   function frame(spec) {
+    if (spec.piTicks && !spec.xStep) spec = { ...spec, xStep: Math.PI / 2 };
     const W = spec.width || 520, H = spec.height || 400, pad = { l: 44, r: 18, t: 18, b: 34 };
     const x0 = spec.xMin ?? -5, x1 = spec.xMax ?? 5, y0 = spec.yMin ?? -5, y1 = spec.yMax ?? 5;
     const X = x => pad.l + (x - x0) / (x1 - x0) * (W - pad.l - pad.r);
@@ -184,7 +186,10 @@
     g += `<line class="am-axis" x1="${f.X(f.x0)}" y1="${f.Y(ax)}" x2="${f.X(f.x1)}" y2="${f.Y(ax)}" marker-end="url(#am-arrow)"/>`;
     g += `<line class="am-axis" x1="${f.X(ay)}" y1="${f.Y(f.y0)}" x2="${f.X(ay)}" y2="${f.Y(f.y1)}" marker-end="url(#am-arrow)"/>`;
     const every = spec.labelEvery || 1;
-    xs.forEach((x, n) => { if (x !== 0 && n % every === 0) g += `<text class="am-tick" x="${f.X(x)}" y="${f.Y(ax) + 15}" text-anchor="middle">${fmt(x)}</text>`; });
+    // piTicks: x in radians, ticks every xStep labelled as multiples of π (π/2, π, 3π/2 …).
+    const piLabel = x => { const k = Math.round(x / (Math.PI / 2)); if (!k) return '0'; const sign = k < 0 ? '−' : ''; const a = Math.abs(k);
+      return sign + (a % 2 === 0 ? (a / 2 === 1 ? 'π' : (a / 2) + 'π') : (a === 1 ? 'π/2' : a + 'π/2')); };
+    xs.forEach((x, n) => { if (x !== 0 && n % every === 0) g += `<text class="am-tick" x="${f.X(x)}" y="${f.Y(ax) + 15}" text-anchor="middle">${spec.piTicks ? piLabel(x) : fmt(x)}</text>`; });
     ys.forEach((y, n) => { if (y !== 0 && n % every === 0) g += `<text class="am-tick" x="${f.X(ay) - 6}" y="${f.Y(y) + 4}" text-anchor="end">${fmt(y)}</text>`; });
     g += `<text class="am-tick" x="${f.X(ay) - 6}" y="${f.Y(ax) + 15}" text-anchor="end">O</text>`;
     g += `<text class="am-axis-name" x="${f.X(f.x1) - 2}" y="${f.Y(ax) - 8}" text-anchor="end">${esc(spec.xLabel || 'x')}</text>`;

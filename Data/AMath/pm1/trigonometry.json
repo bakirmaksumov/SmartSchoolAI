@@ -1,0 +1,873 @@
+{
+ "key": "pm1-trigonometry",
+ "title": "Trigonometry",
+ "summary": "Exact values, angles of any size, the graphs of sin, cos and tan and their transformations, inverse functions, identities and equations.",
+ "overview": {
+  "lead": "Sine, cosine and tangent start as ratios in a right-angled triangle and become periodic functions of any angle. This chapter builds the graphs, the identities and the methods for solving trigonometric equations in a given interval.",
+  "goals": [
+   "use the exact values of sin, cos and tan of $30^\\circ$, $45^\\circ$, $60^\\circ$ and related angles",
+   "find trigonometric ratios of angles of any size, in degrees and radians",
+   "sketch $y = a\\sin bx + c$ and related graphs, and the inverse functions $\\sin^{-1}$, $\\cos^{-1}$, $\\tan^{-1}$",
+   "use $\\tan\\theta \\equiv \\dfrac{\\sin\\theta}{\\cos\\theta}$ and $\\sin^2\\theta + \\cos^2\\theta \\equiv 1$",
+   "find all the solutions of a trigonometric equation in a given interval"
+  ],
+  "figures": [
+   {
+    "xMin": 0,
+    "xMax": 6.6,
+    "yMin": -1.5,
+    "yMax": 1.5,
+    "yStep": 0.5,
+    "piTicks": true,
+    "alt": "The graphs of y = sin x and y = cos x for 0 ≤ x ≤ 2π",
+    "curves": [
+     {
+      "fn": "sin(x)",
+      "label": {
+       "x": 1.3,
+       "y": 1.2,
+       "text": "y = sin x"
+      }
+     },
+     {
+      "fn": "cos(x)",
+      "accent": true,
+      "label": {
+       "x": 3.5,
+       "y": -1.2,
+       "text": "y = cos x"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "vocab": [
+  [
+   "Exact value",
+   "$\\sin 60^\\circ = \\dfrac{\\sqrt3}{2}$",
+   "The value written with surds, not a rounded decimal."
+  ],
+  [
+   "Period",
+   "$360^\\circ$ for $\\sin$, $180^\\circ$ for $\\tan$",
+   "The length after which a graph repeats."
+  ],
+  [
+   "Amplitude",
+   "$y = 3\\sin x$: amplitude 3",
+   "Half the distance between the maximum and minimum values."
+  ],
+  [
+   "Principal value",
+   "$\\sin^{-1}\\tfrac12 = \\tfrac\\pi6$",
+   "The one value an inverse trigonometric function returns."
+  ],
+  [
+   "Identity",
+   "$\\sin^2\\theta + \\cos^2\\theta \\equiv 1$",
+   "True for every value of the variable, written with $\\equiv$."
+  ],
+  [
+   "CAST",
+   "the sign of each ratio by quadrant",
+   "In the four quadrants: all positive, sine, tangent, cosine."
+  ]
+ ],
+ "warmup": [
+  {
+   "prompt": "In a right-angled triangle the side opposite angle $\\theta$ is $5$ and the hypotenuse is $13$. Find $\\cos\\theta$.",
+   "inputs": [
+    {
+     "label": "cos θ =",
+     "kind": "number"
+    }
+   ],
+   "answers": [
+    {
+     "value": "12/13"
+    }
+   ],
+   "hint": "The adjacent side is $\\sqrt{169 - 25}$.",
+   "solution": "Adjacent $= 12$, so $\\cos\\theta = \\tfrac{12}{13}$."
+  },
+  {
+   "prompt": "Solve $2y^2 + y - 1 = 0$.",
+   "inputs": [
+    {
+     "label": "y =",
+     "kind": "numbers"
+    }
+   ],
+   "answers": [
+    {
+     "values": [
+      "1/2",
+      "-1"
+     ]
+    }
+   ],
+   "hint": "Factorise.",
+   "solution": "$(2y - 1)(y + 1) = 0$: $y = \\tfrac12$ or $-1$."
+  },
+  {
+   "prompt": "Convert $\\dfrac{5\\pi}{6}$ to degrees.",
+   "inputs": [
+    {
+     "label": "degrees =",
+     "kind": "number"
+    }
+   ],
+   "answers": [
+    {
+     "value": "150"
+    }
+   ],
+   "hint": "$\\pi = 180^\\circ$.",
+   "solution": "$150^\\circ$."
+  }
+ ],
+ "sections": [
+  {
+   "id": "5.1",
+   "title": "Angles between 0° and 90°",
+   "theory": {
+    "lead": "Two triangles give all the exact values.",
+    "rule": "$\\sin 30^\\circ = \\tfrac12,\\ \\cos 30^\\circ = \\tfrac{\\sqrt3}{2},\\ \\tan 30^\\circ = \\tfrac{1}{\\sqrt3} \\qquad \\sin 45^\\circ = \\cos 45^\\circ = \\tfrac{\\sqrt2}{2},\\ \\tan 45^\\circ = 1$",
+    "ideas": [
+     [
+      "The half-equilateral triangle",
+      "Cut an equilateral triangle of side 2 in half: sides $1$, $\\sqrt3$, $2$ give the values for $30^\\circ$ and $60^\\circ$."
+     ],
+     [
+      "The half-square",
+      "A right-angled isosceles triangle with sides $1, 1, \\sqrt2$ gives the values for $45^\\circ$."
+     ],
+     [
+      "Complementary angles",
+      "$\\sin(90^\\circ - \\theta) = \\cos\\theta$: $\\sin 60^\\circ = \\cos 30^\\circ$."
+     ],
+     [
+      "Radians too",
+      "$30^\\circ = \\tfrac\\pi6$, $45^\\circ = \\tfrac\\pi4$, $60^\\circ = \\tfrac\\pi3$."
+     ]
+    ]
+   },
+   "worked": {
+    "title": "An exact value from two ratios",
+    "problem": "Find the exact value of $\\sin 60^\\circ \\cos 30^\\circ + \\tan 45^\\circ$.",
+    "steps": [
+     [
+      "$\\dfrac{\\sqrt3}{2} \\times \\dfrac{\\sqrt3}{2} + 1$",
+      "Exact values."
+     ],
+     [
+      "$\\dfrac34 + 1 = \\dfrac74$",
+      "Simplify."
+     ]
+    ]
+   },
+   "practice": [
+    {
+     "prompt": "Find the exact value of $\\tan 60^\\circ - 2\\sin 30^\\circ$.",
+     "inputs": [
+      {
+       "label": "value =",
+       "kind": "number"
+      }
+     ],
+     "answers": [
+      {
+       "value": "sqrt(3)-1"
+      }
+     ],
+     "hint": "$\\tan 60^\\circ = \\sqrt3$.",
+     "solution": "$\\sqrt3 - 1$."
+    },
+    {
+     "prompt": "Find the exact value of $\\cos^2\\tfrac{\\pi}{4} + \\sin^2\\tfrac{\\pi}{3}$.",
+     "inputs": [
+      {
+       "label": "value =",
+       "kind": "number"
+      }
+     ],
+     "answers": [
+      {
+       "value": "5/4"
+      }
+     ],
+     "hint": "$\\tfrac12 + \\tfrac34$.",
+     "solution": "$\\tfrac54$."
+    }
+   ]
+  },
+  {
+   "id": "5.2",
+   "title": "The general definition of an angle",
+   "theory": {
+    "lead": "Angles measured round from the positive $x$-axis.",
+    "rule": "$\\text{anticlockwise: positive} \\qquad \\text{clockwise: negative}$",
+    "ideas": [
+     [
+      "Rotating radius",
+      "An angle is the turn of a line from the positive $x$-axis; it can be more than $360^\\circ$ or negative."
+     ],
+     [
+      "Quadrants",
+      "First $0^\\circ$–$90^\\circ$, second $90^\\circ$–$180^\\circ$, third $180^\\circ$–$270^\\circ$, fourth $270^\\circ$–$360^\\circ$."
+     ],
+     [
+      "The basic angle",
+      "The acute angle the line makes with the $x$-axis: it gives the size of every ratio."
+     ],
+     [
+      "Same position",
+      "$\\theta$ and $\\theta + 360^\\circ$ give the same ratios."
+     ]
+    ]
+   },
+   "worked": {
+    "title": "Placing an angle",
+    "problem": "In which quadrant is $-130^\\circ$, and what is its basic angle?",
+    "steps": [
+     [
+      "$-130^\\circ + 360^\\circ = 230^\\circ$",
+      "The same position."
+     ],
+     [
+      "Third quadrant; basic angle $230^\\circ - 180^\\circ = 50^\\circ$",
+      "Measure to the $x$-axis."
+     ]
+    ]
+   },
+   "practice": [
+    {
+     "prompt": "Find the basic angle of $310^\\circ$.",
+     "inputs": [
+      {
+       "label": "basic angle =",
+       "kind": "number"
+      }
+     ],
+     "answers": [
+      {
+       "value": "50"
+      }
+     ],
+     "hint": "Fourth quadrant: $360^\\circ - 310^\\circ$.",
+     "solution": "$50^\\circ$."
+    },
+    {
+     "prompt": "Which angle between $0^\\circ$ and $360^\\circ$ is in the same position as $-75^\\circ$?",
+     "inputs": [
+      {
+       "label": "angle =",
+       "kind": "number"
+      }
+     ],
+     "answers": [
+      {
+       "value": "285"
+      }
+     ],
+     "hint": "Add $360^\\circ$.",
+     "solution": "$285^\\circ$."
+    }
+   ]
+  },
+  {
+   "id": "5.3",
+   "title": "Trigonometric ratios of general angles",
+   "theory": {
+    "lead": "The basic angle gives the size, the quadrant gives the sign.",
+    "rule": "$\\sin(180^\\circ - \\theta) = \\sin\\theta \\qquad \\cos(-\\theta) = \\cos\\theta \\qquad \\tan(180^\\circ + \\theta) = \\tan\\theta$",
+    "ideas": [
+     [
+      "CAST",
+      "First quadrant: all positive; second: sine; third: tangent; fourth: cosine."
+     ],
+     [
+      "Method",
+      "Find the basic angle, take its ratio, then the sign from the quadrant."
+     ],
+     [
+      "Exact values beyond 90°",
+      "$\\cos 150^\\circ = -\\cos 30^\\circ = -\\tfrac{\\sqrt3}{2}$."
+     ],
+     [
+      "Given one ratio",
+      "If $\\sin\\theta = \\tfrac35$ and $\\theta$ is obtuse, draw the 3-4-5 triangle: $\\cos\\theta = -\\tfrac45$."
+     ]
+    ]
+   },
+   "worked": {
+    "title": "A ratio from another ratio",
+    "problem": "$\\tan\\theta = -\\tfrac{5}{12}$ and $90^\\circ < \\theta < 180^\\circ$. Find $\\sin\\theta$ and $\\cos\\theta$.",
+    "steps": [
+     [
+      "Triangle with sides $5$, $12$, $13$",
+      "Pythagoras."
+     ],
+     [
+      "Second quadrant: $\\sin > 0$, $\\cos < 0$",
+      "CAST."
+     ],
+     [
+      "$\\sin\\theta = \\tfrac{5}{13},\\ \\cos\\theta = -\\tfrac{12}{13}$",
+      "Size from the triangle, sign from the quadrant."
+     ]
+    ]
+   },
+   "practice": [
+    {
+     "prompt": "Find the exact value of $\\sin 240^\\circ$.",
+     "inputs": [
+      {
+       "label": "value =",
+       "kind": "number"
+      }
+     ],
+     "answers": [
+      {
+       "value": "-sqrt(3)/2"
+      }
+     ],
+     "hint": "Third quadrant, basic angle $60^\\circ$.",
+     "solution": "$-\\tfrac{\\sqrt3}{2}$."
+    },
+    {
+     "prompt": "$\\cos\\theta = -\\tfrac{3}{5}$ with $\\theta$ in the third quadrant. Find $\\tan\\theta$.",
+     "inputs": [
+      {
+       "label": "tan θ =",
+       "kind": "number"
+      }
+     ],
+     "answers": [
+      {
+       "value": "4/3"
+      }
+     ],
+     "hint": "Third quadrant: tan is positive.",
+     "solution": "$\\tfrac43$."
+    }
+   ]
+  },
+  {
+   "id": "5.4",
+   "title": "Graphs of trigonometric functions",
+   "theory": {
+    "lead": "Waves you can stretch and shift.",
+    "rule": "$y = a\\sin(bx) + c:\\ \\text{amplitude } |a|,\\ \\text{period } \\tfrac{360^\\circ}{b} \\text{ or } \\tfrac{2\\pi}{b},\\ \\text{centre line } y = c$",
+    "ideas": [
+     [
+      "sin and cos",
+      "Period $2\\pi$, values between $-1$ and $1$; $\\cos x$ is $\\sin x$ shifted $\\tfrac\\pi2$ left."
+     ],
+     [
+      "tan",
+      "Period $\\pi$, asymptotes at $x = \\tfrac\\pi2 + n\\pi$, every real value taken."
+     ],
+     [
+      "Transformations",
+      "The rules of the Functions chapter apply: $a$ stretches vertically, $b$ compresses horizontally, $c$ translates up."
+     ],
+     [
+      "Counting roots",
+      "The number of solutions of $f(x) = k$ is the number of times the line $y = k$ meets the graph in the interval."
+     ]
+    ],
+    "figures": [
+     {
+      "xMin": 0,
+      "xMax": 6.6,
+      "yMin": -2,
+      "yMax": 5,
+      "piTicks": true,
+      "alt": "y = 3 sin 2x + 1 for 0 ≤ x ≤ 2π, and its centre line y = 1",
+      "curves": [
+       {
+        "fn": "3sin(2x)+1",
+        "accent": true,
+        "label": {
+         "x": 0.9,
+         "y": 4.5,
+         "text": "y = 3 sin 2x + 1"
+        }
+       }
+      ],
+      "lines": [
+       {
+        "y": 1,
+        "label": "centre line y = 1"
+       }
+      ],
+      "caption": "Amplitude 3, period $\\pi$, centre line $y = 1$: values between $-2$ and $4$."
+     }
+    ]
+   },
+   "worked": {
+    "title": "Reading a graph",
+    "problem": "The graph of $y = a + b\\cos x$ has maximum $7$ and minimum $-1$, with the maximum at $x = 0$. Find $a$ and $b$.",
+    "steps": [
+     [
+      "$a = \\dfrac{7 + (-1)}{2} = 3$",
+      "The centre line is halfway."
+     ],
+     [
+      "$b = 7 - 3 = 4$",
+      "The amplitude; positive since the maximum is at $x = 0$."
+     ]
+    ]
+   },
+   "practice": [
+    {
+     "prompt": "State the period, in radians, of $y = \\cos 3x$.",
+     "inputs": [
+      {
+       "label": "period =",
+       "kind": "number"
+      }
+     ],
+     "answers": [
+      {
+       "value": "2pi/3"
+      }
+     ],
+     "hint": "$\\tfrac{2\\pi}{b}$.",
+     "solution": "$\\tfrac{2\\pi}{3}$."
+    },
+    {
+     "prompt": "State the greatest value of $y = 5 - 2\\sin x$.",
+     "inputs": [
+      {
+       "label": "greatest =",
+       "kind": "number"
+      }
+     ],
+     "answers": [
+      {
+       "value": "7"
+      }
+     ],
+     "hint": "$\\sin x = -1$.",
+     "solution": "$5 + 2 = 7$."
+    }
+   ]
+  },
+  {
+   "id": "5.5",
+   "title": "Inverse trigonometric functions",
+   "theory": {
+    "lead": "Undoing sine, cosine and tangent on a restricted domain.",
+    "rule": "$\\sin^{-1}: [-1, 1] \\to [-\\tfrac\\pi2, \\tfrac\\pi2] \\qquad \\cos^{-1}: [-1, 1] \\to [0, \\pi] \\qquad \\tan^{-1}: \\mathbb{R} \\to (-\\tfrac\\pi2, \\tfrac\\pi2)$",
+    "ideas": [
+     [
+      "Why restrict",
+      "$\\sin$ is many-one; restricted to $[-\\tfrac\\pi2, \\tfrac\\pi2]$ it is one-one, so it has an inverse."
+     ],
+     [
+      "Principal values",
+      "The calculator returns the one value in these ranges."
+     ],
+     [
+      "Graphs",
+      "Each inverse graph is the reflection of the restricted graph in $y = x$."
+     ],
+     [
+      "Inverse of a transformed function",
+      "For $f(x) = 2 + 3\\sin x$: $x = \\sin^{-1}\\tfrac{y - 2}{3}$."
+     ]
+    ],
+    "figures": [
+     {
+      "xMin": -1.6,
+      "xMax": 1.6,
+      "yMin": -1.7,
+      "yMax": 1.7,
+      "xStep": 0.5,
+      "yStep": 0.5,
+      "alt": "y = sin x on −π/2 to π/2, y = sin⁻¹ x and the line y = x",
+      "curves": [
+       {
+        "fn": "sin(x)",
+        "from": -1.5708,
+        "to": 1.5708
+       },
+       {
+        "fn": "arcsin(x)",
+        "from": -1,
+        "to": 1,
+        "accent": true,
+        "label": {
+         "x": 0.3,
+         "y": 1.45,
+         "text": "y = sin⁻¹ x"
+        }
+       },
+       {
+        "fn": "x",
+        "dashed": true
+       }
+      ]
+     }
+    ]
+   },
+   "worked": {
+    "title": "An equation with an inverse function",
+    "problem": "Solve $\\cos^{-1}(2x - 1) = \\dfrac{2\\pi}{3}$.",
+    "steps": [
+     [
+      "$2x - 1 = \\cos\\dfrac{2\\pi}{3} = -\\tfrac12$",
+      "Apply cos to both sides."
+     ],
+     [
+      "$x = \\tfrac14$",
+      "Solve."
+     ]
+    ]
+   },
+   "practice": [
+    {
+     "prompt": "Find the exact value of $\\tan^{-1}\\sqrt3$ in radians.",
+     "inputs": [
+      {
+       "label": "value =",
+       "kind": "number"
+      }
+     ],
+     "answers": [
+      {
+       "value": "pi/3"
+      }
+     ],
+     "hint": "$\\tan\\tfrac\\pi3 = \\sqrt3$.",
+     "solution": "$\\tfrac\\pi3$."
+    },
+    {
+     "prompt": "$f(x) = 1 + 2\\sin x$ for $-\\tfrac\\pi2 \\le x \\le \\tfrac\\pi2$. Find $f^{-1}(x)$.",
+     "inputs": [
+      {
+       "label": "f⁻¹(x) =",
+       "kind": "expression"
+      }
+     ],
+     "answers": [
+      {
+       "value": "arcsin((x-1)/2)"
+      }
+     ],
+     "hint": "Make $\\sin x$ the subject. You can type sin^-1.",
+     "solution": "$f^{-1}(x) = \\sin^{-1}\\dfrac{x - 1}{2}$."
+    }
+   ]
+  },
+  {
+   "id": "5.6",
+   "title": "Trigonometric equations",
+   "theory": {
+    "lead": "One calculator value, then all the others in the interval.",
+    "rule": "$\\sin x = k:\\ x,\\ 180^\\circ - x \\qquad \\cos x = k:\\ x,\\ 360^\\circ - x \\qquad \\tan x = k:\\ x,\\ 180^\\circ + x$",
+    "ideas": [
+     [
+      "Use the symmetry",
+      "Find the principal value, then the second value from the graph's symmetry, then add or subtract the period."
+     ],
+     [
+      "Multiple angles",
+      "For $\\sin 2x = k$ with $0^\\circ \\le x \\le 360^\\circ$, solve for $2x$ in $0^\\circ \\le 2x \\le 720^\\circ$, then halve."
+     ],
+     [
+      "Shifted angles",
+      "For $\\cos(x - 30^\\circ) = k$, work with $u = x - 30^\\circ$ over the shifted interval."
+     ],
+     [
+      "tan from sin and cos",
+      "$\\sin x = k\\cos x \\Rightarrow \\tan x = k$ (when $\\cos x \\ne 0$)."
+     ]
+    ]
+   },
+   "worked": {
+    "title": "A double angle in an interval",
+    "problem": "Solve $\\sin 2x = 0.5$ for $0^\\circ \\le x \\le 360^\\circ$.",
+    "steps": [
+     [
+      "$0^\\circ \\le 2x \\le 720^\\circ$",
+      "The new interval."
+     ],
+     [
+      "$2x = 30^\\circ, 150^\\circ, 390^\\circ, 510^\\circ$",
+      "Two per cycle, two cycles."
+     ],
+     [
+      "$x = 15^\\circ, 75^\\circ, 195^\\circ, 255^\\circ$",
+      "Halve."
+     ]
+    ]
+   },
+   "practice": [
+    {
+     "prompt": "Solve $\\cos x = -0.5$ for $0^\\circ \\le x \\le 360^\\circ$.",
+     "inputs": [
+      {
+       "label": "x =",
+       "kind": "numbers"
+      }
+     ],
+     "answers": [
+      {
+       "values": [
+        "120",
+        "240"
+       ]
+      }
+     ],
+     "hint": "Basic angle $60^\\circ$; second and third quadrants.",
+     "solution": "$120^\\circ, 240^\\circ$."
+    },
+    {
+     "prompt": "Solve $\\tan 2x = 1$ for $0^\\circ \\le x \\le 180^\\circ$.",
+     "inputs": [
+      {
+       "label": "x =",
+       "kind": "numbers"
+      }
+     ],
+     "answers": [
+      {
+       "values": [
+        "22.5",
+        "112.5"
+       ]
+      }
+     ],
+     "hint": "$2x = 45^\\circ, 225^\\circ$.",
+     "solution": "$22.5^\\circ, 112.5^\\circ$."
+    }
+   ],
+   "mistake": {
+    "title": "Missing solutions of a multiple angle",
+    "work": "$\\cos 2x = \\tfrac12$ for $0^\\circ \\le x \\le 360^\\circ$: $2x = 60^\\circ$ or $300^\\circ$, so $x = 30^\\circ$ or $150^\\circ$.",
+    "fix": "$2x$ runs up to $720^\\circ$: also $2x = 420^\\circ$ and $660^\\circ$, giving $x = 210^\\circ$ and $330^\\circ$. There are four solutions.",
+    "question": {
+     "prompt": "How many solutions has $\\cos 2x = \\tfrac12$ for $0^\\circ \\le x \\le 360^\\circ$?",
+     "inputs": [
+      {
+       "kind": "choice",
+       "options": [
+        "$2$",
+        "$4$",
+        "$3$"
+       ]
+      }
+     ],
+     "answers": [
+      {
+       "value": 1
+      }
+     ],
+     "hint": "Two cycles of $\\cos 2x$.",
+     "solution": "Four: $30^\\circ, 150^\\circ, 210^\\circ, 330^\\circ$."
+    }
+   }
+  },
+  {
+   "id": "5.7",
+   "title": "Trigonometric identities",
+   "theory": {
+    "lead": "Two identities do most of the work.",
+    "rule": "$\\tan\\theta \\equiv \\dfrac{\\sin\\theta}{\\cos\\theta} \\qquad \\sin^2\\theta + \\cos^2\\theta \\equiv 1$",
+    "ideas": [
+     [
+      "Proving an identity",
+      "Start from one side (usually the more complicated) and transform it into the other; do not work on both sides at once."
+     ],
+     [
+      "Common moves",
+      "Write tan as sin over cos, combine fractions, replace $1 - \\cos^2\\theta$ by $\\sin^2\\theta$, factorise a difference of squares."
+     ],
+     [
+      "Useful forms",
+      "$1 - \\sin^2\\theta = \\cos^2\\theta$; $\\sin^2\\theta - \\cos^2\\theta = 2\\sin^2\\theta - 1$."
+     ],
+     [
+      "Use ≡",
+      "An identity is true for every allowed value: write $\\equiv$."
+     ]
+    ]
+   },
+   "worked": {
+    "title": "Proving an identity",
+    "problem": "Prove that $\\dfrac{1 - \\cos^2\\theta}{\\sin\\theta\\cos\\theta} \\equiv \\tan\\theta$.",
+    "steps": [
+     [
+      "$\\dfrac{\\sin^2\\theta}{\\sin\\theta\\cos\\theta}$",
+      "Replace the numerator."
+     ],
+     [
+      "$\\dfrac{\\sin\\theta}{\\cos\\theta} \\equiv \\tan\\theta$",
+      "Cancel $\\sin\\theta$."
+     ]
+    ]
+   },
+   "practice": [
+    {
+     "prompt": "Simplify $\\dfrac{\\sin^2\\theta}{1 - \\sin^2\\theta}$ to a single function.",
+     "inputs": [
+      {
+       "kind": "choice",
+       "options": [
+        "$\\tan^2\\theta$",
+        "$\\cos^2\\theta$",
+        "$1$"
+       ]
+      }
+     ],
+     "answers": [
+      {
+       "value": 0
+      }
+     ],
+     "hint": "$1 - \\sin^2\\theta = \\cos^2\\theta$.",
+     "solution": "$\\tan^2\\theta$."
+    },
+    {
+     "prompt": "Given $\\sin\\theta = \\tfrac{1}{3}$ for an acute angle, find $\\cos^2\\theta$.",
+     "inputs": [
+      {
+       "label": "cos²θ =",
+       "kind": "number"
+      }
+     ],
+     "answers": [
+      {
+       "value": "8/9"
+      }
+     ],
+     "hint": "$1 - \\tfrac19$.",
+     "solution": "$\\tfrac89$."
+    }
+   ]
+  },
+  {
+   "id": "5.8",
+   "title": "Further trigonometric equations",
+   "theory": {
+    "lead": "Turn the equation into a quadratic in one ratio.",
+    "rule": "$\\cos^2 x = 1 - \\sin^2 x \\qquad \\sin^2 x = 1 - \\cos^2 x \\qquad \\frac{\\sin x}{\\cos x} = \\tan x$",
+    "ideas": [
+     [
+      "One ratio only",
+      "Use $\\sin^2 + \\cos^2 = 1$ to write everything in sin or everything in cos, then solve the quadratic."
+     ],
+     [
+      "Reject impossible roots",
+      "$\\sin x = 2$ has no solutions: discard roots outside $[-1, 1]$."
+     ],
+     [
+      "Do not divide by zero",
+      "Factorise rather than divide by $\\sin x$ or $\\cos x$ — you might lose solutions."
+     ],
+     [
+      "Check the interval",
+      "List every solution in the interval and nothing more."
+     ]
+    ]
+   },
+   "worked": {
+    "title": "A quadratic in sin",
+    "problem": "Solve $2\\cos^2 x = 1 + \\sin x$ for $0^\\circ \\le x \\le 360^\\circ$.",
+    "steps": [
+     [
+      "$2(1 - \\sin^2 x) = 1 + \\sin x$",
+      "Use the identity."
+     ],
+     [
+      "$2\\sin^2 x + \\sin x - 1 = 0 \\Rightarrow (2\\sin x - 1)(\\sin x + 1) = 0$",
+      "A quadratic in $\\sin x$."
+     ],
+     [
+      "$\\sin x = \\tfrac12$: $x = 30^\\circ, 150^\\circ$",
+      "First root."
+     ],
+     [
+      "$\\sin x = -1$: $x = 270^\\circ$",
+      "Second root."
+     ]
+    ]
+   },
+   "practice": [
+    {
+     "prompt": "Solve $2\\sin^2 x = \\sin x$ for $0^\\circ \\le x \\le 360^\\circ$.",
+     "inputs": [
+      {
+       "label": "x =",
+       "kind": "numbers"
+      }
+     ],
+     "answers": [
+      {
+       "values": [
+        "0",
+        "30",
+        "150",
+        "180",
+        "360"
+       ]
+      }
+     ],
+     "hint": "$\\sin x(2\\sin x - 1) = 0$ — do not divide by $\\sin x$.",
+     "solution": "$\\sin x = 0$: $0^\\circ, 180^\\circ, 360^\\circ$; $\\sin x = \\tfrac12$: $30^\\circ, 150^\\circ$."
+    },
+    {
+     "prompt": "Solve $\\sin x = 2\\cos x$ for $0^\\circ \\le x \\le 360^\\circ$, to 1 decimal place.",
+     "inputs": [
+      {
+       "label": "x =",
+       "kind": "numbers"
+      }
+     ],
+     "answers": [
+      {
+       "values": [
+        "63.4",
+        "243.4"
+       ],
+       "dp": 1
+      }
+     ],
+     "hint": "$\\tan x = 2$.",
+     "solution": "$63.4^\\circ, 243.4^\\circ$."
+    }
+   ]
+  }
+ ],
+ "formulas": [
+  [
+   "Exact values",
+   "$\\sin 30^\\circ = \\tfrac12,\\ \\sin 45^\\circ = \\tfrac{\\sqrt2}{2},\\ \\sin 60^\\circ = \\tfrac{\\sqrt3}{2}$",
+   "5.1"
+  ],
+  [
+   "Signs",
+   "$\\text{CAST}$",
+   "5.3"
+  ],
+  [
+   "Graphs",
+   "$y = a\\sin bx + c$",
+   "5.4"
+  ],
+  [
+   "Inverse ranges",
+   "$\\sin^{-1}, \\tan^{-1}: [-\\tfrac\\pi2, \\tfrac\\pi2];\\ \\cos^{-1}: [0, \\pi]$",
+   "5.5"
+  ],
+  [
+   "Identities",
+   "$\\tan\\theta \\equiv \\tfrac{\\sin\\theta}{\\cos\\theta},\\ \\sin^2\\theta + \\cos^2\\theta \\equiv 1$",
+   "5.7"
+  ]
+ ]
+}
