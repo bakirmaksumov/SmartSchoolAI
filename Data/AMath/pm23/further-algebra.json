@@ -1,0 +1,194 @@
+{
+  "key": "pm23-further-algebra",
+  "title": "Further algebra",
+  "summary": "Improper fractions, partial fractions, and the binomial expansion of (1 + x)ⁿ and (a + x)ⁿ for any rational n, with their ranges of validity.",
+  "overview": {
+    "lead": "Splitting a fraction into simpler partial fractions, and expanding powers like $(1 + x)^{-2}$ or $\\sqrt{4 + x}$ as infinite series, are the algebra that later chapters rely on for integration and approximation.",
+    "goals": [
+      "divide out an improper algebraic fraction",
+      "split proper fractions into partial fractions, including repeated and quadratic factors",
+      "expand $(1 + x)^n$ for any rational $n$ and state when the series is valid",
+      "expand $(a + x)^n$ by first taking out $a^n$",
+      "combine partial fractions with binomial expansions"
+    ],
+    "figures": [
+      { "xMin": -1.5, "xMax": 1.5, "yMin": -1, "yMax": 6, "xStep": 0.5, "alt": "y = 1/(1 − x) and its approximation 1 + x + x², close together near x = 0",
+        "curves": [ { "fn": "1/(1-x)", "from": -1.5, "to": 0.85, "accent": true, "label": { "x": 0.45, "y": 5.2, "text": "y = 1/(1 − x)" } },
+          { "fn": "1+x+x^2", "from": -1.5, "to": 1.5, "dashed": true, "label": { "x": 1.0, "y": 2.4, "text": "1 + x + x²" } } ],
+        "lines": [ { "x": 1 } ],
+        "caption": "The series $1 + x + x^2 + \\dots$ matches $\\dfrac{1}{1 - x}$ only for $|x| < 1$, and best near $0$." }
+    ]
+  },
+  "vocab": [
+    [ "Proper fraction", "$\\dfrac{3x + 1}{x^2 - 1}$", "The degree of the numerator is less than the degree of the denominator." ],
+    [ "Improper fraction", "$\\dfrac{x^2 + 3x + 5}{x + 1}$", "The numerator’s degree is at least the denominator’s." ],
+    [ "Partial fractions", "$\\dfrac{5x + 1}{(x - 1)(x + 2)} = \\dfrac{2}{x - 1} + \\dfrac{3}{x + 2}$", "A fraction written as a sum of simpler fractions." ],
+    [ "Repeated factor", "$(x - 1)^2$", "Needs both $\\dfrac{A}{x - 1}$ and $\\dfrac{B}{(x - 1)^2}$." ],
+    [ "Binomial series", "$(1 + x)^n = 1 + nx + \\dfrac{n(n - 1)}{2!}x^2 + \\dots$", "Valid for any rational $n$ when $|x| < 1$." ],
+    [ "Validity", "$|bx| < 1$", "The range of $x$ for which the infinite series converges to the function." ]
+  ],
+  "warmupBrief": "Expanding and factorising.",
+  "warmup": [
+    { "prompt": "Expand $(1 + x)^3$.", "inputs": [ { "label": "=", "kind": "expression" } ], "answers": [ { "value": "1+3x+3x^2+x^3" } ],
+      "hint": "Row 3 of Pascal’s triangle.", "solution": "$1 + 3x + 3x^2 + x^3$." },
+    { "prompt": "Solve $x^2 - x - 2 = 0$.", "inputs": [ { "label": "x =", "kind": "numbers" } ], "answers": [ { "values": [ "2", "-1" ] } ],
+      "hint": "$(x - 2)(x + 1)$.", "solution": "$x = 2$ or $-1$." },
+    { "prompt": "Evaluate $\\dfrac{n(n - 1)}{2}$ when $n = -2$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "3" } ],
+      "hint": "$\\tfrac{(-2)(-3)}{2}$.", "solution": "$3$." }
+  ],
+  "sections": [
+    {
+      "id": "7.1", "title": "Improper algebraic fractions",
+      "theory": {
+        "lead": "Like an improper numerical fraction, an improper algebraic fraction can be written as a whole part plus a proper fraction.",
+        "rule": "$\\dfrac{P(x)}{D(x)} = Q(x) + \\dfrac{R(x)}{D(x)}, \\qquad \\deg R < \\deg D$",
+        "ideas": [
+          [ "Divide", "Polynomial division gives the quotient $Q$ and remainder $R$." ],
+          [ "Equal degrees", "If the degrees are equal, the whole part is a constant: the ratio of the leading coefficients." ],
+          [ "Before partial fractions", "Always make the fraction proper first." ],
+          [ "Before integrating", "$\\dfrac{x^2 + 3x + 5}{x + 1} = x + 2 + \\dfrac{3}{x + 1}$ can be integrated term by term." ]
+        ]
+      },
+      "worked": {
+        "title": "Dividing out",
+        "problem": "Write $\\dfrac{x^2 + 3x + 5}{x + 1}$ as a polynomial plus a proper fraction.",
+        "steps": [
+          [ "$x^2 + 3x + 5 = (x + 1)(x + 2) + 3$", "Divide." ],
+          [ "$x + 2 + \\dfrac{3}{x + 1}$", "Split." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Write $\\dfrac{2x^2 + x - 4}{x - 1}$ as $Q(x) + \\dfrac{R}{x - 1}$.", "inputs": [ { "label": "Q(x) =", "kind": "expression" }, { "label": "R =", "kind": "number" } ], "answers": [ { "value": "2x+3" }, { "value": "-1" } ],
+          "hint": "$(x - 1)(2x + 3) = 2x^2 + x - 3$.", "solution": "$2x + 3 - \\dfrac{1}{x - 1}$." }
+      ]
+    },
+    {
+      "id": "7.2", "title": "Partial fractions",
+      "theory": {
+        "lead": "A proper fraction with a factorised denominator splits into one simple fraction for each factor.",
+        "rule": "$\\dfrac{px + q}{(ax + b)(cx + d)} = \\dfrac{A}{ax + b} + \\dfrac{B}{cx + d}, \\quad \\dfrac{\\dots}{(ax + b)(cx + d)^2} = \\dfrac{A}{ax + b} + \\dfrac{B}{cx + d} + \\dfrac{C}{(cx + d)^2}, \\quad \\dfrac{\\dots}{(ax + b)(x^2 + c^2)} = \\dfrac{A}{ax + b} + \\dfrac{Bx + C}{x^2 + c^2}$",
+        "ideas": [
+          [ "Multiply through", "Clear the denominators to get an identity in $x$." ],
+          [ "Substitute", "Put $x$ equal to each root to find constants quickly." ],
+          [ "Compare coefficients", "Match the $x^2$ term or the constant for what is left." ],
+          [ "Check", "Put $x = 0$ (or any value) into both sides." ]
+        ]
+      },
+      "worked": {
+        "title": "Two linear factors",
+        "problem": "Express $\\dfrac{5x + 1}{(x - 1)(x + 2)}$ in partial fractions.",
+        "steps": [
+          [ "$5x + 1 \\equiv A(x + 2) + B(x - 1)$", "Multiply through." ],
+          [ "$x = 1$: $6 = 3A$, $A = 2$; $x = -2$: $-9 = -3B$, $B = 3$", "Substitute the roots." ],
+          [ "$\\dfrac{2}{x - 1} + \\dfrac{3}{x + 2}$", "Answer." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Express $\\dfrac{x + 7}{(x + 1)(x - 2)}$ as $\\dfrac{A}{x + 1} + \\dfrac{B}{x - 2}$.", "inputs": [ { "label": "A =", "kind": "number" }, { "label": "B =", "kind": "number" } ], "answers": [ { "value": "-2" }, { "value": "3" } ],
+          "hint": "$x = -1$: $6 = -3A$.", "solution": "$A = -2$, $B = 3$." },
+        { "prompt": "Express $\\dfrac{3x + 1}{(x - 1)^2}$ as $\\dfrac{A}{x - 1} + \\dfrac{B}{(x - 1)^2}$.", "inputs": [ { "label": "A =", "kind": "number" }, { "label": "B =", "kind": "number" } ], "answers": [ { "value": "3" }, { "value": "4" } ],
+          "hint": "$3x + 1 = A(x - 1) + B$.", "solution": "$A = 3$, $B = 4$." }
+      ],
+      "mistake": {
+        "title": "Missing the repeated term",
+        "work": "$\\dfrac{3x + 1}{(x - 1)^2} = \\dfrac{A}{x - 1} + \\dfrac{B}{x - 1}$.",
+        "fix": "Those two terms are the same kind; a repeated factor needs $\\dfrac{A}{x - 1} + \\dfrac{B}{(x - 1)^2}$.",
+        "question": { "prompt": "Which form fits $\\dfrac{\\dots}{x(x + 1)^2}$?", "inputs": [ { "kind": "choice", "options": [ "$\\dfrac Ax + \\dfrac{B}{x + 1}$", "$\\dfrac Ax + \\dfrac{B}{x + 1} + \\dfrac{C}{(x + 1)^2}$", "$\\dfrac Ax + \\dfrac{Bx + C}{(x + 1)^2}$" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "One term per power of the repeated factor.", "solution": "$\\dfrac Ax + \\dfrac{B}{x + 1} + \\dfrac{C}{(x + 1)^2}$." }
+      }
+    },
+    {
+      "id": "7.3", "title": "Binomial expansion of (1 + x)ⁿ for values of n that are not positive integers",
+      "theory": {
+        "lead": "For a negative or fractional $n$, the binomial expansion never stops — but it still gives $(1 + x)^n$ when $x$ is small.",
+        "rule": "$(1 + x)^n = 1 + nx + \\dfrac{n(n - 1)}{2!}x^2 + \\dfrac{n(n - 1)(n - 2)}{3!}x^3 + \\dots, \\qquad |x| < 1$",
+        "ideas": [
+          [ "Replace $x$ by $bx$", "$(1 - 2x)^{-1}$: put $-2x$ for $x$, with brackets." ],
+          [ "Validity", "$(1 + bx)^n$ needs $|bx| < 1$, i.e. $|x| < \\dfrac{1}{|b|}$." ],
+          [ "Roots and reciprocals", "$\\sqrt{1 + x} = (1 + x)^{1/2}$, $\\dfrac{1}{(1 + x)^2} = (1 + x)^{-2}$." ],
+          [ "Approximations", "For small $x$, the first few terms approximate the function." ]
+        ]
+      },
+      "worked": {
+        "title": "Two expansions",
+        "problem": "Expand $(1 + x)^{-2}$ up to $x^3$ and $\\sqrt{1 + x}$ up to $x^2$.",
+        "steps": [
+          [ "$1 - 2x + \\dfrac{(-2)(-3)}{2}x^2 + \\dfrac{(-2)(-3)(-4)}{6}x^3 = 1 - 2x + 3x^2 - 4x^3$", "$n = -2$." ],
+          [ "$1 + \\tfrac12 x + \\dfrac{\\frac12\\left(-\\frac12\\right)}{2}x^2 = 1 + \\tfrac12x - \\tfrac18x^2$", "$n = \\tfrac12$." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Expand $(1 - 2x)^{-1}$ up to and including $x^3$.", "inputs": [ { "label": "=", "kind": "expression" } ], "answers": [ { "value": "1+2x+4x^2+8x^3" } ],
+          "hint": "A geometric series in $2x$.", "solution": "$1 + 2x + 4x^2 + 8x^3$." },
+        { "prompt": "The expansion of $(1 + 4x)^{1/2}$ is valid for $|x| < k$. Find $k$.", "inputs": [ { "label": "k =", "kind": "number" } ], "answers": [ { "value": "1/4" } ],
+          "hint": "$|4x| < 1$.", "solution": "$k = \\tfrac14$." }
+      ],
+      "mistake": {
+        "title": "The wrong range of validity",
+        "work": "The expansion of $(1 + 4x)^{1/2}$ is valid for $|x| < 1$.",
+        "fix": "The condition applies to the whole term $4x$: $|4x| < 1$, so $|x| < \\tfrac14$.",
+        "question": { "prompt": "For which $x$ is the expansion of $(1 - 3x)^{-2}$ valid?", "inputs": [ { "kind": "choice", "options": [ "$|x| < 1$", "$|x| < \\tfrac13$", "$|x| < 3$" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "$|3x| < 1$.", "solution": "$|x| < \\tfrac13$." }
+      }
+    },
+    {
+      "id": "7.4", "title": "Binomial expansion of (a + x)ⁿ for values of n that are not positive integers",
+      "theory": {
+        "lead": "The series needs a $1$ in the bracket, so take out the factor $a^n$ first.",
+        "rule": "$(a + x)^n = a^n\\left(1 + \\dfrac xa\\right)^n, \\qquad \\left|\\dfrac xa\\right| < 1$",
+        "ideas": [
+          [ "Factor outside", "$(4 + x)^{1/2} = 4^{1/2}\\left(1 + \\tfrac x4\\right)^{1/2} = 2\\left(1 + \\tfrac x4\\right)^{1/2}$." ],
+          [ "Reciprocal factors", "$(2 + x)^{-1} = \\tfrac12\\left(1 + \\tfrac x2\\right)^{-1}$." ],
+          [ "Validity", "$|x| < |a|$." ],
+          [ "Products", "Multiply expansions, keeping only terms up to the power asked for." ]
+        ]
+      },
+      "worked": {
+        "title": "A square root",
+        "problem": "Expand $\\sqrt{4 + x}$ up to and including $x^2$.",
+        "steps": [
+          [ "$2\\left(1 + \\tfrac x4\\right)^{1/2}$", "Take out $4^{1/2}$." ],
+          [ "$2\\left(1 + \\tfrac x8 - \\tfrac{x^2}{128}\\right) = 2 + \\tfrac x4 - \\tfrac{x^2}{64}$", "Expand with $\\tfrac x4$." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Expand $(2 + x)^{-1}$ up to and including $x^2$.", "inputs": [ { "label": "=", "kind": "expression" } ], "answers": [ { "value": "1/2-x/4+x^2/8" } ],
+          "hint": "$\\tfrac12\\left(1 + \\tfrac x2\\right)^{-1}$.", "solution": "$\\tfrac12 - \\tfrac x4 + \\tfrac{x^2}{8}$." },
+        { "prompt": "For which $|x| < k$ is that expansion valid? Find $k$.", "inputs": [ { "label": "k =", "kind": "number" } ], "answers": [ { "value": "2" } ],
+          "hint": "$\\left|\\tfrac x2\\right| < 1$.", "solution": "$k = 2$." }
+      ]
+    },
+    {
+      "id": "7.5", "title": "Partial fractions and binomial expansions",
+      "theory": {
+        "lead": "To expand a complicated fraction, split it into partial fractions first, expand each one, then add.",
+        "rule": "$\\dfrac{3}{(1 - x)(1 + 2x)} = \\dfrac{1}{1 - x} + \\dfrac{2}{1 + 2x}$",
+        "ideas": [
+          [ "Write each term with a 1", "$\\dfrac{1}{x - 2} = -\\dfrac12\\left(1 - \\dfrac x2\\right)^{-1}$." ],
+          [ "Collect", "Add the coefficients of each power." ],
+          [ "Validity", "The combined expansion is valid where every part is: the smallest range." ],
+          [ "Check the constant", "The constant term equals $f(0)$." ]
+        ]
+      },
+      "worked": {
+        "title": "Splitting then expanding",
+        "problem": "Expand $\\dfrac{3}{(1 - x)(1 + 2x)}$ up to $x^2$.",
+        "steps": [
+          [ "$\\dfrac{1}{1 - x} + \\dfrac{2}{1 + 2x}$", "Partial fractions." ],
+          [ "$(1 + x + x^2) + 2(1 - 2x + 4x^2)$", "Expand each." ],
+          [ "$3 - 3x + 9x^2$", "Collect; check $f(0) = 3$." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Expand $\\dfrac{3}{(1 + x)(1 - 2x)}$ up to and including $x^2$.", "inputs": [ { "label": "=", "kind": "expression" } ], "answers": [ { "value": "3+3x+9x^2" } ],
+          "hint": "$\\dfrac{1}{1 + x} + \\dfrac{2}{1 - 2x}$.", "solution": "$(1 - x + x^2) + 2(1 + 2x + 4x^2) = 3 + 3x + 9x^2$." }
+      ]
+    }
+  ],
+  "formulas": [
+    [ "Improper fraction", "$\\dfrac{P}{D} = Q + \\dfrac RD$", "7.1" ],
+    [ "Partial fractions", "$\\dfrac{A}{ax + b} + \\dfrac{B}{cx + d} + \\dfrac{C}{(cx + d)^2}$, $\\dfrac{Bx + C}{x^2 + c^2}$", "7.2" ],
+    [ "Binomial series", "$(1 + x)^n = 1 + nx + \\dfrac{n(n - 1)}{2!}x^2 + \\dots$, $|x| < 1$", "7.3" ],
+    [ "General bracket", "$(a + x)^n = a^n\\left(1 + \\tfrac xa\\right)^n$, $|x| < |a|$", "7.4" ]
+  ]
+}
