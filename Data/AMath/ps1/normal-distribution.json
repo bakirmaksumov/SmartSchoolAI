@@ -1,0 +1,139 @@
+{
+  "key": "ps1-normal-distribution",
+  "title": "The normal distribution",
+  "summary": "Continuous random variables, the normal distribution and standardising, finding unknown means and standard deviations, modelling, and the normal approximation to the binomial with a continuity correction.",
+  "overview": {
+    "lead": "Many measured quantities — heights, masses, times — follow a symmetric bell-shaped curve. The normal distribution $N(\\mu, \\sigma^2)$ describes it; standardising with $Z = \\tfrac{X - \\mu}{\\sigma}$ lets one table of $\\Phi(z)$ answer every question.",
+    "goals": [
+      "understand probability as area under a density curve",
+      "standardise and use $\\Phi(z)$ to find probabilities",
+      "use inverse normal values to find unknown $\\mu$, $\\sigma$ or boundaries",
+      "model real situations with the normal distribution",
+      "approximate $B(n, p)$ by $N(np, npq)$ with a continuity correction"
+    ],
+    "figures": [
+      { "xMin": -3.8, "xMax": 3.8, "yMin": -0.02, "yMax": 0.45, "yStep": 0.1, "xLabel": "z", "yLabel": "", "alt": "The standard normal curve, with the area to the left of z = 1 shaded by a vertical line",
+        "curves": [ { "fn": "exp(-x^2/2)/sqrt(2pi)", "from": -3.8, "to": 3.8, "accent": true } ],
+        "segments": [ [ 1, 0, 1, 0.242 ] ],
+        "labels": [ { "x": -0.6, "y": 0.12, "text": "Φ(1) = 0.8413", "anchor": "middle" } ],
+        "caption": "$\\Phi(z) = P(Z < z)$ is the area to the left of $z$." }
+    ]
+  },
+  "vocab": [
+    [ "Continuous random variable", "probability = area", "A variable taking any value in a range; $P(X = a) = 0$." ],
+    [ "Normal distribution", "$X \\sim N(\\mu, \\sigma^2)$", "A symmetric bell-shaped distribution with mean $\\mu$ and variance $\\sigma^2$." ],
+    [ "Standardising", "$Z = \\dfrac{X - \\mu}{\\sigma}$", "Converting to the standard normal $N(0, 1)$." ],
+    [ "$\\Phi(z)$", "$P(Z < z)$", "Cumulative probability from the table." ],
+    [ "Continuity correction", "$P(X \\le 7) \\approx P(Y < 7.5)$", "Using half-units when a continuous distribution approximates a discrete one." ]
+  ],
+  "warmupBrief": "Reading the normal table.",
+  "warmup": [
+    { "prompt": "Given $\\Phi(1.5) = 0.9332$, find $P(Z > 1.5)$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "0.0668" } ], "hint": "$1 - \\Phi$.", "solution": "$0.0668$." },
+    { "prompt": "Given $\\Phi(1.5) = 0.9332$, find $P(Z < -1.5)$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "0.0668" } ], "hint": "Symmetry.", "solution": "$0.0668$." },
+    { "prompt": "$X \\sim N(10, 4)$. Standardise $x = 13$.", "inputs": [ { "label": "z =", "kind": "number" } ], "answers": [ { "value": "1.5" } ], "hint": "$\\sigma = 2$.", "solution": "$\\tfrac{3}{2}$." }
+  ],
+  "sections": [
+    {
+      "id": "8.1", "title": "Continuous random variables",
+      "theory": {
+        "lead": "For a continuous variable, probabilities are areas under a density curve, and the total area is 1.",
+        "rule": "$P(a < X < b) = \\text{area under the curve from } a \\text{ to } b, \\qquad P(X = a) = 0$",
+        "ideas": [
+          [ "Strict or not", "$P(X < a) = P(X \\le a)$ for a continuous variable." ],
+          [ "Rounded values", "“Rounds to 72” means $71.5 \\le X < 72.5$." ],
+          [ "Shape", "The curve shows where values are concentrated." ],
+          [ "Discrete versus continuous", "Counts are discrete; measurements are continuous." ]
+        ]
+      },
+      "worked": {
+        "title": "A rounded value",
+        "problem": "$X \\sim N(70, 100)$. Find P(X rounds to 72).",
+        "steps": [ [ "$P(71.5 < X < 72.5) = \\Phi(0.25) - \\Phi(0.15)$", "Standardise both ends." ], [ "$0.5987 - 0.5596 = 0.0391$", "Table." ] ]
+      },
+      "practice": [
+        { "prompt": "For a continuous $X$, $P(X \\le 5) = 0.3$. What is $P(X < 5)$?", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "0.3" } ], "hint": "$P(X = 5) = 0$.", "solution": "$0.3$." }
+      ]
+    },
+    {
+      "id": "8.2", "title": "The normal distribution",
+      "theory": {
+        "lead": "Every normal curve is the standard one stretched and shifted, so one table serves all.",
+        "rule": "$X \\sim N(\\mu, \\sigma^2) \\Rightarrow P(X < x) = \\Phi\\left(\\dfrac{x - \\mu}{\\sigma}\\right)$",
+        "ideas": [
+          [ "Symmetry", "$\\Phi(-z) = 1 - \\Phi(z)$." ],
+          [ "Between two values", "$\\Phi(z_2) - \\Phi(z_1)$." ],
+          [ "Inverse", "Given a probability, read $z$ backwards, then $x = \\mu + z\\sigma$." ],
+          [ "Unknown $\\mu$ and $\\sigma$", "Two probabilities give two equations $x = \\mu + z\\sigma$." ]
+        ]
+      },
+      "worked": {
+        "title": "An unknown standard deviation",
+        "problem": "$X \\sim N(10, \\sigma^2)$ and $P(X > 7) = 0.9332$. Find $\\sigma$ and $P(X < 11.5)$.",
+        "steps": [ [ "$\\tfrac{7 - 10}{\\sigma} = -1.5$, $\\sigma = 2$", "Inverse table." ], [ "$\\Phi(0.75) = 0.7734$", "Standardise 11.5." ] ]
+      },
+      "practice": [
+        { "prompt": "$X \\sim N(150, 25)$. Find $P(X > 154)$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "0.2119", "tol": 0.002 } ], "hint": "$z = 0.8$.", "solution": "$1 - 0.7881 = 0.2119$." },
+        { "prompt": "$X \\sim N(\\mu, 0.36)$ and $P(X < 2) = 0.274$. Find $\\mu$ to 3 s.f.", "inputs": [ { "label": "μ =", "kind": "number" } ], "answers": [ { "value": "2.3605", "tol": 0.005 } ], "hint": "$z = -0.601$.", "solution": "$\\mu = 2 + 0.601 \\times 0.6 \\approx 2.36$." }
+      ],
+      "mistake": {
+        "title": "Using the variance as σ",
+        "work": "$X \\sim N(70, 100)$: $z = \\tfrac{78 - 70}{100} = 0.08$.",
+        "fix": "The second parameter is the variance: $\\sigma = 10$, so $z = 0.8$.",
+        "question": { "prompt": "For $N(70, 100)$, what is $\\sigma$?", "inputs": [ { "kind": "choice", "options": [ "100", "10", "50" ] } ], "answers": [ { "value": 1 } ], "hint": "$\\sigma^2 = 100$.", "solution": "$10$." }
+      }
+    },
+    {
+      "id": "8.3", "title": "Modelling with the normal distribution",
+      "theory": {
+        "lead": "A normal model turns a real question into a probability; expected numbers follow by multiplying by the number of trials.",
+        "rule": "$\\text{expected number} = n \\times P(\\text{event})$",
+        "ideas": [
+          [ "Combined models", "P(more than 2 of 5 bars are heavy) uses a normal probability inside a binomial." ],
+          [ "Conditional", "$P(T > 22 \\mid T \\le 38) = \\dfrac{P(22 < T \\le 38)}{P(T \\le 38)}$." ],
+          [ "Units", "Convert years to months, or minutes to seconds, before standardising." ],
+          [ "Suitability", "A normal model can give impossible negative values if $\\mu$ is small compared with $\\sigma$." ]
+        ]
+      },
+      "worked": {
+        "title": "Expected number of days",
+        "problem": "Daily sales are $N(3800, 450^2)$ litres. On how many of 365 days are sales expected to exceed 3200 litres?",
+        "steps": [ [ "$P(X > 3200) = \\Phi(1.333) = 0.9088$", "Standardise." ], [ "$365 \\times 0.9088 \\approx 332$ days", "Expected number." ] ]
+      },
+      "practice": [
+        { "prompt": "Vehicle ages are $N(40, \\sigma^2)$ months and 20% are over 48 months. Find $\\sigma$ to 3 s.f.", "inputs": [ { "label": "σ =", "kind": "number" } ], "answers": [ { "value": "9.5055", "tol": 0.02 } ], "hint": "$z = 0.8416$.", "solution": "$\\tfrac{8}{0.8416} \\approx 9.51$." }
+      ]
+    },
+    {
+      "id": "8.4", "title": "The normal approximation to the binomial distribution",
+      "theory": {
+        "lead": "When $n$ is large and $p$ not too near 0 or 1, $B(n, p)$ looks normal. Match the mean and variance and correct for continuity.",
+        "rule": "$B(n, p) \\approx N(np, npq) \\quad \\text{when } np > 5 \\text{ and } nq > 5$",
+        "ideas": [
+          [ "Continuity correction", "$P(X \\le 7) \\to P(Y < 7.5)$; $P(X < 20) \\to P(Y < 19.5)$; $P(X \\ge 30) \\to P(Y > 29.5)$." ],
+          [ "Between", "$P(16 < X < 24) = P(17 \\le X \\le 23) \\to P(16.5 < Y < 23.5)$." ],
+          [ "Why the conditions", "They make the binomial roughly symmetric." ],
+          [ "Approximate answers", "The result is an estimate of the exact binomial probability." ]
+        ]
+      },
+      "worked": {
+        "title": "Fewer than 20 rainy days",
+        "problem": "Each of 30 days is rainy with probability 0.75, independently. Estimate P(fewer than 20 rainy days).",
+        "steps": [ [ "$np = 22.5$, $npq = 5.625$", "Both conditions hold: $nq = 7.5 > 5$." ], [ "$P(Y < 19.5) = \\Phi\\left(\\tfrac{-3}{2.372}\\right) = \\Phi(-1.265)$", "Continuity correction." ], [ "$\\approx 0.103$", "Table." ] ]
+      },
+      "practice": [
+        { "prompt": "1 in 8 customers uses a voucher. Estimate P(at most 7 of 80 customers use one).", "inputs": [ { "label": "≈", "kind": "number" } ], "answers": [ { "value": "0.199", "tol": 0.003 } ], "hint": "$N(10, 8.75)$; $P(Y < 7.5)$.", "solution": "$\\Phi(-0.845) \\approx 0.199$." }
+      ],
+      "mistake": {
+        "title": "No continuity correction",
+        "work": "$P(X \\le 7) \\approx P(Y < 7)$.",
+        "fix": "The bar for 7 runs from 6.5 to 7.5: use $P(Y < 7.5)$.",
+        "question": { "prompt": "Which normal probability approximates $P(X \\ge 30)$?", "inputs": [ { "kind": "choice", "options": [ "P(Y > 30)", "P(Y > 29.5)", "P(Y > 30.5)" ] } ], "answers": [ { "value": 1 } ], "hint": "Include the whole bar for 30.", "solution": "$P(Y > 29.5)$." }
+      }
+    }
+  ],
+  "formulas": [
+    [ "Standardising", "$Z = \\dfrac{X - \\mu}{\\sigma}$", "8.2" ],
+    [ "Symmetry", "$\\Phi(-z) = 1 - \\Phi(z)$", "8.2" ],
+    [ "Approximation", "$B(n, p) \\approx N(np, npq)$, $np, nq > 5$", "8.4" ]
+  ]
+}
