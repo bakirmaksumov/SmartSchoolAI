@@ -1,0 +1,268 @@
+{
+  "key": "pm23-differentiation",
+  "title": "Differentiation",
+  "summary": "The product and quotient rules; derivatives of eˣ, ln x and the trigonometric functions; implicit and parametric differentiation.",
+  "overview": {
+    "lead": "Pure Mathematics 1 differentiated powers of $x$. This chapter adds products and quotients, the exponential, logarithmic and trigonometric functions, and curves whose equations are implicit or given in terms of a parameter.",
+    "goals": [
+      "use the product rule and the quotient rule",
+      "differentiate $e^x$, $\\ln x$, $\\sin x$, $\\cos x$, $\\tan x$, with the chain rule",
+      "differentiate an implicit equation to find $\\dfrac{dy}{dx}$",
+      "find $\\dfrac{dy}{dx}$ for a curve given parametrically",
+      "use these to find tangents, normals and stationary points"
+    ],
+    "figures": [
+      { "xMin": -1, "xMax": 5, "yMin": -0.6, "yMax": 0.6, "yStep": 0.2, "alt": "y = x e^(−x), rising to a maximum at (1, 1/e) and then falling towards zero",
+        "curves": [ { "fn": "x*exp(-x)", "from": -0.4, "to": 5, "accent": true, "label": { "x": 3.2, "y": 0.28, "text": "y = x e⁻ˣ" } } ],
+        "points": [ { "x": 1, "y": 0.3679, "label": "(1, 1/e)", "dx": 6, "dy": -6 } ],
+        "caption": "The product rule gives $\\dfrac{dy}{dx} = e^{-x}(1 - x)$, zero at $x = 1$." }
+    ]
+  },
+  "vocab": [
+    [ "Product rule", "$\\dfrac{d}{dx}(uv) = u\\dfrac{dv}{dx} + v\\dfrac{du}{dx}$", "How to differentiate a product of two functions." ],
+    [ "Quotient rule", "$\\dfrac{d}{dx}\\left(\\dfrac uv\\right) = \\dfrac{v\\frac{du}{dx} - u\\frac{dv}{dx}}{v^2}$", "How to differentiate one function divided by another." ],
+    [ "Exponential", "$\\dfrac{d}{dx}e^x = e^x$", "The function that is its own derivative." ],
+    [ "Natural log", "$\\dfrac{d}{dx}\\ln x = \\dfrac1x$", "The derivative of the inverse of $e^x$." ],
+    [ "Implicit equation", "$x^2 + y^2 = 25$", "An equation not solved for $y$." ],
+    [ "Parametric equations", "$x = t^2,\\ y = 2t$", "$x$ and $y$ given separately in terms of a third variable, the parameter." ]
+  ],
+  "warmupBrief": "The chain rule and exact values carried over from Pure Mathematics 1.",
+  "warmup": [
+    { "prompt": "Differentiate $(2x + 1)^3$.", "inputs": [ { "label": "=", "kind": "expression" } ], "answers": [ { "value": "6(2x+1)^2" } ],
+      "hint": "Chain rule: times $2$.", "solution": "$6(2x + 1)^2$." },
+    { "prompt": "Differentiate $\\dfrac{1}{x}$.", "inputs": [ { "label": "=", "kind": "expression" } ], "answers": [ { "value": "-1/x^2" } ],
+      "hint": "$x^{-1}$.", "solution": "$-\\dfrac{1}{x^2}$." },
+    { "prompt": "Write down the exact value of $\\cos\\tfrac{\\pi}{3}$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "1/2" } ],
+      "hint": "$60^\\circ$.", "solution": "$\\tfrac12$." }
+  ],
+  "sections": [
+    {
+      "id": "4.1", "title": "The product rule",
+      "theory": {
+        "lead": "To differentiate $uv$, differentiate each factor in turn while keeping the other fixed, and add.",
+        "rule": "$\\dfrac{d}{dx}(uv) = u\\dfrac{dv}{dx} + v\\dfrac{du}{dx}$",
+        "ideas": [
+          [ "Label first", "Write $u = \\dots$, $v = \\dots$ and their derivatives before combining." ],
+          [ "Chain rule inside", "$v = (3x - 1)^4$ has $\\dfrac{dv}{dx} = 12(3x - 1)^3$." ],
+          [ "Factorise", "Take out common factors so that stationary points are easy to find." ],
+          [ "Not $u'v'$", "The derivative of a product is not the product of the derivatives." ]
+        ]
+      },
+      "worked": {
+        "title": "A product with a power",
+        "problem": "Differentiate $y = x^2(3x - 1)^4$.",
+        "steps": [
+          [ "$u = x^2$, $u' = 2x$; $v = (3x - 1)^4$, $v' = 12(3x - 1)^3$", "Parts." ],
+          [ "$\\dfrac{dy}{dx} = 12x^2(3x - 1)^3 + 2x(3x - 1)^4$", "Product rule." ],
+          [ "$= 2x(3x - 1)^3(6x + 3x - 1) = 2x(3x - 1)^3(9x - 1)$", "Factorise." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "For $y = x(x + 2)^3$, find $\\dfrac{dy}{dx}$ at $x = 1$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "54" } ],
+          "hint": "$(x + 2)^3 + 3x(x + 2)^2$.", "solution": "$27 + 27 = 54$." },
+        { "prompt": "For $y = x\\sqrt{x + 1}$, find $\\dfrac{dy}{dx}$ at $x = 3$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "2.75" } ],
+          "hint": "$\\sqrt{x + 1} + \\dfrac{x}{2\\sqrt{x + 1}}$.", "solution": "$2 + \\tfrac34 = 2.75$." }
+      ],
+      "mistake": {
+        "title": "Multiplying the derivatives",
+        "work": "$\\dfrac{d}{dx}\\big(x^2 \\cdot x^3\\big) = 2x \\cdot 3x^2 = 6x^3$.",
+        "fix": "$x^2 \\cdot x^3 = x^5$, whose derivative is $5x^4$. The product rule gives $x^2 \\cdot 3x^2 + x^3 \\cdot 2x = 5x^4$.",
+        "question": { "prompt": "What is $\\dfrac{d}{dx}(uv)$?", "inputs": [ { "kind": "choice", "options": [ "$u'v'$", "$uv' + vu'$", "$uv' - vu'$" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "Check with $x^2 \\cdot x^3$.", "solution": "$uv' + vu'$." }
+      }
+    },
+    {
+      "id": "4.2", "title": "The quotient rule",
+      "theory": {
+        "lead": "For $\\dfrac uv$, the order in the numerator matters: “bottom times derivative of top, minus top times derivative of bottom, over bottom squared”.",
+        "rule": "$\\dfrac{d}{dx}\\left(\\dfrac uv\\right) = \\dfrac{v\\dfrac{du}{dx} - u\\dfrac{dv}{dx}}{v^2}$",
+        "ideas": [
+          [ "Order", "Swapping the terms in the numerator changes the sign of the answer." ],
+          [ "Alternative", "Write $\\dfrac uv = uv^{-1}$ and use the product rule." ],
+          [ "Simplify the numerator", "Expand and collect before factorising." ],
+          [ "Stationary points", "Only the numerator can be zero." ]
+        ]
+      },
+      "worked": {
+        "title": "A linear over linear",
+        "problem": "Differentiate $y = \\dfrac{2x + 1}{x - 3}$.",
+        "steps": [
+          [ "$u = 2x + 1$, $u' = 2$; $v = x - 3$, $v' = 1$", "Parts." ],
+          [ "$\\dfrac{(x - 3)\\cdot 2 - (2x + 1)\\cdot 1}{(x - 3)^2} = \\dfrac{-7}{(x - 3)^2}$", "Quotient rule." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Differentiate $\\dfrac{x}{x + 2}$.", "inputs": [ { "label": "=", "kind": "expression" } ], "answers": [ { "value": "2/(x+2)^2" } ],
+          "hint": "$\\dfrac{(x + 2) - x}{(x + 2)^2}$.", "solution": "$\\dfrac{2}{(x + 2)^2}$." },
+        { "prompt": "For $y = \\dfrac{x^2}{x + 1}$, find $\\dfrac{dy}{dx}$ at $x = 1$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "0.75" } ],
+          "hint": "$\\dfrac{2x(x + 1) - x^2}{(x + 1)^2}$.", "solution": "$\\tfrac{4 - 1}{4} = \\tfrac34$." }
+      ],
+      "mistake": {
+        "title": "The numerator the wrong way round",
+        "work": "$\\dfrac{d}{dx}\\left(\\dfrac{1}{x}\\right) = \\dfrac{1 \\cdot 1 - x \\cdot 0}{x^2} = \\dfrac{1}{x^2}$.",
+        "fix": "It is $v u' - u v'$: $\\dfrac{x \\cdot 0 - 1 \\cdot 1}{x^2} = -\\dfrac{1}{x^2}$, as the power rule confirms.",
+        "question": { "prompt": "Which numerator is right for $\\dfrac{d}{dx}\\dfrac uv$?", "inputs": [ { "kind": "choice", "options": [ "$u v' - v u'$", "$v u' - u v'$", "$u' v'$" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "Test with $\\tfrac1x$.", "solution": "$v u' - u v'$." }
+      }
+    },
+    {
+      "id": "4.3", "title": "Derivatives of exponential functions",
+      "theory": {
+        "lead": "$e^x$ is the exponential whose gradient equals its value everywhere.",
+        "rule": "$\\dfrac{d}{dx}e^x = e^x, \\qquad \\dfrac{d}{dx}e^{f(x)} = f'(x)e^{f(x)}, \\qquad \\dfrac{d}{dx}a^x = a^x\\ln a$",
+        "ideas": [
+          [ "Chain rule", "$\\dfrac{d}{dx}e^{3x - 1} = 3e^{3x - 1}$." ],
+          [ "Other bases", "$a^x = e^{x\\ln a}$, so its derivative is $a^x\\ln a$." ],
+          [ "Never zero", "$e^{f(x)} > 0$, so in $e^{2x}(1 + 2x) = 0$ only the bracket can vanish." ],
+          [ "With products", "$xe^{2x}$ needs the product rule." ]
+        ],
+        "figures": [ { "xMin": -2.5, "xMax": 2, "yMin": -1, "yMax": 5, "alt": "y = eˣ and its tangent y = x + 1 at (0, 1)",
+          "curves": [ { "fn": "exp(x)", "from": -2.5, "to": 1.6, "accent": true, "label": { "x": 1.1, "y": 4.4, "text": "y = eˣ" } }, { "fn": "x+1", "from": -2, "to": 2, "dashed": true, "label": { "x": 1.3, "y": 1.8, "text": "y = x + 1" } } ],
+          "points": [ { "x": 0, "y": 1, "label": "(0, 1)", "dx": -44 } ],
+          "caption": "At $(0, 1)$ the gradient of $e^x$ is $e^0 = 1$." } ]
+      },
+      "worked": {
+        "title": "A stationary point",
+        "problem": "Find the stationary point of $y = xe^{2x}$.",
+        "steps": [
+          [ "$\\dfrac{dy}{dx} = e^{2x} + 2xe^{2x} = e^{2x}(1 + 2x)$", "Product rule." ],
+          [ "$x = -\\tfrac12$", "$e^{2x} \\ne 0$." ],
+          [ "$\\left(-\\tfrac12, -\\tfrac{1}{2e}\\right)$", "Substitute." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Differentiate $e^{3x - 1}$.", "inputs": [ { "label": "=", "kind": "expression" } ], "answers": [ { "value": "3exp(3x-1)" } ],
+          "hint": "Times the derivative of the power.", "solution": "$3e^{3x - 1}$." },
+        { "prompt": "Find the gradient of $y = 2^x$ at $x = 3$, to 3 decimal places.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "8ln(2)", "dp": 3 } ],
+          "hint": "$2^x\\ln 2$.", "solution": "$8\\ln 2 \\approx 5.545$." }
+      ]
+    },
+    {
+      "id": "4.4", "title": "Derivatives of natural logarithmic functions",
+      "theory": {
+        "lead": "Because $\\ln$ is the inverse of $e^x$, its derivative is the reciprocal.",
+        "rule": "$\\dfrac{d}{dx}\\ln x = \\dfrac1x, \\qquad \\dfrac{d}{dx}\\ln f(x) = \\dfrac{f'(x)}{f(x)}$",
+        "ideas": [
+          [ "Use the laws first", "$\\ln\\dfrac{x^2}{x + 1} = 2\\ln x - \\ln(x + 1)$ — then each term is easy." ],
+          [ "Constants", "$\\ln(5x) = \\ln 5 + \\ln x$, so its derivative is $\\dfrac1x$." ],
+          [ "Linear inside", "$\\dfrac{d}{dx}\\ln(ax + b) = \\dfrac{a}{ax + b}$." ],
+          [ "With products", "$x^2\\ln x$ needs the product rule." ]
+        ]
+      },
+      "worked": {
+        "title": "A product with ln",
+        "problem": "Differentiate $y = x^2\\ln x$ and find the gradient at $x = e$.",
+        "steps": [
+          [ "$\\dfrac{dy}{dx} = 2x\\ln x + x^2 \\cdot \\dfrac1x = 2x\\ln x + x$", "Product rule." ],
+          [ "$2e + e = 3e$", "$\\ln e = 1$." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Find the gradient of $y = \\ln(5x + 2)$ at $x = 0$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "2.5" } ],
+          "hint": "$\\dfrac{5}{5x + 2}$.", "solution": "$\\tfrac52$." },
+        { "prompt": "Differentiate $\\ln(x^3)$.", "inputs": [ { "label": "=", "kind": "expression" } ], "answers": [ { "value": "3/x" } ],
+          "hint": "$3\\ln x$.", "solution": "$\\dfrac3x$." }
+      ]
+    },
+    {
+      "id": "4.5", "title": "Derivatives of trigonometric functions",
+      "theory": {
+        "lead": "With $x$ in radians, sine and cosine differentiate into each other.",
+        "rule": "$\\dfrac{d}{dx}\\sin x = \\cos x, \\quad \\dfrac{d}{dx}\\cos x = -\\sin x, \\quad \\dfrac{d}{dx}\\tan x = \\sec^2 x$",
+        "ideas": [
+          [ "Radians only", "The rules come from $\\dfrac{\\sin h}{h} \\to 1$, which holds only for $h$ in radians." ],
+          [ "Chain rule", "$\\dfrac{d}{dx}\\sin(ax + b) = a\\cos(ax + b)$." ],
+          [ "Powers", "$\\sin^2 x = (\\sin x)^2$, so its derivative is $2\\sin x\\cos x$." ],
+          [ "Reciprocals", "Use the quotient rule, or write $\\sec x = (\\cos x)^{-1}$." ]
+        ]
+      },
+      "worked": {
+        "title": "Two trigonometric derivatives",
+        "problem": "Differentiate (a) $\\sin^2 x$ and (b) $\\tan 3x$.",
+        "steps": [
+          [ "(a) $2\\sin x\\cos x = \\sin 2x$", "Chain rule on $(\\sin x)^2$." ],
+          [ "(b) $3\\sec^2 3x$", "Chain rule." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Differentiate $\\cos 4x$.", "inputs": [ { "label": "=", "kind": "expression" } ], "answers": [ { "value": "-4sin(4x)" } ],
+          "hint": "$-\\sin$, times $4$.", "solution": "$-4\\sin 4x$." },
+        { "prompt": "Find the gradient of $y = x\\sin x$ at $x = \\tfrac{\\pi}{2}$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "1" } ],
+          "hint": "$\\sin x + x\\cos x$.", "solution": "$1 + 0 = 1$." }
+      ],
+      "mistake": {
+        "title": "Working in degrees",
+        "work": "The gradient of $y = \\sin x$ at $x = 60$ is $\\cos 60 = 0.5$.",
+        "fix": "The rule $\\dfrac{d}{dx}\\sin x = \\cos x$ needs radians. At $x = \\tfrac\\pi3$ the gradient is $\\tfrac12$; at $x = 60$ radians it is $\\cos 60 \\approx -0.952$.",
+        "question": { "prompt": "When is $\\dfrac{d}{dx}\\sin x = \\cos x$ valid?", "inputs": [ { "kind": "choice", "options": [ "With $x$ in degrees", "With $x$ in radians", "Always" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "Where the limit comes from.", "solution": "In radians." }
+      }
+    },
+    {
+      "id": "4.6", "title": "Implicit differentiation",
+      "theory": {
+        "lead": "Differentiate every term with respect to $x$, treating $y$ as a function of $x$: each $y$-term picks up a factor $\\dfrac{dy}{dx}$.",
+        "rule": "$\\dfrac{d}{dx}f(y) = f'(y)\\dfrac{dy}{dx}, \\qquad \\dfrac{d}{dx}(xy) = x\\dfrac{dy}{dx} + y$",
+        "ideas": [
+          [ "Collect", "Put all the $\\dfrac{dy}{dx}$ terms on one side and factorise." ],
+          [ "Gradient at a point", "Substitute both coordinates." ],
+          [ "Stationary points", "Numerator zero: substitute that relation back into the curve." ],
+          [ "Vertical tangents", "Denominator zero: the tangent is parallel to the $y$-axis." ]
+        ],
+        "figures": [ { "xMin": -7, "xMax": 8, "yMin": -5.6, "yMax": 5.6, "alt": "The circle x² + y² = 25 with its tangent at (3, 4)",
+          "curves": [ { "fn": "sqrt(25-x^2)", "from": -5, "to": 5, "accent": true }, { "fn": "-sqrt(25-x^2)", "from": -5, "to": 5, "accent": true }, { "fn": "4-0.75(x-3)", "from": -1, "to": 8, "dashed": true } ],
+          "points": [ { "x": 3, "y": 4, "label": "(3, 4)", "dx": 8, "dy": -6 } ],
+          "caption": "$2x + 2y\\dfrac{dy}{dx} = 0$, so the gradient at $(3, 4)$ is $-\\tfrac34$." } ]
+      },
+      "worked": {
+        "title": "A gradient on a circle",
+        "problem": "Find $\\dfrac{dy}{dx}$ at $(3, 4)$ on $x^2 + y^2 = 25$.",
+        "steps": [
+          [ "$2x + 2y\\dfrac{dy}{dx} = 0$", "Differentiate implicitly." ],
+          [ "$\\dfrac{dy}{dx} = -\\dfrac xy = -\\dfrac34$", "At $(3, 4)$." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Find $\\dfrac{dy}{dx}$ at $(1, 2)$ on $x^2 + xy + y^2 = 7$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "-4/5" } ],
+          "hint": "$2x + y + x\\dfrac{dy}{dx} + 2y\\dfrac{dy}{dx} = 0$.", "solution": "$4 + 5\\dfrac{dy}{dx} = 0$." },
+        { "prompt": "Find $\\dfrac{dy}{dx}$ at $(2, 2)$ on $y^3 = x^2 + 4$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "1/3" } ],
+          "hint": "$3y^2\\dfrac{dy}{dx} = 2x$.", "solution": "$12\\dfrac{dy}{dx} = 4$." }
+      ]
+    },
+    {
+      "id": "4.7", "title": "Parametric differentiation",
+      "theory": {
+        "lead": "When $x$ and $y$ are both given in terms of $t$, the chain rule divides one rate by the other.",
+        "rule": "$\\dfrac{dy}{dx} = \\dfrac{dy/dt}{dx/dt}$",
+        "ideas": [
+          [ "Answer in $t$", "The gradient is usually left in terms of the parameter." ],
+          [ "At a point", "Find the value of $t$ there first." ],
+          [ "Horizontal tangent", "$\\dfrac{dy}{dt} = 0$ (with $\\dfrac{dx}{dt} \\ne 0$)." ],
+          [ "Tangent and normal", "Find $(x, y)$ and $\\dfrac{dy}{dx}$ at the same $t$, then use $y - y_1 = m(x - x_1)$." ]
+        ]
+      },
+      "worked": {
+        "title": "A parabola in parametric form",
+        "problem": "$x = t^2$, $y = 2t$. Find $\\dfrac{dy}{dx}$ and its value at $t = 2$.",
+        "steps": [
+          [ "$\\dfrac{dx}{dt} = 2t$, $\\dfrac{dy}{dt} = 2$", "Differentiate each." ],
+          [ "$\\dfrac{dy}{dx} = \\dfrac{2}{2t} = \\dfrac1t = \\tfrac12$ at $t = 2$", "Divide." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "$x = 3t - 1$, $y = t^3$. Find $\\dfrac{dy}{dx}$ at $t = 2$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "4" } ],
+          "hint": "$\\dfrac{3t^2}{3}$.", "solution": "$t^2 = 4$." },
+        { "prompt": "$x = \\cos t$, $y = \\sin t$. Find $\\dfrac{dy}{dx}$ at $t = \\tfrac{\\pi}{4}$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "-1" } ],
+          "hint": "$\\dfrac{\\cos t}{-\\sin t}$.", "solution": "$-\\cot\\tfrac\\pi4 = -1$." }
+      ]
+    }
+  ],
+  "formulas": [
+    [ "Product rule", "$(uv)' = uv' + vu'$", "4.1" ],
+    [ "Quotient rule", "$\\left(\\dfrac uv\\right)' = \\dfrac{vu' - uv'}{v^2}$", "4.2" ],
+    [ "Exponentials", "$(e^{f})' = f'e^{f}$, $(a^x)' = a^x\\ln a$", "4.3" ],
+    [ "Logarithms", "$(\\ln f)' = \\dfrac{f'}{f}$", "4.4" ],
+    [ "Trigonometric", "$(\\sin x)' = \\cos x$, $(\\cos x)' = -\\sin x$, $(\\tan x)' = \\sec^2 x$", "4.5" ],
+    [ "Parametric", "$\\dfrac{dy}{dx} = \\dfrac{dy/dt}{dx/dt}$", "4.7" ]
+  ]
+}
