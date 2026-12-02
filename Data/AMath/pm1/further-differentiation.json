@@ -1,0 +1,214 @@
+{
+  "key": "pm1-further-differentiation",
+  "title": "Further differentiation",
+  "summary": "Using the derivative: increasing and decreasing functions, stationary points and their nature, practical maxima and minima, and connected rates of change.",
+  "overview": {
+    "lead": "The sign of $\\dfrac{dy}{dx}$ tells you whether a curve is going up or down; where it is zero the curve turns. That makes the derivative a tool for sketching, for finding the best value of something, and for linking how fast related quantities change.",
+    "goals": [
+      "find where a function is increasing or decreasing",
+      "locate stationary points and decide whether each is a maximum or a minimum",
+      "solve practical problems that ask for a greatest or least value",
+      "use the chain rule to connect rates of change, $\\dfrac{dy}{dt} = \\dfrac{dy}{dx} \\times \\dfrac{dx}{dt}$"
+    ],
+    "figures": [
+      { "xMin": -1.5, "xMax": 3.5, "yMin": -5, "yMax": 2, "alt": "y = x³ − 3x² with a maximum at (0, 0) and a minimum at (2, −4)",
+        "curves": [ { "fn": "x^3-3x^2", "from": -1.1, "to": 3.25, "label": { "x": 2.7, "y": 1.2, "text": "y = x³ − 3x²" } } ],
+        "points": [ { "x": 0, "y": 0, "label": "max (0, 0)", "dx": 8, "dy": -8 }, { "x": 2, "y": -4, "label": "min (2, −4)", "dx": 8, "dy": 16 } ],
+        "caption": "At both turning points the tangent is horizontal: $\\dfrac{dy}{dx} = 0$." }
+    ]
+  },
+  "vocab": [
+    [ "Increasing", "$f'(x) > 0$", "As $x$ increases, $f(x)$ increases." ],
+    [ "Decreasing", "$f'(x) < 0$", "As $x$ increases, $f(x)$ decreases." ],
+    [ "Stationary point", "$\\dfrac{dy}{dx} = 0$", "A point where the gradient is zero." ],
+    [ "Maximum point", "$\\dfrac{d^2y}{dx^2} < 0$", "The gradient goes from positive, through zero, to negative." ],
+    [ "Minimum point", "$\\dfrac{d^2y}{dx^2} > 0$", "The gradient goes from negative, through zero, to positive." ],
+    [ "Rate of change", "$\\dfrac{dV}{dt}$", "How fast a quantity changes with respect to time." ],
+    [ "Connected rates", "$\\dfrac{dy}{dt} = \\dfrac{dy}{dx} \\times \\dfrac{dx}{dt}$", "The chain rule linking two rates." ]
+  ],
+  "warmupBrief": "Derivatives and quadratic equations from the last chapters.",
+  "warmup": [
+    { "prompt": "Differentiate $x^3 - 12x$.", "inputs": [ { "label": "dy/dx =", "kind": "expression" } ], "answers": [ { "value": "3x^2-12" } ],
+      "hint": "Power rule.", "solution": "$3x^2 - 12$." },
+    { "prompt": "Solve $3x^2 - 12 = 0$.", "inputs": [ { "label": "x =", "kind": "numbers" } ], "answers": [ { "values": [ "2", "-2" ] } ],
+      "hint": "$x^2 = 4$.", "solution": "$x = \\pm 2$." },
+    { "prompt": "Find the area of a circle of radius $3$, in terms of $\\pi$.", "inputs": [ { "label": "A =", "kind": "number" } ], "answers": [ { "value": "9pi" } ],
+      "hint": "$\\pi r^2$.", "solution": "$9\\pi$." }
+  ],
+  "sections": [
+    {
+      "id": "8.1", "title": "Increasing and decreasing functions",
+      "theory": {
+        "lead": "A function is increasing where its graph climbs from left to right — where every tangent has a positive gradient.",
+        "rule": "$f'(x) > 0 \\Rightarrow f \\text{ increasing}, \\qquad f'(x) < 0 \\Rightarrow f \\text{ decreasing}$",
+        "ideas": [
+          [ "Find the intervals", "Solve the inequality $f'(x) > 0$ (or $< 0$), usually a quadratic inequality." ],
+          [ "Increasing for all $x$", "Show $f'(x)$ is always positive — completing the square helps: $3(x - 1)^2 + 2 > 0$." ],
+          [ "On an interval", "“Increasing for $x > 4$” means $f'(x) > 0$ throughout that interval." ],
+          [ "Link to inverses", "A function that is always increasing (or always decreasing) is one-one, so it has an inverse." ]
+        ],
+        "figures": [ { "xMin": -1, "xMax": 4.5, "yMin": -1, "yMax": 6, "alt": "y = x³ − 6x² + 9x + 1 rising, falling between x = 1 and x = 3, then rising again",
+          "curves": [ { "fn": "x^3-6x^2+9x+1", "from": -0.4, "to": 4.3 } ],
+          "lines": [ { "x": 1 }, { "x": 3 } ],
+          "labels": [ { "x": -0.6, "y": 4.2, "text": "increasing" }, { "x": 1.5, "y": 5.4, "text": "decreasing" }, { "x": 3.3, "y": 0.4, "text": "increasing" } ] } ]
+      },
+      "worked": {
+        "title": "Where a cubic increases",
+        "problem": "Find the set of values of $x$ for which $f(x) = x^3 - 6x^2 + 9x + 1$ is increasing.",
+        "steps": [
+          [ "$f'(x) = 3x^2 - 12x + 9 = 3(x - 1)(x - 3)$", "Differentiate and factorise." ],
+          [ "$3(x - 1)(x - 3) > 0$", "Increasing where the gradient is positive." ],
+          [ "$x < 1$ or $x > 3$", "Outside the roots of the quadratic." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "$f(x) = x^2 - 8x$ is increasing for $x > k$. Find $k$.", "inputs": [ { "label": "k =", "kind": "number" } ], "answers": [ { "value": "4" } ],
+          "hint": "$2x - 8 > 0$.", "solution": "$x > 4$." },
+        { "prompt": "$f(x) = 2x^3 - 9x^2 + 12x$ is decreasing for $a < x < b$. Find $a$ and $b$.", "inputs": [ { "label": "a =", "kind": "number" }, { "label": "b =", "kind": "number" } ], "answers": [ { "value": "1" }, { "value": "2" } ],
+          "hint": "$f'(x) = 6(x - 1)(x - 2)$.", "solution": "Negative between the roots: $1 < x < 2$." },
+        { "prompt": "Why is $f(x) = x^3 + 3x$ increasing for all $x$?", "inputs": [ { "kind": "choice", "options": [ "$f(0) = 0$", "$f'(x) = 3x^2 + 3 > 0$ for all $x$", "$f''(x) = 6x$" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "Look at the sign of the gradient.", "solution": "$3x^2 \\ge 0$, so $3x^2 + 3 \\ge 3 > 0$." }
+      ]
+    },
+    {
+      "id": "8.2", "title": "Stationary points",
+      "theory": {
+        "lead": "At a stationary point the gradient is zero. Whether it is a maximum or a minimum depends on how the gradient changes there.",
+        "rule": "$\\dfrac{dy}{dx} = 0; \\qquad \\dfrac{d^2y}{dx^2} < 0 \\Rightarrow \\text{maximum}, \\quad \\dfrac{d^2y}{dx^2} > 0 \\Rightarrow \\text{minimum}$",
+        "ideas": [
+          [ "Locate", "Solve $\\dfrac{dy}{dx} = 0$ for $x$, then substitute into $y$ for the coordinates." ],
+          [ "Second-derivative test", "Negative second derivative: the gradient is falling, so the point is a maximum." ],
+          [ "Gradient-sign test", "Check $\\dfrac{dy}{dx}$ just either side: $+\\,0\\,-$ is a maximum, $-\\,0\\,+$ a minimum, the same sign both sides a point of inflexion." ],
+          [ "When $f'' = 0$", "The second-derivative test fails; use the gradient-sign test instead." ]
+        ]
+      },
+      "worked": {
+        "title": "Finding and classifying",
+        "problem": "Find the stationary points of $y = x^3 - 3x^2$ and determine their nature.",
+        "steps": [
+          [ "$\\dfrac{dy}{dx} = 3x^2 - 6x = 3x(x - 2) = 0$", "$x = 0$ or $x = 2$." ],
+          [ "$(0, 0)$ and $(2, -4)$", "Substitute into $y$." ],
+          [ "$\\dfrac{d^2y}{dx^2} = 6x - 6$", "Second derivative." ],
+          [ "$x = 0$: $-6 < 0$, maximum; $x = 2$: $6 > 0$, minimum", "Classify each." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Find the stationary point of $y = x^2 - 6x + 11$.", "inputs": [ { "label": "x =", "kind": "number" }, { "label": "y =", "kind": "number" } ], "answers": [ { "value": "3" }, { "value": "2" } ],
+          "hint": "$2x - 6 = 0$.", "solution": "$(3, 2)$." },
+        { "prompt": "Find the stationary value of $y = x + \\dfrac{4}{x}$ for $x > 0$.", "inputs": [ { "label": "y =", "kind": "number" } ], "answers": [ { "value": "4" } ],
+          "hint": "$1 - \\dfrac{4}{x^2} = 0$.", "solution": "$x = 2$, $y = 2 + 2 = 4$." },
+        { "prompt": "What is the nature of that stationary point?", "inputs": [ { "kind": "choice", "options": [ "Maximum", "Minimum", "Point of inflexion" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "$\\dfrac{d^2y}{dx^2} = \\dfrac{8}{x^3}$.", "solution": "$1 > 0$ at $x = 2$: a minimum." }
+      ],
+      "mistake": {
+        "title": "Reading $f'' = 0$ as a point of inflexion",
+        "work": "$y = x^4$: $\\dfrac{d^2y}{dx^2} = 12x^2 = 0$ at $x = 0$, so the origin is a point of inflexion.",
+        "fix": "A zero second derivative tells you nothing. The gradient $4x^3$ is negative before $0$ and positive after, so the origin is a minimum.",
+        "question": { "prompt": "What is the origin on $y = x^4$?", "inputs": [ { "kind": "choice", "options": [ "A maximum", "A minimum", "A point of inflexion" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "Gradient sign either side.", "solution": "$-\\,0\\,+$: a minimum." }
+      }
+    },
+    {
+      "id": "8.3", "title": "Practical maximum and minimum problems",
+      "theory": {
+        "lead": "To find the greatest or least value of something real — an area, a volume, a cost — write it as a function of one variable and find its stationary point.",
+        "rule": "$\\text{quantity } Q(x) \\;\\to\\; \\dfrac{dQ}{dx} = 0 \\;\\to\\; \\text{check with } \\dfrac{d^2Q}{dx^2}$",
+        "ideas": [
+          [ "One variable", "Use the constraint (fixed perimeter, fixed volume…) to eliminate the second variable." ],
+          [ "Draw a diagram", "Label the lengths in terms of $x$ before writing any formula." ],
+          [ "Answer the question", "It may ask for the value of $x$, the maximum value, or both." ],
+          [ "Sensible domain", "Lengths must be positive: $x(12 - 2x)^2$ only makes sense for $0 < x < 6$." ]
+        ],
+        "figures": [ { "xMin": 0, "xMax": 6.5, "yMin": 0, "yMax": 150, "yStep": 25, "alt": "The volume V = x(12 − 2x)² rising to a maximum of 128 at x = 2, then falling to 0 at x = 6",
+          "curves": [ { "fn": "x(12-2x)^2", "from": 0, "to": 6, "accent": true } ],
+          "points": [ { "x": 2, "y": 128, "label": "(2, 128)", "dx": 8, "dy": -6 } ],
+          "caption": "The box from a $12 \\times 12$ sheet is largest when $x = 2$." } ]
+      },
+      "worked": {
+        "title": "The largest open box",
+        "problem": "Squares of side $x$ cm are cut from the corners of a $12$ cm square sheet, and the sides folded up to make an open box. Find the greatest volume.",
+        "steps": [
+          [ "$V = x(12 - 2x)^2$", "Base $(12 - 2x)$ square, height $x$." ],
+          [ "$\\dfrac{dV}{dx} = (12 - 2x)^2 - 4x(12 - 2x) = (12 - 2x)(12 - 6x)$", "Expand or use the chain rule and factorise." ],
+          [ "$x = 2$ (since $x = 6$ gives no box)", "Stationary point in the domain." ],
+          [ "$V = 2 \\times 8^2 = 128 \\text{ cm}^3$", "$\\tfrac{d^2V}{dx^2} = 24x - 96 < 0$ at $x = 2$: a maximum." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "A rectangular pen uses a wall for one side and $60$ m of fencing for the other three. Find the greatest area.", "inputs": [ { "label": "A =", "kind": "number" } ], "answers": [ { "value": "450" } ],
+          "hint": "$A = x(60 - 2x)$.", "solution": "$60 - 4x = 0$, $x = 15$, $A = 15 \\times 30 = 450$ m²." },
+        { "prompt": "Find the least value of $x + \\dfrac{9}{x}$ for $x > 0$.", "inputs": [ { "label": "least value =", "kind": "number" } ], "answers": [ { "value": "6" } ],
+          "hint": "$1 - \\dfrac{9}{x^2} = 0$.", "solution": "$x = 3$: $3 + 3 = 6$." }
+      ]
+    },
+    {
+      "id": "8.4", "title": "Rates of change",
+      "theory": {
+        "lead": "$\\dfrac{dy}{dx}$ measures how fast $y$ changes compared with $x$. When $x$ itself changes with time, the chain rule turns one rate into the other.",
+        "rule": "$\\dfrac{dy}{dt} = \\dfrac{dy}{dx} \\times \\dfrac{dx}{dt}$",
+        "ideas": [
+          [ "Rates in time", "$\\dfrac{dr}{dt} = 0.2$ means $r$ grows by $0.2$ units each second (at that moment)." ],
+          [ "Decreasing quantities", "A shrinking quantity has a negative rate of change." ],
+          [ "Units", "The rate’s units are the quantity’s units per unit of time: cm² s⁻¹." ],
+          [ "Substitute last", "Differentiate first, then put in the particular value." ]
+        ]
+      },
+      "worked": {
+        "title": "A connected rate",
+        "problem": "$y = x^3 + 2x$, and $x$ is increasing at $0.5$ units per second. Find the rate at which $y$ is increasing when $x = 2$.",
+        "steps": [
+          [ "$\\dfrac{dy}{dx} = 3x^2 + 2 = 14$ at $x = 2$", "Gradient." ],
+          [ "$\\dfrac{dy}{dt} = 14 \\times 0.5 = 7$", "Chain rule: units per second." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "The radius of a circle increases at $0.2$ cm s⁻¹. Find the rate of increase of its area when $r = 5$ cm, in terms of $\\pi$.", "inputs": [ { "label": "dA/dt =", "kind": "number" } ], "answers": [ { "value": "2pi" } ],
+          "hint": "$\\dfrac{dA}{dr} = 2\\pi r$.", "solution": "$10\\pi \\times 0.2 = 2\\pi$ cm² s⁻¹." },
+        { "prompt": "$y = \\sqrt{x}$ and $\\dfrac{dx}{dt} = 3$. Find $\\dfrac{dy}{dt}$ when $x = 9$.", "inputs": [ { "label": "dy/dt =", "kind": "number" } ], "answers": [ { "value": "0.5" } ],
+          "hint": "$\\dfrac{dy}{dx} = \\dfrac{1}{2\\sqrt x}$.", "solution": "$\\tfrac16 \\times 3 = \\tfrac12$." }
+      ]
+    },
+    {
+      "id": "8.5", "title": "Practical applications of connected rates of change",
+      "theory": {
+        "lead": "Balloons inflating, ripples spreading, tanks filling: identify the rate you know, the rate you want, and the formula linking the two quantities.",
+        "rule": "$\\dfrac{dr}{dt} = \\dfrac{dV}{dt} \\div \\dfrac{dV}{dr}$",
+        "ideas": [
+          [ "Write down the rates", "“Volume increasing at $100$ cm³ s⁻¹” is $\\dfrac{dV}{dt} = 100$." ],
+          [ "The link", "A formula such as $V = \\tfrac43\\pi r^3$ gives $\\dfrac{dV}{dr}$." ],
+          [ "Arrange the chain", "$\\dfrac{dV}{dt} = \\dfrac{dV}{dr} \\times \\dfrac{dr}{dt}$, then solve for the unknown rate." ],
+          [ "Check the size", "A large balloon needs a lot of air to grow a little: $\\dfrac{dr}{dt}$ falls as $r$ grows." ]
+        ]
+      },
+      "worked": {
+        "title": "An inflating balloon",
+        "problem": "Air is pumped into a spherical balloon at $100$ cm³ s⁻¹. Find the rate at which the radius is increasing when $r = 5$ cm.",
+        "steps": [
+          [ "$V = \\tfrac43\\pi r^3 \\Rightarrow \\dfrac{dV}{dr} = 4\\pi r^2 = 100\\pi$", "At $r = 5$." ],
+          [ "$100 = 100\\pi \\times \\dfrac{dr}{dt}$", "Chain rule." ],
+          [ "$\\dfrac{dr}{dt} = \\dfrac{1}{\\pi} \\approx 0.318$ cm s⁻¹", "Solve." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "The side of a cube increases at $0.1$ cm s⁻¹. Find the rate of increase of its volume when the side is $10$ cm.", "inputs": [ { "label": "dV/dt =", "kind": "number" } ], "answers": [ { "value": "30" } ],
+          "hint": "$\\dfrac{dV}{dx} = 3x^2$.", "solution": "$300 \\times 0.1 = 30$ cm³ s⁻¹." },
+        { "prompt": "The area of a square increases at $6$ cm² s⁻¹. Find the rate of increase of its side when the side is $3$ cm.", "inputs": [ { "label": "dx/dt =", "kind": "number" } ], "answers": [ { "value": "1" } ],
+          "hint": "$\\dfrac{dA}{dx} = 2x = 6$.", "solution": "$6 \\div 6 = 1$ cm s⁻¹." }
+      ],
+      "mistake": {
+        "title": "Multiplying instead of dividing",
+        "work": "$\\dfrac{dV}{dt} = 100$ and $\\dfrac{dV}{dr} = 100\\pi$, so $\\dfrac{dr}{dt} = 100 \\times 100\\pi$.",
+        "fix": "$\\dfrac{dV}{dt} = \\dfrac{dV}{dr} \\times \\dfrac{dr}{dt}$, so $\\dfrac{dr}{dt} = \\dfrac{100}{100\\pi} = \\dfrac1\\pi$. Check that the $dV$s cancel.",
+        "question": { "prompt": "Which gives $\\dfrac{dr}{dt}$?", "inputs": [ { "kind": "choice", "options": [ "$\\dfrac{dV}{dt} \\times \\dfrac{dV}{dr}$", "$\\dfrac{dV}{dt} \\div \\dfrac{dV}{dr}$", "$\\dfrac{dV}{dr} \\div \\dfrac{dV}{dt}$" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "Make the units work.", "solution": "$\\dfrac{dV}{dt} \\div \\dfrac{dV}{dr} = \\dfrac{dr}{dt}$." }
+      }
+    }
+  ],
+  "formulas": [
+    [ "Increasing / decreasing", "$f'(x) > 0$ / $f'(x) < 0$", "8.1" ],
+    [ "Stationary point", "$\\dfrac{dy}{dx} = 0$", "8.2" ],
+    [ "Nature", "$\\dfrac{d^2y}{dx^2} < 0$ max, $> 0$ min", "8.2" ],
+    [ "Connected rates", "$\\dfrac{dy}{dt} = \\dfrac{dy}{dx} \\times \\dfrac{dx}{dt}$", "8.4" ],
+    [ "Sphere", "$V = \\tfrac43\\pi r^3$, $S = 4\\pi r^2$", "8.5" ]
+  ]
+}
