@@ -1,0 +1,93 @@
+{
+  "chapter": "ps2-poisson",
+  "version": 1,
+  "title": "Exit test · The Poisson distribution",
+  "intro": "Thirteen questions, one for each question of the chapter’s review exercise. Give probabilities to 3 significant figures; small differences from tables or approximations are accepted. Conditions and explanations are marked by your teacher.",
+  "source": {
+    "book": "ps2", "bookTitle": "Probability & Statistics 2 Coursebook (Cambridge University Press, 2018)", "chapter": 2,
+    "exercise": "End-of-chapter review exercise 2", "printed": [ 47, 49 ], "pdf": [ 59, 61 ],
+    "answers": { "printed": [ 160, 160 ], "pdf": [ 172, 172 ] },
+    "reproduction": "equivalent"
+  },
+  "notes": "Original questions written for SmartSchoolAI, one per item of the source exercise, same skills with different rates; Poisson probabilities computed exactly, normal approximations accurately, with tolerances.",
+  "questions": [
+    { "id": "q1", "number": 1, "stem": "A shop sells an item at an average rate of 5 per week, independently and at random.", "source": { "question": "1", "printed": 47, "pdf": 59 },
+      "parts": [
+        { "id": "q1a", "label": "(a)", "prompt": "Find P(exactly 4 sold in a week).", "marks": 2, "inputs": [ { "id": "p", "kind": "number", "label": "P =" } ], "key": { "p": { "value": "0.17547", "tol": 0.0006 } }, "source": { "item": "1(a)" }, "solution": "$e^{-5}\\tfrac{5^4}{4!} \\approx 0.175$." },
+        { "id": "q1b", "label": "(b)", "prompt": "Find P(4 or more sold in a week).", "marks": 3, "inputs": [ { "id": "p", "kind": "number", "label": "P =" } ], "key": { "p": { "value": "0.73497", "tol": 0.0006 } }, "source": { "item": "1(b)" }, "solution": "$1 - P(X \\le 3) \\approx 0.735$." },
+        { "id": "q1c", "label": "(c)", "prompt": "Find P(exactly 8 sold in two weeks).", "marks": 2, "inputs": [ { "id": "p", "kind": "number", "label": "P =" } ], "key": { "p": { "value": "0.11260", "tol": 0.0006 } }, "source": { "item": "1(c)" }, "solution": "$\\text{Po}(10)$: $\\approx 0.113$." },
+        { "id": "q1d", "label": "(d)", "prompt": "Find P(8 or more sold in two weeks).", "marks": 3, "inputs": [ { "id": "p", "kind": "number", "label": "P =" } ], "key": { "p": { "value": "0.77978", "tol": 0.0006 } }, "source": { "item": "1(d)" }, "solution": "$1 - P(X \\le 7) \\approx 0.780$." } ] },
+    { "id": "q2", "number": 2, "stem": "Emails received per day by a shop over 150 days.", "table": { "head": [ "Emails", "0", "1", "2", "3", "4", "5", "6", "7", "8", "≥ 9" ], "rows": [ [ "Days", "6", "20", "30", "32", "28", "18", "10", "4", "2", "0" ] ], "rowHeads": true }, "source": { "question": "2", "printed": 47, "pdf": 59 },
+      "parts": [
+        { "id": "q2a", "label": "(a)", "prompt": "Find the mean and variance, and say whether the data are consistent with a Poisson model.", "marks": 4,
+          "inputs": [ { "id": "m", "kind": "number", "label": "mean =" }, { "id": "v", "kind": "number", "label": "variance =" }, { "id": "c", "kind": "choice", "label": "Consistent?", "options": [ "Yes — mean and variance are close", "No — they differ greatly" ] } ],
+          "key": { "m": { "value": "3.21333", "tol": 0.006 }, "v": { "value": "3.07449", "tol": 0.03 }, "c": { "value": 0 } }, "source": { "item": "2(a)" },
+          "solution": "Mean $\\tfrac{482}{150} \\approx 3.21$, variance $\\approx 3.07$: close, so plausible. Comparing expected and observed frequencies would also help." },
+        { "id": "q2b", "label": "(b)", "prompt": "Assuming $\\text{Po}(3.2)$, find P(between 3 and 7 emails inclusive on a day).", "marks": 3,
+          "inputs": [ { "id": "p", "kind": "number", "label": "P =" } ], "key": { "p": { "value": "0.60327", "tol": 0.0008 } }, "source": { "item": "2(b)" }, "solution": "$P(X \\le 7) - P(X \\le 2) \\approx 0.603$." } ] },
+    { "id": "q3", "number": 3, "stem": "Security threats are detected independently and at random at 4 per day.", "source": { "question": "3", "printed": 47, "pdf": 59 },
+      "parts": [
+        { "id": "q3a", "label": "(a)", "prompt": "Find P(exactly 18 threats in 5 days).", "marks": 3, "inputs": [ { "id": "p", "kind": "number", "label": "P =" } ], "key": { "p": { "value": "0.084394", "tol": 0.0005 } }, "source": { "item": "3(a)" }, "solution": "$\\text{Po}(20)$: $e^{-20}\\tfrac{20^{18}}{18!} \\approx 0.0844$." },
+        { "id": "q3b", "label": "(b)", "prompt": "Estimate P(more than 45 threats in 10 days).", "marks": 4, "inputs": [ { "id": "p", "kind": "number", "label": "P ≈" } ], "key": { "p": { "value": "0.1923", "tol": 0.004 } }, "source": { "item": "3(b)" }, "solution": "$N(40, 40)$: $1 - \\Phi\\left(\\tfrac{5.5}{\\sqrt{40}}\\right) \\approx 0.192$." },
+        { "id": "q3c", "label": "(c)", "prompt": "Estimate P(110 to 125 threats inclusive in 30 days).", "marks": 4, "inputs": [ { "id": "p", "kind": "number", "label": "P ≈" } ], "key": { "p": { "value": "0.5233", "tol": 0.004 } }, "source": { "item": "3(c)" }, "solution": "$N(120, 120)$: $\\Phi(0.502) - \\Phi(-0.959) \\approx 0.523$." } ] },
+    { "id": "q4", "number": 4, "stem": "On average 1 shirt in 200 is faulty, at random. A new machinist makes 400 shirts, of which 5 are faulty.", "source": { "question": "4", "printed": 47, "pdf": 59 },
+      "parts": [ { "id": "q4", "label": "", "prompt": "Using a suitable approximation, test at the 5% level whether the machinist produces more faults: give $P(X \\ge 5)$ and the conclusion.", "marks": 6,
+        "inputs": [ { "id": "p", "kind": "number", "label": "P ≈" }, { "id": "c", "kind": "choice", "label": "Conclusion", "options": [ "Reject H₀: more faults", "Do not reject H₀: no evidence of more faults" ] } ],
+        "key": { "p": { "value": "0.05265", "tol": 0.0008 }, "c": { "value": 1 } }, "source": { "item": "4" },
+        "solution": "$B(400, 0.005) \\approx \\text{Po}(2)$: $P(X \\ge 5) = 0.0527 > 0.05$." } ] },
+    { "id": "q5", "number": 5, "stem": "Each booked passenger fails to arrive with probability 0.03, independently. For a flight with 195 seats, 200 tickets are sold.", "source": { "question": "5", "printed": 47, "pdf": 59 },
+      "parts": [ { "id": "q5", "label": "", "prompt": "Using a suitable approximation, find P(there are enough seats for everyone who arrives).", "marks": 4,
+        "inputs": [ { "id": "p", "kind": "number", "label": "P ≈" } ], "key": { "p": { "value": "0.71494", "tol": 0.003 } }, "source": { "item": "5" },
+        "solution": "No-shows $\\approx \\text{Po}(6)$; need at least 5: $1 - P(X \\le 4) \\approx 0.715$." } ] },
+    { "id": "q6", "number": 6, "stem": "Weekly demand for kettles at a shop is $\\text{Po}(2.8)$.", "source": { "question": "6", "printed": 47, "pdf": 59 },
+      "parts": [
+        { "id": "q6i", "label": "(i)", "prompt": "Find P(exactly 6 demanded in a two-week period).", "marks": 3, "inputs": [ { "id": "p", "kind": "number", "label": "P =" } ], "key": { "p": { "value": "0.15840", "tol": 0.0006 } }, "source": { "item": "6(i)" }, "solution": "$\\text{Po}(5.6)$: $\\approx 0.158$." },
+        { "id": "q6iia", "label": "(ii)(a)", "prompt": "Find P(3 kettles in stock are enough for a week).", "marks": 2, "inputs": [ { "id": "p", "kind": "number", "label": "P =" } ], "key": { "p": { "value": "0.69194", "tol": 0.0006 } }, "source": { "item": "6(ii)(a)" }, "solution": "$P(X \\le 3) \\approx 0.692$." },
+        { "id": "q6iib", "label": "(ii)(b)", "prompt": "Find P(4 kettles in stock are enough).", "marks": 2, "inputs": [ { "id": "p", "kind": "number", "label": "P =" } ], "key": { "p": { "value": "0.84768", "tol": 0.0006 } }, "source": { "item": "6(ii)(b)" }, "solution": "$P(X \\le 4) \\approx 0.848$." },
+        { "id": "q6iii", "label": "(iii)", "prompt": "Find the smallest stock giving a probability of at least 0.95 of meeting the week’s demand.", "marks": 3, "inputs": [ { "id": "n", "kind": "number", "label": "=" } ], "key": { "n": { "value": "6" } }, "source": { "item": "6(iii)" }, "solution": "$P(X \\le 5) = 0.935$, $P(X \\le 6) = 0.976$." } ] },
+    { "id": "q7", "number": 7, "stem": "Items are handed in to a lost-property office, open every day, randomly, singly and independently.", "source": { "question": "7", "printed": 48, "pdf": 60 },
+      "parts": [
+        { "id": "q7i", "label": "(i)", "prompt": "State another condition needed for a Poisson model.", "marks": 1, "inputs": [ { "id": "why", "kind": "text", "placeholder": "Your answer…" } ], "key": {}, "source": { "item": "7(i)" },
+          "criteria": "B1 items are handed in at a constant average rate.", "solution": "A constant average rate." },
+        { "id": "q7ii", "label": "(ii)", "prompt": "Weekly numbers are $\\text{Po}(3.5)$. Find P(exactly 1 item on a particular day).", "marks": 2, "inputs": [ { "id": "p", "kind": "number", "label": "P =" } ], "key": { "p": { "value": "0.30327", "tol": 0.0006 } }, "source": { "item": "7(ii)" }, "solution": "$\\text{Po}(0.5)$: $0.5e^{-0.5} \\approx 0.303$." },
+        { "id": "q7iii", "label": "(iii)", "prompt": "Find P(at least 3 items in a 10-day period).", "marks": 3, "inputs": [ { "id": "p", "kind": "number", "label": "P =" } ], "key": { "p": { "value": "0.87535", "tol": 0.0006 } }, "source": { "item": "7(iii)" }, "solution": "$\\text{Po}(5)$: $1 - P(X \\le 2) \\approx 0.875$." },
+        { "id": "q7iv", "label": "(iv)", "prompt": "Find P(4 items in a week, none of them on the first day).", "marks": 3, "inputs": [ { "id": "p", "kind": "number", "label": "P =" } ], "key": { "p": { "value": "0.10192", "tol": 0.0006 } }, "source": { "item": "7(iv)" }, "solution": "$e^{-0.5} \\times e^{-3}\\tfrac{3^4}{4!} \\approx 0.102$." } ] },
+    { "id": "q8", "number": 8, "stem": "Particles are emitted at random at a mean of 0.6 per 120 minutes.", "source": { "question": "8", "printed": 48, "pdf": 60 },
+      "parts": [
+        { "id": "q8i", "label": "(i)", "prompt": "Find P(at most 2 particles in 8 hours).", "marks": 3, "inputs": [ { "id": "p", "kind": "number", "label": "P =" } ], "key": { "p": { "value": "0.56971", "tol": 0.0006 } }, "source": { "item": "8(i)" }, "solution": "$\\text{Po}(2.4)$: $\\approx 0.570$." },
+        { "id": "q8ii", "label": "(ii)", "prompt": "Find the longest time, in minutes, for which P(no particles) is at least 0.98.", "marks": 5, "inputs": [ { "id": "t", "kind": "number", "label": "t =" } ], "key": { "t": { "value": "4.0405", "tol": 0.01 } }, "source": { "item": "8(ii)" }, "solution": "$e^{-0.005t} \\ge 0.98$: $t \\le 4.04$." } ] },
+    { "id": "q9", "number": 9, "stem": "Customers arrive at a desk at an average rate of 1 every 4 minutes.", "source": { "question": "9", "printed": 48, "pdf": 60 },
+      "parts": [
+        { "id": "q9i", "label": "(i)", "prompt": "State one condition for a Poisson model.", "marks": 1, "inputs": [ { "id": "why", "kind": "text", "placeholder": "Your answer…" } ], "key": {}, "source": { "item": "9(i)" },
+          "criteria": "B1 customers arrive independently / singly / at random.", "solution": "Arrivals are independent of one another." },
+        { "id": "q9ii", "label": "(ii)", "prompt": "Find P(exactly 6 customers in 30 minutes).", "marks": 2, "inputs": [ { "id": "p", "kind": "number", "label": "P =" } ], "key": { "p": { "value": "0.13672", "tol": 0.0006 } }, "source": { "item": "9(ii)" }, "solution": "$\\text{Po}(7.5)$: $\\approx 0.137$." },
+        { "id": "q9iii", "label": "(iii)", "prompt": "Find P(fewer than 2 customers in 8 minutes).", "marks": 3, "inputs": [ { "id": "p", "kind": "number", "label": "P =" } ], "key": { "p": { "value": "0.40601", "tol": 0.0006 } }, "source": { "item": "9(iii)" }, "solution": "$\\text{Po}(2)$: $3e^{-2} \\approx 0.406$." },
+        { "id": "q9iv", "label": "(iv)", "prompt": "Estimate P(fewer than 25 customers in 2 hours).", "marks": 4, "inputs": [ { "id": "p", "kind": "number", "label": "P ≈" } ], "key": { "p": { "value": "0.1577", "tol": 0.004 } }, "source": { "item": "9(iv)" }, "solution": "$N(30, 30)$: $\\Phi\\left(\\tfrac{24.5 - 30}{\\sqrt{30}}\\right) \\approx 0.158$." } ] },
+    { "id": "q10", "number": 10, "stem": "The number of goals a team scores per match, $X$, has mean 1.5.", "source": { "question": "10", "printed": 48, "pdf": 60 },
+      "parts": [
+        { "id": "q10i", "label": "(i)", "prompt": "State two conditions for $X$ to have a Poisson distribution.", "marks": 2, "inputs": [ { "id": "why", "kind": "text", "placeholder": "Your answer…" } ], "key": {}, "source": { "item": "10(i)" },
+          "criteria": "B1 goals occur independently (and singly). B1 at a constant average rate.", "solution": "Independence and a constant rate." },
+        { "id": "q10ii", "label": "(ii)", "prompt": "With $X \\sim \\text{Po}(1.5)$, find $P(1 < X < 5)$.", "marks": 2, "inputs": [ { "id": "p", "kind": "number", "label": "P =" } ], "key": { "p": { "value": "0.42360", "tol": 0.0006 } }, "source": { "item": "10(ii)" }, "solution": "$P(2) + P(3) + P(4) \\approx 0.424$." },
+        { "id": "q10iii", "label": "(iii)", "prompt": "Find P(at least one goal in each of the next 8 matches).", "marks": 3, "inputs": [ { "id": "p", "kind": "number", "label": "P =" } ], "key": { "p": { "value": "0.13267", "tol": 0.0006 } }, "source": { "item": "10(iii)" }, "solution": "$(1 - e^{-1.5})^8 \\approx 0.133$." } ] },
+    { "id": "q11", "number": 11, "stem": "Weekly sales by a company were $\\text{Po}(0.6)$. After a campaign, a 5% test uses the total sales in the next 4 weeks.", "source": { "question": "11", "printed": 49, "pdf": 61 },
+      "parts": [
+        { "id": "q11i", "label": "(i)", "prompt": "There were 6 sales in the 4 weeks. Give $P(X \\ge 6)$ under $H_0$ and the conclusion.", "marks": 6,
+          "inputs": [ { "id": "p", "kind": "number", "label": "P =" }, { "id": "c", "kind": "choice", "label": "Conclusion", "options": [ "Reject H₀: evidence sales increased", "Do not reject H₀" ] } ], "key": { "p": { "value": "0.035673", "tol": 0.0006 }, "c": { "value": 0 } }, "source": { "item": "11(i)" },
+          "solution": "$\\text{Po}(2.4)$: $P(X \\ge 6) \\approx 0.0357 < 0.05$." },
+        { "id": "q11ii", "label": "(ii)", "prompt": "Find the probability of a Type I error for this test.", "marks": 3, "inputs": [ { "id": "p", "kind": "number", "label": "P =" } ], "key": { "p": { "value": "0.035673", "tol": 0.0006 } }, "source": { "item": "11(ii)" }, "solution": "Critical region $X \\ge 6$ ($P(X \\ge 5) = 0.0959$): $0.0357$." },
+        { "id": "q11iii", "label": "(iii)", "prompt": "Explain a Type I error here.", "marks": 1, "inputs": [ { "id": "why", "kind": "text", "placeholder": "Your answer…" } ], "key": {}, "source": { "item": "11(iii)" },
+          "criteria": "B1 concluding sales have increased when the mean is still 0.6 per week.", "solution": "Deciding the campaign worked when it did not." },
+        { "id": "q11iv", "label": "(iv)", "prompt": "What else is needed to find P(Type II error)?", "marks": 1, "inputs": [ { "id": "c", "kind": "choice", "label": "", "options": [ "The actual mean number of sales per week after the campaign", "A larger significance level", "The number of salespeople" ] } ], "key": { "c": { "value": 0 } }, "source": { "item": "11(iv)" }, "solution": "The true value of $\\lambda$." } ] },
+    { "id": "q12", "number": 12, "stem": "A patient’s cell count has a Poisson distribution, with mean 6.1 before treatment. One count after treatment is used to test at 10% whether the mean has decreased.", "source": { "question": "12", "printed": 49, "pdf": 61 },
+      "parts": [
+        { "id": "q12i", "label": "(i)", "prompt": "Find the probability of a Type I error.", "marks": 4, "inputs": [ { "id": "p", "kind": "number", "label": "P =" } ], "key": { "p": { "value": "0.057653", "tol": 0.0006 } }, "source": { "item": "12(i)" },
+          "solution": "Critical region $X \\le 2$ ($P = 0.0577$; $X \\le 3$ gives 0.1425): Type I probability $0.0577$ — concluding the mean fell when it did not." },
+        { "id": "q12ii", "label": "(ii)", "prompt": "The count after treatment is 3. State the conclusion.", "marks": 3, "inputs": [ { "id": "c", "kind": "choice", "label": "", "options": [ "Reject H₀: evidence the mean decreased", "Do not reject H₀: 3 is not in the critical region" ] } ], "key": { "c": { "value": 1 } }, "source": { "item": "12(ii)" }, "solution": "$P(X \\le 3) = 0.1425 > 0.1$." },
+        { "id": "q12iii", "label": "(iii)", "prompt": "Find P(Type II error) if the mean after treatment is actually 4.5.", "marks": 3, "inputs": [ { "id": "p", "kind": "number", "label": "P =" } ], "key": { "p": { "value": "0.82642", "tol": 0.0008 } }, "source": { "item": "12(iii)" }, "solution": "$P(X \\ge 3 \\mid 4.5) \\approx 0.826$." } ] },
+    { "id": "q13", "number": 13, "stem": "Major floods occur at random at an average rate of 6 per year.", "source": { "question": "13", "printed": 49, "pdf": 61 },
+      "parts": [
+        { "id": "q13i", "label": "(i)", "prompt": "Find P(more than 2 floods in 3 months).", "marks": 3, "inputs": [ { "id": "p", "kind": "number", "label": "P =" } ], "key": { "p": { "value": "0.19115", "tol": 0.0006 } }, "source": { "item": "13(i)" }, "solution": "$\\text{Po}(1.5)$: $1 - P(X \\le 2) \\approx 0.191$." },
+        { "id": "q13ii", "label": "(ii)", "prompt": "Find P(two separate 4-month periods have a total of 5 floods).", "marks": 3, "inputs": [ { "id": "p", "kind": "number", "label": "P =" } ], "key": { "p": { "value": "0.15629", "tol": 0.0006 } }, "source": { "item": "13(ii)" }, "solution": "8 months: $\\text{Po}(4)$, $P(X = 5) \\approx 0.156$." },
+        { "id": "q13iii", "label": "(iii)", "prompt": "Estimate P(fewer than 110 floods in 20 years).", "marks": 4, "inputs": [ { "id": "p", "kind": "number", "label": "P ≈" } ], "key": { "p": { "value": "0.1689", "tol": 0.004 } }, "source": { "item": "13(iii)" }, "solution": "$N(120, 120)$: $\\Phi\\left(\\tfrac{109.5 - 120}{\\sqrt{120}}\\right) \\approx 0.169$." } ] }
+  ]
+}
