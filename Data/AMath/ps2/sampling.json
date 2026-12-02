@@ -1,0 +1,90 @@
+{
+  "key": "ps2-sampling",
+  "title": "Sampling",
+  "summary": "Populations and samples, random sampling methods and bias, and the distribution of the sample mean, including the central limit theorem.",
+  "overview": {
+    "lead": "We rarely measure a whole population. A random sample, chosen so that every member has the same chance, lets us infer about the population — and the sample mean has a predictable distribution, centred on the population mean, less spread out the larger the sample.",
+    "goals": [
+      "distinguish populations, samples, parameters and statistics",
+      "recognise biased methods and use random numbers to choose a random sample",
+      "use $\\bar X \\sim N\\left(\\mu, \\tfrac{\\sigma^2}{n}\\right)$ for normal populations",
+      "use the central limit theorem for large samples from any population",
+      "find probabilities for sample means and sums"
+    ],
+    "figures": [
+      { "xMin": 0, "xMax": 5, "yMin": -0.05, "yMax": 2.6, "yStep": 0.5, "xLabel": "hours", "yLabel": "", "alt": "The distribution of one visit time (wide) and of the mean of 50 visit times (narrow), both centred at 2.4",
+        "curves": [ { "fn": "exp(-(x-2.4)^2/(2*1.44))/sqrt(2pi*1.44)", "from": 0, "to": 5, "dashed": true, "label": { "x": 4, "y": 0.35, "text": "one visit" } },
+          { "fn": "exp(-(x-2.4)^2/(2*0.0288))/sqrt(2pi*0.0288)", "from": 1.7, "to": 3.1, "accent": true, "label": { "x": 2.75, "y": 2.2, "text": "mean of 50" } } ],
+        "caption": "Both centred on $\\mu = 2.4$; the sample mean has SD $\\tfrac{1.2}{\\sqrt{50}}$." }
+    ]
+  },
+  "vocab": [
+    [ "Population", "all the members", "The whole group of interest." ],
+    [ "Sample", "a selected subset", "The members actually studied." ],
+    [ "Random sample", "equal chance for every member", "Each possible sample of size $n$ is equally likely." ],
+    [ "Bias", "systematic over- or under-representation", "A method that favours some members." ],
+    [ "Sample mean", "$\\bar X \\sim N\\left(\\mu, \\tfrac{\\sigma^2}{n}\\right)$", "Exactly normal for a normal population; approximately for large $n$." ],
+    [ "Central limit theorem", "$n$ large", "The mean of a large sample is approximately normal whatever the population." ]
+  ],
+  "warmupBrief": "Normal probabilities and variances of sums.",
+  "warmup": [
+    { "prompt": "Find $\\dfrac{1.2}{\\sqrt{16}}$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "0.3" } ], "hint": "$\\sqrt{16} = 4$.", "solution": "$0.3$." },
+    { "prompt": "Find $P(Z > 1.7678)$, to 3 s.f.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "0.03855", "tol": 0.0008 } ], "hint": "$1 - \\Phi$.", "solution": "$0.0385$." },
+    { "prompt": "$X$ has variance 324. Find the variance of the sum of 4 independent values.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "1296" } ], "hint": "$4 \\times 324$.", "solution": "$1296$." }
+  ],
+  "sections": [
+    {
+      "id": "5.1", "title": "Introduction to sampling",
+      "theory": {
+        "lead": "A sample should represent the population. Random selection removes the choice — and so the bias — of whoever is sampling.",
+        "rule": "$\\text{random sample: every member equally likely to be chosen, independently}$",
+        "ideas": [
+          [ "Biased methods", "People at one canteen table, readers who choose to reply, dice sums for children 1–12." ],
+          [ "Random numbers", "Number the population; read digits in groups; ignore numbers out of range and repeats." ],
+          [ "Calculator method", "Multiply a random number in $[0, 1)$ by $N$ and round up." ],
+          [ "Why sample", "Cost, time, or because testing destroys the item." ]
+        ]
+      },
+      "worked": {
+        "title": "Random numbers",
+        "problem": "Choose 5 of 82 students using the digits 583104 291776 049228.",
+        "steps": [ [ "Pairs: 58, 31, 04, 29, 17, 76, …", "Read two digits at a time." ], [ "Students 58, 31, 4, 29, 17", "All within 1–82, no repeats." ] ]
+      },
+      "practice": [
+        { "prompt": "From 250 students, a random number 0.473 is multiplied by 250 and rounded up. Which student is chosen?", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "119" } ], "hint": "$118.25$.", "solution": "$119$." },
+        { "prompt": "Why is choosing child $n$ by the sum of two dice biased for children 1–12?", "inputs": [ { "kind": "choice", "options": [ "Child 1 can never be chosen and sums near 7 are more likely", "Dice are random, so it is fair" ] } ], "answers": [ { "value": 0 } ], "hint": "List the possible sums.", "solution": "Sums 2–12 are not equally likely." }
+      ]
+    },
+    {
+      "id": "5.2", "title": "The distribution of sample means",
+      "theory": {
+        "lead": "The sample mean varies from sample to sample. Its distribution is centred on $\\mu$ with variance $\\tfrac{\\sigma^2}{n}$, and it is normal if the population is — or approximately normal for a large sample anyway.",
+        "rule": "$\\bar X \\sim N\\left(\\mu, \\dfrac{\\sigma^2}{n}\\right); \\qquad \\sum X_i \\sim N(n\\mu, n\\sigma^2)$",
+        "ideas": [
+          [ "Normal population", "Exact for any $n$." ],
+          [ "Any population, large $n$", "Approximately normal (central limit theorem), $n \\ge 30$ as a guide." ],
+          [ "Standard error", "$\\tfrac{\\sigma}{\\sqrt n}$: halving it needs four times the sample." ],
+          [ "Sums", "A total of $n$ values: $N(n\\mu, n\\sigma^2)$." ]
+        ]
+      },
+      "worked": {
+        "title": "Mean visit time",
+        "problem": "Visit times have mean 2.4 h and SD 1.2 h. Find P(the mean of 50 visits exceeds 2.7 h).",
+        "steps": [ [ "$\\bar X \\approx N(2.4, \\tfrac{1.44}{50})$", "Central limit theorem." ], [ "$z = \\tfrac{0.3}{0.1697} = 1.768$", "Standardise." ], [ "$1 - \\Phi(1.768) \\approx 0.0385$", "Upper tail." ] ]
+      },
+      "practice": [
+        { "prompt": "A sample of 40 from $N(20, 16)$. Find $P(\\bar X < 21)$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "0.9431", "tol": 0.002 } ], "hint": "$\\bar X \\sim N(20, 0.4)$.", "solution": "$\\Phi(1.581) \\approx 0.943$." }
+      ],
+      "mistake": {
+        "title": "Dividing the SD by n",
+        "work": "$\\bar X$ for $n = 16$ from $\\sigma = 1.2$ has SD $\\tfrac{1.2}{16} = 0.075$.",
+        "fix": "It is the variance that is divided by $n$: SD $= \\tfrac{1.2}{\\sqrt{16}} = 0.3$.",
+        "question": { "prompt": "SD of $\\bar X$ for $n = 16$, $\\sigma = 1.2$?", "inputs": [ { "kind": "choice", "options": [ "0.075", "0.3", "1.2" ] } ], "answers": [ { "value": 1 } ], "hint": "$\\sigma/\\sqrt n$.", "solution": "$0.3$." }
+      }
+    }
+  ],
+  "formulas": [
+    [ "Sample mean", "$\\bar X \\sim N\\left(\\mu, \\tfrac{\\sigma^2}{n}\\right)$", "5.2" ],
+    [ "Sample total", "$\\sum X \\sim N(n\\mu, n\\sigma^2)$", "5.2" ]
+  ]
+}
