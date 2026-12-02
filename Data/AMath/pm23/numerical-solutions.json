@@ -1,0 +1,146 @@
+{
+  "key": "pm23-numerical-solutions",
+  "title": "Numerical solutions of equations",
+  "summary": "Locating roots by a change of sign or by sketching graphs, and finding them to any accuracy by iteration.",
+  "overview": {
+    "lead": "Most equations — $x = \\cos x$, $e^{2x} = 6 - x^3$ — cannot be solved exactly. Instead, first locate a root between two values, then repeat a formula $x_{n+1} = F(x_n)$ whose results close in on it.",
+    "goals": [
+      "locate a root by sketching two graphs or by a change of sign",
+      "rearrange an equation into the form $x = F(x)$",
+      "use an iterative formula to find a root to a given accuracy",
+      "state the equation satisfied by the limit of an iteration",
+      "set up and solve equations arising from calculus and geometry by iteration"
+    ],
+    "figures": [
+      { "xMin": -0.1, "xMax": 1.2, "yMin": -0.1, "yMax": 1.15, "xStep": 0.2, "yStep": 0.2, "alt": "A cobweb diagram for x(n+1) = cos x(n) spiralling in to the point where y = cos x meets y = x",
+        "curves": [ { "fn": "cos(x)", "from": 0, "to": 1.2, "accent": true, "label": { "x": 0.05, "y": 1.06, "text": "y = cos x" } }, { "fn": "x", "from": 0, "to": 1.15, "dashed": true, "label": { "x": 1.0, "y": 1.1, "text": "y = x" } } ],
+        "segments": [ [ 0, 0, 0, 1 ], [ 0, 1, 1, 1 ], [ 1, 1, 1, 0.5403 ], [ 1, 0.5403, 0.5403, 0.5403 ], [ 0.5403, 0.5403, 0.5403, 0.8576 ], [ 0.5403, 0.8576, 0.8576, 0.8576 ], [ 0.8576, 0.8576, 0.8576, 0.6543 ], [ 0.8576, 0.6543, 0.6543, 0.6543 ], [ 0.6543, 0.6543, 0.6543, 0.7935 ], [ 0.6543, 0.7935, 0.7935, 0.7935 ] ],
+        "points": [ { "x": 0.7391, "y": 0.7391, "label": "α ≈ 0.739", "dx": 8, "dy": 16 } ],
+        "caption": "Each step goes up to the curve, then across to $y = x$: the iterates spiral in to $\\alpha$." }
+    ]
+  },
+  "vocab": [
+    [ "Root", "$f(\\alpha) = 0$", "A value of $x$ that satisfies the equation." ],
+    [ "Change of sign", "$f(a) < 0 < f(b)$", "For a continuous $f$, a root lies between $a$ and $b$." ],
+    [ "Iterative formula", "$x_{n+1} = F(x_n)$", "A rule that produces each approximation from the one before." ],
+    [ "Converge", "$x_n \\to \\alpha$", "The iterates settle on a limit." ],
+    [ "Rearrangement", "$x^3 + x - 5 = 0 \\iff x = \\sqrt[3]{5 - x}$", "The equation rewritten as $x = F(x)$." ],
+    [ "Cobweb and staircase", "", "Diagrams of an iteration: spiralling in (cobweb) or stepping in (staircase)." ]
+  ],
+  "warmupBrief": "Evaluating functions and reading signs.",
+  "warmup": [
+    { "prompt": "For $f(x) = x^3 - 2x - 5$, find $f(2)$.", "inputs": [ { "label": "f(2) =", "kind": "number" } ], "answers": [ { "value": "-1" } ],
+      "hint": "$8 - 4 - 5$.", "solution": "$-1$." },
+    { "prompt": "Find $f(3)$ for the same $f$.", "inputs": [ { "label": "f(3) =", "kind": "number" } ], "answers": [ { "value": "16" } ],
+      "hint": "$27 - 6 - 5$.", "solution": "$16$." },
+    { "prompt": "Solve $x = \\sqrt{x + 2}$.", "inputs": [ { "label": "x =", "kind": "number" } ], "answers": [ { "value": "2" } ],
+      "hint": "Square: $x^2 - x - 2 = 0$; keep the positive root.", "solution": "$x = 2$." }
+  ],
+  "sections": [
+    {
+      "id": "6.1", "title": "Finding a starting point",
+      "theory": {
+        "lead": "Before computing, locate the root: a sketch shows how many roots there are and roughly where; a change of sign pins one between two values.",
+        "rule": "$f \\text{ continuous on } [a, b] \\text{ and } f(a)f(b) < 0 \\Rightarrow \\text{a root lies in } (a, b)$",
+        "ideas": [
+          [ "Two graphs", "Write the equation as $g(x) = h(x)$ and sketch both: each crossing is a root." ],
+          [ "Sign change", "Rearrange to $f(x) = 0$ and evaluate $f$ at the two ends." ],
+          [ "Continuity matters", "$\\dfrac{1}{x - 2}$ changes sign between $1$ and $3$ but has no root — it jumps across an asymptote." ],
+          [ "Checking accuracy", "$\\alpha = 1.52$ to 2 d.p. if $f(1.515)$ and $f(1.525)$ have opposite signs." ]
+        ],
+        "figures": [ { "xMin": -1, "xMax": 3, "yMin": -2, "yMax": 7, "alt": "y = x³ and y = 5 − x crossing once, between x = 1 and x = 2",
+          "curves": [ { "fn": "x^3", "from": -1, "to": 1.9, "accent": true, "label": { "x": 1.95, "y": 6.4, "text": "y = x³" } }, { "fn": "5-x", "from": -1, "to": 3, "label": { "x": -0.6, "y": 5.3, "text": "y = 5 − x" } } ],
+          "points": [ { "x": 1.516, "y": 3.484, "label": "α", "dx": 8, "dy": -4 } ] } ]
+      },
+      "worked": {
+        "title": "Locating a root",
+        "problem": "Show that $x^3 + x - 5 = 0$ has a root between $1$ and $2$.",
+        "steps": [
+          [ "$f(1) = 1 + 1 - 5 = -3$", "Negative." ],
+          [ "$f(2) = 8 + 2 - 5 = 5$", "Positive." ],
+          [ "$f$ is continuous and changes sign, so a root lies in $(1, 2)$", "Conclude." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "$f(x) = e^x - 3x$ has a root between consecutive integers $p$ and $p + 1$, with $p \\ge 1$. Find $p$.", "inputs": [ { "label": "p =", "kind": "number" } ], "answers": [ { "value": "1" } ],
+          "hint": "$f(1) \\approx -0.28$, $f(2) \\approx 1.39$.", "solution": "$p = 1$." },
+        { "prompt": "How many roots has $\\ln x = 3 - x$?", "inputs": [ { "label": "number =", "kind": "number" } ], "answers": [ { "value": "1" } ],
+          "hint": "Sketch $y = \\ln x$ (increasing) and $y = 3 - x$ (decreasing).", "solution": "One." }
+      ],
+      "mistake": {
+        "title": "A sign change across an asymptote",
+        "work": "$f(x) = \\dfrac{1}{x - 2}$: $f(1) = -1$, $f(3) = 1$, so $f(x) = 0$ has a root between $1$ and $3$.",
+        "fix": "$f$ is not continuous at $x = 2$; it jumps from $-\\infty$ to $+\\infty$ and never equals $0$.",
+        "question": { "prompt": "Does $\\dfrac{1}{x - 2} = 0$ have a root between $1$ and $3$?", "inputs": [ { "kind": "choice", "options": [ "Yes", "No" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "Is $f$ continuous there?", "solution": "No: the sign change is caused by the asymptote." }
+      }
+    },
+    {
+      "id": "6.2", "title": "Improving your solution",
+      "theory": {
+        "lead": "Rearrange $f(x) = 0$ as $x = F(x)$ and repeat $x_{n+1} = F(x_n)$. If the iterates converge, their limit $\\alpha$ satisfies $\\alpha = F(\\alpha)$, and so solves the original equation.",
+        "rule": "$x_{n+1} = F(x_n), \\quad x_n \\to \\alpha \\Rightarrow \\alpha = F(\\alpha)$",
+        "ideas": [
+          [ "Calculator", "Type the start value, press =, then type $F(\\text{Ans})$ and press = repeatedly." ],
+          [ "When to stop", "When two iterates agree to the required accuracy — then check with a sign change." ],
+          [ "Not every rearrangement works", "If $|F'(\\alpha)| > 1$ the iterates move away from $\\alpha$." ],
+          [ "Equation of the limit", "Put $x_{n+1} = x_n = x$ and simplify." ]
+        ]
+      },
+      "worked": {
+        "title": "Iterating to a root",
+        "problem": "Use $x_{n+1} = \\sqrt[3]{5 - x_n}$ with $x_1 = 1.5$ to find the root of $x^3 + x - 5 = 0$ to 3 decimal places.",
+        "steps": [
+          [ "$1.5,\\ 1.51829,\\ 1.51564,\\ 1.51603,\\ 1.51597,\\ 1.51598$", "Iterates." ],
+          [ "$\\alpha \\approx 1.516$", "They agree to 3 d.p." ],
+          [ "$x = \\sqrt[3]{5 - x} \\iff x^3 = 5 - x$", "The limit solves the equation." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Use $x_{n+1} = \\sqrt{x_n + 3}$ with $x_1 = 2$ to find the limit to 3 decimal places.", "inputs": [ { "label": "α ≈", "kind": "number" } ], "answers": [ { "value": "(1+sqrt(13))/2", "dp": 3 } ],
+          "hint": "$2.23607, 2.28825, 2.29962, \\dots$", "solution": "$\\alpha \\approx 2.303$ — the positive root of $x^2 - x - 3 = 0$." },
+        { "prompt": "Use $x_{n+1} = \\cos x_n$ with $x_1 = 0.7$ to find the root of $x = \\cos x$ to 2 decimal places.", "inputs": [ { "label": "α ≈", "kind": "number" } ], "answers": [ { "value": "0.739085", "dp": 2 } ],
+          "hint": "The iterates swing above and below.", "solution": "$\\alpha \\approx 0.74$." }
+      ],
+      "mistake": {
+        "title": "Stopping too early",
+        "work": "For 3 d.p.: $x_2 = 1.5183$, $x_3 = 1.5156$ — both round to $1.52$, so stop: $\\alpha = 1.518$.",
+        "fix": "For 3 d.p. continue until two iterates agree to 3 d.p.: $1.51603, 1.51597$ give $1.516$.",
+        "question": { "prompt": "When can you stop iterating for an answer to 3 d.p.?", "inputs": [ { "kind": "choice", "options": [ "When two iterates agree to 2 d.p.", "When two iterates agree to 3 d.p.", "After three iterations" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "Match the required accuracy.", "solution": "When successive iterates agree to 3 d.p." }
+      }
+    },
+    {
+      "id": "6.3", "title": "Using iterative processes to solve problems involving other areas of mathematics",
+      "theory": {
+        "lead": "Iteration finishes problems from other topics whose last step is an equation with no exact solution.",
+        "rule": "$\\text{problem} \\to \\text{equation} \\to x = F(x) \\to \\text{iterate}$",
+        "ideas": [
+          [ "Calculus", "A stationary point gives $\\dfrac{dy}{dx} = 0$; an area gives $\\int_0^a \\dots = k$." ],
+          [ "Geometry", "Segment and sector areas lead to $\\theta - \\sin\\theta = k$." ],
+          [ "The given form", "Questions usually supply the rearrangement — show the equation leads to it." ],
+          [ "Radians", "Trigonometric iterations need radian mode." ]
+        ]
+      },
+      "worked": {
+        "title": "A segment of a circle",
+        "problem": "A segment has angle $\\theta$ with $\\theta - \\sin\\theta = 1$. Use $\\theta_{n+1} = 1 + \\sin\\theta_n$, $\\theta_1 = 2$, to find $\\theta$ to 2 decimal places.",
+        "steps": [
+          [ "$2,\\ 1.90930,\\ 1.94325,\\ 1.93144,\\ 1.93567,\\ 1.93417$", "Iterates (radians)." ],
+          [ "$\\theta \\approx 1.93$", "Stable to 2 d.p." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "$\\displaystyle\\int_0^a e^x\\,dx = a + 1$ leads to $a = \\ln(a + 2)$. Iterate from $a_1 = 1$ to find $a$ to 3 decimal places.", "inputs": [ { "label": "a ≈", "kind": "number" } ], "answers": [ { "value": "1.146193", "dp": 3 } ],
+          "hint": "$1.09861, 1.13095, 1.14134, \\dots$", "solution": "$a \\approx 1.146$." },
+        { "prompt": "The stationary point of $y = x^2 + 4\\cos x$ with $0 < x < \\pi$ satisfies $x = 2\\sin x$. Iterate from $x_1 = 2$ to find it to 2 decimal places.", "inputs": [ { "label": "x ≈", "kind": "number" } ], "answers": [ { "value": "1.895494", "dp": 2 } ],
+          "hint": "$\\dfrac{dy}{dx} = 2x - 4\\sin x$.", "solution": "$x \\approx 1.90$." }
+      ]
+    }
+  ],
+  "formulas": [
+    [ "Sign change", "$f(a)f(b) < 0$, $f$ continuous $\\Rightarrow$ root in $(a, b)$", "6.1" ],
+    [ "Iteration", "$x_{n+1} = F(x_n)$", "6.2" ],
+    [ "Limit", "$\\alpha = F(\\alpha)$", "6.2" ]
+  ]
+}
