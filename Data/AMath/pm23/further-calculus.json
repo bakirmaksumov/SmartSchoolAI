@@ -1,0 +1,244 @@
+{
+  "key": "pm23-further-calculus",
+  "title": "Further calculus",
+  "summary": "The derivative of tan⁻¹ x and the integral of 1/(x² + a²); integrals of the form k f′(x)/f(x); integration by substitution, by partial fractions and by parts.",
+  "overview": {
+    "lead": "This chapter completes the integration toolkit for Paper 3: recognising $\\dfrac{f'(x)}{f(x)}$, substituting to simplify, splitting into partial fractions, and integrating products by parts. The skill is choosing the right method.",
+    "goals": [
+      "differentiate $\\tan^{-1} x$ and integrate $\\dfrac{1}{x^2 + a^2}$",
+      "integrate $\\dfrac{kf'(x)}{f(x)}$ as $k\\ln|f(x)|$",
+      "use a given substitution, changing the limits",
+      "integrate rational functions using partial fractions",
+      "integrate by parts, including $\\ln x$ and repeated use"
+    ],
+    "figures": [
+      { "xMin": -5, "xMax": 5, "yMin": -2, "yMax": 2, "yStep": 0.5, "alt": "y = tan⁻¹ x, increasing between the asymptotes y = −π/2 and y = π/2",
+        "curves": [ { "fn": "arctan(x)", "from": -5, "to": 5, "accent": true, "label": { "x": 2.4, "y": 0.9, "text": "y = tan⁻¹ x" } } ],
+        "lines": [ { "y": 1.5708, "label": "y = π/2" }, { "y": -1.5708, "label": "y = −π/2" } ],
+        "caption": "Its gradient $\\dfrac{1}{1 + x^2}$ is largest at $0$ and tends to $0$ far out." }
+    ]
+  },
+  "vocab": [
+    [ "Inverse tangent", "$\\dfrac{d}{dx}\\tan^{-1} x = \\dfrac{1}{1 + x^2}$", "The derivative that makes $\\int\\dfrac{dx}{a^2 + x^2}$ possible." ],
+    [ "Log form", "$\\displaystyle\\int \\frac{f'(x)}{f(x)}\\,dx = \\ln|f(x)| + c$", "When the numerator is (a multiple of) the derivative of the denominator." ],
+    [ "Substitution", "$u = g(x)$, $du = g'(x)\\,dx$", "Changing the variable to simplify an integral." ],
+    [ "Integration by parts", "$\\displaystyle\\int u\\frac{dv}{dx}\\,dx = uv - \\int v\\frac{du}{dx}\\,dx$", "The reverse of the product rule." ],
+    [ "Change of limits", "$x = 0 \\to u = 1$", "With a substitution, the limits must be converted too." ]
+  ],
+  "warmupBrief": "Derivatives and partial fractions from earlier chapters.",
+  "warmup": [
+    { "prompt": "Differentiate $\\ln(x^2 + 1)$.", "inputs": [ { "label": "=", "kind": "expression" } ], "answers": [ { "value": "2x/(x^2+1)" } ],
+      "hint": "$\\dfrac{f'}{f}$.", "solution": "$\\dfrac{2x}{x^2 + 1}$." },
+    { "prompt": "Differentiate $xe^x$.", "inputs": [ { "label": "=", "kind": "expression" } ], "answers": [ { "value": "exp(x)+x*exp(x)" } ],
+      "hint": "Product rule.", "solution": "$e^x + xe^x$." },
+    { "prompt": "Write $\\dfrac{1}{x^2 - 1}$ as $\\dfrac{A}{x - 1} + \\dfrac{B}{x + 1}$. Find $A$.", "inputs": [ { "label": "A =", "kind": "number" } ], "answers": [ { "value": "0.5" } ],
+      "hint": "$1 = A(x + 1) + B(x - 1)$, $x = 1$.", "solution": "$A = \\tfrac12$ (and $B = -\\tfrac12$)." }
+  ],
+  "sections": [
+    {
+      "id": "8.1", "title": "Derivative of tan⁻¹ x",
+      "theory": {
+        "lead": "If $y = \\tan^{-1} x$ then $\\tan y = x$; differentiating implicitly gives $\\sec^2 y\\,\\dfrac{dy}{dx} = 1$.",
+        "rule": "$\\dfrac{d}{dx}\\tan^{-1} x = \\dfrac{1}{1 + x^2}$",
+        "ideas": [
+          [ "Proof", "$\\dfrac{dy}{dx} = \\dfrac{1}{\\sec^2 y} = \\dfrac{1}{1 + \\tan^2 y} = \\dfrac{1}{1 + x^2}$." ],
+          [ "Chain rule", "$\\dfrac{d}{dx}\\tan^{-1}(2x) = \\dfrac{2}{1 + 4x^2}$." ],
+          [ "Range", "$-\\dfrac\\pi2 < \\tan^{-1} x < \\dfrac\\pi2$, in radians." ],
+          [ "Typing", "Answers can use arctan or tan^-1." ]
+        ]
+      },
+      "worked": {
+        "title": "A chain-rule example",
+        "problem": "Differentiate $\\tan^{-1}(2x)$.",
+        "steps": [ [ "$\\dfrac{1}{1 + (2x)^2} \\times 2 = \\dfrac{2}{1 + 4x^2}$", "Outside, then inside." ] ]
+      },
+      "practice": [
+        { "prompt": "Find the gradient of $y = \\tan^{-1} x$ at $x = 1$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "0.5" } ],
+          "hint": "$\\dfrac{1}{1 + 1}$.", "solution": "$\\tfrac12$." },
+        { "prompt": "Differentiate $\\tan^{-1}\\dfrac x3$.", "inputs": [ { "label": "=", "kind": "expression" } ], "answers": [ { "value": "3/(9+x^2)" } ],
+          "hint": "$\\dfrac{1}{1 + x^2/9} \\cdot \\dfrac13$.", "solution": "$\\dfrac{3}{9 + x^2}$." }
+      ]
+    },
+    {
+      "id": "8.2", "title": "Integration of 1/(x² + a²)",
+      "theory": {
+        "lead": "Reading the last result backwards, with a scale factor $a$.",
+        "rule": "$\\displaystyle\\int \\frac{1}{a^2 + x^2}\\,dx = \\frac1a\\tan^{-1}\\frac xa + c$",
+        "ideas": [
+          [ "Spot $a$", "$9 + x^2$ has $a = 3$." ],
+          [ "Coefficient of $x^2$", "$\\dfrac{1}{4 + 9x^2} = \\dfrac19 \\cdot \\dfrac{1}{\\frac49 + x^2}$: take it out first." ],
+          [ "Exact values", "$\\tan^{-1} 1 = \\tfrac\\pi4$, $\\tan^{-1}\\sqrt3 = \\tfrac\\pi3$." ],
+          [ "Not a logarithm", "$\\int \\dfrac{1}{1 + x^2}\\,dx \\ne \\ln(1 + x^2)$: the numerator is not the derivative of the denominator." ]
+        ],
+        "figures": [ { "xMin": -0.3, "xMax": 3.5, "yMin": -0.1, "yMax": 1.2, "yStep": 0.2, "alt": "The area under y = 1/(1 + x²) from 0 to √3, equal to π/3",
+          "curves": [ { "fn": "1/(1+x^2)", "from": 0, "to": 3.5, "accent": true } ], "segments": [ [ 1.732, 0, 1.732, 0.25 ] ],
+          "labels": [ { "x": 0.8, "y": 0.3, "text": "π/3", "anchor": "middle" } ] } ]
+      },
+      "worked": {
+        "title": "An inverse-tangent integral",
+        "problem": "Evaluate $\\displaystyle\\int_0^2 \\frac{1}{4 + x^2}\\,dx$.",
+        "steps": [
+          [ "$\\left[\\tfrac12\\tan^{-1}\\tfrac x2\\right]_0^2$", "$a = 2$." ],
+          [ "$\\tfrac12 \\cdot \\tfrac\\pi4 = \\tfrac\\pi8$", "Exact." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Evaluate $\\displaystyle\\int_0^{\\sqrt3} \\frac{1}{1 + x^2}\\,dx$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "pi/3" } ],
+          "hint": "$\\tan^{-1}\\sqrt3$.", "solution": "$\\tfrac\\pi3$." },
+        { "prompt": "Evaluate $\\displaystyle\\int_0^3 \\frac{1}{9 + x^2}\\,dx$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "pi/12" } ],
+          "hint": "$\\tfrac13\\tan^{-1} 1$.", "solution": "$\\tfrac{\\pi}{12}$." }
+      ]
+    },
+    {
+      "id": "8.3", "title": "Integration of k f′(x)/f(x)",
+      "theory": {
+        "lead": "When the numerator is a multiple of the derivative of the denominator, the integral is a logarithm.",
+        "rule": "$\\displaystyle\\int \\frac{kf'(x)}{f(x)}\\,dx = k\\ln|f(x)| + c$",
+        "ideas": [
+          [ "Adjust the constant", "$\\int \\dfrac{x}{x^2 + 3}\\,dx = \\tfrac12\\int\\dfrac{2x}{x^2 + 3}\\,dx = \\tfrac12\\ln(x^2 + 3)$." ],
+          [ "Trigonometric cases", "$\\tan x = \\dfrac{\\sin x}{\\cos x}$, so $\\int \\tan x\\,dx = -\\ln|\\cos x| + c$." ],
+          [ "Exponentials", "$\\int \\dfrac{e^x}{e^x + 1}\\,dx = \\ln(e^x + 1) + c$." ],
+          [ "Check first", "If the numerator is not a multiple of $f'$, another method is needed." ]
+        ]
+      },
+      "worked": {
+        "title": "The integral of tan",
+        "problem": "Evaluate $\\displaystyle\\int_0^{\\pi/3} \\tan x\\,dx$.",
+        "steps": [
+          [ "$\\Big[-\\ln\\cos x\\Big]_0^{\\pi/3}$", "$-\\sin x$ is the derivative of $\\cos x$." ],
+          [ "$-\\ln\\tfrac12 + \\ln 1 = \\ln 2$", "Exact." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Find the exact value of $\\displaystyle\\int_0^1 \\frac{x}{x^2 + 3}\\,dx$, to 3 decimal places.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "0.5ln(4/3)", "dp": 3 } ],
+          "hint": "$\\tfrac12\\ln(x^2 + 3)$.", "solution": "$\\tfrac12\\ln\\tfrac43 \\approx 0.144$." },
+        { "prompt": "Evaluate $\\displaystyle\\int_0^1 \\frac{e^x}{e^x + 1}\\,dx$, to 3 decimal places.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "ln((exp(1)+1)/2)", "dp": 3 } ],
+          "hint": "$\\ln(e^x + 1)$.", "solution": "$\\ln\\dfrac{e + 1}{2} \\approx 0.620$." }
+      ],
+      "mistake": {
+        "title": "Logs where they don’t belong",
+        "work": "$\\displaystyle\\int \\frac{1}{1 + x^2}\\,dx = \\ln(1 + x^2) + c$.",
+        "fix": "The derivative of $1 + x^2$ is $2x$, not $1$. This one is $\\tan^{-1} x + c$.",
+        "question": { "prompt": "Which integral equals $\\ln(1 + x^2) + c$?", "inputs": [ { "kind": "choice", "options": [ "$\\int\\dfrac{1}{1 + x^2}\\,dx$", "$\\int\\dfrac{2x}{1 + x^2}\\,dx$", "$\\int\\dfrac{x^2}{1 + x^2}\\,dx$" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "Numerator = derivative of denominator.", "solution": "$\\int\\dfrac{2x}{1 + x^2}\\,dx$." }
+      }
+    },
+    {
+      "id": "8.4", "title": "Integration by substitution",
+      "theory": {
+        "lead": "Replace an awkward part by a new variable $u$, rewrite every $x$ and $dx$, and change the limits.",
+        "rule": "$\\displaystyle\\int_a^b f(g(x))\\,g'(x)\\,dx = \\int_{g(a)}^{g(b)} f(u)\\,du$",
+        "ideas": [
+          [ "Three replacements", "The function, $dx$ (from $\\tfrac{du}{dx}$), and the limits." ],
+          [ "No $x$ left", "After substituting, the integral must be in $u$ only." ],
+          [ "Trigonometric substitutions", "$x = a\\sin\\theta$ removes $\\sqrt{a^2 - x^2}$." ],
+          [ "Given substitution", "Exam questions usually name the substitution." ]
+        ]
+      },
+      "worked": {
+        "title": "A polynomial substitution",
+        "problem": "Use $u = x^2 + 1$ to evaluate $\\displaystyle\\int_0^1 x(x^2 + 1)^3\\,dx$.",
+        "steps": [
+          [ "$du = 2x\\,dx$; $x = 0 \\to u = 1$, $x = 1 \\to u = 2$", "Replace." ],
+          [ "$\\tfrac12\\displaystyle\\int_1^2 u^3\\,du = \\tfrac12\\left[\\tfrac{u^4}{4}\\right]_1^2 = \\tfrac{15}{8}$", "Integrate in $u$." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Use $u = x^2 + 5$ to find the exact value of $\\displaystyle\\int_0^2 \\frac{x}{\\sqrt{x^2 + 5}}\\,dx$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "3-sqrt(5)" } ],
+          "hint": "$\\tfrac12\\int_5^9 u^{-1/2}\\,du$.", "solution": "$\\big[\\sqrt u\\big]_5^9 = 3 - \\sqrt5$." },
+        { "prompt": "Use $u = \\cos x$ to evaluate $\\displaystyle\\int_0^{\\pi/2} \\sin x\\cos^3 x\\,dx$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "1/4" } ],
+          "hint": "$du = -\\sin x\\,dx$; limits $1 \\to 0$.", "solution": "$\\int_0^1 u^3\\,du = \\tfrac14$." }
+      ]
+    },
+    {
+      "id": "8.5", "title": "The use of partial fractions in integration",
+      "theory": {
+        "lead": "Split a rational function into partial fractions; each piece integrates to a logarithm or a power.",
+        "rule": "$\\displaystyle\\int \\frac{1}{x^2 - 1}\\,dx = \\int \\left(\\frac{1/2}{x - 1} - \\frac{1/2}{x + 1}\\right) dx = \\frac12\\ln\\left|\\frac{x - 1}{x + 1}\\right| + c$",
+        "ideas": [
+          [ "Improper first", "Divide before splitting if the degree of the top is not lower." ],
+          [ "Repeated factors", "$\\int \\dfrac{1}{(x + 1)^2}\\,dx = -\\dfrac{1}{x + 1} + c$." ],
+          [ "Combine logs", "Use the laws of logarithms to give a single exact answer." ],
+          [ "Linear coefficient", "$\\int \\dfrac{1}{2x + 1}\\,dx = \\tfrac12\\ln|2x + 1|$." ]
+        ]
+      },
+      "worked": {
+        "title": "Splitting then integrating",
+        "problem": "Evaluate $\\displaystyle\\int_2^3 \\frac{1}{x^2 - 1}\\,dx$.",
+        "steps": [
+          [ "$\\tfrac12\\left[\\ln\\dfrac{x - 1}{x + 1}\\right]_2^3$", "Partial fractions." ],
+          [ "$\\tfrac12\\left(\\ln\\tfrac12 - \\ln\\tfrac13\\right) = \\tfrac12\\ln\\tfrac32$", "Exact." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Evaluate $\\displaystyle\\int_0^1 \\frac{3}{(x + 1)(x + 4)}\\,dx$ exactly.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "ln(8/5)" } ],
+          "hint": "$\\dfrac{1}{x + 1} - \\dfrac{1}{x + 4}$.", "solution": "$\\ln\\tfrac25 - \\ln\\tfrac14 = \\ln\\tfrac85$." }
+      ]
+    },
+    {
+      "id": "8.6", "title": "Integration by parts",
+      "theory": {
+        "lead": "For a product, integrate one factor and differentiate the other, so that the new integral is simpler.",
+        "rule": "$\\displaystyle\\int u\\frac{dv}{dx}\\,dx = uv - \\int v\\frac{du}{dx}\\,dx$",
+        "ideas": [
+          [ "Choose $u$", "Make $u$ the factor that gets simpler when differentiated: a power of $x$, or $\\ln x$." ],
+          [ "$\\ln x$ alone", "Write $\\ln x = 1 \\times \\ln x$ with $u = \\ln x$, $\\dfrac{dv}{dx} = 1$." ],
+          [ "Twice", "$x^2e^x$ needs parts twice." ],
+          [ "Definite", "$\\big[uv\\big]_a^b - \\int_a^b v\\,u'\\,dx$." ]
+        ]
+      },
+      "worked": {
+        "title": "Two classic examples",
+        "problem": "Evaluate $\\displaystyle\\int_0^1 xe^x\\,dx$ and $\\displaystyle\\int_1^e \\ln x\\,dx$.",
+        "steps": [
+          [ "$\\big[xe^x\\big]_0^1 - \\int_0^1 e^x\\,dx = e - (e - 1) = 1$", "$u = x$." ],
+          [ "$\\big[x\\ln x\\big]_1^e - \\int_1^e 1\\,dx = e - (e - 1) = 1$", "$u = \\ln x$." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Evaluate $\\displaystyle\\int_0^{\\pi/2} x\\sin x\\,dx$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "1" } ],
+          "hint": "$u = x$: $\\big[-x\\cos x\\big] + \\int\\cos x\\,dx$.", "solution": "$0 + 1 = 1$." },
+        { "prompt": "Find the exact value of $\\displaystyle\\int_0^{\\pi/4} x\\cos 2x\\,dx$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "pi/8-1/4" } ],
+          "hint": "$\\left[\\tfrac x2\\sin 2x + \\tfrac14\\cos 2x\\right]$.", "solution": "$\\tfrac\\pi8 - \\tfrac14$." }
+      ],
+      "mistake": {
+        "title": "The wrong choice of u",
+        "work": "For $\\int xe^x\\,dx$, take $u = e^x$, $\\dfrac{dv}{dx} = x$: then $\\int \\tfrac{x^2}{2}e^x\\,dx$ appears.",
+        "fix": "The new integral is harder. Take $u = x$, so that $\\dfrac{du}{dx} = 1$ and the power disappears.",
+        "question": { "prompt": "For $\\int x^3\\ln x\\,dx$, which is $u$?", "inputs": [ { "kind": "choice", "options": [ "$u = x^3$", "$u = \\ln x$" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "Which is easy to differentiate but hard to integrate?", "solution": "$u = \\ln x$." }
+      }
+    },
+    {
+      "id": "8.7", "title": "Further integration",
+      "theory": {
+        "lead": "Before integrating, decide which method fits.",
+        "rule": "$\\text{standard form} \\;\\to\\; \\tfrac{f'}{f} \\;\\to\\; \\text{substitution} \\;\\to\\; \\text{partial fractions} \\;\\to\\; \\text{parts}$",
+        "ideas": [
+          [ "Recognition", "$xe^{x^2}$: the derivative of $x^2$ is there, so $\\tfrac12 e^{x^2}$." ],
+          [ "Identities", "Use trigonometric identities to reach a standard form." ],
+          [ "Rational functions", "Partial fractions, or $\\tfrac{f'}{f}$, or $\\tan^{-1}$." ],
+          [ "Products", "Parts — unless one factor is the derivative of the inside of the other." ]
+        ]
+      },
+      "worked": {
+        "title": "Recognition",
+        "problem": "Evaluate $\\displaystyle\\int_0^1 xe^{x^2}\\,dx$.",
+        "steps": [ [ "$\\left[\\tfrac12 e^{x^2}\\right]_0^1 = \\tfrac12(e - 1)$", "Reverse chain rule." ] ]
+      },
+      "practice": [
+        { "prompt": "Which method suits $\\displaystyle\\int \\frac{x + 5}{(x + 1)(x + 2)}\\,dx$?", "inputs": [ { "kind": "choice", "options": [ "Partial fractions", "Integration by parts", "$\\tan^{-1}$ form" ] } ], "answers": [ { "value": 0 } ],
+          "hint": "A rational function with linear factors.", "solution": "Partial fractions." },
+        { "prompt": "Which method suits $\\displaystyle\\int x^2\\ln x\\,dx$?", "inputs": [ { "kind": "choice", "options": [ "Substitution $u = x^2$", "Integration by parts with $u = \\ln x$", "$\\tfrac{f'}{f}$" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "A product including $\\ln x$.", "solution": "By parts, $u = \\ln x$." }
+      ]
+    }
+  ],
+  "formulas": [
+    [ "Inverse tangent", "$\\dfrac{d}{dx}\\tan^{-1} x = \\dfrac{1}{1 + x^2}$", "8.1" ],
+    [ "Standard integral", "$\\int\\dfrac{dx}{a^2 + x^2} = \\tfrac1a\\tan^{-1}\\tfrac xa + c$", "8.2" ],
+    [ "Log form", "$\\int\\dfrac{kf'}{f}\\,dx = k\\ln|f| + c$", "8.3" ],
+    [ "Substitution", "$\\int f(g(x))g'(x)\\,dx = \\int f(u)\\,du$", "8.4" ],
+    [ "By parts", "$\\int uv'\\,dx = uv - \\int vu'\\,dx$", "8.6" ]
+  ]
+}
