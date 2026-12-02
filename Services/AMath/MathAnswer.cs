@@ -24,7 +24,7 @@ public static class MathAnswer
         public double Value() => Eval(new Dictionary<string, double>());
     }
 
-    private static readonly string[] Functions = { "sqrt", "ln", "log", "exp", "sin", "cos", "tan", "abs", "arcsin", "arccos", "arctan" };
+    private static readonly string[] Functions = { "sqrt", "ln", "log", "lg", "exp", "sin", "cos", "tan", "abs", "arcsin", "arccos", "arctan" };
 
     /// <summary>Text as typed by a student, made uniform: Unicode minus, ×, ÷, superscripts, √, π, "x =" prefixes.</summary>
     public static string Normalise(string? raw)
@@ -161,7 +161,7 @@ public static class MathAnswer
                         var arg = Peek() == '(' ? Primary() : Power();
                         return f switch
                         {
-                            "sqrt" => v => Math.Sqrt(arg(v)), "ln" => v => Math.Log(arg(v)), "log" => v => Math.Log10(arg(v)),
+                            "sqrt" => v => Math.Sqrt(arg(v)), "ln" => v => Math.Log(arg(v)), "log" or "lg" => v => Math.Log10(arg(v)),
                             "exp" => v => Math.Exp(arg(v)), "sin" => v => Math.Sin(arg(v)), "cos" => v => Math.Cos(arg(v)),
                             "tan" => v => Math.Tan(arg(v)), "abs" => v => Math.Abs(arg(v)), "arcsin" => v => Math.Asin(arg(v)),
                             "arccos" => v => Math.Acos(arg(v)), _ => v => Math.Atan(arg(v))

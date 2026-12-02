@@ -8,7 +8,7 @@
   'use strict';
 
   // ── Expressions ────────────────────────────────────────────────────────────────────────────────────────────────
-  const FUNCS = { sqrt: Math.sqrt, ln: Math.log, log: Math.log10, exp: Math.exp, sin: Math.sin, cos: Math.cos, tan: Math.tan,
+  const FUNCS = { sqrt: Math.sqrt, ln: Math.log, log: Math.log10, lg: Math.log10, exp: Math.exp, sin: Math.sin, cos: Math.cos, tan: Math.tan,
     abs: Math.abs, arcsin: Math.asin, arccos: Math.acos, arctan: Math.atan };
   const FUNC_NAMES = Object.keys(FUNCS).sort((a, b) => b.length - a.length);
 

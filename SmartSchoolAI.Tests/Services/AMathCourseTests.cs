@@ -114,6 +114,16 @@ public class AMathCourseTests : IDisposable
     [InlineData("3/2 r^2 θ + π r^2", "3r^2θ/2+πr^2", true)]
     public void Expressions_AreTheSameFunction(string given, string key, bool same) => Assert.Equal(same, MathAnswer.SameExpression(given, key));
 
+    [Fact]
+    public void Logarithms_InEveryUsualSpelling()
+    {
+        Assert.Equal(2, MathAnswer.Number("lg 100")!.Value, 9);
+        Assert.Equal(2, MathAnswer.Number("log(100)")!.Value, 9);
+        Assert.Equal(Math.Log(7) / Math.Log(2), MathAnswer.Number("ln7/ln2")!.Value, 9);
+        Assert.Equal(Math.Log(7) / Math.Log(2), MathAnswer.Number("lg(7)/lg(2)")!.Value, 9);
+        Assert.Equal(Math.Exp(1.5), MathAnswer.Number("e^1.5")!.Value, 9);
+    }
+
     [Theory]
     [InlineData("x^4 - x^2 + c", true)]
     [InlineData("x^4 - x^2 + C", true)]

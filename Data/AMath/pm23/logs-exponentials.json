@@ -1,0 +1,292 @@
+{
+  "key": "pm23-logs-exponentials",
+  "title": "Logarithmic and exponential functions",
+  "summary": "Logarithms to any base and the laws of logarithms; solving logarithmic and exponential equations and inequalities; natural logarithms; reducing relationships to linear form.",
+  "overview": {
+    "lead": "A logarithm answers the question “what power?”: $\\log_2 8 = 3$ because $2^3 = 8$. Logarithms turn powers into products and products into sums, which is how exponential equations are solved and how curved data are straightened into lines.",
+    "goals": [
+      "convert between $a^x = b$ and $x = \\log_a b$",
+      "use the laws of logarithms, including change of base",
+      "solve logarithmic equations and exponential equations and inequalities",
+      "work with $e^x$ and $\\ln x$",
+      "reduce $y = kx^n$ and $y = kb^x$ to straight-line form and read off constants"
+    ],
+    "figures": [
+      { "xMin": -3, "xMax": 5, "yMin": -3, "yMax": 5, "alt": "y = eˣ and y = ln x, reflections of each other in y = x",
+        "curves": [ { "fn": "exp(x)", "from": -3, "to": 1.6, "accent": true, "label": { "x": 0.3, "y": 4.4, "text": "y = eˣ" } },
+          { "fn": "ln(x)", "from": 0.05, "to": 5, "label": { "x": 3.7, "y": 0.8, "text": "y = ln x" } },
+          { "fn": "x", "from": -3, "to": 5, "dashed": true, "label": { "x": 3.5, "y": 4.2, "text": "y = x" } } ],
+        "points": [ { "x": 0, "y": 1, "label": "(0, 1)", "dx": -40 }, { "x": 1, "y": 0, "label": "(1, 0)", "dy": 16 } ],
+        "caption": "$\\ln$ undoes $e^x$: each graph is the other reflected in $y = x$." }
+    ]
+  },
+  "vocab": [
+    [ "Logarithm", "$\\log_a b = x \\iff a^x = b$", "The power to which the base must be raised to give the number." ],
+    [ "Base", "$a > 0,\\ a \\ne 1$", "The number being raised to the power." ],
+    [ "Common logarithm", "$\\lg x = \\log_{10} x$", "A logarithm to base 10." ],
+    [ "Natural logarithm", "$\\ln x = \\log_e x$", "A logarithm to base $e \\approx 2.718$." ],
+    [ "Exponential function", "$y = e^x$", "A function with the variable in the power." ],
+    [ "Change of base", "$\\log_a b = \\dfrac{\\ln b}{\\ln a}$", "How to evaluate a logarithm to any base on a calculator." ],
+    [ "Linear form", "$Y = mX + c$", "Rewriting a relationship so that a graph of suitable variables is a straight line." ]
+  ],
+  "warmupBrief": "Indices — logarithms are powers in disguise.",
+  "warmup": [
+    { "prompt": "Evaluate $2^5$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "32" } ],
+      "hint": "$2 \\times 2 \\times 2 \\times 2 \\times 2$.", "solution": "$32$." },
+    { "prompt": "Solve $3^x = 81$.", "inputs": [ { "label": "x =", "kind": "number" } ], "answers": [ { "value": "4" } ],
+      "hint": "$81 = 3^?$", "solution": "$x = 4$." },
+    { "prompt": "Simplify $\\dfrac{x^7}{x^3}$.", "inputs": [ { "label": "=", "kind": "expression" } ], "answers": [ { "value": "x^4" } ],
+      "hint": "Subtract powers.", "solution": "$x^4$." }
+  ],
+  "sections": [
+    {
+      "id": "2.1", "title": "Logarithms to base 10",
+      "theory": {
+        "lead": "Every positive number can be written as a power of $10$. That power is its common logarithm.",
+        "rule": "$y = 10^x \\iff x = \\lg y$",
+        "ideas": [
+          [ "Simple values", "$\\lg 1000 = 3$, $\\lg 1 = 0$, $\\lg 0.01 = -2$." ],
+          [ "Only positive numbers", "$10^x > 0$ always, so $\\lg$ of zero or a negative number is not defined." ],
+          [ "Solving $10^x = b$", "$x = \\lg b$ — use the calculator’s log key." ],
+          [ "Inverse functions", "$\\lg(10^x) = x$ and $10^{\\lg x} = x$." ]
+        ]
+      },
+      "worked": {
+        "title": "Base-10 equations",
+        "problem": "Find $\\lg 1000$, and solve $10^x = 50$.",
+        "steps": [
+          [ "$1000 = 10^3$, so $\\lg 1000 = 3$", "The power of 10." ],
+          [ "$x = \\lg 50 \\approx 1.699$", "Take $\\lg$ of both sides." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Evaluate $\\lg 0.01$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "-2" } ],
+          "hint": "$0.01 = 10^{?}$", "solution": "$10^{-2}$, so $-2$." },
+        { "prompt": "Solve $10^x = 7$, to 3 decimal places.", "inputs": [ { "label": "x =", "kind": "number" } ], "answers": [ { "value": "lg(7)", "dp": 3 } ],
+          "hint": "$x = \\lg 7$.", "solution": "$x \\approx 0.845$." }
+      ]
+    },
+    {
+      "id": "2.2", "title": "Logarithms to base a",
+      "theory": {
+        "lead": "The same idea works for any positive base other than $1$.",
+        "rule": "$\\log_a b = x \\iff a^x = b \\qquad (a > 0,\\ a \\ne 1,\\ b > 0)$",
+        "ideas": [
+          [ "Special values", "$\\log_a a = 1$, $\\log_a 1 = 0$, $\\log_a \\tfrac1a = -1$." ],
+          [ "Fractional answers", "$\\log_9 3 = \\tfrac12$ since $9^{1/2} = 3$." ],
+          [ "Inverses", "$a^{\\log_a x} = x$ and $\\log_a(a^x) = x$." ],
+          [ "Rewrite both sides", "To find $\\log_4 8$, write $4 = 2^2$, $8 = 2^3$: $(2^2)^x = 2^3$, $x = \\tfrac32$." ]
+        ]
+      },
+      "worked": {
+        "title": "Evaluating logarithms",
+        "problem": "Evaluate $\\log_2 32$ and $\\log_9 3$.",
+        "steps": [
+          [ "$2^5 = 32$, so $\\log_2 32 = 5$", "Power of 2." ],
+          [ "$9^{1/2} = 3$, so $\\log_9 3 = \\tfrac12$", "A square root is the power $\\tfrac12$." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Evaluate $\\log_3 81$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "4" } ],
+          "hint": "$3^4$.", "solution": "$4$." },
+        { "prompt": "Evaluate $\\log_4 8$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "1.5" } ],
+          "hint": "$2^{2x} = 2^3$.", "solution": "$\\tfrac32$." },
+        { "prompt": "Evaluate $\\log_5 \\tfrac{1}{25}$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "-2" } ],
+          "hint": "$5^{-2}$.", "solution": "$-2$." }
+      ]
+    },
+    {
+      "id": "2.3", "title": "The laws of logarithms",
+      "theory": {
+        "lead": "Because logarithms are powers, the laws of indices become laws of logarithms.",
+        "rule": "$\\log_a xy = \\log_a x + \\log_a y, \\quad \\log_a \\dfrac xy = \\log_a x - \\log_a y, \\quad \\log_a x^k = k\\log_a x$",
+        "ideas": [
+          [ "Combining", "$2\\lg 5 + \\lg 4 = \\lg 25 + \\lg 4 = \\lg 100 = 2$." ],
+          [ "Change of base", "$\\log_a b = \\dfrac{\\log_c b}{\\log_c a}$, e.g. $\\log_2 7 = \\dfrac{\\ln 7}{\\ln 2}$." ],
+          [ "Powers first", "Move coefficients in as powers before combining: $3\\ln 2 = \\ln 8$." ],
+          [ "No law for sums", "$\\log(x + y)$ cannot be split." ]
+        ]
+      },
+      "worked": {
+        "title": "Simplifying",
+        "problem": "Express $2\\log_3 6 - \\log_3 4$ as a single number.",
+        "steps": [
+          [ "$\\log_3 36 - \\log_3 4$", "Power law." ],
+          [ "$\\log_3 9 = 2$", "Division law." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Evaluate $\\log_2 12 - \\log_2 3$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "2" } ],
+          "hint": "$\\log_2 4$.", "solution": "$2$." },
+        { "prompt": "Write $3\\ln 2 - \\ln 4$ as a single logarithm $\\ln k$. Find $k$.", "inputs": [ { "label": "k =", "kind": "number" } ], "answers": [ { "value": "2" } ],
+          "hint": "$\\ln 8 - \\ln 4$.", "solution": "$\\ln 2$, $k = 2$." }
+      ],
+      "mistake": {
+        "title": "Splitting a log of a sum",
+        "work": "$\\lg(x + 10) = \\lg x + \\lg 10 = \\lg x + 1$.",
+        "fix": "The law is for a product: $\\lg(10x) = \\lg x + 1$. There is no law for $\\lg(x + 10)$.",
+        "question": { "prompt": "Which is equal to $\\lg x + 1$?", "inputs": [ { "kind": "choice", "options": [ "$\\lg(x + 10)$", "$\\lg(10x)$", "$\\lg(x + 1)$" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "$1 = \\lg 10$.", "solution": "$\\lg x + \\lg 10 = \\lg 10x$." }
+      }
+    },
+    {
+      "id": "2.4", "title": "Solving logarithmic equations",
+      "theory": {
+        "lead": "Combine the logarithms into one on each side, then remove them — and reject any answer that would need the log of a non-positive number.",
+        "rule": "$\\log_a f(x) = \\log_a g(x) \\Rightarrow f(x) = g(x); \\qquad \\log_a f(x) = k \\Rightarrow f(x) = a^k$",
+        "ideas": [
+          [ "Collect logs", "Use the laws to make a single logarithm." ],
+          [ "Remove the log", "$\\log_2 X = 4$ means $X = 2^4$." ],
+          [ "Check", "Each argument must be positive for the solution to stand." ],
+          [ "Numbers as logs", "$1 = \\lg 10$, $2 = \\log_3 9$ — useful for putting both sides in one form." ]
+        ]
+      },
+      "worked": {
+        "title": "A product of arguments",
+        "problem": "Solve $\\log_2(x + 3) + \\log_2(x - 3) = 4$.",
+        "steps": [
+          [ "$\\log_2\\big((x + 3)(x - 3)\\big) = 4$", "Product law." ],
+          [ "$x^2 - 9 = 16$", "Remove the log: $2^4$." ],
+          [ "$x = 5$ (reject $x = -5$)", "$\\log_2(-2)$ is not defined." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Solve $\\lg(2x + 1) - \\lg(x - 2) = 1$.", "inputs": [ { "label": "x =", "kind": "number" } ], "answers": [ { "value": "21/8" } ],
+          "hint": "$\\dfrac{2x + 1}{x - 2} = 10$.", "solution": "$2x + 1 = 10x - 20$, $x = \\tfrac{21}{8}$." },
+        { "prompt": "Solve $\\ln(x + 2) = 2\\ln x$.", "inputs": [ { "label": "x =", "kind": "numbers" } ], "answers": [ { "values": [ "2" ] } ],
+          "hint": "$x + 2 = x^2$; check each root.", "solution": "$(x - 2)(x + 1) = 0$; $x = -1$ is rejected, so $x = 2$." }
+      ],
+      "mistake": {
+        "title": "Keeping an impossible root",
+        "work": "$\\log_2(x + 3) + \\log_2(x - 3) = 4$ gives $x = 5$ or $x = -5$.",
+        "fix": "At $x = -5$ both arguments are negative, and logarithms of negative numbers are not defined. Only $x = 5$.",
+        "question": { "prompt": "Which values solve the equation?", "inputs": [ { "kind": "choice", "options": [ "$x = 5$ only", "$x = -5$ only", "$x = \\pm 5$" ] } ], "answers": [ { "value": 0 } ],
+          "hint": "Substitute and check.", "solution": "$x = 5$." }
+      }
+    },
+    {
+      "id": "2.5", "title": "Solving exponential equations",
+      "theory": {
+        "lead": "When the unknown is in a power, take logarithms of both sides to bring it down.",
+        "rule": "$a^x = b \\Rightarrow x = \\dfrac{\\ln b}{\\ln a}$",
+        "ideas": [
+          [ "Different bases", "$3^{x+1} = 5^x$: $(x + 1)\\ln 3 = x\\ln 5$, then collect the $x$ terms." ],
+          [ "Disguised quadratics", "$4^x = (2^x)^2$: let $y = 2^x$." ],
+          [ "Reject impossible values", "$2^x = -3$ has no solution, since $2^x > 0$." ],
+          [ "Exact form", "“In terms of logarithms” means leave $\\dfrac{\\ln 3}{\\ln 5 - \\ln 3}$ unevaluated." ]
+        ]
+      },
+      "worked": {
+        "title": "A disguised quadratic",
+        "problem": "Solve $4^x - 6(2^x) + 8 = 0$.",
+        "steps": [
+          [ "$y = 2^x$: $y^2 - 6y + 8 = 0$", "Since $4^x = y^2$." ],
+          [ "$(y - 2)(y - 4) = 0$", "Factorise." ],
+          [ "$2^x = 2$ or $4$: $x = 1$ or $x = 2$", "Back to $x$." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Solve $2^x = 9$, to 3 decimal places.", "inputs": [ { "label": "x =", "kind": "number" } ], "answers": [ { "value": "ln(9)/ln(2)", "dp": 3 } ],
+          "hint": "$x\\ln 2 = \\ln 9$.", "solution": "$x \\approx 3.170$." },
+        { "prompt": "Solve $3^{x+1} = 5^x$, to 3 decimal places.", "inputs": [ { "label": "x =", "kind": "number" } ], "answers": [ { "value": "ln(3)/(ln(5)-ln(3))", "dp": 3 } ],
+          "hint": "$x(\\ln 5 - \\ln 3) = \\ln 3$.", "solution": "$x \\approx 2.151$." },
+        { "prompt": "Solve $9^x - 4(3^x) + 3 = 0$.", "inputs": [ { "label": "x =", "kind": "numbers" } ], "answers": [ { "values": [ "0", "1" ] } ],
+          "hint": "$y = 3^x$: $(y - 1)(y - 3) = 0$.", "solution": "$x = 0$ or $1$." }
+      ]
+    },
+    {
+      "id": "2.6", "title": "Solving exponential inequalities",
+      "theory": {
+        "lead": "Take logarithms as for equations — but dividing by the logarithm of a number less than $1$ divides by a negative, which reverses the inequality.",
+        "rule": "$0 < a < 1 \\Rightarrow \\ln a < 0$",
+        "ideas": [
+          [ "Growth", "$1.05^n > 2$: $n > \\dfrac{\\ln 2}{\\ln 1.05}$." ],
+          [ "Decay", "$0.8^n < 0.1$: $n\\ln 0.8 < \\ln 0.1$, then divide by $\\ln 0.8 < 0$: $n > 10.3$." ],
+          [ "Smallest integer", "Round up to the next whole number." ],
+          [ "Check with a value", "Substitute the answer and the integer below it." ]
+        ]
+      },
+      "worked": {
+        "title": "A decaying quantity",
+        "problem": "Find the smallest integer $n$ with $0.8^n < 0.1$.",
+        "steps": [
+          [ "$n\\ln 0.8 < \\ln 0.1$", "Take logs." ],
+          [ "$n > \\dfrac{\\ln 0.1}{\\ln 0.8} \\approx 10.32$", "$\\ln 0.8 < 0$ reverses the sign." ],
+          [ "$n = 11$", "Smallest integer." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Solve $3^x > 20$, giving $x > a$ with $a$ to 3 decimal places.", "inputs": [ { "label": "a =", "kind": "number" } ], "answers": [ { "value": "ln(20)/ln(3)", "dp": 3 } ],
+          "hint": "$x\\ln 3 > \\ln 20$.", "solution": "$a \\approx 2.727$." },
+        { "prompt": "Find the smallest integer $n$ for which $1.05^n > 2$.", "inputs": [ { "label": "n =", "kind": "number" } ], "answers": [ { "value": "15" } ],
+          "hint": "$n > \\dfrac{\\ln 2}{\\ln 1.05}$.", "solution": "$n > 14.2$, so $n = 15$." }
+      ]
+    },
+    {
+      "id": "2.7", "title": "Natural logarithms",
+      "theory": {
+        "lead": "The number $e \\approx 2.718$ is the base for which the gradient of $y = e^x$ equals $e^x$ itself. Logarithms to base $e$ are natural logarithms, $\\ln$.",
+        "rule": "$y = e^x \\iff x = \\ln y, \\qquad e^{\\ln x} = x, \\quad \\ln(e^x) = x$",
+        "ideas": [
+          [ "Same laws", "$\\ln$ obeys every law of logarithms." ],
+          [ "Solving", "$e^{2x} = 7 \\Rightarrow 2x = \\ln 7$." ],
+          [ "Undoing $\\ln$", "$\\ln(3x - 1) = 2 \\Rightarrow 3x - 1 = e^2$." ],
+          [ "Graphs", "$y = e^x$ passes through $(0, 1)$ and has the $x$-axis as an asymptote; $y = \\ln x$ is its reflection in $y = x$." ]
+        ]
+      },
+      "worked": {
+        "title": "Two natural-log equations",
+        "problem": "Solve (a) $e^{2x} = 7$ and (b) $\\ln(3x - 1) = 2$.",
+        "steps": [
+          [ "(a) $x = \\tfrac12\\ln 7 \\approx 0.973$", "Take $\\ln$." ],
+          [ "(b) $3x - 1 = e^2$, $x = \\dfrac{e^2 + 1}{3} \\approx 2.796$", "Exponentiate." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Solve $e^{x - 1} = 4$, to 3 decimal places.", "inputs": [ { "label": "x =", "kind": "number" } ], "answers": [ { "value": "1+ln(4)", "dp": 3 } ],
+          "hint": "$x - 1 = \\ln 4$.", "solution": "$x \\approx 2.386$." },
+        { "prompt": "Solve $\\ln x + \\ln 3 = 2$, to 3 decimal places.", "inputs": [ { "label": "x =", "kind": "number" } ], "answers": [ { "value": "exp(2)/3", "dp": 3 } ],
+          "hint": "$\\ln 3x = 2$.", "solution": "$x = \\tfrac{e^2}{3} \\approx 2.463$." }
+      ]
+    },
+    {
+      "id": "2.8", "title": "Transforming a relationship to linear form",
+      "theory": {
+        "lead": "Taking logarithms turns a power law or an exponential law into a straight line. Plot the right variables, read the gradient and intercept, and recover the constants.",
+        "rule": "$y = kx^n \\Rightarrow \\ln y = n\\ln x + \\ln k; \\qquad y = kb^x \\Rightarrow \\ln y = x\\ln b + \\ln k$",
+        "ideas": [
+          [ "Power law", "Plot $\\ln y$ against $\\ln x$: gradient $n$, intercept $\\ln k$." ],
+          [ "Exponential law", "Plot $\\ln y$ against $x$: gradient $\\ln b$, intercept $\\ln k$." ],
+          [ "Recover constants", "$k = e^{\\text{intercept}}$; $b = e^{\\text{gradient}}$." ],
+          [ "Two points", "The gradient from two points on the line, then the intercept from either point." ]
+        ],
+        "figures": [ { "xMin": -0.5, "xMax": 4, "yMin": -0.5, "yMax": 8, "yStep": 1, "xLabel": "ln x", "yLabel": "ln y", "alt": "A straight line of ln y against ln x through (0, 0.7) and (3, 6.7)",
+          "curves": [ { "fn": "0.7+2x", "from": 0, "to": 3.6, "accent": true } ],
+          "points": [ { "x": 0, "y": 0.7, "label": "(0, 0.7)", "dx": 8, "dy": 4 }, { "x": 3, "y": 6.7, "label": "(3, 6.7)", "dx": 8 } ],
+          "caption": "Gradient $2 = n$; intercept $0.7 = \\ln k$, so $k = e^{0.7}$." } ]
+      },
+      "worked": {
+        "title": "Finding k and n",
+        "problem": "$y = kx^n$. The graph of $\\ln y$ against $\\ln x$ is a line through $(0, 0.7)$ and $(3, 6.7)$. Find $k$ and $n$.",
+        "steps": [
+          [ "$n = \\dfrac{6.7 - 0.7}{3 - 0} = 2$", "Gradient." ],
+          [ "$\\ln k = 0.7 \\Rightarrow k = e^{0.7} \\approx 2.01$", "Intercept." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "$y = Kb^x$. The graph of $\\ln y$ against $x$ is a line through $(0, 1.1)$ and $(4, 2.3)$. Find $K$ and $b$ to 2 decimal places.", "inputs": [ { "label": "K =", "kind": "number" }, { "label": "b =", "kind": "number" } ], "answers": [ { "value": "exp(1.1)", "dp": 2 }, { "value": "exp(0.3)", "dp": 2 } ],
+          "hint": "Gradient $0.3 = \\ln b$; intercept $1.1 = \\ln K$.", "solution": "$K = e^{1.1} \\approx 3.00$, $b = e^{0.3} \\approx 1.35$." },
+        { "prompt": "For $y = kx^n$, which graph is a straight line?", "inputs": [ { "kind": "choice", "options": [ "$y$ against $x$", "$\\ln y$ against $x$", "$\\ln y$ against $\\ln x$" ] } ], "answers": [ { "value": 2 } ],
+          "hint": "Take logs of both sides.", "solution": "$\\ln y = n\\ln x + \\ln k$." }
+      ]
+    }
+  ],
+  "formulas": [
+    [ "Definition", "$\\log_a b = x \\iff a^x = b$", "2.2" ],
+    [ "Product and quotient", "$\\log xy = \\log x + \\log y$, $\\log \\tfrac xy = \\log x - \\log y$", "2.3" ],
+    [ "Power", "$\\log x^k = k\\log x$", "2.3" ],
+    [ "Change of base", "$\\log_a b = \\dfrac{\\ln b}{\\ln a}$", "2.3" ],
+    [ "Natural log", "$e^{\\ln x} = x$, $\\ln e^x = x$", "2.7" ],
+    [ "Linear forms", "$\\ln y = n\\ln x + \\ln k$; $\\ln y = x\\ln b + \\ln k$", "2.8" ]
+  ]
+}
