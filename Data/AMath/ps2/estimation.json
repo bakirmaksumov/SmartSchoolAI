@@ -1,0 +1,133 @@
+{
+  "key": "ps2-estimation",
+  "title": "Estimation",
+  "summary": "Unbiased estimates of the population mean and variance, tests of a population mean using the normal distribution, and confidence intervals for a mean and for a proportion.",
+  "overview": {
+    "lead": "A sample gives estimates of the population mean and variance. With the distribution of the sample mean we can test a claimed mean and build an interval that captures the true value in a chosen proportion of samples — a confidence interval.",
+    "goals": [
+      "calculate unbiased estimates $\\bar x$ and $s^2 = \\tfrac{n}{n-1}\\left(\\tfrac{\\sum x^2}{n} - \\bar x^2\\right)$",
+      "test a population mean using $z = \\dfrac{\\bar x - \\mu_0}{\\sigma/\\sqrt n}$",
+      "find critical values and the probability of a Type II error",
+      "build and interpret a confidence interval for a mean",
+      "build a confidence interval for a proportion and work backwards from one"
+    ],
+    "figures": [
+      { "xMin": -3.5, "xMax": 3.5, "yMin": -0.03, "yMax": 0.46, "yStep": 0.1, "xStep": 1, "xLabel": "z", "yLabel": "", "alt": "The standard normal curve with the central 95% between z = −1.96 and z = 1.96 marked",
+        "curves": [ { "fn": "exp(-x^2/2)/sqrt(2pi)", "from": -3.5, "to": 3.5, "accent": true } ],
+        "segments": [ [ -1.96, 0, -1.96, 0.0584 ], [ 1.96, 0, 1.96, 0.0584 ] ],
+        "labels": [ { "x": 0.55, "y": 0.13, "text": "95%" }, { "x": -3.3, "y": 0.06, "text": "2.5%" }, { "x": 2.4, "y": 0.06, "text": "2.5%" } ],
+        "caption": "A 95% interval: $\\bar x \\pm 1.96\\tfrac{\\sigma}{\\sqrt n}$." }
+    ]
+  },
+  "vocab": [
+    [ "Unbiased estimate", "$\\bar x$, $s^2$", "Estimates whose average over all samples equals the population value." ],
+    [ "Divisor $n - 1$", "$s^2 = \\tfrac{1}{n-1}\\left(\\sum x^2 - \\tfrac{(\\sum x)^2}{n}\\right)$", "Dividing by $n$ would underestimate the variance." ],
+    [ "Standard error", "$\\tfrac{\\sigma}{\\sqrt n}$", "The standard deviation of the sample mean." ],
+    [ "Confidence interval", "$\\bar x \\pm z\\tfrac{\\sigma}{\\sqrt n}$", "An interval that contains the true mean in the stated percentage of samples." ],
+    [ "Proportion interval", "$\\hat p \\pm z\\sqrt{\\tfrac{\\hat p(1-\\hat p)}{n}}$", "For a large sample." ]
+  ],
+  "warmupBrief": "Normal percentage points and the variance formula.",
+  "warmup": [
+    { "prompt": "Find $z$ with $\\Phi(z) = 0.975$.", "inputs": [ { "label": "z =", "kind": "number" } ], "answers": [ { "value": "1.96", "tol": 0.002 } ], "hint": "Table of critical values.", "solution": "$1.96$." },
+    { "prompt": "Find $z$ with $\\Phi(z) = 0.995$.", "inputs": [ { "label": "z =", "kind": "number" } ], "answers": [ { "value": "2.5758", "tol": 0.002 } ], "hint": "Table.", "solution": "$2.576$." },
+    { "prompt": "Find $\\dfrac{3.1}{\\sqrt 8}$ to 3 s.f.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "3.1/sqrt(8)", "sf": 3 } ], "hint": "Calculator.", "solution": "$1.10$." }
+  ],
+  "sections": [
+    {
+      "id": "6.1", "title": "Unbiased estimates of population mean and variance",
+      "theory": {
+        "lead": "The sample mean estimates the population mean without bias. For the variance, divide by $n - 1$ rather than $n$.",
+        "rule": "$\\bar x = \\dfrac{\\sum x}{n}, \\qquad s^2 = \\dfrac{1}{n-1}\\left(\\sum x^2 - \\dfrac{(\\sum x)^2}{n}\\right)$",
+        "ideas": [
+          [ "From the sample variance", "$s^2 = \\tfrac{n}{n-1} \\times$ (variance with divisor $n$)." ],
+          [ "Coded data", "Find estimates for $x - a$, then add $a$ to the mean; the variance is unchanged." ],
+          [ "Large samples", "$s$ can stand in for an unknown $\\sigma$." ],
+          [ "Why $n - 1$", "Deviations from $\\bar x$ are smaller on average than from $\\mu$." ]
+        ]
+      },
+      "worked": {
+        "title": "Volumes of drinks",
+        "problem": "For 50 drinks, $\\sum v = 12\\,600$ and $\\sum v^2 = 3\\,180\\,000$. Find unbiased estimates of the mean and variance.",
+        "steps": [ [ "$\\bar v = 252$", "Divide by 50." ], [ "$s^2 = \\tfrac{1}{49}\\left(3\\,180\\,000 - \\tfrac{12\\,600^2}{50}\\right) = \\tfrac{4800}{49} \\approx 97.96$", "Divisor 49." ] ]
+      },
+      "practice": [
+        { "prompt": "For 10 values, $\\sum x = 50$ and $\\sum x^2 = 268$. Find the unbiased estimate of the variance.", "inputs": [ { "label": "s² =", "kind": "number" } ], "answers": [ { "value": "2" } ], "hint": "$\\tfrac19(268 - 250)$.", "solution": "$2$." }
+      ]
+    },
+    {
+      "id": "6.2", "title": "Hypothesis testing of the population mean",
+      "theory": {
+        "lead": "Under $H_0: \\mu = \\mu_0$, the sample mean is $N\\left(\\mu_0, \\tfrac{\\sigma^2}{n}\\right)$. Standardise and compare with the critical value — or find the critical value of $\\bar x$ itself.",
+        "rule": "$z = \\dfrac{\\bar x - \\mu_0}{\\sigma/\\sqrt n}$",
+        "ideas": [
+          [ "One or two tails", "“Increased” or “less” gives one tail; “changed” gives two." ],
+          [ "Critical values", "5% one tail: 1.645; 5% two tails: 1.96; 1% one tail: 2.326." ],
+          [ "Type II error", "With a true mean $\\mu_1$, find $P(\\bar X$ not in the rejection region$)$." ],
+          [ "Assumptions", "Normal population, or a large sample (central limit theorem); $\\sigma$ known or estimated." ]
+        ]
+      },
+      "worked": {
+        "title": "Charging times",
+        "problem": "A claim says the mean is 60 minutes with SD 3.1. Eight phones average 62.5 minutes. Test at 5% whether the mean is longer.",
+        "steps": [ [ "$H_0: \\mu = 60$, $H_1: \\mu > 60$", "One tail." ], [ "$z = \\tfrac{2.5}{3.1/\\sqrt8} = 2.28 > 1.645$", "Standardise." ], [ "Reject $H_0$: evidence that charging takes longer", "In context." ] ]
+      },
+      "practice": [
+        { "prompt": "$H_0: \\mu = 30$, $H_1: \\mu > 30$, $\\sigma = 4.2$, $n = 15$, 5% level. Find the critical value of $\\bar x$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "31.784", "tol": 0.01 } ], "hint": "$30 + 1.645\\tfrac{4.2}{\\sqrt{15}}$.", "solution": "$31.78$." }
+      ],
+      "mistake": {
+        "title": "Using σ instead of the standard error",
+        "work": "$z = \\tfrac{62.5 - 60}{3.1} = 0.81$, not significant.",
+        "fix": "A sample mean has SD $\\tfrac{\\sigma}{\\sqrt n}$: $z = \\tfrac{2.5}{3.1/\\sqrt8} = 2.28$.",
+        "question": { "prompt": "The denominator of $z$ for a sample mean is", "inputs": [ { "kind": "choice", "options": [ "$\\sigma$", "$\\sigma/\\sqrt n$", "$\\sigma/n$" ] } ], "answers": [ { "value": 1 } ], "hint": "Standard error.", "solution": "$\\sigma/\\sqrt n$." }
+      }
+    },
+    {
+      "id": "6.3", "title": "Confidence intervals for population mean",
+      "theory": {
+        "lead": "Turn the distribution of $\\bar X$ round: in 95% of samples the true mean lies within $1.96$ standard errors of $\\bar x$.",
+        "rule": "$\\bar x \\pm z\\dfrac{\\sigma}{\\sqrt n}, \\qquad \\Phi(z) = \\tfrac12(1 + \\text{confidence})$",
+        "ideas": [
+          [ "Unknown $\\sigma$", "For a large sample use $s$ (central limit theorem)." ],
+          [ "Reading a claim", "A claimed mean outside the interval is doubted; inside, it is supported." ],
+          [ "Different samples", "Different samples give different intervals; some miss $\\mu$." ],
+          [ "One-sided limits", "An upper limit unlikely to be exceeded uses a one-tail point." ]
+        ]
+      },
+      "worked": {
+        "title": "Masses of sweets",
+        "problem": "$\\sigma = 1.4$ g, $n = 80$, $\\bar x = 45.3$ g. Find a 99% interval.",
+        "steps": [ [ "$z = 2.576$", "$\\Phi(z) = 0.995$." ], [ "$45.3 \\pm 2.576 \\times \\tfrac{1.4}{\\sqrt{80}} = 45.3 \\pm 0.403$", "Half-width." ], [ "$(44.9, 45.7)$", "Interval." ] ]
+      },
+      "practice": [
+        { "prompt": "Does the interval $(44.9, 45.7)$ support a claimed mean of 45.8 g?", "inputs": [ { "kind": "choice", "options": [ "Yes", "No — 45.8 lies outside the interval" ] } ], "answers": [ { "value": 1 } ], "hint": "Is 45.8 inside?", "solution": "No." }
+      ]
+    },
+    {
+      "id": "6.4", "title": "Confidence intervals for population proportion",
+      "theory": {
+        "lead": "For a large sample the sample proportion is approximately normal, with variance estimated from $\\hat p$.",
+        "rule": "$\\hat p \\pm z\\sqrt{\\dfrac{\\hat p(1 - \\hat p)}{n}}$",
+        "ideas": [
+          [ "Midpoint", "The centre of a proportion interval is $\\hat p$." ],
+          [ "Half-width", "Half the width divided by the standard error gives $z$, hence the confidence level." ],
+          [ "Finding $n$", "$n = \\tfrac{x}{\\hat p}$ when the count $x$ is known." ],
+          [ "Large sample", "Needed for the normal approximation." ]
+        ]
+      },
+      "worked": {
+        "title": "Working backwards",
+        "problem": "108 of $n$ people say yes; the interval is $(0.1505, 0.2095)$. Find $n$ and the confidence level.",
+        "steps": [ [ "$\\hat p = 0.18$, $n = \\tfrac{108}{0.18} = 600$", "Midpoint." ], [ "$z = \\tfrac{0.0295}{\\sqrt{0.18 \\times 0.82/600}} = 1.881$", "Half-width over standard error." ], [ "$\\Phi(1.881) = 0.97$: a 94% interval", "$2 \\times 0.97 - 1$." ] ]
+      },
+      "practice": [
+        { "prompt": "In 250 people, 30 are left-handed. Find the lower end of a 95% interval for the proportion, to 3 d.p.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "0.0797", "tol": 0.0012 } ], "hint": "$0.12 - 1.96\\sqrt{\\tfrac{0.12 \\times 0.88}{250}}$.", "solution": "$0.080$." }
+      ]
+    }
+  ],
+  "formulas": [
+    [ "Unbiased variance", "$s^2 = \\tfrac{1}{n-1}\\left(\\sum x^2 - \\tfrac{(\\sum x)^2}{n}\\right)$", "6.1" ],
+    [ "Test statistic", "$z = \\tfrac{\\bar x - \\mu_0}{\\sigma/\\sqrt n}$", "6.2" ],
+    [ "Mean interval", "$\\bar x \\pm z\\tfrac{\\sigma}{\\sqrt n}$", "6.3" ],
+    [ "Proportion interval", "$\\hat p \\pm z\\sqrt{\\tfrac{\\hat p(1-\\hat p)}{n}}$", "6.4" ]
+  ]
+}

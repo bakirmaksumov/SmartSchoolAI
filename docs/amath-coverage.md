@@ -46,7 +46,7 @@ Pages: printed page in the coursebook, PDF page in brackets. Exit tests are orig
 | 7 | The binomial and geometric distributions | ready | pp. 185–187 (PDF 197–199) | pp. 241–241 (PDF 253–253) | 14 | 31 | 0 | 1 | 76 | keys complete, sources unique |
 | 8 | The normal distribution | ready | pp. 215–216 (PDF 227–228) | pp. 243–243 (PDF 255–255) | 16 | 28 | 1 | 1 | 109 | keys complete, sources unique |
 
-## Probability & Statistics 2 — 5 of 6 chapters ready
+## Probability & Statistics 2 — 6 of 6 chapters ready
 
 | Ch | Title | Status | Review exercise | Answers | Questions | Parts | Drawing parts | Teacher-marked parts | Marks | Checks |
 |---:|---|---|---|---|---:|---:|---:|---:|---:|---|
@@ -55,5 +55,5 @@ Pages: printed page in the coursebook, PDF page in brackets. Exit tests are orig
 | 3 | Linear combinations of random variables | ready | pp. 68–69 (PDF 80–81) | pp. 161–161 (PDF 173–173) | 12 | 19 | 0 | 0 | 75 | keys complete, sources unique |
 | 4 | Continuous random variables | ready | pp. 94–97 (PDF 106–109) | pp. 164–165 (PDF 176–177) | 11 | 39 | 1 | 4 | 105 | keys complete, sources unique |
 | 5 | Sampling | ready | pp. 118–120 (PDF 130–132) | pp. 165–165 (PDF 177–177) | 10 | 22 | 0 | 5 | 55 | keys complete, sources unique |
-| 6 | Estimation | planned | p. 143 (PDF 155) | pp. 167–167 (PDF 179–179) | 0 | 0 | 0 | 0 | 0 | — |
+| 6 | Estimation | ready | pp. 143–146 (PDF 155–158) | pp. 167–167 (PDF 179–179) | 13 | 31 | 0 | 2 | 97 | keys complete, sources unique |
 
