@@ -1,0 +1,114 @@
+{
+  "key": "pm23-differential-equations",
+  "title": "Differential equations",
+  "summary": "First-order differential equations solved by separating the variables, and differential equations formed from rates of change in real problems.",
+  "overview": {
+    "lead": "A differential equation links a quantity to its rate of change. When the variables can be separated, integrating both sides gives a general solution, and one known value picks out the particular solution that fits a situation.",
+    "goals": [
+      "separate the variables and integrate both sides",
+      "use an initial condition to find the constant",
+      "rearrange the solution into the form asked for",
+      "form a differential equation from a statement about rates, including proportionality",
+      "interpret the solution, e.g. long-term behaviour"
+    ],
+    "figures": [
+      { "xMin": -0.5, "xMax": 10, "yMin": -100, "yMax": 2300, "yStep": 500, "xLabel": "t", "yLabel": "x", "alt": "A logistic curve x = 2000/(1 + 4e^(−t/2)) rising from 400 towards 2000",
+        "curves": [ { "fn": "2000/(1+4exp(-x/2))", "from": 0, "to": 10, "accent": true } ],
+        "lines": [ { "y": 2000, "label": "x = 2000" } ],
+        "points": [ { "x": 0, "y": 400, "label": "(0, 400)", "dx": 8, "dy": 4 } ],
+        "caption": "$\\dfrac{dx}{dt} = \\dfrac{x(2000 - x)}{4000}$: growth slows as $x$ approaches $2000$." }
+    ]
+  },
+  "vocab": [
+    [ "Differential equation", "$\\dfrac{dy}{dx} = xy$", "An equation involving a derivative." ],
+    [ "Separable", "$g(y)\\dfrac{dy}{dx} = f(x)$", "All the $y$ terms can be put with $dy$ and all the $x$ terms with $dx$." ],
+    [ "General solution", "$y = Ae^{x^2/2}$", "The family of solutions, with an arbitrary constant." ],
+    [ "Particular solution", "$y = 3e^{x^2/2}$", "The member of the family that fits a given condition." ],
+    [ "Proportional rate", "$\\dfrac{dh}{dt} = k(10 - h)$", "“The rate is proportional to …” introduces a constant $k$." ],
+    [ "Logistic model", "$\\dfrac{dP}{dt} = kP(N - P)$", "Growth that levels off at $N$." ]
+  ],
+  "warmupBrief": "Integration from chapters 5 and 8.",
+  "warmup": [
+    { "prompt": "Find $\\displaystyle\\int \\frac{1}{y}\\,dy$ for $y > 0$.", "inputs": [ { "label": "=", "kind": "expression" } ], "answers": [ { "value": "ln(y)", "plusC": true } ],
+      "hint": "Standard integral.", "solution": "$\\ln y + c$." },
+    { "prompt": "Solve $\\ln y = 2 + \\ln 3$ for $y$.", "inputs": [ { "label": "y =", "kind": "number" } ], "answers": [ { "value": "3exp(2)" } ],
+      "hint": "Exponentiate both sides.", "solution": "$y = 3e^2$." },
+    { "prompt": "Find $\\displaystyle\\int xe^x\\,dx$.", "inputs": [ { "label": "=", "kind": "expression" } ], "answers": [ { "value": "(x-1)exp(x)", "plusC": true } ],
+      "hint": "By parts.", "solution": "$(x - 1)e^x + c$." }
+  ],
+  "sections": [
+    {
+      "id": "10.1", "title": "The technique of separating the variables",
+      "theory": {
+        "lead": "Move everything involving $y$ to the side with $dy$ and everything involving $x$ to the side with $dx$, then integrate both sides.",
+        "rule": "$\\dfrac{dy}{dx} = f(x)g(y) \\;\\Rightarrow\\; \\displaystyle\\int \\frac{1}{g(y)}\\,dy = \\int f(x)\\,dx$",
+        "ideas": [
+          [ "One constant", "Put a single $+c$ on one side." ],
+          [ "Find $c$ straight away", "Substitute the given values before rearranging." ],
+          [ "Exponential form", "$\\ln y = x^2 + c$ becomes $y = Ae^{x^2}$, with $A = e^c$." ],
+          [ "Check", "Differentiate the answer and substitute into the equation." ]
+        ]
+      },
+      "worked": {
+        "title": "A particular solution",
+        "problem": "Solve $\\dfrac{dy}{dx} = xe^{x - y}$, given $y = 0$ when $x = 0$.",
+        "steps": [
+          [ "$e^y\\,dy = xe^x\\,dx$", "Separate: $e^{x - y} = e^x e^{-y}$." ],
+          [ "$e^y = (x - 1)e^x + c$", "Integrate (by parts on the right)." ],
+          [ "$1 = -1 + c$, $c = 2$", "Initial condition." ],
+          [ "$y = \\ln\\big((x - 1)e^x + 2\\big)$", "Rearrange." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Solve $\\dfrac{dy}{dx} = 2xy$, given $y = 3$ when $x = 0$.", "inputs": [ { "label": "y =", "kind": "expression" } ], "answers": [ { "value": "3exp(x^2)" } ],
+          "hint": "$\\int \\tfrac1y\\,dy = \\int 2x\\,dx$.", "solution": "$\\ln y = x^2 + \\ln 3$, $y = 3e^{x^2}$." },
+        { "prompt": "Solve $y\\dfrac{dy}{dx} = 1 + y^2$, given $y = 1$ when $x = 0$. Give $y^2$ in terms of $x$.", "inputs": [ { "label": "y² =", "kind": "expression" } ], "answers": [ { "value": "2exp(2x)-1" } ],
+          "hint": "$\\int \\dfrac{y}{1 + y^2}\\,dy = \\tfrac12\\ln(1 + y^2)$.", "solution": "$1 + y^2 = 2e^{2x}$." }
+      ],
+      "mistake": {
+        "title": "Adding the constant after exponentiating",
+        "work": "$\\ln y = x^2$, so $y = e^{x^2} + c$.",
+        "fix": "The constant belongs with the integration: $\\ln y = x^2 + c$, so $y = e^{x^2 + c} = Ae^{x^2}$.",
+        "question": { "prompt": "What is the general solution of $\\dfrac{dy}{dx} = 2xy$?", "inputs": [ { "kind": "choice", "options": [ "$y = e^{x^2} + c$", "$y = Ae^{x^2}$", "$y = x^2 + c$" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "Integrate first, then exponentiate.", "solution": "$y = Ae^{x^2}$." }
+      }
+    },
+    {
+      "id": "10.2", "title": "Forming a differential equation from a problem",
+      "theory": {
+        "lead": "Translate the words into a rate equation, solve it, then use the data to find the constants.",
+        "rule": "$\\text{“rate of change of } x \\text{ is proportional to } f(x)\\text{”} \\;\\Rightarrow\\; \\dfrac{dx}{dt} = kf(x)$",
+        "ideas": [
+          [ "Decrease", "A decreasing quantity: $\\dfrac{dx}{dt} = -kx$ with $k > 0$." ],
+          [ "Two conditions", "One finds the constant of integration, another finds $k$." ],
+          [ "Long term", "Let $t \\to \\infty$: exponentials like $e^{-kt}$ vanish." ],
+          [ "Logistic growth", "$\\dfrac{dP}{dt} = kP(N - P)$ needs partial fractions; $P \\to N$." ]
+        ],
+        "figures": [ { "xMin": -0.5, "xMax": 20, "yMin": -0.5, "yMax": 11, "yStep": 2, "xStep": 4, "xLabel": "t", "yLabel": "h", "alt": "h = 10 − 9(7/9)^(t/4), rising from 1 towards 10",
+          "curves": [ { "fn": "10-9(7/9)^(x/4)", "from": 0, "to": 20, "accent": true } ], "lines": [ { "y": 10, "label": "h = 10" } ],
+          "caption": "$\\dfrac{dh}{dt} = k(10 - h)$: the closer to $10$, the slower the growth." } ]
+      },
+      "worked": {
+        "title": "Growth towards a limit",
+        "problem": "A tree’s height $h$ m grows at a rate proportional to $10 - h$. It is $1$ m tall at $t = 0$ and $3$ m at $t = 4$ years. Find $h$ in terms of $t$.",
+        "steps": [
+          [ "$\\dfrac{dh}{dt} = k(10 - h)$", "Form the equation." ],
+          [ "$-\\ln(10 - h) = kt + c$; $t = 0$: $c = -\\ln 9$", "Separate and integrate." ],
+          [ "$10 - h = 9e^{-kt}$; $t = 4$: $e^{-4k} = \\tfrac79$", "Find $k$." ],
+          [ "$h = 10 - 9\\left(\\tfrac79\\right)^{t/4}$", "Long term: $h \\to 10$." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "A quantity decreases at a rate proportional to itself: $x = 200$ at $t = 0$ and $x = 100$ at $t = 5$. Find $x$ when $t = 15$.", "inputs": [ { "label": "x =", "kind": "number" } ], "answers": [ { "value": "25" } ],
+          "hint": "$x = 200e^{-kt}$ halves every 5 units of time.", "solution": "Three halvings: $25$." },
+        { "prompt": "$\\dfrac{dP}{dt} = P(4 - P)$ with $P(0) = 1$. What value does $P$ approach as $t \\to \\infty$?", "inputs": [ { "label": "P →", "kind": "number" } ], "answers": [ { "value": "4" } ],
+          "hint": "Where is $\\dfrac{dP}{dt}$ zero?", "solution": "$P \\to 4$." }
+      ]
+    }
+  ],
+  "formulas": [
+    [ "Separation", "$\\int \\tfrac{1}{g(y)}\\,dy = \\int f(x)\\,dx$", "10.1" ],
+    [ "Exponential change", "$\\tfrac{dx}{dt} = kx \\Rightarrow x = Ae^{kt}$", "10.2" ],
+    [ "Logistic", "$\\tfrac{dP}{dt} = kP(N - P)$, $P \\to N$", "10.2" ]
+  ]
+}
