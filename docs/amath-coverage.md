@@ -17,13 +17,13 @@ Pages: printed page in the coursebook, PDF page in brackets. Exit tests are orig
 | 8 | Further differentiation | ready | pp. 235–237 (PDF 247–249) | pp. 312–313 (PDF 324–325) | 13 | 26 | 0 | 5 | 87 | keys complete, sources unique |
 | 9 | Integration | ready | pp. 276–279 (PDF 288–291) | pp. 315–316 (PDF 327–328) | 15 | 27 | 1 | 2 | 111 | keys complete, sources unique |
 
-## Pure Mathematics 2 & 3 — 2 of 11 chapters ready
+## Pure Mathematics 2 & 3 — 3 of 11 chapters ready
 
 | Ch | Title | Status | Review exercise | Answers | Questions | Parts | Drawing parts | Teacher-marked parts | Marks | Checks |
 |---:|---|---|---|---|---:|---:|---:|---:|---:|---|
 | 1 | Algebra | ready | pp. 22–24 (PDF 34–36) | pp. 312–313 (PDF 324–325) | 24 | 44 | 0 | 4 | 143 | keys complete, sources unique |
 | 2 | Logarithmic and exponential functions | ready | pp. 50–51 (PDF 62–63) | pp. 315–316 (PDF 327–328) | 15 | 18 | 0 | 1 | 67 | keys complete, sources unique |
-| 3 | Trigonometry | planned | p. 74 (PDF 86) | pp. 319–319 (PDF 331–331) | 0 | 0 | 0 | 0 | 0 | — |
+| 3 | Trigonometry | ready | pp. 74–75 (PDF 86–87) | pp. 319–319 (PDF 331–331) | 17 | 34 | 1 | 11 | 119 | keys complete, sources unique |
 | 4 | Differentiation | planned | p. 108 (PDF 120) | pp. 324–324 (PDF 336–336) | 0 | 0 | 0 | 0 | 0 | — |
 | 5 | Integration | planned | p. 131 (PDF 143) | pp. 326–327 (PDF 338–339) | 0 | 0 | 0 | 0 | 0 | — |
 | 6 | Numerical solutions of equations | planned | p. 155 (PDF 167) | — | 0 | 0 | 0 | 0 | 0 | — |
