@@ -1,0 +1,94 @@
+{
+  "key": "ps1-binomial-geometric",
+  "title": "The binomial and geometric distributions",
+  "summary": "The binomial distribution B(n, p) for the number of successes in fixed independent trials, and the geometric distribution Geo(p) for the trial on which the first success occurs.",
+  "overview": {
+    "lead": "Repeated independent trials, each a success with the same probability $p$, lead to two standard models. Count the successes in $n$ trials, and you have a binomial variable; wait for the first success, and you have a geometric one.",
+    "goals": [
+      "recognise when $X \\sim B(n, p)$ is a suitable model",
+      "use $P(X = r) = \\binom nr p^r q^{n - r}$, with $q = 1 - p$",
+      "use $E(X) = np$ and $\\operatorname{Var}(X) = npq$",
+      "use $X \\sim \\text{Geo}(p)$: $P(X = r) = q^{r - 1}p$, $P(X > r) = q^r$, $E(X) = \\tfrac1p$",
+      "find the least number of trials for a required probability"
+    ],
+    "figures": [
+      { "xMin": -0.5, "xMax": 10.5, "yMin": -0.01, "yMax": 0.3, "yStep": 0.05, "xLabel": "r", "yLabel": "P(X = r)", "alt": "The distribution of X ~ B(10, 0.6), peaking at r = 6",
+        "segments": [ [ 0, 0, 0, 0.0001 ], [ 1, 0, 1, 0.0016 ], [ 2, 0, 2, 0.0106 ], [ 3, 0, 3, 0.0425 ], [ 4, 0, 4, 0.1115 ], [ 5, 0, 5, 0.2007 ], [ 6, 0, 6, 0.2508 ], [ 7, 0, 7, 0.2150 ], [ 8, 0, 8, 0.1209 ], [ 9, 0, 9, 0.0403 ], [ 10, 0, 10, 0.0060 ] ],
+        "curves": [ { "points": [ [ 0, 0.0001 ], [ 1, 0.0016 ], [ 2, 0.0106 ], [ 3, 0.0425 ], [ 4, 0.1115 ], [ 5, 0.2007 ], [ 6, 0.2508 ], [ 7, 0.2150 ], [ 8, 0.1209 ], [ 9, 0.0403 ], [ 10, 0.0060 ] ], "dashed": true } ],
+        "caption": "$B(10, 0.6)$: mean $np = 6$." }
+    ]
+  },
+  "vocab": [
+    [ "Bernoulli trial", "success or failure", "A single trial with two outcomes." ],
+    [ "Binomial distribution", "$X \\sim B(n, p)$", "The number of successes in $n$ independent trials with constant $p$." ],
+    [ "Geometric distribution", "$X \\sim \\text{Geo}(p)$", "The number of the trial on which the first success occurs." ],
+    [ "Mean and variance", "$np$, $npq$", "For $B(n, p)$." ],
+    [ "Geometric mean", "$\\dfrac1p$", "The expected wait for the first success." ]
+  ],
+  "warmupBrief": "Combinations and powers.",
+  "warmup": [
+    { "prompt": "Evaluate ${}^{10}C_3$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "120" } ], "hint": "$\\tfrac{10 \\cdot 9 \\cdot 8}{6}$.", "solution": "$120$." },
+    { "prompt": "Evaluate $0.75^3 \\times 0.25$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "0.10546875", "sf": 3 } ], "hint": "Multiply.", "solution": "$0.105$ (3 s.f.)." },
+    { "prompt": "Solve $0.85^n < 0.1$ for the least integer $n$.", "inputs": [ { "label": "n =", "kind": "number" } ], "answers": [ { "value": "15" } ], "hint": "$n > \\tfrac{\\ln 0.1}{\\ln 0.85} \\approx 14.2$.", "solution": "$15$." }
+  ],
+  "sections": [
+    {
+      "id": "7.1", "title": "The binomial distribution",
+      "theory": {
+        "lead": "With $n$ independent trials, each a success with probability $p$, every arrangement of $r$ successes has probability $p^r q^{n - r}$, and there are $\\binom nr$ arrangements.",
+        "rule": "$X \\sim B(n, p): \\quad P(X = r) = \\binom nr p^r q^{n - r}, \\quad E(X) = np, \\quad \\operatorname{Var}(X) = npq$",
+        "ideas": [
+          [ "Conditions", "Fixed number of trials, two outcomes, constant $p$, independence." ],
+          [ "Ranges", "“More than 3 and fewer than 10” is $P(4 \\le X \\le 9)$: sum or use complements." ],
+          [ "At least one", "$1 - q^n$; to make it exceed a target, solve with logarithms and round up." ],
+          [ "From mean and variance", "$np$ and $npq$ give $q = \\tfrac{\\text{variance}}{\\text{mean}}$." ]
+        ]
+      },
+      "worked": {
+        "title": "A binomial range",
+        "problem": "$X \\sim B(10, 0.6)$. Find $P(3 < X < 10)$.",
+        "steps": [ [ "$1 - P(X \\le 3) - P(X = 10)$", "Complement." ], [ "$1 - 0.0548 - 0.0060 \\approx 0.939$", "Evaluate." ] ]
+      },
+      "practice": [
+        { "prompt": "$X \\sim B(6, \\tfrac13)$. Find $P(X \\ge 2)$, to 3 s.f.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "0.648834", "sf": 3 } ],
+          "hint": "$1 - q^6 - 6pq^5$.", "solution": "$\\approx 0.649$." },
+        { "prompt": "$X \\sim B(n, p)$ has mean 60 and variance 40. Find $n$.", "inputs": [ { "label": "n =", "kind": "number" } ], "answers": [ { "value": "180" } ],
+          "hint": "$q = \\tfrac{40}{60}$.", "solution": "$p = \\tfrac13$, $n = 180$." }
+      ],
+      "mistake": {
+        "title": "Forgetting the arrangements",
+        "work": "$X \\sim B(5, 0.3)$: $P(X = 2) = 0.3^2 \\times 0.7^3 = 0.0309$.",
+        "fix": "That is one order. There are $\\binom52 = 10$ orders: $0.309$.",
+        "question": { "prompt": "What is $P(X = 2)$ for $B(5, 0.3)$?", "inputs": [ { "kind": "choice", "options": [ "0.0309", "0.309", "0.09" ] } ], "answers": [ { "value": 1 } ], "hint": "Multiply by ${}^5C_2$.", "solution": "$0.309$." }
+      }
+    },
+    {
+      "id": "7.2", "title": "The geometric distribution",
+      "theory": {
+        "lead": "The first success on trial $r$ needs $r - 1$ failures and then a success.",
+        "rule": "$X \\sim \\text{Geo}(p): \\quad P(X = r) = q^{r - 1}p, \\quad P(X > r) = q^r, \\quad E(X) = \\dfrac1p$",
+        "ideas": [
+          [ "“After the $r$th”", "$P(X > r) = q^r$: the first $r$ trials all fail." ],
+          [ "“Before the $r$th”", "$P(X < r) = 1 - q^{r - 1}$." ],
+          [ "Blocks", "First 5 in the third block of four digits: 8 non-5s, then at least one 5 in the next four." ],
+          [ "Taking turns", "Player who goes first wins with probability $p(1 + q^3 + q^6 + \\dots)$ for three players." ]
+        ]
+      },
+      "worked": {
+        "title": "Waiting for rain",
+        "problem": "Rain falls on a day with probability 0.25, independently. Find P(the first rain is on day 4) and P(no rain in the first 10 days).",
+        "steps": [ [ "$0.75^3 \\times 0.25 \\approx 0.105$", "Three dry days, then rain." ], [ "$0.75^{10} \\approx 0.0563$", "Ten dry days." ] ]
+      },
+      "practice": [
+        { "prompt": "$X \\sim \\text{Geo}(0.2)$. Find $E(X)$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "5" } ], "hint": "$\\tfrac1p$.", "solution": "$5$." },
+        { "prompt": "$X \\sim \\text{Geo}(\\tfrac15)$. Find $P(X = 4)$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "64/625" } ], "hint": "$\\left(\\tfrac45\\right)^3 \\tfrac15$.", "solution": "$\\tfrac{64}{625}$." }
+      ]
+    }
+  ],
+  "formulas": [
+    [ "Binomial", "$P(X = r) = \\binom nr p^r q^{n - r}$", "7.1" ],
+    [ "Binomial mean and variance", "$np$, $npq$", "7.1" ],
+    [ "Geometric", "$P(X = r) = q^{r - 1}p$, $P(X > r) = q^r$", "7.2" ],
+    [ "Geometric mean", "$E(X) = \\dfrac1p$", "7.2" ]
+  ]
+}
