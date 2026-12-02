@@ -33,7 +33,7 @@ Pages: printed page in the coursebook, PDF page in brackets. Exit tests are orig
 | 10 | Differential equations | ready | pp. 262–264 (PDF 274–276) | pp. 343–344 (PDF 355–356) | 17 | 30 | 0 | 2 | 138 | keys complete, sources unique |
 | 11 | Complex numbers | ready | pp. 297–299 (PDF 309–311) | pp. 347–349 (PDF 359–361) | 16 | 43 | 3 | 5 | 132 | keys complete, sources unique |
 
-## Probability & Statistics 1 — 5 of 8 chapters ready
+## Probability & Statistics 1 — 6 of 8 chapters ready
 
 | Ch | Title | Status | Review exercise | Answers | Questions | Parts | Drawing parts | Teacher-marked parts | Marks | Checks |
 |---:|---|---|---|---|---:|---:|---:|---:|---:|---|
@@ -42,7 +42,7 @@ Pages: printed page in the coursebook, PDF page in brackets. Exit tests are orig
 | 3 | Measures of variation | ready | pp. 83–85 (PDF 95–97) | pp. 230–230 (PDF 242–242) | 18 | 34 | 0 | 2 | 105 | keys complete, sources unique |
 | 4 | Probability | ready | pp. 118–121 (PDF 130–133) | pp. 234–234 (PDF 246–246) | 20 | 38 | 0 | 2 | 107 | keys complete, sources unique |
 | 5 | Permutations and combinations | ready | pp. 143–145 (PDF 155–157) | pp. 236–236 (PDF 248–248) | 20 | 38 | 0 | 0 | 107 | keys complete, sources unique |
-| 6 | Probability distributions | planned | p. 162 (PDF 174) | pp. 239–239 (PDF 251–251) | 0 | 0 | 0 | 0 | 0 | — |
+| 6 | Probability distributions | ready | pp. 162–164 (PDF 174–176) | pp. 239–239 (PDF 251–251) | 15 | 33 | 0 | 0 | 95 | keys complete, sources unique |
 | 7 | The binomial and geometric distributions | planned | p. 185 (PDF 197) | pp. 241–241 (PDF 253–253) | 0 | 0 | 0 | 0 | 0 | — |
 | 8 | The normal distribution | planned | p. 215 (PDF 227) | pp. 243–243 (PDF 255–255) | 0 | 0 | 0 | 0 | 0 | — |
 
