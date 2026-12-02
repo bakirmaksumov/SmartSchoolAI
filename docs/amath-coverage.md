@@ -3,13 +3,13 @@
 Generated from `Data/AMath` by `AMathCoverage` (the test `Coverage_TableIsUpToDate` keeps it current; run it with `AMATH_WRITE_COVERAGE=1` to rewrite this file).
 Pages: printed page in the coursebook, PDF page in brackets. Exit tests are original questions equivalent to the chapter's End-of-chapter review exercise, one per source item; the source items are not reproduced.
 
-## Pure Mathematics 1 — 2 of 9 chapters ready
+## Pure Mathematics 1 — 3 of 9 chapters ready
 
 | Ch | Title | Status | Review exercise | Answers | Questions | Parts | Drawing parts | Teacher-marked parts | Marks | Checks |
 |---:|---|---|---|---|---:|---:|---:|---:|---:|---|
 | 1 | Quadratics | ready | pp. 31–32 (PDF 43–44) | pp. 288–289 (PDF 300–301) | 12 | 24 | 0 | 2 | 79 | keys complete, sources unique |
 | 2 | Functions | ready | pp. 67–69 (PDF 79–81) | pp. 295–296 (PDF 307–308) | 13 | 42 | 5 | 5 | 111 | keys complete, sources unique |
-| 3 | Coordinate geometry | planned | p. 92 (PDF 104) | pp. 297–298 (PDF 309–310) | 0 | 0 | 0 | 0 | 0 | — |
+| 3 | Coordinate geometry | ready | pp. 92–94 (PDF 104–106) | pp. 297–298 (PDF 309–310) | 17 | 37 | 0 | 4 | 136 | keys complete, sources unique |
 | 4 | Circular measure | planned | p. 112 (PDF 124) | pp. 300–300 (PDF 312–312) | 0 | 0 | 0 | 0 | 0 | — |
 | 5 | Trigonometry | planned | p. 153 (PDF 165) | pp. 305–305 (PDF 317–317) | 0 | 0 | 0 | 0 | 0 | — |
 | 6 | Series | planned | p. 183 (PDF 195) | pp. 308–308 (PDF 320–320) | 0 | 0 | 0 | 0 | 0 | — |

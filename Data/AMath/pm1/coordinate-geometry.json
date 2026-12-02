@@ -1,0 +1,219 @@
+{
+  "key": "pm1-coordinate-geometry",
+  "title": "Coordinate geometry",
+  "summary": "Distances, mid-points and gradients; parallel and perpendicular lines; equations of lines and circles; where lines and circles meet.",
+  "overview": {
+    "lead": "Coordinates turn geometry into algebra: a length is Pythagoras, a direction is a gradient, a line or a circle is an equation, and where two shapes meet is the solution of two equations.",
+    "goals": [
+      "find the length and the mid-point of a line segment",
+      "use gradients to decide whether lines are parallel or perpendicular ($m_1 m_2 = -1$)",
+      "write the equation of a line as $y = mx + c$, $y - y_1 = m(x - x_1)$ or $ax + by + c = 0$",
+      "recognise $(x - a)^2 + (y - b)^2 = r^2$ as the circle with centre $(a, b)$ and radius $r$",
+      "solve problems with lines and circles, including tangents, by solving their equations together"
+    ],
+    "figures": [
+      { "xMin": -3, "xMax": 9, "yMin": -4, "yMax": 7, "alt": "The circle with centre (3, 1) and radius 4, a chord and its perpendicular bisector through the centre",
+        "curves": [ { "fn": "1+sqrt(16-(x-3)^2)", "from": -1, "to": 7 }, { "fn": "1-sqrt(16-(x-3)^2)", "from": -1, "to": 7 },
+                    { "fn": "x-2", "from": -1, "to": 7, "accent": true, "label": { "x": 6.2, "y": 3.4, "text": "chord" } },
+                    { "fn": "4-x", "dashed": true, "label": { "x": -2.6, "y": 6.2, "text": "perpendicular bisector" } } ],
+        "points": [ { "x": 3, "y": 1, "label": "centre (3, 1)" } ] }
+    ]
+  },
+  "vocab": [
+    [ "Gradient", "$m = \\dfrac{y_2 - y_1}{x_2 - x_1}$", "How steep a line is: the rise for each unit across." ],
+    [ "Mid-point", "$\\left(\\dfrac{x_1 + x_2}{2}, \\dfrac{y_1 + y_2}{2}\\right)$", "The point halfway along a segment: average the coordinates." ],
+    [ "Perpendicular", "$m_1 m_2 = -1$", "At right angles. Gradients multiply to $-1$ (neither line vertical)." ],
+    [ "Perpendicular bisector", "through the mid-point, $\\perp$ the segment", "Every point on it is the same distance from both ends of the segment." ],
+    [ "Circle", "$(x - a)^2 + (y - b)^2 = r^2$", "All points at distance $r$ from the centre $(a, b)$." ],
+    [ "Tangent", "one point of contact", "A line meeting a curve at exactly one point there; for a circle it is perpendicular to the radius." ]
+  ],
+  "warmup": [
+    { "prompt": "Find the gradient of the line through $(1, 4)$ and $(5, -4)$.", "inputs": [ { "label": "m =", "kind": "number" } ], "answers": [ { "value": "-2" } ],
+      "hint": "Change in $y$ over change in $x$.", "solution": "$\\dfrac{-4 - 4}{5 - 1} = -2$." },
+    { "prompt": "Simplify $\\sqrt{45}$ as $a\\sqrt{5}$.", "inputs": [ { "label": "a =", "kind": "number" } ], "answers": [ { "value": "3" } ],
+      "hint": "$45 = 9 \\times 5$.", "solution": "$\\sqrt{45} = 3\\sqrt5$." },
+    { "prompt": "Solve the simultaneous equations $y = 2x + 1$ and $y = 7 - x$: give $x$.", "inputs": [ { "label": "x =", "kind": "number" } ], "answers": [ { "value": "2" } ],
+      "hint": "Set the two expressions for $y$ equal.", "solution": "$2x + 1 = 7 - x \\Rightarrow x = 2$ (and $y = 5$)." }
+  ],
+  "sections": [
+    {
+      "id": "3.1", "title": "Length of a line segment and midpoint",
+      "theory": {
+        "lead": "Pythagoras on the grid, and averages for the middle.",
+        "rule": "$AB = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2} \\qquad M = \\left(\\dfrac{x_1 + x_2}{2}, \\dfrac{y_1 + y_2}{2}\\right)$",
+        "ideas": [
+          [ "Why it works", "The horizontal and vertical steps from $A$ to $B$ are the two shorter sides of a right-angled triangle; $AB$ is its hypotenuse." ],
+          [ "Signs do not matter", "The differences are squared, so $A$ to $B$ and $B$ to $A$ give the same length." ],
+          [ "Exact answers", "Leave lengths as surds, e.g. $\\sqrt{80} = 4\\sqrt5$, unless the question asks for decimals." ],
+          [ "Working backwards", "Given a mid-point and one end, the other end is $B = 2M - A$, coordinate by coordinate." ]
+        ],
+        "figures": [ { "xMin": -1, "xMax": 8, "yMin": -1, "yMax": 7, "alt": "A(1, 1), B(7, 5), the right-angled triangle and the mid-point (4, 3)",
+          "segments": [ [ 1, 1, 7, 5 ], [ 1, 1, 7, 1 ], [ 7, 1, 7, 5 ] ],
+          "points": [ { "x": 1, "y": 1, "label": "A(1, 1)", "dy": 16 }, { "x": 7, "y": 5, "label": "B(7, 5)" }, { "x": 4, "y": 3, "label": "M(4, 3)", "dx": -40 } ],
+          "labels": [ { "x": 4, "y": 0.4, "text": "6", "anchor": "middle" }, { "x": 7.3, "y": 3, "text": "4" } ],
+          "caption": "$AB = \\sqrt{6^2 + 4^2} = \\sqrt{52} = 2\\sqrt{13}$." } ]
+      },
+      "worked": {
+        "title": "A missing coordinate from a length",
+        "problem": "$P$ is $(2, k)$ and $Q$ is $(6, 1)$. $PQ = 5$. Find the possible values of $k$.",
+        "steps": [
+          [ "$(6 - 2)^2 + (1 - k)^2 = 25$", "Square the distance formula." ],
+          [ "$(1 - k)^2 = 9$", "$16 + (1 - k)^2 = 25$." ],
+          [ "$1 - k = \\pm 3$", "Two square roots." ],
+          [ "$k = -2$ or $k = 4$", "Two positions of $P$, one above and one below." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Find the length of the segment from $(-2, 3)$ to $(4, -5)$.", "inputs": [ { "label": "length =", "kind": "number" } ], "answers": [ { "value": "10" } ],
+          "hint": "Differences 6 and 8.", "solution": "$\\sqrt{36 + 64} = 10$." },
+        { "prompt": "The mid-point of $AB$ is $(3, -1)$ and $A$ is $(7, 2)$. Find $B$.", "inputs": [ { "label": "x =", "kind": "number" }, { "label": "y =", "kind": "number" } ],
+          "answers": [ { "value": "-1" }, { "value": "-4" } ], "hint": "$B = 2M - A$.", "solution": "$B = (6 - 7, -2 - 2) = (-1, -4)$." }
+      ]
+    },
+    {
+      "id": "3.2", "title": "Parallel and perpendicular lines",
+      "theory": {
+        "lead": "Gradients decide directions.",
+        "rule": "$\\text{parallel: } m_1 = m_2 \\qquad \\text{perpendicular: } m_1 m_2 = -1$",
+        "ideas": [
+          [ "Parallel", "Same gradient: the lines never meet (unless they are the same line)." ],
+          [ "Perpendicular", "Turn a line through $90^\\circ$ and its gradient $m$ becomes $-\\dfrac{1}{m}$: “flip and change sign”." ],
+          [ "Vertical and horizontal", "$x = k$ (no gradient) is perpendicular to $y = c$ (gradient 0)." ],
+          [ "Right angles in shapes", "To show an angle $ABC$ is $90^\\circ$, show $m_{AB} \\times m_{BC} = -1$." ]
+        ]
+      },
+      "worked": {
+        "title": "Showing a right angle",
+        "problem": "$A(1, 2)$, $B(4, 3)$, $C(3, 6)$. Show that angle $ABC$ is a right angle.",
+        "steps": [
+          [ "$m_{AB} = \\dfrac{3 - 2}{4 - 1} = \\dfrac13$", "Gradient of one side." ],
+          [ "$m_{BC} = \\dfrac{6 - 3}{3 - 4} = -3$", "Gradient of the other." ],
+          [ "$\\dfrac13 \\times (-3) = -1$", "The product is $-1$, so $AB \\perp BC$: angle $ABC = 90^\\circ$." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "A line has gradient $\\dfrac{2}{5}$. Find the gradient of a line perpendicular to it.", "inputs": [ { "label": "m =", "kind": "number" } ], "answers": [ { "value": "-5/2" } ],
+          "hint": "Flip and change the sign.", "solution": "$-\\dfrac52$." },
+        { "prompt": "The lines $y = 3x - 1$ and $y = kx + 4$ are perpendicular. Find $k$.", "inputs": [ { "label": "k =", "kind": "number" } ], "answers": [ { "value": "-1/3" } ],
+          "hint": "$3k = -1$.", "solution": "$k = -\\tfrac13$." }
+      ],
+      "mistake": {
+        "title": "Forgetting to change the sign",
+        "work": "Line $L$ has gradient $4$, so a perpendicular line has gradient $\\dfrac14$.",
+        "fix": "Perpendicular gradients multiply to $-1$: $4 \\times \\tfrac14 = 1$, not $-1$. The perpendicular gradient is $-\\tfrac14$.",
+        "question": { "prompt": "Which gradient is perpendicular to $-\\tfrac23$?", "inputs": [ { "kind": "choice", "options": [ "$\\tfrac23$", "$-\\tfrac32$", "$\\tfrac32$" ] } ], "answers": [ { "value": 2 } ],
+          "hint": "Product $-1$.", "solution": "$-\\tfrac23 \\times \\tfrac32 = -1$." }
+      }
+    },
+    {
+      "id": "3.3", "title": "Equations of straight lines",
+      "theory": {
+        "lead": "A gradient and one point fix a line.",
+        "rule": "$y - y_1 = m(x - x_1) \\qquad y = mx + c \\qquad ax + by + c = 0$",
+        "ideas": [
+          [ "Point–gradient form", "The quickest start: substitute the gradient and any point on the line, then rearrange." ],
+          [ "Two points", "Find the gradient from the two points first, then use either point." ],
+          [ "Perpendicular bisector", "Mid-point of the segment and the perpendicular gradient — a favourite in exam questions." ],
+          [ "Where lines meet", "Solve their equations simultaneously; where a line meets an axis, put $x = 0$ or $y = 0$." ]
+        ],
+        "figures": [ { "xMin": -2, "xMax": 8, "yMin": -2, "yMax": 8, "alt": "The segment from (0, 2) to (4, 6) and its perpendicular bisector y = 6 − x",
+          "segments": [ [ 0, 2, 4, 6 ] ], "curves": [ { "fn": "6-x", "accent": true, "label": { "x": 5.4, "y": 1.4, "text": "y = 6 − x" } } ],
+          "points": [ { "x": 0, "y": 2, "label": "(0, 2)" }, { "x": 4, "y": 6, "label": "(4, 6)" }, { "x": 2, "y": 4, "label": "M(2, 4)", "dx": -46 } ] } ]
+      },
+      "worked": {
+        "title": "The perpendicular bisector of a segment",
+        "problem": "$A$ is $(-1, 3)$ and $B$ is $(5, 7)$. Find the perpendicular bisector of $AB$ in the form $ax + by = c$.",
+        "steps": [
+          [ "$M = (2, 5)$", "Average the coordinates." ],
+          [ "$m_{AB} = \\dfrac{4}{6} = \\dfrac23 \\Rightarrow m_\\perp = -\\dfrac32$", "Perpendicular gradient." ],
+          [ "$y - 5 = -\\tfrac32(x - 2)$", "Point–gradient form through $M$." ],
+          [ "$3x + 2y = 16$", "Multiply by 2 and rearrange." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Find the equation of the line through $(2, -1)$ with gradient $3$, as $y = mx + c$.", "inputs": [ { "label": "y =", "kind": "expression" } ], "answers": [ { "value": "3x-7" } ],
+          "hint": "$y + 1 = 3(x - 2)$.", "solution": "$y = 3x - 7$." },
+        { "prompt": "Find where the lines $y = 2x - 3$ and $x + y = 9$ meet.", "inputs": [ { "label": "x =", "kind": "number" }, { "label": "y =", "kind": "number" } ],
+          "answers": [ { "value": "4" }, { "value": "5" } ], "hint": "Substitute $y = 2x - 3$.", "solution": "$x + 2x - 3 = 9 \\Rightarrow x = 4$, $y = 5$." }
+      ]
+    },
+    {
+      "id": "3.4", "title": "The equation of a circle",
+      "theory": {
+        "lead": "Every point at the same distance from the centre.",
+        "rule": "$(x - a)^2 + (y - b)^2 = r^2 \\qquad x^2 + y^2 + 2gx + 2fy + c = 0:\\ \\text{centre } (-g, -f),\\ r^2 = g^2 + f^2 - c$",
+        "ideas": [
+          [ "From the distance formula", "$(x, y)$ is on the circle when its distance from $(a, b)$ is $r$; squaring gives the equation." ],
+          [ "Expanded form", "Complete the square in $x$ and in $y$ to find the centre and radius." ],
+          [ "Circle geometry helps", "The perpendicular bisector of a chord passes through the centre; a tangent is perpendicular to the radius at the point of contact; the angle in a semicircle is $90^\\circ$." ],
+          [ "Is a point on the circle?", "Substitute it: equal to $r^2$ — on; less — inside; more — outside." ]
+        ],
+        "figures": [ { "xMin": -4, "xMax": 6, "yMin": -6, "yMax": 3, "alt": "The circle (x − 1)² + (y + 2)² = 9 with its centre and a radius",
+          "curves": [ { "fn": "-2+sqrt(9-(x-1)^2)", "from": -2, "to": 4 }, { "fn": "-2-sqrt(9-(x-1)^2)", "from": -2, "to": 4 } ],
+          "segments": [ [ 1, -2, 4, -2 ] ], "points": [ { "x": 1, "y": -2, "label": "(1, −2)", "dy": 16 } ], "labels": [ { "x": 2.5, "y": -1.6, "text": "r = 3", "anchor": "middle" } ] } ]
+      },
+      "worked": {
+        "title": "Centre and radius from the expanded equation",
+        "problem": "Find the centre and radius of $x^2 + y^2 - 6x + 10y + 9 = 0$.",
+        "steps": [
+          [ "$(x - 3)^2 - 9 + (y + 5)^2 - 25 + 9 = 0$", "Complete the square in each variable." ],
+          [ "$(x - 3)^2 + (y + 5)^2 = 25$", "Collect the numbers." ],
+          [ "Centre $(3, -5)$, radius $5$", "Read them off." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Write the equation of the circle with centre $(-2, 4)$ and radius $6$: give $r^2$.", "inputs": [ { "label": "r² =", "kind": "number" } ], "answers": [ { "value": "36" } ],
+          "hint": "$(x + 2)^2 + (y - 4)^2 = r^2$.", "solution": "$(x + 2)^2 + (y - 4)^2 = 36$." },
+        { "prompt": "Find the radius of $x^2 + y^2 + 4x - 2y - 20 = 0$.", "inputs": [ { "label": "r =", "kind": "number" } ], "answers": [ { "value": "5" } ],
+          "hint": "Centre $(-2, 1)$.", "solution": "$(x + 2)^2 + (y - 1)^2 = 25$, $r = 5$." }
+      ],
+      "mistake": {
+        "title": "Reading the centre with the wrong signs",
+        "work": "$(x + 3)^2 + (y - 1)^2 = 16$ has centre $(3, -1)$ and radius $16$.",
+        "fix": "The centre makes each bracket zero: $(-3, 1)$. The right-hand side is $r^2$, so $r = 4$.",
+        "question": { "prompt": "Centre and radius of $(x - 5)^2 + (y + 2)^2 = 49$?", "inputs": [ { "kind": "choice", "options": [ "$(-5, 2)$, $7$", "$(5, -2)$, $49$", "$(5, -2)$, $7$" ] } ], "answers": [ { "value": 2 } ],
+          "hint": "Make each bracket zero; square-root the right side.", "solution": "Centre $(5, -2)$, radius $7$." }
+      }
+    },
+    {
+      "id": "3.5", "title": "Problems involving intersections of lines and circles",
+      "theory": {
+        "lead": "Substitute the line into the circle and look at the quadratic.",
+        "rule": "$b^2 - 4ac > 0:\\ \\text{two points} \\qquad = 0:\\ \\text{tangent} \\qquad < 0:\\ \\text{no intersection}$",
+        "ideas": [
+          [ "Substitute", "Make $y$ (or $x$) the subject of the line, substitute into the circle and simplify to a quadratic." ],
+          [ "The discriminant", "The number of solutions of that quadratic is the number of meeting points." ],
+          [ "Tangent at a point", "Gradient of the radius to the point, then the perpendicular gradient through the point." ],
+          [ "Two circles", "Compare the distance between centres with the sum and difference of the radii." ]
+        ],
+        "figures": [ { "xMin": -6, "xMax": 6, "yMin": -6, "yMax": 6, "alt": "The circle x² + y² = 25 with the line y = x + 1 cutting it at (3, 4) and (−4, −3)",
+          "curves": [ { "fn": "sqrt(25-x^2)", "from": -5, "to": 5 }, { "fn": "-sqrt(25-x^2)", "from": -5, "to": 5 }, { "fn": "x+1", "accent": true, "label": { "x": 3.8, "y": 5.4, "text": "y = x + 1" } } ],
+          "points": [ { "x": 3, "y": 4, "label": "(3, 4)" }, { "x": -4, "y": -3, "label": "(−4, −3)", "dy": 16 } ] } ]
+      },
+      "worked": {
+        "title": "Where a line meets a circle",
+        "problem": "Find where $y = x + 1$ meets $x^2 + y^2 = 25$.",
+        "steps": [
+          [ "$x^2 + (x + 1)^2 = 25$", "Substitute the line." ],
+          [ "$2x^2 + 2x - 24 = 0 \\Rightarrow x^2 + x - 12 = 0$", "Simplify." ],
+          [ "$(x + 4)(x - 3) = 0$", "Factorise." ],
+          [ "$(3, 4)$ and $(-4, -3)$", "Use the line for $y$." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Find the values of $c$ for which $y = x + c$ is a tangent to $x^2 + y^2 = 8$.", "inputs": [ { "label": "c =", "kind": "numbers" } ], "answers": [ { "values": [ "4", "-4" ] } ],
+          "hint": "$2x^2 + 2cx + c^2 - 8 = 0$; discriminant zero.", "solution": "$4c^2 - 8(c^2 - 8) = 0 \\Rightarrow c^2 = 16$, $c = \\pm 4$." },
+        { "prompt": "The point $(4, 3)$ lies on $x^2 + y^2 = 25$. Find the equation of the tangent there, as $y = mx + c$.", "inputs": [ { "label": "y =", "kind": "expression" } ], "answers": [ { "value": "(25-4x)/3" } ],
+          "hint": "The radius has gradient $\\tfrac34$.", "solution": "Tangent gradient $-\\tfrac43$: $y - 3 = -\\tfrac43(x - 4)$, $y = \\dfrac{25 - 4x}{3}$." }
+      ]
+    }
+  ],
+  "formulas": [
+    [ "Length", "$\\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$", "3.1" ],
+    [ "Mid-point", "$\\left(\\tfrac{x_1 + x_2}{2}, \\tfrac{y_1 + y_2}{2}\\right)$", "3.1" ],
+    [ "Perpendicular gradients", "$m_1 m_2 = -1$", "3.2" ],
+    [ "Line", "$y - y_1 = m(x - x_1)$", "3.3" ],
+    [ "Circle", "$(x - a)^2 + (y - b)^2 = r^2$", "3.4" ],
+    [ "Line and circle", "$\\text{discriminant of the substituted quadratic}$", "3.5" ]
+  ]
+}
