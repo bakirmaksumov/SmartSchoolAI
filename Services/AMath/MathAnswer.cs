@@ -40,7 +40,8 @@ public static class MathAnswer
                 _ => ch.ToString()
             });
         }
-        return sb.ToString().Replace("**", "^").Trim();
+        // "theta" is how θ is typed on most keyboards.
+        return sb.ToString().Replace("**", "^").Replace("theta", "θ").Trim();
     }
 
     public static Expr? Parse(string? raw)

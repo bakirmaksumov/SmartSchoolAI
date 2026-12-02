@@ -1,0 +1,150 @@
+{
+  "key": "pm1-circular-measure",
+  "title": "Circular measure",
+  "summary": "Radians, arc lengths and sector areas, and composite shapes built from sectors, triangles and segments.",
+  "overview": {
+    "lead": "Measuring angles in radians ties an angle directly to the arc it cuts off: one radian is the angle whose arc is as long as the radius. With it, arc length is simply $r\\theta$ and sector area $\\tfrac12 r^2\\theta$.",
+    "goals": [
+      "convert between degrees and radians, and know the exact radian values of common angles",
+      "find the length of an arc, $s = r\\theta$",
+      "find the area of a sector, $A = \\tfrac12 r^2\\theta$, and of a segment",
+      "solve problems with shapes made of sectors, triangles and segments"
+    ],
+    "figures": [
+      { "xMin": -1, "xMax": 5, "yMin": -1, "yMax": 5, "alt": "A sector of radius 4 with angle 1 radian: the arc is 4 long, the same as the radius",
+        "curves": [ { "fn": "sqrt(16-x^2)", "from": 2.1612, "to": 4, "accent": true, "label": { "x": 3.7, "y": 2.6, "text": "arc = r" } } ],
+        "segments": [ [ 0, 0, 4, 0 ], [ 0, 0, 2.1612, 3.3659 ] ],
+        "points": [ { "x": 0, "y": 0, "label": "O", "dx": -14, "dy": 14 } ], "labels": [ { "x": 0.75, "y": 0.35, "text": "1 rad" } ],
+        "caption": "One radian: the arc equals the radius." }
+    ]
+  },
+  "vocab": [
+    [ "Radian", "$\\pi \\text{ rad} = 180^\\circ$", "The angle at the centre subtended by an arc as long as the radius." ],
+    [ "Arc", "$s = r\\theta$", "Part of the circumference." ],
+    [ "Sector", "$A = \\tfrac12 r^2\\theta$", "The region between two radii and the arc between them." ],
+    [ "Chord", "$2r\\sin\\tfrac{\\theta}{2}$", "A straight line joining two points on a circle." ],
+    [ "Segment", "$\\tfrac12 r^2(\\theta - \\sin\\theta)$", "The region between a chord and its arc." ],
+    [ "Subtend", "an arc subtends an angle", "The angle an arc makes at the centre." ]
+  ],
+  "warmup": [
+    { "prompt": "Find the circumference of a circle of radius $5$ cm, in terms of $\\pi$.", "inputs": [ { "label": "C =", "kind": "number" } ], "answers": [ { "value": "10pi" } ],
+      "hint": "$C = 2\\pi r$.", "solution": "$10\\pi$ cm." },
+    { "prompt": "Find the area of a triangle with sides $6$ and $8$ and the angle $30^\\circ$ between them.", "inputs": [ { "label": "area =", "kind": "number" } ], "answers": [ { "value": "12" } ],
+      "hint": "$\\tfrac12 ab\\sin C$.", "solution": "$\\tfrac12 \\times 6 \\times 8 \\times \\tfrac12 = 12$." },
+    { "prompt": "What fraction of a full turn is $45^\\circ$?", "inputs": [ { "label": "fraction =", "kind": "number" } ], "answers": [ { "value": "1/8" } ],
+      "hint": "Divide by 360.", "solution": "$\\tfrac{45}{360} = \\tfrac18$." }
+  ],
+  "sections": [
+    {
+      "id": "4.1", "title": "Radians",
+      "theory": {
+        "lead": "A natural unit for angles.",
+        "rule": "$\\pi \\text{ rad} = 180^\\circ \\qquad 1 \\text{ rad} \\approx 57.3^\\circ$",
+        "ideas": [
+          [ "Degrees to radians", "Multiply by $\\tfrac{\\pi}{180}$: $60^\\circ = \\tfrac{\\pi}{3}$." ],
+          [ "Radians to degrees", "Multiply by $\\tfrac{180}{\\pi}$: $\\tfrac{3\\pi}{4} = 135^\\circ$." ],
+          [ "Exact values to know", "$30^\\circ = \\tfrac\\pi6$, $45^\\circ = \\tfrac\\pi4$, $60^\\circ = \\tfrac\\pi3$, $90^\\circ = \\tfrac\\pi2$, $360^\\circ = 2\\pi$." ],
+          [ "Calculator mode", "In radian work set the calculator to radians, or $\\sin 1$ will be read as $\\sin 1^\\circ$." ]
+        ]
+      },
+      "worked": {
+        "title": "Converting both ways",
+        "problem": "Convert $150^\\circ$ to radians and $2.5$ rad to degrees.",
+        "steps": [
+          [ "$150 \\times \\dfrac{\\pi}{180} = \\dfrac{5\\pi}{6}$", "Exact, in terms of $\\pi$." ],
+          [ "$2.5 \\times \\dfrac{180}{\\pi} \\approx 143.2^\\circ$", "To 1 decimal place." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Convert $210^\\circ$ to radians (in terms of $\\pi$).", "inputs": [ { "label": "θ =", "kind": "number" } ], "answers": [ { "value": "7pi/6" } ],
+          "hint": "$\\times \\tfrac{\\pi}{180}$.", "solution": "$\\tfrac{7\\pi}{6}$." },
+        { "prompt": "Convert $\\dfrac{2\\pi}{5}$ to degrees.", "inputs": [ { "label": "degrees =", "kind": "number" } ], "answers": [ { "value": "72" } ],
+          "hint": "$\\pi \\to 180$.", "solution": "$72^\\circ$." }
+      ]
+    },
+    {
+      "id": "4.2", "title": "Length of an arc",
+      "theory": {
+        "lead": "The arc is the same fraction of the circumference as the angle is of a full turn.",
+        "rule": "$s = r\\theta \\quad (\\theta \\text{ in radians})$",
+        "ideas": [
+          [ "Where it comes from", "$\\dfrac{\\theta}{2\\pi} \\times 2\\pi r = r\\theta$." ],
+          [ "Perimeter of a sector", "Two radii and the arc: $2r + r\\theta$." ],
+          [ "Chords in the same picture", "A chord subtending $\\theta$ has length $2r\\sin\\tfrac\\theta2$ — split the isosceles triangle into two right-angled halves." ],
+          [ "Degrees?", "Convert first: $s = r\\theta$ only works with $\\theta$ in radians." ]
+        ],
+        "figures": [ { "xMin": -1, "xMax": 7, "yMin": -1, "yMax": 7, "alt": "A sector of radius 6 with angle π/3, its arc and its chord",
+          "curves": [ { "fn": "sqrt(36-x^2)", "from": 3, "to": 6, "accent": true, "label": { "x": 5.6, "y": 3.9, "text": "s = 6 · π/3 = 2π" } } ],
+          "segments": [ [ 0, 0, 6, 0 ], [ 0, 0, 3, 5.1962 ], [ 6, 0, 3, 5.1962 ] ],
+          "points": [ { "x": 0, "y": 0, "label": "O", "dx": -14, "dy": 14 } ], "labels": [ { "x": 0.7, "y": 0.4, "text": "π/3" }, { "x": 3.4, "y": 2.2, "text": "chord 6" } ] } ]
+      },
+      "worked": {
+        "title": "Perimeter of a segment",
+        "problem": "A chord $AB$ subtends $\\tfrac{2\\pi}{3}$ at the centre of a circle of radius $6$. Find the perimeter of the minor segment.",
+        "steps": [
+          [ "$s = 6 \\times \\tfrac{2\\pi}{3} = 4\\pi$", "The arc." ],
+          [ "$AB = 2 \\times 6 \\sin\\tfrac{\\pi}{3} = 6\\sqrt3$", "The chord, from the isosceles triangle." ],
+          [ "$4\\pi + 6\\sqrt3 \\approx 22.9$", "Arc plus chord." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Find the arc length of a sector of radius $9$ cm and angle $1.2$ rad.", "inputs": [ { "label": "s =", "kind": "number" } ], "answers": [ { "value": "10.8" } ],
+          "hint": "$r\\theta$.", "solution": "$9 \\times 1.2 = 10.8$ cm." },
+        { "prompt": "A sector of radius $r$ has angle $0.8$ rad and perimeter $28$ cm. Find $r$.", "inputs": [ { "label": "r =", "kind": "number" } ], "answers": [ { "value": "10" } ],
+          "hint": "$2r + 0.8r = 28$.", "solution": "$2.8r = 28$, $r = 10$." }
+      ],
+      "mistake": {
+        "title": "Using degrees in $s = r\\theta$",
+        "work": "Arc of radius $5$ and angle $60^\\circ$: $s = 5 \\times 60 = 300$.",
+        "fix": "$\\theta$ must be in radians: $60^\\circ = \\tfrac\\pi3$, so $s = \\tfrac{5\\pi}{3} \\approx 5.24$ — a sixth of the circumference $10\\pi$, as it should be. 300 is longer than the whole circle.",
+        "question": { "prompt": "The arc of radius $12$ and angle $45^\\circ$ is", "inputs": [ { "kind": "choice", "options": [ "$540$", "$3\\pi$", "$12\\pi$" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "$45^\\circ = \\tfrac\\pi4$.", "solution": "$12 \\times \\tfrac\\pi4 = 3\\pi$." }
+      }
+    },
+    {
+      "id": "4.3", "title": "Area of a sector",
+      "theory": {
+        "lead": "The sector is the same fraction of the disc as the angle is of a full turn.",
+        "rule": "$A = \\tfrac12 r^2\\theta \\qquad \\text{segment} = \\tfrac12 r^2\\theta - \\tfrac12 r^2\\sin\\theta$",
+        "ideas": [
+          [ "Where it comes from", "$\\dfrac{\\theta}{2\\pi} \\times \\pi r^2 = \\tfrac12 r^2\\theta$." ],
+          [ "Segment", "Sector minus the triangle formed by the two radii and the chord: $\\tfrac12 r^2\\sin\\theta$." ],
+          [ "Composite shapes", "Break the region into sectors, triangles and segments; add or subtract." ],
+          [ "Exact or decimal", "Keep $\\pi$ and surds until the end when an exact answer is asked for." ]
+        ],
+        "figures": [ { "xMin": -1, "xMax": 7, "yMin": -1, "yMax": 7, "alt": "The minor segment cut off by a chord: sector minus triangle",
+          "curves": [ { "fn": "sqrt(36-x^2)", "from": 3, "to": 6, "accent": true } ],
+          "segments": [ [ 0, 0, 6, 0 ], [ 0, 0, 3, 5.1962 ], [ 6, 0, 3, 5.1962 ] ],
+          "labels": [ { "x": 5.3, "y": 3.4, "text": "segment" }, { "x": 2.6, "y": 1.6, "text": "triangle" } ] } ]
+      },
+      "worked": {
+        "title": "Area of a segment",
+        "problem": "Find the area of the minor segment cut off by a chord subtending $\\tfrac{\\pi}{3}$ at the centre of a circle of radius $6$.",
+        "steps": [
+          [ "$\\tfrac12 \\times 36 \\times \\tfrac\\pi3 = 6\\pi$", "The sector." ],
+          [ "$\\tfrac12 \\times 36 \\times \\sin\\tfrac\\pi3 = 9\\sqrt3$", "The triangle." ],
+          [ "$6\\pi - 9\\sqrt3 \\approx 3.26$", "Sector minus triangle." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Find the area of a sector of radius $4$ and angle $\\tfrac{3\\pi}{4}$, in terms of $\\pi$.", "inputs": [ { "label": "A =", "kind": "number" } ], "answers": [ { "value": "6pi" } ],
+          "hint": "$\\tfrac12 \\times 16 \\times \\tfrac{3\\pi}{4}$.", "solution": "$6\\pi$." },
+        { "prompt": "A sector has area $15$ cm² and radius $5$ cm. Find its angle in radians.", "inputs": [ { "label": "θ =", "kind": "number" } ], "answers": [ { "value": "1.2" } ],
+          "hint": "$\\tfrac12 \\times 25\\theta = 15$.", "solution": "$\\theta = 1.2$." }
+      ],
+      "mistake": {
+        "title": "Forgetting the triangle in a segment",
+        "work": "Area of the segment cut off by a chord subtending $1$ rad in a circle of radius $10$: $\\tfrac12 \\times 100 \\times 1 = 50$.",
+        "fix": "That is the whole sector. Subtract the triangle $\\tfrac12 \\times 100 \\sin 1 \\approx 42.07$: the segment is about $7.93$.",
+        "question": { "prompt": "Which is the segment area?", "inputs": [ { "kind": "choice", "options": [ "$50$", "$\\approx 7.93$", "$\\approx 42.07$" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "Sector minus triangle.", "solution": "$50 - 50\\sin 1 \\approx 7.93$." }
+      }
+    }
+  ],
+  "formulas": [
+    [ "Radians", "$\\pi \\text{ rad} = 180^\\circ$", "4.1" ],
+    [ "Arc length", "$s = r\\theta$", "4.2" ],
+    [ "Sector area", "$A = \\tfrac12 r^2\\theta$", "4.3" ],
+    [ "Segment area", "$\\tfrac12 r^2(\\theta - \\sin\\theta)$", "4.3" ]
+  ]
+}

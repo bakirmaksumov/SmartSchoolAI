@@ -110,6 +110,8 @@ public class AMathCourseTests : IDisposable
     [InlineData("3 + sqrt(x + 9 + k)", "3+sqrt(x+9-k)", false)]
     [InlineData("y = (8 - x)/5", "(8-x)/5", true)]
     [InlineData("2x + y", "2x", false)]
+    [InlineData("r*theta + 2pi r + 2r", "rθ+2πr+2r", true)]
+    [InlineData("3/2 r^2 θ + π r^2", "3r^2θ/2+πr^2", true)]
     public void Expressions_AreTheSameFunction(string given, string key, bool same) => Assert.Equal(same, MathAnswer.SameExpression(given, key));
 
     // ── Exit tests: keys on the server ─────────────────────────────────────

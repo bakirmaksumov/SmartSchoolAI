@@ -76,7 +76,7 @@ test("the course page: two groups, four books, every chapter in the order of its
   await expect(student.locator('[data-book="ps1"] [data-chapter-card]')).toHaveCount(8);
   await expect(student.locator('[data-book="ps2"] [data-chapter-card]')).toHaveCount(6);
   await expect(student.locator('[data-chapter-card="pm23-further-algebra"] [data-syllabus]')).toHaveText("3.1");
-  await expect(student.locator('[data-chapter-card="pm1-circular-measure"] [data-status="planned"]')).toBeVisible();
+  await expect(student.locator('[data-chapter-card="pm1-trigonometry"] [data-status="planned"]')).toBeVisible();
   await expect(student.locator('[data-chapter-card="pm1-functions"] [data-start]')).toHaveText(/Start lesson/);
   await shot(student, "course-catalog");
 });
@@ -213,17 +213,18 @@ test("the teacher's preview: the drawing tool works, nothing is saved or handed 
 test("every ready chapter on the lesson engine: all its slides open, graphs drawn, no errors", async () => {
   test.setTimeout(240_000);
   const errors = watchErrors(student);
-  for (const path of ["/AMath/pm1/Functions", "/AMath/pm1/CoordinateGeometry"]) {
+  for (const path of ["/AMath/pm1/Functions", "/AMath/pm1/CoordinateGeometry", "/AMath/pm1/CircularMeasure"]) {
     await student.goto(path + "#s-1");
     const total = await student.evaluate(() => JSON.parse(document.getElementById("amath-config")!.textContent!).slides.length);
+    let graphs = 0;
     for (let n = 1; n <= total; n++) {
       await student.goto(`${path}#s-${n}`);
       await expect(student.locator("#position")).toHaveText(`Slide ${n} of ${total}`);
       await expect(student.locator("#case h1")).not.toBeEmpty();
       expect(await student.locator("#case").innerText(), `${path} slide ${n}`).not.toMatch(/\$|\\frac|\\sqrt|\\dfrac|undefined|NaN/);
+      graphs += await student.locator("#case .am-graph path.am-curve").count();
     }
-    const graphs = await student.evaluate(() => document.querySelectorAll(".am-graph path.am-curve").length);
-    expect(graphs).toBeGreaterThan(0);
+    expect(graphs, `${path}: curves drawn across its slides`).toBeGreaterThan(0);
   }
   expect(errors).toEqual([]);
 });

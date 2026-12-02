@@ -15,7 +15,7 @@
   function normalise(raw) {
     return String(raw ?? '').trim()
       .replace(/[−–—]/g, '-').replace(/[×·⋅]/g, '*').replace(/÷/g, '/').replace(/²/g, '^2').replace(/³/g, '^3').replace(/⁴/g, '^4')
-      .replace(/½/g, '(1/2)').replace(/π/g, 'pi').replace(/√/g, 'sqrt').replace(/∞/g, 'inf').replace(/\*\*/g, '^');
+      .replace(/½/g, '(1/2)').replace(/π/g, 'pi').replace(/√/g, 'sqrt').replace(/∞/g, 'inf').replace(/\*\*/g, '^').replace(/theta/g, 'θ');
   }
   function pow(b, e) {
     if (b < 0 && Math.abs(e - Math.round(e)) > 1e-12) {
@@ -48,7 +48,7 @@
       for (;;) {
         const c = peek();
         if (c === '*' || c === '/') { i++; const r = unary(), l = left; left = c === '*' ? v => l(v) * r(v) : v => l(v) / r(v); }
-        else if (/[A-Za-z0-9.(|]/.test(c)) { const r = power(), l = left; left = v => l(v) * r(v); }
+        else if (/[A-Za-zθ0-9.(|]/.test(c)) { const r = power(), l = left; left = v => l(v) * r(v); }
         else return left;
       }
     }
@@ -72,7 +72,7 @@
         i += m[0].length; const n = Number(m[0]); if (!Number.isFinite(n)) fail();
         return () => n;
       }
-      if (/[A-Za-z]/.test(c)) {
+      if (/[A-Za-zθ]/.test(c)) {
         for (const f of FUNC_NAMES) {
           if (s.startsWith(f, i) && (f === 'sqrt' || !/[A-Za-z]/.test(s[i + f.length] || ''))) {
             i += f.length;
