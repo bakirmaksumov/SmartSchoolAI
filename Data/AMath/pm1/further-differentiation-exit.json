@@ -31,7 +31,7 @@
     { "id": "q5", "number": 5, "stem": "The diagram shows the curve $y = 3x^2$ and the points $X(-1, 0)$ and $P(p, 0)$, where $p > 0$. The point $Q$ lies on the curve and $PQ$ is parallel to the $y$-axis.", "source": { "question": "5", "printed": 235, "pdf": 247 },
       "figure": { "xMin": -1.5, "xMax": 2.3, "yMin": -0.8, "yMax": 9, "yStep": 2, "alt": "The curve y = 3x², the point X(−1, 0), P on the positive x-axis and Q on the curve above P, forming triangle XPQ",
         "curves": [ { "fn": "3x^2", "from": -1.5, "to": 1.75 } ], "segments": [ [ -1, 0, 1.5, 6.75 ], [ 1.5, 0, 1.5, 6.75 ] ],
-        "points": [ { "x": -1, "y": 0, "label": "X(−1, 0)", "dx": -10, "dy": 16 }, { "x": 1.5, "y": 0, "label": "P(p, 0)", "dy": 16 }, { "x": 1.5, "y": 6.75, "label": "Q", "dx": 8 } ] },
+        "points": [ { "x": -1, "y": 0, "label": "X(−1, 0)", "dx": -24, "dy": 18 }, { "x": 1.5, "y": 0, "label": "P(p, 0)", "dy": 16 }, { "x": 1.5, "y": 6.75, "label": "Q", "dx": 8 } ] },
       "parts": [
         { "id": "q5i", "label": "(i)", "prompt": "Express the area, $A$, of triangle $XPQ$ in terms of $p$.", "marks": 2,
           "inputs": [ { "id": "e", "kind": "expression", "label": "A =" } ], "key": { "e": { "value": "1.5p^3+1.5p^2" } }, "source": { "item": "5(i)" },

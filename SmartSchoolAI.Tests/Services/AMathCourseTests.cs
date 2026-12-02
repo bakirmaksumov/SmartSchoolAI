@@ -114,6 +114,20 @@ public class AMathCourseTests : IDisposable
     [InlineData("3/2 r^2 θ + π r^2", "3r^2θ/2+πr^2", true)]
     public void Expressions_AreTheSameFunction(string given, string key, bool same) => Assert.Equal(same, MathAnswer.SameExpression(given, key));
 
+    [Theory]
+    [InlineData("x^4 - x^2 + c", true)]
+    [InlineData("x^4 - x^2 + C", true)]
+    [InlineData("x^4 - x^2", true)]
+    [InlineData("x^4 - x^2 + 7", true)]
+    [InlineData("y = x^4 - x^2 + c", true)]
+    [InlineData("x^4 - x^2 + x + c", false)]
+    [InlineData("4x^3 - 2x", false)]
+    public void Integrals_AreTheSameUpToAConstant(string given, bool same)
+    {
+        Assert.Equal(same, MathAnswer.SameExpression(given, "x^4-x^2", plusC: true));
+        Assert.False(MathAnswer.SameExpression("x^4 - x^2 + 7", "x^4-x^2"));   // without plusC a constant still matters
+    }
+
     // ── Exit tests: keys on the server ─────────────────────────────────────
 
     [Fact]

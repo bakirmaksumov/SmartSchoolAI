@@ -155,7 +155,7 @@
           [ "Where $S_n$ comes from", "$S_n - rS_n = a - ar^n$: almost every term cancels." ],
           [ "Which form", "Use $\\dfrac{a(r^n - 1)}{r - 1}$ when $r > 1$ to keep the numbers positive." ]
         ],
-        "figures": [ { "xMin": 0, "xMax": 6, "yMin": 0, "yMax": 50, "yStep": 10, "alt": "The terms 3, 6, 12, 24, 48 on an exponential curve",
+        "figures": [ { "xMin": 0, "xMax": 6, "yMin": 0, "yMax": 56, "yStep": 10, "alt": "The terms 3, 6, 12, 24, 48 on an exponential curve",
           "curves": [ { "fn": "3*2^(x-1)", "from": 0.5, "to": 5.1, "dashed": true } ],
           "points": [ { "x": 1, "y": 3, "label": "3" }, { "x": 2, "y": 6, "label": "6" }, { "x": 3, "y": 12, "label": "12" }, { "x": 4, "y": 24, "label": "24" }, { "x": 5, "y": 48, "label": "48", "dx": -24 } ],
           "caption": "A GP with $a = 3$, $r = 2$: each term doubles." } ]

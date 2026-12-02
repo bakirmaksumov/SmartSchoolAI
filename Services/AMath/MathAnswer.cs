@@ -260,13 +260,16 @@ public static class MathAnswer
     /// Two expressions are the same function: equal wherever both are defined at the sample points (at least four points,
     /// and the same points undefined), so a different domain — √(x + 2) against x + 2 — is a different answer.
     /// </summary>
-    public static bool SameExpression(string? given, string key)
+    /// <param name="plusC">An indefinite integral: a trailing "+ c" is ignored and any constant difference from the key is accepted.</param>
+    public static bool SameExpression(string? given, string key, bool plusC = false)
     {
-        var g = Parse(StripLeftSide(given)); var k = Parse(key);
+        var text = StripLeftSide(given);
+        if (plusC) text = System.Text.RegularExpressions.Regex.Replace(text ?? "", @"\s*[+\-]\s*[cCkK]\s*$", "");
+        var g = Parse(text); var k = Parse(key);
         if (g is null || k is null) return false;
         var vars = k.Variables.Union(g.Variables).ToList();
         if (g.Variables.Except(k.Variables).Any()) return false;                       // a letter the key does not have
-        var compared = 0;
+        var compared = 0; double? offset = null;
         for (var i = 0; i < Samples.Length; i++)
         {
             var values = vars.Select((v, j) => (v, Samples[(i + 3 * j) % Samples.Length])).ToDictionary(t => t.v, t => t.Item2);
@@ -274,7 +277,9 @@ public static class MathAnswer
             var aOk = double.IsFinite(a); var bOk = double.IsFinite(b);
             if (aOk != bOk) return false;
             if (!aOk) continue;
-            if (Math.Abs(a - b) > 1e-7 * Math.Max(1, Math.Max(Math.Abs(a), Math.Abs(b)))) return false;
+            if (plusC) offset ??= a - b;
+            var d = plusC ? a - b - offset!.Value : a - b;
+            if (Math.Abs(d) > 1e-7 * Math.Max(1, Math.Max(Math.Abs(a), Math.Abs(b)))) return false;
             compared++;
         }
         return compared >= 4;

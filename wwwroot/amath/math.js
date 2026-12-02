@@ -124,18 +124,23 @@
     return true;
   }
   const SAMPLES = [0.37, 1.21, 2.53, -0.71, 3.17, 0.83, -1.9, 4.6, 0.11, 6.3];
-  function sameExpression(given, key) {
-    const g = parse(stripLeft(given)), k = parse(key);
+  /** plusC: an indefinite integral — a trailing "+ c" is ignored and any constant difference from the key is accepted. */
+  function sameExpression(given, key, plusC = false) {
+    let text = stripLeft(given);
+    if (plusC) text = String(text ?? '').replace(/\s*[+-]\s*[cCkK]\s*$/, '');
+    const g = parse(text), k = parse(key);
     if (!g || !k) return false;
     for (const v of g.vars) if (!k.vars.has(v)) return false;
     const vars = [...new Set([...k.vars, ...g.vars])];
-    let compared = 0;
+    let compared = 0, offset = null;
     for (let i = 0; i < SAMPLES.length; i++) {
       const values = {}; vars.forEach((v, j) => { values[v] = SAMPLES[(i + 3 * j) % SAMPLES.length]; });
       const a = g.at(values), b = k.at(values), aOk = Number.isFinite(a), bOk = Number.isFinite(b);
       if (aOk !== bOk) return false;
       if (!aOk) continue;
-      if (Math.abs(a - b) > 1e-7 * Math.max(1, Math.abs(a), Math.abs(b))) return false;
+      if (plusC && offset === null) offset = a - b;
+      const d = plusC ? a - b - offset : a - b;
+      if (Math.abs(d) > 1e-7 * Math.max(1, Math.abs(a), Math.abs(b))) return false;
       compared++;
     }
     return compared >= 4;
@@ -144,7 +149,7 @@
   function check(kind, given, key) {
     if (kind === 'choice') return Number(given) === key.value;
     if (kind === 'numbers') return sameSet(numbers(given), key.values.map(number), key);
-    if (kind === 'expression') return (key.values || [key.value]).some(k => sameExpression(given, k));
+    if (kind === 'expression') return (key.values || [key.value]).some(k => sameExpression(given, k, !!key.plusC));
     const g = number(given);
     return g !== null && (key.values || [key.value]).some(k => { const v = number(k); return v !== null && sameNumber(g, v, key); });
   }

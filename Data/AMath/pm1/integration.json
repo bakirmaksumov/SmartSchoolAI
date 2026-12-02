@@ -1,0 +1,346 @@
+{
+  "key": "pm1-integration",
+  "title": "Integration",
+  "summary": "Integration as the reverse of differentiation, the constant of integration, definite integrals, areas, improper integrals and volumes of revolution.",
+  "overview": {
+    "lead": "Integration undoes differentiation: from a gradient function it recovers the curve, up to a constant. The same operation, between limits, measures the area under a curve — and, by spinning that area about an axis, the volume of a solid.",
+    "goals": [
+      "integrate $x^n$ and $(ax + b)^n$ for any rational $n \\ne -1$, with sums and multiples",
+      "find the constant of integration from a point on the curve",
+      "evaluate definite integrals, including improper ones",
+      "find areas under a curve, between a curve and a line, and between two curves",
+      "find volumes of revolution about the $x$- and $y$-axes"
+    ],
+    "figures": [
+      { "xMin": -0.5, "xMax": 3.8, "yMin": -1, "yMax": 10, "yStep": 2, "alt": "The area under y = x² between x = 1 and x = 3",
+        "curves": [ { "fn": "x^2", "from": 0, "to": 3.25, "accent": true, "label": { "x": 2.4, "y": 8.6, "text": "y = x²" } } ],
+        "segments": [ [ 1, 0, 1, 1 ], [ 3, 0, 3, 9 ] ],
+        "labels": [ { "x": 2.15, "y": 2, "text": "A = 26/3", "anchor": "middle" } ],
+        "caption": "$\\displaystyle\\int_1^3 x^2\\,dx = \\left[\\tfrac{x^3}{3}\\right]_1^3 = \\tfrac{26}{3}$" }
+    ]
+  },
+  "vocab": [
+    [ "Indefinite integral", "$\\displaystyle\\int f(x)\\,dx$", "The family of functions whose derivative is $f(x)$." ],
+    [ "Constant of integration", "$+\\,c$", "Differentiating removes constants, so integrating must allow any constant back." ],
+    [ "Definite integral", "$\\displaystyle\\int_a^b f(x)\\,dx = F(b) - F(a)$", "A number: the signed area between the curve and the $x$-axis from $a$ to $b$." ],
+    [ "Limits", "$a$ and $b$", "The ends of the interval of integration." ],
+    [ "Improper integral", "$\\displaystyle\\int_1^\\infty \\frac{1}{x^2}\\,dx$", "An integral with an infinite limit, or whose integrand is undefined at a limit." ],
+    [ "Volume of revolution", "$\\pi\\displaystyle\\int y^2\\,dx$", "The volume swept out when a region turns $360^\\circ$ about an axis." ]
+  ],
+  "warmupBrief": "Differentiation and indices — integration runs them backwards.",
+  "warmup": [
+    { "prompt": "Differentiate $\\dfrac{x^4}{4}$.", "inputs": [ { "label": "=", "kind": "expression" } ], "answers": [ { "value": "x^3" } ],
+      "hint": "Power rule.", "solution": "$x^3$." },
+    { "prompt": "Write $\\dfrac{2}{\\sqrt x}$ as a multiple of a power of $x$.", "inputs": [ { "label": "=", "kind": "expression" } ], "answers": [ { "value": "2x^(-1/2)" } ],
+      "hint": "$\\sqrt x = x^{1/2}$.", "solution": "$2x^{-1/2}$." },
+    { "prompt": "Solve $x^2 = 2x$.", "inputs": [ { "label": "x =", "kind": "numbers" } ], "answers": [ { "values": [ "0", "2" ] } ],
+      "hint": "Factorise; don’t divide by $x$.", "solution": "$x(x - 2) = 0$: $x = 0$ or $2$." }
+  ],
+  "sections": [
+    {
+      "id": "9.1", "title": "Integration as the reverse of differentiation",
+      "theory": {
+        "lead": "Differentiating multiplies by the power and lowers it by one; integrating raises the power by one and divides by the new power.",
+        "rule": "$\\displaystyle\\int x^n\\,dx = \\frac{x^{n+1}}{n + 1} + c, \\qquad n \\ne -1$",
+        "ideas": [
+          [ "Check by differentiating", "$\\dfrac{d}{dx}\\left(\\dfrac{x^{n+1}}{n + 1}\\right) = x^n$." ],
+          [ "Term by term", "$\\displaystyle\\int (f + g)\\,dx = \\int f\\,dx + \\int g\\,dx$; constant multiples come outside." ],
+          [ "Index form first", "$\\dfrac{4}{x^3} = 4x^{-3}$ and $\\sqrt x = x^{1/2}$ before integrating." ],
+          [ "Why $n \\ne -1$", "$\\dfrac{x^0}{0}$ is meaningless; $\\int x^{-1}\\,dx$ is met in Pure Mathematics 2 & 3." ]
+        ]
+      },
+      "worked": {
+        "title": "A mixed integral",
+        "problem": "Find $\\displaystyle\\int \\left(6x^2 - \\frac{4}{x^3} + 3\\sqrt x\\right) dx$.",
+        "steps": [
+          [ "$\\displaystyle\\int (6x^2 - 4x^{-3} + 3x^{1/2})\\,dx$", "Index form." ],
+          [ "$\\dfrac{6x^3}{3} - \\dfrac{4x^{-2}}{-2} + \\dfrac{3x^{3/2}}{3/2} + c$", "Raise each power, divide by the new one." ],
+          [ "$2x^3 + \\dfrac{2}{x^2} + 2x^{3/2} + c$", "Tidy." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Find $\\displaystyle\\int (4x^3 - 2x)\\,dx$.", "inputs": [ { "label": "=", "kind": "expression" } ], "answers": [ { "value": "x^4-x^2", "plusC": true } ],
+          "hint": "Raise each power by one.", "solution": "$x^4 - x^2 + c$." },
+        { "prompt": "Find $\\displaystyle\\int \\frac{6}{x^4}\\,dx$.", "inputs": [ { "label": "=", "kind": "expression" } ], "answers": [ { "value": "-2/x^3", "plusC": true } ],
+          "hint": "$6x^{-4}$ becomes $\\dfrac{6x^{-3}}{-3}$.", "solution": "$-\\dfrac{2}{x^3} + c$." }
+      ],
+      "mistake": {
+        "title": "Dividing by the old power",
+        "work": "$\\displaystyle\\int x^3\\,dx = \\frac{x^4}{3} + c$.",
+        "fix": "Divide by the new power: $\\dfrac{x^4}{4} + c$. Differentiating $\\dfrac{x^4}{3}$ gives $\\dfrac43 x^3$, not $x^3$.",
+        "question": { "prompt": "What is $\\displaystyle\\int x^3\\,dx$?", "inputs": [ { "kind": "choice", "options": [ "$\\dfrac{x^4}{3} + c$", "$\\dfrac{x^4}{4} + c$", "$3x^2 + c$" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "New power $4$.", "solution": "$\\dfrac{x^4}{4} + c$." }
+      }
+    },
+    {
+      "id": "9.2", "title": "Finding the constant of integration",
+      "theory": {
+        "lead": "$\\displaystyle\\int f'(x)\\,dx$ is a whole family of parallel curves. A single point on the curve picks out one of them.",
+        "rule": "$y = \\displaystyle\\int \\frac{dy}{dx}\\,dx, \\quad \\text{then substitute } (x_1, y_1) \\text{ to find } c$",
+        "ideas": [
+          [ "A family of curves", "$y = x^2 + c$ is every parabola $y = x^2$ shifted up or down." ],
+          [ "Substitute both coordinates", "Put the known $x$ and $y$ into $y = F(x) + c$ and solve for $c$." ],
+          [ "Function notation", "Given $f'(x)$ and $f(2) = 3$: the point is $(2, 3)$." ],
+          [ "Write the answer in full", "The equation of the curve includes the value of $c$." ]
+        ],
+        "figures": [ { "xMin": -2.5, "xMax": 2.5, "yMin": -3, "yMax": 5, "alt": "The curves y = x² + c for c = −2, 0 and 2, with one passing through (1, 3)",
+          "curves": [ { "fn": "x^2-2", "from": -2.3, "to": 2.3, "dashed": true }, { "fn": "x^2", "from": -2.3, "to": 2.3, "dashed": true }, { "fn": "x^2+2", "from": -1.8, "to": 1.8, "accent": true } ],
+          "points": [ { "x": 1, "y": 3, "label": "(1, 3)" } ],
+          "caption": "Only $y = x^2 + 2$ passes through $(1, 3)$." } ]
+      },
+      "worked": {
+        "title": "The equation of a curve",
+        "problem": "$\\dfrac{dy}{dx} = 6x^2 - 2x$ and the curve passes through $(1, 5)$. Find its equation.",
+        "steps": [
+          [ "$y = 2x^3 - x^2 + c$", "Integrate." ],
+          [ "$5 = 2 - 1 + c \\Rightarrow c = 4$", "Substitute $(1, 5)$." ],
+          [ "$y = 2x^3 - x^2 + 4$", "The curve." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "$\\dfrac{dy}{dx} = 4x - 3$ and the curve passes through $(2, 1)$. Find $y$.", "inputs": [ { "label": "y =", "kind": "expression" } ], "answers": [ { "value": "2x^2-3x-1" } ],
+          "hint": "$1 = 8 - 6 + c$.", "solution": "$c = -1$: $y = 2x^2 - 3x - 1$." },
+        { "prompt": "$f'(x) = \\dfrac{3}{\\sqrt x}$ and $f(4) = 10$. Find $f(x)$.", "inputs": [ { "label": "f(x) =", "kind": "expression" } ], "answers": [ { "value": "6sqrt(x)-2" } ],
+          "hint": "$\\int 3x^{-1/2}\\,dx = 6x^{1/2}$.", "solution": "$12 + c = 10$: $f(x) = 6\\sqrt x - 2$." }
+      ]
+    },
+    {
+      "id": "9.3", "title": "Integration of expressions of the form (ax + b)ⁿ",
+      "theory": {
+        "lead": "Reverse the chain rule: raise the power of the bracket, divide by the new power, and divide by the coefficient of $x$ inside.",
+        "rule": "$\\displaystyle\\int (ax + b)^n\\,dx = \\frac{(ax + b)^{n+1}}{a(n + 1)} + c, \\qquad n \\ne -1$",
+        "ideas": [
+          [ "Where the $a$ comes from", "Differentiating $(ax + b)^{n+1}$ produces an extra factor $a$, so integrating divides by it." ],
+          [ "Only for a linear inside", "$\\int (x^2 + 1)^2\\,dx$ must be expanded first; the rule needs $ax + b$." ],
+          [ "Negative $a$", "$\\int (5 - 2x)^3\\,dx = \\dfrac{(5 - 2x)^4}{-8} + c$." ],
+          [ "Roots and fractions", "$\\dfrac{1}{(3x - 2)^2} = (3x - 2)^{-2}$." ]
+        ]
+      },
+      "worked": {
+        "title": "Two bracket integrals",
+        "problem": "Find (a) $\\displaystyle\\int (2x + 1)^4\\,dx$ and (b) $\\displaystyle\\int \\frac{1}{(3x - 2)^2}\\,dx$.",
+        "steps": [
+          [ "(a) $\\dfrac{(2x + 1)^5}{2 \\times 5} + c = \\dfrac{(2x + 1)^5}{10} + c$", "$a = 2$, new power $5$." ],
+          [ "(b) $\\dfrac{(3x - 2)^{-1}}{3 \\times (-1)} + c = -\\dfrac{1}{3(3x - 2)} + c$", "$a = 3$, new power $-1$." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Find $\\displaystyle\\int (4x - 1)^3\\,dx$.", "inputs": [ { "label": "=", "kind": "expression" } ], "answers": [ { "value": "(4x-1)^4/16", "plusC": true } ],
+          "hint": "Divide by $4 \\times 4$.", "solution": "$\\dfrac{(4x - 1)^4}{16} + c$." },
+        { "prompt": "Find $\\displaystyle\\int \\sqrt{2x + 5}\\,dx$.", "inputs": [ { "label": "=", "kind": "expression" } ], "answers": [ { "value": "(2x+5)^(3/2)/3", "plusC": true } ],
+          "hint": "$(2x + 5)^{1/2}$; divide by $2 \\times \\tfrac32$.", "solution": "$\\tfrac13(2x + 5)^{3/2} + c$." }
+      ],
+      "mistake": {
+        "title": "Forgetting to divide by $a$",
+        "work": "$\\displaystyle\\int (5 - 2x)^3\\,dx = \\frac{(5 - 2x)^4}{4} + c$.",
+        "fix": "Differentiate to check: that gives $-2(5 - 2x)^3$. Divide by $-2$ as well: $-\\dfrac{(5 - 2x)^4}{8} + c$.",
+        "question": { "prompt": "What is $\\displaystyle\\int (5 - 2x)^3\\,dx$?", "inputs": [ { "kind": "choice", "options": [ "$\\dfrac{(5 - 2x)^4}{4} + c$", "$-\\dfrac{(5 - 2x)^4}{8} + c$", "$-6(5 - 2x)^2 + c$" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "$a = -2$.", "solution": "$\\dfrac{(5 - 2x)^4}{-2 \\times 4}$." }
+      }
+    },
+    {
+      "id": "9.4", "title": "Further indefinite integration",
+      "theory": {
+        "lead": "There is no product or quotient rule for integration at this level: expand brackets and split fractions until every term is a power of $x$.",
+        "rule": "$\\displaystyle\\int \\frac{3x^2 + 1}{x^2}\\,dx = \\int (3 + x^{-2})\\,dx = 3x - \\frac{1}{x} + c$",
+        "ideas": [
+          [ "Expand products", "$(x + 1)(x - 3) = x^2 - 2x - 3$ before integrating." ],
+          [ "Split fractions", "Divide each term of the numerator by the single-term denominator." ],
+          [ "Roots in the denominator", "$\\dfrac{x - 4}{\\sqrt x} = x^{1/2} - 4x^{-1/2}$." ],
+          [ "Never integrate top and bottom separately", "$\\int \\dfrac{f}{g}\\,dx \\ne \\dfrac{\\int f\\,dx}{\\int g\\,dx}$." ]
+        ]
+      },
+      "worked": {
+        "title": "Expanding first",
+        "problem": "Find $\\displaystyle\\int (x + 1)(x - 3)\\,dx$.",
+        "steps": [
+          [ "$\\displaystyle\\int (x^2 - 2x - 3)\\,dx$", "Expand." ],
+          [ "$\\dfrac{x^3}{3} - x^2 - 3x + c$", "Term by term." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Find $\\displaystyle\\int (2x + 1)^2\\,dx$ by expanding.", "inputs": [ { "label": "=", "kind": "expression" } ], "answers": [ { "value": "4x^3/3+2x^2+x", "plusC": true } ],
+          "hint": "$4x^2 + 4x + 1$.", "solution": "$\\tfrac43 x^3 + 2x^2 + x + c$." },
+        { "prompt": "Find $\\displaystyle\\int \\frac{x - 4}{\\sqrt x}\\,dx$.", "inputs": [ { "label": "=", "kind": "expression" } ], "answers": [ { "value": "(2/3)x^(3/2)-8x^(1/2)", "plusC": true } ],
+          "hint": "$x^{1/2} - 4x^{-1/2}$.", "solution": "$\\tfrac23 x^{3/2} - 8\\sqrt x + c$." }
+      ]
+    },
+    {
+      "id": "9.5", "title": "Definite integration",
+      "theory": {
+        "lead": "A definite integral has limits. Integrate, then subtract the value at the lower limit from the value at the upper; the constant $c$ cancels.",
+        "rule": "$\\displaystyle\\int_a^b f(x)\\,dx = \\Big[F(x)\\Big]_a^b = F(b) - F(a)$",
+        "ideas": [
+          [ "Square brackets", "Write the integral in $[\\;]$ with the limits, then substitute." ],
+          [ "Upper minus lower", "Always $F(\\text{top}) - F(\\text{bottom})$, with brackets round each." ],
+          [ "Swapping limits", "$\\int_b^a = -\\int_a^b$." ],
+          [ "A number, not a function", "The answer has no $x$ and no $c$." ]
+        ]
+      },
+      "worked": {
+        "title": "Evaluating between limits",
+        "problem": "Evaluate $\\displaystyle\\int_1^3 (3x^2 - 2x)\\,dx$.",
+        "steps": [
+          [ "$\\Big[x^3 - x^2\\Big]_1^3$", "Integrate." ],
+          [ "$(27 - 9) - (1 - 1) = 18$", "Upper minus lower." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Evaluate $\\displaystyle\\int_0^2 (x^3 + 1)\\,dx$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "6" } ],
+          "hint": "$\\left[\\tfrac{x^4}{4} + x\\right]_0^2$.", "solution": "$4 + 2 = 6$." },
+        { "prompt": "Evaluate $\\displaystyle\\int_1^4 \\frac{1}{\\sqrt x}\\,dx$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "2" } ],
+          "hint": "$\\big[2\\sqrt x\\big]_1^4$.", "solution": "$4 - 2 = 2$." },
+        { "prompt": "Evaluate $\\displaystyle\\int_0^1 (2x + 1)^3\\,dx$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "10" } ],
+          "hint": "$\\left[\\tfrac{(2x + 1)^4}{8}\\right]_0^1$.", "solution": "$\\tfrac{81 - 1}{8} = 10$." }
+      ]
+    },
+    {
+      "id": "9.6", "title": "Area under a curve",
+      "theory": {
+        "lead": "The definite integral of $y$ is the area between the curve and the $x$-axis — counted negative where the curve is below the axis.",
+        "rule": "$A = \\displaystyle\\int_a^b y\\,dx \\qquad \\text{or, against the } y\\text{-axis,} \\qquad A = \\int_c^d x\\,dy$",
+        "ideas": [
+          [ "Find the limits", "Often where the curve crosses the $x$-axis: solve $y = 0$." ],
+          [ "Below the axis", "The integral is negative; the area is its absolute value." ],
+          [ "Crossing the axis", "Split the integral at each root and add the separate areas." ],
+          [ "Area with the $y$-axis", "Write $x$ in terms of $y$ and integrate between $y$-limits." ]
+        ],
+        "figures": [ { "xMin": -0.5, "xMax": 4.5, "yMin": -1, "yMax": 5, "alt": "The arch y = 4x − x² above the x-axis between x = 0 and x = 4",
+          "curves": [ { "fn": "4x-x^2", "from": -0.2, "to": 4.2, "accent": true } ],
+          "labels": [ { "x": 2, "y": 1.6, "text": "A = 32/3", "anchor": "middle" } ],
+          "caption": "$\\displaystyle\\int_0^4 (4x - x^2)\\,dx = \\tfrac{32}{3}$" } ]
+      },
+      "worked": {
+        "title": "An area under an arch",
+        "problem": "Find the area enclosed by $y = 4x - x^2$ and the $x$-axis.",
+        "steps": [
+          [ "$x(4 - x) = 0$: $x = 0$, $x = 4$", "The limits." ],
+          [ "$\\left[2x^2 - \\dfrac{x^3}{3}\\right]_0^4 = 32 - \\dfrac{64}{3}$", "Integrate." ],
+          [ "$= \\dfrac{32}{3}$", "Positive: the arch is above the axis." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Find the area bounded by $y = x^2 + 1$, the $x$-axis, $x = 0$ and $x = 3$.", "inputs": [ { "label": "A =", "kind": "number" } ], "answers": [ { "value": "12" } ],
+          "hint": "$\\left[\\tfrac{x^3}{3} + x\\right]_0^3$.", "solution": "$9 + 3 = 12$." },
+        { "prompt": "Find the area enclosed by $y = x^2 - 4$ and the $x$-axis.", "inputs": [ { "label": "A =", "kind": "number" } ], "answers": [ { "value": "32/3" } ],
+          "hint": "From $-2$ to $2$; the integral comes out negative.", "solution": "$\\left[\\tfrac{x^3}{3} - 4x\\right]_{-2}^{2} = -\\tfrac{32}{3}$, so the area is $\\tfrac{32}{3}$." }
+      ],
+      "mistake": {
+        "title": "Integrating straight across a root",
+        "work": "Area between $y = x^2 - 2x$, the $x$-axis, $x = 0$ and $x = 3$: $\\left[\\tfrac{x^3}{3} - x^2\\right]_0^3 = 0$.",
+        "fix": "The curve is below the axis from $0$ to $2$ and above from $2$ to $3$; the parts cancel. Split: $\\tfrac43 + \\tfrac43 = \\tfrac83$.",
+        "question": { "prompt": "What is the area?", "inputs": [ { "kind": "choice", "options": [ "$0$", "$\\tfrac43$", "$\\tfrac83$" ] } ], "answers": [ { "value": 2 } ],
+          "hint": "Split at $x = 2$.", "solution": "$\\left|-\\tfrac43\\right| + \\tfrac43 = \\tfrac83$." }
+      }
+    },
+    {
+      "id": "9.7", "title": "Area bounded by a curve and a line or by two curves",
+      "theory": {
+        "lead": "The area between two graphs is the area under the upper one minus the area under the lower one — so integrate their difference.",
+        "rule": "$A = \\displaystyle\\int_a^b (y_{\\text{upper}} - y_{\\text{lower}})\\,dx$",
+        "ideas": [
+          [ "Limits", "Solve the two equations simultaneously to find where they meet." ],
+          [ "Which is on top", "Test a value between the limits, or look at a sketch." ],
+          [ "Below the axis too", "Upper minus lower works wherever the region is; no splitting needed if the graphs don’t cross between the limits." ],
+          [ "Shapes", "Sometimes a triangle or trapezium can be found by geometry and added or subtracted." ]
+        ],
+        "figures": [ { "xMin": -2, "xMax": 3, "yMin": -0.5, "yMax": 5, "alt": "The parabola y = x² and the line y = x + 2 meeting at (−1, 1) and (2, 4)",
+          "curves": [ { "fn": "x^2", "from": -1.8, "to": 2.2 }, { "fn": "x+2", "from": -1.8, "to": 2.6, "accent": true, "label": { "x": 2.4, "y": 4.7, "text": "y = x + 2" } } ],
+          "points": [ { "x": -1, "y": 1, "label": "(−1, 1)", "dx": -48 }, { "x": 2, "y": 4, "label": "(2, 4)", "dx": 8, "dy": 14 } ],
+          "labels": [ { "x": 0.5, "y": 1.6, "text": "A = 9/2", "anchor": "middle" } ] } ]
+      },
+      "worked": {
+        "title": "A line and a parabola",
+        "problem": "Find the area enclosed by $y = x^2$ and $y = x + 2$.",
+        "steps": [
+          [ "$x^2 = x + 2 \\Rightarrow (x - 2)(x + 1) = 0$", "Limits $-1$ and $2$." ],
+          [ "$\\displaystyle\\int_{-1}^{2} (x + 2 - x^2)\\,dx$", "The line is on top." ],
+          [ "$\\left[\\tfrac{x^2}{2} + 2x - \\tfrac{x^3}{3}\\right]_{-1}^{2} = \\tfrac{10}{3} - \\left(-\\tfrac76\\right) = \\tfrac92$", "Evaluate." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Find the area enclosed by $y = 4 - x^2$ and the line $y = 3$.", "inputs": [ { "label": "A =", "kind": "number" } ], "answers": [ { "value": "4/3" } ],
+          "hint": "$\\int_{-1}^{1} (1 - x^2)\\,dx$.", "solution": "$\\left[x - \\tfrac{x^3}{3}\\right]_{-1}^{1} = \\tfrac43$." },
+        { "prompt": "Find the area enclosed by $y = x^2$ and $y = 4x$.", "inputs": [ { "label": "A =", "kind": "number" } ], "answers": [ { "value": "32/3" } ],
+          "hint": "They meet at $x = 0$ and $x = 4$.", "solution": "$\\int_0^4 (4x - x^2)\\,dx = 32 - \\tfrac{64}{3} = \\tfrac{32}{3}$." }
+      ]
+    },
+    {
+      "id": "9.8", "title": "Improper integrals",
+      "theory": {
+        "lead": "An integral is improper if a limit is infinite, or if the function has no value at a limit. It has a value when the integral to a moving limit tends to a finite number.",
+        "rule": "$\\displaystyle\\int_a^\\infty f(x)\\,dx = \\lim_{b \\to \\infty} \\int_a^b f(x)\\,dx$",
+        "ideas": [
+          [ "Infinite limit", "Integrate to $b$, then let $b \\to \\infty$: $\\dfrac{1}{b} \\to 0$." ],
+          [ "Undefined at a limit", "$\\int_0^4 \\dfrac{1}{\\sqrt x}\\,dx$: integrate from $a$, then let $a \\to 0$." ],
+          [ "Convergent or not", "$\\int_1^\\infty \\dfrac{1}{x^2}\\,dx = 1$, but $\\int_1^\\infty \\dfrac{1}{\\sqrt x}\\,dx$ grows without limit." ],
+          [ "An infinite region, a finite area", "A region can stretch forever and still have a finite area." ]
+        ],
+        "figures": [ { "xMin": 0, "xMax": 6, "yMin": 0, "yMax": 2.2, "yStep": 0.5, "alt": "y = 1/x² from x = 1 onwards: the region under it has area 1",
+          "curves": [ { "fn": "1/x^2", "from": 0.7, "to": 6, "accent": true } ], "segments": [ [ 1, 0, 1, 1 ] ],
+          "labels": [ { "x": 2.2, "y": 0.5, "text": "area = 1", "anchor": "middle" } ] } ]
+      },
+      "worked": {
+        "title": "Two improper integrals",
+        "problem": "Evaluate (a) $\\displaystyle\\int_1^\\infty \\frac{2}{x^3}\\,dx$ and (b) $\\displaystyle\\int_0^4 \\frac{1}{\\sqrt x}\\,dx$.",
+        "steps": [
+          [ "(a) $\\left[-\\dfrac{1}{x^2}\\right]_1^b = 1 - \\dfrac{1}{b^2} \\to 1$", "As $b \\to \\infty$." ],
+          [ "(b) $\\big[2\\sqrt x\\big]_a^4 = 4 - 2\\sqrt a \\to 4$", "As $a \\to 0$." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Evaluate $\\displaystyle\\int_2^\\infty \\frac{8}{x^3}\\,dx$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "1" } ],
+          "hint": "$\\left[-\\tfrac{4}{x^2}\\right]_2^\\infty$.", "solution": "$0 - (-1) = 1$." },
+        { "prompt": "Evaluate $\\displaystyle\\int_0^9 \\frac{1}{\\sqrt x}\\,dx$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "6" } ],
+          "hint": "$\\big[2\\sqrt x\\big]_0^9$.", "solution": "$6 - 0 = 6$." },
+        { "prompt": "Which integral has a finite value?", "inputs": [ { "kind": "choice", "options": [ "$\\displaystyle\\int_1^\\infty \\frac{1}{\\sqrt x}\\,dx$", "$\\displaystyle\\int_1^\\infty \\frac{1}{x^3}\\,dx$", "$\\displaystyle\\int_1^\\infty x\\,dx$" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "The power must make $F(b) \\to$ a number.", "solution": "$\\left[-\\tfrac{1}{2x^2}\\right]_1^\\infty = \\tfrac12$." }
+      ]
+    },
+    {
+      "id": "9.9", "title": "Volumes of revolution",
+      "theory": {
+        "lead": "Turning a region about an axis makes a solid. Slice it into thin discs of radius $y$ and thickness $\\delta x$: each has volume $\\pi y^2\\,\\delta x$.",
+        "rule": "$V = \\pi\\displaystyle\\int_a^b y^2\\,dx \\;(x\\text{-axis}), \\qquad V = \\pi\\int_c^d x^2\\,dy \\;(y\\text{-axis})$",
+        "ideas": [
+          [ "Square first", "Square $y$ (or $x$) before integrating — the disc’s area is $\\pi r^2$." ],
+          [ "About the $y$-axis", "Rewrite $x$ in terms of $y$ and use $y$-limits." ],
+          [ "Between two curves", "Outer minus inner: $\\pi\\int (y_1^2 - y_2^2)\\,dx$ — not $\\pi\\int (y_1 - y_2)^2\\,dx$." ],
+          [ "Exact answers", "Leave $\\pi$ in the answer unless told otherwise." ]
+        ]
+      },
+      "worked": {
+        "title": "A solid from $y = \\sqrt x$",
+        "problem": "The region under $y = \\sqrt x$ from $x = 0$ to $x = 4$ is rotated through $360^\\circ$ about the $x$-axis. Find the volume.",
+        "steps": [
+          [ "$V = \\pi\\displaystyle\\int_0^4 (\\sqrt x)^2\\,dx = \\pi\\int_0^4 x\\,dx$", "Square $y$." ],
+          [ "$= \\pi\\left[\\tfrac{x^2}{2}\\right]_0^4 = 8\\pi$", "Exact." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "The region under $y = x^2$ from $x = 0$ to $x = 1$ is rotated about the $x$-axis. Find the volume in terms of $\\pi$.", "inputs": [ { "label": "V =", "kind": "number" } ], "answers": [ { "value": "pi/5" } ],
+          "hint": "$\\pi\\int_0^1 x^4\\,dx$.", "solution": "$\\tfrac{\\pi}{5}$." },
+        { "prompt": "The region under $y = 2x$ from $x = 0$ to $x = 3$ is rotated about the $x$-axis. Find the volume in terms of $\\pi$.", "inputs": [ { "label": "V =", "kind": "number" } ], "answers": [ { "value": "36pi" } ],
+          "hint": "$\\pi\\int_0^3 4x^2\\,dx$.", "solution": "$\\pi\\big[\\tfrac43 x^3\\big]_0^3 = 36\\pi$ — a cone." },
+        { "prompt": "The region between $x = y^2$, the $y$-axis, $y = 0$ and $y = 2$ is rotated about the $y$-axis. Find the volume in terms of $\\pi$.", "inputs": [ { "label": "V =", "kind": "number" } ], "answers": [ { "value": "32pi/5" } ],
+          "hint": "$\\pi\\int_0^2 y^4\\,dy$.", "solution": "$\\tfrac{32\\pi}{5}$." }
+      ],
+      "mistake": {
+        "title": "Not squaring",
+        "work": "Rotating $y = \\sqrt x$, $0 \\le x \\le 4$: $V = \\pi\\displaystyle\\int_0^4 \\sqrt x\\,dx = \\tfrac{16\\pi}{3}$.",
+        "fix": "Each disc has area $\\pi y^2$: $V = \\pi\\int_0^4 x\\,dx = 8\\pi$.",
+        "question": { "prompt": "Which is the volume formula about the $x$-axis?", "inputs": [ { "kind": "choice", "options": [ "$\\pi\\int y\\,dx$", "$\\pi\\int y^2\\,dx$", "$2\\pi\\int y\\,dx$" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "Area of a disc.", "solution": "$\\pi\\int y^2\\,dx$." }
+      }
+    }
+  ],
+  "formulas": [
+    [ "Power rule", "$\\int x^n\\,dx = \\dfrac{x^{n+1}}{n + 1} + c,\\ n \\ne -1$", "9.1" ],
+    [ "Linear bracket", "$\\int (ax + b)^n\\,dx = \\dfrac{(ax + b)^{n+1}}{a(n + 1)} + c$", "9.3" ],
+    [ "Definite integral", "$\\int_a^b f(x)\\,dx = F(b) - F(a)$", "9.5" ],
+    [ "Area", "$\\int_a^b y\\,dx$, $\\int_c^d x\\,dy$", "9.6" ],
+    [ "Area between graphs", "$\\int_a^b (y_{\\text{upper}} - y_{\\text{lower}})\\,dx$", "9.7" ],
+    [ "Volume about $x$-axis", "$\\pi\\int_a^b y^2\\,dx$", "9.9" ],
+    [ "Volume about $y$-axis", "$\\pi\\int_c^d x^2\\,dy$", "9.9" ]
+  ]
+}

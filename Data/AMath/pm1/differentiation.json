@@ -13,7 +13,7 @@
     "figures": [
       { "xMin": -2, "xMax": 3, "yMin": -1.5, "yMax": 4.5, "alt": "The curve y = x² with its tangent and normal at (1, 1)",
         "curves": [ { "fn": "x^2", "from": -2, "to": 2.1, "label": { "x": -1.7, "y": 3.6, "text": "y = x²" } },
-          { "fn": "2x-1", "from": -0.2, "to": 2.5, "accent": true, "label": { "x": 2.3, "y": 2.6, "text": "tangent, gradient 2" } },
+          { "fn": "2x-1", "from": -0.2, "to": 2.5, "accent": true, "label": { "x": 2.25, "y": 2.4, "text": "tangent" } },
           { "fn": "1.5-x/2", "from": -2, "to": 3, "dashed": true, "label": { "x": -1.6, "y": 2.8, "text": "normal" } } ],
         "points": [ { "x": 1, "y": 1, "label": "(1, 1)", "dx": 8, "dy": 14 } ],
         "caption": "At $(1, 1)$ the tangent has gradient $2$ and the normal $-\\tfrac12$." }

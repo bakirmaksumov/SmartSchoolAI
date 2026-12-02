@@ -127,7 +127,8 @@ public sealed class ExitTest
             {
                 var text = Text(given);
                 var accepted = key["values"] is JsonArray alts ? alts.Select(a => (string)a!).ToList() : new List<string> { (string)key["value"]! };
-                return accepted.Any(a => MathAnswer.SameExpression(text, a));
+                var plusC = (bool?)key["plusC"] ?? false;
+                return accepted.Any(a => MathAnswer.SameExpression(text, a, plusC));
             }
             case "choice":
                 return given is JsonValue v && v.TryGetValue<int>(out var pick) && pick == (int)key["value"]!;
