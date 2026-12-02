@@ -1,0 +1,114 @@
+{
+  "key": "ps2-continuous-random-variables",
+  "title": "Continuous random variables",
+  "summary": "Probability density functions, probabilities as areas, the median and other percentiles, and the expectation and variance of a continuous random variable.",
+  "overview": {
+    "lead": "A continuous random variable is described by a probability density function $f(x)$: the area under its graph between two values is the probability of landing between them. Integration replaces the sums of the discrete case.",
+    "goals": [
+      "use the conditions $f(x) \\ge 0$ and $\\int f(x)\\,dx = 1$ to find constants",
+      "find probabilities $P(a < X < b) = \\int_a^b f(x)\\,dx$",
+      "find the median and other percentiles by solving $\\int_{-\\infty}^{m} f(x)\\,dx = 0.5$",
+      "calculate $E(X) = \\int x f(x)\\,dx$ and $\\operatorname{Var}(X) = \\int x^2 f(x)\\,dx - \\mu^2$",
+      "sketch density functions and use symmetry"
+    ],
+    "figures": [
+      { "xMin": -0.5, "xMax": 9.5, "yMin": -0.02, "yMax": 0.3, "yStep": 0.05, "xLabel": "t", "yLabel": "f(t)", "alt": "A density that rises as t²/36 from 0 to 3, then falls linearly to 0 at 9",
+        "curves": [ { "fn": "x^2/36", "from": 0, "to": 3, "accent": true }, { "fn": "(9-x)/24", "from": 3, "to": 9, "accent": true } ],
+        "segments": [ [ 5, 0, 5, 0.1667 ] ],
+        "labels": [ { "x": 3.3, "y": 0.06, "text": "P(T < 5) = 2/3" } ],
+        "caption": "Total area 1; the area left of $t = 5$ is $\\tfrac23$." }
+    ]
+  },
+  "vocab": [
+    [ "Probability density function", "$f(x)$", "A function whose area between two values gives the probability of that interval." ],
+    [ "Conditions", "$f(x) \\ge 0$, $\\int f = 1$", "A density is never negative and has total area 1." ],
+    [ "Median", "$\\int_{\\min}^{m} f(x)\\,dx = 0.5$", "The value with half the probability on each side." ],
+    [ "Percentile", "$\\int_{\\min}^{q} f(x)\\,dx = 0.75$", "The upper quartile, and so on." ],
+    [ "Expectation", "$E(X) = \\int x f(x)\\,dx$", "The mean; the balance point of the density." ],
+    [ "Variance", "$\\int x^2 f(x)\\,dx - \\mu^2$", "The spread about the mean." ]
+  ],
+  "warmupBrief": "Integration from Pure Mathematics.",
+  "warmup": [
+    { "prompt": "Evaluate $\\displaystyle\\int_0^3 \\frac{t^2}{36}\\,dt$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "0.25" } ], "hint": "$\\left[\\tfrac{t^3}{108}\\right]_0^3$.", "solution": "$\\tfrac{27}{108}$." },
+    { "prompt": "Find the area of a triangle with base 8 and height $\\tfrac14$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "1" } ], "hint": "$\\tfrac12bh$.", "solution": "$1$." },
+    { "prompt": "Evaluate $\\displaystyle\\int_1^3 \\frac{1}{x}\\,dx$ to 3 s.f.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "ln(3)", "sf": 3 } ], "hint": "$\\ln$.", "solution": "$1.10$." }
+  ],
+  "sections": [
+    {
+      "id": "4.1", "title": "Introduction to continuous random variables",
+      "theory": {
+        "lead": "For a continuous variable a single value has probability 0; probabilities belong to intervals and are areas under the density.",
+        "rule": "$P(a < X < b) = \\displaystyle\\int_a^b f(x)\\,dx, \\qquad \\int_{\\text{all } x} f(x)\\,dx = 1$",
+        "ideas": [
+          [ "Finding $k$", "Integrate over the whole range and set the result equal to 1." ],
+          [ "Piecewise densities", "Integrate each piece over its own interval." ],
+          [ "Geometry", "Triangles and rectangles need no integration." ],
+          [ "Combining", "Independent events still multiply: arrival in the first 40 minutes and service of 1–4 minutes." ]
+        ]
+      },
+      "worked": {
+        "title": "Finding a constant",
+        "problem": "$f(t) = k(16 - t^2)$ for $0 \\le t \\le 4$. Find $k$ and $P(T > 1)$.",
+        "steps": [ [ "$k\\left[16t - \\tfrac{t^3}{3}\\right]_0^4 = \\tfrac{128}{3}k = 1$, $k = \\tfrac{3}{128}$", "Total area." ], [ "$P(T > 1) = 1 - \\tfrac{3}{128}\\left(16 - \\tfrac13\\right) = \\tfrac{81}{128}$", "Complement." ] ]
+      },
+      "practice": [
+        { "prompt": "$f(x) = \\tfrac12(1 + x)$ for $-1 \\le x \\le 1$. Find $P\\left(X > \\tfrac12\\right)$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "0.4375" } ], "hint": "$\\tfrac12\\left[x + \\tfrac{x^2}{2}\\right]_{0.5}^{1}$.", "solution": "$\\tfrac{7}{16}$." },
+        { "prompt": "Service times have density $0.4e^{-0.4x}$, $x > 0$. Find $P(1 < X < 4)$ to 3 s.f.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "exp(-0.4)-exp(-1.6)", "sf": 3 } ], "hint": "$\\left[-e^{-0.4x}\\right]_1^4$.", "solution": "$\\approx 0.468$." }
+      ]
+    },
+    {
+      "id": "4.2", "title": "Finding the median and other percentiles of a continuous random variable",
+      "theory": {
+        "lead": "The median splits the area in half; the quartiles split it in quarters. Integrate from the lower end up to the unknown and solve.",
+        "rule": "$\\displaystyle\\int_{\\text{lower}}^{m} f(x)\\,dx = 0.5$",
+        "ideas": [
+          [ "Symmetry", "A density symmetric about $c$ has median (and mean) $c$." ],
+          [ "Which piece", "Check which piece of a piecewise density contains the median before solving." ],
+          [ "From the top", "It can be easier to use the area to the right: $P(X > q) = 0.25$." ],
+          [ "Trigonometric densities", "$\\int_0^m k\\cos x\\,dx = k\\sin m$." ]
+        ]
+      },
+      "worked": {
+        "title": "Median of a triangular density",
+        "problem": "$X$ has a triangular density on $[0, 5]$ rising to a peak at $x = 1$. Find the median.",
+        "steps": [ [ "Peak height 0.4; area left of 1 is 0.2", "$\\tfrac12 \\times 5 \\times h = 1$." ], [ "Right of $m$: $0.05(5 - m)^2 = 0.5$", "Triangle area." ], [ "$m = 5 - \\sqrt{10} \\approx 1.84$", "Solve." ] ]
+      },
+      "practice": [
+        { "prompt": "$f(x) = \\tfrac{2}{\\sqrt3}\\cos x$ on $[0, \\tfrac\\pi3]$. Find the median to 3 s.f.", "inputs": [ { "label": "m =", "kind": "number" } ], "answers": [ { "value": "arcsin(sqrt(3)/4)", "sf": 3 } ], "hint": "$\\tfrac{2}{\\sqrt3}\\sin m = 0.5$.", "solution": "$\\sin m = \\tfrac{\\sqrt3}{4}$, $m \\approx 0.448$." }
+      ]
+    },
+    {
+      "id": "4.3", "title": "Finding the expectation and variance",
+      "theory": {
+        "lead": "Replace the sums of the discrete formulas by integrals.",
+        "rule": "$E(X) = \\displaystyle\\int x f(x)\\,dx, \\qquad \\operatorname{Var}(X) = \\int x^2 f(x)\\,dx - [E(X)]^2$",
+        "ideas": [
+          [ "Symmetry first", "If the density is symmetric, the mean is the centre — no integration needed." ],
+          [ "Piecewise", "Integrate $x f(x)$ over each piece and add." ],
+          [ "Units", "A model in hundreds of hours gives a mean in hundreds of hours." ],
+          [ "Standard deviation", "$\\sigma = \\sqrt{\\operatorname{Var}(X)}$; compare spreads of different shapes." ]
+        ]
+      },
+      "worked": {
+        "title": "Mean and variance",
+        "problem": "$f(t) = \\tfrac{3}{128}(16 - t^2)$ on $[0, 4]$. Find $E(T)$ and $\\operatorname{Var}(T)$.",
+        "steps": [ [ "$E(T) = \\tfrac{3}{128}\\left[8t^2 - \\tfrac{t^4}{4}\\right]_0^4 = 1.5$", "$\\int t f$." ], [ "$E(T^2) = \\tfrac{3}{128}\\left[\\tfrac{16t^3}{3} - \\tfrac{t^5}{5}\\right]_0^4 = 3.2$", "$\\int t^2 f$." ], [ "$\\operatorname{Var}(T) = 3.2 - 2.25 = 0.95$", "Subtract." ] ]
+      },
+      "practice": [
+        { "prompt": "$f(x) = \\tfrac{1.5}{x^2}$ on $[1, 3]$. Find $E(X)$ to 3 s.f.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "1.5ln(3)", "sf": 3 } ], "hint": "$\\int_1^3 \\tfrac{1.5}{x}\\,dx$.", "solution": "$1.5\\ln 3 \\approx 1.65$." }
+      ],
+      "mistake": {
+        "title": "Forgetting to subtract the mean squared",
+        "work": "$\\operatorname{Var}(T) = \\int t^2 f(t)\\,dt = 3.2$.",
+        "fix": "That is $E(T^2)$. Subtract $[E(T)]^2 = 2.25$: the variance is 0.95.",
+        "question": { "prompt": "$E(T^2) = 3.2$ and $E(T) = 1.5$. $\\operatorname{Var}(T) = $", "inputs": [ { "kind": "choice", "options": [ "3.2", "0.95", "1.7" ] } ], "answers": [ { "value": 1 } ], "hint": "$E(T^2) - [E(T)]^2$.", "solution": "$0.95$." }
+      }
+    }
+  ],
+  "formulas": [
+    [ "Probability", "$P(a < X < b) = \\int_a^b f(x)\\,dx$", "4.1" ],
+    [ "Median", "$\\int^{m} f(x)\\,dx = 0.5$", "4.2" ],
+    [ "Mean", "$E(X) = \\int x f(x)\\,dx$", "4.3" ],
+    [ "Variance", "$\\int x^2 f(x)\\,dx - \\mu^2$", "4.3" ]
+  ]
+}
