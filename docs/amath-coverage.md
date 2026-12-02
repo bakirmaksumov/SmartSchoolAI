@@ -46,11 +46,11 @@ Pages: printed page in the coursebook, PDF page in brackets. Exit tests are orig
 | 7 | The binomial and geometric distributions | ready | pp. 185–187 (PDF 197–199) | pp. 241–241 (PDF 253–253) | 14 | 31 | 0 | 1 | 76 | keys complete, sources unique |
 | 8 | The normal distribution | ready | pp. 215–216 (PDF 227–228) | pp. 243–243 (PDF 255–255) | 16 | 28 | 1 | 1 | 109 | keys complete, sources unique |
 
-## Probability & Statistics 2 — 0 of 6 chapters ready
+## Probability & Statistics 2 — 1 of 6 chapters ready
 
 | Ch | Title | Status | Review exercise | Answers | Questions | Parts | Drawing parts | Teacher-marked parts | Marks | Checks |
 |---:|---|---|---|---|---:|---:|---:|---:|---:|---|
-| 1 | Hypothesis testing | planned | p. 23 (PDF 35) | pp. 158–158 (PDF 170–170) | 0 | 0 | 0 | 0 | 0 | — |
+| 1 | Hypothesis testing | ready | pp. 23–25 (PDF 35–37) | pp. 158–158 (PDF 170–170) | 12 | 26 | 0 | 2 | 85 | keys complete, sources unique |
 | 2 | The Poisson distribution | planned | p. 47 (PDF 59) | pp. 160–160 (PDF 172–172) | 0 | 0 | 0 | 0 | 0 | — |
 | 3 | Linear combinations of random variables | planned | p. 68 (PDF 80) | pp. 161–161 (PDF 173–173) | 0 | 0 | 0 | 0 | 0 | — |
 | 4 | Continuous random variables | planned | p. 94 (PDF 106) | pp. 164–165 (PDF 176–177) | 0 | 0 | 0 | 0 | 0 | — |

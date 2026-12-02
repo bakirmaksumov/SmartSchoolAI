@@ -114,7 +114,7 @@
       "chapters": [
         { "number": 1, "title": "Hypothesis testing", "slug": "HypothesisTesting", "key": "ps2-hypothesis-testing", "syllabus": [ "6.5" ],
           "sections": [ "1.1 Introduction to hypothesis testing", "1.2 One-tailed and two-tailed hypothesis tests", "1.3 Type I and Type II errors" ],
-          "eoc": { "printed": 23, "pdf": 35 } },
+          "eoc": { "printed": 23, "pdf": 35 }, "content": "ps2/hypothesis-testing.json", "exit": "ps2/hypothesis-testing-exit.json" },
         { "number": 2, "title": "The Poisson distribution", "slug": "PoissonDistribution", "key": "ps2-poisson", "syllabus": [ "6.1", "6.5" ],
           "sections": [ "2.1 Introduction to the Poisson distribution", "2.2 Adapting the Poisson distribution for different intervals", "2.3 The Poisson distribution as an approximation to the binomial distribution", "2.4 Using the normal distribution as an approximation to the Poisson distribution", "2.5 Hypothesis testing with the Poisson distribution" ],
           "eoc": { "printed": 47, "pdf": 59 } },

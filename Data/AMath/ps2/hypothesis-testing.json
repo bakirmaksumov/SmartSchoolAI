@@ -1,0 +1,117 @@
+{
+  "key": "ps2-hypothesis-testing",
+  "title": "Hypothesis testing",
+  "summary": "Null and alternative hypotheses, significance levels and p-values, one- and two-tailed tests using the binomial and normal distributions, critical regions, and Type I and Type II errors.",
+  "overview": {
+    "lead": "A hypothesis test asks whether data are surprising if a claim is true. Assume the claim (the null hypothesis), work out how likely a result at least as extreme as the one observed would be, and reject the claim only if that probability is below the significance level.",
+    "goals": [
+      "state null and alternative hypotheses in terms of a parameter",
+      "carry out one- and two-tailed tests using binomial and normal distributions",
+      "find critical regions and critical values",
+      "use the normal approximation for large samples",
+      "explain and calculate the probabilities of Type I and Type II errors"
+    ],
+    "figures": [
+      { "xMin": -3.8, "xMax": 3.8, "yMin": -0.02, "yMax": 0.45, "yStep": 0.1, "xLabel": "z", "yLabel": "", "alt": "The standard normal curve with the lower 5% tail, beyond z = −1.645, marked as the critical region",
+        "curves": [ { "fn": "exp(-x^2/2)/sqrt(2pi)", "from": -3.8, "to": 3.8, "accent": true } ],
+        "lines": [ { "x": -1.645, "label": "z = −1.645" } ],
+        "labels": [ { "x": -2.9, "y": 0.08, "text": "5% critical region" } ],
+        "caption": "One-tailed test at 5%: reject $H_0$ if the test statistic falls in the shaded tail." }
+    ]
+  },
+  "vocab": [
+    [ "Null hypothesis", "$H_0: p = 0.15$", "The claim assumed true unless the data give strong evidence against it." ],
+    [ "Alternative hypothesis", "$H_1: p < 0.15$", "What the test looks for evidence of." ],
+    [ "Significance level", "5%", "The threshold probability for rejecting $H_0$." ],
+    [ "Critical region", "$X \\le 4$", "The values of the test statistic for which $H_0$ is rejected." ],
+    [ "Type I error", "reject a true $H_0$", "Its probability is the actual significance level." ],
+    [ "Type II error", "accept a false $H_0$", "Its probability depends on the true parameter value." ]
+  ],
+  "warmupBrief": "Binomial and normal probabilities from PS1.",
+  "warmup": [
+    { "prompt": "$X \\sim B(20, 0.15)$. Find $P(X = 0)$ to 3 s.f.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "0.85^20", "sf": 3 } ], "hint": "$0.85^{20}$.", "solution": "$0.0388$." },
+    { "prompt": "Find $z$ with $\\Phi(z) = 0.975$.", "inputs": [ { "label": "z =", "kind": "number" } ], "answers": [ { "value": "1.96", "tol": 0.005 } ], "hint": "Table.", "solution": "$1.96$." },
+    { "prompt": "$X \\sim B(80, 0.25)$: find the mean and variance of the approximating normal. Give the variance.", "inputs": [ { "label": "variance =", "kind": "number" } ], "answers": [ { "value": "15" } ], "hint": "$npq$.", "solution": "$80 \\times 0.25 \\times 0.75 = 15$." }
+  ],
+  "sections": [
+    {
+      "id": "1.1", "title": "Introduction to hypothesis testing",
+      "theory": {
+        "lead": "Measure how surprising the observed result is under $H_0$: the probability of a result at least as extreme. If it is less than the significance level, reject $H_0$.",
+        "rule": "$P(\\text{result at least as extreme} \\mid H_0) < \\alpha \\;\\Rightarrow\\; \\text{reject } H_0$",
+        "ideas": [
+          [ "Hypotheses use the parameter", "$H_0: p = 0.15$, not “the clay is no better”." ],
+          [ "In context", "Conclude in words: “there is evidence that the new clay gives fewer defects”." ],
+          [ "Not proof", "Failing to reject $H_0$ does not show it is true." ],
+          [ "Large samples", "Use $N(np, npq)$ with a continuity correction." ]
+        ]
+      },
+      "worked": {
+        "title": "A one-tailed binomial test",
+        "problem": "On average 3 bowls in 20 are faulty. With a new clay, 0 of 20 bowls are faulty. Test at 5% whether the new clay is better.",
+        "steps": [ [ "$H_0: p = 0.15$, $H_1: p < 0.15$", "Hypotheses." ], [ "$P(X \\le 0) = 0.85^{20} = 0.0388$", "Under $H_0$." ], [ "$0.0388 < 0.05$: reject $H_0$", "Evidence the new clay is better." ] ]
+      },
+      "practice": [
+        { "prompt": "80 four-option questions, guessing gives $p = 0.25$; a student gets 27 right. Using a normal approximation, find P(27 or more correct by guessing), to 3 s.f.", "inputs": [ { "label": "≈", "kind": "number" } ], "answers": [ { "value": "0.04664", "tol": 0.002 } ],
+          "hint": "$N(20, 15)$, $P(Y > 26.5)$.", "solution": "$1 - \\Phi(1.678) \\approx 0.0466$." },
+        { "prompt": "Is that significant at the 5% level?", "inputs": [ { "kind": "choice", "options": [ "Yes — reject H₀", "No — do not reject H₀" ] } ], "answers": [ { "value": 0 } ], "hint": "Compare with 0.05.", "solution": "$0.0466 < 0.05$." }
+      ]
+    },
+    {
+      "id": "1.2", "title": "One-tailed and two-tailed hypothesis tests",
+      "theory": {
+        "lead": "A one-tailed test looks for a change in one stated direction; a two-tailed test for any change, splitting the significance level between the tails.",
+        "rule": "$\\text{two-tailed at } 5\\%: \\ 2.5\\% \\text{ in each tail}, \\quad |z| > 1.96$",
+        "ideas": [
+          [ "Critical region", "For $H_1: p < p_0$, the largest $c$ with $P(X \\le c) \\le \\alpha$." ],
+          [ "Critical value", "The boundary of the critical region." ],
+          [ "Normal mean", "Sample mean $\\bar X \\sim N\\left(\\mu, \\tfrac{\\sigma^2}{n}\\right)$: $z = \\dfrac{\\bar x - \\mu}{\\sigma/\\sqrt n}$." ],
+          [ "Choosing the tail", "Read the wording: “more often”, “less than”, “has changed”." ]
+        ]
+      },
+      "worked": {
+        "title": "A critical region",
+        "problem": "$H_0: p = 0.2$, $H_1: p < 0.2$, $n = 25$, 5% level. Find the critical region.",
+        "steps": [ [ "$P(X \\le 1) = 0.0274$, $P(X \\le 2) = 0.0982$", "Cumulative probabilities." ], [ "Critical region $X \\le 1$", "Largest region with probability at most 0.05." ] ]
+      },
+      "practice": [
+        { "prompt": "25 women in a city have mean ring diameter 18.8 mm; elsewhere $\\mu = 19.2$, $\\sigma = 1.0$. Find the test statistic $z$.", "inputs": [ { "label": "z =", "kind": "number" } ], "answers": [ { "value": "-2" } ],
+          "hint": "$\\tfrac{18.8 - 19.2}{1/5}$.", "solution": "$-2.0$." },
+        { "prompt": "At the 2.5% level (lower tail), is that significant?", "inputs": [ { "kind": "choice", "options": [ "Yes — −2.0 < −1.96", "No" ] } ], "answers": [ { "value": 0 } ], "hint": "Critical value −1.96.", "solution": "Yes." }
+      ]
+    },
+    {
+      "id": "1.3", "title": "Type I and Type II errors",
+      "theory": {
+        "lead": "Every test can go wrong in two ways. Their probabilities come from the critical region: under $H_0$ for Type I, under the true value for Type II.",
+        "rule": "$P(\\text{Type I}) = P(\\text{in critical region} \\mid H_0), \\quad P(\\text{Type II}) = P(\\text{not in critical region} \\mid H_1 \\text{ value})$",
+        "ideas": [
+          [ "Discrete tests", "The actual significance level is $P(\\text{critical region} \\mid H_0)$, usually below the nominal level." ],
+          [ "Trade-off", "A smaller critical region lowers Type I risk but raises Type II risk." ],
+          [ "In context", "Type II: “concluding the die is fair when it is biased”." ],
+          [ "Need a value", "Type II probabilities need a specific true parameter." ]
+        ]
+      },
+      "worked": {
+        "title": "Both errors",
+        "problem": "A die is thrown 12 times; it is declared biased towards 1 if at least 5 ones appear. Find P(Type I) and, if $p = 0.4$, P(Type II).",
+        "steps": [ [ "$P(X \\ge 5 \\mid p = \\tfrac16) \\approx 0.0364$", "Type I." ], [ "$P(X \\le 4 \\mid p = 0.4) \\approx 0.438$", "Type II." ] ]
+      },
+      "practice": [
+        { "prompt": "Predicting winners among 6 horses ($p = \\tfrac16$) in 12 races; a claim is accepted with 4 or more correct. Find P(Type I error), to 3 s.f.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "0.125178", "sf": 3 } ],
+          "hint": "$P(X \\ge 4)$.", "solution": "$\\approx 0.125$." }
+      ],
+      "mistake": {
+        "title": "Mixing up the errors",
+        "work": "A Type I error is accepting $H_0$ when it is false.",
+        "fix": "That is Type II. Type I is rejecting $H_0$ when it is true.",
+        "question": { "prompt": "Which is a Type I error?", "inputs": [ { "kind": "choice", "options": [ "Rejecting a true H₀", "Accepting a false H₀" ] } ], "answers": [ { "value": 0 } ], "hint": "I: reject wrongly.", "solution": "Rejecting a true $H_0$." }
+      }
+    }
+  ],
+  "formulas": [
+    [ "Decision", "reject $H_0$ if $P(\\text{as extreme} \\mid H_0) < \\alpha$", "1.1" ],
+    [ "Mean test", "$z = \\dfrac{\\bar x - \\mu}{\\sigma/\\sqrt n}$", "1.2" ],
+    [ "Errors", "Type I: reject true $H_0$; Type II: accept false $H_0$", "1.3" ]
+  ]
+}
