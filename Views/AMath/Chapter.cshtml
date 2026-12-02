@@ -1,25 +1,36 @@
 @model SmartSchoolAI.ViewModels.AMathChapterViewModel
 @using System.Text.Json
 @using System.Text.Json.Nodes
+@*
+  One page for every chapter of Cambridge Mathematics 9709. The frame (contents, progress, Previous / Next, saving) is
+  shared; the lesson inside comes from the chapter's engine: "quadratics" (the client's original chapter scripts) or
+  "lesson" (the shared engine reading the chapter's content file). The exit test is the same component for both.
+*@
 @{
     var c = Model.Chapter;
-    ViewData["Title"] = c.Title + " · A* Math";
+    var quadratics = c.Engine == "quadratics";
+    ViewData["Title"] = c.Title + " · Cambridge Mathematics 9709";
     JsonNode? state;
     try { state = JsonNode.Parse(Model.Progress.State); } catch (JsonException) { state = new JsonObject(); }
     // Serialised with the default encoder, which writes <, > and & as \u escapes: safe inside a <script> element.
     var config = JsonSerializer.Serialize(new
     {
-        userId = Model.UserId, preview = Model.Preview, saveUrl = c.Path + "/Progress",
+        userId = Model.UserId, preview = Model.Preview, saveUrl = c.Path + "/Progress", course = c.Course, number = c.Number, chapterKey = c.Key,
         slides = c.Slides.Select(s => new { number = s.Number, key = s.Key, kind = s.Kind, unit = s.Unit, label = s.Label, hash = s.Hash, group = s.Group }),
         questions = c.Questions.Keys, activities = c.Activities,
-        progress = new { lastSlide = Model.Progress.LastSlide, completed = Model.Progress.Completed, state }
+        progress = new { lastSlide = Model.Progress.LastSlide, completed = Model.Progress.Completed, state },
+        exit = Model.Exit,
+        exitUrls = new { draft = $"/AMath/exit/{c.Key}/draft", submit = $"/AMath/exit/{c.Key}/submit" }
     });
 }
-@section Styles { <link rel="stylesheet" href="~/amath/amath.css" asp-append-version="true" /> }
+@section Styles {
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+  <link rel="stylesheet" href="~/amath/amath.css" asp-append-version="true" />
+}
 
-<div class="amath" id="amath-chapter" data-chapter="@c.Key">
+<div class="amath" id="amath-chapter" data-chapter="@c.Key" data-engine="@c.Engine">
   <nav aria-label="Breadcrumb" class="am-crumbs">
-    <a href="/AMath">A* Math</a> <span aria-hidden="true">/</span> <a href="/AMath#@c.Key">@c.Course</a> <span aria-hidden="true">/</span>
+    <a href="/AMath">Cambridge Mathematics 9709</a> <span aria-hidden="true">/</span> <a href="/AMath#@c.BookKey">@c.Course</a> <span aria-hidden="true">/</span>
     <span aria-current="page">@c.Title</span>
   </nav>
   <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
@@ -28,11 +39,15 @@
     {
       <span class="am-chip" id="syllabus-topic" data-topic-id="@topic.TopicId" title="Cambridge @topic.Code syllabus (@topic.Years)">@topic.Code · @topic.Component · @topic.Number @topic.Title</span>
     }
+    @if (c.Papers is { } papers)
+    {
+      <span class="am-chip am-chip-muted" title="The syllabus papers this chapter is for">@papers</span>
+    }
   </div>
   @if (Model.Preview)
   {
     <div class="alert alert-info py-2 am-preview" id="preview-note" role="note">
-      <i class="bx bx-show me-1" aria-hidden="true"></i>Preview — you can use every slide; nothing is saved and no student's progress is read.
+      <i class="bx bx-show me-1" aria-hidden="true"></i>Preview — you can use every slide and try the drawing tool; nothing is saved, no attempt is made and no student's progress is read.
     </div>
   }
 
@@ -62,7 +77,10 @@
     <button type="button" class="am-btn am-btn-primary" id="next">Next slide <i class="bx bx-chevron-right" aria-hidden="true"></i></button>
   </div>
   <noscript><p class="mt-3">Enable JavaScript to use the models and check your reasoning.</p></noscript>
-  <p class="text-muted small mt-3 mb-0">AI-generated practice · Cambridge 9709 topic sequence · @c.Course. The exit test is a self-check; it does not add a grade.</p>
+  <p class="text-muted small mt-3 mb-0">
+    @(quadratics ? "AI-generated practice · Cambridge 9709 topic sequence · " + c.Course + "." : $"Written for SmartSchoolAI following the {c.Course} coursebook, chapter {c.Number}.")
+    The exit test is a self-check; it does not add a grade.
+  </p>
 </div>
 
 <div class="offcanvas offcanvas-start amath amath-offcanvas" tabindex="-1" id="amath-contents-panel" aria-labelledby="amath-contents-title">
@@ -79,11 +97,24 @@
 
 @section Scripts {
   <script type="application/json" id="amath-config">@Html.Raw(config)</script>
-  <script type="application/json" id="study-data">@Html.Raw(c.StudyJson)</script>
-  <script type="application/json" id="case-data">@Html.Raw(c.CasesJson)</script>
-  <script type="application/json" id="lab-data">@Html.Raw(c.LabsJson)</script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
   <script src="~/amath/progress.js" asp-append-version="true"></script>
-  <script src="~/amath/quadratics/study.js" asp-append-version="true"></script>
-  <script src="~/amath/quadratics/labs.js" asp-append-version="true"></script>
-  <script src="~/amath/quadratics/chapter.js" asp-append-version="true"></script>
+  <script src="~/amath/math.js" asp-append-version="true"></script>
+  <script src="~/amath/graph-editor.js" asp-append-version="true"></script>
+  <script src="~/amath/exit-test.js" asp-append-version="true"></script>
+  @if (quadratics)
+  {
+    <script type="application/json" id="study-data">@Html.Raw(c.StudyJson)</script>
+    <script type="application/json" id="case-data">@Html.Raw(c.CasesJson)</script>
+    <script type="application/json" id="lab-data">@Html.Raw(c.LabsJson)</script>
+    <script src="~/amath/quadratics/study.js" asp-append-version="true"></script>
+    <script src="~/amath/quadratics/labs.js" asp-append-version="true"></script>
+    <script src="~/amath/quadratics/chapter.js" asp-append-version="true"></script>
+  }
+  else
+  {
+    <script type="application/json" id="lesson-data">@Html.Raw(c.LessonJson)</script>
+    <script src="~/amath/lesson.js" asp-append-version="true"></script>
+  }
 }

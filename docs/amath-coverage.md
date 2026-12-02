@@ -1,0 +1,59 @@
+# Cambridge Mathematics 9709 — coverage
+
+Generated from `Data/AMath` by `AMathCoverage` (the test `Coverage_TableIsUpToDate` keeps it current; run it with `AMATH_WRITE_COVERAGE=1` to rewrite this file).
+Pages: printed page in the coursebook, PDF page in brackets. Exit tests are original questions equivalent to the chapter's End-of-chapter review exercise, one per source item; the source items are not reproduced.
+
+## Pure Mathematics 1 — 2 of 9 chapters ready
+
+| Ch | Title | Status | Review exercise | Answers | Questions | Parts | Drawing parts | Teacher-marked parts | Marks | Checks |
+|---:|---|---|---|---|---:|---:|---:|---:|---:|---|
+| 1 | Quadratics | ready | pp. 31–32 (PDF 43–44) | pp. 288–289 (PDF 300–301) | 12 | 24 | 0 | 2 | 79 | keys complete, sources unique |
+| 2 | Functions | ready | pp. 67–69 (PDF 79–81) | pp. 295–296 (PDF 307–308) | 13 | 42 | 5 | 5 | 111 | keys complete, sources unique |
+| 3 | Coordinate geometry | planned | p. 92 (PDF 104) | pp. 297–298 (PDF 309–310) | 0 | 0 | 0 | 0 | 0 | — |
+| 4 | Circular measure | planned | p. 112 (PDF 124) | pp. 300–300 (PDF 312–312) | 0 | 0 | 0 | 0 | 0 | — |
+| 5 | Trigonometry | planned | p. 153 (PDF 165) | pp. 305–305 (PDF 317–317) | 0 | 0 | 0 | 0 | 0 | — |
+| 6 | Series | planned | p. 183 (PDF 195) | pp. 308–308 (PDF 320–320) | 0 | 0 | 0 | 0 | 0 | — |
+| 7 | Differentiation | planned | p. 209 (PDF 221) | pp. 310–311 (PDF 322–323) | 0 | 0 | 0 | 0 | 0 | — |
+| 8 | Further differentiation | planned | p. 235 (PDF 247) | pp. 312–313 (PDF 324–325) | 0 | 0 | 0 | 0 | 0 | — |
+| 9 | Integration | planned | p. 276 (PDF 288) | pp. 315–316 (PDF 327–328) | 0 | 0 | 0 | 0 | 0 | — |
+
+## Pure Mathematics 2 & 3 — 0 of 11 chapters ready
+
+| Ch | Title | Status | Review exercise | Answers | Questions | Parts | Drawing parts | Teacher-marked parts | Marks | Checks |
+|---:|---|---|---|---|---:|---:|---:|---:|---:|---|
+| 1 | Algebra | planned | p. 22 (PDF 34) | pp. 312–313 (PDF 324–325) | 0 | 0 | 0 | 0 | 0 | — |
+| 2 | Logarithmic and exponential functions | planned | p. 50 (PDF 62) | pp. 315–316 (PDF 327–328) | 0 | 0 | 0 | 0 | 0 | — |
+| 3 | Trigonometry | planned | p. 74 (PDF 86) | pp. 319–319 (PDF 331–331) | 0 | 0 | 0 | 0 | 0 | — |
+| 4 | Differentiation | planned | p. 108 (PDF 120) | pp. 324–324 (PDF 336–336) | 0 | 0 | 0 | 0 | 0 | — |
+| 5 | Integration | planned | p. 131 (PDF 143) | pp. 326–327 (PDF 338–339) | 0 | 0 | 0 | 0 | 0 | — |
+| 6 | Numerical solutions of equations | planned | p. 155 (PDF 167) | — | 0 | 0 | 0 | 0 | 0 | — |
+| 7 | Further algebra | planned | p. 182 (PDF 194) | pp. 335–335 (PDF 347–347) | 0 | 0 | 0 | 0 | 0 | — |
+| 8 | Further calculus | planned | p. 203 (PDF 215) | pp. 337–337 (PDF 349–349) | 0 | 0 | 0 | 0 | 0 | — |
+| 9 | Vectors | planned | p. 240 (PDF 252) | pp. 341–342 (PDF 353–354) | 0 | 0 | 0 | 0 | 0 | — |
+| 10 | Differential equations | planned | p. 262 (PDF 274) | pp. 343–344 (PDF 355–356) | 0 | 0 | 0 | 0 | 0 | — |
+| 11 | Complex numbers | planned | p. 297 (PDF 309) | pp. 347–349 (PDF 359–361) | 0 | 0 | 0 | 0 | 0 | — |
+
+## Probability & Statistics 1 — 0 of 8 chapters ready
+
+| Ch | Title | Status | Review exercise | Answers | Questions | Parts | Drawing parts | Teacher-marked parts | Marks | Checks |
+|---:|---|---|---|---|---:|---:|---:|---:|---:|---|
+| 1 | Representation of data | planned | p. 24 (PDF 36) | pp. 225–226 (PDF 237–238) | 0 | 0 | 0 | 0 | 0 | — |
+| 2 | Measures of central tendency | planned | p. 51 (PDF 63) | pp. 228–228 (PDF 240–240) | 0 | 0 | 0 | 0 | 0 | — |
+| 3 | Measures of variation | planned | p. 83 (PDF 95) | pp. 230–230 (PDF 242–242) | 0 | 0 | 0 | 0 | 0 | — |
+| 4 | Probability | planned | p. 118 (PDF 130) | pp. 234–234 (PDF 246–246) | 0 | 0 | 0 | 0 | 0 | — |
+| 5 | Permutations and combinations | planned | p. 143 (PDF 155) | pp. 236–236 (PDF 248–248) | 0 | 0 | 0 | 0 | 0 | — |
+| 6 | Probability distributions | planned | p. 162 (PDF 174) | pp. 239–239 (PDF 251–251) | 0 | 0 | 0 | 0 | 0 | — |
+| 7 | The binomial and geometric distributions | planned | p. 185 (PDF 197) | pp. 241–241 (PDF 253–253) | 0 | 0 | 0 | 0 | 0 | — |
+| 8 | The normal distribution | planned | p. 215 (PDF 227) | pp. 243–243 (PDF 255–255) | 0 | 0 | 0 | 0 | 0 | — |
+
+## Probability & Statistics 2 — 0 of 6 chapters ready
+
+| Ch | Title | Status | Review exercise | Answers | Questions | Parts | Drawing parts | Teacher-marked parts | Marks | Checks |
+|---:|---|---|---|---|---:|---:|---:|---:|---:|---|
+| 1 | Hypothesis testing | planned | p. 23 (PDF 35) | pp. 158–158 (PDF 170–170) | 0 | 0 | 0 | 0 | 0 | — |
+| 2 | The Poisson distribution | planned | p. 47 (PDF 59) | pp. 160–160 (PDF 172–172) | 0 | 0 | 0 | 0 | 0 | — |
+| 3 | Linear combinations of random variables | planned | p. 68 (PDF 80) | pp. 161–161 (PDF 173–173) | 0 | 0 | 0 | 0 | 0 | — |
+| 4 | Continuous random variables | planned | p. 94 (PDF 106) | pp. 164–165 (PDF 176–177) | 0 | 0 | 0 | 0 | 0 | — |
+| 5 | Sampling | planned | p. 118 (PDF 130) | pp. 165–165 (PDF 177–177) | 0 | 0 | 0 | 0 | 0 | — |
+| 6 | Estimation | planned | p. 143 (PDF 155) | pp. 167–167 (PDF 179–179) | 0 | 0 | 0 | 0 | 0 | — |
+

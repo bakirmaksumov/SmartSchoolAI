@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -11,11 +12,11 @@ using SmartSchoolAI.ViewModels;
 namespace SmartSchoolAI.Controllers;
 
 /// <summary>
-/// A* Math, the interactive course: the course page (/AMath) and its chapters (/AMath/Quadratics).
-/// Students learn and their progress is saved. Teachers and administrators can open a chapter to preview it: the page
-/// works the same but saves nothing, and no student's progress is read or written.
-/// A chapter's exit test is a self-check — nothing here writes a grade (StudentResults, the gradebook); graded work is
-/// given through Assignments as usual.
+/// Cambridge Mathematics 9709 (A* Math): the course page (/AMath), its chapters (/AMath/Quadratics,
+/// /AMath/{book}/{chapter}), progress, exit tests, and the teacher's review of answers marked by hand.
+/// Students learn and their progress and attempts are saved. Teachers and administrators preview: every page works —
+/// the drawing tool too — but nothing is saved and no attempt is made.
+/// An exit test is a self-check: nothing here writes a grade (StudentResults, the gradebook).
 /// </summary>
 [Authorize(Roles = "Student,Teacher,Admin")]
 public class AMathController : Controller
@@ -23,50 +24,97 @@ public class AMathController : Controller
     private readonly AppDbContext _db;
     private readonly AMathCatalog _catalog;
     private readonly AMathProgressService _progress;
+    private readonly ExitTestService _exits;
 
-    public AMathController(AppDbContext db, AMathCatalog catalog, AMathProgressService progress)
+    public AMathController(AppDbContext db, AMathCatalog catalog, AMathProgressService progress, ExitTestService exits)
     {
         _db = db;
         _catalog = catalog;
         _progress = progress;
+        _exits = exits;
     }
 
     private Guid CurrentUserId => Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
     private bool IsStudent => User.IsInRole(Role.Student);
 
-    // GET /AMath — the course and its chapters, with Start lesson / Continue lesson.
+    // ── The course ─────────────────────────────────────────────────────────
+
+    // GET /AMath — books and chapters, with Start lesson / Continue lesson and the student's progress.
     public async Task<IActionResult> Index()
     {
-        var cards = new List<AMathChapterCard>();
+        var cards = new Dictionary<string, AMathChapterCard>();
+        var attempted = IsStudent
+            ? (await _db.AMathExitAttempts.Where(a => a.StudentId == CurrentUserId && a.Status != AMathAttemptStatus.Draft)
+                    .Select(a => a.ChapterKey).Distinct().ToListAsync()).ToHashSet()
+            : new HashSet<string>();
         foreach (var chapter in _catalog.Chapters)
         {
+            if (!chapter.Available) { cards[chapter.Key] = new AMathChapterCard(chapter, 0, 0, null, null); continue; }
             var (done, total, last) = IsStudent ? await _progress.SummaryAsync(CurrentUserId, chapter) : (0, chapter.Activities.Count, null);
-            cards.Add(new AMathChapterCard(chapter, done, total, chapter.SlideByKey(last), await SyllabusTopicAsync(chapter)));
+            if (attempted.Contains(chapter.Key)) done++;
+            cards[chapter.Key] = new AMathChapterCard(chapter, done, total, chapter.SlideByKey(last), await SyllabusTopicAsync(chapter));
         }
-        return View(new AMathIndexViewModel { Chapters = cards, Preview = !IsStudent });
+        return View(new AMathIndexViewModel { Catalog = _catalog, Cards = cards, Preview = !IsStudent });
     }
 
-    // GET /AMath/Quadratics — the chapter. The slide comes from the address (#s-8, #case-garden) or, without one,
-    // from the student's saved position; the page reads the fragment, which never reaches the server.
-    public async Task<IActionResult> Quadratics()
+    // GET /AMath/Quadratics — the first chapter, at its original address (links to its slides keep working).
+    public async Task<IActionResult> Quadratics() => await ChapterView(_catalog.Quadratics);
+
+    // GET /AMath/{book}/{chapter} — any other chapter, on the shared lesson engine.
+    [HttpGet("/AMath/{book}/{slug}")]
+    public async Task<IActionResult> Lesson(string book, string slug)
     {
-        var chapter = _catalog.Quadratics;
+        var chapter = _catalog.ByBookAndSlug(book, slug);
+        if (chapter is null) return NotFound();
+        if (chapter.Engine == "quadratics") return Redirect(chapter.Path);
+        if (!chapter.Available) return RedirectToAction(nameof(Index));
+        return await ChapterView(chapter);
+    }
+
+    private async Task<IActionResult> ChapterView(AMathChapter chapter)
+    {
         var snapshot = IsStudent ? await _progress.GetAsync(CurrentUserId, chapter) : new AMathProgressService.Snapshot(null, Array.Empty<string>(), "{}");
+        JsonObject? exit = null;
+        if (chapter.Exit is { } test) exit = await ExitStateAsync(chapter, test);
+        if (exit?["attempts"] is JsonArray { Count: > 0 }) snapshot = snapshot with { Completed = snapshot.Completed.Append("exit").ToList() };
         return View("Chapter", new AMathChapterViewModel
         {
             Chapter = chapter, Progress = snapshot, Preview = !IsStudent, UserId = CurrentUserId,
-            SyllabusTopic = await SyllabusTopicAsync(chapter)
+            SyllabusTopic = await SyllabusTopicAsync(chapter), Exit = exit
         });
     }
 
-    // POST /AMath/Quadratics/Progress — saves the student's own progress (JSON; anti-forgery token in X-CSRF-TOKEN).
+    /// <summary>The exit test as the page needs it: the questions (no keys), the draft, and the attempts with what may be shown.</summary>
+    private async Task<JsonObject> ExitStateAsync(AMathChapter chapter, ExitTest test)
+    {
+        var state = new JsonObject { ["test"] = JsonNode.Parse(test.PublicJson), ["max"] = test.MaxScore };
+        if (!IsStudent) { state["attempts"] = new JsonArray(); return state; }
+        var draft = await _exits.DraftAsync(CurrentUserId, test);
+        state["draft"] = draft is not null && draft.TestVersion == test.Version ? JsonNode.Parse(draft.Answers) : new JsonObject();
+        var attempts = await _exits.AttemptsAsync(CurrentUserId, chapter.Key);
+        state["attempts"] = new JsonArray(attempts.Select(a => (JsonNode)ExitTestService.View(a, test)).ToArray());
+        return state;
+    }
+
+    // ── Progress ───────────────────────────────────────────────────────────
+
+    // POST /AMath/Quadratics/Progress, /AMath/{book}/{chapter}/Progress — the student's own progress (JSON; X-CSRF-TOKEN).
     [HttpPost("/AMath/{chapter}/Progress")]
     [Authorize(Roles = Role.Student)]
     [ValidateAntiForgeryToken]
     [RequestSizeLimit(AMathProgressService.MaxStateBytes + 8 * 1024)]
     public async Task<IActionResult> SaveProgress(string chapter, [FromBody] SaveProgressBody? body)
+        => await Save(_catalog.BySlug(chapter), body);
+
+    [HttpPost("/AMath/{book}/{slug}/Progress")]
+    [Authorize(Roles = Role.Student)]
+    [ValidateAntiForgeryToken]
+    [RequestSizeLimit(AMathProgressService.MaxStateBytes + 8 * 1024)]
+    public async Task<IActionResult> SaveLessonProgress(string book, string slug, [FromBody] SaveProgressBody? body)
+        => await Save(_catalog.ByBookAndSlug(book, slug) is { Engine: "lesson" } c ? c : null, body);
+
+    private async Task<IActionResult> Save(AMathChapter? found, SaveProgressBody? body)
     {
-        var found = _catalog.BySlug(chapter);
         if (found is null) return NotFound();
         if (body is null) return BadRequest(new { ok = false, error = "No progress was sent." });
         // The page was opened by another account (someone signed in as a different student in another tab of this
@@ -83,9 +131,97 @@ public class AMathController : Controller
 
     public sealed record SaveProgressBody(Guid UserId, Guid SessionId, long Sequence, string? Slide, JsonElement State);
 
+    // ── Exit tests ─────────────────────────────────────────────────────────
+
+    public sealed record ExitBody(Guid UserId, JsonElement? Answers);
+
+    // POST /AMath/exit/{chapterKey}/draft — the answers being written (typed answers and drawings).
+    [HttpPost("/AMath/exit/{chapterKey}/draft")]
+    [Authorize(Roles = Role.Student)]
+    [ValidateAntiForgeryToken]
+    [RequestSizeLimit(ExitTestService.MaxAnswersBytes + 8 * 1024)]
+    public async Task<IActionResult> SaveExitDraft(string chapterKey, [FromBody] ExitBody? body)
+    {
+        if (_catalog.ByKey(chapterKey)?.Exit is not { } test) return NotFound();
+        if (body?.Answers is not { } answers) return BadRequest(new { ok = false, error = "No answers were sent." });
+        if (body.UserId != CurrentUserId) return Conflict(new { ok = false, error = "You are signed in as a different student. Reload the page." });
+        var (ok, error) = await _exits.SaveDraftAsync(CurrentUserId, test, answers);
+        return ok ? Ok(new { ok = true }) : BadRequest(new { ok = false, error });
+    }
+
+    // POST /AMath/exit/{chapterKey}/submit — hands the attempt in; marked at once where it can be, otherwise reviewed.
+    [HttpPost("/AMath/exit/{chapterKey}/submit")]
+    [Authorize(Roles = Role.Student)]
+    [ValidateAntiForgeryToken]
+    [RequestSizeLimit(ExitTestService.MaxAnswersBytes + 8 * 1024)]
+    public async Task<IActionResult> SubmitExit(string chapterKey, [FromBody] ExitBody? body)
+    {
+        if (_catalog.ByKey(chapterKey)?.Exit is not { } test) return NotFound();
+        if (body is null) return BadRequest(new { ok = false, error = "Nothing was sent." });
+        if (body.UserId != CurrentUserId) return Conflict(new { ok = false, error = "You are signed in as a different student. Reload the page." });
+        var attempt = await _exits.SubmitAsync(CurrentUserId, test, body.Answers);
+        if (attempt is null) return BadRequest(new { ok = false, error = "The answers could not be read." });
+        return Ok(new { ok = true, attempt = ExitTestService.View(attempt, test) });
+    }
+
+    // ── The teacher's review ───────────────────────────────────────────────
+
+    // GET /AMath/Review — exit test attempts of the teacher's students: those waiting for review first.
+    [HttpGet("/AMath/Review")]
+    [Authorize(Roles = "Teacher,Admin")]
+    public async Task<IActionResult> Review(string? show)
+    {
+        var q = _exits.ReviewableBy(CurrentUserId, User.IsInRole(Role.Admin));
+        if (show != "all") q = q.Where(a => a.NeedsReview);
+        var rows = await q.OrderByDescending(a => a.NeedsReview).ThenByDescending(a => a.SubmittedAt).Take(200)
+            .Select(a => new { a.Id, a.ChapterKey, a.Number, a.NeedsReview, a.Status, a.Score, a.MaxScore, a.SubmittedAt, a.Student.FullName, a.Student.Email })
+            .ToListAsync();
+        return View("Review", new AMathReviewListViewModel
+        {
+            Show = show == "all" ? "all" : "waiting",
+            Rows = rows.Select(r => new AMathReviewRow(r.Id, _catalog.ByKey(r.ChapterKey)?.Title ?? r.ChapterKey,
+                _catalog.ByKey(r.ChapterKey)?.Course ?? "", r.Number, r.NeedsReview, r.Status, r.Score, r.MaxScore, r.SubmittedAt, r.FullName, r.Email)).ToList()
+        });
+    }
+
+    // GET /AMath/Review/{id} — one attempt: the questions, the student's answers and drawings over the question's figure.
+    [HttpGet("/AMath/Review/{id:guid}")]
+    [Authorize(Roles = "Teacher,Admin")]
+    public async Task<IActionResult> ReviewAttempt(Guid id)
+    {
+        var attempt = await _exits.ReviewableBy(CurrentUserId, User.IsInRole(Role.Admin)).Include(a => a.Student).FirstOrDefaultAsync(a => a.Id == id);
+        if (attempt is null) return NotFound();
+        var chapter = _catalog.ByKey(attempt.ChapterKey);
+        if (chapter?.Exit is not { } test) return NotFound();
+        return View("ReviewAttempt", new AMathReviewViewModel
+        {
+            Attempt = attempt, Chapter = chapter, SameVersion = attempt.TestVersion == test.Version,
+            // The teacher sees the whole test with its keys and solutions.
+            TestJson = test.Definition.ToJsonString(), ResultsJson = attempt.Results, AnswersJson = attempt.Answers
+        });
+    }
+
+    // POST /AMath/Review/{id} — the teacher's marks for the parts that waited for review.
+    [HttpPost("/AMath/Review/{id:guid}")]
+    [Authorize(Roles = "Teacher,Admin")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> SaveReview(Guid id, [FromForm] Dictionary<string, string> marks)
+    {
+        var attempt = await _exits.ReviewableBy(CurrentUserId, User.IsInRole(Role.Admin)).FirstOrDefaultAsync(a => a.Id == id);
+        if (attempt is null) return NotFound();
+        if (_catalog.ByKey(attempt.ChapterKey)?.Exit is not { } test) return NotFound();
+        var given = marks.Where(kv => kv.Key.StartsWith("mark-"))
+            .Select(kv => (Part: kv.Key[5..], Ok: decimal.TryParse(kv.Value, System.Globalization.NumberStyles.Number, System.Globalization.CultureInfo.InvariantCulture, out var m), Mark: m))
+            .Where(x => x.Ok).ToDictionary(x => x.Part, x => x.Mark);
+        var (ok, error) = await _exits.ReviewAsync(attempt, test, given, CurrentUserId);
+        TempData[ok ? "Success" : "Error"] = ok ? "Marks saved. The student can now see the result." : error;
+        return RedirectToAction(nameof(ReviewAttempt), new { id });
+    }
+
     /// <summary>The chapter's topic in the newest published Cambridge syllabus, when the syllabus library has it.</summary>
     private async Task<AMathSyllabusTopic?> SyllabusTopicAsync(AMathChapter chapter)
     {
+        if (chapter.SyllabusComponent == 0) return null;
         var year = DateTime.UtcNow.Year;
         var topics = await _db.SyllabusTopics.AsNoTracking()
             .Where(t => t.Number == chapter.SyllabusTopic && t.Component.Number == chapter.SyllabusComponent

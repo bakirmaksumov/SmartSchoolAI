@@ -62,15 +62,19 @@ public class AMathProgressService
         else if (row.SessionId == request.SessionId && request.Sequence <= row.Sequence)
         {
             // The same save again, or an older one from this page arriving late: nothing to change.
-            return new(SaveStatus.Repeated, row.Sequence, ReadKeys(row.Completed).Count, chapter.Activities.Count);
+            return new(SaveStatus.Repeated, row.Sequence, ReadKeys(row.Completed).Count(chapter.Activities.Contains), chapter.Activities.Count);
         }
 
         var merged = Merge(chapter, ParseObject(row.State), incoming);
         var state = merged.ToJsonString();
         if (state.Length > MaxStateBytes)
-            return new(SaveStatus.Invalid, row.Sequence, ReadKeys(row.Completed).Count, chapter.Activities.Count, "The lesson state is too large.");
+            return new(SaveStatus.Invalid, row.Sequence, ReadKeys(row.Completed).Count(chapter.Activities.Contains), chapter.Activities.Count, "The lesson state is too large.");
 
-        var completed = ReadKeys(row.Completed).Union(CompletedIn(chapter, merged)).Where(chapter.Activities.Contains).ToList();
+        // What was completed stays recorded, also an activity of an earlier version of the chapter (the first Quadratics
+        // exit test); only the chapter's current activities are counted.
+        var completed = ReadKeys(row.Completed)
+            .Union(CompletedIn(chapter, merged).Where(k => chapter.Activities.Contains(k) || (k.StartsWith("q:") && chapter.Questions.ContainsKey(k[2..]))))
+            .ToList();
         completed.Sort(StringComparer.Ordinal);
 
         row.State = state;
@@ -89,7 +93,7 @@ public class AMathProgressService
             _db.Entry(row).State = EntityState.Detached;
             return await SaveAsync(studentId, chapter, request);
         }
-        return new(SaveStatus.Saved, row.Sequence, completed.Count, chapter.Activities.Count);
+        return new(SaveStatus.Saved, row.Sequence, completed.Count(chapter.Activities.Contains), chapter.Activities.Count);
     }
 
     /// <summary>How many of the chapter's activities the student has completed (for the chapter card).</summary>

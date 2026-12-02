@@ -1,51 +1,70 @@
 @model SmartSchoolAI.ViewModels.AMathIndexViewModel
 @{
-    ViewData["Title"] = "A* Math";
+    ViewData["Title"] = "Cambridge Mathematics 9709";
+    var cat = Model.Catalog;
 }
 @section Styles { <link rel="stylesheet" href="~/amath/amath.css" asp-append-version="true" /> }
 
 <div class="amath" id="amath-course">
-  <nav aria-label="Breadcrumb" class="am-crumbs"><span aria-current="page">A* Math</span></nav>
-  <h1 class="am-title">A* Math</h1>
-  <p class="text-muted mb-4">Interactive chapters for Cambridge International AS &amp; A Level Mathematics: theory, worked examples, investigations, practice and a self-check at the end of each chapter.</p>
+  <nav aria-label="Breadcrumb" class="am-crumbs"><span aria-current="page">Cambridge Mathematics 9709</span></nav>
+  <h1 class="am-title">@cat.Title</h1>
+  <p class="text-muted mb-4">Interactive chapters for Cambridge International AS &amp; A Level Mathematics, following the four coursebooks: theory, worked examples, practice and an exit test at the end of every chapter.</p>
   @if (Model.Preview)
   {
-    <div class="alert alert-info py-2 small" role="note"><i class="bx bx-show me-1" aria-hidden="true"></i>You are previewing the course. Lessons work as for a student; nothing you do is saved.</div>
+    <div class="alert alert-info py-2 small" role="note"><i class="bx bx-show me-1" aria-hidden="true"></i>You are previewing the course. Lessons and the drawing tool work as for a student; nothing you do is saved.</div>
   }
 
-  @foreach (var group in Model.Chapters.GroupBy(c => c.Chapter.Course))
+  @foreach (var (gKey, gTitle, books) in cat.Groups)
   {
-    <h2 class="h5 mb-3" id="@group.First().Chapter.Key">@group.Key</h2>
-    @foreach (var card in group)
-    {
-      var ch = card.Chapter;
-      var pct = card.Total == 0 ? 0 : 100 * card.Completed / card.Total;
-      <article class="am-card am-chapter-card mb-3" data-chapter-card="@ch.Key">
-        <div>
-          <div class="d-flex flex-wrap gap-2 align-items-center mb-1">
-            <h3 class="h5 mb-0">@ch.Title</h3>
-            @if (card.Syllabus is { } t)
-            {
-              <span class="am-chip" data-topic-id="@t.TopicId">@t.Code · @t.Number @t.Title</span>
-            }
-          </div>
-          <p class="text-muted small mb-2">@ch.Summary</p>
-          @if (!Model.Preview)
-          {
-            <div class="d-flex align-items-center gap-2 small">
-              <div class="am-meter flex-grow-1" style="max-width: 16rem" role="progressbar" aria-label="Activities completed" aria-valuemin="0" aria-valuemax="@card.Total" aria-valuenow="@card.Completed"><span style="width: @pct%"></span></div>
-              <span data-completed>@card.Completed of @card.Total activities completed</span>
+    <section class="mb-4" data-group="@gKey" aria-labelledby="group-@gKey">
+      <h2 class="h4 mb-3" id="group-@gKey">@gTitle</h2>
+      @foreach (var book in books)
+      {
+        var ready = book.Chapters.Count(c => c.Available);
+        <article class="am-card am-book mb-3" id="@book.Key" data-book="@book.Key">
+          <header class="am-book-head">
+            <div>
+              <h3 class="h5 mb-1">@book.Title</h3>
+              <div class="small text-muted">@book.Edition</div>
             </div>
-            @if (card.LastSlide is { } last)
+            <span class="am-chip @(ready == book.Chapters.Count ? "" : "am-chip-muted")" data-ready>@ready of @book.Chapters.Count chapters ready</span>
+          </header>
+          <ol class="am-chapters">
+            @foreach (var ch in book.Chapters)
             {
-              <div class="small text-muted mt-1" data-last-slide>Last time: slide @last.Number of @ch.Slides.Count · @last.Label</div>
+              var card = Model.Cards[ch.Key];
+              var pct = card.Total == 0 ? 0 : 100 * card.Completed / card.Total;
+              <li class="am-chapter @(ch.Available ? "" : "am-chapter-planned")" data-chapter-card="@ch.Key" @(ch.Key == "pm1-quadratics" ? "id=pm1-quadratics" : "")>
+                <span class="am-chapter-no" aria-hidden="true">@ch.Number</span>
+                <div class="am-chapter-main">
+                  <div class="d-flex flex-wrap gap-2 align-items-center">
+                    <span class="fw-semibold">Chapter @ch.Number · @ch.Title</span>
+                    @foreach (var t in ch.SyllabusTopics) { <span class="am-chip am-chip-muted" title="Cambridge 9709 syllabus topic" data-syllabus="@t">@t</span> }
+                    @if (ch.Papers is { } papers) { <span class="small text-muted">@papers</span> }
+                  </div>
+                  <div class="small text-muted">@ch.Sections.Count sections@(ch.Exit is not null ? " · exit test" : "")</div>
+                  @if (ch.Available && !Model.Preview)
+                  {
+                    <div class="d-flex align-items-center gap-2 small mt-1">
+                      <div class="am-meter flex-grow-1" style="max-width: 14rem" role="progressbar" aria-label="Activities completed in @ch.Title" aria-valuemin="0" aria-valuemax="@card.Total" aria-valuenow="@card.Completed"><span style="width: @pct%"></span></div>
+                      <span data-completed>@card.Completed of @card.Total activities</span>
+                    </div>
+                    @if (card.LastSlide is { } last) { <div class="small text-muted" data-last-slide>Last time: slide @last.Number of @ch.Slides.Count · @last.Label</div> }
+                  }
+                </div>
+                @if (ch.Available)
+                {
+                  <a class="am-btn am-btn-primary" href="@ch.Path" data-start>@(Model.Preview ? "Preview lesson" : card.Started ? "Continue lesson" : "Start lesson") <i class="bx bx-chevron-right" aria-hidden="true"></i></a>
+                }
+                else
+                {
+                  <span class="am-status-planned" data-status="planned">In preparation</span>
+                }
+              </li>
             }
-          }
-        </div>
-        <a class="am-btn am-btn-primary" href="@ch.Path" data-start>
-          @(Model.Preview ? "Preview lesson" : card.Started ? "Continue lesson" : "Start lesson") <i class="bx bx-chevron-right" aria-hidden="true"></i>
-        </a>
-      </article>
-    }
+          </ol>
+        </article>
+      }
+    </section>
   }
 </div>

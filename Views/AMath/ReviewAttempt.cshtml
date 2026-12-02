@@ -1,0 +1,70 @@
+@model SmartSchoolAI.ViewModels.AMathReviewViewModel
+@{
+    var a = Model.Attempt;
+    ViewData["Title"] = "Mark: " + Model.Chapter.Title;
+}
+@section Styles {
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+  <link rel="stylesheet" href="~/amath/amath.css" asp-append-version="true" />
+}
+
+<div class="amath" id="amath-review">
+  <nav aria-label="Breadcrumb" class="am-crumbs"><a href="/AMath/Review">Exit tests to mark</a> <span aria-hidden="true">/</span> <span aria-current="page">@a.Student.FullName</span></nav>
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+    <h1 class="am-title mb-0 me-auto">@Model.Chapter.Title · attempt @a.Number</h1>
+    @if (a.NeedsReview) { <span class="badge bg-label-warning" id="review-status">Submitted · Needs review</span> }
+    else { <span class="badge bg-label-success" id="review-status">Marked · @a.Score / @a.MaxScore</span> }
+  </div>
+  <p class="text-muted small mb-3">@a.Student.FullName (@a.Student.Email) · @Model.Chapter.Course · handed in @SmartSchoolAI.Services.SchoolTime.Show(a.SubmittedAt, "dd MMM yyyy, HH:mm") (@SmartSchoolAI.Services.SchoolTime.Label)</p>
+  @if (!Model.SameVersion)
+  {
+    <div class="alert alert-warning small">This attempt answered version @a.TestVersion of the test; the questions have changed since. It is shown read-only.</div>
+  }
+
+  <form method="post" action="/AMath/Review/@a.Id" id="review-form">
+    @Html.AntiForgeryToken()
+    <div id="review-root" class="amath-lesson"></div>
+    @if (a.NeedsReview && Model.SameVersion)
+    {
+      <div class="am-exit-bar"><button type="submit" class="primary" id="save-review">Save marks — the student then sees the result</button></div>
+    }
+  </form>
+</div>
+
+@section Scripts {
+  <script type="application/json" id="review-data">@Html.Raw(System.Text.Json.JsonSerializer.Serialize(new { test = System.Text.Json.Nodes.JsonNode.Parse(Model.TestJson), results = System.Text.Json.Nodes.JsonNode.Parse(Model.ResultsJson), answers = System.Text.Json.Nodes.JsonNode.Parse(Model.AnswersJson), editable = a.NeedsReview && Model.SameVersion }))</script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
+  <script src="~/amath/math.js" asp-append-version="true"></script>
+  <script src="~/amath/graph-editor.js" asp-append-version="true"></script>
+  <script>
+    // The attempt as the teacher marks it: each part's question, the student's answer (a drawing over the question's
+    // figure), the automatic mark, and — for drawings and explanations — the criteria, the solution and a marks box.
+    (function () {
+      const d = JSON.parse(document.getElementById('review-data').textContent), m = window.AMathMath, esc = m.esc;
+      const root = document.getElementById('review-root');
+      const shown = v => v === undefined || v === '' ? '<em>no answer</em>' : esc(String(v));
+      root.innerHTML = d.test.questions.map(q => `<section class="study-question" data-question="${q.id}"><h3>${q.number}. ${q.stem || ''}</h3>
+        ${q.figure ? `<figure class="am-figure">${m.plot(q.figure)}</figure>` : ''}
+        ${q.parts.map(p => {
+          const r = d.results[p.id] || {}, ans = d.answers[p.id] || {}, manual = r.status === 'review' || r.status === 'reviewed';
+          return `<div class="am-part" data-part="${p.id}" data-status="${r.status || ''}"><p class="am-part-prompt">${p.label ? `<span class="am-part-label">${esc(p.label)}</span> ` : ''}${p.prompt} <span class="am-marks">[${p.marks}]</span></p>
+            ${p.inputs.map(i => i.kind === 'drawing'
+              ? `<div class="am-review-drawing"><div class="small text-muted mb-1">The student's drawing over the question's figure (${(ans[i.id]?.objects || []).length} objects)</div><div class="am-draw" data-show="${p.id}:${i.id}"></div></div>`
+              : `<div class="am-review-answer"><span class="text-muted">${esc(i.label || 'Answer')}</span> ${i.kind === 'choice' ? (Number.isInteger(ans[i.id]) ? i.options[ans[i.id]] : '<em>no answer</em>') : i.kind === 'text' ? `<div class="am-review-text">${shown(ans[i.id])}</div>` : `<code>${shown(ans[i.id])}</code>`}
+                 ${p.key && p.key[i.id] ? `<span class="small text-muted"> · key: <code>${esc(p.key[i.id].value ?? (p.key[i.id].values || []).join(', '))}</code></span>` : ''}</div>`).join('')}
+            <div class="am-review-mark">${manual
+              ? `<label>Marks <input type="number" name="mark-${p.id}" min="0" max="${p.marks}" step="1" value="${r.status === 'reviewed' ? r.marks : ''}" ${d.editable ? 'required' : 'disabled'}> / ${p.marks}</label>
+                 ${p.criteria ? `<div class="small"><strong>Criteria:</strong> ${esc(p.criteria)}</div>` : ''}`
+              : `<span class="badge bg-label-${r.status === 'correct' ? 'success' : 'secondary'}">${{ correct: 'Correct', incorrect: 'Not correct', blank: 'Not answered' }[r.status] || ''} · ${r.marks ?? 0} / ${p.marks}</span>`}
+              ${p.solution ? `<details class="am-solution"><summary>Solution</summary><div>${p.solution}</div></details>` : ''}</div></div>`;
+        }).join('')}</section>`).join('');
+      m.tex(root);
+      root.querySelectorAll('[data-show]').forEach(host => {
+        const [pid, iid] = host.dataset.show.split(':');
+        const part = d.test.questions.flatMap(q => q.parts).find(p => p.id === pid), input = part.inputs.find(i => i.id === iid);
+        window.AMathGraphEditor.show(host, input.drawing || {}, d.answers[pid]?.[iid]);
+      });
+    })();
+  </script>
+}

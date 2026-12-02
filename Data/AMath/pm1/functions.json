@@ -1,0 +1,355 @@
+{
+  "key": "pm1-functions",
+  "title": "Functions",
+  "summary": "Mappings, domain and range, composite and inverse functions, and how translations, reflections and stretches move a graph — with a sketching exit test.",
+  "overview": {
+    "lead": "A function is a rule that sends every input to exactly one output. In this chapter you will build functions from other functions, undo them, and predict how a graph moves when its equation changes — the skills behind every curve sketch in the course.",
+    "goals": [
+      "say whether a mapping is a function and state its domain and range",
+      "form composite functions such as $fg(x)$ and know that the order matters",
+      "find an inverse function, its domain, and when it exists (a one-one function)",
+      "relate the graphs of $f$ and $f^{-1}$ by reflection in $y = x$",
+      "transform graphs: $y = f(x) + a$, $y = f(x + a)$, $y = -f(x)$, $y = f(-x)$, $y = af(x)$, $y = f(ax)$ and combinations of them"
+    ],
+    "figures": [
+      { "xMin": -4, "xMax": 6, "yMin": -4, "yMax": 6, "alt": "The graph of y = x² − 2 for x ≥ 0, its inverse y = √(x + 2), and the line y = x",
+        "curves": [ { "fn": "x^2-2", "from": 0, "to": 2.9, "label": { "x": 2.1, "y": 4.6, "text": "y = f(x)" } },
+                    { "fn": "sqrt(x+2)", "from": -2, "to": 6, "accent": true, "label": { "x": 3.6, "y": 1.4, "text": "y = f⁻¹(x)" } },
+                    { "fn": "x", "dashed": true, "label": { "x": 4.6, "y": 5.3, "text": "y = x" } } ] }
+    ]
+  },
+  "vocab": [
+    [ "Mapping", "$x \\mapsto 2x + 1$", "A rule that pairs each input with an output. One-one, many-one, one-many and many-many describe how inputs and outputs are paired." ],
+    [ "Function", "$f: x \\mapsto x^2,\\ x \\in \\mathbb{R}$", "A mapping in which every input in the domain has exactly one output (one-one or many-one)." ],
+    [ "Domain", "$x \\ge 0$", "The set of inputs the function is defined for. Changing the domain changes the function." ],
+    [ "Range", "$f(x) \\ge -2$", "The set of outputs the function actually produces from its domain." ],
+    [ "Composite function", "$fg(x) = f(g(x))$", "Apply $g$ first, then $f$. $fg$ exists only when the range of $g$ lies inside the domain of $f$." ],
+    [ "Inverse function", "$f^{-1}$", "The function that undoes $f$. It exists only when $f$ is one-one; its domain is the range of $f$." ],
+    [ "Translation", "$\\begin{pmatrix} a \\\\ b \\end{pmatrix}$", "Every point moves $a$ right and $b$ up; the shape does not change." ],
+    [ "Stretch", "$y = 3f(x)$", "Every point moves away from an axis in a fixed ratio, the stretch factor." ]
+  ],
+  "warmupBrief": "Substitution, completing the square and solving quadratics are used throughout this chapter.",
+  "warmup": [
+    { "prompt": "If $f(x) = 3x - 4$, find $f(-2)$.", "inputs": [ { "label": "f(−2) =", "kind": "number" } ], "answers": [ { "value": "-10" } ],
+      "hint": "Replace every $x$ with $-2$ (brackets help).", "solution": "$f(-2) = 3(-2) - 4 = -10$." },
+    { "prompt": "Write $x^2 - 6x + 2$ in the form $(x - p)^2 + q$.", "inputs": [ { "label": "p =", "kind": "number" }, { "label": "q =", "kind": "number" } ], "answers": [ { "value": "3" }, { "value": "-7" } ],
+      "hint": "Halve the coefficient of $x$, then subtract its square.", "solution": "$x^2 - 6x + 2 = (x - 3)^2 - 9 + 2 = (x - 3)^2 - 7$." },
+    { "prompt": "Make $x$ the subject of $y = 5 - 2x$.", "inputs": [ { "label": "x =", "kind": "expression", "placeholder": "in terms of y" } ], "answers": [ { "value": "(5-y)/2" } ],
+      "hint": "Move the $x$ term to one side first.", "solution": "$2x = 5 - y$, so $x = \\dfrac{5 - y}{2}$." }
+  ],
+  "sections": [
+    {
+      "id": "2.1", "title": "Definition of a function",
+      "theory": {
+        "lead": "Inputs, outputs and the rule that joins them.",
+        "rule": "$f: x \\mapsto \\text{rule},\\quad x \\in \\text{domain} \\qquad \\text{range} = \\{f(x) : x \\text{ in the domain}\\}$",
+        "ideas": [
+          [ "One output for each input", "A function never gives two outputs for one input. On a graph: every vertical line through the domain meets the curve exactly once." ],
+          [ "The domain is part of the function", "$x \\mapsto x^2$ for $x \\in \\mathbb{R}$ and $x \\mapsto x^2$ for $x \\ge 0$ are different functions: the second one is one-one." ],
+          [ "Finding the range", "Sketch the graph over the domain only and read off the lowest and highest $y$-values. For a quadratic, completing the square gives the vertex, which is often an end of the range." ],
+          [ "Watch the end points", "If the domain is $-1 \\le x \\le 3$, check $f(-1)$, $f(3)$ and any turning point between them — the range uses the smallest and the largest of these." ]
+        ],
+        "figures": [
+          { "xMin": -2, "xMax": 4, "yMin": -2, "yMax": 6, "alt": "y = (x − 1)² − 1 drawn only for −1 ≤ x ≤ 3; its range is −1 ≤ y ≤ 3",
+            "curves": [ { "fn": "(x-1)^2-1", "from": -1, "to": 3, "label": { "x": 2.7, "y": 4.4, "text": "f(x) = (x − 1)² − 1, −1 ≤ x ≤ 3" } } ],
+            "points": [ { "x": -1, "y": 3, "label": "(−1, 3)" }, { "x": 3, "y": 3, "label": "(3, 3)" }, { "x": 1, "y": -1, "label": "vertex (1, −1)", "dy": 16 } ],
+            "caption": "Range: $-1 \\le f(x) \\le 3$ — the vertex gives the lowest value, the end points the highest." }
+        ]
+      },
+      "worked": {
+        "title": "The range of a quadratic on a restricted domain",
+        "problem": "$f(x) = x^2 - 4x + 1$ for $0 \\le x \\le 5$. Find the range of $f$.",
+        "steps": [
+          [ "$f(x) = (x - 2)^2 - 3$", "Complete the square to find the vertex $(2, -3)$." ],
+          [ "$x = 2$ lies in $0 \\le x \\le 5$", "So the minimum value $-3$ is reached inside the domain." ],
+          [ "$f(0) = 1,\\quad f(5) = 6$", "Check both ends of the domain." ],
+          [ "$-3 \\le f(x) \\le 6$", "The range runs from the smallest value to the largest." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "$f(x) = 2x + 3$ for $-1 \\le x \\le 4$. State the range of $f$.", "inputs": [ { "label": "smallest value", "kind": "number" }, { "label": "largest value", "kind": "number" } ],
+          "answers": [ { "value": "1" }, { "value": "11" } ], "hint": "A straight line with positive gradient: use the ends of the domain.", "solution": "$f(-1) = 1$ and $f(4) = 11$, so $1 \\le f(x) \\le 11$." },
+        { "prompt": "$g(x) = (x + 1)^2 + 2$ for $x \\in \\mathbb{R}$. State the least value in the range of $g$.", "inputs": [ { "label": "g(x) ≥", "kind": "number" } ],
+          "answers": [ { "value": "2" } ], "hint": "A square is never negative.", "solution": "$(x + 1)^2 \\ge 0$, so $g(x) \\ge 2$." }
+      ],
+      "mistake": {
+        "title": "Using only the end points",
+        "work": "$f(x) = x^2 - 2x$ for $-1 \\le x \\le 3$.<br>$f(-1) = 3,\\ f(3) = 3$, so the range is $f(x) = 3$.",
+        "fix": "The vertex $(1, -1)$ lies inside the domain, so the curve goes down to $-1$ between the end points. The range is $-1 \\le f(x) \\le 3$.",
+        "question": { "prompt": "What is the correct range?", "inputs": [ { "kind": "choice", "options": [ "$f(x) = 3$", "$-1 \\le f(x) \\le 3$", "$0 \\le f(x) \\le 3$" ] } ],
+          "answers": [ { "value": 1 } ], "hint": "Complete the square: where is the vertex?", "solution": "$f(x) = (x - 1)^2 - 1$ has its minimum $-1$ at $x = 1$, inside the domain." }
+      }
+    },
+    {
+      "id": "2.2", "title": "Composite functions",
+      "theory": {
+        "lead": "Feeding one function into another.",
+        "rule": "$fg(x) = f\\big(g(x)\\big) \\qquad \\text{apply } g \\text{ first, then } f$",
+        "ideas": [
+          [ "Read from the right", "In $fg(x)$ the function next to $x$ acts first. $f^2(x)$ means $ff(x)$, not $\\big(f(x)\\big)^2$." ],
+          [ "Order matters", "Usually $fg(x) \\ne gf(x)$: with $f(x) = x + 1$ and $g(x) = x^2$, $fg(x) = x^2 + 1$ but $gf(x) = (x + 1)^2$." ],
+          [ "When does $fg$ exist?", "Every output of $g$ must be an allowed input of $f$: the range of $g$ must lie within the domain of $f$." ],
+          [ "Solving $fg(x) = k$", "Either form $fg(x)$ and solve, or work backwards: solve $f(u) = k$, then $g(x) = u$." ]
+        ]
+      },
+      "worked": {
+        "title": "Forming and solving a composite",
+        "problem": "$f(x) = 2x - 1$ and $g(x) = x^2 + 3$. Find $gf(x)$ and solve $gf(x) = 12$.",
+        "steps": [
+          [ "$gf(x) = g(2x - 1) = (2x - 1)^2 + 3$", "Put the whole of $f(x)$ into $g$." ],
+          [ "$(2x - 1)^2 + 3 = 12 \\Rightarrow (2x - 1)^2 = 9$", "Subtract 3." ],
+          [ "$2x - 1 = \\pm 3$", "Take both square roots." ],
+          [ "$x = 2$ or $x = -1$", "Both values are in the domain $\\mathbb{R}$." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "$f(x) = 3x + 2$ and $g(x) = x^2$. Find $fg(x)$.", "inputs": [ { "label": "fg(x) =", "kind": "expression" } ], "answers": [ { "value": "3x^2+2" } ],
+          "hint": "Square first, then apply $f$.", "solution": "$fg(x) = f(x^2) = 3x^2 + 2$." },
+        { "prompt": "With the same $f$ and $g$, solve $gf(x) = 25$.", "inputs": [ { "label": "x =", "kind": "numbers", "placeholder": "both values, e.g. 1, −2" } ], "answers": [ { "values": [ "1", "-7/3" ] } ],
+          "hint": "$gf(x) = (3x + 2)^2$.", "solution": "$(3x + 2)^2 = 25 \\Rightarrow 3x + 2 = \\pm 5 \\Rightarrow x = 1$ or $x = -\\tfrac{7}{3}$." }
+      ],
+      "mistake": {
+        "title": "Composing in the wrong order",
+        "work": "$f(x) = x + 4,\\ g(x) = 2x$.<br>$fg(x) = 2(x + 4) = 2x + 8$",
+        "fix": "$fg(x)$ applies $g$ first: $fg(x) = f(2x) = 2x + 4$. The student found $gf(x)$.",
+        "question": { "prompt": "Which is $fg(3)$?", "inputs": [ { "kind": "choice", "options": [ "$10$", "$14$", "$7$" ] } ], "answers": [ { "value": 0 } ],
+          "hint": "$g(3)$ first.", "solution": "$g(3) = 6$, then $f(6) = 10$." }
+      }
+    },
+    {
+      "id": "2.3", "title": "Inverse functions",
+      "theory": {
+        "lead": "Undoing a function — and when that is possible.",
+        "rule": "$f^{-1}f(x) = x \\qquad \\text{domain of } f^{-1} = \\text{range of } f$",
+        "ideas": [
+          [ "Only one-one functions have inverses", "If two inputs give the same output, the inverse could not know which to return. Restricting the domain (e.g. $x \\ge 2$ for a quadratic with vertex at $x = 2$) can make a function one-one." ],
+          [ "The method", "Write $y = f(x)$, make $x$ the subject, then swap the letters: $f^{-1}(x)$ is that expression in $x$." ],
+          [ "Choosing the square root", "With a restricted quadratic, keep the root whose sign matches the domain: for $x \\ge 2$ take $x = 2 + \\sqrt{\\dots}$." ],
+          [ "State the domain", "The domain of $f^{-1}$ is the range of $f$ — always write it." ]
+        ]
+      },
+      "worked": {
+        "title": "The inverse of a restricted quadratic",
+        "problem": "$f(x) = (x - 3)^2 + 1$ for $x \\ge 3$. Find $f^{-1}(x)$ and state its domain.",
+        "steps": [
+          [ "$y = (x - 3)^2 + 1$", "Start from $y = f(x)$." ],
+          [ "$(x - 3)^2 = y - 1$", "Isolate the square." ],
+          [ "$x = 3 + \\sqrt{y - 1}$", "$x \\ge 3$, so $x - 3 \\ge 0$: take the positive root." ],
+          [ "$f^{-1}(x) = 3 + \\sqrt{x - 1},\\quad x \\ge 1$", "Swap letters; the domain is the range of $f$, $f(x) \\ge 1$." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "$f(x) = 4x - 7$. Find $f^{-1}(x)$.", "inputs": [ { "label": "f⁻¹(x) =", "kind": "expression" } ], "answers": [ { "value": "(x+7)/4" } ],
+          "hint": "$y = 4x - 7$; make $x$ the subject.", "solution": "$x = \\dfrac{y + 7}{4}$, so $f^{-1}(x) = \\dfrac{x + 7}{4}$." },
+        { "prompt": "$g(x) = x^2 + 2$ for $x \\le 0$. Find $g^{-1}(x)$.", "inputs": [ { "label": "g⁻¹(x) =", "kind": "expression" } ], "answers": [ { "value": "-sqrt(x-2)" } ],
+          "hint": "The domain is $x \\le 0$: which root?", "solution": "$x^2 = y - 2$ and $x \\le 0$, so $g^{-1}(x) = -\\sqrt{x - 2}$, for $x \\ge 2$." }
+      ],
+      "mistake": {
+        "title": "The wrong square root",
+        "work": "$f(x) = (x + 1)^2$ for $x \\le -1$.<br>$f^{-1}(x) = \\sqrt{x} - 1$",
+        "fix": "The domain $x \\le -1$ means $x + 1 \\le 0$, so $x + 1 = -\\sqrt{y}$: $f^{-1}(x) = -1 - \\sqrt{x}$. Check: $f^{-1}(4)$ must be $-3$ (since $f(-3) = 4$), and $\\sqrt{4} - 1 = 1$ is not even in the domain of $f$.",
+        "question": { "prompt": "Which is $f^{-1}(9)$?", "inputs": [ { "kind": "choice", "options": [ "$2$", "$-4$", "$-2$" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "Which input $x \\le -1$ gives $(x + 1)^2 = 9$?", "solution": "$x + 1 = -3$, so $x = -4$." }
+      }
+    },
+    {
+      "id": "2.4", "title": "The graph of a function and its inverse",
+      "theory": {
+        "lead": "Swapping $x$ and $y$ reflects the graph.",
+        "rule": "$y = f^{-1}(x) \\text{ is the reflection of } y = f(x) \\text{ in the line } y = x$",
+        "ideas": [
+          [ "Why a reflection", "If $(a, b)$ is on $y = f(x)$ then $f^{-1}(b) = a$, so $(b, a)$ is on $y = f^{-1}(x)$. Swapping coordinates is reflecting in $y = x$." ],
+          [ "Use equal scales", "Draw both axes to the same scale, or the reflection will not look like one." ],
+          [ "Where they meet", "The graphs of $f$ and $f^{-1}$ can only meet on $y = x$ when $f$ is increasing: solve $f(x) = x$." ],
+          [ "End points swap too", "If $f$ starts at $(0, -2)$, then $f^{-1}$ starts at $(-2, 0)$." ]
+        ],
+        "figures": [
+          { "xMin": -3, "xMax": 6, "yMin": -3, "yMax": 6, "alt": "y = 2x − 1, its inverse (x + 1)/2 and the mirror line y = x; corresponding points (2, 3) and (3, 2)",
+            "curves": [ { "fn": "2x-1", "label": { "x": 2.7, "y": 5.4, "text": "y = 2x − 1" } }, { "fn": "(x+1)/2", "accent": true, "label": { "x": 4.2, "y": 2.0, "text": "y = (x + 1)/2" } }, { "fn": "x", "dashed": true } ],
+            "points": [ { "x": 2, "y": 3, "label": "(2, 3)" }, { "x": 3, "y": 2, "label": "(3, 2)", "dy": 16 }, { "x": 1, "y": 1, "label": "(1, 1)", "dx": -40 } ],
+            "caption": "Each point of one graph has its mirror image in $y = x$ on the other." }
+        ]
+      },
+      "worked": {
+        "title": "Where a function meets its inverse",
+        "problem": "$f(x) = x^2 - 2$ for $x \\ge 0$. Find where the graphs of $y = f(x)$ and $y = f^{-1}(x)$ meet.",
+        "steps": [
+          [ "$f$ is increasing for $x \\ge 0$", "So the graphs meet on the line $y = x$." ],
+          [ "$x^2 - 2 = x \\Rightarrow x^2 - x - 2 = 0$", "Solve $f(x) = x$." ],
+          [ "$(x - 2)(x + 1) = 0$", "Factorise." ],
+          [ "$(2, 2)$", "$x = -1$ is outside the domain $x \\ge 0$." ]
+        ],
+        "figures": [
+          { "xMin": -3, "xMax": 5, "yMin": -3, "yMax": 5, "alt": "y = x² − 2 (x ≥ 0) and its inverse meeting at (2, 2) on y = x",
+            "curves": [ { "fn": "x^2-2", "from": 0, "to": 2.6 }, { "fn": "sqrt(x+2)", "from": -2, "to": 5, "accent": true }, { "fn": "x", "dashed": true } ],
+            "points": [ { "x": 2, "y": 2, "label": "(2, 2)" } ] }
+        ]
+      },
+      "practice": [
+        { "prompt": "The point $(4, -1)$ lies on $y = f(x)$. Which point must lie on $y = f^{-1}(x)$? Give its $x$- and $y$-coordinates.", "inputs": [ { "label": "x =", "kind": "number" }, { "label": "y =", "kind": "number" } ],
+          "answers": [ { "value": "-1" }, { "value": "4" } ], "hint": "Swap the coordinates.", "solution": "$(-1, 4)$." },
+        { "prompt": "$f(x) = 3x - 4$. Find the point where $y = f(x)$ and $y = f^{-1}(x)$ meet: give its $x$-coordinate.", "inputs": [ { "label": "x =", "kind": "number" } ],
+          "answers": [ { "value": "2" } ], "hint": "Solve $f(x) = x$.", "solution": "$3x - 4 = x \\Rightarrow x = 2$; the point is $(2, 2)$." }
+      ]
+    },
+    {
+      "id": "2.5", "title": "Transformations of functions",
+      "theory": {
+        "lead": "Translations: changes outside the bracket move the graph up or down, changes inside move it sideways — the opposite way to the sign.",
+        "rule": "$y = f(x) + a:\\ \\begin{pmatrix} 0 \\\\ a \\end{pmatrix} \\qquad y = f(x + a):\\ \\begin{pmatrix} -a \\\\ 0 \\end{pmatrix}$",
+        "ideas": [
+          [ "Outside: up and down", "Adding $a$ to the output lifts every point by $a$." ],
+          [ "Inside: left and right", "$f(x + a)$ reaches the old value of $f(x)$ when $x$ is $a$ smaller, so the graph moves $a$ to the left." ],
+          [ "Write the vector", "A translation is described by a vector $\\begin{pmatrix} p \\\\ q \\end{pmatrix}$: $y = f(x - p) + q$." ],
+          [ "Key points move with it", "Vertex, intercepts and asymptotes all move by the same vector — track them when you sketch." ]
+        ],
+        "figures": [
+          { "xMin": -4, "xMax": 6, "yMin": -3, "yMax": 7, "alt": "y = x² and the translated curve y = (x − 2)² + 1",
+            "curves": [ { "fn": "x^2", "label": { "x": -2.9, "y": 6.2, "text": "y = x²" } }, { "fn": "(x-2)^2+1", "accent": true, "label": { "x": 3.6, "y": 6.2, "text": "y = (x − 2)² + 1" } } ],
+            "points": [ { "x": 0, "y": 0 }, { "x": 2, "y": 1, "label": "(2, 1)" } ],
+            "caption": "$y = (x - 2)^2 + 1$ is $y = x^2$ translated by $\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}$." }
+        ]
+      },
+      "worked": {
+        "title": "Finding the equation after a translation",
+        "problem": "The curve $y = x^2 - 3x$ is translated by $\\begin{pmatrix} 1 \\\\ -2 \\end{pmatrix}$. Find the new equation in the form $y = ax^2 + bx + c$.",
+        "steps": [
+          [ "$y = f(x - 1) - 2$", "Right 1: replace $x$ by $x - 1$; down 2: subtract 2." ],
+          [ "$y = (x - 1)^2 - 3(x - 1) - 2$", "Substitute." ],
+          [ "$y = x^2 - 2x + 1 - 3x + 3 - 2$", "Expand." ],
+          [ "$y = x^2 - 5x + 2$", "Collect terms." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "$y = x^2$ is translated by $\\begin{pmatrix} -3 \\\\ 4 \\end{pmatrix}$. Give the new equation.", "inputs": [ { "label": "y =", "kind": "expression" } ], "answers": [ { "value": "(x+3)^2+4" } ],
+          "hint": "Left 3: replace $x$ by $x + 3$.", "solution": "$y = (x + 3)^2 + 4$." },
+        { "prompt": "Which vector maps $y = \\sqrt{x}$ onto $y = \\sqrt{x - 5} - 1$? Give its components.", "inputs": [ { "label": "x-component", "kind": "number" }, { "label": "y-component", "kind": "number" } ],
+          "answers": [ { "value": "5" }, { "value": "-1" } ], "hint": "$x - 5$ inside means 5 to the right.", "solution": "$\\begin{pmatrix} 5 \\\\ -1 \\end{pmatrix}$." }
+      ],
+      "mistake": {
+        "title": "Moving the wrong way",
+        "work": "$y = (x + 4)^2$ is $y = x^2$ moved 4 units to the right.",
+        "fix": "$(x + 4)^2$ is zero at $x = -4$: the vertex moved from $0$ to $-4$, i.e. 4 units to the left. The translation is $\\begin{pmatrix} -4 \\\\ 0 \\end{pmatrix}$.",
+        "question": { "prompt": "Where is the vertex of $y = (x + 4)^2 - 1$?", "inputs": [ { "kind": "choice", "options": [ "$(4, -1)$", "$(-4, -1)$", "$(-4, 1)$" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "Where is the bracket zero?", "solution": "At $x = -4$, $y = -1$." }
+      }
+    },
+    {
+      "id": "2.6", "title": "Reflections",
+      "theory": {
+        "lead": "A minus sign outside reflects in the $x$-axis; inside, in the $y$-axis.",
+        "rule": "$y = -f(x):\\ \\text{reflection in the } x\\text{-axis} \\qquad y = f(-x):\\ \\text{reflection in the } y\\text{-axis}$",
+        "ideas": [
+          [ "$y = -f(x)$", "Every output changes sign: $(a, b) \\to (a, -b)$. Points on the $x$-axis stay put." ],
+          [ "$y = f(-x)$", "The value that was at $x = a$ is now at $x = -a$: $(a, b) \\to (-a, b)$. Points on the $y$-axis stay put." ],
+          [ "Even and odd", "If $f(-x) = f(x)$ the graph is its own reflection in the $y$-axis (e.g. $x^2$)." ],
+          [ "Describe fully", "Always name the mirror line: “a reflection in the $x$-axis”." ]
+        ],
+        "figures": [
+          { "xMin": -4, "xMax": 4, "yMin": -5, "yMax": 5, "alt": "y = √(x + 1) + 1 reflected in the x-axis and in the y-axis",
+            "curves": [ { "fn": "sqrt(x+1)+1", "from": -1, "to": 4, "label": { "x": 2.4, "y": 3.4, "text": "y = f(x)" } },
+                        { "fn": "-(sqrt(x+1)+1)", "from": -1, "to": 4, "accent": true, "label": { "x": 2.2, "y": -3.6, "text": "y = −f(x)" } },
+                        { "fn": "sqrt(-x+1)+1", "from": -4, "to": 1, "dashed": true, "label": { "x": -3.9, "y": 3.6, "text": "y = f(−x)" } } ] }
+        ]
+      },
+      "worked": {
+        "title": "Equations of reflected graphs",
+        "problem": "$f(x) = x^2 - 4x + 1$. Find, in expanded form, the equation of $y = f(-x)$ and of $y = -f(x)$.",
+        "steps": [
+          [ "$f(-x) = (-x)^2 - 4(-x) + 1$", "Replace each $x$ by $-x$." ],
+          [ "$y = x^2 + 4x + 1$", "Reflection in the $y$-axis: the vertex moves from $(2, -3)$ to $(-2, -3)$." ],
+          [ "$-f(x) = -(x^2 - 4x + 1)$", "Change the sign of the whole output." ],
+          [ "$y = -x^2 + 4x - 1$", "Reflection in the $x$-axis: the vertex moves to $(2, 3)$." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "$f(x) = 2x^3 + x - 5$. Write $f(-x)$ in expanded form.", "inputs": [ { "label": "f(−x) =", "kind": "expression" } ], "answers": [ { "value": "-2x^3-x-5" } ],
+          "hint": "$(-x)^3 = -x^3$.", "solution": "$f(-x) = -2x^3 - x - 5$." },
+        { "prompt": "The point $(3, -2)$ lies on $y = f(x)$. Which point lies on $y = -f(-x)$?", "inputs": [ { "label": "x =", "kind": "number" }, { "label": "y =", "kind": "number" } ],
+          "answers": [ { "value": "-3" }, { "value": "2" } ], "hint": "Both reflections: both coordinates change sign.", "solution": "$(-3, 2)$." }
+      ]
+    },
+    {
+      "id": "2.7", "title": "Stretches",
+      "theory": {
+        "lead": "Multiplying outside stretches vertically; multiplying inside stretches horizontally by the reciprocal.",
+        "rule": "$y = af(x):\\ \\text{stretch, factor } a,\\ \\text{parallel to the } y\\text{-axis} \\qquad y = f(ax):\\ \\text{stretch, factor } \\tfrac{1}{a},\\ \\text{parallel to the } x\\text{-axis}$",
+        "ideas": [
+          [ "Vertical stretch", "$(p, q) \\to (p, aq)$. Roots (on the $x$-axis) do not move." ],
+          [ "Horizontal stretch", "$f(ax)$ reaches the old value at $x$ divided by $a$: $(p, q) \\to (\\tfrac{p}{a}, q)$. The $y$-intercept does not move." ],
+          [ "Factor less than 1", "A stretch with factor $\\tfrac{1}{2}$ squashes the graph to half its size in that direction." ],
+          [ "Describe fully", "Say “a stretch, stretch factor 3, parallel to the $y$-axis”." ]
+        ],
+        "figures": [
+          { "xMin": -1, "xMax": 7, "yMin": -3, "yMax": 7, "alt": "y = x(4 − x), the vertical stretch y = 2x(4 − x) and the horizontal stretch y = (x/2)(4 − x/2)",
+            "curves": [ { "fn": "x*(4-x)", "from": -0.5, "to": 4.5, "label": { "x": 3.9, "y": 2.4, "text": "y = f(x)" } },
+                        { "fn": "2*x*(4-x)", "from": -0.2, "to": 4.2, "accent": true, "label": { "x": 2.4, "y": 6.6, "text": "y = 2f(x)" } },
+                        { "fn": "(x/2)*(4-x/2)", "from": -0.5, "to": 8, "dashed": true, "label": { "x": 5.4, "y": 4.1, "text": "y = f(x/2)" } } ] }
+        ]
+      },
+      "worked": {
+        "title": "Which stretch?",
+        "problem": "Describe the transformation that maps $y = x^2 - 3x$ onto $y = 4x^2 - 6x$.",
+        "steps": [
+          [ "$4x^2 - 6x = (2x)^2 - 3(2x)$", "Look for $f$ of something: the new equation is $f(2x)$." ],
+          [ "$y = f(2x)$", "A factor inside the bracket: a horizontal stretch." ],
+          [ "Stretch factor $\\tfrac{1}{2}$, parallel to the $x$-axis", "Inside factor 2 gives stretch factor $\\tfrac12$." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "$y = \\sqrt{x}$ is stretched parallel to the $y$-axis with stretch factor 3. Give the new equation.", "inputs": [ { "label": "y =", "kind": "expression" } ], "answers": [ { "value": "3sqrt(x)" } ],
+          "hint": "Outside the function.", "solution": "$y = 3\\sqrt{x}$." },
+        { "prompt": "$y = f(x)$ passes through $(6, 2)$. Through which point does $y = f(3x)$ pass?", "inputs": [ { "label": "x =", "kind": "number" }, { "label": "y =", "kind": "number" } ],
+          "answers": [ { "value": "2" }, { "value": "2" } ], "hint": "$x$-coordinates are divided by 3.", "solution": "$(2, 2)$." }
+      ]
+    },
+    {
+      "id": "2.8", "title": "Combined transformations",
+      "theory": {
+        "lead": "Two or more transformations: the order can change the result.",
+        "rule": "$y = af(x) + b:\\ \\text{stretch by } a, \\text{ then translate by } \\begin{pmatrix} 0 \\\\ b \\end{pmatrix}$",
+        "ideas": [
+          [ "Outside: follow the arithmetic", "For $y = af(x) + b$ the output is multiplied first, then $b$ is added: stretch, then translate. Translating first would give $a(f(x) + b)$." ],
+          [ "Inside: undo in reverse", "For $y = f(ax + b)$, write $f\\big(a(x + \\tfrac{b}{a})\\big)$: translate by $\\begin{pmatrix} -b \\\\ 0 \\end{pmatrix}$ then stretch by $\\tfrac1a$ — or stretch first and then translate by $\\begin{pmatrix} -\\tfrac{b}{a} \\\\ 0 \\end{pmatrix}$." ],
+          [ "Horizontal and vertical are independent", "A change inside and a change outside can be done in either order." ],
+          [ "Check with a point", "Track one point, e.g. the vertex, through each step and compare with the final equation." ]
+        ],
+        "figures": [
+          { "xMin": -3, "xMax": 5, "yMin": -4, "yMax": 6, "alt": "y = x², y = 2x² and y = 2x² − 3",
+            "curves": [ { "fn": "x^2", "label": { "x": -2.6, "y": 5.4, "text": "y = x²" } }, { "fn": "2x^2", "dashed": true }, { "fn": "2x^2-3", "accent": true, "label": { "x": 1.9, "y": 3.6, "text": "y = 2x² − 3" } } ],
+            "caption": "Stretch by 2 (dashed), then translate by $\\begin{pmatrix} 0 \\\\ -3 \\end{pmatrix}$." }
+        ]
+      },
+      "worked": {
+        "title": "Building an equation from two transformations",
+        "problem": "The graph of $y = f(x)$ is reflected in the $x$-axis and then translated by $\\begin{pmatrix} 0 \\\\ 4 \\end{pmatrix}$. Write the new equation in terms of $f$, and describe what happens to the point $(1, 3)$.",
+        "steps": [
+          [ "$y = -f(x)$", "Reflection in the $x$-axis." ],
+          [ "$y = -f(x) + 4$", "Then add 4 to every output." ],
+          [ "$(1, 3) \\to (1, -3) \\to (1, 1)$", "Track the point through both steps." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "$y = x^2$ is translated by $\\begin{pmatrix} 2 \\\\ 0 \\end{pmatrix}$ and then stretched parallel to the $y$-axis with factor 3. Give the new equation.", "inputs": [ { "label": "y =", "kind": "expression" } ], "answers": [ { "value": "3(x-2)^2" } ],
+          "hint": "Translate inside, then multiply the whole output.", "solution": "$y = 3(x - 2)^2$." },
+        { "prompt": "The vertex of $y = f(x)$ is $(2, 5)$. Find the vertex of $y = 2f(x) - 1$.", "inputs": [ { "label": "x =", "kind": "number" }, { "label": "y =", "kind": "number" } ],
+          "answers": [ { "value": "2" }, { "value": "9" } ], "hint": "Double the $y$-coordinate, then subtract 1.", "solution": "$(2, 2 \\times 5 - 1) = (2, 9)$." }
+      ],
+      "mistake": {
+        "title": "Translating before stretching",
+        "work": "$y = 2f(x) + 6$: translate by $\\begin{pmatrix} 0 \\\\ 6 \\end{pmatrix}$, then stretch parallel to the $y$-axis, factor 2.",
+        "fix": "That order gives $2\\big(f(x) + 6\\big) = 2f(x) + 12$. Either stretch first then translate by $\\begin{pmatrix} 0 \\\\ 6 \\end{pmatrix}$, or translate by $\\begin{pmatrix} 0 \\\\ 3 \\end{pmatrix}$ first and then stretch.",
+        "question": { "prompt": "Which sequence gives $y = 2f(x) + 6$?", "inputs": [ { "kind": "choice", "options": [ "Translate $\\begin{pmatrix} 0 \\\\ 6 \\end{pmatrix}$, then stretch factor 2", "Stretch factor 2, then translate $\\begin{pmatrix} 0 \\\\ 6 \\end{pmatrix}$", "Stretch factor 6, then translate $\\begin{pmatrix} 0 \\\\ 2 \\end{pmatrix}$" ] } ],
+          "answers": [ { "value": 1 } ], "hint": "Follow the arithmetic: multiply, then add.", "solution": "Stretch then translate gives $2f(x)$ then $2f(x) + 6$." }
+      }
+    }
+  ],
+  "formulas": [
+    [ "Composite", "$fg(x) = f(g(x))$", "2.2" ],
+    [ "Inverse", "$ff^{-1}(x) = f^{-1}f(x) = x$", "2.3" ],
+    [ "Graph of the inverse", "$\\text{reflect } y = f(x) \\text{ in } y = x$", "2.4" ],
+    [ "Translations", "$y = f(x - p) + q:\\ \\begin{pmatrix} p \\\\ q \\end{pmatrix}$", "2.5" ],
+    [ "Reflections", "$y = -f(x),\\quad y = f(-x)$", "2.6" ],
+    [ "Stretches", "$y = af(x)\\ (\\parallel y),\\quad y = f(ax)\\ (\\parallel x, \\text{ factor } \\tfrac1a)$", "2.7" ]
+  ]
+}

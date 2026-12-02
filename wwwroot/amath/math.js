@@ -1,0 +1,238 @@
+// Cambridge Mathematics 9709 (A* Math) — shared maths for every chapter page:
+//   * AMathMath.parse(text): a typed expression ("3 − 2(x − 1)²", "√(x+2)", "2π") as a function of its letters;
+//   * AMathMath.sameNumber / sameSet / sameExpression: how practice answers are checked in the page (exit tests are
+//     checked on the server, with the same rules);
+//   * AMathMath.tex(element): $…$ and $$…$$ in lesson text typeset with KaTeX (already used across SmartSchoolAI);
+//   * AMathMath.plot(spec): a graph drawn from its equations, on true axes with ticks, scale and labels (SVG).
+(function () {
+  'use strict';
+
+  // ── Expressions ────────────────────────────────────────────────────────────────────────────────────────────────
+  const FUNCS = { sqrt: Math.sqrt, ln: Math.log, log: Math.log10, exp: Math.exp, sin: Math.sin, cos: Math.cos, tan: Math.tan,
+    abs: Math.abs, arcsin: Math.asin, arccos: Math.acos, arctan: Math.atan };
+  const FUNC_NAMES = Object.keys(FUNCS).sort((a, b) => b.length - a.length);
+
+  function normalise(raw) {
+    return String(raw ?? '').trim()
+      .replace(/[−–—]/g, '-').replace(/[×·⋅]/g, '*').replace(/÷/g, '/').replace(/²/g, '^2').replace(/³/g, '^3').replace(/⁴/g, '^4')
+      .replace(/½/g, '(1/2)').replace(/π/g, 'pi').replace(/√/g, 'sqrt').replace(/∞/g, 'inf').replace(/\*\*/g, '^');
+  }
+  function pow(b, e) {
+    if (b < 0 && Math.abs(e - Math.round(e)) > 1e-12) {
+      const inv = 1 / e, n = Math.round(inv);
+      if (Math.abs(inv - n) < 1e-9 && Math.abs(n % 2) === 1) return -Math.pow(-b, e);
+      return NaN;
+    }
+    return Math.pow(b, e);
+  }
+  /** A function of the letters ({x: 2}) and the set of letters, or null when the text is not an expression. */
+  function parse(raw) {
+    const s = normalise(raw);
+    if (!s || s.length > 200) return null;
+    let i = 0;
+    const vars = new Set();
+    const peek = () => { while (i < s.length && /\s/.test(s[i])) i++; return s[i] || ''; };
+    const fail = () => { throw new Error('parse'); };
+    function expr() {
+      let left = term();
+      for (;;) {
+        const c = peek();
+        if (c !== '+' && c !== '-') return left;
+        i++;
+        const right = term(), l = left;
+        left = c === '+' ? v => l(v) + right(v) : v => l(v) - right(v);
+      }
+    }
+    function term() {
+      let left = unary();
+      for (;;) {
+        const c = peek();
+        if (c === '*' || c === '/') { i++; const r = unary(), l = left; left = c === '*' ? v => l(v) * r(v) : v => l(v) / r(v); }
+        else if (/[A-Za-z0-9.(|]/.test(c)) { const r = power(), l = left; left = v => l(v) * r(v); }
+        else return left;
+      }
+    }
+    function unary() {
+      const c = peek();
+      if (c === '-') { i++; const u = unary(); return v => -u(v); }
+      if (c === '+') { i++; return unary(); }
+      return power();
+    }
+    function power() {
+      const b = primary();
+      if (peek() === '^') { i++; const e = peek() === '-' ? unary() : power(); return v => pow(b(v), e(v)); }
+      return b;
+    }
+    function primary() {
+      const c = peek();
+      if (c === '(') { i++; const e = expr(); if (peek() !== ')') fail(); i++; return e; }
+      if (c === '|') { i++; const e = expr(); if (peek() !== '|') fail(); i++; return v => Math.abs(e(v)); }
+      if (/[0-9.]/.test(c)) {
+        const m = /^[0-9]*\.?[0-9]+|^[0-9]+\.?/.exec(s.slice(i)); if (!m) fail();
+        i += m[0].length; const n = Number(m[0]); if (!Number.isFinite(n)) fail();
+        return () => n;
+      }
+      if (/[A-Za-z]/.test(c)) {
+        for (const f of FUNC_NAMES) {
+          if (s.startsWith(f, i) && (f === 'sqrt' || !/[A-Za-z]/.test(s[i + f.length] || ''))) {
+            i += f.length;
+            const arg = peek() === '(' ? primary() : power(), fn = FUNCS[f];
+            return v => fn(arg(v));
+          }
+        }
+        if (s.startsWith('pi', i)) { i += 2; return () => Math.PI; }
+        if (s.startsWith('inf', i)) { i += 3; return () => Infinity; }
+        const name = s[i]; i++;
+        if (name === 'e') return () => Math.E;
+        vars.add(name);
+        return v => (name in v ? v[name] : NaN);
+      }
+      fail();
+    }
+    try {
+      const f = expr();
+      if (peek() !== '') return null;
+      return { at: f, vars };
+    } catch (e) { return null; }
+  }
+  const stripLeft = raw => { const s = String(raw ?? ''); const k = s.lastIndexOf('='); return k >= 0 ? s.slice(k + 1) : s; };
+  function number(raw) {
+    const p = parse(stripLeft(raw));
+    if (!p || p.vars.size) return null;
+    const v = p.at({});
+    return Number.isFinite(v) ? v : null;
+  }
+  const close = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
+  const roundSf = (v, sf) => { if (v === 0) return 0; const k = Math.pow(10, sf - 1 - Math.floor(Math.log10(Math.abs(v)))); return Math.round(v * k) / k; };
+  function sameNumber(g, k, rule = {}) {
+    if (close(g, k)) return true;
+    if (Number.isInteger(rule.dp)) return Math.abs(Number(g.toFixed(rule.dp)) - Number(k.toFixed(rule.dp))) < Math.pow(10, -rule.dp) / 2;
+    if (Number.isInteger(rule.sf)) return close(roundSf(g, rule.sf), roundSf(k, rule.sf));
+    return false;
+  }
+  function numbers(raw) {
+    const parts = normalise(raw).split(/\s*(?:,|;|\bor\b|\band\b)\s*/).map(p => p.trim()).filter(Boolean);
+    const out = [];
+    for (const p of parts) { const v = number(p); if (v === null) return null; out.push(v); }
+    return out;
+  }
+  function sameSet(given, keys, rule) {
+    if (!given || given.length !== keys.length) return false;
+    const left = keys.slice();
+    for (const g of given) { const i = left.findIndex(k => sameNumber(g, k, rule)); if (i < 0) return false; left.splice(i, 1); }
+    return true;
+  }
+  const SAMPLES = [0.37, 1.21, 2.53, -0.71, 3.17, 0.83, -1.9, 4.6, 0.11, 6.3];
+  function sameExpression(given, key) {
+    const g = parse(stripLeft(given)), k = parse(key);
+    if (!g || !k) return false;
+    for (const v of g.vars) if (!k.vars.has(v)) return false;
+    const vars = [...new Set([...k.vars, ...g.vars])];
+    let compared = 0;
+    for (let i = 0; i < SAMPLES.length; i++) {
+      const values = {}; vars.forEach((v, j) => { values[v] = SAMPLES[(i + 3 * j) % SAMPLES.length]; });
+      const a = g.at(values), b = k.at(values), aOk = Number.isFinite(a), bOk = Number.isFinite(b);
+      if (aOk !== bOk) return false;
+      if (!aOk) continue;
+      if (Math.abs(a - b) > 1e-7 * Math.max(1, Math.abs(a), Math.abs(b))) return false;
+      compared++;
+    }
+    return compared >= 4;
+  }
+  /** A practice answer against its key: { kind, value | values, dp, sf }. */
+  function check(kind, given, key) {
+    if (kind === 'choice') return Number(given) === key.value;
+    if (kind === 'numbers') return sameSet(numbers(given), key.values.map(number), key);
+    if (kind === 'expression') return (key.values || [key.value]).some(k => sameExpression(given, k));
+    const g = number(given);
+    return g !== null && (key.values || [key.value]).some(k => { const v = number(k); return v !== null && sameNumber(g, v, key); });
+  }
+
+  // ── Formulas ───────────────────────────────────────────────────────────────────────────────────────────────────
+  function tex(el) {
+    if (!el || typeof window.renderMathInElement !== 'function') return;
+    window.renderMathInElement(el, {
+      delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }],
+      throwOnError: false, ignoredClasses: ['am-no-tex']
+    });
+  }
+
+  // ── Graphs ─────────────────────────────────────────────────────────────────────────────────────────────────────
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmt = n => { const r = Math.round(n * 1000) / 1000; return (Object.is(r, -0) ? 0 : r).toString().replace('-', '−'); };
+  /** The geometry of a graph: its window, scale and the mapping between graph and picture coordinates. */
+  function frame(spec) {
+    const W = spec.width || 520, H = spec.height || 400, pad = { l: 44, r: 18, t: 18, b: 34 };
+    const x0 = spec.xMin ?? -5, x1 = spec.xMax ?? 5, y0 = spec.yMin ?? -5, y1 = spec.yMax ?? 5;
+    const X = x => pad.l + (x - x0) / (x1 - x0) * (W - pad.l - pad.r);
+    const Y = y => H - pad.b - (y - y0) / (y1 - y0) * (H - pad.t - pad.b);
+    const fromX = px => x0 + (px - pad.l) / (W - pad.l - pad.r) * (x1 - x0);
+    const fromY = py => y0 + (H - pad.b - py) / (H - pad.t - pad.b) * (y1 - y0);
+    return { W, H, pad, x0, x1, y0, y1, X, Y, fromX, fromY, xStep: spec.xStep || 1, yStep: spec.yStep || 1 };
+  }
+  function axes(spec, f) {
+    let g = '';
+    const xs = [], ys = [];
+    for (let x = Math.ceil(f.x0 / f.xStep) * f.xStep; x <= f.x1 + 1e-9; x += f.xStep) xs.push(Math.round(x * 1e6) / 1e6);
+    for (let y = Math.ceil(f.y0 / f.yStep) * f.yStep; y <= f.y1 + 1e-9; y += f.yStep) ys.push(Math.round(y * 1e6) / 1e6);
+    if (spec.grid !== false) {
+      for (const x of xs) g += `<line class="am-grid" x1="${f.X(x)}" y1="${f.Y(f.y0)}" x2="${f.X(x)}" y2="${f.Y(f.y1)}"/>`;
+      for (const y of ys) g += `<line class="am-grid" x1="${f.X(f.x0)}" y1="${f.Y(y)}" x2="${f.X(f.x1)}" y2="${f.Y(y)}"/>`;
+    }
+    if (spec.axes === false) return g;
+    const ax = Math.min(Math.max(0, f.y0), f.y1), ay = Math.min(Math.max(0, f.x0), f.x1);
+    g += `<line class="am-axis" x1="${f.X(f.x0)}" y1="${f.Y(ax)}" x2="${f.X(f.x1)}" y2="${f.Y(ax)}" marker-end="url(#am-arrow)"/>`;
+    g += `<line class="am-axis" x1="${f.X(ay)}" y1="${f.Y(f.y0)}" x2="${f.X(ay)}" y2="${f.Y(f.y1)}" marker-end="url(#am-arrow)"/>`;
+    const every = spec.labelEvery || 1;
+    xs.forEach((x, n) => { if (x !== 0 && n % every === 0) g += `<text class="am-tick" x="${f.X(x)}" y="${f.Y(ax) + 15}" text-anchor="middle">${fmt(x)}</text>`; });
+    ys.forEach((y, n) => { if (y !== 0 && n % every === 0) g += `<text class="am-tick" x="${f.X(ay) - 6}" y="${f.Y(y) + 4}" text-anchor="end">${fmt(y)}</text>`; });
+    g += `<text class="am-tick" x="${f.X(ay) - 6}" y="${f.Y(ax) + 15}" text-anchor="end">O</text>`;
+    g += `<text class="am-axis-name" x="${f.X(f.x1) - 2}" y="${f.Y(ax) - 8}" text-anchor="end">${esc(spec.xLabel || 'x')}</text>`;
+    g += `<text class="am-axis-name" x="${f.X(ay) + 8}" y="${f.Y(f.y1) + 12}">${esc(spec.yLabel || 'y')}</text>`;
+    return g;
+  }
+  /** Points of a curve y = fn(x) over [a, b], split where it leaves the window or is undefined. */
+  function curvePath(fn, a, b, f) {
+    const p = parse(fn); if (!p) return '';
+    const n = 400; let d = '', pen = false;
+    const yLimit = (f.y1 - f.y0) * 4;
+    for (let i = 0; i <= n; i++) {
+      const x = a + (b - a) * i / n, y = p.at({ x });
+      if (!Number.isFinite(y) || y > f.y1 + yLimit || y < f.y0 - yLimit) { pen = false; continue; }
+      d += (pen ? 'L' : 'M') + f.X(x).toFixed(1) + ' ' + f.Y(y).toFixed(1) + ' '; pen = true;
+    }
+    return d;
+  }
+  function figure(spec, f) {
+    let g = '';
+    for (const c of spec.curves || []) {
+      const d = c.points ? c.points.map((p, i) => (i ? 'L' : 'M') + f.X(p[0]).toFixed(1) + ' ' + f.Y(p[1]).toFixed(1)).join(' ')
+                         : curvePath(c.fn, c.from ?? f.x0, c.to ?? f.x1, f);
+      g += `<path class="am-curve${c.dashed ? ' am-dashed' : ''}${c.accent ? ' am-accent' : ''}" d="${d}"/>`;
+      if (c.label) g += `<text class="am-curve-label" x="${f.X(c.label.x)}" y="${f.Y(c.label.y)}">${esc(c.label.text)}</text>`;
+    }
+    for (const l of spec.lines || []) {
+      if ('x' in l) g += `<line class="am-asymptote" x1="${f.X(l.x)}" y1="${f.Y(f.y0)}" x2="${f.X(l.x)}" y2="${f.Y(f.y1)}"/>`;
+      else g += `<line class="am-asymptote" x1="${f.X(f.x0)}" y1="${f.Y(l.y)}" x2="${f.X(f.x1)}" y2="${f.Y(l.y)}"/>`;
+      if (l.label) g += `<text class="am-curve-label" x="${'x' in l ? f.X(l.x) + 4 : f.X(f.x1) - 4}" y="${'x' in l ? f.Y(f.y1) + 12 : f.Y(l.y) - 5}" text-anchor="${'x' in l ? 'start' : 'end'}">${esc(l.label)}</text>`;
+    }
+    for (const s of spec.segments || []) g += `<line class="am-curve" x1="${f.X(s[0])}" y1="${f.Y(s[1])}" x2="${f.X(s[2])}" y2="${f.Y(s[3])}"/>`;
+    for (const p of spec.points || []) {
+      g += `<circle class="am-point${p.open ? ' am-open' : ''}" cx="${f.X(p.x)}" cy="${f.Y(p.y)}" r="4.5"/>`;
+      if (p.label) g += `<text class="am-point-label" x="${f.X(p.x) + (p.dx ?? 7)}" y="${f.Y(p.y) + (p.dy ?? -7)}">${esc(p.label)}</text>`;
+    }
+    for (const t of spec.labels || []) g += `<text class="am-point-label" x="${f.X(t.x)}" y="${f.Y(t.y)}" text-anchor="${t.anchor || 'start'}">${esc(t.text)}</text>`;
+    return g;
+  }
+  /** A graph as an SVG string; `inner` adds layers (the drawing editor's). */
+  function plot(spec, extra = {}) {
+    const f = frame(spec);
+    const clip = 'am-clip-' + Math.random().toString(36).slice(2, 8);
+    return `<svg class="am-graph${extra.className ? ' ' + extra.className : ''}" viewBox="0 0 ${f.W} ${f.H}" role="img" aria-label="${esc(spec.alt || spec.title || 'Graph')}" ${extra.attrs || ''}>
+      <defs><marker id="am-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="am-arrowhead"/></marker>
+      <clipPath id="${clip}"><rect x="${f.pad.l}" y="${f.pad.t}" width="${f.W - f.pad.l - f.pad.r}" height="${f.H - f.pad.t - f.pad.b}"/></clipPath></defs>
+      ${spec.title ? `<title>${esc(spec.title)}</title>` : ''}${axes(spec, f)}<g clip-path="url(#${clip})">${figure(spec, f)}</g>${extra.inner || ''}</svg>`;
+  }
+
+  window.AMathMath = { parse, number, numbers, sameNumber, sameSet, sameExpression, check, tex, plot, frame, esc, fmt };
+})();

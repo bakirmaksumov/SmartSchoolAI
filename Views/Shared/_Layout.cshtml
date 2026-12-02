@@ -115,7 +115,7 @@
             <li class="menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "AMath" ? "active" : "")" data-menu="amath">
               <a href="/AMath" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-calculator"></i>
-                <div>A* Math</div>
+                <div>Cambridge Mathematics 9709</div>
               </a>
             </li>
           }
@@ -162,7 +162,7 @@
               <li class="menu-item @(ctrl == "AMath" ? "active" : "")" data-menu="amath">
                 <a href="/AMath" class="menu-link">
                   <i class="menu-icon tf-icons bx bx-calculator"></i>
-                  <div>A* Math</div>
+                  <div>Cambridge Mathematics 9709</div>
                 </a>
               </li>
             }
@@ -214,11 +214,17 @@
               </a>
             </li>
 
-            <!-- A* Math: teachers preview the lessons (nothing is saved) -->
-            <li class="menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "AMath" ? "active" : "")" data-menu="amath">
+            <!-- Cambridge Mathematics 9709 (A* Math): teachers preview the lessons (nothing is saved) and mark drawn answers -->
+            <li class="menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "AMath" && ViewContext.RouteData.Values["action"]?.ToString()?.StartsWith("Review") != true ? "active" : "")" data-menu="amath">
               <a href="/AMath" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-calculator"></i>
-                <div>A* Math</div>
+                <div>Cambridge Mathematics 9709</div>
+              </a>
+            </li>
+            <li class="menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "AMath" && ViewContext.RouteData.Values["action"]?.ToString()?.StartsWith("Review") == true ? "active" : "")" data-menu="amath-review">
+              <a href="/AMath/Review" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-pencil"></i>
+                <div>9709 exit tests to mark</div>
               </a>
             </li>
 
