@@ -1,0 +1,141 @@
+{
+  "key": "ps1-permutations-combinations",
+  "title": "Permutations and combinations",
+  "summary": "The factorial function, arrangements (permutations) with repeated items and restrictions, selections (combinations), and counting to find probabilities.",
+  "overview": {
+    "lead": "Many probabilities are “favourable outcomes ÷ all outcomes”, and the outcomes are too many to list. Counting rules do it for you: arrangements, where order matters, and selections, where it does not.",
+    "goals": [
+      "use $n!$ and the number of arrangements of $n$ items with repeats",
+      "count arrangements with restrictions: items together, apart, or in fixed places",
+      "use ${}^nP_r$ and ${}^nC_r$",
+      "count selections with conditions, by cases or by complements",
+      "find probabilities by counting"
+    ],
+    "figures": [
+      { "xMin": -0.5, "xMax": 10.5, "yMin": -10, "yMax": 280, "yStep": 50, "xLabel": "r", "yLabel": "¹⁰Cᵣ", "alt": "The numbers of selections of r items from 10, rising to 252 at r = 5 and falling symmetrically",
+        "curves": [ { "points": [ [ 0, 1 ], [ 1, 10 ], [ 2, 45 ], [ 3, 120 ], [ 4, 210 ], [ 5, 252 ], [ 6, 210 ], [ 7, 120 ], [ 8, 45 ], [ 9, 10 ], [ 10, 1 ] ], "accent": true } ],
+        "points": [ { "x": 5, "y": 252, "label": "252", "dx": 6 }, { "x": 4, "y": 210, "label": "210", "dx": -30 } ],
+        "caption": "${}^{10}C_r = {}^{10}C_{10 - r}$: choosing 4 to take is choosing 6 to leave." }
+    ]
+  },
+  "vocab": [
+    [ "Factorial", "$n! = n(n - 1)\\cdots 2 \\cdot 1$, $0! = 1$", "The number of arrangements of $n$ different items." ],
+    [ "Repeated items", "$\\dfrac{n!}{p!\\,q!\\cdots}$", "Arrangements when some items are identical." ],
+    [ "Permutation", "${}^nP_r = \\dfrac{n!}{(n - r)!}$", "Ordered arrangements of $r$ items from $n$." ],
+    [ "Combination", "${}^nC_r = \\dfrac{n!}{r!(n - r)!}$", "Unordered selections of $r$ items from $n$." ],
+    [ "Complement counting", "total − unwanted", "Often quicker for “at least” or “not together”." ]
+  ],
+  "warmupBrief": "Factorials and products.",
+  "warmup": [
+    { "prompt": "Evaluate $5!$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "120" } ], "hint": "$5 \\cdot 4 \\cdot 3 \\cdot 2 \\cdot 1$.", "solution": "$120$." },
+    { "prompt": "Evaluate $\\dfrac{7!}{4!}$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "210" } ], "hint": "$7 \\cdot 6 \\cdot 5$.", "solution": "$210$." },
+    { "prompt": "How many 3-digit codes use the digits 0–9 with repeats allowed?", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "1000" } ], "hint": "$10^3$.", "solution": "$1000$." }
+  ],
+  "sections": [
+    {
+      "id": "5.1", "title": "The factorial function",
+      "theory": {
+        "lead": "There are $n$ choices for the first place, $n - 1$ for the next, and so on: $n!$ arrangements of $n$ different items.",
+        "rule": "$n! = n \\times (n - 1) \\times \\dots \\times 2 \\times 1, \\qquad 0! = 1$",
+        "ideas": [
+          [ "Repeats", "Divide by the factorial of each repeat count: BANANAS has $\\tfrac{7!}{3!\\,2!} = 420$ arrangements." ],
+          [ "Cancelling", "$\\tfrac{9!}{7!} = 9 \\times 8$." ],
+          [ "Fixed blocks", "If the three As must come first, only the other four letters are arranged: $\\tfrac{4!}{2!} = 12$." ],
+          [ "Growth", "$10! = 3\\,628\\,800$ — listing is hopeless." ]
+        ]
+      },
+      "worked": {
+        "title": "Arrangements with repeats",
+        "problem": "How many arrangements of the letters of TOFFEES begin and end with the same letter?",
+        "steps": [ [ "Ends F…F: arrange T, O, E, E, S: $\\tfrac{5!}{2!} = 60$", "Fix the ends." ], [ "Ends E…E: also 60; total 120", "Add the cases." ] ]
+      },
+      "practice": [
+        { "prompt": "How many arrangements are there of the letters of ENGINEERING?", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "277200" } ],
+          "hint": "E, N three times each; G, I twice.", "solution": "$\\tfrac{11!}{3!\\,3!\\,2!\\,2!} = 277\\,200$." },
+        { "prompt": "11 books, 4 of height 10 cm, 4 of 15 cm and 3 of 20 cm (all different), stand so that no book is shorter than the one to its right. How many arrangements?", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "3456" } ],
+          "hint": "Height groups are in a fixed order; arrange within each.", "solution": "$4!\\,4!\\,3! = 3456$." }
+      ]
+    },
+    {
+      "id": "5.2", "title": "Permutations",
+      "theory": {
+        "lead": "When only $r$ of $n$ items are arranged, stop the product after $r$ factors.",
+        "rule": "${}^nP_r = \\dfrac{n!}{(n - r)!}$",
+        "ideas": [
+          [ "Together", "Glue the items into one block, arrange the blocks, then arrange inside the block." ],
+          [ "Apart", "Arrange the others, then place the separated items in the gaps: ${}^{\\text{gaps}}P_k$." ],
+          [ "Not all together", "Total minus “all together”." ],
+          [ "Digits", "Deal with restricted places (first digit not 0, last digit even) first." ]
+        ]
+      },
+      "worked": {
+        "title": "People apart",
+        "problem": "4 men, 3 children and 2 women queue. In how many ways can the children all be separated?",
+        "steps": [ [ "Arrange the other 6: $6!$", "Others first." ], [ "Choose 3 of the 7 gaps, in order: ${}^7P_3 = 210$", "One child per gap." ], [ "$720 \\times 210 = 151\\,200$", "Multiply." ] ]
+      },
+      "practice": [
+        { "prompt": "In the same queue, in how many ways are the two women separated?", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "282240" } ],
+          "hint": "$9! - 8! \\times 2!$.", "solution": "$282\\,240$." },
+        { "prompt": "How many even four-digit numbers can be made from 0, 1, 3, 4, 6, 8, each used at most once, not starting with 0?", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "204" } ],
+          "hint": "Split by last digit 0, or last digit 4, 6, 8.", "solution": "Ending 0: $5 \\cdot 4 \\cdot 3 = 60$; ending 4/6/8: $3 \\times 4 \\cdot 4 \\cdot 3 = 144$; total 204." }
+      ],
+      "mistake": {
+        "title": "Forgetting to arrange inside the block",
+        "work": "Arrangements of A, B, C, D, E with A and B together: treat AB as one item, $4! = 24$.",
+        "fix": "The block can be AB or BA: $4! \\times 2! = 48$.",
+        "question": { "prompt": "How many arrangements of A, B, C, D, E have A and B together?", "inputs": [ { "kind": "choice", "options": [ "24", "48", "120" ] } ], "answers": [ { "value": 1 } ], "hint": "Two orders inside the block.", "solution": "$48$." }
+      }
+    },
+    {
+      "id": "5.3", "title": "Combinations",
+      "theory": {
+        "lead": "If order does not matter, each selection of $r$ items has been counted $r!$ times among the permutations.",
+        "rule": "${}^nC_r = \\binom nr = \\dfrac{n!}{r!(n - r)!}$",
+        "ideas": [
+          [ "Several groups", "Choose from each group and multiply: ${}^5C_2 \\times {}^6C_3$." ],
+          [ "Cases", "“At least two of each” — list the possible splits and add." ],
+          [ "Refusing together", "Total minus selections containing both." ],
+          [ "Equal groups", "Dividing 12 into three unlabelled groups of 4: divide by $3!$." ]
+        ]
+      },
+      "worked": {
+        "title": "Two people who refuse to serve together",
+        "problem": "A committee of 4 is chosen from 10 people; two of them refuse to serve together. How many committees are possible?",
+        "steps": [ [ "All: ${}^{10}C_4 = 210$", "No restriction." ], [ "With both: ${}^8C_2 = 28$", "Choose the other two." ], [ "$210 - 28 = 182$", "Subtract." ] ]
+      },
+      "practice": [
+        { "prompt": "In how many ways can 12 children be split into three groups of four?", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "5775" } ],
+          "hint": "$\\tfrac{{}^{12}C_4\\,{}^8C_4}{3!}$.", "solution": "$5775$." },
+        { "prompt": "A bunch of 8 flowers has at least 2 of each of roses (5 available), tulips (6) and daffodils (4), all different. How many bunches?", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "4100" } ],
+          "hint": "Splits (2,2,4), (2,3,3), (2,4,2), (3,2,3), (3,3,2), (4,2,2).", "solution": "Sum of ${}^5C_r\\,{}^6C_t\\,{}^4C_d$ over the splits: 4100." }
+      ]
+    },
+    {
+      "id": "5.4", "title": "Problem solving with permutations and combinations",
+      "theory": {
+        "lead": "Count the favourable outcomes and all outcomes the same way — both ordered or both unordered — and divide.",
+        "rule": "$P(A) = \\dfrac{\\text{number of favourable outcomes}}{\\text{number of equally likely outcomes}}$",
+        "ideas": [
+          [ "Selections", "P(at least two red in four from 10 flowers with 4 red) $= 1 - \\tfrac{{}^6C_4 + {}^4C_1\\,{}^6C_3}{{}^{10}C_4}$." ],
+          [ "Arrangements", "P(TOFFEES starts and ends alike) $= \\tfrac{120}{1260}$." ],
+          [ "Sharing out", "Different objects to people: multinomial counts $\\tfrac{n!}{a!\\,b!\\,c!}$ for each split." ],
+          [ "Check small cases", "Enumerate a smaller version to test the method." ]
+        ]
+      },
+      "worked": {
+        "title": "A probability by counting",
+        "problem": "4 flowers are picked at random from 3 pink, 3 yellow and 4 red. Find P(at least two red).",
+        "steps": [ [ "No red: ${}^6C_4 = 15$; one red: $4 \\times {}^6C_3 = 80$", "Unwanted." ], [ "$1 - \\tfrac{95}{210} = \\tfrac{23}{42}$", "Complement." ] ]
+      },
+      "practice": [
+        { "prompt": "Find P(a random arrangement of TOFFEES begins and ends with the same letter).", "inputs": [ { "label": "P =", "kind": "number" } ], "answers": [ { "value": "2/21" } ],
+          "hint": "$\\tfrac{120}{1260}$.", "solution": "$\\tfrac{2}{21}$." }
+      ]
+    }
+  ],
+  "formulas": [
+    [ "Repeats", "$\\dfrac{n!}{p!\\,q!\\cdots}$", "5.1" ],
+    [ "Permutations", "${}^nP_r = \\dfrac{n!}{(n - r)!}$", "5.2" ],
+    [ "Combinations", "${}^nC_r = \\dfrac{n!}{r!(n - r)!}$", "5.3" ]
+  ]
+}

@@ -224,7 +224,8 @@ public static class MathAnswer
         return Math.Round(v * scale, MidpointRounding.AwayFromZero) / scale;
     }
 
-    private static bool Close(double a, double b) => Math.Abs(a - b) <= 1e-9 * Math.Max(1, Math.Max(Math.Abs(a), Math.Abs(b)));
+    // Equal up to rounding error: 1e-9 for ordinary sizes, 1e-12 relative for large counts (10^10 + 1 ≠ 10^10).
+    private static bool Close(double a, double b) => Math.Abs(a - b) <= Math.Max(1e-9, 1e-12 * Math.Max(Math.Abs(a), Math.Abs(b)));
 
     /// <summary>Several numbers ("−2, 3/2", "x = −2 or x = 1.5", "−2; 1.5"), or null when one of them is not a number.</summary>
     public static List<double>? Numbers(string? raw)

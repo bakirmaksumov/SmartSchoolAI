@@ -104,7 +104,8 @@
     const v = p.at({});
     return Number.isFinite(v) ? v : null;
   }
-  const close = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
+  // Equal up to rounding error: 1e-9 for ordinary sizes, 1e-12 relative for large counts (10^10 + 1 ≠ 10^10).
+  const close = (a, b) => Math.abs(a - b) <= Math.max(1e-9, 1e-12 * Math.max(Math.abs(a), Math.abs(b)));
   const roundSf = (v, sf) => { if (v === 0) return 0; const k = Math.pow(10, sf - 1 - Math.floor(Math.log10(Math.abs(v)))); return Math.round(v * k) / k; };
   function sameNumber(g, k, rule = {}) {
     if (close(g, k)) return true;
