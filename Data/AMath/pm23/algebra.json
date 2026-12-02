@@ -1,0 +1,251 @@
+{
+  "key": "pm23-algebra",
+  "title": "Algebra",
+  "summary": "The modulus function, its graphs, equations and inequalities; dividing polynomials; the factor and remainder theorems.",
+  "overview": {
+    "lead": "Two toolkits for Papers 2 and 3. The modulus $|x|$ measures size without sign, which turns one equation or inequality into two cases. Polynomial division, with the factor and remainder theorems, lets you factorise cubics and quartics and find unknown coefficients.",
+    "goals": [
+      "understand $|x|$ and sketch graphs of $y = |ax + b|$",
+      "solve equations and inequalities involving the modulus",
+      "divide a polynomial by a linear or quadratic polynomial",
+      "use the factor theorem to find factors and factorise",
+      "use the remainder theorem to find remainders and unknown coefficients"
+    ],
+    "figures": [
+      { "xMin": -3, "xMax": 5, "yMin": -4, "yMax": 6, "alt": "y = 2x − 3 and y = |2x − 3|: the part below the x-axis reflected upwards",
+        "curves": [ { "fn": "2x-3", "from": -0.6, "to": 4.4, "dashed": true, "label": { "x": -0.4, "y": -3.4, "text": "y = 2x − 3" } },
+          { "fn": "abs(2x-3)", "from": -1.4, "to": 4.4, "accent": true, "label": { "x": 3.3, "y": 5.4, "text": "y = |2x − 3|" } } ],
+        "points": [ { "x": 1.5, "y": 0, "label": "(1.5, 0)", "dx": -20, "dy": 18 } ],
+        "caption": "$|f(x)|$ keeps the graph where $f(x) \\ge 0$ and reflects the rest in the $x$-axis." }
+    ]
+  },
+  "vocab": [
+    [ "Modulus", "$|-5| = 5$", "The size of a number without its sign: $|x| = x$ for $x \\ge 0$ and $-x$ for $x < 0$." ],
+    [ "Polynomial", "$2x^3 - x + 7$", "A sum of terms $ax^n$ with whole-number powers $n \\ge 0$." ],
+    [ "Degree", "degree of $2x^3 - x + 7$ is $3$", "The highest power of $x$." ],
+    [ "Quotient and remainder", "$P(x) = D(x)Q(x) + R(x)$", "What division gives: the remainder has a lower degree than the divisor." ],
+    [ "Factor theorem", "$p(a) = 0 \\iff (x - a)$ is a factor", "A root of $p(x) = 0$ gives a linear factor." ],
+    [ "Remainder theorem", "remainder $= p(a)$", "Dividing $p(x)$ by $(x - a)$ leaves $p(a)$." ],
+    [ "Identity", "$\\equiv$", "Equal for every value of $x$, so coefficients can be compared." ]
+  ],
+  "warmupBrief": "Expanding and solving, used throughout the chapter.",
+  "warmup": [
+    { "prompt": "Write down $|-7|$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "7" } ],
+      "hint": "Distance from zero.", "solution": "$7$." },
+    { "prompt": "Expand $(x - 2)(x^2 + 3x + 1)$.", "inputs": [ { "label": "=", "kind": "expression" } ], "answers": [ { "value": "x^3+x^2-5x-2" } ],
+      "hint": "Multiply each term of the bracket by $x$, then by $-2$.", "solution": "$x^3 + 3x^2 + x - 2x^2 - 6x - 2 = x^3 + x^2 - 5x - 2$." },
+    { "prompt": "Solve $x^2 - 5x + 6 = 0$.", "inputs": [ { "label": "x =", "kind": "numbers" } ], "answers": [ { "values": [ "2", "3" ] } ],
+      "hint": "Factorise.", "solution": "$(x - 2)(x - 3) = 0$." }
+  ],
+  "sections": [
+    {
+      "id": "1.1", "title": "The modulus function",
+      "theory": {
+        "lead": "$|x|$ is the distance of $x$ from $0$ on the number line, so it is never negative.",
+        "rule": "$|x| = \\begin{cases} x & x \\ge 0 \\\\ -x & x < 0 \\end{cases} \\qquad |a| = |b| \\iff a^2 = b^2$",
+        "ideas": [
+          [ "Two cases", "$|x| = k$ (with $k \\ge 0$) means $x = k$ or $x = -k$." ],
+          [ "Modulus on both sides", "$|f(x)| = |g(x)|$: either $f = g$ or $f = -g$; or square both sides." ],
+          [ "Check the cases", "With $|f(x)| = g(x)$, a solution must make $g(x) \\ge 0$." ],
+          [ "Rules", "$|ab| = |a||b|$ and $\\left|\\dfrac ab\\right| = \\dfrac{|a|}{|b|}$, but $|a + b| \\le |a| + |b|$." ]
+        ]
+      },
+      "worked": {
+        "title": "Modulus on both sides",
+        "problem": "Solve $|x - 3| = |2x + 1|$.",
+        "steps": [
+          [ "$(x - 3)^2 = (2x + 1)^2$", "Square both sides: both are non-negative." ],
+          [ "$x^2 - 6x + 9 = 4x^2 + 4x + 1 \\Rightarrow 3x^2 + 10x - 8 = 0$", "Expand and collect." ],
+          [ "$(3x - 2)(x + 4) = 0$: $x = \\tfrac23$ or $x = -4$", "Both check." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Solve $|3x + 2| = 7$.", "inputs": [ { "label": "x =", "kind": "numbers" } ], "answers": [ { "values": [ "5/3", "-3" ] } ],
+          "hint": "$3x + 2 = 7$ or $3x + 2 = -7$.", "solution": "$x = \\tfrac53$ or $x = -3$." },
+        { "prompt": "Solve $|x + 1| = |2x - 4|$.", "inputs": [ { "label": "x =", "kind": "numbers" } ], "answers": [ { "values": [ "5", "1" ] } ],
+          "hint": "$x + 1 = 2x - 4$ or $x + 1 = -(2x - 4)$.", "solution": "$x = 5$ or $3x = 3$, $x = 1$." }
+      ],
+      "mistake": {
+        "title": "A modulus equal to a negative number",
+        "work": "$|x - 3| = -2$, so $x - 3 = \\pm 2$ and $x = 1$ or $5$.",
+        "fix": "A modulus is never negative, so $|x - 3| = -2$ has no solutions. Check: $|1 - 3| = 2$, not $-2$.",
+        "question": { "prompt": "How many solutions has $|x - 3| = -2$?", "inputs": [ { "kind": "choice", "options": [ "None", "One", "Two" ] } ], "answers": [ { "value": 0 } ],
+          "hint": "$|\\;| \\ge 0$.", "solution": "None." }
+      }
+    },
+    {
+      "id": "1.2", "title": "Graphs of y = |f(x)| where f(x) is linear",
+      "theory": {
+        "lead": "To draw $y = |ax + b|$, draw $y = ax + b$ and reflect the part below the $x$-axis. The result is a V shape with its vertex on the $x$-axis.",
+        "rule": "$y = |ax + b| \\text{ has its vertex at } \\left(-\\tfrac ba, 0\\right)$",
+        "ideas": [
+          [ "Key points", "The vertex where $ax + b = 0$, and the $y$-intercept $|b|$." ],
+          [ "Transformations", "$y = |x - 2| + 1$ is $y = |x|$ translated $2$ right and $1$ up: vertex $(2, 1)$." ],
+          [ "Solving graphically", "The solutions of $|ax + b| = cx + d$ are where the V and the line meet." ],
+          [ "Counting solutions", "Each arm of the V gives at most one intersection with a line." ]
+        ],
+        "figures": [ { "xMin": -2, "xMax": 6, "yMin": -1, "yMax": 7, "alt": "The V-shaped graph y = |2x − 4| and the line y = x meeting at x = 4/3 and x = 4",
+          "curves": [ { "fn": "abs(2x-4)", "from": -1.2, "to": 5.4, "accent": true, "label": { "x": -1, "y": 6.3, "text": "y = |2x − 4|" } }, { "fn": "x", "from": -1, "to": 6, "label": { "x": 5.2, "y": 4.6, "text": "y = x" } } ],
+          "points": [ { "x": 1.3333, "y": 1.3333, "label": "x = 4/3", "dx": -50 }, { "x": 4, "y": 4, "label": "x = 4", "dx": 8, "dy": 14 } ] } ]
+      },
+      "worked": {
+        "title": "Graph and intersections",
+        "problem": "Sketch $y = |2x - 4|$ and solve $|2x - 4| = x$.",
+        "steps": [
+          [ "Vertex $(2, 0)$, $y$-intercept $4$", "Where $2x - 4 = 0$, and $|-4|$." ],
+          [ "Right arm: $2x - 4 = x \\Rightarrow x = 4$", "For $x \\ge 2$." ],
+          [ "Left arm: $-(2x - 4) = x \\Rightarrow x = \\tfrac43$", "For $x < 2$." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Find the vertex of $y = |3x + 6|$.", "inputs": [ { "label": "x =", "kind": "number" }, { "label": "y =", "kind": "number" } ], "answers": [ { "value": "-2" }, { "value": "0" } ],
+          "hint": "$3x + 6 = 0$.", "solution": "$(-2, 0)$." },
+        { "prompt": "Find the $y$-intercept of $y = |x - 5| + 1$.", "inputs": [ { "label": "y =", "kind": "number" } ], "answers": [ { "value": "6" } ],
+          "hint": "Put $x = 0$.", "solution": "$|-5| + 1 = 6$." },
+        { "prompt": "How many solutions has $|x - 2| = \\tfrac12 x + 3$?", "inputs": [ { "label": "number =", "kind": "number" } ], "answers": [ { "value": "2" } ],
+          "hint": "Try each arm and check the right-hand side is positive.", "solution": "$x = 10$ and $x = -\\tfrac23$: two." }
+      ]
+    },
+    {
+      "id": "1.3", "title": "Solving modulus inequalities",
+      "theory": {
+        "lead": "$|x| < k$ says $x$ is within $k$ of zero; $|x| > k$ says it is further away. With a modulus on both sides, squaring keeps the inequality, since both sides are non-negative.",
+        "rule": "$|x| < k \\iff -k < x < k, \\qquad |x| > k \\iff x < -k \\text{ or } x > k, \\qquad |f| < |g| \\iff f^2 < g^2$",
+        "ideas": [
+          [ "One modulus", "Write the double inequality and solve all three parts together." ],
+          [ "Two moduli", "Square both sides, rearrange to a quadratic inequality, find the critical values and sketch." ],
+          [ "Graphically", "$|f(x)| < |g(x)|$ where the graph of $|f|$ lies below that of $|g|$." ],
+          [ "Strict or not", "Keep $\\le$ or $<$ through to the answer." ]
+        ],
+        "figures": [ { "xMin": -7, "xMax": 5, "yMin": -1, "yMax": 7, "alt": "y = |x − 2| and y = |x + 4| crossing at x = −1",
+          "curves": [ { "fn": "abs(x-2)", "from": -5, "to": 5, "accent": true, "label": { "x": 3.6, "y": 2.6, "text": "|x − 2|" } }, { "fn": "abs(x+4)", "from": -7, "to": 2.5, "label": { "x": 1, "y": 6.3, "text": "|x + 4|" } } ],
+          "lines": [ { "x": -1, "label": "x = −1" } ],
+          "caption": "$|x - 2| > |x + 4|$ to the left of $x = -1$." } ]
+      },
+      "worked": {
+        "title": "Moduli on both sides",
+        "problem": "Solve $|x - 2| > |x + 4|$.",
+        "steps": [
+          [ "$(x - 2)^2 > (x + 4)^2$", "Square." ],
+          [ "$x^2 - 4x + 4 > x^2 + 8x + 16$", "Expand." ],
+          [ "$-12x > 12 \\Rightarrow x < -1$", "Dividing by a negative reverses the sign." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Solve $|x + 3| \\le 2$, giving the answer as $a \\le x \\le b$.", "inputs": [ { "label": "a =", "kind": "number" }, { "label": "b =", "kind": "number" } ], "answers": [ { "value": "-5" }, { "value": "-1" } ],
+          "hint": "$-2 \\le x + 3 \\le 2$.", "solution": "$-5 \\le x \\le -1$." },
+        { "prompt": "Solve $|2x + 1| > |x - 1|$, giving the answer as $x < a$ or $x > b$.", "inputs": [ { "label": "a =", "kind": "number" }, { "label": "b =", "kind": "number" } ], "answers": [ { "value": "-2" }, { "value": "0" } ],
+          "hint": "Squaring gives $3x^2 + 6x > 0$.", "solution": "$3x(x + 2) > 0$: $x < -2$ or $x > 0$." }
+      ]
+    },
+    {
+      "id": "1.4", "title": "Division of polynomials",
+      "theory": {
+        "lead": "Polynomial long division works like number division: divide the leading terms, multiply back, subtract, bring down, repeat.",
+        "rule": "$P(x) \\equiv D(x)\\,Q(x) + R(x), \\qquad \\deg R < \\deg D$",
+        "ideas": [
+          [ "Placeholders", "Write missing powers with zero coefficients: $x^3 - 8 = x^3 + 0x^2 + 0x - 8$." ],
+          [ "By a linear divisor", "The remainder is a constant." ],
+          [ "By a quadratic divisor", "The remainder is linear, $Ax + B$ (possibly constant)." ],
+          [ "Comparing coefficients", "Write $P(x) \\equiv (x - 2)(ax^2 + bx + c) + R$ and match powers instead of dividing." ]
+        ]
+      },
+      "worked": {
+        "title": "Dividing by a linear factor",
+        "problem": "Divide $2x^3 - 3x^2 + 4x - 5$ by $(x - 2)$.",
+        "steps": [
+          [ "$2x^3 \\div x = 2x^2$; subtract $2x^3 - 4x^2$: $x^2 + 4x$", "First term." ],
+          [ "$x^2 \\div x = x$; subtract $x^2 - 2x$: $6x - 5$", "Second term." ],
+          [ "$6x \\div x = 6$; subtract $6x - 12$: remainder $7$", "Third term." ],
+          [ "Quotient $2x^2 + x + 6$, remainder $7$", "Check: $p(2) = 16 - 12 + 8 - 5 = 7$." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Find the quotient and remainder when $x^3 + 2x^2 - 5x + 1$ is divided by $(x + 3)$.", "inputs": [ { "label": "quotient =", "kind": "expression" }, { "label": "remainder =", "kind": "number" } ], "answers": [ { "value": "x^2-x-2" }, { "value": "7" } ],
+          "hint": "Start with $x^2$.", "solution": "$x^2 - x - 2$, remainder $7$." },
+        { "prompt": "Find the quotient and remainder when $x^4 + x^3 - 3x^2 + 2x - 1$ is divided by $(x^2 + x - 1)$.", "inputs": [ { "label": "quotient =", "kind": "expression" }, { "label": "remainder =", "kind": "expression" } ], "answers": [ { "value": "x^2-2" }, { "value": "4x-3" } ],
+          "hint": "First term $x^2$, leaving $-2x^2 + 2x - 1$.", "solution": "Quotient $x^2 - 2$, remainder $4x - 3$." }
+      ],
+      "mistake": {
+        "title": "Forgetting the zero terms",
+        "work": "Dividing $x^3 - 8$ by $x - 2$ with only the terms $x^3$ and $-8$ written gives a muddle of misaligned columns.",
+        "fix": "Write $x^3 + 0x^2 + 0x - 8$. Then the division runs cleanly: quotient $x^2 + 2x + 4$, remainder $0$.",
+        "question": { "prompt": "What is $(x^3 - 8) \\div (x - 2)$?", "inputs": [ { "kind": "choice", "options": [ "$x^2 + 4$", "$x^2 + 2x + 4$", "$x^2 - 2x + 4$" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "Multiply back to check.", "solution": "$(x - 2)(x^2 + 2x + 4) = x^3 - 8$." }
+      }
+    },
+    {
+      "id": "1.5", "title": "The factor theorem",
+      "theory": {
+        "lead": "If substituting $x = a$ makes a polynomial zero, then $(x - a)$ divides it exactly. Try small factors of the constant term.",
+        "rule": "$p(a) = 0 \\iff (x - a) \\text{ is a factor}, \\qquad p\\!\\left(\\tfrac ba\\right) = 0 \\iff (ax - b) \\text{ is a factor}$",
+        "ideas": [
+          [ "Finding a first factor", "Test $x = \\pm1, \\pm2, \\dots$ — divisors of the constant term (over divisors of the leading coefficient)." ],
+          [ "Then factorise", "Divide by the factor found; factorise the quadratic quotient." ],
+          [ "Unknown coefficients", "“$(x + 1)$ is a factor” gives the equation $p(-1) = 0$." ],
+          [ "Two factors given", "Two conditions give simultaneous equations for two unknowns." ]
+        ]
+      },
+      "worked": {
+        "title": "Factorising a cubic",
+        "problem": "Show that $(x - 2)$ is a factor of $p(x) = x^3 - 3x^2 - 4x + 12$ and factorise $p(x)$ completely.",
+        "steps": [
+          [ "$p(2) = 8 - 12 - 8 + 12 = 0$", "So $(x - 2)$ is a factor." ],
+          [ "$p(x) = (x - 2)(x^2 - x - 6)$", "Divide, or compare coefficients." ],
+          [ "$= (x - 2)(x - 3)(x + 2)$", "Factorise the quadratic." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "$(x + 1)$ is a factor of $x^3 + ax^2 - 4x - 4$. Find $a$.", "inputs": [ { "label": "a =", "kind": "number" } ], "answers": [ { "value": "1" } ],
+          "hint": "$p(-1) = 0$.", "solution": "$-1 + a + 4 - 4 = 0$, $a = 1$." },
+        { "prompt": "With that value of $a$, solve $x^3 + ax^2 - 4x - 4 = 0$.", "inputs": [ { "label": "x =", "kind": "numbers" } ], "answers": [ { "values": [ "-1", "2", "-2" ] } ],
+          "hint": "$(x + 1)(x^2 - 4)$.", "solution": "$x = -1, 2, -2$." },
+        { "prompt": "$(2x - 1)$ is a factor of $2x^3 + x^2 + kx + 3$. Find $k$.", "inputs": [ { "label": "k =", "kind": "number" } ], "answers": [ { "value": "-7" } ],
+          "hint": "Substitute $x = \\tfrac12$.", "solution": "$\\tfrac14 + \\tfrac14 + \\tfrac k2 + 3 = 0$, $k = -7$." }
+      ]
+    },
+    {
+      "id": "1.6", "title": "The remainder theorem",
+      "theory": {
+        "lead": "You can find a remainder without dividing: substitute the value that makes the divisor zero.",
+        "rule": "$p(x) \\div (x - a) \\text{ leaves } p(a), \\qquad p(x) \\div (ax - b) \\text{ leaves } p\\!\\left(\\tfrac ba\\right)$",
+        "ideas": [
+          [ "Why it works", "$p(x) = (x - a)Q(x) + R$; put $x = a$ and the first term vanishes." ],
+          [ "Factor theorem as a special case", "Remainder $0$ means a factor." ],
+          [ "Sign of $a$", "Dividing by $(x + 2)$ means substituting $x = -2$." ],
+          [ "Two unknowns", "A factor and a remainder, or two remainders, give two equations." ]
+        ]
+      },
+      "worked": {
+        "title": "Finding two coefficients",
+        "problem": "$p(x) = x^3 + ax^2 + bx - 6$ has a factor $(x - 1)$ and leaves remainder $4$ when divided by $(x + 1)$. Find $a$ and $b$.",
+        "steps": [
+          [ "$p(1) = 1 + a + b - 6 = 0 \\Rightarrow a + b = 5$", "Factor theorem." ],
+          [ "$p(-1) = -1 + a - b - 6 = 4 \\Rightarrow a - b = 11$", "Remainder theorem." ],
+          [ "$a = 8,\\ b = -3$", "Add and subtract." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Find the remainder when $2x^3 - x + 5$ is divided by $(x + 2)$.", "inputs": [ { "label": "remainder =", "kind": "number" } ], "answers": [ { "value": "-9" } ],
+          "hint": "$p(-2)$.", "solution": "$-16 + 2 + 5 = -9$." },
+        { "prompt": "Find the remainder when $4x^3 + 2x^2 + 3$ is divided by $(2x - 1)$.", "inputs": [ { "label": "remainder =", "kind": "number" } ], "answers": [ { "value": "4" } ],
+          "hint": "$p\\left(\\tfrac12\\right)$.", "solution": "$\\tfrac12 + \\tfrac12 + 3 = 4$." }
+      ],
+      "mistake": {
+        "title": "The wrong sign",
+        "work": "The remainder when $p(x)$ is divided by $(x + 2)$ is $p(2)$.",
+        "fix": "$(x + 2) = 0$ when $x = -2$, so the remainder is $p(-2)$.",
+        "question": { "prompt": "Dividing by $(x + 2)$, which value do you substitute?", "inputs": [ { "kind": "choice", "options": [ "$x = 2$", "$x = -2$", "$x = \\tfrac12$" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "Make the divisor zero.", "solution": "$x = -2$." }
+      }
+    }
+  ],
+  "formulas": [
+    [ "Modulus", "$|x| = k \\iff x = \\pm k$", "1.1" ],
+    [ "Both sides", "$|a| = |b| \\iff a^2 = b^2$", "1.1" ],
+    [ "Inequalities", "$|x| < k \\iff -k < x < k$", "1.3" ],
+    [ "Division", "$P(x) \\equiv D(x)Q(x) + R(x)$", "1.4" ],
+    [ "Factor theorem", "$p(a) = 0 \\iff (x - a) \\mid p(x)$", "1.5" ],
+    [ "Remainder theorem", "$p(x) \\div (ax - b)$ leaves $p\\left(\\tfrac ba\\right)$", "1.6" ]
+  ]
+}

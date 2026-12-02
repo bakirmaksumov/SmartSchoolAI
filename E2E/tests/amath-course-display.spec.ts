@@ -76,7 +76,7 @@ test("the course page: two groups, four books, every chapter in the order of its
   await expect(student.locator('[data-book="ps1"] [data-chapter-card]')).toHaveCount(8);
   await expect(student.locator('[data-book="ps2"] [data-chapter-card]')).toHaveCount(6);
   await expect(student.locator('[data-chapter-card="pm23-further-algebra"] [data-syllabus]')).toHaveText("3.1");
-  await expect(student.locator('[data-chapter-card="pm23-algebra"] [data-status="planned"]')).toBeVisible();
+  await expect(student.locator('[data-chapter-card="pm23-logs-exponentials"] [data-status="planned"]')).toBeVisible();
   await expect(student.locator('[data-chapter-card="pm1-functions"] [data-start]')).toHaveText(/Start lesson/);
   await shot(student, "course-catalog");
 });
@@ -213,7 +213,7 @@ test("the teacher's preview: the drawing tool works, nothing is saved or handed 
 test("every ready chapter on the lesson engine: all its slides open, graphs drawn, no errors", async () => {
   test.setTimeout(240_000);
   const errors = watchErrors(student);
-  for (const path of ["/AMath/pm1/Functions", "/AMath/pm1/CoordinateGeometry", "/AMath/pm1/CircularMeasure", "/AMath/pm1/Trigonometry", "/AMath/pm1/Series", "/AMath/pm1/Differentiation", "/AMath/pm1/FurtherDifferentiation", "/AMath/pm1/Integration"]) {
+  for (const path of ["/AMath/pm1/Functions", "/AMath/pm1/CoordinateGeometry", "/AMath/pm1/CircularMeasure", "/AMath/pm1/Trigonometry", "/AMath/pm1/Series", "/AMath/pm1/Differentiation", "/AMath/pm1/FurtherDifferentiation", "/AMath/pm1/Integration", "/AMath/pm23/Algebra"]) {
     await student.goto(path + "#s-1");
     const total = await student.evaluate(() => JSON.parse(document.getElementById("amath-config")!.textContent!).slides.length);
     let graphs = 0;
