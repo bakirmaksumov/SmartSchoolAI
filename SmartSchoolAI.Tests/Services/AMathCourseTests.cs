@@ -203,7 +203,7 @@ public class AMathCourseTests : IDisposable
                         var wrong = (MathAnswer.Number((string?)key["value"] ?? (string)key["values"]![0]!) ?? 0) + away;
                         Assert.False(ExitTest.Correct(input, JsonValue.Create(wrong.ToString(System.Globalization.CultureInfo.InvariantCulture)), key), $"{test.ChapterKey} {part.Id}.{input.Id} accepts a wrong value");
                         if (key["tol"] is not null)
-                            Assert.True(ExitTest.Correct(input, JsonValue.Create(((MathAnswer.Number((string)key["value"]!) ?? 0) + (double)key["tol"]! * 0.9).ToString(System.Globalization.CultureInfo.InvariantCulture)), key), $"{test.ChapterKey} {part.Id}.{input.Id} rejects a reading within its tolerance");
+                            Assert.True(ExitTest.Correct(input, JsonValue.Create(((MathAnswer.Number((string?)key["value"] ?? (string)key["values"]![0]!) ?? 0) + (double)key["tol"]! * 0.9).ToString(System.Globalization.CultureInfo.InvariantCulture)), key), $"{test.ChapterKey} {part.Id}.{input.Id} rejects a reading within its tolerance");
                     }
                 }
     }
