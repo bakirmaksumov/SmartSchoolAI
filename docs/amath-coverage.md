@@ -51,7 +51,7 @@ Pages: printed page in the coursebook, PDF page in brackets. Questions: "book" �
 | Ch | Title | Status | Questions from | Review exercise | Answers | Questions | Parts | Drawing parts | Teacher-marked parts | Marks | Checks |
 |---:|---|---|---|---|---|---:|---:|---:|---:|---:|---|
 | 1 | Hypothesis testing | ready | book | pp. 23–24 (PDF 35–36) | pp. 158–158 (PDF 170–170) | 12 | 26 | 0 | 3 | 85 | keys complete, sources unique |
-| 2 | The Poisson distribution | ready | equivalent | pp. 47–49 (PDF 59–61) | pp. 160–160 (PDF 172–172) | 13 | 38 | 0 | 4 | 113 | keys complete, sources unique |
+| 2 | The Poisson distribution | ready | book | pp. 47–49 (PDF 59–61) | pp. 160–160 (PDF 172–172) | 13 | 38 | 0 | 2 | 113 | keys complete, sources unique |
 | 3 | Linear combinations of random variables | ready | equivalent | pp. 68–69 (PDF 80–81) | pp. 161–161 (PDF 173–173) | 12 | 19 | 0 | 0 | 75 | keys complete, sources unique |
 | 4 | Continuous random variables | ready | equivalent | pp. 94–97 (PDF 106–109) | pp. 164–165 (PDF 176–177) | 11 | 39 | 1 | 4 | 105 | keys complete, sources unique |
 | 5 | Sampling | ready | equivalent | pp. 118–120 (PDF 130–132) | pp. 165–165 (PDF 177–177) | 10 | 22 | 0 | 5 | 55 | keys complete, sources unique |
