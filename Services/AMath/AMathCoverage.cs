@@ -17,7 +17,7 @@ namespace SmartSchoolAI.Services.AMath;
 public static class AMathCoverage
 {
     public sealed record Row(string Book, int Chapter, string Title, string Status, string Exercise, string Answers,
-        int Questions, int Parts, int Drawings, int Manual, decimal Marks, List<string> Problems);
+        int Questions, int Parts, int Drawings, int Manual, decimal Marks, List<string> Problems, string Source = "—");
 
     public static List<Row> Build(AMathCatalog catalog)
     {
@@ -35,9 +35,11 @@ public static class AMathCoverage
                 var problems = new List<string>();
                 int questions = 0, parts = 0, drawings = 0, manual = 0;
                 decimal marks = 0;
+                var source = "—";
                 if (ch.Exit is { } test)
                 {
                     var src = test.Definition["source"];
+                    source = (string?)src?["reproduction"] == "book" ? "book" : "equivalent";
                     var printed = src?["printed"]?.AsArray().Select(p => (int)p!).ToArray() ?? Array.Empty<int>();
                     if (printed.Length == 2) exercise = $"pp. {printed[0]}–{printed[1]} (PDF {src!["pdf"]![0]}–{src["pdf"]![1]})";
                     if (block is null) problems.Add("no answers: the Answers section has no block for this review exercise");
@@ -68,7 +70,7 @@ public static class AMathCoverage
                     }
                 }
                 var status = !ch.Available ? "planned" : ch.Exit is null ? "lesson only" : problems.Count == 0 ? "ready" : "needs attention";
-                rows.Add(new Row(book.Title, ch.Number, ch.Title, status, exercise, answers, questions, parts, drawings, manual, marks, problems));
+                rows.Add(new Row(book.Title, ch.Number, ch.Title, status, exercise, answers, questions, parts, drawings, manual, marks, problems, source));
             }
         }
         return rows;
@@ -82,17 +84,17 @@ public static class AMathCoverage
         sb.AppendLine("# Cambridge Mathematics 9709 — coverage");
         sb.AppendLine();
         sb.AppendLine("Generated from `Data/AMath` by `AMathCoverage` (the test `Coverage_TableIsUpToDate` keeps it current; run it with `AMATH_WRITE_COVERAGE=1` to rewrite this file).");
-        sb.AppendLine("Pages: printed page in the coursebook, PDF page in brackets. Exit tests are original questions equivalent to the chapter's End-of-chapter review exercise, one per source item; the source items are not reproduced.");
+        sb.AppendLine("Pages: printed page in the coursebook, PDF page in brackets. Questions: \"book\" — the End-of-chapter review exercise as printed in the coursebook (used with the school's permission), keys from the book's Answers; \"equivalent\" — original questions, one per source item.");
         sb.AppendLine();
         foreach (var book in rows.GroupBy(r => r.Book))
         {
             var ready = book.Count(r => r.Status == "ready");
             sb.AppendLine($"## {book.Key} — {ready} of {book.Count()} chapters ready");
             sb.AppendLine();
-            sb.AppendLine("| Ch | Title | Status | Review exercise | Answers | Questions | Parts | Drawing parts | Teacher-marked parts | Marks | Checks |");
-            sb.AppendLine("|---:|---|---|---|---|---:|---:|---:|---:|---:|---|");
+            sb.AppendLine("| Ch | Title | Status | Questions from | Review exercise | Answers | Questions | Parts | Drawing parts | Teacher-marked parts | Marks | Checks |");
+            sb.AppendLine("|---:|---|---|---|---|---|---:|---:|---:|---:|---:|---|");
             foreach (var r in book)
-                sb.AppendLine($"| {r.Chapter} | {r.Title} | {r.Status} | {r.Exercise} | {r.Answers} | {r.Questions} | {r.Parts} | {r.Drawings} | {r.Manual} | {r.Marks:0.##} | {(r.Problems.Count == 0 ? (r.Questions > 0 ? "keys complete, sources unique" : "—") : string.Join("; ", r.Problems))} |");
+                sb.AppendLine($"| {r.Chapter} | {r.Title} | {r.Status} | {r.Source} | {r.Exercise} | {r.Answers} | {r.Questions} | {r.Parts} | {r.Drawings} | {r.Manual} | {r.Marks:0.##} | {(r.Problems.Count == 0 ? (r.Questions > 0 ? "keys complete, sources unique" : "—") : string.Join("; ", r.Problems))} |");
             sb.AppendLine();
         }
         return sb.ToString().Replace("\r\n", "\n");

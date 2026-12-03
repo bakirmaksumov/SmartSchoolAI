@@ -18,6 +18,7 @@
 
     function src() {
       const s = test.source || {};
+      if (s.exercise && s.reproduction === 'book') return `${esc(s.exercise)} from ${esc(s.bookTitle || 'the coursebook')}${s.printed ? `, pp. ${s.printed.join('–')}` : ''}, with the book’s answers.`;
       return s.exercise ? `Equivalent questions to ${esc(s.exercise)} (${esc(s.bookTitle || '')}${s.printed ? `, pp. ${s.printed.join('–')}` : ''}): the same skills with new numbers, and a full solution for each.` : '';
     }
     function value(p, input) { return answers[p.id]?.[input.id]; }
@@ -73,6 +74,7 @@
               <div class="am-inputs">${p.inputs.map(i => inputHtml(p, i)).join('')}</div>
               ${shown && shown.version === test.version ? resultFor(shown, p) : ''}
             </div>`).join('')}
+            ${q.citation ? `<p class="am-citation">${esc(q.citation)}</p>` : ''}
           </section>`).join('')}
           <div class="am-exit-bar">
             <span class="am-save" id="exit-save" role="status" aria-live="polite"></span>

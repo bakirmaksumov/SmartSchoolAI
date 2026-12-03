@@ -228,7 +228,7 @@ html.dark-style .amath {
 .amath .am-goals li + li { margin-top: .35rem; }
 
 /* ── The drawing editor (graph-editor.js) ────────────────────────────────── */
-.amath .am-editor { border: 1px solid var(--am-border); border-radius: 10px; padding: .6rem; background: var(--am-sheet); max-width: 620px; }
+.amath .am-editor { border: 1px solid var(--am-border); border-radius: 10px; padding: .6rem; background: var(--am-sheet); max-width: 760px; }
 .amath .am-editor-tools { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; margin-bottom: .4rem; }
 .amath .am-tool { border: 1px solid var(--am-border); background: var(--am-sheet); border-radius: 6px; padding: .3rem .55rem; font-size: .82rem; font-weight: 600; min-height: 34px; color: var(--am-ink); }
 .amath .am-tool[aria-pressed="true"] { background: var(--am-mint); border-color: var(--am-accent); color: var(--am-green); }
@@ -243,6 +243,8 @@ html.dark-style .amath {
 .amath .am-s-point { fill: #c2410c; stroke: #fff; stroke-width: 1.5; }
 .amath .am-s-line { fill: none; stroke: #c2410c; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .amath .am-s-label { fill: #c2410c; font-weight: 700; font-size: 13px; }
+.amath .am-s-dashed { stroke-dasharray: 8 6; stroke-width: 2; }
+.amath .am-tool-finish { background: var(--am-accent); border-color: var(--am-accent); color: #fff; }
 .amath .am-s-shade { stroke: #c2410c; stroke-width: 1.5; fill-opacity: .9; }
 .amath .am-hatch { stroke: #c2410c; stroke-width: 1.4; opacity: .55; }
 .amath .am-s-pending { opacity: .55; }
@@ -286,3 +288,5 @@ html.dark-style .amath {
 .amath .am-table caption { caption-side: top; font-size: .85rem; color: var(--am-muted); padding-bottom: .25rem; }
 .amath .am-table th, .amath .am-table td { border: 1px solid var(--am-border); padding: .3rem .6rem; text-align: center; }
 .amath .am-table thead th, .amath .am-table tbody th { background: var(--am-soft); font-weight: 600; }
+
+.amath .am-citation { font-size: .8rem; font-style: italic; color: var(--am-muted); text-align: right; margin: .4rem 0 0; }

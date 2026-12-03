@@ -181,12 +181,12 @@ test("a record from before the update keeps the first exit test; the new exit te
 
   // The new exit test: an answer is saved as a draft and comes back after a reload.
   const x = student.locator('[data-input="q1:x"]'), y = student.locator('[data-input="q1:y"]');
-  await x.fill("-1/2");
-  await y.fill("3/2");
+  await x.fill("1/2");
+  await y.fill("0");
   await expect(student.locator("#exit-save")).toHaveAttribute("data-state", "saved");
   await student.reload();
-  await expect(student.locator('[data-input="q1:x"]')).toHaveValue("-1/2");
-  await student.locator('[data-input="q3:roots"]').fill("1, -1, 3/2, -3/2");
+  await expect(student.locator('[data-input="q1:x"]')).toHaveValue("1/2");
+  await student.locator('[data-input="q3:roots"]').fill("2, -2, 3/2, -3/2");
   student.once("dialog", d => void d.accept());
   await student.locator("#exit-submit").click();
   await expect(student.locator("#exit-attempts")).toContainText("Attempt 1");

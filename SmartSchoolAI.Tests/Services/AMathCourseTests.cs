@@ -54,7 +54,7 @@ public class AMathCourseTests : IDisposable
         Assert.Equal("/AMath/Quadratics", q.Path);
         Assert.Equal(51, q.Slides.Count);
         Assert.Equal(("exit-test", "s-51"), (q.Slides[50].Key, q.Slides[50].Hash));
-        Assert.Equal(2, q.Exit!.Version);                                                        // the new exit test
+        Assert.Equal(3, q.Exit!.Version);                                                        // the book's review exercise
     }
 
     [Fact]
