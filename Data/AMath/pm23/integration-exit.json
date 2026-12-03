@@ -1,128 +1,1240 @@
 {
-  "chapter": "pm23-integration",
-  "version": 1,
-  "title": "Exit test · Integration",
-  "intro": "Fifteen questions, one for each question of the chapter’s review exercise. Angles are in radians. Give exact answers (for example 3-pi/4, 4+ln(2), 2e^2-12e+19) unless a question asks for a rounded value; “+ c” may be included or left out. You can type sec, cosec and cot. “Show that” parts are marked by your teacher.",
-  "source": {
-    "book": "pm23", "bookTitle": "Pure Mathematics 2 & 3 Coursebook (Cambridge University Press, 2018)", "chapter": 5,
-    "exercise": "End-of-chapter review exercise 5", "printed": [ 131, 133 ], "pdf": [ 143, 145 ],
-    "answers": { "printed": [ 326, 327 ], "pdf": [ 338, 339 ] },
-    "reproduction": "equivalent"
+ "chapter": "pm23-integration",
+ "version": 2,
+ "title": "Exit test · Integration",
+ "intro": "The End-of-chapter review exercise of the coursebook. Typed answers are marked when you hand in; “show that” answers are marked by your teacher. Exact answers where asked; for an indefinite integral “+ c” may be written or left out.",
+ "source": {
+  "book": "pm23",
+  "bookTitle": "Pure Mathematics 2 & 3 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 5,
+  "exercise": "End-of-chapter review exercise 5",
+  "printed": [
+   131,
+   132
+  ],
+  "pdf": [
+   143,
+   144
+  ],
+  "answers": {
+   "printed": [
+    326,
+    326
+   ],
+   "pdf": [
+    338,
+    338
+   ]
   },
-  "notes": "Original questions written for SmartSchoolAI, one per item of the source exercise, same skills with different integrands and limits; every exact value in the keys was checked by numerical integration.",
-  "questions": [
-    { "id": "q1", "number": 1, "stem": "", "source": { "question": "1", "printed": 131, "pdf": 143 },
-      "parts": [ { "id": "q1", "label": "", "prompt": "Find the exact value of $\\displaystyle\\int_0^{\\pi/4} (2 + 3\\tan^2 x)\\,dx$.", "marks": 4,
-        "inputs": [ { "id": "v", "kind": "number", "label": "=" } ], "key": { "v": { "value": "3-pi/4" } }, "source": { "item": "1" },
-        "solution": "$2 + 3(\\sec^2 x - 1) = 3\\sec^2 x - 1$: $\\big[3\\tan x - x\\big]_0^{\\pi/4} = 3 - \\tfrac\\pi4$." } ] },
-    { "id": "q2", "number": 2, "stem": "", "source": { "question": "2", "printed": 131, "pdf": 143 },
-      "parts": [ { "id": "q2", "label": "", "prompt": "Find the exact value of $\\displaystyle\\int_1^3 \\frac{2x + 3}{x + 1}\\,dx$, in the form $a + \\ln b$.", "marks": 4,
-        "inputs": [ { "id": "v", "kind": "number", "label": "=" } ], "key": { "v": { "value": "4+ln(2)" } }, "source": { "item": "2" },
-        "solution": "$\\dfrac{2x + 3}{x + 1} = 2 + \\dfrac{1}{x + 1}$: $\\big[2x + \\ln(x + 1)\\big]_1^3 = 4 + \\ln 4 - \\ln 2 = 4 + \\ln 2$." } ] },
-    { "id": "q3", "number": 3, "stem": "The region $R$ is bounded by the curve $y = 3 - x\\ln(x + 1)$, the axes and the line $x = 2$.", "source": { "question": "3", "printed": 131, "pdf": 143 },
-      "figure": { "xMin": -0.3, "xMax": 2.6, "yMin": -0.3, "yMax": 3.5, "xStep": 0.5, "alt": "The curve y = 3 − x ln(x + 1) falling from (0, 3) to about (2, 0.80), with the region R beneath it",
-        "curves": [ { "fn": "3-x*ln(x+1)", "from": 0, "to": 2.4, "accent": true } ], "segments": [ [ 2, 0, 2, 0.8028 ] ],
-        "labels": [ { "x": 0.9, "y": 1.1, "text": "R", "anchor": "middle" } ] },
-      "parts": [ { "id": "q3", "label": "", "prompt": "Use the trapezium rule with 4 intervals to estimate the area of $R$, to 2 decimal places, and state whether this is an under-estimate or an over-estimate.", "marks": 4,
-        "inputs": [ { "id": "a", "kind": "number", "label": "area ≈" }, { "id": "n", "kind": "choice", "label": "The estimate is", "options": [ "an under-estimate", "an over-estimate" ] } ],
-        "key": { "a": { "value": "0.25*(3+(3-2ln(3))+2*((3-0.5ln(1.5))+(3-ln(2))+(3-1.5ln(2.5))))", "dp": 2 }, "n": { "value": 0 } }, "source": { "item": "3" },
-        "solution": "$h = 0.5$: $y = 3, 2.7973, 2.3069, 1.6256, 0.8028$; $0.25[3 + 0.8028 + 2(6.7298)] \\approx 4.32$. The curve bends downwards ($y'' < 0$), so the trapezia lie below it: an under-estimate." } ] },
-    { "id": "q4", "number": 4, "stem": "", "source": { "question": "4", "printed": 131, "pdf": 143 },
-      "parts": [ { "id": "q4", "label": "", "prompt": "Find the exact value of $\\displaystyle\\int_0^{\\pi/6} (2\\cos 2x - \\sin 3x)\\,dx$.", "marks": 5,
-        "inputs": [ { "id": "v", "kind": "number", "label": "=" } ], "key": { "v": { "value": "sqrt(3)/2-1/3" } }, "source": { "item": "4" },
-        "solution": "$\\left[\\sin 2x + \\tfrac13\\cos 3x\\right]_0^{\\pi/6} = \\tfrac{\\sqrt3}{2} + 0 - \\left(0 + \\tfrac13\\right)$." } ] },
-    { "id": "q5", "number": 5, "stem": "", "source": { "question": "5", "printed": 131, "pdf": 143 },
-      "parts": [ { "id": "q5", "label": "", "prompt": "Find the exact value of $\\displaystyle\\int_0^1 (2e^x - 3)^2\\,dx$.", "marks": 5,
-        "inputs": [ { "id": "v", "kind": "number", "label": "=" } ], "key": { "v": { "value": "2exp(2)-12exp(1)+19" } }, "source": { "item": "5" },
-        "solution": "$\\int (4e^{2x} - 12e^x + 9)\\,dx = \\big[2e^{2x} - 12e^x + 9x\\big]_0^1 = 2e^2 - 12e + 9 - (2 - 12) = 2e^2 - 12e + 19$." } ] },
-    { "id": "q6", "number": 6, "stem": "", "source": { "question": "6", "printed": 131, "pdf": 143 },
-      "parts": [
-        { "id": "q6a", "label": "(a)", "prompt": "Find $\\displaystyle\\int_0^k (3e^{-2x} + 4e^{-4x})\\,dx$ in terms of $k$, where $k$ is a positive constant.", "marks": 4,
-          "inputs": [ { "id": "e", "kind": "expression", "label": "=" } ], "key": { "e": { "value": "2.5-1.5exp(-2k)-exp(-4k)" } }, "source": { "item": "6(a)" },
-          "solution": "$\\left[-\\tfrac32 e^{-2x} - e^{-4x}\\right]_0^k = \\tfrac52 - \\tfrac32 e^{-2k} - e^{-4k}$." },
-        { "id": "q6b", "label": "(b)", "prompt": "Hence find the exact value of $\\displaystyle\\int_0^\\infty (3e^{-2x} + 4e^{-4x})\\,dx$.", "marks": 1,
-          "inputs": [ { "id": "v", "kind": "number", "label": "=" } ], "key": { "v": { "value": "2.5" } }, "source": { "item": "6(b)" },
-          "solution": "As $k \\to \\infty$ the exponentials vanish: $\\tfrac52$." } ] },
-    { "id": "q7", "number": 7, "stem": "", "source": { "question": "7", "printed": 131, "pdf": 143 },
-      "parts": [ { "id": "q7", "label": "", "prompt": "Find the exact value of $\\displaystyle\\int_1^4 \\frac{6}{3x - 2}\\,dx$, as a multiple of a single logarithm.", "marks": 5,
-        "inputs": [ { "id": "v", "kind": "number", "label": "=" } ], "key": { "v": { "value": "2ln(10)" } }, "source": { "item": "7" },
-        "solution": "$2\\big[\\ln(3x - 2)\\big]_1^4 = 2\\ln 10$." } ] },
-    { "id": "q8", "number": 8, "stem": "", "source": { "question": "8", "printed": 131, "pdf": 143 },
-      "parts": [
-        { "id": "q8a", "label": "(a)", "prompt": "Find the constant $A$ such that $\\dfrac{6x}{3x + 2} \\equiv 2 + \\dfrac{A}{3x + 2}$.", "marks": 2,
-          "inputs": [ { "id": "a", "kind": "number", "label": "A =" } ], "key": { "a": { "value": "-4" } }, "source": { "item": "8(a)" },
-          "solution": "$6x = 2(3x + 2) - 4$, so $A = -4$." },
-        { "id": "q8b", "label": "(b)", "prompt": "Hence find the exact value of $\\displaystyle\\int_0^2 \\frac{6x}{3x + 2}\\,dx$.", "marks": 5,
-          "inputs": [ { "id": "v", "kind": "number", "label": "=" } ], "key": { "v": { "value": "4-4ln(4)/3" } }, "source": { "item": "8(b)" },
-          "solution": "$\\left[2x - \\tfrac43\\ln(3x + 2)\\right]_0^2 = 4 - \\tfrac43(\\ln 8 - \\ln 2) = 4 - \\tfrac43\\ln 4$." } ] },
-    { "id": "q9", "number": 9, "stem": "", "source": { "question": "9", "printed": 131, "pdf": 143 },
-      "parts": [
-        { "id": "q9i", "label": "(i)", "prompt": "Show that $8\\sin^2 x\\cos^2 x \\equiv 1 - \\cos 4x$.", "marks": 3,
-          "inputs": [ { "id": "show", "kind": "text", "placeholder": "Your proof…" } ], "key": {}, "source": { "item": "9(i)" },
-          "criteria": "M1 sin x cos x = ½ sin 2x, so 8 sin²x cos²x = 2 sin²2x. M1 sin²2x = ½(1 − cos 4x). A1 1 − cos 4x.",
-          "solution": "$8\\sin^2 x\\cos^2 x = 2\\sin^2 2x = 1 - \\cos 4x$." },
-        { "id": "q9ii", "label": "(ii)", "prompt": "Hence find the exact value of $\\displaystyle\\int_0^{\\pi/8} 8\\sin^2 x\\cos^2 x\\,dx$.", "marks": 3,
-          "inputs": [ { "id": "v", "kind": "number", "label": "=" } ], "key": { "v": { "value": "pi/8-1/4" } }, "source": { "item": "9(ii)" },
-          "solution": "$\\left[x - \\tfrac14\\sin 4x\\right]_0^{\\pi/8} = \\tfrac\\pi8 - \\tfrac14$." } ] },
-    { "id": "q10", "number": 10, "stem": "", "source": { "question": "10", "printed": 131, "pdf": 143 },
-      "parts": [
-        { "id": "q10a", "label": "(a)", "prompt": "Find $\\displaystyle\\int 3e^x(2 + e^{3x})\\,dx$.", "marks": 3,
-          "inputs": [ { "id": "e", "kind": "expression", "label": "=" } ], "key": { "e": { "value": "6exp(x)+0.75exp(4x)", "plusC": true } }, "source": { "item": "10(a)" },
-          "solution": "$\\int (6e^x + 3e^{4x})\\,dx = 6e^x + \\tfrac34 e^{4x} + c$." },
-        { "id": "q10b", "label": "(b)", "prompt": "Find the exact value of $\\displaystyle\\int_0^{\\pi/3} (1 + 2\\tan^2\\theta)\\,d\\theta$.", "marks": 4,
-          "inputs": [ { "id": "v", "kind": "number", "label": "=" } ], "key": { "v": { "value": "2sqrt(3)-pi/3" } }, "source": { "item": "10(b)" },
-          "solution": "$1 + 2(\\sec^2\\theta - 1) = 2\\sec^2\\theta - 1$: $\\big[2\\tan\\theta - \\theta\\big]_0^{\\pi/3} = 2\\sqrt3 - \\tfrac\\pi3$." } ] },
-    { "id": "q11", "number": 11, "stem": "", "source": { "question": "11", "printed": 132, "pdf": 144 },
-      "parts": [
-        { "id": "q11i", "label": "(i)", "prompt": "Show that $(3\\sin x + \\cos x)^2 \\equiv 5 - 4\\cos 2x + 3\\sin 2x$.", "marks": 5,
-          "inputs": [ { "id": "show", "kind": "text", "placeholder": "Your proof…" } ], "key": {}, "source": { "item": "11(i)" },
-          "criteria": "M1 expand: 9 sin²x + 6 sin x cos x + cos²x. M1 sin²x and cos²x in terms of cos 2x. M1 6 sin x cos x = 3 sin 2x. A1 collecting. A1 5 − 4 cos 2x + 3 sin 2x.",
-          "solution": "$\\tfrac92(1 - \\cos 2x) + 3\\sin 2x + \\tfrac12(1 + \\cos 2x) = 5 - 4\\cos 2x + 3\\sin 2x$." },
-        { "id": "q11ii", "label": "(ii)", "prompt": "Hence find the exact value of $\\displaystyle\\int_0^{\\pi/4} (3\\sin x + \\cos x)^2\\,dx$.", "marks": 4,
-          "inputs": [ { "id": "v", "kind": "number", "label": "=" } ], "key": { "v": { "value": "5pi/4-1/2" } }, "source": { "item": "11(ii)" },
-          "solution": "$\\left[5x - 2\\sin 2x - \\tfrac32\\cos 2x\\right]_0^{\\pi/4} = \\left(\\tfrac{5\\pi}{4} - 2\\right) - \\left(-\\tfrac32\\right) = \\tfrac{5\\pi}{4} - \\tfrac12$." } ] },
-    { "id": "q12", "number": 12, "stem": "", "source": { "question": "12", "printed": 132, "pdf": 144 },
-      "parts": [
-        { "id": "q12i", "label": "(i)", "prompt": "By differentiating $\\dfrac{\\cos x}{\\sin x}$, show that if $y = \\cot x$ then $\\dfrac{dy}{dx} = -\\operatorname{cosec}^2 x$.", "marks": 3,
-          "inputs": [ { "id": "show", "kind": "text", "placeholder": "Your working…" } ], "key": {}, "source": { "item": "12(i)" },
-          "criteria": "M1 quotient rule. A1 numerator −sin²x − cos²x = −1. A1 −1/sin²x = −cosec²x.",
-          "solution": "$\\dfrac{-\\sin^2 x - \\cos^2 x}{\\sin^2 x} = -\\dfrac{1}{\\sin^2 x}$." },
-        { "id": "q12ii", "label": "(ii)", "prompt": "By writing $\\cot^2 x$ in terms of $\\operatorname{cosec}^2 x$, find the exact value of $\\displaystyle\\int_{\\pi/6}^{\\pi/4} \\cot^2 x\\,dx$.", "marks": 4,
-          "inputs": [ { "id": "v", "kind": "number", "label": "=" } ], "key": { "v": { "value": "sqrt(3)-1-pi/12" } }, "source": { "item": "12(ii)" },
-          "solution": "$\\int (\\operatorname{cosec}^2 x - 1)\\,dx = \\big[-\\cot x - x\\big]_{\\pi/6}^{\\pi/4} = \\left(-1 - \\tfrac\\pi4\\right) - \\left(-\\sqrt3 - \\tfrac\\pi6\\right) = \\sqrt3 - 1 - \\tfrac{\\pi}{12}$." },
-        { "id": "q12iii", "label": "(iii)", "prompt": "Using $\\cos 2x = 1 - 2\\sin^2 x$, find $\\displaystyle\\int \\frac{1}{1 - \\cos 2x}\\,dx$.", "marks": 3,
-          "inputs": [ { "id": "e", "kind": "expression", "label": "=" } ], "key": { "e": { "value": "-cot(x)/2", "plusC": true } }, "source": { "item": "12(iii)" },
-          "solution": "$\\dfrac{1}{1 - \\cos 2x} = \\dfrac{1}{2\\sin^2 x} = \\tfrac12\\operatorname{cosec}^2 x$, so the integral is $-\\tfrac12\\cot x + c$." } ] },
-    { "id": "q13", "number": 13, "stem": "", "source": { "question": "13", "printed": 132, "pdf": 144 },
-      "parts": [
-        { "id": "q13i", "label": "(i)", "prompt": "Find $\\displaystyle\\int \\frac{2 + \\cos^2 x}{\\cos^2 x}\\,dx$.", "marks": 3,
-          "inputs": [ { "id": "e", "kind": "expression", "label": "=" } ], "key": { "e": { "value": "2tan(x)+x", "plusC": true } }, "source": { "item": "13(i)" },
-          "solution": "$\\int (2\\sec^2 x + 1)\\,dx = 2\\tan x + x + c$." },
-        { "id": "q13ii", "label": "(ii)", "prompt": "Without a calculator, find the exact value of $\\displaystyle\\int_1^3 \\left(\\frac{2}{2x - 1} + 1\\right) dx$ in the form $\\ln(ae^b)$, where $a$ and $b$ are integers.", "marks": 5,
-          "inputs": [ { "id": "a", "kind": "number", "label": "a =" }, { "id": "b", "kind": "number", "label": "b =" } ], "key": { "a": { "value": "5" }, "b": { "value": "2" } }, "source": { "item": "13(ii)" },
-          "solution": "$\\big[\\ln(2x - 1) + x\\big]_1^3 = \\ln 5 + 2 = \\ln(5e^2)$." } ] },
-    { "id": "q14", "number": 14, "stem": "The curve $y = x\\cos x$, for $0 \\le x \\le \\tfrac{\\pi}{2}$, passes through $Q\\left(\\tfrac{\\pi}{3}, \\tfrac{\\pi}{6}\\right)$.", "source": { "question": "14", "printed": 133, "pdf": 145 },
-      "figure": { "xMin": -0.2, "xMax": 1.8, "yMin": -0.1, "yMax": 0.8, "yStep": 0.2, "xStep": 0.5, "alt": "The curve y = x cos x rising from the origin to a maximum and back to zero at x = π/2, with Q marked",
-        "curves": [ { "fn": "x*cos(x)", "from": 0, "to": 1.5708, "accent": true } ],
-        "points": [ { "x": 1.0472, "y": 0.5236, "label": "Q", "dx": 6, "dy": -6 } ] },
-      "parts": [
-        { "id": "q14i", "label": "(i)", "prompt": "Find the exact gradient of the curve at $Q$.", "marks": 3,
-          "inputs": [ { "id": "g", "kind": "number", "label": "gradient =" } ], "key": { "g": { "value": "1/2-pi*sqrt(3)/6" } }, "source": { "item": "14(i)" },
-          "solution": "$\\dfrac{dy}{dx} = \\cos x - x\\sin x = \\tfrac12 - \\tfrac\\pi3\\cdot\\tfrac{\\sqrt3}{2}$." },
-        { "id": "q14ii", "label": "(ii)", "prompt": "Find $\\dfrac{d}{dx}(\\cos x + x\\sin x)$.", "marks": 2,
-          "inputs": [ { "id": "e", "kind": "expression", "label": "=" } ], "key": { "e": { "value": "x*cos(x)" } }, "source": { "item": "14(ii)" },
-          "solution": "$-\\sin x + \\sin x + x\\cos x = x\\cos x$." },
-        { "id": "q14iii", "label": "(iii)", "prompt": "Hence evaluate $\\displaystyle\\int_0^{\\pi/2} x\\cos x\\,dx$ exactly.", "marks": 3,
-          "inputs": [ { "id": "v", "kind": "number", "label": "=" } ], "key": { "v": { "value": "pi/2-1" } }, "source": { "item": "14(iii)" },
-          "solution": "$\\big[\\cos x + x\\sin x\\big]_0^{\\pi/2} = \\tfrac\\pi2 - 1$." } ] },
-    { "id": "q15", "number": 15, "stem": "", "source": { "question": "15", "printed": 133, "pdf": 145 },
-      "parts": [
-        { "id": "q15i", "label": "(i)", "prompt": "Using the expansions of $\\cos(3x - x)$ and $\\cos(3x + x)$, prove that $\\tfrac12(\\cos 2x + \\cos 4x) \\equiv \\cos 3x\\cos x$.", "marks": 3,
-          "inputs": [ { "id": "show", "kind": "text", "placeholder": "Your proof…" } ], "key": {}, "source": { "item": "15(i)" },
-          "criteria": "M1 both expansions. A1 adding: the sin 3x sin x terms cancel. A1 ½ · 2 cos 3x cos x.",
-          "solution": "$\\cos 2x + \\cos 4x = 2\\cos 3x\\cos x$." },
-        { "id": "q15ii", "label": "(ii)", "prompt": "Hence find the exact value of $\\displaystyle\\int_0^{\\pi/6} \\cos 3x\\cos x\\,dx$.", "marks": 3,
-          "inputs": [ { "id": "v", "kind": "number", "label": "=" } ], "key": { "v": { "value": "3sqrt(3)/16" } }, "source": { "item": "15(ii)" },
-          "solution": "$\\tfrac12\\left[\\tfrac12\\sin 2x + \\tfrac14\\sin 4x\\right]_0^{\\pi/6} = \\tfrac12\\left(\\tfrac{\\sqrt3}{4} + \\tfrac{\\sqrt3}{8}\\right) = \\tfrac{3\\sqrt3}{16}$." } ] }
-  ]
+  "reproduction": "book"
+ },
+ "notes": "Version 2: the review exercise as printed in the coursebook (used with the school's permission), keys from the book's Answers, each recomputed. Diagrams 3 and 14 redrawn from the equations.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "stem": "",
+   "source": {
+    "question": "1",
+    "printed": 131,
+    "pdf": 143
+   },
+   "parts": [
+    {
+     "id": "q1",
+     "label": "",
+     "prompt": "Show that $\\displaystyle\\int_{\\frac16\\pi}^{\\frac13\\pi}(1 + 2\\tan^2 x)\\,dx = \\frac{4\\sqrt3}{3} - \\frac\\pi6$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "1"
+     },
+     "criteria": "M1 uses $\\tan^2 x = \\sec^2 x - 1$. A1 integrates to $2\\tan x - x$. M1 substitutes the limits. A1 the given exact value.",
+     "solution": "$1 + 2\\tan^2 x = 2\\sec^2 x - 1$: $[2\\tan x - x]_{\\pi/6}^{\\pi/3} = 2\\sqrt3 - \\tfrac{2}{\\sqrt3} - \\tfrac\\pi6 = \\tfrac{4\\sqrt3}{3} - \\tfrac\\pi6$."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "stem": "",
+   "source": {
+    "question": "2",
+    "printed": 131,
+    "pdf": 143
+   },
+   "parts": [
+    {
+     "id": "q2",
+     "label": "",
+     "prompt": "Find the exact value of $\\displaystyle\\int_{-4}^{-2}\\left(\\frac{4}{1 - 2x} - 2x\\right)dx$, giving your answer in the form $a + \\ln\\left(\\dfrac bc\\right)$, where $a$, $b$ and $c$ are integers.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "bc",
+       "kind": "number",
+       "label": "b/c =",
+       "hint": "the fraction inside the logarithm"
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "12"
+      },
+      "bc": {
+       "value": "81/25"
+      }
+     },
+     "source": {
+      "item": "2"
+     },
+     "solution": "$[-2\\ln|1 - 2x| - x^2]_{-4}^{-2} = 12 + 2\\ln\\tfrac95 = 12 + \\ln\\tfrac{81}{25}$."
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "stem": "The diagram shows part of the curve $y = 2 - x^2\\ln(x + 1)$. The shaded region $R$ is bounded by the curve and by the lines $x = 0$, $x = 1$ and $y = 0$.",
+   "source": {
+    "question": "3",
+    "printed": 131,
+    "pdf": 143
+   },
+   "figure": {
+    "xMin": -0.15,
+    "xMax": 1.75,
+    "yMin": -0.3,
+    "yMax": 2.5,
+    "grid": false,
+    "ticks": false,
+    "alt": "The curve y = 2 − x² ln(x + 1) falling from (0, 2); the region R under it from x = 0 to x = 1 is shaded",
+    "fills": [
+     {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        2
+       ],
+       [
+        0.033,
+        2
+       ],
+       [
+        0.067,
+        2
+       ],
+       [
+        0.1,
+        1.999
+       ],
+       [
+        0.133,
+        1.998
+       ],
+       [
+        0.167,
+        1.996
+       ],
+       [
+        0.2,
+        1.993
+       ],
+       [
+        0.233,
+        1.989
+       ],
+       [
+        0.267,
+        1.983
+       ],
+       [
+        0.3,
+        1.976
+       ],
+       [
+        0.333,
+        1.968
+       ],
+       [
+        0.367,
+        1.958
+       ],
+       [
+        0.4,
+        1.946
+       ],
+       [
+        0.433,
+        1.932
+       ],
+       [
+        0.467,
+        1.917
+       ],
+       [
+        0.5,
+        1.899
+       ],
+       [
+        0.533,
+        1.878
+       ],
+       [
+        0.567,
+        1.856
+       ],
+       [
+        0.6,
+        1.831
+       ],
+       [
+        0.633,
+        1.803
+       ],
+       [
+        0.667,
+        1.773
+       ],
+       [
+        0.7,
+        1.74
+       ],
+       [
+        0.733,
+        1.704
+       ],
+       [
+        0.767,
+        1.665
+       ],
+       [
+        0.8,
+        1.624
+       ],
+       [
+        0.833,
+        1.579
+       ],
+       [
+        0.867,
+        1.531
+       ],
+       [
+        0.9,
+        1.48
+       ],
+       [
+        0.933,
+        1.426
+       ],
+       [
+        0.967,
+        1.368
+       ],
+       [
+        1,
+        1.307
+       ],
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    ],
+    "curves": [
+     {
+      "points": [
+       [
+        0,
+        2
+       ],
+       [
+        0.024,
+        2
+       ],
+       [
+        0.048,
+        2
+       ],
+       [
+        0.073,
+        2
+       ],
+       [
+        0.097,
+        1.999
+       ],
+       [
+        0.121,
+        1.998
+       ],
+       [
+        0.145,
+        1.997
+       ],
+       [
+        0.169,
+        1.996
+       ],
+       [
+        0.193,
+        1.993
+       ],
+       [
+        0.217,
+        1.991
+       ],
+       [
+        0.242,
+        1.987
+       ],
+       [
+        0.266,
+        1.983
+       ],
+       [
+        0.29,
+        1.979
+       ],
+       [
+        0.314,
+        1.973
+       ],
+       [
+        0.338,
+        1.967
+       ],
+       [
+        0.363,
+        1.959
+       ],
+       [
+        0.387,
+        1.951
+       ],
+       [
+        0.411,
+        1.942
+       ],
+       [
+        0.435,
+        1.932
+       ],
+       [
+        0.459,
+        1.92
+       ],
+       [
+        0.483,
+        1.908
+       ],
+       [
+        0.507,
+        1.894
+       ],
+       [
+        0.532,
+        1.879
+       ],
+       [
+        0.556,
+        1.863
+       ],
+       [
+        0.58,
+        1.846
+       ],
+       [
+        0.604,
+        1.827
+       ],
+       [
+        0.628,
+        1.808
+       ],
+       [
+        0.653,
+        1.786
+       ],
+       [
+        0.677,
+        1.763
+       ],
+       [
+        0.701,
+        1.739
+       ],
+       [
+        0.725,
+        1.713
+       ],
+       [
+        0.749,
+        1.686
+       ],
+       [
+        0.773,
+        1.657
+       ],
+       [
+        0.798,
+        1.627
+       ],
+       [
+        0.822,
+        1.595
+       ],
+       [
+        0.846,
+        1.561
+       ],
+       [
+        0.87,
+        1.526
+       ],
+       [
+        0.894,
+        1.489
+       ],
+       [
+        0.918,
+        1.451
+       ],
+       [
+        0.943,
+        1.41
+       ],
+       [
+        0.967,
+        1.368
+       ],
+       [
+        0.991,
+        1.324
+       ],
+       [
+        1.015,
+        1.278
+       ],
+       [
+        1.039,
+        1.231
+       ],
+       [
+        1.063,
+        1.181
+       ],
+       [
+        1.088,
+        1.13
+       ],
+       [
+        1.112,
+        1.076
+       ],
+       [
+        1.136,
+        1.021
+       ],
+       [
+        1.16,
+        0.964
+       ],
+       [
+        1.184,
+        0.905
+       ],
+       [
+        1.208,
+        0.843
+       ],
+       [
+        1.233,
+        0.78
+       ],
+       [
+        1.257,
+        0.715
+       ],
+       [
+        1.281,
+        0.647
+       ],
+       [
+        1.305,
+        0.578
+       ],
+       [
+        1.329,
+        0.506
+       ],
+       [
+        1.353,
+        0.433
+       ],
+       [
+        1.378,
+        0.357
+       ],
+       [
+        1.402,
+        0.279
+       ],
+       [
+        1.426,
+        0.198
+       ],
+       [
+        1.45,
+        0.116
+       ]
+      ],
+      "accent": true
+     }
+    ],
+    "dashes": [
+     [
+      1,
+      0,
+      1,
+      1.307
+     ]
+    ],
+    "labels": [
+     {
+      "x": 0.4,
+      "y": 1.2,
+      "text": "R"
+     },
+     {
+      "x": 0.98,
+      "y": -0.22,
+      "text": "1"
+     }
+    ]
+   },
+   "parts": [
+    {
+     "id": "q3",
+     "label": "",
+     "prompt": "Use the trapezium rule with 4 intervals to estimate the area of $R$ giving your answer correct to 2 decimal places. State, with a reason, whether the trapezium rule gives an under-estimate or an over-estimate of the true value of the area of $R$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "area ≈"
+      },
+      {
+       "id": "e",
+       "kind": "choice",
+       "label": "The estimate is",
+       "options": [
+        "an under-estimate: the tops of the strips lie below the curve",
+        "an over-estimate: the tops of the strips lie above the curve"
+       ]
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "1.805826",
+       "dp": 2
+      },
+      "e": {
+       "value": 0
+      }
+     },
+     "source": {
+      "item": "3"
+     },
+     "solution": "$\\tfrac{0.25}{2}[2 + 2(1.98605 + 1.89863 + 1.68522) + 1.30685] = 1.81$; the curve bends downwards, so the trapezia lie under it: an under-estimate."
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "stem": "",
+   "source": {
+    "question": "4",
+    "printed": 131,
+    "pdf": 143
+   },
+   "parts": [
+    {
+     "id": "q4",
+     "label": "",
+     "prompt": "Find the exact value of $\\displaystyle\\int_0^{\\frac16\\pi}(\\cos 3x - \\sin 2x)\\,dx$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "v": {
+       "value": "1/12"
+      }
+     },
+     "source": {
+      "item": "4"
+     },
+     "solution": "$\\left[\\tfrac13\\sin3x + \\tfrac12\\cos2x\\right]_0^{\\pi/6} = \\tfrac13 + \\tfrac14 - \\tfrac12 = \\tfrac{1}{12}$."
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "stem": "",
+   "source": {
+    "question": "5",
+    "printed": 131,
+    "pdf": 143
+   },
+   "parts": [
+    {
+     "id": "q5",
+     "label": "",
+     "prompt": "Show that $\\displaystyle\\int_0^1 (3e^x - 2)^2\\,dx = \\frac92e^2 - 12e + \\frac{23}{2}$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "5"
+     },
+     "criteria": "M1 expands. A1 A1 integrates each term. M1 limits. A1 the given value.",
+     "solution": "$\\int_0^1 (9e^{2x} - 12e^x + 4)\\,dx = \\left[\\tfrac92e^{2x} - 12e^x + 4x\\right]_0^1 = \\tfrac92e^2 - 12e + 4 - \\tfrac92 + 12$."
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "stem": "",
+   "source": {
+    "question": "6",
+    "printed": 131,
+    "pdf": 143
+   },
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "Find $\\displaystyle\\int_0^k (5e^{-2x} + 2e^{-3x})\\,dx$, where $k$ is a positive constant.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "v",
+       "kind": "expression",
+       "label": "=",
+       "hint": "in terms of k"
+      }
+     ],
+     "key": {
+      "v": {
+       "value": "(19-15exp(-2k)-4exp(-3k))/6"
+      }
+     },
+     "source": {
+      "item": "6a"
+     },
+     "solution": "$\\left[-\\tfrac52e^{-2x} - \\tfrac23e^{-3x}\\right]_0^k = \\tfrac16(19 - 15e^{-2k} - 4e^{-3k})$."
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "Hence find the exact value of $\\displaystyle\\int_0^\\infty (5e^{-2x} + 2e^{-3x})\\,dx$.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "v": {
+       "value": "19/6"
+      }
+     },
+     "source": {
+      "item": "6b"
+     },
+     "solution": "As $k \\to \\infty$: $\\tfrac{19}{6}$."
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "stem": "",
+   "source": {
+    "question": "7",
+    "printed": 131,
+    "pdf": 143
+   },
+   "parts": [
+    {
+     "id": "q7",
+     "label": "",
+     "prompt": "Show that $\\displaystyle\\int_2^4 \\frac{3}{5x + 1}\\,dx = \\frac35\\ln\\frac{21}{11}$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "7"
+     },
+     "criteria": "M1 $k\\ln(5x + 1)$. A1 $k = \\tfrac35$. M1 limits. M1 $\\ln a - \\ln b = \\ln\\tfrac ab$. A1 the result.",
+     "solution": "$\\left[\\tfrac35\\ln(5x + 1)\\right]_2^4 = \\tfrac35\\ln\\tfrac{21}{11}$."
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "stem": "",
+   "source": {
+    "question": "8",
+    "printed": 131,
+    "pdf": 143
+   },
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "Find the value of the constant $A$ such that $\\dfrac{8x}{2x + 5} \\equiv 4 + \\dfrac{A}{2x + 5}$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "A",
+       "kind": "number",
+       "label": "A ="
+      }
+     ],
+     "key": {
+      "A": {
+       "value": "-20"
+      }
+     },
+     "source": {
+      "item": "8a"
+     },
+     "solution": "$8x = 4(2x + 5) - 20$."
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "Hence show that $\\displaystyle\\int_1^3 \\frac{8x}{2x + 5}\\,dx = 8 - 10\\ln\\frac{11}{7}$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "8b"
+     },
+     "criteria": "M1 integrates $4 - \\tfrac{20}{2x + 5}$. A1 $4x - 10\\ln(2x + 5)$. M1 limits. M1 log law. A1 the result.",
+     "solution": "$[4x - 10\\ln(2x + 5)]_1^3 = 8 - 10\\ln\\tfrac{11}{7}$."
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "stem": "",
+   "source": {
+    "question": "9",
+    "printed": 131,
+    "pdf": 143
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 21 Q3 June 2013",
+   "parts": [
+    {
+     "id": "q9i",
+     "label": "i",
+     "prompt": "Show that $12\\sin^2 x\\cos^2 x \\equiv \\tfrac32(1 - \\cos4x)$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "9i"
+     },
+     "criteria": "M1 $\\sin2x = 2\\sin x\\cos x$. M1 $\\sin^2 2x = \\tfrac12(1 - \\cos4x)$. A1 the identity.",
+     "solution": "$12\\sin^2 x\\cos^2 x = 3\\sin^2 2x = \\tfrac32(1 - \\cos4x)$."
+    },
+    {
+     "id": "q9ii",
+     "label": "ii",
+     "prompt": "Hence show that $\\displaystyle\\int_{\\frac14\\pi}^{\\frac13\\pi} 12\\sin^2 x\\cos^2 x\\,dx = \\frac\\pi8 + \\frac{3\\sqrt3}{16}$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "9ii"
+     },
+     "criteria": "M1 integrates. M1 limits with exact values. A1 the result.",
+     "solution": "$\\tfrac32\\left[x - \\tfrac14\\sin4x\\right]_{\\pi/4}^{\\pi/3} = \\tfrac32\\left(\\tfrac\\pi{12} + \\tfrac{\\sqrt3}{8}\\right)$."
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "stem": "",
+   "source": {
+    "question": "10",
+    "printed": 131,
+    "pdf": 143
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 21 Q6 June 2011",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "Find $\\displaystyle\\int 4e^x(3 + e^{2x})\\,dx$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "i",
+       "kind": "expression",
+       "label": "∫ … dx ="
+      }
+     ],
+     "key": {
+      "i": {
+       "value": "12exp(x)+4exp(3x)/3",
+       "plusC": true
+      }
+     },
+     "source": {
+      "item": "10a"
+     },
+     "solution": "$\\int(12e^x + 4e^{3x})\\,dx = 12e^x + \\tfrac43e^{3x} + c$."
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "Show that $\\displaystyle\\int_{-\\frac14\\pi}^{\\frac14\\pi}(3 + 2\\tan^2\\theta)\\,d\\theta = \\frac12(8 + \\pi)$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "10b"
+     },
+     "criteria": "M1 $\\tan^2 = \\sec^2 - 1$. A1 $\\theta + 2\\tan\\theta$. M1 limits. A1 the result.",
+     "solution": "$3 + 2\\tan^2\\theta = 1 + 2\\sec^2\\theta$: $[\\theta + 2\\tan\\theta]_{-\\pi/4}^{\\pi/4} = \\tfrac\\pi2 + 4$."
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "stem": "",
+   "source": {
+    "question": "11",
+    "printed": 132,
+    "pdf": 144
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 21 Q7 June 2012",
+   "parts": [
+    {
+     "id": "q11i",
+     "label": "i",
+     "prompt": "Show that $(2\\sin x + \\cos x)^2$ can be written in the form $\\tfrac52 + 2\\sin2x - \\tfrac32\\cos2x$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "11i"
+     },
+     "criteria": "M1 expands. M1 $\\sin^2 x$ and $\\cos^2 x$ in terms of $\\cos2x$. M1 $2\\sin x\\cos x = \\sin2x$. A1 A1 the form.",
+     "solution": "$4\\sin^2 x + 4\\sin x\\cos x + \\cos^2 x = 2(1 - \\cos2x) + 2\\sin2x + \\tfrac12(1 + \\cos2x)$."
+    },
+    {
+     "id": "q11ii",
+     "label": "ii",
+     "prompt": "Hence find the exact value of $\\displaystyle\\int_0^{\\frac14\\pi}(2\\sin x + \\cos x)^2\\,dx$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "=",
+       "hint": "exact, in terms of π"
+      }
+     ],
+     "key": {
+      "v": {
+       "value": "5pi/8+1/4",
+       "sf": 4
+      }
+     },
+     "source": {
+      "item": "11ii"
+     },
+     "solution": "$\\left[\\tfrac52x - \\cos2x - \\tfrac34\\sin2x\\right]_0^{\\pi/4} = \\tfrac{5\\pi}{8} + \\tfrac14$."
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "stem": "",
+   "source": {
+    "question": "12",
+    "printed": 132,
+    "pdf": 144
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 21 Q8 June 2010",
+   "parts": [
+    {
+     "id": "q12i",
+     "label": "i",
+     "prompt": "By differentiating $\\dfrac{\\cos x}{\\sin x}$, show that if $y = \\cot x$ then $\\dfrac{dy}{dx} = -\\operatorname{cosec}^2 x$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "12i"
+     },
+     "criteria": "M1 quotient rule. A1 numerator $-1$. A1 $-\\operatorname{cosec}^2 x$.",
+     "solution": "Quotient rule: $\\tfrac{-\\sin^2 x - \\cos^2 x}{\\sin^2 x} = -\\tfrac{1}{\\sin^2 x}$."
+    },
+    {
+     "id": "q12ii",
+     "label": "ii",
+     "prompt": "By expressing $\\cot^2 x$ in terms of $\\operatorname{cosec}^2 x$ and using the result of part i, show that $\\displaystyle\\int_{\\frac14\\pi}^{\\frac12\\pi}\\cot^2 x\\,dx = 1 - \\frac14\\pi$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "12ii"
+     },
+     "criteria": "M1 $\\cot^2 x = \\operatorname{cosec}^2 x - 1$. A1 $-\\cot x - x$. M1 limits. A1 the result.",
+     "solution": "$[-\\cot x - x]_{\\pi/4}^{\\pi/2} = -\\tfrac\\pi2 + 1 + \\tfrac\\pi4$."
+    },
+    {
+     "id": "q12iii",
+     "label": "iii",
+     "prompt": "Express $\\cos2x$ in terms of $\\sin^2 x$ and hence show that $\\dfrac{1}{1 - \\cos2x}$ can be expressed as $\\tfrac12\\operatorname{cosec}^2 x$. Hence, using the result of part i, find $\\displaystyle\\int \\frac{1}{1 - \\cos2x}\\,dx$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "i",
+       "kind": "expression",
+       "label": "∫ … dx ="
+      }
+     ],
+     "key": {
+      "i": {
+       "value": "-cot(x)/2",
+       "plusC": true
+      }
+     },
+     "source": {
+      "item": "12iii"
+     },
+     "solution": "$1 - \\cos2x = 2\\sin^2 x$: $\\int\\tfrac12\\operatorname{cosec}^2 x\\,dx = -\\tfrac12\\cot x + c$."
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "stem": "",
+   "source": {
+    "question": "13",
+    "printed": 132,
+    "pdf": 144
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 21 Q7 June 2016",
+   "parts": [
+    {
+     "id": "q13i",
+     "label": "i",
+     "prompt": "Find $\\displaystyle\\int \\frac{1 + \\cos^4 2x}{\\cos^2 2x}\\,dx$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "i",
+       "kind": "expression",
+       "label": "∫ … dx ="
+      }
+     ],
+     "key": {
+      "i": {
+       "value": "tan(2x)/2+x/2+sin(4x)/8",
+       "plusC": true
+      }
+     },
+     "source": {
+      "item": "13i"
+     },
+     "solution": "$\\int(\\sec^2 2x + \\tfrac12 + \\tfrac12\\cos4x)\\,dx = \\tfrac12\\tan2x + \\tfrac12x + \\tfrac18\\sin4x + c$."
+    },
+    {
+     "id": "q13ii",
+     "label": "ii",
+     "prompt": "Without using a calculator, find the exact value of $\\displaystyle\\int_4^{14}\\left(2 + \\frac{6}{3x - 2}\\right)dx$, giving your answer in the form $\\ln(ae^b)$, where $a$ and $b$ are integers.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "16"
+      },
+      "b": {
+       "value": "20"
+      }
+     },
+     "source": {
+      "item": "13ii"
+     },
+     "solution": "$[2x + 2\\ln(3x - 2)]_4^{14} = 20 + 2\\ln4 = \\ln(16e^{20})$."
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "stem": "The diagram shows the curve $y = x\\sin x$, for $0 \\le x \\le \\pi$. The point $Q\\left(\\tfrac12\\pi, \\tfrac12\\pi\\right)$ lies on the curve.",
+   "source": {
+    "question": "14",
+    "printed": 132,
+    "pdf": 144
+   },
+   "figure": {
+    "xMin": -0.3,
+    "xMax": 3.6,
+    "yMin": -0.25,
+    "yMax": 2.2,
+    "grid": false,
+    "ticks": false,
+    "alt": "The curve y = x sin x from O to (π, 0), rising to a maximum and falling, with the point Q(½π, ½π) on it",
+    "curves": [
+     {
+      "fn": "x*sin(x)",
+      "from": 0,
+      "to": 3.1416,
+      "accent": true
+     }
+    ],
+    "points": [
+     {
+      "x": 1.5708,
+      "y": 1.5708,
+      "label": "Q",
+      "dx": -14
+     }
+    ],
+    "labels": [
+     {
+      "x": 3.08,
+      "y": -0.2,
+      "text": "π"
+     }
+    ]
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 21 Q8 November 2010",
+   "parts": [
+    {
+     "id": "q14i",
+     "label": "i",
+     "prompt": "Show that the normal to the curve at $Q$ passes through the point $(\\pi, 0)$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "14i"
+     },
+     "criteria": "M1 product rule. A1 gradient 1 at $Q$. M1 normal gradient $-1$. M1 equation of the normal. A1 passes through $(\\pi, 0)$.",
+     "solution": "$\\tfrac{dy}{dx} = \\sin x + x\\cos x = 1$ at $Q$; normal $y - \\tfrac\\pi2 = -(x - \\tfrac\\pi2)$, i.e. $y = \\pi - x$, through $(\\pi, 0)$."
+    },
+    {
+     "id": "q14ii",
+     "label": "ii",
+     "prompt": "Find $\\dfrac{d}{dx}(\\sin x - x\\cos x)$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "d",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "d": {
+       "value": "x sin(x)"
+      }
+     },
+     "source": {
+      "item": "14ii"
+     },
+     "solution": "$\\cos x - \\cos x + x\\sin x = x\\sin x$."
+    },
+    {
+     "id": "q14iii",
+     "label": "iii",
+     "prompt": "Hence evaluate $\\displaystyle\\int_0^{\\frac12\\pi} x\\sin x\\,dx$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "v": {
+       "value": "1"
+      }
+     },
+     "source": {
+      "item": "14iii"
+     },
+     "solution": "$[\\sin x - x\\cos x]_0^{\\pi/2} = 1$."
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "stem": "",
+   "source": {
+    "question": "15",
+    "printed": 132,
+    "pdf": 144
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q4 June 2010",
+   "parts": [
+    {
+     "id": "q15i",
+     "label": "i",
+     "prompt": "Using the expansion of $\\cos(3x - x)$ and $\\cos(3x + x)$, prove that $\\tfrac12(\\cos2x - \\cos4x) \\equiv \\sin3x\\sin x$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "15i"
+     },
+     "criteria": "M1 both expansions. M1 subtracts. A1 the identity.",
+     "solution": "Subtracting the expansions: $\\cos2x - \\cos4x = 2\\sin3x\\sin x$."
+    },
+    {
+     "id": "q15ii",
+     "label": "ii",
+     "prompt": "Hence show that $\\displaystyle\\int_{\\frac16\\pi}^{\\frac13\\pi}\\sin3x\\sin x\\,dx = \\frac18\\sqrt3$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "15ii"
+     },
+     "criteria": "M1 integrates. M1 limits with exact values. A1 the result.",
+     "solution": "$\\tfrac12\\left[\\tfrac12\\sin2x - \\tfrac14\\sin4x\\right]_{\\pi/6}^{\\pi/3} = \\tfrac{\\sqrt3}{8}$."
+    }
+   ]
+  }
+ ]
 }

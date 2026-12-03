@@ -25,7 +25,7 @@ Pages: printed page in the coursebook, PDF page in brackets. Questions: "book" �
 | 2 | Logarithmic and exponential functions | ready | book | pp. 50–51 (PDF 62–63) | pp. 315–316 (PDF 327–328) | 15 | 18 | 0 | 1 | 67 | keys complete, sources unique |
 | 3 | Trigonometry | ready | book | pp. 74–75 (PDF 86–87) | pp. 319–319 (PDF 331–331) | 17 | 34 | 1 | 12 | 119 | keys complete, sources unique |
 | 4 | Differentiation | ready | book | pp. 108–110 (PDF 120–122) | pp. 324–324 (PDF 336–336) | 13 | 26 | 0 | 9 | 100 | keys complete, sources unique |
-| 5 | Integration | ready | equivalent | pp. 131–133 (PDF 143–145) | pp. 326–327 (PDF 338–339) | 15 | 26 | 0 | 4 | 93 | keys complete, sources unique |
+| 5 | Integration | ready | book | pp. 131–132 (PDF 143–144) | pp. 326–327 (PDF 338–339) | 15 | 26 | 0 | 13 | 95 | keys complete, sources unique |
 | 6 | Numerical solutions of equations | ready | equivalent | pp. 155–157 (PDF 167–169) | pp. 331–332 (PDF 343–344) | 11 | 31 | 2 | 14 | 77 | keys complete, sources unique |
 | 7 | Further algebra | ready | equivalent | pp. 182–183 (PDF 194–195) | pp. 335–335 (PDF 347–347) | 16 | 19 | 0 | 0 | 87 | keys complete, sources unique |
 | 8 | Further calculus | ready | equivalent | pp. 203–205 (PDF 215–217) | pp. 337–337 (PDF 349–349) | 13 | 23 | 0 | 5 | 101 | keys complete, sources unique |
