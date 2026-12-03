@@ -196,11 +196,13 @@
     const yAxis = spec.yTicks !== false;
     if (yAxis) g += `<line class="am-axis" x1="${f.X(ay)}" y1="${f.Y(f.y0)}" x2="${f.X(ay)}" y2="${f.Y(f.y1)}" marker-end="url(#am-arrow)"/>`;
     const every = spec.labelEvery || 1;
+    // ticks: false — a sketch "not to scale", as in the book: both axes and O, no numbers (use with grid: false).
+    const nums = spec.ticks !== false;
     // piTicks: x in radians, ticks every xStep labelled as multiples of π (π/2, π, 3π/2 …).
     const piLabel = x => { const k = Math.round(x / (Math.PI / 2)); if (!k) return '0'; const sign = k < 0 ? '−' : ''; const a = Math.abs(k);
       return sign + (a % 2 === 0 ? (a / 2 === 1 ? 'π' : (a / 2) + 'π') : (a === 1 ? 'π/2' : a + 'π/2')); };
-    xs.forEach((x, n) => { if (x !== 0 && n % every === 0) g += `<text class="am-tick" x="${f.X(x)}" y="${f.Y(ax) + 15}" text-anchor="middle">${spec.piTicks ? piLabel(x) : fmt(x)}</text>`; });
-    if (yAxis) ys.forEach((y, n) => { if (y !== 0 && n % every === 0) g += `<text class="am-tick" x="${f.X(ay) - 6}" y="${f.Y(y) + 4}" text-anchor="end">${fmt(y)}</text>`; });
+    if (nums) xs.forEach((x, n) => { if (x !== 0 && n % every === 0) g += `<text class="am-tick" x="${f.X(x)}" y="${f.Y(ax) + 15}" text-anchor="middle">${spec.piTicks ? piLabel(x) : fmt(x)}</text>`; });
+    if (yAxis && nums) ys.forEach((y, n) => { if (y !== 0 && n % every === 0) g += `<text class="am-tick" x="${f.X(ay) - 6}" y="${f.Y(y) + 4}" text-anchor="end">${fmt(y)}</text>`; });
     if (yAxis) g += `<text class="am-tick" x="${f.X(ay) - 6}" y="${f.Y(ax) + 15}" text-anchor="end">O</text>`;
     g += `<text class="am-axis-name" x="${f.X(f.x1) - 2}" y="${f.Y(ax) - 8}" text-anchor="end">${esc(spec.xLabel || 'x')}</text>`;
     if (yAxis) g += `<text class="am-axis-name" x="${f.X(ay) + 8}" y="${f.Y(f.y1) + 12}">${esc(spec.yLabel || 'y')}</text>`;

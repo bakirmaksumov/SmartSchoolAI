@@ -9,7 +9,7 @@ Pages: printed page in the coursebook, PDF page in brackets. Questions: "book" �
 |---:|---|---|---|---|---|---:|---:|---:|---:|---:|---|
 | 1 | Quadratics | ready | book | pp. 31–32 (PDF 43–44) | pp. 288–289 (PDF 300–301) | 12 | 24 | 0 | 2 | 79 | keys complete, sources unique |
 | 2 | Functions | ready | book | pp. 67–69 (PDF 79–81) | pp. 295–296 (PDF 307–308) | 13 | 42 | 5 | 6 | 111 | keys complete, sources unique |
-| 3 | Coordinate geometry | ready | equivalent | pp. 92–94 (PDF 104–106) | pp. 297–298 (PDF 309–310) | 17 | 37 | 0 | 4 | 136 | keys complete, sources unique |
+| 3 | Coordinate geometry | ready | book | pp. 92–94 (PDF 104–106) | pp. 297–298 (PDF 309–310) | 17 | 38 | 0 | 5 | 140 | keys complete, sources unique |
 | 4 | Circular measure | ready | equivalent | pp. 112–115 (PDF 124–127) | pp. 300–300 (PDF 312–312) | 10 | 22 | 0 | 2 | 69 | keys complete, sources unique |
 | 5 | Trigonometry | ready | equivalent | pp. 153–155 (PDF 165–167) | pp. 305–305 (PDF 317–317) | 17 | 34 | 3 | 8 | 90 | keys complete, sources unique |
 | 6 | Series | ready | equivalent | pp. 183–185 (PDF 195–197) | pp. 308–308 (PDF 320–320) | 22 | 39 | 0 | 0 | 121 | keys complete, sources unique |
