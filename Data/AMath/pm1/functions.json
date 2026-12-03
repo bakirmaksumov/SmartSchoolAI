@@ -160,7 +160,7 @@
         "ideas": [
           [ "Why a reflection", "If $(a, b)$ is on $y = f(x)$ then $f^{-1}(b) = a$, so $(b, a)$ is on $y = f^{-1}(x)$. Swapping coordinates is reflecting in $y = x$." ],
           [ "Use equal scales", "Draw both axes to the same scale, or the reflection will not look like one." ],
-          [ "Where they meet", "The graphs of $f$ and $f^{-1}$ can only meet on $y = x$ when $f$ is increasing: solve $f(x) = x$." ],
+          [ "Where they meet", "When $f$ is increasing, the graphs of $f$ and $f^{-1}$ meet only on $y = x$: solve $f(x) = x$." ],
           [ "End points swap too", "If $f$ starts at $(0, -2)$, then $f^{-1}$ starts at $(-2, 0)$." ]
         ],
         "figures": [

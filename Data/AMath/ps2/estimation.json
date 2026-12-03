@@ -58,7 +58,7 @@
       "id": "6.2", "title": "Hypothesis testing of the population mean",
       "theory": {
         "lead": "Under $H_0: \\mu = \\mu_0$, the sample mean is $N\\left(\\mu_0, \\tfrac{\\sigma^2}{n}\\right)$. Standardise and compare with the critical value — or find the critical value of $\\bar x$ itself.",
-        "rule": "$z = \\dfrac{\\bar x - \\mu_0}{\\sigma/\\sqrt n}$",
+        "rule": "$z = \\dfrac{\\bar x - \\mu_0}{\\sigma/\\sqrt n} \\quad (\\text{normal population, known } \\sigma; \\text{ large } n: \\text{ use } s)$",
         "ideas": [
           [ "One or two tails", "“Increased” or “less” gives one tail; “changed” gives two." ],
           [ "Critical values", "5% one tail: 1.645; 5% two tails: 1.96; 1% one tail: 2.326." ],
@@ -85,7 +85,7 @@
       "id": "6.3", "title": "Confidence intervals for population mean",
       "theory": {
         "lead": "Turn the distribution of $\\bar X$ round: in 95% of samples the true mean lies within $1.96$ standard errors of $\\bar x$.",
-        "rule": "$\\bar x \\pm z\\dfrac{\\sigma}{\\sqrt n}, \\qquad \\Phi(z) = \\tfrac12(1 + \\text{confidence})$",
+        "rule": "$\\bar x \\pm z\\dfrac{\\sigma}{\\sqrt n} \\ (\\text{large } n: s \\text{ for } \\sigma), \\qquad \\Phi(z) = \\tfrac12(1 + \\text{confidence})$",
         "ideas": [
           [ "Unknown $\\sigma$", "For a large sample use $s$ (central limit theorem)." ],
           [ "Reading a claim", "A claimed mean outside the interval is doubted; inside, it is supported." ],
@@ -106,7 +106,7 @@
       "id": "6.4", "title": "Confidence intervals for population proportion",
       "theory": {
         "lead": "For a large sample the sample proportion is approximately normal, with variance estimated from $\\hat p$.",
-        "rule": "$\\hat p \\pm z\\sqrt{\\dfrac{\\hat p(1 - \\hat p)}{n}}$",
+        "rule": "$\\hat p \\pm z\\sqrt{\\dfrac{\\hat p(1 - \\hat p)}{n}} \\quad (\\text{large random sample})$",
         "ideas": [
           [ "Midpoint", "The centre of a proportion interval is $\\hat p$." ],
           [ "Half-width", "Half the width divided by the standard error gives $z$, hence the confidence level." ],

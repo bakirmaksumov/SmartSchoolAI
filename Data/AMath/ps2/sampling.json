@@ -59,7 +59,7 @@
       "id": "5.2", "title": "The distribution of sample means",
       "theory": {
         "lead": "The sample mean varies from sample to sample. Its distribution is centred on $\\mu$ with variance $\\tfrac{\\sigma^2}{n}$, and it is normal if the population is — or approximately normal for a large sample anyway.",
-        "rule": "$\\bar X \\sim N\\left(\\mu, \\dfrac{\\sigma^2}{n}\\right); \\qquad \\sum X_i \\sim N(n\\mu, n\\sigma^2)$",
+        "rule": "$X \\text{ normal: } \\bar X \\sim N\\left(\\mu, \\dfrac{\\sigma^2}{n}\\right),\\ \\sum X_i \\sim N(n\\mu, n\\sigma^2); \\qquad \\text{any } X,\\ n \\text{ large: approximately (central limit theorem)}$",
         "ideas": [
           [ "Normal population", "Exact for any $n$." ],
           [ "Any population, large $n$", "Approximately normal (central limit theorem), $n \\ge 30$ as a guide." ],
@@ -84,7 +84,7 @@
     }
   ],
   "formulas": [
-    [ "Sample mean", "$\\bar X \\sim N\\left(\\mu, \\tfrac{\\sigma^2}{n}\\right)$", "5.2" ],
+    [ "Sample mean", "$\\bar X \\sim N\\left(\\mu, \\tfrac{\\sigma^2}{n}\\right)$ ($X$ normal, or approximately for large $n$)", "5.2" ],
     [ "Sample total", "$\\sum X \\sim N(n\\mu, n\\sigma^2)$", "5.2" ]
   ],
   "keyPointsSource": "Probability & Statistics 2 Coursebook (Cambridge University Press, 2018), chapter 5",

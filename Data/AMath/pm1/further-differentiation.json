@@ -74,7 +74,7 @@
       "id": "8.2", "title": "Stationary points",
       "theory": {
         "lead": "At a stationary point the gradient is zero. Whether it is a maximum or a minimum depends on how the gradient changes there.",
-        "rule": "$\\dfrac{dy}{dx} = 0; \\qquad \\dfrac{d^2y}{dx^2} < 0 \\Rightarrow \\text{maximum}, \\quad \\dfrac{d^2y}{dx^2} > 0 \\Rightarrow \\text{minimum}$",
+        "rule": "$\\dfrac{dy}{dx} = 0; \\qquad \\dfrac{d^2y}{dx^2} < 0 \\Rightarrow \\text{maximum}, \\quad \\dfrac{d^2y}{dx^2} > 0 \\Rightarrow \\text{minimum}, \\quad \\dfrac{d^2y}{dx^2} = 0 \\Rightarrow \\text{check the gradient either side}$",
         "ideas": [
           [ "Locate", "Solve $\\dfrac{dy}{dx} = 0$ for $x$, then substitute into $y$ for the coordinates." ],
           [ "Second-derivative test", "Negative second derivative: the gradient is falling, so the point is a maximum." ],

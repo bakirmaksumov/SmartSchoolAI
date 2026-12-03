@@ -99,7 +99,7 @@
       "id": "2.4", "title": "Using the normal distribution as an approximation to the Poisson distribution",
       "theory": {
         "lead": "For a large mean the Poisson distribution is nearly symmetric, so a normal distribution with the same mean and variance approximates it — with a continuity correction.",
-        "rule": "$\\text{Po}(\\lambda) \\approx N(\\lambda, \\lambda) \\quad \\text{when } \\lambda > 15$",
+        "rule": "$\\text{Po}(\\lambda) \\approx N(\\lambda, \\lambda) \\quad \\text{when } \\lambda > 15, \\text{ with a continuity correction}$",
         "ideas": [
           [ "Continuity correction", "$P(X > 45) \\to P(Y > 45.5)$; $P(110 \\le X \\le 125) \\to P(109.5 < Y < 125.5)$." ],
           [ "Variance = mean", "So $\\sigma = \\sqrt\\lambda$." ],
@@ -148,7 +148,7 @@
     [ "Poisson", "$P(X = r) = e^{-\\lambda}\\dfrac{\\lambda^r}{r!}$", "2.1" ],
     [ "Mean and variance", "$\\lambda$", "2.1" ],
     [ "Binomial approximation", "$B(n, p) \\approx \\text{Po}(np)$, $n > 50$, $np < 5$", "2.3" ],
-    [ "Normal approximation", "$\\text{Po}(\\lambda) \\approx N(\\lambda, \\lambda)$, $\\lambda > 15$", "2.4" ]
+    [ "Normal approximation", "$\\text{Po}(\\lambda) \\approx N(\\lambda, \\lambda)$, $\\lambda > 15$, continuity correction", "2.4" ]
   ],
   "keyPointsSource": "Probability & Statistics 2 Coursebook (Cambridge University Press, 2018), chapter 2",
   "keyPoints": [

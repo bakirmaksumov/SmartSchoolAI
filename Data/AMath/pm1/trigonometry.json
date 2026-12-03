@@ -359,7 +359,7 @@
    "title": "Graphs of trigonometric functions",
    "theory": {
     "lead": "Waves you can stretch and shift.",
-    "rule": "$y = a\\sin(bx) + c:\\ \\text{amplitude } |a|,\\ \\text{period } \\tfrac{360^\\circ}{b} \\text{ or } \\tfrac{2\\pi}{b},\\ \\text{centre line } y = c$",
+    "rule": "$y = a\\sin(bx) + c:\\ \\text{amplitude } |a|,\\ \\text{period } \\tfrac{360^\\circ}{|b|} \\text{ or } \\tfrac{2\\pi}{|b|},\\ \\text{centre line } y = c$",
     "ideas": [
      [
       "sin and cos",
@@ -568,7 +568,7 @@
    "title": "Trigonometric equations",
    "theory": {
     "lead": "One calculator value, then all the others in the interval.",
-    "rule": "$\\sin x = k:\\ x,\\ 180^\\circ - x \\qquad \\cos x = k:\\ x,\\ 360^\\circ - x \\qquad \\tan x = k:\\ x,\\ 180^\\circ + x$",
+    "rule": "$\\sin x = k:\\ x,\\ 180^\\circ - x \\qquad \\cos x = k:\\ x,\\ 360^\\circ - x \\qquad \\tan x = k:\\ x,\\ 180^\\circ + x \\quad (\\text{then add multiples of } 360^\\circ)$",
     "ideas": [
      [
       "Use the symmetry",
@@ -861,7 +861,7 @@
   ],
   [
    "Inverse ranges",
-   "$\\sin^{-1}, \\tan^{-1}: [-\\tfrac\\pi2, \\tfrac\\pi2];\\ \\cos^{-1}: [0, \\pi]$",
+   "$\\sin^{-1}: [-\\tfrac\\pi2, \\tfrac\\pi2];\\ \\cos^{-1}: [0, \\pi];\\ \\tan^{-1}: (-\\tfrac\\pi2, \\tfrac\\pi2)$",
    "5.5"
   ],
   [

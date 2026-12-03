@@ -42,7 +42,7 @@
       "id": "4.1", "title": "Experiments, events and outcomes",
       "theory": {
         "lead": "For equally likely outcomes, probability is a ratio of counts. From an experiment, the relative frequency estimates it.",
-        "rule": "$P(A) = \\dfrac{n(A)}{n(S)}, \\qquad P(A') = 1 - P(A)$",
+        "rule": "$P(A) = \\dfrac{n(A)}{n(S)} \\ \\text{(equally likely outcomes)}, \\qquad P(A) + P(A') = 1$",
         "ideas": [
           [ "Possibility diagrams", "Two dice: a $6 \\times 6$ grid of 36 equally likely outcomes." ],
           [ "Relative frequency", "Proportion of trials in which the event happened; more trials give a better estimate." ],
@@ -166,7 +166,7 @@
     }
   ],
   "formulas": [
-    [ "Complement", "$P(A') = 1 - P(A)$", "4.1" ],
+    [ "Complement", "$P(A) + P(A') = 1$", "4.1" ],
     [ "Addition law", "$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$", "4.2" ],
     [ "Independence", "$P(A \\cap B) = P(A)P(B)$", "4.3" ],
     [ "Conditional", "$P(A \\mid B) = \\dfrac{P(A \\cap B)}{P(B)}$", "4.4" ]

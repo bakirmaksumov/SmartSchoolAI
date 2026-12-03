@@ -95,7 +95,7 @@
         "lead": "When the numerator is a multiple of the derivative of the denominator, the integral is a logarithm.",
         "rule": "$\\displaystyle\\int \\frac{kf'(x)}{f(x)}\\,dx = k\\ln|f(x)| + c$",
         "ideas": [
-          [ "Adjust the constant", "$\\int \\dfrac{x}{x^2 + 3}\\,dx = \\tfrac12\\int\\dfrac{2x}{x^2 + 3}\\,dx = \\tfrac12\\ln(x^2 + 3)$." ],
+          [ "Adjust the constant", "$\\int \\dfrac{x}{x^2 + 3}\\,dx = \\tfrac12\\int\\dfrac{2x}{x^2 + 3}\\,dx = \\tfrac12\\ln(x^2 + 3) + c$." ],
           [ "Trigonometric cases", "$\\tan x = \\dfrac{\\sin x}{\\cos x}$, so $\\int \\tan x\\,dx = -\\ln|\\cos x| + c$." ],
           [ "Exponentials", "$\\int \\dfrac{e^x}{e^x + 1}\\,dx = \\ln(e^x + 1) + c$." ],
           [ "Check first", "If the numerator is not a multiple of $f'$, another method is needed." ]

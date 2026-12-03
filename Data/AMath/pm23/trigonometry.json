@@ -177,7 +177,7 @@
       "id": "3.5", "title": "Expressing a sin θ + b cos θ in the form R sin(θ ± α) or R cos(θ ± α)",
       "theory": {
         "lead": "Adding a sine wave and a cosine wave of the same period gives another wave of that period: one amplitude $R$, shifted by $\\alpha$.",
-        "rule": "$a\\sin\\theta + b\\cos\\theta = R\\sin(\\theta + \\alpha), \\qquad R = \\sqrt{a^2 + b^2}, \\quad \\tan\\alpha = \\dfrac ba$",
+        "rule": "$a\\sin\\theta \\pm b\\cos\\theta = R\\sin(\\theta \\pm \\alpha), \\quad a\\cos\\theta \\pm b\\sin\\theta = R\\cos(\\theta \\mp \\alpha), \\qquad R = \\sqrt{a^2 + b^2}, \\quad \\tan\\alpha = \\dfrac ba, \\quad 0^\\circ < \\alpha < 90^\\circ$",
         "ideas": [
           [ "Match coefficients", "Expand $R\\sin(\\theta + \\alpha)$: $R\\cos\\alpha = a$, $R\\sin\\alpha = b$." ],
           [ "Pick the form", "Choose $\\sin(\\theta \\pm \\alpha)$ or $\\cos(\\theta \\pm \\alpha)$ so that $\\alpha$ is acute, as the question asks." ],

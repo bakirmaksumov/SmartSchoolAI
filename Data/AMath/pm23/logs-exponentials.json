@@ -198,7 +198,7 @@
       "id": "2.6", "title": "Solving exponential inequalities",
       "theory": {
         "lead": "Take logarithms as for equations — but dividing by the logarithm of a number less than $1$ divides by a negative, which reverses the inequality.",
-        "rule": "$0 < a < 1 \\Rightarrow \\ln a < 0$",
+        "rule": "$0 < a < 1 \\Rightarrow \\ln a < 0, \\text{ so dividing by } \\ln a \\text{ reverses the inequality}$",
         "ideas": [
           [ "Growth", "$1.05^n > 2$: $n > \\dfrac{\\ln 2}{\\ln 1.05}$." ],
           [ "Decay", "$0.8^n < 0.1$: $n\\ln 0.8 < \\ln 0.1$, then divide by $\\ln 0.8 < 0$: $n > 10.3$." ],

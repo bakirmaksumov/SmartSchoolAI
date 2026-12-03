@@ -107,7 +107,7 @@
       "id": "8.4", "title": "The normal approximation to the binomial distribution",
       "theory": {
         "lead": "When $n$ is large and $p$ not too near 0 or 1, $B(n, p)$ looks normal. Match the mean and variance and correct for continuity.",
-        "rule": "$B(n, p) \\approx N(np, npq) \\quad \\text{when } np > 5 \\text{ and } nq > 5$",
+        "rule": "$B(n, p) \\approx N(np, npq) \\quad \\text{when } np > 5 \\text{ and } nq > 5, \\text{ with a continuity correction}$",
         "ideas": [
           [ "Continuity correction", "$P(X \\le 7) \\to P(Y < 7.5)$; $P(X < 20) \\to P(Y < 19.5)$; $P(X \\ge 30) \\to P(Y > 29.5)$." ],
           [ "Between", "$P(16 < X < 24) = P(17 \\le X \\le 23) \\to P(16.5 < Y < 23.5)$." ],
@@ -134,7 +134,7 @@
   "formulas": [
     [ "Standardising", "$Z = \\dfrac{X - \\mu}{\\sigma}$", "8.2" ],
     [ "Symmetry", "$\\Phi(-z) = 1 - \\Phi(z)$", "8.2" ],
-    [ "Approximation", "$B(n, p) \\approx N(np, npq)$, $np, nq > 5$", "8.4" ]
+    [ "Approximation", "$B(n, p) \\approx N(np, npq)$, $np, nq > 5$, continuity correction", "8.4" ]
   ],
   "keyPointsSource": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018), chapter 8",
   "keyPoints": [
