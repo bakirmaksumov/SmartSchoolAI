@@ -1,99 +1,1136 @@
 {
-  "chapter": "ps2-estimation",
-  "version": 1,
-  "title": "Exit test · Estimation",
-  "intro": "Thirteen questions, one for each question of the chapter’s review exercise. Give probabilities and interval ends to 3 significant figures; small differences from tables are accepted. Explanations and hypotheses are marked by your teacher.",
-  "source": {
-    "book": "ps2", "bookTitle": "Probability & Statistics 2 Coursebook (Cambridge University Press, 2018)", "chapter": 6,
-    "exercise": "End-of-chapter review exercise 6", "printed": [ 143, 146 ], "pdf": [ 155, 158 ],
-    "answers": { "printed": [ 167, 167 ], "pdf": [ 179, 179 ] },
-    "reproduction": "equivalent"
+ "chapter": "ps2-estimation",
+ "version": 2,
+ "title": "Exit test · Estimation",
+ "intro": "The End-of-chapter review exercise of the coursebook. Give answers to 3 significant figures; small differences from normal tables are accepted. Hypotheses, assumptions and explanations are marked by your teacher.",
+ "source": {
+  "book": "ps2",
+  "bookTitle": "Probability & Statistics 2 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 6,
+  "exercise": "End-of-chapter review exercise 6",
+  "printed": [
+   143,
+   146
+  ],
+  "pdf": [
+   155,
+   158
+  ],
+  "answers": {
+   "printed": [
+    167,
+    168
+   ],
+   "pdf": [
+    179,
+    180
+   ]
   },
-  "notes": "Original questions written for SmartSchoolAI, one per item of the source exercise, same skills with different contexts and numbers; values computed with an accurate normal function, with tolerances for table rounding.",
-  "questions": [
-    { "id": "q1", "number": 1, "stem": "Worldwide, 12% of people are left-handed.", "source": { "question": "1", "printed": 143, "pdf": 155 },
-      "parts": [
-        { "id": "q1a", "label": "(a)", "prompt": "Using 12%, find the 95% interval for the proportion of left-handed people expected in a random sample of 250.", "marks": 3,
-          "inputs": [ { "id": "lo", "kind": "number", "label": "from" }, { "id": "hi", "kind": "number", "label": "to" } ], "key": { "lo": { "value": "0.0797", "tol": 0.0012 }, "hi": { "value": "0.1603", "tol": 0.0012 } }, "source": { "item": "1(a)" },
-          "solution": "$0.12 \\pm 1.96\\sqrt{\\tfrac{0.12 \\times 0.88}{250}} = (0.0797, 0.160)$." },
-        { "id": "q1bi", "label": "(b)(i)", "prompt": "In a random sample of 150 people from another town, an $\\alpha\\%$ confidence interval for the proportion is $(0.124, 0.276)$. Find the sample proportion.", "marks": 2,
-          "inputs": [ { "id": "p", "kind": "number", "label": "p̂ =" } ], "key": { "p": { "value": "0.2" } }, "source": { "item": "1(b)(i)" }, "solution": "Midpoint $0.2$." },
-        { "id": "q1bii", "label": "(b)(ii)", "prompt": "Find $\\alpha$.", "marks": 3, "inputs": [ { "id": "a", "kind": "number", "label": "α =" } ], "key": { "a": { "value": "98", "tol": 0.4 } }, "source": { "item": "1(b)(ii)" },
-          "solution": "$z = \\tfrac{0.076}{\\sqrt{0.2 \\times 0.8/150}} = 2.327$, $\\Phi = 0.99$, so $\\alpha = 98$." } ] },
-    {"id":"q2","number":2,"stem":"A packet of rice is labelled “minimum contents 250 g”.","source":{"question":"2","printed":143,"pdf":155},"parts":[{"id":"q2a","label":"(a)","prompt":"Explain why the mean contents need to be more than 250 g.","marks":1,"inputs":[{"id":"why","kind":"text","placeholder":"Your explanation…"}],"key":{},"source":{"item":"2(a)"},"criteria":"B1 masses vary, so with a mean of 250 g about half the packets would be under 250 g.","solution":"Masses vary about the mean; a mean of 250 would leave half the packets underweight."},{"id":"q2b","label":"(b)","prompt":"The filling machine gives masses $N(254, 1.5^2)$. A check of 10 packets gives a mean of 255.1 g. Test at the 5% level whether the mean has changed: give the test statistic $z$ and the conclusion.","marks":5,"inputs":[{"id":"z","kind":"number","label":"z ="},{"id":"c","kind":"choice","label":"conclusion","options":["2.32 > 1.96: reject H₀ — evidence that the mean has changed","2.32 < 2.576: accept H₀ — no change","One tail: compare with 1.645"]}],"key":{"z":{"value":"2.319","tol":0.01},"c":{"value":0}},"source":{"item":"2(b)"},"solution":"$z = \tfrac{1.1}{1.5/sqrt{10}} = 2.32 > 1.96$ (two tails): reject $H_0$, assuming the SD is unchanged."}]},
-    { "id": "q3", "number": 3, "stem": "A random sample of 150 workers has a mean income of 24 500 dollars with standard error 820 dollars.", "source": { "question": "3", "printed": 143, "pdf": 155 },
-      "parts": [
-        { "id": "q3a", "label": "(a)", "prompt": "Find a 95% confidence interval for the mean income.", "marks": 3,
-          "inputs": [ { "id": "lo", "kind": "number", "label": "from" }, { "id": "hi", "kind": "number", "label": "to" } ], "key": { "lo": { "value": "22892.8", "tol": 5 }, "hi": { "value": "26107.2", "tol": 5 } }, "source": { "item": "3(a)" }, "solution": "$24\\,500 \\pm 1.96 \\times 820$." },
-        { "id": "q3bi", "label": "(b)(i)", "prompt": "An upper limit is wanted that is exceeded with probability 0.001. Why does this correspond to a 99.8% interval?", "marks": 1,
-          "inputs": [ { "id": "c", "kind": "choice", "label": "", "options": [ "0.001 in each tail leaves 0.998 in the middle", "Because 1 − 0.001 = 0.998 is one tail only", "99.8% is always used for upper limits" ] } ], "key": { "c": { "value": 0 } }, "source": { "item": "3(b)(i)" }, "solution": "A two-sided interval with 0.001 in each tail." },
-        { "id": "q3bii", "label": "(b)(ii)", "prompt": "Find this upper limit, to the nearest dollar.", "marks": 3, "inputs": [ { "id": "u", "kind": "number", "label": "=" } ], "key": { "u": { "value": "27034", "tol": 3 } }, "source": { "item": "3(b)(ii)" }, "solution": "$24\\,500 + 3.090 \\times 820 \\approx 27\\,034$." } ] },
-    { "id": "q4", "number": 4, "stem": "For a random sample of 50 drinks from a machine, the volumes $v$ ml satisfy $\\sum v = 12\\,600$ and $\\sum v^2 = 3\\,180\\,000$.", "source": { "question": "4", "printed": 143, "pdf": 155 },
-      "parts": [
-        { "id": "q4a", "label": "(a)", "prompt": "Find unbiased estimates of the population mean and variance.", "marks": 2,
-          "inputs": [ { "id": "m", "kind": "number", "label": "mean =" }, { "id": "v", "kind": "number", "label": "variance =" } ], "key": { "m": { "value": "252" }, "v": { "value": "4800/49", "sf": 3 } }, "source": { "item": "4(a)" }, "solution": "$252$, $\\tfrac{4800}{49} \\approx 98.0$." },
-        { "id": "q4b", "label": "(b)", "prompt": "Find a 90% confidence interval for the population mean.", "marks": 3,
-          "inputs": [ { "id": "lo", "kind": "number", "label": "from" }, { "id": "hi", "kind": "number", "label": "to" } ], "key": { "lo": { "value": "249.698", "tol": 0.01 }, "hi": { "value": "254.302", "tol": 0.01 } }, "source": { "item": "4(b)" }, "solution": "$252 \\pm 1.645\\sqrt{\\tfrac{97.96}{50}} = (249.7, 254.3)$." } ] },
-    { "id": "q5", "number": 5, "stem": "A maker says a tablet charges in a mean time of 60 minutes with standard deviation 3.1 minutes. Owners think it takes longer. Eight charging times, in minutes, are 64, 61, 66, 59, 63, 62, 65, 60.", "source": { "question": "5", "printed": 143, "pdf": 155 },
-      "parts": [
-        { "id": "q5a", "label": "(a)", "prompt": "Test at the 5% level. Give the test statistic and the conclusion.", "marks": 6,
-          "inputs": [ { "id": "z", "kind": "number", "label": "z =" }, { "id": "c", "kind": "choice", "label": "conclusion", "options": [ "Reject H₀: evidence the mean time is longer than 60", "Accept H₀: the claim is justified" ] } ],
-          "key": { "z": { "value": "2.281", "tol": 0.01 }, "c": { "value": 0 } }, "source": { "item": "5(a)" }, "solution": "$\\bar x = 62.5$, $z = 2.28 > 1.645$; assume normal times with SD 3.1." },
-        { "id": "q5b", "label": "(b)", "prompt": "Battery life is normal with mean 20 hours and standard deviation 1.2 hours. Six batteries have mean life 19.1 hours. Test at the 5% level whether the mean is less than 20 hours: find $z$ and conclude.", "marks": 5,
-          "inputs": [ { "id": "z", "kind": "number", "label": "z =" }, { "id": "c", "kind": "choice", "label": "conclusion", "options": [ "Reject H₀: evidence the mean is less than 20 hours", "Accept H₀: no evidence" ] } ],
-          "key": { "z": { "value": "-1.837", "tol": 0.01 }, "c": { "value": 0 } }, "source": { "item": "5(b)" }, "solution": "$z = \\tfrac{-0.9}{1.2/\\sqrt6} = -1.84 < -1.645$." },
-        { "id": "q5c", "label": "(c)", "prompt": "In (b), a Type I error occurs when the sample mean falls below a certain value although the true mean is 20. Find that value.", "marks": 1,
-          "inputs": [ { "id": "c", "kind": "number", "label": "x̄ <" } ], "key": { "c": { "value": "19.194", "tol": 0.01 } }, "source": { "item": "5(c)" }, "solution": "$20 - 1.645 \\times \\tfrac{1.2}{\\sqrt6} = 19.19$." } ] },
-    { "id": "q6", "number": 6, "stem": "A firm claims an e-reader battery lasts 9 hours on average; testers suspect it is more. Battery lives are normal with SD 1.5 hours. For a sample of size $n$ the mean was 9.6 hours. The result was significant at the 5% level but not at the 2.5% level (one tail).", "source": { "question": "6", "printed": 144, "pdf": 156 },
-      "parts": [ { "id": "q6", "label": "", "prompt": "Find the smallest and the largest possible values of $n$.", "marks": 5,
-        "inputs": [ { "id": "a", "kind": "number", "label": "smallest n =" }, { "id": "b", "kind": "number", "label": "largest n =" } ], "key": { "a": { "value": "17" }, "b": { "value": "24" } }, "source": { "item": "6" },
-        "solution": "$1.645 < \\tfrac{0.6\\sqrt n}{1.5} \\le 1.96$: $16.9 < n \\le 24.0$, so $17 \\le n \\le 24$." } ] },
-    { "id": "q7", "number": 7, "stem": "Bag weights $W$ kg have standard deviation 0.3. The mean used to be 3.20; a test at the 5% level of whether it has increased uses 60 bags.", "source": { "question": "7", "printed": 144, "pdf": 156 },
-      "parts": [
-        { "id": "q7i", "label": "(i)", "prompt": "The mean of the 60 bags is 3.27 kg. Find $z$ and conclude.", "marks": 4,
-          "inputs": [ { "id": "z", "kind": "number", "label": "z =" }, { "id": "c", "kind": "choice", "label": "conclusion", "options": [ "Reject H₀: evidence the mean has increased", "Accept H₀: no evidence of an increase" ] } ],
-          "key": { "z": { "value": "1.807", "tol": 0.01 }, "c": { "value": 0 } }, "source": { "item": "7(i)" }, "solution": "$z = \\tfrac{0.07}{0.3/\\sqrt{60}} = 1.81 > 1.645$." },
-        { "id": "q7ii", "label": "(ii)", "prompt": "The same test is repeated with a new sample of 60. Given that the mean is now 3.30, find P(Type II error).", "marks": 5,
-          "inputs": [ { "id": "p", "kind": "number", "label": "P =" } ], "key": { "p": { "value": "0.1743", "tol": 0.003 } }, "source": { "item": "7(ii)" }, "solution": "Critical $\\bar w = 3.2637$; $\\Phi\\left(\\tfrac{3.2637 - 3.30}{0.03873}\\right) \\approx 0.174$." } ] },
-    { "id": "q8", "number": 8, "stem": "Last year Lena’s cycle to college took a mean of 32.4 minutes with SD 2.8 minutes. This year 8 random journeys took 33.1, 30.2, 35.6, 34.0, 31.8, 36.2, 32.9, 33.7 minutes. Times are normal with SD 2.8.", "source": { "question": "8", "printed": 144, "pdf": 156 },
-      "parts": [
-        { "id": "q8i", "label": "(i)", "prompt": "She wants to know whether her mean time has increased. Which test?", "marks": 2,
-          "inputs": [ { "id": "c", "kind": "choice", "label": "", "options": [ "One-tail — she is looking for an increase only", "Two-tail — the mean may have changed" ] } ], "key": { "c": { "value": 0 } }, "source": { "item": "8(i)" }, "solution": "One tail." },
-        { "id": "q8ii", "label": "(ii)", "prompt": "Find the test statistic and show there is no evidence at 5% of an increase.", "marks": 5,
-          "inputs": [ { "id": "z", "kind": "number", "label": "z =" } ], "key": { "z": { "value": "1.048", "tol": 0.01 } }, "source": { "item": "8(ii)" }, "solution": "$\\bar x = 33.44$, $z = 1.05 < 1.645$: accept $H_0$." },
-        { "id": "q8iii", "label": "(iii)", "prompt": "Which error might have been made?", "marks": 2,
-          "inputs": [ { "id": "c", "kind": "choice", "label": "", "options": [ "Type I — H₀ was rejected", "Type II — H₀ was accepted, though it may be false" ] } ], "key": { "c": { "value": 1 } }, "source": { "item": "8(iii)" }, "solution": "Type II." } ] },
-    { "id": "q9", "number": 9, "stem": "Times for a task are normal with mean $\\mu$ and SD 4.2 minutes. A sample of 15 is used to test $H_0: \\mu = 30$ against $H_1: \\mu > 30$ at the 5% level.", "source": { "question": "9", "printed": 145, "pdf": 157 },
-      "parts": [
-        { "id": "q9i", "label": "(i)", "prompt": "Find the critical value: $H_0$ is rejected when $\\bar x$ exceeds it.", "marks": 3, "inputs": [ { "id": "c", "kind": "number", "label": "x̄ >" } ], "key": { "c": { "value": "31.784", "tol": 0.01 } }, "source": { "item": "9(i)" }, "solution": "$30 + 1.645 \\times \\tfrac{4.2}{\\sqrt{15}} = 31.78$." },
-        { "id": "q9ii", "label": "(ii)", "prompt": "Find P(Type II error) when the true mean is 33.5.", "marks": 4, "inputs": [ { "id": "p", "kind": "number", "label": "P =" } ], "key": { "p": { "value": "0.05675", "tol": 0.002 } }, "source": { "item": "9(ii)" }, "solution": "$\\Phi\\left(\\tfrac{31.784 - 33.5}{1.0844}\\right) = \\Phi(-1.58) \\approx 0.0568$." } ] },
-    { "id": "q10", "number": 10, "stem": "Sugar masses (g) in 15 snack bars are 6, 8, 7, 9, 7, 10, 8, 7, 6, 8, 9, 7, 8, 7, 8. Masses are normal with SD 1.2 g.", "source": { "question": "10", "printed": 145, "pdf": 157 },
-      "parts": [
-        { "id": "q10i", "label": "(i)", "prompt": "Find a 99% confidence interval for the mean.", "marks": 4,
-          "inputs": [ { "id": "lo", "kind": "number", "label": "from" }, { "id": "hi", "kind": "number", "label": "to" } ], "key": { "lo": { "value": "6.8686", "tol": 0.006 }, "hi": { "value": "8.4648", "tol": 0.006 } }, "source": { "item": "10(i)" }, "solution": "$7.667 \\pm 2.576 \\times \\tfrac{1.2}{\\sqrt{15}} = (6.87, 8.46)$." },
-        { "id": "q10ii", "label": "(ii)", "prompt": "Was the central limit theorem needed?", "marks": 2,
-          "inputs": [ { "id": "c", "kind": "choice", "label": "", "options": [ "No — the population is normal, so the sample mean is normal", "Yes — the sample is small" ] } ], "key": { "c": { "value": 0 } }, "source": { "item": "10(ii)" }, "solution": "No." },
-        { "id": "q10iii", "label": "(iii)", "prompt": "The maker claims the mean is 7 g. Comment.", "marks": 2,
-          "inputs": [ { "id": "c", "kind": "choice", "label": "", "options": [ "7 lies inside the interval, so the claim is supported", "7 lies outside, so the claim is rejected" ] } ], "key": { "c": { "value": 0 } }, "source": { "item": "10(iii)" }, "solution": "Inside." } ] },
-    { "id": "q11", "number": 11, "stem": "Masses of biscuits are normal with mean $\\mu$ g and SD 1.4 g. A sample of 80 has mean 45.3 g.", "source": { "question": "11", "printed": 145, "pdf": 157 },
-      "parts": [
-        { "id": "q11i", "label": "(i)", "prompt": "Find a 99% confidence interval for $\\mu$.", "marks": 3,
-          "inputs": [ { "id": "lo", "kind": "number", "label": "from" }, { "id": "hi", "kind": "number", "label": "to" } ], "key": { "lo": { "value": "44.897", "tol": 0.003 }, "hi": { "value": "45.703", "tol": 0.003 } }, "source": { "item": "11(i)" }, "solution": "$45.3 \\pm 0.403$." },
-        { "id": "q11ii", "label": "(ii)", "prompt": "The maker claims $\\mu = 45.8$. Conclude.", "marks": 2,
-          "inputs": [ { "id": "c", "kind": "choice", "label": "", "options": [ "45.8 is outside the interval: the claim is doubted", "45.8 is inside: the claim is supported" ] } ], "key": { "c": { "value": 0 } }, "source": { "item": "11(ii)" }, "solution": "Outside." },
-        { "id": "q11iii", "label": "(iii)", "prompt": "Another sample of 80 gives a 99% interval leading to the opposite conclusion, although $\\mu$ is unchanged. Explain how.", "marks": 1, "inputs": [ { "id": "why", "kind": "text", "placeholder": "Your explanation…" } ], "key": {}, "source": { "item": "11(iii)" },
-          "criteria": "B1 sample means vary, so different random samples give different intervals.", "solution": "Each sample gives a different $\\bar x$ and so a different interval." } ] },
-    { "id": "q12", "number": 12, "stem": "In a random sample of $n$ people, 108 use a tablet daily. A confidence interval for the proportion is $0.1505 < p < 0.2095$.", "source": { "question": "12", "printed": 145, "pdf": 157 },
-      "parts": [
-        { "id": "q12i", "label": "(i)", "prompt": "Write down the midpoint and find $n$.", "marks": 3,
-          "inputs": [ { "id": "m", "kind": "number", "label": "midpoint =" }, { "id": "n", "kind": "number", "label": "n =" } ], "key": { "m": { "value": "0.18" }, "n": { "value": "600" } }, "source": { "item": "12(i)" }, "solution": "$0.18$; $\\tfrac{108}{0.18} = 600$." },
-        { "id": "q12ii", "label": "(ii)", "prompt": "This is an $\\alpha\\%$ interval. Find $\\alpha$.", "marks": 4, "inputs": [ { "id": "a", "kind": "number", "label": "α =" } ], "key": { "a": { "value": "94", "tol": 0.4 } }, "source": { "item": "12(ii)" }, "solution": "$z = \\tfrac{0.0295}{0.01568} = 1.881$, $\\Phi = 0.97$, $\\alpha = 94$." } ] },
-    { "id": "q13", "number": 13, "stem": "Bags of flour have masses with SD 12 g. A sample of 25 bags has mean 495 g.", "source": { "question": "13", "printed": 146, "pdf": 158 },
-      "parts": [
-        { "id": "q13i", "label": "(i)", "prompt": "Test at the 3% level whether the mean is less than 500 g: give $z$ and the conclusion.", "marks": 4,
-          "inputs": [ { "id": "z", "kind": "number", "label": "z =" }, { "id": "c", "kind": "choice", "label": "conclusion", "options": [ "Reject H₀: −2.08 < −1.881, evidence the mean is less than 500", "Accept H₀: no evidence" ] } ],
-          "key": { "z": { "value": "-2.0833", "tol": 0.01 }, "c": { "value": 0 } }, "source": { "item": "13(i)" }, "solution": "$z = \\tfrac{-5}{12/5} = -2.08$; critical value $-1.881$." },
-        { "id": "q13ii", "label": "(ii)", "prompt": "If the mean really is 500 g, find the smallest sample size for which P(sample mean > 496 g) is at least 0.98.", "marks": 4,
-          "inputs": [ { "id": "n", "kind": "number", "label": "n =" } ], "key": { "n": { "value": "38" } }, "source": { "item": "13(ii)" }, "solution": "$\\tfrac{4\\sqrt n}{12} \\ge 2.054$: $n \\ge 37.96$, so $n = 38$." } ] }
-  ]
+  "reproduction": "book"
+ },
+ "notes": "Version 2: the review exercise as printed in the coursebook (used with the school's permission), keys from the book's Answers, each recomputed. Question 5c: the book's answer 26.0 h is 24 + 1.96 × 1 (two-tailed, one battery), which does not match the one-tailed test of 5b; the part is teacher-marked and the solution explains both.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "stem": "The worldwide proportion of left-handed people is 10%.",
+   "source": {
+    "question": "1",
+    "printed": 143,
+    "pdf": 155
+   },
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "Find a 95% confidence interval for the proportion of left-handed people in a random sample of 200 people from town A.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "lo",
+       "kind": "number",
+       "label": "lower limit =",
+       "hint": "to 3 s.f."
+      },
+      {
+       "id": "hi",
+       "kind": "number",
+       "label": "upper limit =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "lo": {
+       "value": "0.05842212",
+       "sf": 3
+      },
+      "hi": {
+       "value": "0.14157788",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "1a"
+     },
+     "solution": "$0.1 \\pm 1.96\\sqrt{\\tfrac{0.1 \\times 0.9}{200}} = (0.0584, 0.142)$."
+    },
+    {
+     "id": "q1bi",
+     "label": "b i",
+     "prompt": "In town B, there is a greater proportion of left-handed people than there is in town A. From a random sample of 100 people in town B, an $\\alpha$% confidence interval for the proportion, $p$, of left-handed people is calculated to be $(0.113, 0.207)$. Show that the proportion of left-handed people in the sample from town B is 16%.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "1bi"
+     },
+     "criteria": "M1 mid-point of the interval. A1 0.16 = 16%.",
+     "solution": "The interval is centred on the sample proportion: $0.113 + \\tfrac12(0.207 - 0.113) = 0.16$."
+    },
+    {
+     "id": "q1bii",
+     "label": "b ii",
+     "prompt": "Calculate the value of $\\alpha$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "α ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "80.01679143",
+       "tol": 0.6
+      }
+     },
+     "source": {
+      "item": "1bii"
+     },
+     "solution": "$z\\sqrt{\\tfrac{0.16 \\times 0.84}{100}} = 0.047$: $z = 1.282$, so $\\alpha = 80$."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "stem": "The label on a jar of jam carries the words ‘minimum contents 272 g’.",
+   "source": {
+    "question": "2",
+    "printed": 143,
+    "pdf": 155
+   },
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "Explain why, in practice, the average contents need to be greater than 272 g.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Explain…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "2a"
+     },
+     "criteria": "B1 masses vary, so the mean must be higher for (almost) all jars to contain at least 272 g.",
+     "solution": "The average needs to be higher than the contents stated, as no jar sold may contain less than 272 g."
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "The mass of jam dispensed by a machine used to fill the jars is a normally distributed random variable with mean 276 g. The variance of the mass of the jam, in grams², dispensed by the machine is $1.8^2$. Each week there is a check to see if the mean mass dispensed by the machine is 276 g. One particular week a sample of eight jars is checked. The mean mass of jam in these jars is 277.7 g. Carry out an appropriate hypothesis test at the 5% level of significance, stating any assumptions you have made.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "z",
+       "kind": "number",
+       "label": "test statistic z =",
+       "hint": "to 3 s.f."
+      },
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "conclusion",
+       "options": [
+        "Reject H₀: the mean is not 276 g",
+        "Accept H₀: no evidence that the mean has changed"
+       ]
+      },
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Hypotheses and assumptions…"
+      }
+     ],
+     "key": {
+      "z": {
+       "value": "2.67129228",
+       "tol": 0.01
+      },
+      "c": {
+       "value": 0
+      }
+     },
+     "source": {
+      "item": "2b"
+     },
+     "criteria": "B1 two-tailed hypotheses $\\mu = 276$, $\\mu \\ne 276$. B1 assumption: variance unchanged.",
+     "solution": "$\\mathrm H_0: \\mu = 276$, $\\mathrm H_1: \\mu \\ne 276$. $z = \\tfrac{277.7 - 276}{1.8/\\sqrt8} = 2.671 > 1.96$: reject $\\mathrm H_0$. Assume the variance is unchanged (the masses are normal, as given)."
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "stem": "An employer who is being sued for the wrongful dismissal of an employee is advised that any award paid out will be based on national average earnings for employees of a similar age. A random sample of 120 people is found to have a mean income of $\\$21\\,000$ with standard error $\\$710$.",
+   "source": {
+    "question": "3",
+    "printed": 143,
+    "pdf": 155
+   },
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "Find a 95% confidence interval for the award.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "lo",
+       "kind": "number",
+       "label": "lower limit =",
+       "hint": "dollars, to 3 s.f."
+      },
+      {
+       "id": "hi",
+       "kind": "number",
+       "label": "upper limit =",
+       "hint": "dollars, to 3 s.f."
+      }
+     ],
+     "key": {
+      "lo": {
+       "value": "19608.40000000",
+       "tol": 50
+      },
+      "hi": {
+       "value": "22391.60000000",
+       "tol": 50
+      }
+     },
+     "source": {
+      "item": "3a"
+     },
+     "solution": "$21\\,000 \\pm 1.96 \\times 710 = (19\\,600, 22\\,400)$."
+    },
+    {
+     "id": "q3bi",
+     "label": "b i",
+     "prompt": "The employer wants to know the upper limit of the award that is very unlikely to be exceeded. The employer defines ‘unlikely’ as a probability of 0.001. Explain why the required size of the confidence interval is 99.8%.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Explain…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "3bi"
+     },
+     "criteria": "B1 $1 - 2 \\times 0.001 = 99.8\\%$ (symmetric interval, 0.001 in each tail).",
+     "solution": "0.001 in each tail: $1 - 2 \\times 0.001 = 0.998 = 99.8\\%$."
+    },
+    {
+     "id": "q3bii",
+     "label": "b ii",
+     "prompt": "Work out the unlikely upper limit of the award, giving your answer to the nearest dollar.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "u",
+       "kind": "number",
+       "label": "upper limit (dollars) =",
+       "hint": "nearest dollar"
+      }
+     ],
+     "key": {
+      "u": {
+       "value": "23194.06493738",
+       "tol": 2
+      }
+     },
+     "source": {
+      "item": "3bii"
+     },
+     "solution": "$21\\,000 + 3.090 \\times 710 = 23\\,194$ dollars."
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "stem": "The volume, $v$ ml, of liquid dispensed by a vending machine for a random sample of 60 hot drinks is summarised as follows: $\\sum v = 17\\,280$ and $\\sum v^2 = 5\\,015\\,000$.",
+   "source": {
+    "question": "4",
+    "printed": 143,
+    "pdf": 155
+   },
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "Find unbiased estimates of the population mean and variance.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "mean ="
+      },
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "variance ="
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "288"
+      },
+      "v": {
+       "value": "650.16949153",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "4a"
+     },
+     "solution": "$\\bar v = 288$; $s^2 = \\tfrac{1}{59}\\left(5\\,015\\,000 - \\tfrac{17\\,280^2}{60}\\right) = 650$."
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "Work out a 90% confidence interval for the population mean.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "lo",
+       "kind": "number",
+       "label": "lower limit =",
+       "hint": "to 3 s.f."
+      },
+      {
+       "id": "hi",
+       "kind": "number",
+       "label": "upper limit =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "lo": {
+       "value": "282.58541813",
+       "sf": 3
+      },
+      "hi": {
+       "value": "293.41458187",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "4b"
+     },
+     "solution": "$288 \\pm 1.645\\sqrt{\\tfrac{650.2}{60}} = (283, 293)$."
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "stem": "The manufacturer of a certain smartphone advertises that the average charging time for the battery is 80 minutes with standard deviation 2.6 minutes. Owners of these smartphones suggest that the time is longer. A random sample of the phones were charged from 0 to 100% and their times, in minutes, are as follows: 88 85 82 77 86 75 80 79",
+   "source": {
+    "question": "5",
+    "printed": 143,
+    "pdf": 155
+   },
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "Investigate at the 5% level of significance whether or not the manufacturer’s claim is justified, stating any assumption(s) you have made.",
+     "marks": 6,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "sample mean ="
+      },
+      {
+       "id": "z",
+       "kind": "number",
+       "label": "test statistic z =",
+       "hint": "to 3 s.f."
+      },
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "conclusion",
+       "options": [
+        "Reject H₀: charging takes longer than 80 minutes",
+        "Accept H₀: insufficient evidence to reject the claim"
+       ]
+      },
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Hypotheses and assumptions…"
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "81.5"
+      },
+      "z": {
+       "value": "1.63178488",
+       "tol": 0.01
+      },
+      "c": {
+       "value": 1
+      }
+     },
+     "source": {
+      "item": "5a"
+     },
+     "criteria": "B1 one-tailed hypotheses. B1 assumptions: s.d. unchanged and times normal.",
+     "solution": "$\\mathrm H_0: \\mu = 80$, $\\mathrm H_1: \\mu > 80$. $\\bar x = 81.5$; $z = \\tfrac{1.5}{2.6/\\sqrt8} = 1.632 < 1.645$: accept $\\mathrm H_0$; the claim is justified. Assume the standard deviation is unchanged and charging times are normally distributed."
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "The given length of time a charged smartphone battery will last is normally distributed with mean 24 hours. The variance of the length of time taken, in hours squared, for the battery to last is 1. Sami tests a random sample of five batteries; the sample mean time is 23.2 hours. Investigate at the 5% level of significance whether the time batteries last is less than the time given, stating any assumption(s) you make.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "z",
+       "kind": "number",
+       "label": "test statistic z =",
+       "hint": "to 3 s.f."
+      },
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "conclusion",
+       "options": [
+        "Reject H₀: batteries last less than 24 hours",
+        "Accept H₀: no evidence that batteries last less"
+       ]
+      },
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Hypotheses and assumptions…"
+      }
+     ],
+     "key": {
+      "z": {
+       "value": "-1.78885438",
+       "tol": 0.01
+      },
+      "c": {
+       "value": 0
+      }
+     },
+     "source": {
+      "item": "5b"
+     },
+     "criteria": "B1 one-tailed hypotheses $\\mu = 24$, $\\mu < 24$. B1 assumption: variance unchanged.",
+     "solution": "$\\mathrm H_0: \\mu = 24$, $\\mathrm H_1: \\mu < 24$. $z = \\tfrac{23.2 - 24}{1/\\sqrt5} = -1.789 < -1.645$: reject $\\mathrm H_0$. Assume the variance is unchanged."
+    },
+    {
+     "id": "q5c",
+     "label": "c",
+     "prompt": "In a single sample, determine how long the battery could last for, if a Type I error occurs.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your answer with working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "5c"
+     },
+     "criteria": "B1 a critical value with a correct method: the book gives 26.0 h; accept 23.3 h (one-tailed, $\\bar x$ of five) or 22.4 h (one battery) with working.",
+     "solution": "A Type I error means rejecting $\\mathrm H_0$ when it is true. The book’s answer is 26.0 h ($24 + 1.96 \\times 1$, a two-tailed 5% bound for one battery); for the one-tailed test in part b, $\\mathrm H_0$ is rejected when $\\bar x < 24 - 1.645 \\times \\tfrac{1}{\\sqrt5} = 23.26$ h."
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "stem": "",
+   "source": {
+    "question": "6",
+    "printed": 144,
+    "pdf": 156
+   },
+   "table": {
+    "rows": [
+     [
+      "Test of the mean battery life of the tablet",
+      ""
+     ],
+     [
+      "Sample size, n",
+      "(destroyed)"
+     ],
+     [
+      "Sample mean (hours)",
+      "11.8"
+     ],
+     [
+      "Is the result significant at the 5% level?",
+      "Yes"
+     ],
+     [
+      "Is the result significant at the 2.5% level?",
+      "No"
+     ]
+    ],
+    "rowHeads": true
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 73 Q4 November 2016",
+   "parts": [
+    {
+     "id": "q6",
+     "label": "",
+     "prompt": "The manufacturer of a tablet computer claims that the mean battery life is 11 hours. A consumer organisation wished to test whether the mean is actually greater than 11 hours. They invited a random sample of members to report the battery life of their tablets. They then calculated the sample mean. Unfortunately a fire destroyed the records of this test except for the following partial document: the sample size $n$ is lost; sample mean (hours) 11.8; is the result significant at the 5% level? Yes; is the result significant at the 2.5% level? No. Given that the population of battery lives is normally distributed with standard deviation 1.6 hours, find the set of possible values of the sample size, $n$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "numbers",
+       "label": "possible n =",
+       "hint": "list them, separated by commas"
+      }
+     ],
+     "key": {
+      "n": {
+       "values": [
+        "11",
+        "12",
+        "13",
+        "14",
+        "15"
+       ]
+      }
+     },
+     "source": {
+      "item": "6"
+     },
+     "solution": "$1.645 < \\tfrac{0.8}{1.6/\\sqrt n} \\le 1.96$: $3.29 < \\sqrt n \\le 3.92$, so $n = 11, 12, 13, 14, 15$."
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "stem": "Parcels arriving at a certain office have weights $W$ kg, where the random variable $W$ has mean $\\mu$ and standard deviation 0.2. The value of $\\mu$ used to be 2.60, but there is a suspicion that this may no longer be true. In order to test at the 5% significance level whether the value of $\\mu$ has increased, a random sample of 75 parcels is chosen. You may assume that the standard deviation of $W$ is unchanged.",
+   "source": {
+    "question": "7",
+    "printed": 144,
+    "pdf": 156
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 73 Q6 November 2015",
+   "parts": [
+    {
+     "id": "q7i",
+     "label": "i",
+     "prompt": "The mean weight of the 75 parcels is found to be 2.64 kg. Carry out the test.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "z",
+       "kind": "number",
+       "label": "test statistic z =",
+       "hint": "to 3 s.f."
+      },
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "conclusion",
+       "options": [
+        "Reject H₀: the mean has increased",
+        "Accept H₀: no evidence that the mean has increased"
+       ]
+      }
+     ],
+     "key": {
+      "z": {
+       "value": "1.73205081",
+       "tol": 0.01
+      },
+      "c": {
+       "value": 0
+      }
+     },
+     "source": {
+      "item": "7i"
+     },
+     "solution": "$\\mathrm H_0: \\mu = 2.60$, $\\mathrm H_1: \\mu > 2.60$. $z = \\tfrac{0.04}{0.2/\\sqrt{75}} = 1.732 > 1.645$: reject $\\mathrm H_0$."
+    },
+    {
+     "id": "q7ii",
+     "label": "ii",
+     "prompt": "Later another test of the same hypotheses at the 5% significance level, with another random sample of 75 parcels, is carried out. Given that the value of $\\mu$ is now 2.68, calculate the probability of a Type II error.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P(Type II) =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.03443680",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "7ii"
+     },
+     "solution": "Reject when $\\bar w > 2.6 + 1.645 \\times \\tfrac{0.2}{\\sqrt{75}} = 2.638$. $\\mathrm P(\\bar W < 2.638 \\mid \\mu = 2.68) = \\Phi(-1.819) = 0.0345$."
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "stem": "Last year Samir found that the time for his journey to work had mean 45.7 minutes and standard deviation 3.2 minutes. Samir wishes to test whether his average journey time has increased this year. He notes the times, in minutes, for a random sample of 8 journeys this year with the following results: 46.2 41.7 49.2 47.1 47.2 48.4 53.7 45.5. It may be assumed that the population of this year’s journey times is normally distributed with standard deviation 3.2 minutes.",
+   "source": {
+    "question": "8",
+    "printed": 144,
+    "pdf": 156
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 73 Q6 June 2012",
+   "parts": [
+    {
+     "id": "q8i",
+     "label": "i",
+     "prompt": "State, with a reason, whether Samir should use a one-tail or a two-tail test.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "t",
+       "kind": "choice",
+       "label": "Samir should use",
+       "options": [
+        "a two-tail test",
+        "a one-tail test"
+       ]
+      },
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Reason…"
+      }
+     ],
+     "key": {
+      "t": {
+       "value": 1
+      }
+     },
+     "source": {
+      "item": "8i"
+     },
+     "criteria": "B1 one-tail. B1 he is testing for an increase only.",
+     "solution": "One-tailed, as the test refers to a possible increase."
+    },
+    {
+     "id": "q8ii",
+     "label": "ii",
+     "prompt": "Show that there is no evidence at the 5% significance level that Samir’s mean journey time has increased.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "sample mean ="
+      },
+      {
+       "id": "z",
+       "kind": "number",
+       "label": "test statistic z =",
+       "hint": "to 3 s.f."
+      },
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "conclusion",
+       "options": [
+        "Reject H₀: the mean has increased",
+        "Accept H₀: no evidence of an increase"
+       ]
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "47.37500000",
+       "sf": 3
+      },
+      "z": {
+       "value": "1.49",
+       "tol": 0.015
+      },
+      "c": {
+       "value": 1
+      }
+     },
+     "source": {
+      "item": "8ii"
+     },
+     "solution": "$\\bar x = 47.375$; $z = \\tfrac{47.375 - 45.7}{3.2/\\sqrt8} = 1.481 < 1.645$, so there is no evidence of an increase. (The book accepts 1.481 to 1.503.)"
+    },
+    {
+     "id": "q8iii",
+     "label": "iii",
+     "prompt": "State, with a reason, which one of the errors, Type I or Type II, might have been made in carrying out the test in part ii.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "e",
+       "kind": "choice",
+       "label": "error",
+       "options": [
+        "Type I",
+        "Type II"
+       ]
+      },
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Reason…"
+      }
+     ],
+     "key": {
+      "e": {
+       "value": 1
+      }
+     },
+     "source": {
+      "item": "8iii"
+     },
+     "criteria": "B1 Type II. B1 because $\\mathrm H_0$ was accepted (not rejected).",
+     "solution": "Type II is possible, as $\\mathrm H_0$ was not rejected."
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "stem": "The management of a factory thinks that the mean time required to complete a particular task is 22 minutes. The times, in minutes, taken by employees to complete this task have a normal distribution with mean $\\mu$ and standard deviation 3.5. An employee claims that 22 minutes is not long enough for the task. In order to investigate this claim, the times for a random sample of 12 employees are used to test the null hypothesis $\\mu = 22$ against the alternative hypothesis $\\mu > 22$ at the 5% significance level.",
+   "source": {
+    "question": "9",
+    "printed": 145,
+    "pdf": 157
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 71 Q5 November 2011",
+   "parts": [
+    {
+     "id": "q9i",
+     "label": "i",
+     "prompt": "Show that the null hypothesis is rejected in favour of the alternative hypothesis if $\\bar x > 23.7$ (correct to 3 significant figures), where $\\bar x$ is the sample mean.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "9i"
+     },
+     "criteria": "M1 standardising with $\\tfrac{3.5}{\\sqrt{12}}$. M1 compared with 1.645. A1 $\\bar x > 23.7$.",
+     "solution": "$\\tfrac{\\bar x - 22}{3.5/\\sqrt{12}} > 1.645$: $\\bar x > 22 + 1.645 \\times 1.010 = 23.66 = 23.7$."
+    },
+    {
+     "id": "q9ii",
+     "label": "ii",
+     "prompt": "Find the probability of a Type II error given that the actual mean time is 25.8 minutes.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P(Type II) =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.01716513",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "9ii"
+     },
+     "solution": "$\\mathrm P(\\bar X < 23.66 \\mid \\mu = 25.8) = \\Phi\\left(\\tfrac{23.66 - 25.8}{3.5/\\sqrt{12}}\\right) = \\Phi(-2.116) = 0.0172$."
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "stem": "A doctor wishes to investigate the mean fat content in low-fat burgers. He takes a random sample of 15 burgers and sends them to a laboratory where the mass, in grams, of fat in each burger is determined. The results are as follows: 9 7 8 9 6 11 7 9 8 9 8 10 7 9 9. Assume that the mass, in grams, of fat in low-fat burgers is normally distributed with mean $\\mu$ and that the population standard deviation is 1.3.",
+   "source": {
+    "question": "10",
+    "printed": 145,
+    "pdf": 157
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 72 Q4 June 2011",
+   "parts": [
+    {
+     "id": "q10i",
+     "label": "i",
+     "prompt": "Calculate a 99% confidence interval for $\\mu$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "lo",
+       "kind": "number",
+       "label": "lower limit =",
+       "hint": "to 3 s.f."
+      },
+      {
+       "id": "hi",
+       "kind": "number",
+       "label": "upper limit =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "lo": {
+       "value": "7.53540085",
+       "sf": 3
+      },
+      "hi": {
+       "value": "9.26459915",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "10i"
+     },
+     "solution": "$\\bar x = 8.4$; $8.4 \\pm 2.576 \\times \\tfrac{1.3}{\\sqrt{15}} = (7.54, 9.26)$."
+    },
+    {
+     "id": "q10ii",
+     "label": "ii",
+     "prompt": "Explain whether it was necessary to use the Central Limit Theorem in the calculation in part i.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "Was it necessary?",
+       "options": [
+        "Yes",
+        "No"
+       ]
+      },
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Explain…"
+      }
+     ],
+     "key": {
+      "c": {
+       "value": 1
+      }
+     },
+     "source": {
+      "item": "10ii"
+     },
+     "criteria": "B1 No. B1 the population is normal, so $\\bar X$ is normal for any $n$.",
+     "solution": "No, since the distribution of the population is normal."
+    },
+    {
+     "id": "q10iii",
+     "label": "iii",
+     "prompt": "The manufacturer claims that the mean mass of fat in burgers of this type is 8 g. Use your answer to part i to comment on this claim.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "The claim",
+       "options": [
+        "is supported: 8 g lies within the interval",
+        "is not supported: 8 g lies outside the interval"
+       ]
+      }
+     ],
+     "key": {
+      "c": {
+       "value": 0
+      }
+     },
+     "source": {
+      "item": "10iii"
+     },
+     "solution": "8 g lies within the confidence interval, so the claim is justified."
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "stem": "The masses of sweets produced by a machine are normally distributed with mean $\\mu$ grams and standard deviation 1.0 grams. A random sample of 65 sweets produced by the machine has a mean mass of 29.6 grams.",
+   "source": {
+    "question": "11",
+    "printed": 145,
+    "pdf": 157
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 73 Q3 November 2010",
+   "parts": [
+    {
+     "id": "q11i",
+     "label": "i",
+     "prompt": "Find a 99% confidence interval for $\\mu$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "lo",
+       "kind": "number",
+       "label": "lower limit =",
+       "hint": "to 3 s.f."
+      },
+      {
+       "id": "hi",
+       "kind": "number",
+       "label": "upper limit =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "lo": {
+       "value": "29.28050770",
+       "sf": 3
+      },
+      "hi": {
+       "value": "29.91949230",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "11i"
+     },
+     "solution": "$29.6 \\pm 2.576 \\times \\tfrac{1}{\\sqrt{65}} = (29.3, 29.9)$."
+    },
+    {
+     "id": "q11ii",
+     "label": "ii",
+     "prompt": "The manufacturer claims that the machine produces sweets with a mean mass of 30 grams. Use the confidence interval found in part i to draw a conclusion about this claim.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "The claim",
+       "options": [
+        "is supported: 30 g lies within the interval",
+        "is not supported: 30 g lies outside the interval"
+       ]
+      }
+     ],
+     "key": {
+      "c": {
+       "value": 1
+      }
+     },
+     "source": {
+      "item": "11ii"
+     },
+     "solution": "30 g lies outside the confidence interval, so the claim is not supported."
+    },
+    {
+     "id": "q11iii",
+     "label": "iii",
+     "prompt": "Another random sample of 65 sweets produced by the machine is taken. This sample gives a 99% confidence interval that leads to a different conclusion from that found in part ii. Assuming that the value of $\\mu$ has not changed, explain how this can be possible.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Explain…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "11iii"
+     },
+     "criteria": "B1 the interval varies from sample to sample (sample means differ).",
+     "solution": "The confidence interval is a variable: different samples give different intervals."
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "stem": "A random sample of $n$ people were questioned about their internet use. 87 of them had a high-speed internet connection. A confidence interval for the population proportion having a high-speed internet connection is $0.1129 < p < 0.1771$.",
+   "source": {
+    "question": "12",
+    "printed": 145,
+    "pdf": 157
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 71 Q2 June 2010",
+   "parts": [
+    {
+     "id": "q12i",
+     "label": "i",
+     "prompt": "Write down the mid-point of this confidence interval and hence find the value of $n$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "mid-point ="
+      },
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "n ="
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "0.145"
+      },
+      "n": {
+       "value": "600"
+      }
+     },
+     "source": {
+      "item": "12i"
+     },
+     "solution": "$\\tfrac{0.1129 + 0.1771}{2} = 0.145$; $\\tfrac{87}{n} = 0.145$: $n = 600$."
+    },
+    {
+     "id": "q12ii",
+     "label": "ii",
+     "prompt": "This interval is an $\\alpha$% confidence interval. Find $\\alpha$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "α ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "97.44594893",
+       "tol": 0.15
+      }
+     },
+     "source": {
+      "item": "12ii"
+     },
+     "solution": "$z\\sqrt{\\tfrac{0.145 \\times 0.855}{600}} = 0.0321$: $z = 2.233$, $\\Phi(z) = 0.9872$, so $\\alpha = 97.4$."
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "stem": "The masses of packets of cornflakes are normally distributed with standard deviation 11 g. A random sample of 20 packets was weighed and found to have a mean mass of 746 g.",
+   "source": {
+    "question": "13",
+    "printed": 146,
+    "pdf": 158
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 72 Q5 November 2009",
+   "parts": [
+    {
+     "id": "q13i",
+     "label": "i",
+     "prompt": "Test at the 4% significance level whether there is enough evidence to conclude that the population mean mass is less than 750 g.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "z",
+       "kind": "number",
+       "label": "test statistic z =",
+       "hint": "to 3 s.f."
+      },
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "conclusion",
+       "options": [
+        "Reject H₀: the mean is less than 750 g",
+        "Accept H₀: insufficient evidence that the mean is less than 750 g"
+       ]
+      }
+     ],
+     "key": {
+      "z": {
+       "value": "-1.62623126",
+       "tol": 0.01
+      },
+      "c": {
+       "value": 1
+      }
+     },
+     "source": {
+      "item": "13i"
+     },
+     "solution": "$\\mathrm H_0: \\mu = 750$, $\\mathrm H_1: \\mu < 750$. $z = \\tfrac{-4}{11/\\sqrt{20}} = -1.626 > -1.751$: insufficient evidence."
+    },
+    {
+     "id": "q13ii",
+     "label": "ii",
+     "prompt": "Given that the population mean mass actually is 750 g, find the smallest possible sample size, $n$, for which it is at least 97% certain that the mean mass of the sample exceeds 745 g.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "n ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "18"
+      }
+     },
+     "source": {
+      "item": "13ii"
+     },
+     "solution": "$\\tfrac{5}{11/\\sqrt n} \\ge 1.881$: $\\sqrt n \\ge 4.138$, $n \\ge 17.1$, so $n = 18$."
+    }
+   ]
+  }
+ ]
 }
