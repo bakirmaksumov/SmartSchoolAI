@@ -112,10 +112,16 @@
             </li>
 
             <!-- A* Math: the interactive course -->
-            <li class="menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "AMath" ? "active" : "")" data-menu="amath">
-              <a href="/AMath" class="menu-link">
+            <li class="menu-item @((ViewContext.RouteData.Values["controller"]?.ToString() == "AMath") && Context.Request.Query["book"] == "pm1" ? "active" : "")" data-menu="amath-pm1">
+              <a href="/AMath?book=pm1" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-calculator"></i>
-                <div>Cambridge Mathematics 9709</div>
+                <div>Pure Mathematics 1</div>
+              </a>
+            </li>
+            <li class="menu-item @((ViewContext.RouteData.Values["controller"]?.ToString() == "AMath") && Context.Request.Query["book"] == "ps1" ? "active" : "")" data-menu="amath-ps1">
+              <a href="/AMath?book=ps1" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-bar-chart-alt-2"></i>
+                <div>Probability and Statistics 1</div>
               </a>
             </li>
           }
@@ -159,10 +165,16 @@
             @if (isAdmin)
             {
               <!-- A* Math: administrators preview the lessons (nothing is saved) -->
-              <li class="menu-item @(ctrl == "AMath" ? "active" : "")" data-menu="amath">
-                <a href="/AMath" class="menu-link">
+              <li class="menu-item @((ctrl == "AMath") && Context.Request.Query["book"] == "pm1" ? "active" : "")" data-menu="amath-pm1">
+                <a href="/AMath?book=pm1" class="menu-link">
                   <i class="menu-icon tf-icons bx bx-calculator"></i>
-                  <div>Cambridge Mathematics 9709</div>
+                  <div>Pure Mathematics 1</div>
+                </a>
+              </li>
+              <li class="menu-item @((ctrl == "AMath") && Context.Request.Query["book"] == "ps1" ? "active" : "")" data-menu="amath-ps1">
+                <a href="/AMath?book=ps1" class="menu-link">
+                  <i class="menu-icon tf-icons bx bx-bar-chart-alt-2"></i>
+                  <div>Probability and Statistics 1</div>
                 </a>
               </li>
             }
@@ -215,10 +227,16 @@
             </li>
 
             <!-- Cambridge Mathematics 9709 (A* Math): teachers preview the lessons (nothing is saved) and mark drawn answers -->
-            <li class="menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "AMath" && ViewContext.RouteData.Values["action"]?.ToString()?.StartsWith("Review") != true ? "active" : "")" data-menu="amath">
-              <a href="/AMath" class="menu-link">
+            <li class="menu-item @((ViewContext.RouteData.Values["controller"]?.ToString() == "AMath" && ViewContext.RouteData.Values["action"]?.ToString()?.StartsWith("Review") != true) && Context.Request.Query["book"] == "pm1" ? "active" : "")" data-menu="amath-pm1">
+              <a href="/AMath?book=pm1" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-calculator"></i>
-                <div>Cambridge Mathematics 9709</div>
+                <div>Pure Mathematics 1</div>
+              </a>
+            </li>
+            <li class="menu-item @((ViewContext.RouteData.Values["controller"]?.ToString() == "AMath" && ViewContext.RouteData.Values["action"]?.ToString()?.StartsWith("Review") != true) && Context.Request.Query["book"] == "ps1" ? "active" : "")" data-menu="amath-ps1">
+              <a href="/AMath?book=ps1" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-bar-chart-alt-2"></i>
+                <div>Probability and Statistics 1</div>
               </a>
             </li>
             <li class="menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "AMath" && ViewContext.RouteData.Values["action"]?.ToString()?.StartsWith("Review") == true ? "active" : "")" data-menu="amath-review">

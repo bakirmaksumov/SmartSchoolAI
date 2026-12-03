@@ -17,6 +17,8 @@ public class AMathIndexViewModel
     public AMathCatalog Catalog { get; init; } = null!;
     public Dictionary<string, AMathChapterCard> Cards { get; init; } = new();
     public bool Preview { get; init; }
+    /// <summary>Set when the page shows one book only (/AMath?book=pm1).</summary>
+    public AMathBook? Book { get; init; }
 }
 
 public class AMathChapterViewModel

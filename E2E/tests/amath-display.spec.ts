@@ -64,8 +64,8 @@ test("setup and sign-in: the student finds A* Math in the menu and starts Quadra
   student = await newStudentPage();
   await register(student, `Lola ${stamp.slice(-4)}`, studentEmail, invite);
 
-  await student.locator('[data-menu="amath"] a').click();
-  await expect(student).toHaveURL(/\/AMath$/);
+  await student.locator('[data-menu="amath-pm1"] a').click();
+  await expect(student).toHaveURL(/\/AMath\?book=pm1$/);
   const card = student.locator('[data-chapter-card="pm1-quadratics"]');
   await expect(card).toContainText("Quadratics");
   await expect(card).toContainText("0 of");

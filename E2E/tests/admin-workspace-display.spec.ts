@@ -88,15 +88,16 @@ test("an admin lands on Admin Overview with the admin menu; a page asked for bef
   const menu = admin.locator("#layout-menu");
   for (const href of ["/Classes", "/Classes/Students", "/Assignments", "/ContentLibrary", "/Analytics"])
     await expect(menu.locator(`a[href="${href}"]`)).toHaveCount(0);
-  await expect(menu.locator('[data-menu="amath"] a')).toHaveAttribute("href", "/AMath");
+  await expect(menu.locator('[data-menu="amath-pm1"] a')).toHaveAttribute("href", "/AMath?book=pm1");
+  await expect(menu.locator('[data-menu="amath-ps1"] a')).toHaveAttribute("href", "/AMath?book=ps1");
   // Every item of the menu opens its own page, not the Overview again.
   for (const [item, path] of [["Users", /\/Admin\/Users$/], ["Classes", /\/Admin\/Classes$/], ["Activity", /\/Admin\/Activity$/],
                               ["Reports", /\/Admin\/Reports$/], ["System", /\/Admin\/System$/], ["Syllabus", /\/Syllabus$/]] as const) {
     await admin.locator(`[data-admin-menu="${item}"] a`).click();
     await expect(admin).toHaveURL(path);
   }
-  await menu.locator('[data-menu="amath"] a').click();
-  await expect(admin).toHaveURL(/\/AMath$/);
+  await menu.locator('[data-menu="amath-pm1"] a').click();
+  await expect(admin).toHaveURL(/\/AMath\?book=pm1$/);
   await admin.goto("/");
   await expect(admin.locator("#adminMetrics [data-metric]")).toHaveCount(4);
   await expect(admin.locator("#adminScope")).toContainText("Tashkent time");

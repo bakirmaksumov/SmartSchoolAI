@@ -1,20 +1,24 @@
 @model SmartSchoolAI.ViewModels.AMathIndexViewModel
 @{
-    ViewData["Title"] = "Cambridge Mathematics 9709";
     var cat = Model.Catalog;
+    var pageTitle = Model.Book?.Title ?? "Cambridge Mathematics 9709";
+    ViewData["Title"] = pageTitle;
+    var groups = Model.Book is { } only
+        ? cat.Groups.Where(g => g.Books.Contains(only)).Select(g => (g.Key, g.Title, (IReadOnlyList<SmartSchoolAI.Services.AMath.AMathBook>)new[] { only })).ToList()
+        : cat.Groups.ToList();
 }
 @section Styles { <link rel="stylesheet" href="~/amath/amath.css" asp-append-version="true" /> }
 
 <div class="amath" id="amath-course">
-  <nav aria-label="Breadcrumb" class="am-crumbs"><span aria-current="page">Cambridge Mathematics 9709</span></nav>
-  <h1 class="am-title">@cat.Title</h1>
+  <nav aria-label="Breadcrumb" class="am-crumbs"><span aria-current="page">@pageTitle</span></nav>
+  <h1 class="am-title">@(Model.Book?.Title ?? cat.Title)</h1>
   <p class="text-muted mb-4">Interactive chapters for Cambridge International AS &amp; A Level Mathematics, following the four coursebooks: theory, worked examples, practice and an exit test at the end of every chapter.</p>
   @if (Model.Preview)
   {
     <div class="alert alert-info py-2 small" role="note"><i class="bx bx-show me-1" aria-hidden="true"></i>You are previewing the course. Lessons and the drawing tool work as for a student; nothing you do is saved.</div>
   }
 
-  @foreach (var (gKey, gTitle, books) in cat.Groups)
+  @foreach (var (gKey, gTitle, books) in groups)
   {
     <section class="mb-4" data-group="@gKey" aria-labelledby="group-@gKey">
       <h2 class="h4 mb-3" id="group-@gKey">@gTitle</h2>

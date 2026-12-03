@@ -40,7 +40,8 @@ public class AMathController : Controller
     // ── The course ─────────────────────────────────────────────────────────
 
     // GET /AMath — books and chapters, with Start lesson / Continue lesson and the student's progress.
-    public async Task<IActionResult> Index()
+    // GET /AMath?book=pm1 (or ps1, …) — the same page for one book only (the menu has one item per book).
+    public async Task<IActionResult> Index(string? book = null)
     {
         var cards = new Dictionary<string, AMathChapterCard>();
         var attempted = IsStudent
@@ -54,7 +55,8 @@ public class AMathController : Controller
             if (attempted.Contains(chapter.Key)) done++;
             cards[chapter.Key] = new AMathChapterCard(chapter, done, total, chapter.SlideByKey(last), await SyllabusTopicAsync(chapter));
         }
-        return View(new AMathIndexViewModel { Catalog = _catalog, Cards = cards, Preview = !IsStudent });
+        var only = _catalog.Groups.SelectMany(g => g.Books).FirstOrDefault(b => b.Key == book);
+        return View(new AMathIndexViewModel { Catalog = _catalog, Cards = cards, Preview = !IsStudent, Book = only });
     }
 
     // GET /AMath/Quadratics — the first chapter, at its original address (links to its slides keep working).
