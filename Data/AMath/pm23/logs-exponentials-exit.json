@@ -1,95 +1,735 @@
 {
-  "chapter": "pm23-logs-exponentials",
-  "version": 1,
-  "title": "Exit test · Logarithmic and exponential functions",
-  "intro": "Fifteen questions, one for each question of the chapter’s review exercise. Where an answer is asked “in terms of logarithms” you may type it exactly (for example ln(7)/ln(2) or lg 7/lg 2) or to 3 decimal places. “Show that” parts are marked by your teacher.",
-  "source": {
-    "book": "pm23", "bookTitle": "Pure Mathematics 2 & 3 Coursebook (Cambridge University Press, 2018)", "chapter": 2,
-    "exercise": "End-of-chapter review exercise 2", "printed": [ 50, 51 ], "pdf": [ 62, 63 ],
-    "answers": { "printed": [ 315, 316 ], "pdf": [ 327, 328 ] },
-    "reproduction": "equivalent"
+ "chapter": "pm23-logs-exponentials",
+ "version": 2,
+ "title": "Exit test · Logarithmic and exponential functions",
+ "intro": "The End-of-chapter review exercise of the coursebook. Typed answers are marked when you hand in; “show that” answers are marked by your teacher. Answers in terms of logarithms may be typed exactly (e.g. log(7)/log(2)) or to 3 significant figures.",
+ "source": {
+  "book": "pm23",
+  "bookTitle": "Pure Mathematics 2 & 3 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 2,
+  "exercise": "End-of-chapter review exercise 2",
+  "printed": [
+   50,
+   51
+  ],
+  "pdf": [
+   62,
+   63
+  ],
+  "answers": {
+   "printed": [
+    315,
+    316
+   ],
+   "pdf": [
+    327,
+    328
+   ]
   },
-  "notes": "Original questions written for SmartSchoolAI, one per item of the source exercise, same skills with different numbers; answers worked out independently.",
-  "questions": [
-    { "id": "q1", "number": 1, "stem": "", "source": { "question": "1", "printed": 50, "pdf": 62 },
-      "parts": [ { "id": "q1", "label": "", "prompt": "Solve the inequality $3^x < 11$, giving the answer as $x < a$ with $a$ in terms of logarithms.", "marks": 2,
-        "inputs": [ { "id": "a", "kind": "number", "label": "a =" } ], "key": { "a": { "value": "ln(11)/ln(3)", "dp": 3 } }, "source": { "item": "1" },
-        "solution": "$x\\ln 3 < \\ln 11$, so $x < \\dfrac{\\ln 11}{\\ln 3} \\approx 2.183$." } ] },
-    { "id": "q2", "number": 2, "stem": "", "source": { "question": "2", "printed": 50, "pdf": 62 },
-      "parts": [ { "id": "q2", "label": "", "prompt": "Given that $\\ln p = 3\\ln q - \\ln(2 + q)$ and $q > 0$, express $p$ in terms of $q$, not involving logarithms.", "marks": 3,
-        "inputs": [ { "id": "e", "kind": "expression", "label": "p =" } ], "key": { "e": { "value": "q^3/(2+q)" } }, "source": { "item": "2" },
-        "solution": "$\\ln p = \\ln\\dfrac{q^3}{2 + q}$, so $p = \\dfrac{q^3}{2 + q}$." } ] },
-    { "id": "q3", "number": 3, "stem": "", "source": { "question": "3", "printed": 50, "pdf": 62 },
-      "parts": [ { "id": "q3", "label": "", "prompt": "Solve the inequality $2 \\le 5^{2x - 1} < 9$, giving the answer as $a \\le x < b$ with $a$ and $b$ in terms of logarithms.", "marks": 4,
-        "inputs": [ { "id": "a", "kind": "number", "label": "a =" }, { "id": "b", "kind": "number", "label": "b =" } ],
-        "key": { "a": { "value": "(1+ln(2)/ln(5))/2", "dp": 3 }, "b": { "value": "(1+ln(9)/ln(5))/2", "dp": 3 } }, "source": { "item": "3" },
-        "solution": "$\\ln 2 \\le (2x - 1)\\ln 5 < \\ln 9$: $\\tfrac12\\left(1 + \\tfrac{\\ln 2}{\\ln 5}\\right) \\le x < \\tfrac12\\left(1 + \\tfrac{\\ln 9}{\\ln 5}\\right)$, about $0.715 \\le x < 1.183$." } ] },
-    { "id": "q4", "number": 4, "stem": "", "source": { "question": "4", "printed": 50, "pdf": 62 },
-      "parts": [ { "id": "q4", "label": "", "prompt": "Use logarithms to solve $4^{x + 2} = 9^{x - 1}$, giving the answer correct to 3 significant figures.", "marks": 4,
-        "inputs": [ { "id": "x", "kind": "number", "label": "x =" } ], "key": { "x": { "value": "(2ln(4)+ln(9))/(ln(9)-ln(4))", "sf": 3 } }, "source": { "item": "4" },
-        "solution": "$(x + 2)\\ln 4 = (x - 1)\\ln 9 \\Rightarrow x = \\dfrac{2\\ln 4 + \\ln 9}{\\ln 9 - \\ln 4} \\approx 6.13$." } ] },
-    { "id": "q5", "number": 5, "stem": "", "source": { "question": "5", "printed": 50, "pdf": 62 },
-      "parts": [ { "id": "q5", "label": "", "prompt": "Solve $2(9^x) - 7(3^x) + 3 = 0$, giving answers in terms of logarithms where appropriate.", "marks": 5,
-        "inputs": [ { "id": "x", "kind": "numbers", "label": "x =" } ], "key": { "x": { "values": [ "-ln(2)/ln(3)", "1" ], "dp": 3 } }, "source": { "item": "5" },
-        "solution": "$y = 3^x$: $2y^2 - 7y + 3 = (2y - 1)(y - 3) = 0$. $3^x = \\tfrac12$ gives $x = -\\dfrac{\\ln 2}{\\ln 3} \\approx -0.631$; $3^x = 3$ gives $x = 1$." } ] },
-    { "id": "q6", "number": 6, "stem": "", "source": { "question": "6", "printed": 50, "pdf": 62 },
-      "parts": [ { "id": "q6", "label": "", "prompt": "Solve the equation $\\ln(7x + 4) = 2\\ln x + \\ln 2$.", "marks": 5,
-        "inputs": [ { "id": "x", "kind": "numbers", "label": "x =" } ], "key": { "x": { "values": [ "4" ] } }, "source": { "item": "6" },
-        "solution": "$7x + 4 = 2x^2 \\Rightarrow (2x + 1)(x - 4) = 0$; $x = -\\tfrac12$ is rejected ($\\ln x$ is not defined there), so $x = 4$." } ] },
-    { "id": "q7", "number": 7, "stem": "The variables $x$ and $y$ satisfy $y = Kx^m$, where $K$ and $m$ are constants. The graph of $\\ln y$ against $\\ln x$ is a straight line through $(0, 1.5)$ and $(4, 7.1)$.", "source": { "question": "7", "printed": 50, "pdf": 62 },
-      "figure": { "xMin": -0.5, "xMax": 5, "yMin": -0.5, "yMax": 8.5, "yStep": 1, "xLabel": "ln x", "yLabel": "ln y", "alt": "A straight line of ln y against ln x through (0, 1.5) and (4, 7.1)",
-        "curves": [ { "fn": "1.5+1.4x", "from": 0, "to": 4.6, "accent": true } ],
-        "points": [ { "x": 0, "y": 1.5, "label": "(0, 1.5)", "dx": 8, "dy": 4 }, { "x": 4, "y": 7.1, "label": "(4, 7.1)", "dx": 8, "dy": 12 } ] },
-      "parts": [ { "id": "q7", "label": "", "prompt": "Find the values of $K$ and $m$, correct to 2 decimal places.", "marks": 5,
-        "inputs": [ { "id": "k", "kind": "number", "label": "K =" }, { "id": "m", "kind": "number", "label": "m =" } ], "key": { "k": { "value": "exp(1.5)", "dp": 2 }, "m": { "value": "1.4", "dp": 2 } }, "source": { "item": "7" },
-        "solution": "$\\ln y = m\\ln x + \\ln K$: $m = \\dfrac{7.1 - 1.5}{4} = 1.40$, $K = e^{1.5} \\approx 4.48$." } ] },
-    { "id": "q8", "number": 8, "stem": "", "source": { "question": "8", "printed": 50, "pdf": 62 },
-      "parts": [
-        { "id": "q8i", "label": "(i)", "prompt": "Given that $y = 3^x$, show that the equation $3^x + 2(3^{-x}) = 3$ can be written as $y^2 - 3y + 2 = 0$.", "marks": 3,
-          "inputs": [ { "id": "show", "kind": "text", "placeholder": "Your working…" } ], "key": {}, "source": { "item": "8(i)" },
-          "criteria": "B1 3^{−x} = 1/y. M1 multiplying through by y. A1 y² − 3y + 2 = 0.",
-          "solution": "$y + \\dfrac{2}{y} = 3 \\Rightarrow y^2 + 2 = 3y$." },
-        { "id": "q8ii", "label": "(ii)", "prompt": "Hence solve $3^x + 2(3^{-x}) = 3$, giving values to 3 decimal places where appropriate.", "marks": 3,
-          "inputs": [ { "id": "x", "kind": "numbers", "label": "x =" } ], "key": { "x": { "values": [ "0", "ln(2)/ln(3)" ], "dp": 3 } }, "source": { "item": "8(ii)" },
-          "solution": "$(y - 1)(y - 2) = 0$: $3^x = 1$ gives $x = 0$; $3^x = 2$ gives $x = \\dfrac{\\ln 2}{\\ln 3} \\approx 0.631$." } ] },
-    { "id": "q9", "number": 9, "stem": "", "source": { "question": "9", "printed": 50, "pdf": 62 },
-      "parts": [ { "id": "q9", "label": "", "prompt": "Given that $2^x = 5^y$, use logarithms to find the value of $\\dfrac{x}{y}$, correct to 3 significant figures.", "marks": 3,
-        "inputs": [ { "id": "r", "kind": "number", "label": "x/y =" } ], "key": { "r": { "value": "ln(5)/ln(2)", "sf": 3 } }, "source": { "item": "9" },
-        "solution": "$x\\ln 2 = y\\ln 5$, so $\\dfrac xy = \\dfrac{\\ln 5}{\\ln 2} \\approx 2.32$." } ] },
-    { "id": "q10", "number": 10, "stem": "The polynomial $f(x) = 6x^3 + 11x^2 - 3x - 2$.", "source": { "question": "10", "printed": 50, "pdf": 62 },
-      "parts": [
-        { "id": "q10i", "label": "(i)", "prompt": "Show that $f(-2) = 0$, factorise $f(x)$ completely, and give the roots of $f(x) = 0$.", "marks": 4,
-          "inputs": [ { "id": "x", "kind": "numbers", "label": "roots:" } ], "key": { "x": { "values": [ "-2", "-1/3", "1/2" ] } }, "source": { "item": "10(i)" },
-          "solution": "$f(-2) = -48 + 44 + 6 - 2 = 0$; $f(x) = (x + 2)(6x^2 - x - 1) = (x + 2)(3x + 1)(2x - 1)$." },
-        { "id": "q10ii", "label": "(ii)", "prompt": "Given that $6(27^y) + 11(9^y) - 3(3^y) - 2 = 0$, state the value of $3^y$ and hence find $y$ correct to 3 significant figures.", "marks": 3,
-          "inputs": [ { "id": "u", "kind": "number", "label": "3^y =" }, { "id": "y", "kind": "number", "label": "y =" } ], "key": { "u": { "value": "1/2" }, "y": { "value": "-ln(2)/ln(3)", "sf": 3 } }, "source": { "item": "10(ii)" },
-          "solution": "This is $f(3^y) = 0$ and $3^y > 0$, so $3^y = \\tfrac12$: $y = -\\dfrac{\\ln 2}{\\ln 3} \\approx -0.631$." } ] },
-    { "id": "q11", "number": 11, "stem": "", "source": { "question": "11", "printed": 51, "pdf": 63 },
-      "parts": [ { "id": "q11", "label": "", "prompt": "Solve the equation $|5 - 3^x| = 8$, giving your answer correct to 3 significant figures.", "marks": 3,
-        "inputs": [ { "id": "x", "kind": "number", "label": "x =" } ], "key": { "x": { "value": "ln(13)/ln(3)", "sf": 3 } }, "source": { "item": "11" },
-        "solution": "$5 - 3^x = -8$ gives $3^x = 13$, $x \\approx 2.33$; $5 - 3^x = 8$ gives $3^x = -3$, impossible." } ] },
-    { "id": "q12", "number": 12, "stem": "", "source": { "question": "12", "printed": 51, "pdf": 63 },
-      "parts": [ { "id": "q12", "label": "", "prompt": "Use logarithms to solve $e^{2x} = 5^{x - 1}$, giving your answer correct to 3 decimal places.", "marks": 3,
-        "inputs": [ { "id": "x", "kind": "number", "label": "x =" } ], "key": { "x": { "value": "-ln(5)/(2-ln(5))", "dp": 3 } }, "source": { "item": "12" },
-        "solution": "$2x = (x - 1)\\ln 5 \\Rightarrow x(2 - \\ln 5) = -\\ln 5$, $x \\approx -4.121$." } ] },
-    { "id": "q13", "number": 13, "stem": "", "source": { "question": "13", "printed": 51, "pdf": 63 },
-      "parts": [ { "id": "q13", "label": "", "prompt": "Using the substitution $u = 2^x$, solve $2^x + 2^{2x + 1} = 2^{3x}$, giving your answer correct to 3 significant figures.", "marks": 5,
-        "inputs": [ { "id": "x", "kind": "number", "label": "x =" } ], "key": { "x": { "value": "ln(1+sqrt(2))/ln(2)", "sf": 3 } }, "source": { "item": "13" },
-        "solution": "$u + 2u^2 = u^3 \\Rightarrow u^2 - 2u - 1 = 0$ ($u > 0$): $u = 1 + \\sqrt2$, $x = \\dfrac{\\ln(1 + \\sqrt2)}{\\ln 2} \\approx 1.27$." } ] },
-    { "id": "q14", "number": 14, "stem": "The variables $x$ and $y$ satisfy $3^y = 2^{3x - 6}$.", "source": { "question": "14", "printed": 51, "pdf": 63 },
-      "parts": [
-        { "id": "q14a", "label": "(a)", "prompt": "By taking natural logarithms, show that the graph of $y$ against $x$ is a straight line, and find the exact gradient.", "marks": 3,
-          "inputs": [ { "id": "m", "kind": "number", "label": "gradient =" } ], "key": { "m": { "value": "3ln(2)/ln(3)", "dp": 3 } }, "source": { "item": "14(a)" },
-          "solution": "$y\\ln 3 = (3x - 6)\\ln 2 \\Rightarrow y = \\dfrac{3\\ln 2}{\\ln 3}x - \\dfrac{6\\ln 2}{\\ln 3}$: a line with gradient $\\dfrac{3\\ln 2}{\\ln 3}$." },
-        { "id": "q14b", "label": "(b)", "prompt": "The line meets the $x$-axis at $P$ and the $y$-axis at $Q$. Find the exact coordinates of the midpoint of $PQ$.", "marks": 3,
-          "inputs": [ { "id": "x", "kind": "number", "label": "x =" }, { "id": "y", "kind": "number", "label": "y =" } ], "key": { "x": { "value": "1" }, "y": { "value": "-3ln(2)/ln(3)", "dp": 3 } }, "source": { "item": "14(b)" },
-          "solution": "$P(2, 0)$, $Q\\left(0, -\\dfrac{6\\ln 2}{\\ln 3}\\right)$: midpoint $\\left(1, -\\dfrac{3\\ln 2}{\\ln 3}\\right)$." } ] },
-    { "id": "q15", "number": 15, "stem": "The variables $x$ and $y$ satisfy $y = K(b^x)$, where $K$ and $b$ are constants. The graph of $\\ln y$ against $x$ is a straight line through $(1.5, 1.2)$ and $(3.5, 2.0)$.", "source": { "question": "15", "printed": 51, "pdf": 63 },
-      "figure": { "xMin": -0.3, "xMax": 4.2, "yMin": -0.2, "yMax": 2.5, "yStep": 0.5, "yLabel": "ln y", "alt": "A straight line of ln y against x through (1.5, 1.2) and (3.5, 2.0)",
-        "curves": [ { "fn": "0.6+0.4x", "from": 0.8, "to": 4, "accent": true } ],
-        "points": [ { "x": 1.5, "y": 1.2, "label": "(1.5, 1.2)", "dx": 8, "dy": 14 }, { "x": 3.5, "y": 2, "label": "(3.5, 2.0)", "dx": -60, "dy": -8 } ] },
-      "parts": [ { "id": "q15", "label": "", "prompt": "Find the values of $K$ and $b$, correct to 2 decimal places.", "marks": 6,
-        "inputs": [ { "id": "k", "kind": "number", "label": "K =" }, { "id": "b", "kind": "number", "label": "b =" } ], "key": { "k": { "value": "exp(0.6)", "dp": 2 }, "b": { "value": "exp(0.4)", "dp": 2 } }, "source": { "item": "15" },
-        "solution": "$\\ln y = x\\ln b + \\ln K$: gradient $\\dfrac{0.8}{2} = 0.4 = \\ln b$, so $b = e^{0.4} \\approx 1.49$; $\\ln K = 1.2 - 0.6 = 0.6$, $K \\approx 1.82$." } ] }
-  ]
+  "reproduction": "book"
+ },
+ "notes": "Version 2: the review exercise as printed in the coursebook (used with the school's permission), keys from the book's Answers, each recomputed. Graphs 7 and 15 redrawn from the given points, not to scale.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "stem": "",
+   "source": {
+    "question": "1",
+    "printed": 50,
+    "pdf": 62
+   },
+   "parts": [
+    {
+     "id": "q1",
+     "label": "",
+     "prompt": "Solve the inequality $2^x > 7$, giving your answer in terms of logarithms.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x >",
+       "hint": "e.g. log 5/log 3"
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "log(7)/log(2)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "1"
+     },
+     "solution": "$x\\log2 > \\log7$: $x > \\tfrac{\\log7}{\\log2}$."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "stem": "",
+   "source": {
+    "question": "2",
+    "printed": 50,
+    "pdf": 62
+   },
+   "parts": [
+    {
+     "id": "q2",
+     "label": "",
+     "prompt": "Given that $\\ln p = 2\\ln q - \\ln(3 + q)$ and that $q > 0$, express $p$ in terms of $q$ not involving logarithms.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "expression",
+       "label": "p ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "q^2/(3+q)"
+      }
+     },
+     "source": {
+      "item": "2"
+     },
+     "solution": "$\\ln p = \\ln\\tfrac{q^2}{3 + q}$."
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "stem": "",
+   "source": {
+    "question": "3",
+    "printed": 50,
+    "pdf": 62
+   },
+   "parts": [
+    {
+     "id": "q3",
+     "label": "",
+     "prompt": "Solve the inequality $3 \\times 2^{3x + 2} < 8$, giving your answer in terms of logarithms.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x <"
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "-log(3/2)/log(8)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "3"
+     },
+     "solution": "$2^{3x} < \\tfrac23$: $3x\\log2 < \\log\\tfrac23$, $x < -\\tfrac{\\log(3/2)}{\\log8}$."
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "stem": "",
+   "source": {
+    "question": "4",
+    "printed": 50,
+    "pdf": 62
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 21 Q1 November 2015",
+   "parts": [
+    {
+     "id": "q4",
+     "label": "",
+     "prompt": "Use logarithms to solve the equation $5^{x + 3} = 7^{x - 1}$, giving the answer correct to 3 significant figures.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "(ln(7)+3ln(5))/(ln(7)-ln(5))",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "4"
+     },
+     "solution": "$(x + 3)\\ln5 = (x - 1)\\ln7$: $x = \\tfrac{\\ln7 + 3\\ln5}{\\ln7 - \\ln5} \\approx 20.1$."
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "stem": "",
+   "source": {
+    "question": "5",
+    "printed": 50,
+    "pdf": 62
+   },
+   "parts": [
+    {
+     "id": "q5",
+     "label": "",
+     "prompt": "Solve the equation $6(4^x) - 11(2^x) + 4 = 0$, giving your answers for $x$ in terms of logarithms where appropriate.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "-1",
+        "log(4/3)/log(2)"
+       ],
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "5"
+     },
+     "solution": "$6u^2 - 11u + 4 = 0$: $u = \\tfrac12$ or $\\tfrac43$; $x = -1$ or $\\tfrac{2\\log2 - \\log3}{\\log2}$."
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "stem": "",
+   "source": {
+    "question": "6",
+    "printed": 50,
+    "pdf": 62
+   },
+   "parts": [
+    {
+     "id": "q6",
+     "label": "",
+     "prompt": "Solve the equation $\\ln(5x + 4) = 2\\ln x + \\ln6$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "4/3"
+      }
+     },
+     "source": {
+      "item": "6"
+     },
+     "solution": "$5x + 4 = 6x^2$: $x = \\tfrac43$ ($x = -\\tfrac12$ is impossible)."
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "stem": "The variables $x$ and $y$ satisfy the equation $y = Kx^m$, where $K$ and $m$ are constants. The graph of $\\ln y$ against $\\ln x$ is a straight line passing through the points $(0, 2.0)$ and $(6, 10.2)$, as shown in the diagram.",
+   "source": {
+    "question": "7",
+    "printed": 50,
+    "pdf": 62
+   },
+   "figure": {
+    "xMin": -1,
+    "xMax": 8,
+    "yMin": -1,
+    "yMax": 12,
+    "grid": false,
+    "ticks": false,
+    "xLabel": "ln x",
+    "yLabel": "ln y",
+    "alt": "A straight line graph of ln y against ln x through (0, 2.0) and (6, 10.2)",
+    "curves": [
+     {
+      "fn": "2+8.2x/6",
+      "from": -0.6,
+      "to": 7.3
+     }
+    ],
+    "points": [
+     {
+      "x": 0,
+      "y": 2,
+      "label": "(0, 2.0)",
+      "dy": 16
+     },
+     {
+      "x": 6,
+      "y": 10.2,
+      "label": "(6, 10.2)",
+      "dy": 16
+     }
+    ]
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 21 Q3 June 2011",
+   "parts": [
+    {
+     "id": "q7",
+     "label": "",
+     "prompt": "Find the values of $K$ and $m$, correct to 2 decimal places.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "K",
+       "kind": "number",
+       "label": "K ="
+      },
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "m ="
+      }
+     ],
+     "key": {
+      "K": {
+       "value": "exp(2)",
+       "dp": 2
+      },
+      "m": {
+       "value": "8.2/6",
+       "dp": 2
+      }
+     },
+     "source": {
+      "item": "7"
+     },
+     "solution": "$\\ln y = \\ln K + m\\ln x$: $\\ln K = 2$, $K = 7.39$; $m = \\tfrac{8.2}{6} = 1.37$."
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "stem": "",
+   "source": {
+    "question": "8",
+    "printed": 50,
+    "pdf": 62
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 21 Q5 June 2010",
+   "parts": [
+    {
+     "id": "q8i",
+     "label": "i",
+     "prompt": "Given that $y = 2^x$, show that the equation $2^x + 3(2^{-x}) = 4$ can be written in the form $y^2 - 4y + 3 = 0$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "8i"
+     },
+     "criteria": "M1 $2^{-x} = \\tfrac1y$. M1 multiplies through by $y$. A1 $y^2 - 4y + 3 = 0$.",
+     "solution": "$y + \\tfrac3y = 4$, multiply by $y$."
+    },
+    {
+     "id": "q8ii",
+     "label": "ii",
+     "prompt": "Hence solve the equation $2^x + 3(2^{-x}) = 4$, giving the values of $x$ correct to 3 significant figures where appropriate.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "0",
+        "log(3)/log(2)"
+       ],
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "8ii"
+     },
+     "solution": "$y = 1$ or $3$: $x = 0$ or $\\tfrac{\\ln3}{\\ln2} = 1.58$."
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "stem": "",
+   "source": {
+    "question": "9",
+    "printed": 50,
+    "pdf": 62
+   },
+   "parts": [
+    {
+     "id": "q9",
+     "label": "",
+     "prompt": "Given that $(1.2)^x = 6^y$, use logarithms to find the value of $\\dfrac xy$ correct to 3 significant figures.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "x/y ="
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "ln(6)/ln(1.2)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "9"
+     },
+     "solution": "$x\\ln1.2 = y\\ln6$: $\\tfrac xy = \\tfrac{\\ln6}{\\ln1.2} = 9.83$."
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "stem": "The polynomial $\\mathrm f(x)$ is defined by $\\mathrm f(x) = 12x^3 + 25x^2 - 4x - 12$.",
+   "source": {
+    "question": "10",
+    "printed": 50,
+    "pdf": 62
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q4 June 2011",
+   "parts": [
+    {
+     "id": "q10i",
+     "label": "i",
+     "prompt": "Show that $\\mathrm f(-2) = 0$ and factorise $\\mathrm f(x)$ completely.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "f",
+       "kind": "expression",
+       "label": "f(x) =",
+       "hint": "as a product of factors"
+      }
+     ],
+     "key": {
+      "f": {
+       "value": "(x+2)(4x+3)(3x-2)",
+       "factors": 3
+      }
+     },
+     "source": {
+      "item": "10i"
+     },
+     "solution": "$\\mathrm f(-2) = -96 + 100 + 8 - 12 = 0$; $\\mathrm f(x) = (x + 2)(4x + 3)(3x - 2)$."
+    },
+    {
+     "id": "q10ii",
+     "label": "ii",
+     "prompt": "Given that $12 \\times 27^y + 25 \\times 9^y - 4 \\times 3^y - 12 = 0$, state the value of $3^y$ and hence find $y$ correct to 3 significant figures.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "u",
+       "kind": "number",
+       "label": "3ʸ ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "u": {
+       "value": "2/3"
+      },
+      "y": {
+       "value": "ln(2/3)/ln(3)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "10ii"
+     },
+     "solution": "$\\mathrm f(3^y) = 0$ with $3^y > 0$: $3^y = \\tfrac23$, $y = -0.369$."
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "stem": "",
+   "source": {
+    "question": "11",
+    "printed": 51,
+    "pdf": 63
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q1 June 2012",
+   "parts": [
+    {
+     "id": "q11",
+     "label": "",
+     "prompt": "Solve the equation $|4 - 2^x| = 10$, giving your answer correct to 3 significant figures.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "ln(14)/ln(2)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "11"
+     },
+     "solution": "$2^x = 14$ ($2^x = -6$ is impossible): $x = 3.81$."
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "stem": "",
+   "source": {
+    "question": "12",
+    "printed": 51,
+    "pdf": 63
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q1 November 2014",
+   "parts": [
+    {
+     "id": "q12",
+     "label": "",
+     "prompt": "Use logarithms to solve the equation $e^x = 3^{x - 2}$, giving your answer correct to 3 decimal places.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "2ln(3)/(ln(3)-1)",
+       "dp": 3
+      }
+     },
+     "source": {
+      "item": "12"
+     },
+     "solution": "$x = (x - 2)\\ln3$: $x = \\tfrac{2\\ln3}{\\ln3 - 1} = 22.281$."
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "stem": "",
+   "source": {
+    "question": "13",
+    "printed": 51,
+    "pdf": 63
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q2 November 2015",
+   "parts": [
+    {
+     "id": "q13",
+     "label": "",
+     "prompt": "Using the substitution $u = 3^x$, solve the equation $3^x + 3^{2x} = 3^{3x}$ giving your answer correct to 3 significant figures.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "ln((1+sqrt(5))/2)/ln(3)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "13"
+     },
+     "solution": "$u + u^2 = u^3 \\Rightarrow u^2 - u - 1 = 0$: $u = \\tfrac{1 + \\sqrt5}{2}$, $x = 0.438$."
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "stem": "The variables $x$ and $y$ satisfy the equation $5^y = 3^{2x - 4}$.",
+   "source": {
+    "question": "14",
+    "printed": 51,
+    "pdf": 63
+   },
+   "parts": [
+    {
+     "id": "q14a",
+     "label": "a",
+     "prompt": "By taking natural logarithms, show that the graph of $y$ against $x$ is a straight line and find the exact value of the gradient of this line.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "g",
+       "kind": "number",
+       "label": "gradient =",
+       "hint": "exact, e.g. ln 7/ln 2"
+      }
+     ],
+     "key": {
+      "g": {
+       "value": "2ln(3)/ln(5)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "14a"
+     },
+     "solution": "$y\\ln5 = (2x - 4)\\ln3$: $y = \\tfrac{2\\ln3}{\\ln5}x - \\tfrac{4\\ln3}{\\ln5}$, a straight line with gradient $\\tfrac{2\\ln3}{\\ln5}$."
+    },
+    {
+     "id": "q14b",
+     "label": "b",
+     "prompt": "This line intersects the $x$-axis at $P$ and the $y$-axis at $Q$. Find the exact coordinates of the midpoint of $PQ$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "1"
+      },
+      "y": {
+       "value": "-2ln(3)/ln(5)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "14b"
+     },
+     "solution": "$P(2, 0)$, $Q\\left(0, -\\tfrac{4\\ln3}{\\ln5}\\right)$: midpoint $\\left(1, -\\tfrac{2\\ln3}{\\ln5}\\right)$."
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "stem": "The variables $x$ and $y$ satisfy the equation $y = K(b^x)$, where $K$ and $b$ are constants. The graph of $\\ln y$ against $x$ is a straight line passing through the points $(2.3, 1.7)$ and $(3.1, 2.1)$, as shown in the diagram.",
+   "source": {
+    "question": "15",
+    "printed": 51,
+    "pdf": 63
+   },
+   "figure": {
+    "xMin": -0.5,
+    "xMax": 4.2,
+    "yMin": -0.3,
+    "yMax": 2.7,
+    "grid": false,
+    "ticks": false,
+    "yLabel": "ln y",
+    "alt": "A straight line graph of ln y against x through (2.3, 1.7) and (3.1, 2.1)",
+    "curves": [
+     {
+      "fn": "0.55+0.5x",
+      "from": 2,
+      "to": 3.4
+     }
+    ],
+    "points": [
+     {
+      "x": 2.3,
+      "y": 1.7,
+      "label": "(2.3, 1.7)",
+      "dy": 16
+     },
+     {
+      "x": 3.1,
+      "y": 2.1,
+      "label": "(3.1, 2.1)",
+      "dy": 16
+     }
+    ]
+   },
+   "parts": [
+    {
+     "id": "q15",
+     "label": "",
+     "prompt": "Find the values of $K$ and $b$, correct to 2 decimal places.",
+     "marks": 6,
+     "inputs": [
+      {
+       "id": "K",
+       "kind": "number",
+       "label": "K ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "K": {
+       "value": "exp(0.55)",
+       "dp": 2
+      },
+      "b": {
+       "value": "exp(0.5)",
+       "dp": 2
+      }
+     },
+     "source": {
+      "item": "15"
+     },
+     "solution": "$\\ln y = \\ln K + x\\ln b$: gradient $\\ln b = 0.5$, $b = 1.65$; $\\ln K = 1.7 - 1.15 = 0.55$, $K = 1.73$."
+    }
+   ]
+  }
+ ]
 }
