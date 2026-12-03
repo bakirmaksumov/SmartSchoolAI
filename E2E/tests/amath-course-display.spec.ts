@@ -222,7 +222,8 @@ test("every ready chapter on the lesson engine: all its slides open, graphs draw
       await student.goto(`${path}#s-${n}`);
       await expect(student.locator("#position")).toHaveText(`Slide ${n} of ${total}`);
       await expect(student.locator("#case h1")).not.toBeEmpty();
-      expect(await student.locator("#case").innerText(), `${path} slide ${n}`).not.toMatch(/\$|\\frac|\\sqrt|\\dfrac|undefined|NaN/);
+      // A dollar sign followed by a digit is money ($1000), not an unrendered formula.
+      expect(await student.locator("#case").innerText(), `${path} slide ${n}`).not.toMatch(/\$(?!\d)|\\frac|\\sqrt|\\dfrac|undefined|NaN/);
       graphs += await student.locator("#case .am-graph path.am-curve").count();
     }
     expect(graphs, `${path}: curves drawn across its slides`).toBeGreaterThan(0);
