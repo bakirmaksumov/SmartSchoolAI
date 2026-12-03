@@ -44,7 +44,7 @@ Pages: printed page in the coursebook, PDF page in brackets. Questions: "book" �
 | 5 | Permutations and combinations | ready | book | pp. 143–145 (PDF 155–157) | pp. 236–236 (PDF 248–248) | 20 | 38 | 0 | 0 | 107 | keys complete, sources unique |
 | 6 | Probability distributions | ready | book | pp. 162–164 (PDF 174–176) | pp. 239–239 (PDF 251–251) | 15 | 33 | 0 | 4 | 95 | keys complete, sources unique |
 | 7 | The binomial and geometric distributions | ready | book | pp. 185–186 (PDF 197–198) | pp. 241–241 (PDF 253–253) | 14 | 31 | 0 | 1 | 76 | keys complete, sources unique |
-| 8 | The normal distribution | ready | equivalent | pp. 215–216 (PDF 227–228) | pp. 243–243 (PDF 255–255) | 16 | 28 | 1 | 1 | 109 | keys complete, sources unique |
+| 8 | The normal distribution | ready | book | pp. 215–216 (PDF 227–228) | pp. 243–243 (PDF 255–255) | 16 | 28 | 1 | 2 | 109 | keys complete, sources unique |
 
 ## Probability & Statistics 2 — 6 of 6 chapters ready
 
