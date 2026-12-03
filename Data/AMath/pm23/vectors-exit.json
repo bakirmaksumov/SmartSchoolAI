@@ -1,159 +1,1472 @@
 {
-  "chapter": "pm23-vectors",
-  "version": 1,
-  "title": "Exit test · Vectors",
-  "intro": "Twelve questions, one for each question of the chapter’s review exercise. Give vectors and points by their components, angles in degrees to 1 decimal place, and exact lengths where you can (for example sqrt(5)). A vector equation of a line can be written in many correct ways, so those parts are marked by your teacher.",
-  "source": {
-    "book": "pm23", "bookTitle": "Pure Mathematics 2 & 3 Coursebook (Cambridge University Press, 2018)", "chapter": 9,
-    "exercise": "End-of-chapter review exercise 9", "printed": [ 240, 243 ], "pdf": [ 252, 255 ],
-    "answers": { "printed": [ 341, 342 ], "pdf": [ 353, 354 ] },
-    "reproduction": "equivalent"
+ "chapter": "pm23-vectors",
+ "version": 2,
+ "title": "Exit test · Vectors",
+ "intro": "The End-of-chapter review exercise of the coursebook. Vectors and points are typed component by component; angles in degrees to 1 decimal place. Vector equations of lines (many correct forms) and proofs are marked by your teacher.",
+ "source": {
+  "book": "pm23",
+  "bookTitle": "Pure Mathematics 2 & 3 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 9,
+  "exercise": "End-of-chapter review exercise 9",
+  "printed": [
+   240,
+   242
+  ],
+  "pdf": [
+   252,
+   254
+  ],
+  "answers": {
+   "printed": [
+    341,
+    342
+   ],
+   "pdf": [
+    353,
+    354
+   ]
   },
-  "notes": "Original questions written for SmartSchoolAI, one per item of the source exercise, same skills with different points and lines; every angle, intersection and distance in the keys was checked numerically.",
-  "questions": [
-    { "id": "q1", "number": 1, "stem": "Relative to the origin $O$, $\\overrightarrow{OA} = 2\\mathbf i + \\mathbf j + 3\\mathbf k$, $\\overrightarrow{OB} = 5\\mathbf i + m\\mathbf j + \\mathbf k$ and $\\overrightarrow{OC} = 3\\mathbf i + 4\\mathbf j - 2\\mathbf k$.", "source": { "question": "1", "printed": 240, "pdf": 252 },
-      "parts": [
-        { "id": "q1a", "label": "(a)", "prompt": "Given that $\\overrightarrow{AB} = \\overrightarrow{OC}$, find $m$ and the angle $OAB$.", "marks": 4,
-          "inputs": [ { "id": "m", "kind": "number", "label": "m =" }, { "id": "t", "kind": "number", "label": "angle OAB =" } ], "key": { "m": { "value": "5" }, "t": { "value": "101.4502", "dp": 1 } }, "source": { "item": "1(a)" },
-          "solution": "$\\overrightarrow{AB} = (3, m - 1, -2) = (3, 4, -2)$, $m = 5$. $\\overrightarrow{AO} \\cdot \\overrightarrow{AB} = -6 - 4 + 6 = -4$; $\\cos\\theta = \\dfrac{-4}{\\sqrt{14}\\sqrt{29}}$, $\\theta \\approx 101.5^\\circ$." },
-        { "id": "q1b", "label": "(b)", "prompt": "Find a vector equation of the line $AC$.", "marks": 3,
-          "inputs": [ { "id": "show", "kind": "text", "placeholder": "r = … + λ(…)" } ], "key": {}, "source": { "item": "1(b)" },
-          "criteria": "B1 a correct point (A or C). M1 direction AC = (1, 3, −5) or a multiple. A1 complete equation r = (2, 1, 3) + λ(1, 3, −5).",
-          "solution": "$\\mathbf r = 2\\mathbf i + \\mathbf j + 3\\mathbf k + \\lambda(\\mathbf i + 3\\mathbf j - 5\\mathbf k)$." } ] },
-    { "id": "q2", "number": 2, "stem": "$\\overrightarrow{OA} = -3\\mathbf i + \\mathbf j + 5\\mathbf k$ and $\\overrightarrow{OB} = 2\\mathbf i - \\mathbf j + 3\\mathbf k$.", "source": { "question": "2", "printed": 240, "pdf": 252 },
-      "parts": [
-        { "id": "q2a", "label": "(a)", "prompt": "Are $\\overrightarrow{OA}$ and $\\overrightarrow{OB}$ perpendicular?", "marks": 2,
-          "inputs": [ { "id": "c", "kind": "choice", "label": "", "options": [ "Yes", "No" ] } ], "key": { "c": { "value": 1 } }, "source": { "item": "2(a)" },
-          "solution": "$-6 - 1 + 15 = 8 \\ne 0$: no." },
-        { "id": "q2bi", "label": "(b)(i)", "prompt": "Write down $\\overrightarrow{AB}$.", "marks": 1,
-          "inputs": [ { "id": "x", "kind": "number", "label": "i:" }, { "id": "y", "kind": "number", "label": "j:" }, { "id": "z", "kind": "number", "label": "k:" } ], "key": { "x": { "value": "5" }, "y": { "value": "-2" }, "z": { "value": "-2" } }, "source": { "item": "2(b)(i)" },
-          "solution": "$5\\mathbf i - 2\\mathbf j - 2\\mathbf k$." },
-        { "id": "q2bii", "label": "(b)(ii)", "prompt": "Find a vector equation of the line $AB$.", "marks": 2,
-          "inputs": [ { "id": "show", "kind": "text", "placeholder": "r = … + λ(…)" } ], "key": {}, "source": { "item": "2(b)(ii)" },
-          "criteria": "B1 point A or B. B1 direction (5, −2, −2) or a multiple.", "solution": "$\\mathbf r = (-3, 1, 5) + \\lambda(5, -2, -2)$." },
-        { "id": "q2c", "label": "(c)", "prompt": "The line $L$ is $\\mathbf r = 8\\mathbf i - \\mathbf j - 2\\mathbf k + \\mu(\\mathbf i + 2\\mathbf j - 3\\mathbf k)$. Show that $AB$ and $L$ intersect and find the position vector of the point of intersection.", "marks": 5,
-          "inputs": [ { "id": "x", "kind": "number", "label": "i:" }, { "id": "y", "kind": "number", "label": "j:" }, { "id": "z", "kind": "number", "label": "k:" } ], "key": { "x": { "value": "7" }, "y": { "value": "-3" }, "z": { "value": "1" } }, "source": { "item": "2(c)" },
-          "solution": "$-3 + 5\\lambda = 8 + \\mu$, $1 - 2\\lambda = -1 + 2\\mu$: $\\lambda = 2$, $\\mu = -1$; $z$: $5 - 4 = -2 + 3$ ✓. Point $7\\mathbf i - 3\\mathbf j + \\mathbf k$." } ] },
-    { "id": "q3", "number": 3, "stem": "A cuboid $OABCDEFG$ has $\\overrightarrow{OA} = 6\\mathbf i$, $\\overrightarrow{OC} = 4\\mathbf j$ and $\\overrightarrow{OD} = 3\\mathbf k$; $D, E, F, G$ lie above $O, A, B, C$. $N$ is the midpoint of $DE$.", "source": { "question": "3", "printed": 240, "pdf": 252 },
-      "parts": [
-        { "id": "q3a", "label": "(a)", "prompt": "Express $\\overrightarrow{AG}$ and $\\overrightarrow{NG}$ in terms of $\\mathbf i$, $\\mathbf j$ and $\\mathbf k$.", "marks": 2,
-          "inputs": [ { "id": "a1", "kind": "number", "label": "AG i:" }, { "id": "a2", "kind": "number", "label": "AG j:" }, { "id": "a3", "kind": "number", "label": "AG k:" }, { "id": "n1", "kind": "number", "label": "NG i:" }, { "id": "n2", "kind": "number", "label": "NG j:" }, { "id": "n3", "kind": "number", "label": "NG k:" } ],
-          "key": { "a1": { "value": "-6" }, "a2": { "value": "4" }, "a3": { "value": "3" }, "n1": { "value": "-3" }, "n2": { "value": "4" }, "n3": { "value": "0" } }, "source": { "item": "3(a)" },
-          "solution": "$A(6, 0, 0)$, $G(0, 4, 3)$, $N(3, 0, 3)$: $\\overrightarrow{AG} = -6\\mathbf i + 4\\mathbf j + 3\\mathbf k$, $\\overrightarrow{NG} = -3\\mathbf i + 4\\mathbf j$." },
-        { "id": "q3b", "label": "(b)", "prompt": "Use a vector method to find angle $AGN$.", "marks": 5,
-          "inputs": [ { "id": "t", "kind": "number", "label": "angle =" } ], "key": { "t": { "value": "29.4656", "dp": 1 } }, "source": { "item": "3(b)" },
-          "solution": "$\\overrightarrow{GA} \\cdot \\overrightarrow{GN} = 18 + 16 = 34$; $\\cos\\theta = \\dfrac{34}{5\\sqrt{61}}$, $\\theta \\approx 29.5^\\circ$." },
-        { "id": "q3c", "label": "(c)", "prompt": "Write down a vector equation of the line $AG$.", "marks": 2,
-          "inputs": [ { "id": "show", "kind": "text", "placeholder": "r = … + λ(…)" } ], "key": {}, "source": { "item": "3(c)" },
-          "criteria": "B1 point A or G. B1 direction (−6, 4, 3) or a multiple.", "solution": "$\\mathbf r = 6\\mathbf i + \\lambda(-6\\mathbf i + 4\\mathbf j + 3\\mathbf k)$." } ] },
-    { "id": "q4", "number": 4, "stem": "$\\overrightarrow{OA} = 5\\mathbf i + 2\\mathbf j + \\mathbf k$, $\\overrightarrow{OB} = \\mathbf i + n\\mathbf j + 3\\mathbf k$ and $\\overrightarrow{OC} = 3\\mathbf i + 8\\mathbf j - \\mathbf k$.", "source": { "question": "4", "printed": 241, "pdf": 253 },
-      "parts": [
-        { "id": "q4a", "label": "(a)", "prompt": "Find the value of $n$ for which $AB = CB$.", "marks": 4,
-          "inputs": [ { "id": "n", "kind": "number", "label": "n =" } ], "key": { "n": { "value": "5" } }, "source": { "item": "4(a)" },
-          "solution": "$16 + (n - 2)^2 + 4 = 4 + (n - 8)^2 + 16 \\Rightarrow n = 5$." },
-        { "id": "q4b", "label": "(b)", "prompt": "In this case, use a scalar product to find angle $ABC$.", "marks": 3,
-          "inputs": [ { "id": "t", "kind": "number", "label": "angle =" } ], "key": { "t": { "value": "76.0320", "dp": 1 } }, "source": { "item": "4(b)" },
-          "solution": "$\\overrightarrow{BA} = (4, -3, -2)$, $\\overrightarrow{BC} = (2, 3, -4)$: $\\cos\\theta = \\tfrac{7}{29}$, $\\theta \\approx 76.0^\\circ$." } ] },
-    { "id": "q5", "number": 5, "stem": "", "source": { "question": "5", "printed": 241, "pdf": 253 },
-      "parts": [
-        { "id": "q5a", "label": "(a)", "prompt": "$3\\mathbf i - 2\\mathbf j + 4\\mathbf k$ and $2\\mathbf i + 5\\mathbf j + p\\mathbf k$ are perpendicular. Find $p$.", "marks": 3,
-          "inputs": [ { "id": "p", "kind": "number", "label": "p =" } ], "key": { "p": { "value": "1" } }, "source": { "item": "5(a)" }, "solution": "$6 - 10 + 4p = 0$." },
-        { "id": "q5bi", "label": "(b)(i)", "prompt": "The line $L_1$ passes through $(1, 0, 2)$ and is parallel to $2\\mathbf i - \\mathbf j + 3\\mathbf k$. Write down a vector equation of $L_1$.", "marks": 2,
-          "inputs": [ { "id": "show", "kind": "text", "placeholder": "r = … + λ(…)" } ], "key": {}, "source": { "item": "5(b)(i)" },
-          "criteria": "B1 point. B1 direction.", "solution": "$\\mathbf r = \\mathbf i + 2\\mathbf k + \\lambda(2\\mathbf i - \\mathbf j + 3\\mathbf k)$." },
-        { "id": "q5bii", "label": "(b)(ii)", "prompt": "$L_2$ is $\\mathbf r = \\mathbf j + \\mu(\\mathbf i + \\mathbf j - \\mathbf k)$. Show that $L_1$ and $L_2$ do not intersect.", "marks": 4,
-          "inputs": [ { "id": "show", "kind": "text", "placeholder": "Your working…" } ], "key": {}, "source": { "item": "5(b)(ii)" },
-          "criteria": "M1 three component equations. M1 solving two: λ = −2/3, μ = −1/3. A1 third fails (0 ≠ 1/3). A1 not parallel, so they do not meet.",
-          "solution": "$1 + 2\\lambda = \\mu$, $-\\lambda = 1 + \\mu$ give $\\lambda = -\\tfrac23$, $\\mu = -\\tfrac13$; then $z$: $2 + 3\\lambda = 0 \\ne -\\mu = \\tfrac13$." } ] },
-    { "id": "q6", "number": 6, "stem": "$OABC$ is a rectangle, with $\\overrightarrow{OA} = 2\\mathbf i + p\\mathbf j + 2\\mathbf k$ and $\\overrightarrow{OB} = 3\\mathbf i + 4\\mathbf j - \\mathbf k$.", "source": { "question": "6", "printed": 241, "pdf": 253 },
-      "parts": [
-        { "id": "q6a", "label": "(a)", "prompt": "Find the value of the positive constant $p$.", "marks": 3,
-          "inputs": [ { "id": "p", "kind": "number", "label": "p =" } ], "key": { "p": { "value": "2" } }, "source": { "item": "6(a)" },
-          "solution": "$\\overrightarrow{OA} \\cdot \\overrightarrow{AB} = 2 + p(4 - p) - 6 = -(p - 2)^2 = 0$, $p = 2$." },
-        { "id": "q6b", "label": "(b)", "prompt": "Find a vector equation of the line $AC$.", "marks": 3,
-          "inputs": [ { "id": "show", "kind": "text", "placeholder": "r = … + λ(…)" } ], "key": {}, "source": { "item": "6(b)" },
-          "criteria": "B1 C = (1, 2, −3) from OC = AB. B1 direction (−1, 0, −5) or multiple. B1 equation.",
-          "solution": "$C(1, 2, -3)$: $\\mathbf r = (2, 2, 2) + \\lambda(-1, 0, -5)$." },
-        { "id": "q6c", "label": "(c)", "prompt": "The line $L$ is $\\mathbf r = 5\\mathbf i + 8\\mathbf k + \\mu(-2\\mathbf i + 2\\mathbf j - \\mathbf k)$. Find the position vector of the point where $AC$ and $L$ meet.", "marks": 5,
-          "inputs": [ { "id": "x", "kind": "number", "label": "i:" }, { "id": "y", "kind": "number", "label": "j:" }, { "id": "z", "kind": "number", "label": "k:" } ], "key": { "x": { "value": "3" }, "y": { "value": "2" }, "z": { "value": "7" } }, "source": { "item": "6(c)" },
-          "solution": "$y$: $2 = 2\\mu$, $\\mu = 1$; $x$: $2 - \\lambda = 3$, $\\lambda = -1$; $z$: $7 = 7$ ✓. Point $3\\mathbf i + 2\\mathbf j + 7\\mathbf k$." },
-        { "id": "q6d", "label": "(d)", "prompt": "Find the acute angle between $AC$ and $L$.", "marks": 4,
-          "inputs": [ { "id": "t", "kind": "number", "label": "angle =" } ], "key": { "t": { "value": "62.7674", "dp": 1 } }, "source": { "item": "6(d)" },
-          "solution": "$\\cos\\theta = \\dfrac{7}{3\\sqrt{26}}$, $\\theta \\approx 62.8^\\circ$." } ] },
-    { "id": "q7", "number": 7, "stem": "$A(3, 1, 2)$, $B(1, 2, 0)$, $C(2, 4, 0)$ and $D(6, 7, 2)$.", "source": { "question": "7", "printed": 241, "pdf": 253 },
-      "parts": [
-        { "id": "q7a", "label": "(a)", "prompt": "Use a scalar product to show that angle $ABC$ is a right angle.", "marks": 3,
-          "inputs": [ { "id": "show", "kind": "text", "placeholder": "Your working…" } ], "key": {}, "source": { "item": "7(a)" },
-          "criteria": "B1 BA = (2, −1, 2), BC = (1, 2, 0). M1 scalar product. A1 = 0, so 90°.", "solution": "$2 - 2 + 0 = 0$." },
-        { "id": "q7b", "label": "(b)", "prompt": "$\\overrightarrow{AD} = k\\overrightarrow{BC}$. Find $k$, and say what this tells you about $ABCD$.", "marks": 2,
-          "inputs": [ { "id": "k", "kind": "number", "label": "k =" }, { "id": "c", "kind": "choice", "label": "So AD and BC are", "options": [ "perpendicular", "parallel", "equal in length" ] } ], "key": { "k": { "value": "3" }, "c": { "value": 1 } }, "source": { "item": "7(b)" },
-          "solution": "$\\overrightarrow{AD} = (3, 6, 0) = 3(1, 2, 0)$: $AD \\parallel BC$, so $ABCD$ is a trapezium." },
-        { "id": "q7c", "label": "(c)", "prompt": "$E$ is the midpoint of $AD$. Find the coordinates of $E$.", "marks": 4,
-          "inputs": [ { "id": "x", "kind": "number", "label": "x =" }, { "id": "y", "kind": "number", "label": "y =" }, { "id": "z", "kind": "number", "label": "z =" } ], "key": { "x": { "value": "4.5" }, "y": { "value": "4" }, "z": { "value": "2" } }, "source": { "item": "7(c)" },
-          "solution": "$\\tfrac12(\\mathbf a + \\mathbf d) = (4.5, 4, 2)$; the line $EC$ is then $\\mathbf r = (2, 4, 0) + \\lambda(2.5, 0, 2)$." } ] },
-    { "id": "q8", "number": 8, "stem": "$A(1, 0, 2)$, $B(3, 1, 4)$, $C(3, 6, 2)$ and $D(6, 0, 8)$.", "source": { "question": "8", "printed": 241, "pdf": 253 },
-      "parts": [
-        { "id": "q8a", "label": "(a)", "prompt": "Calculate the acute angle between the lines $AB$ and $CD$.", "marks": 4,
-          "inputs": [ { "id": "t", "kind": "number", "label": "angle =" } ], "key": { "t": { "value": "63.6122", "dp": 1 } }, "source": { "item": "8(a)" },
-          "solution": "Directions $(2, 1, 2)$ and $(3, -6, 6) = 3(1, -2, 2)$: $\\cos\\theta = \\tfrac49$, $63.6^\\circ$." },
-        { "id": "q8b", "label": "(b)", "prompt": "Show that $AB$ and $CD$ intersect, and find the point of intersection.", "marks": 5,
-          "inputs": [ { "id": "x", "kind": "number", "label": "x =" }, { "id": "y", "kind": "number", "label": "y =" }, { "id": "z", "kind": "number", "label": "z =" } ], "key": { "x": { "value": "5" }, "y": { "value": "2" }, "z": { "value": "6" } }, "source": { "item": "8(b)" },
-          "solution": "$(1 + 2s, s, 2 + 2s) = (3 + t, 6 - 2t, 2 + 2t)$: $s = 2$, $t = 2$, and $z$ agrees: $(5, 2, 6)$." },
-        { "id": "q8c", "label": "(c)", "prompt": "$E$ is the point $(5, 7, 2)$. Find the perpendicular distance from $E$ to the line $CD$.", "marks": 5,
-          "inputs": [ { "id": "d", "kind": "number", "label": "distance =" } ], "key": { "d": { "value": "sqrt(5)" } }, "source": { "item": "8(c)" },
-          "solution": "$\\overrightarrow{CE} = (2, 1, 0)$ is perpendicular to $(1, -2, 2)$, so $C$ is the foot: distance $\\sqrt5$." } ] },
-    { "id": "q9", "number": 9, "stem": "$PQRS$ is a rhombus with $P(1, 2, 3)$, $Q(3, 4, 4)$ and $S(3, 1, 1)$.", "source": { "question": "9", "printed": 242, "pdf": 254 },
-      "parts": [
-        { "id": "q9b", "label": "(a)", "prompt": "Find the coordinates of $R$.", "marks": 3,
-          "inputs": [ { "id": "x", "kind": "number", "label": "x =" }, { "id": "y", "kind": "number", "label": "y =" }, { "id": "z", "kind": "number", "label": "z =" } ], "key": { "x": { "value": "5" }, "y": { "value": "3" }, "z": { "value": "2" } }, "source": { "item": "9(a)–(b)" },
-          "solution": "$\\overrightarrow{PQ} = (2, 2, 1)$, $\\overrightarrow{PS} = (2, -1, -2)$; $\\mathbf r = \\mathbf p + \\overrightarrow{PQ} + \\overrightarrow{PS} = (5, 3, 2)$." },
-        { "id": "q9c", "label": "(b)", "prompt": "Show that $PQRS$ is a square, and find the length of its side.", "marks": 3,
-          "inputs": [ { "id": "s", "kind": "number", "label": "side =" } ], "key": { "s": { "value": "3" } }, "source": { "item": "9(c)" },
-          "solution": "$\\overrightarrow{PQ} \\cdot \\overrightarrow{PS} = 4 - 2 - 2 = 0$ and both have length $3$." },
-        { "id": "q9d", "label": "(c)", "prompt": "Find the coordinates of $T$, the centre of the square.", "marks": 3,
-          "inputs": [ { "id": "x", "kind": "number", "label": "x =" }, { "id": "y", "kind": "number", "label": "y =" }, { "id": "z", "kind": "number", "label": "z =" } ], "key": { "x": { "value": "3" }, "y": { "value": "2.5" }, "z": { "value": "2.5" } }, "source": { "item": "9(d)" },
-          "solution": "Midpoint of $PR$: $(3, 2.5, 2.5)$." },
-        { "id": "q9e", "label": "(d)", "prompt": "$V$ is $(0, 8.5, -3.5)$. Verify that $\\overrightarrow{TV}$ is perpendicular to both $\\overrightarrow{PQ}$ and $\\overrightarrow{PS}$, and write down a vector equation of the line $VT$.", "marks": 5,
-          "inputs": [ { "id": "show", "kind": "text", "placeholder": "Your working…" } ], "key": {}, "source": { "item": "9(e)(i)–(ii)" },
-          "criteria": "B1 TV = (−3, 6, −6). M1 both scalar products. A1 both zero. B1 point. B1 direction.",
-          "solution": "$\\overrightarrow{TV} = (-3, 6, -6)$: $\\cdot(2, 2, 1) = 0$, $\\cdot(2, -1, -2) = 0$. $\\mathbf r = (3, 2.5, 2.5) + \\lambda(-1, 2, -2)$." },
-        { "id": "q9f", "label": "(e)", "prompt": "Describe the solid $VPQRS$.", "marks": 1,
-          "inputs": [ { "id": "c", "kind": "choice", "label": "", "options": [ "A cuboid", "A right pyramid on a square base", "A tetrahedron" ] } ], "key": { "c": { "value": 1 } }, "source": { "item": "9(e)(iii)" },
-          "solution": "$V$ lies directly above the centre of a square: a right square-based pyramid." } ] },
-    { "id": "q10", "number": 10, "stem": "The line $L$ is $\\mathbf r = \\mathbf i + 2\\mathbf j + 3\\mathbf k + \\lambda(2\\mathbf i - \\mathbf j + 2\\mathbf k)$. The points $P$ and $Q$ are $(5, 0, 7)$ and $(6, 3, 4)$.", "source": { "question": "10", "printed": 242, "pdf": 254 },
-      "parts": [
-        { "id": "q10a", "label": "(a)", "prompt": "Show that $P$ lies on $L$.", "marks": 1,
-          "inputs": [ { "id": "show", "kind": "text", "placeholder": "Your working…" } ], "key": {}, "source": { "item": "10(a)" },
-          "criteria": "B1 λ = 2 gives (5, 0, 7) in all three components.", "solution": "$\\lambda = 2$." },
-        { "id": "q10b", "label": "(b)", "prompt": "Find the magnitude of $\\overrightarrow{PQ}$.", "marks": 2,
-          "inputs": [ { "id": "m", "kind": "number", "label": "|PQ| =" } ], "key": { "m": { "value": "sqrt(19)" } }, "source": { "item": "10(b)" }, "solution": "$(1, 3, -3)$: $\\sqrt{19}$." },
-        { "id": "q10c", "label": "(c)", "prompt": "Find the obtuse angle between $\\overrightarrow{PQ}$ and the direction of $L$.", "marks": 3,
-          "inputs": [ { "id": "t", "kind": "number", "label": "angle =" } ], "key": { "t": { "value": "122.3645", "dp": 1 } }, "source": { "item": "10(c)" },
-          "solution": "$\\cos\\theta = \\dfrac{-7}{3\\sqrt{19}}$, $\\theta \\approx 122.4^\\circ$." },
-        { "id": "q10d", "label": "(d)", "prompt": "Find the perpendicular distance from $Q$ to $L$, correct to 3 significant figures.", "marks": 5,
-          "inputs": [ { "id": "d", "kind": "number", "label": "distance =" } ], "key": { "d": { "value": "sqrt(122)/3", "sf": 3 } }, "source": { "item": "10(d)" },
-          "solution": "$|PQ|\\sin\\theta = \\sqrt{19 - \\tfrac{49}{9}} = \\tfrac{\\sqrt{122}}{3} \\approx 3.68$." } ] },
-    { "id": "q11", "number": 11, "stem": "The points $A$ and $B$ are $(1, 2, 0)$ and $(3, 3, 2)$. The point $Q$ is $(7, 8, 0)$.", "source": { "question": "11", "printed": 243, "pdf": 255 },
-      "parts": [
-        { "id": "q11a", "label": "(a)", "prompt": "Write down a vector equation of the line $AB$.", "marks": 3,
-          "inputs": [ { "id": "show", "kind": "text", "placeholder": "r = … + λ(…)" } ], "key": {}, "source": { "item": "11(a)" },
-          "criteria": "B1 point. B1 direction (2, 1, 2). B1 form.", "solution": "$\\mathbf r = (1, 2, 0) + t(2, 1, 2)$." },
-        { "id": "q11b", "label": "(b)", "prompt": "$P$ lies on $AB$ and $PQ$ is perpendicular to $AB$. Find the coordinates of $P$.", "marks": 6,
-          "inputs": [ { "id": "x", "kind": "number", "label": "x =" }, { "id": "y", "kind": "number", "label": "y =" }, { "id": "z", "kind": "number", "label": "z =" } ], "key": { "x": { "value": "5" }, "y": { "value": "4" }, "z": { "value": "4" } }, "source": { "item": "11(b)" },
-          "solution": "$\\overrightarrow{PQ} = (6 - 2t, 6 - t, -2t)$; $\\cdot(2, 1, 2) = 18 - 9t = 0$, $t = 2$: $P(5, 4, 4)$; the line $PQ$ is $\\mathbf r = (5, 4, 4) + \\mu(1, 2, -2)$." },
-        { "id": "q11c", "label": "(c)", "prompt": "Find the shortest distance from $Q$ to the line $AB$.", "marks": 1,
-          "inputs": [ { "id": "d", "kind": "number", "label": "distance =" } ], "key": { "d": { "value": "6" } }, "source": { "item": "11(c)" },
-          "solution": "$|(2, 4, -4)| = 6$." } ] },
-    { "id": "q12", "number": 12, "stem": "$L_1$ is $\\mathbf r = \\mathbf i + 2\\mathbf j + \\lambda(2\\mathbf i + \\mathbf j + 3\\mathbf k)$. The points $A(5, p, 6)$ and $B(q, 1, -3)$ lie on $L_1$.", "source": { "question": "12", "printed": 243, "pdf": 255 },
-      "parts": [
-        { "id": "q12a", "label": "(a)", "prompt": "Find $p$ and $q$.", "marks": 2,
-          "inputs": [ { "id": "p", "kind": "number", "label": "p =" }, { "id": "q", "kind": "number", "label": "q =" } ], "key": { "p": { "value": "4" }, "q": { "value": "-1" } }, "source": { "item": "12(a)" },
-          "solution": "$A$: $\\lambda = 2$, $p = 4$; $B$: $\\lambda = -1$, $q = -1$." },
-        { "id": "q12b", "label": "(b)", "prompt": "$L_2$ is $\\mathbf r = 5\\mathbf i + 5\\mathbf j + 6\\mathbf k + \\mu(2\\mathbf i + 2\\mathbf j + 3\\mathbf k)$. Show that $L_1$ and $L_2$ intersect and find the position vector of the point of intersection.", "marks": 5,
-          "inputs": [ { "id": "x", "kind": "number", "label": "i:" }, { "id": "y", "kind": "number", "label": "j:" }, { "id": "z", "kind": "number", "label": "k:" } ], "key": { "x": { "value": "3" }, "y": { "value": "3" }, "z": { "value": "3" } }, "source": { "item": "12(b)" },
-          "solution": "$\\lambda = 1$, $\\mu = -1$; all three components agree: $3\\mathbf i + 3\\mathbf j + 3\\mathbf k$." },
-        { "id": "q12c", "label": "(c)", "prompt": "Find the acute angle between $L_1$ and $L_2$.", "marks": 4,
-          "inputs": [ { "id": "t", "kind": "number", "label": "angle =" } ], "key": { "t": { "value": "13.5158", "dp": 1 } }, "source": { "item": "12(c)" },
-          "solution": "$\\cos\\theta = \\dfrac{15}{\\sqrt{14}\\sqrt{17}}$, $13.5^\\circ$." } ] }
-  ]
+  "reproduction": "book"
+ },
+ "notes": "Version 2: the review exercise as printed in the coursebook (used with the school's permission), keys from the book's Answers, each recomputed. The prism of question 3 is redrawn from its coordinates in an oblique projection.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "stem": "Relative to the origin $O$, the position vectors of points $A$, $B$ and $C$ are given by $\\overrightarrow{OA} = \\begin{pmatrix} 2 \\\\ 3 \\\\ 7 \\end{pmatrix}$, $\\overrightarrow{OB} = \\begin{pmatrix} 3m \\\\ 1 \\\\ 1 \\end{pmatrix}$ and $\\overrightarrow{OC} = \\begin{pmatrix} 4 \\\\ -m \\\\ -m(m + 1) \\end{pmatrix}$.",
+   "source": {
+    "question": "1",
+    "printed": 240,
+    "pdf": 252
+   },
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "It is given that $\\overrightarrow{AB} = \\overrightarrow{OC}$. Find the angle $OAB$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "angle OAB =",
+       "suffix": "°"
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "47.24660675818882",
+       "dp": 1
+      }
+     },
+     "source": {
+      "item": "1a"
+     },
+     "solution": "$3m - 2 = 4$: $m = 2$, $\\overrightarrow{AB} = (4, -2, -6)$; $\\cos OAB = \\tfrac{40}{2\\sqrt{14}\\sqrt{62}}$: $47.2°$."
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "Find the vector equation of the line $AC$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "r = … + λ(…)"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "1b"
+     },
+     "criteria": "B1 a point on the line ($A$ or $C(4, -2, -6)$). M1 direction $\\overrightarrow{AC} = 2\\mathbf i - 5\\mathbf j - 13\\mathbf k$ (or a multiple). A1 correct equation in the form $\\mathbf r = \\dots$.",
+     "solution": "e.g. $\\mathbf r = 2\\mathbf i + 3\\mathbf j + 7\\mathbf k + \\lambda(2\\mathbf i - 5\\mathbf j - 13\\mathbf k)$."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "stem": "With respect to the origin $O$, the position vectors of the points $A$ and $B$ are given by $\\overrightarrow{OA} = \\begin{pmatrix} -2 \\\\ 0 \\\\ 6 \\end{pmatrix}$ and $\\overrightarrow{OB} = \\begin{pmatrix} 1 \\\\ -1 \\\\ 4 \\end{pmatrix}$.",
+   "source": {
+    "question": "2",
+    "printed": 240,
+    "pdf": 252
+   },
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "Find whether or not the vectors $\\overrightarrow{OA}$ and $\\overrightarrow{OB}$ are perpendicular.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "",
+       "options": [
+        "Perpendicular: the scalar product is 0",
+        "Not perpendicular: the scalar product is 22",
+        "Not perpendicular: the scalar product is −22"
+       ]
+      }
+     ],
+     "key": {
+      "c": {
+       "value": 1
+      }
+     },
+     "source": {
+      "item": "2a"
+     },
+     "solution": "$(-2)(1) + 0(-1) + 6(4) = 22 \\ne 0$."
+    },
+    {
+     "id": "q2bi",
+     "label": "b i",
+     "prompt": "Write down the vector $\\overrightarrow{AB}$.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "vi",
+       "kind": "number",
+       "label": "AB = i:"
+      },
+      {
+       "id": "vj",
+       "kind": "number",
+       "label": "j:"
+      },
+      {
+       "id": "vk",
+       "kind": "number",
+       "label": "k:"
+      }
+     ],
+     "key": {
+      "vi": {
+       "value": "3"
+      },
+      "vj": {
+       "value": "-1"
+      },
+      "vk": {
+       "value": "-2"
+      }
+     },
+     "source": {
+      "item": "2bi"
+     },
+     "solution": "$\\overrightarrow{AB} = 3\\mathbf i - \\mathbf j - 2\\mathbf k$."
+    },
+    {
+     "id": "q2bii",
+     "label": "b ii",
+     "prompt": "Find a vector equation of the line $AB$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "r = … + λ(…)"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "2bii"
+     },
+     "criteria": "B1 a point on $AB$. B1 direction a multiple of $3\\mathbf i - \\mathbf j - 2\\mathbf k$, in the form $\\mathbf r = \\dots$.",
+     "solution": "e.g. $\\mathbf r = -2\\mathbf i + 6\\mathbf k + \\lambda(3\\mathbf i - \\mathbf j - 2\\mathbf k)$."
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "The vector equation of the line $L$ is given by $\\mathbf r = 7\\mathbf i - 12\\mathbf j + 7\\mathbf k + \\mu(-3\\mathbf i + 10\\mathbf j - 5\\mathbf k)$. Show that the lines $AB$ and $L$ intersect and find the position vector of the point of intersection.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "pi",
+       "kind": "number",
+       "label": "position vector: i:"
+      },
+      {
+       "id": "pj",
+       "kind": "number",
+       "label": "j:"
+      },
+      {
+       "id": "pk",
+       "kind": "number",
+       "label": "k:"
+      }
+     ],
+     "key": {
+      "pi": {
+       "value": "4"
+      },
+      "pj": {
+       "value": "-2"
+      },
+      "pk": {
+       "value": "2"
+      }
+     },
+     "source": {
+      "item": "2c"
+     },
+     "solution": "$\\lambda = 2$, $\\mu = 1$ satisfy all three equations: $4\\mathbf i - 2\\mathbf j + 2\\mathbf k$."
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "stem": "The diagram shows a prism, $ABCDEFGH$, with a parallelogram-shaped uniform cross-section. The point $E$ is such that $OE$ is the height of the parallelogram. The point $M$ is such that $\\overrightarrow{OM}$ is parallel to $\\overrightarrow{DC}$ and $N$ is the midpoint of $DE$. The side $OD$ has a length of 5 units. The unit vectors $\\mathbf i$, $\\mathbf j$ and $\\mathbf k$ are parallel to $\\overrightarrow{OA}$, $\\overrightarrow{OM}$ and $\\overrightarrow{OE}$, respectively. The position vectors of the points $A$, $E$, $C$ and $M$ are given by $\\overrightarrow{OA} = 9\\mathbf i$, $\\overrightarrow{OM} = 15\\mathbf j$ and $\\overrightarrow{OE} = 12\\mathbf k$.",
+   "source": {
+    "question": "3",
+    "printed": 240,
+    "pdf": 252
+   },
+   "figure": {
+    "xMin": -7,
+    "xMax": 25,
+    "yMin": -2,
+    "yMax": 16,
+    "axes": false,
+    "grid": false,
+    "width": 560,
+    "height": 330,
+    "alt": "A prism ABCDEFGH with a parallelogram cross-section ADEF; O on DA with OE vertical; M on BC with OM parallel to DC; N the midpoint of DE",
+    "segments": [
+     [
+      -5,
+      0,
+      9,
+      0
+     ],
+     [
+      9,
+      0,
+      14,
+      12
+     ],
+     [
+      14,
+      12,
+      0,
+      12
+     ],
+     [
+      0,
+      12,
+      -5,
+      0
+     ],
+     [
+      9,
+      0,
+      18.3,
+      2.4
+     ],
+     [
+      14,
+      12,
+      23.3,
+      14.4
+     ],
+     [
+      0,
+      12,
+      9.3,
+      14.4
+     ],
+     [
+      9.3,
+      14.4,
+      23.3,
+      14.4
+     ],
+     [
+      23.3,
+      14.4,
+      18.3,
+      2.4
+     ],
+     [
+      0,
+      0,
+      0,
+      12
+     ]
+    ],
+    "dashes": [
+     [
+      -5,
+      0,
+      4.3,
+      2.4
+     ],
+     [
+      4.3,
+      2.4,
+      18.3,
+      2.4
+     ],
+     [
+      4.3,
+      2.4,
+      9.3,
+      14.4
+     ],
+     [
+      0,
+      0,
+      9.3,
+      2.4
+     ]
+    ],
+    "points": [
+     {
+      "x": -2.5,
+      "y": 6,
+      "label": "N",
+      "dx": -14
+     }
+    ],
+    "labels": [
+     {
+      "x": 9.2,
+      "y": -1.3,
+      "text": "A"
+     },
+     {
+      "x": 18.7,
+      "y": 2,
+      "text": "B"
+     },
+     {
+      "x": 3.5,
+      "y": 2.9,
+      "text": "C"
+     },
+     {
+      "x": -6.2,
+      "y": -0.6,
+      "text": "D"
+     },
+     {
+      "x": -0.4,
+      "y": 12.5,
+      "text": "E"
+     },
+     {
+      "x": 14,
+      "y": 12.5,
+      "text": "F"
+     },
+     {
+      "x": 23.7,
+      "y": 14.6,
+      "text": "G"
+     },
+     {
+      "x": 8.9,
+      "y": 15,
+      "text": "H"
+     },
+     {
+      "x": 8.9,
+      "y": 2.9,
+      "text": "M"
+     },
+     {
+      "x": -0.4,
+      "y": -1.3,
+      "text": "O"
+     }
+    ]
+   },
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "Express the vectors $\\overrightarrow{AH}$ and $\\overrightarrow{NH}$ in terms of $\\mathbf i$, $\\mathbf j$ and $\\mathbf k$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "ahi",
+       "kind": "number",
+       "label": "AH = i:"
+      },
+      {
+       "id": "ahj",
+       "kind": "number",
+       "label": "j:"
+      },
+      {
+       "id": "ahk",
+       "kind": "number",
+       "label": "k:"
+      },
+      {
+       "id": "nhi",
+       "kind": "number",
+       "label": "NH = i:"
+      },
+      {
+       "id": "nhj",
+       "kind": "number",
+       "label": "j:"
+      },
+      {
+       "id": "nhk",
+       "kind": "number",
+       "label": "k:"
+      }
+     ],
+     "key": {
+      "ahi": {
+       "value": "-9"
+      },
+      "ahj": {
+       "value": "15"
+      },
+      "ahk": {
+       "value": "12"
+      },
+      "nhi": {
+       "value": "2.5"
+      },
+      "nhj": {
+       "value": "15"
+      },
+      "nhk": {
+       "value": "6"
+      }
+     },
+     "source": {
+      "item": "3a"
+     },
+     "solution": "$H = 15\\mathbf j + 12\\mathbf k$, $N = -2.5\\mathbf i + 6\\mathbf k$: $\\overrightarrow{AH} = -9\\mathbf i + 15\\mathbf j + 12\\mathbf k$, $\\overrightarrow{NH} = 2.5\\mathbf i + 15\\mathbf j + 6\\mathbf k$."
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "Use a vector method to find angle $AHN$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "angle AHN =",
+       "suffix": "°"
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "37.66959285875427",
+       "dp": 1
+      }
+     },
+     "source": {
+      "item": "3b"
+     },
+     "solution": "$\\cos AHN = \\tfrac{274.5}{15\\sqrt2 \\times \\frac{\\sqrt{1069}}{2}}$: $37.7°$."
+    },
+    {
+     "id": "q3c",
+     "label": "c",
+     "prompt": "Write down a vector equation of the line $AH$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "r = … + λ(…)"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "3c"
+     },
+     "criteria": "B1 a point ($A$ or $H$). B1 direction a multiple of $-9\\mathbf i + 15\\mathbf j + 12\\mathbf k$.",
+     "solution": "e.g. $\\mathbf r = 9\\mathbf i + \\lambda(-9\\mathbf i + 15\\mathbf j + 12\\mathbf k)$."
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "stem": "The position vectors of $A$, $B$ and $C$ relative to an origin $O$ are given by $\\overrightarrow{OA} = \\begin{pmatrix} 6 \\\\ 3 \\\\ 2 \\end{pmatrix}$, $\\overrightarrow{OB} = \\begin{pmatrix} 2 \\\\ n \\\\ -1 \\end{pmatrix}$ and $\\overrightarrow{OC} = \\begin{pmatrix} 8 \\\\ 9 \\\\ 0 \\end{pmatrix}$ where $n$ is a constant.",
+   "source": {
+    "question": "4",
+    "printed": 241,
+    "pdf": 253
+   },
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "Find the value of $n$ for which $|\\overrightarrow{AB}| = |\\overrightarrow{CB}|$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "n ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "7"
+      }
+     },
+     "source": {
+      "item": "4a"
+     },
+     "solution": "$16 + (n - 3)^2 + 9 = 36 + (n - 9)^2 + 1$: $12n = 84$, $n = 7$."
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "In this case, use a scalar product to find angle $ABC$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "angle ABC =",
+       "suffix": "°"
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "62.392331940902416",
+       "dp": 1
+      }
+     },
+     "source": {
+      "item": "4b"
+     },
+     "solution": "$\\overrightarrow{BA} = (4, -4, 3)$, $\\overrightarrow{BC} = (6, 2, 1)$: $\\cos ABC = \\tfrac{19}{41}$, $62.4°$."
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "stem": "",
+   "source": {
+    "question": "5",
+    "printed": 241,
+    "pdf": 253
+   },
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "Given the vectors $8\\mathbf i - 2\\mathbf j + 5\\mathbf k$ and $\\mathbf i + 2\\mathbf j + p\\mathbf k$ are perpendicular, find the value of the constant $p$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "p ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "-4/5"
+      }
+     },
+     "source": {
+      "item": "5a"
+     },
+     "solution": "$8 - 4 + 5p = 0$: $p = -\\tfrac45$."
+    },
+    {
+     "id": "q5bi",
+     "label": "b i",
+     "prompt": "The line $L_1$ passes through the point $(-3, 1, 5)$ and is parallel to the vector $7\\mathbf i - \\mathbf j - \\mathbf k$. Write down a vector equation of the line $L_1$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "r = … + λ(…)"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "5bi"
+     },
+     "criteria": "B1 position vector of $(-3, 1, 5)$. B1 direction $7\\mathbf i - \\mathbf j - \\mathbf k$.",
+     "solution": "$\\mathbf r = -3\\mathbf i + \\mathbf j + 5\\mathbf k + \\lambda(7\\mathbf i - \\mathbf j - \\mathbf k)$."
+    },
+    {
+     "id": "q5bii",
+     "label": "b ii",
+     "prompt": "The line $L_2$ has vector equation $\\mathbf r = \\mathbf i - 2\\mathbf j + 2\\mathbf k + \\mu(\\mathbf i + 8\\mathbf j - 3\\mathbf k)$. Show that $L_1$ and $L_2$ do not intersect.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "5bii"
+     },
+     "criteria": "M1 sets up three equations. M1 solves two of them. A1 values of $\\lambda$ and $\\mu$. A1 shows the third is not satisfied, so no intersection.",
+     "solution": "Solving two of $-3 + 7\\lambda = 1 + \\mu$, $1 - \\lambda = -2 + 8\\mu$, $5 - \\lambda = 2 - 3\\mu$ and checking the third gives a contradiction."
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "stem": "The origin $O$ and the points $A$, $B$ and $C$ are such that $OABC$ is a rectangle. With respect to $O$, the position vectors of the points $A$ and $B$ are $-4\\mathbf i + p\\mathbf j - 6\\mathbf k$ and $-10\\mathbf i - 2\\mathbf j - 10\\mathbf k$.",
+   "source": {
+    "question": "6",
+    "printed": 241,
+    "pdf": 253
+   },
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "Find the value of the positive constant $p$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "p ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "6"
+      }
+     },
+     "source": {
+      "item": "6a"
+     },
+     "solution": "$\\overrightarrow{OA} \\cdot \\overrightarrow{AB} = 0$: $24 - p(2 + p) + 24 = 0$, $p = 6$."
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "Find a vector equation of the line $AC$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "r = … + λ(…)"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "6b"
+     },
+     "criteria": "B1 $\\overrightarrow{OC}$. M1 direction $\\overrightarrow{AC}$. A1 correct equation.",
+     "solution": "$C = B - A = -6\\mathbf i - 8\\mathbf j - 4\\mathbf k$: $\\mathbf r = -4\\mathbf i + 6\\mathbf j - 6\\mathbf k + \\lambda(-2\\mathbf i - 14\\mathbf j + 2\\mathbf k)$."
+    },
+    {
+     "id": "q6c",
+     "label": "c",
+     "prompt": "Show that the line $AC$ and the line, $L$, with vector equation $\\mathbf r = 3\\mathbf i + 7\\mathbf j + \\mathbf k + \\mu(-4\\mathbf i - 4\\mathbf j - 3\\mathbf k)$ intersect and find the position vector of the point of intersection.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "pi",
+       "kind": "number",
+       "label": "position vector: i:"
+      },
+      {
+       "id": "pj",
+       "kind": "number",
+       "label": "j:"
+      },
+      {
+       "id": "pk",
+       "kind": "number",
+       "label": "k:"
+      }
+     ],
+     "key": {
+      "pi": {
+       "value": "-5"
+      },
+      "pj": {
+       "value": "-1"
+      },
+      "pk": {
+       "value": "-5"
+      }
+     },
+     "source": {
+      "item": "6c"
+     },
+     "solution": "$\\lambda = \\tfrac12$, $\\mu = 2$: $-5\\mathbf i - \\mathbf j - 5\\mathbf k$."
+    },
+    {
+     "id": "q6d",
+     "label": "d",
+     "prompt": "Find the acute angle between the lines $AC$ and $L$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "angle =",
+       "suffix": "°"
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "50.639893611435355",
+       "dp": 1
+      }
+     },
+     "source": {
+      "item": "6d"
+     },
+     "solution": "$\\cos\\theta = \\tfrac{29}{\\sqrt{51}\\sqrt{41}}$: $50.6°$."
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "stem": "Relative to the origin $O$, the points $A$, $B$, $C$ and $D$ have position vectors $\\overrightarrow{OA} = 4\\mathbf i + 2\\mathbf j - \\mathbf k$, $\\overrightarrow{OB} = 2\\mathbf i - 2\\mathbf j + 5\\mathbf k$, $\\overrightarrow{OC} = 2\\mathbf j + 7\\mathbf k$, $\\overrightarrow{OD} = -6\\mathbf i + 22\\mathbf j + 9\\mathbf k$.",
+   "source": {
+    "question": "7",
+    "printed": 241,
+    "pdf": 253
+   },
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "Use a scalar product to show that angle $ABC$ is a right angle.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "7a"
+     },
+     "criteria": "B1 $\\overrightarrow{BA}$ and $\\overrightarrow{BC}$. M1 scalar product. A1 $= 0$, so a right angle.",
+     "solution": "$\\overrightarrow{BA} \\cdot \\overrightarrow{BC} = (2)(-2) + (4)(4) + (-6)(2) = 0$."
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "Show that $\\overrightarrow{AD} = k\\overrightarrow{BC}$, where $k$ is a constant, and explain what this means.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      },
+      {
+       "id": "m",
+       "kind": "choice",
+       "label": "This means",
+       "options": [
+        "AD is parallel to BC (and 5 times as long)",
+        "AD is perpendicular to BC",
+        "A, B, C and D are on one line"
+       ]
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "5"
+      },
+      "m": {
+       "value": 0
+      }
+     },
+     "source": {
+      "item": "7b"
+     },
+     "solution": "$\\overrightarrow{AD} = (-10, 20, 10) = 5(-2, 4, 2)$: $AD$ is parallel to $BC$."
+    },
+    {
+     "id": "q7c",
+     "label": "c",
+     "prompt": "The point $E$ is the midpoint of the line $AD$. Find a vector equation of the line $EC$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "r = … + λ(…)"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "7c"
+     },
+     "criteria": "B1 $E(-1, 12, 4)$. M1 direction $\\overrightarrow{EC}$. A1 A1 correct equation.",
+     "solution": "$E = -\\mathbf i + 12\\mathbf j + 4\\mathbf k$: $\\mathbf r = -\\mathbf i + 12\\mathbf j + 4\\mathbf k + \\lambda(\\mathbf i - 10\\mathbf j + 3\\mathbf k)$."
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "stem": "With respect to the origin $O$, the points $A$, $B$, $C$, $D$ have position vectors given by $\\overrightarrow{OA} = -3\\mathbf i + \\mathbf j + 8\\mathbf k$, $\\overrightarrow{OB} = -10\\mathbf i + 2\\mathbf j + 15\\mathbf k$, $\\overrightarrow{OC} = 5\\mathbf i - 2\\mathbf j - 2\\mathbf k$, $\\overrightarrow{OD} = \\mathbf i + 6\\mathbf j + 10\\mathbf k$.",
+   "source": {
+    "question": "8",
+    "printed": 241,
+    "pdf": 253
+   },
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "Calculate the acute angle between the lines $AB$ and $CD$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "angle =",
+       "suffix": "°"
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "36.310191596109654",
+       "dp": 1
+      }
+     },
+     "source": {
+      "item": "8a"
+     },
+     "solution": "$\\cos\\theta = \\tfrac{120}{\\sqrt{99}\\sqrt{224}}$: $36.3°$."
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "Prove that the lines $AB$ and $CD$ intersect.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "px",
+       "kind": "number",
+       "label": "point of intersection: x ="
+      },
+      {
+       "id": "py",
+       "kind": "number",
+       "label": "y ="
+      },
+      {
+       "id": "pz",
+       "kind": "number",
+       "label": "z ="
+      },
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {
+      "px": {
+       "value": "4"
+      },
+      "py": {
+       "value": "0"
+      },
+      "pz": {
+       "value": "1"
+      }
+     },
+     "source": {
+      "item": "8b"
+     },
+     "criteria": "M1 sets up the line equations. M1 solves two equations. A1 parameters. A1 checks the third equation. A1 point $(4, 0, 1)$.",
+     "solution": "They meet at $(4, 0, 1)$."
+    },
+    {
+     "id": "q8c",
+     "label": "c",
+     "prompt": "The point $E$ has position vector $5\\mathbf i + 3\\mathbf j + 4\\mathbf k$. Show that the perpendicular distance from $E$ to the line $CD$ is equal to $\\sqrt5$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "8c"
+     },
+     "criteria": "M1 general point of $CD$. M1 $\\overrightarrow{EN} \\cdot$ direction $= 0$. A1 parameter. M1 $N(3, 2, 4)$. A1 distance $\\sqrt5$.",
+     "solution": "Foot of the perpendicular $N(3, 2, 4)$; $|\\overrightarrow{EN}| = |-2\\mathbf i - \\mathbf j| = \\sqrt5$."
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "stem": "$PQRS$ is a rhombus. The coordinates of the vertices $P$, $Q$ and $S$ are $(9, 2, 4)$, $(-0.5, 6, 6.5)$ and $(4.5, -4, -3.5)$, respectively.",
+   "source": {
+    "question": "9",
+    "printed": 242,
+    "pdf": 254
+   },
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "a",
+     "prompt": "Find the vectors $\\overrightarrow{PQ}$ and $\\overrightarrow{PS}$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "pqi",
+       "kind": "number",
+       "label": "PQ = i:"
+      },
+      {
+       "id": "pqj",
+       "kind": "number",
+       "label": "j:"
+      },
+      {
+       "id": "pqk",
+       "kind": "number",
+       "label": "k:"
+      },
+      {
+       "id": "psi",
+       "kind": "number",
+       "label": "PS = i:"
+      },
+      {
+       "id": "psj",
+       "kind": "number",
+       "label": "j:"
+      },
+      {
+       "id": "psk",
+       "kind": "number",
+       "label": "k:"
+      }
+     ],
+     "key": {
+      "pqi": {
+       "value": "-9.5"
+      },
+      "pqj": {
+       "value": "4"
+      },
+      "pqk": {
+       "value": "2.5"
+      },
+      "psi": {
+       "value": "-4.5"
+      },
+      "psj": {
+       "value": "-6"
+      },
+      "psk": {
+       "value": "-7.5"
+      }
+     },
+     "source": {
+      "item": "9a"
+     },
+     "solution": "$\\overrightarrow{PQ} = (-9.5, 4, 2.5)$, $\\overrightarrow{PS} = (-4.5, -6, -7.5)$."
+    },
+    {
+     "id": "q9b",
+     "label": "b",
+     "prompt": "Find the coordinates of $R$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "rx",
+       "kind": "number",
+       "label": "R: x ="
+      },
+      {
+       "id": "ry",
+       "kind": "number",
+       "label": "y ="
+      },
+      {
+       "id": "rz",
+       "kind": "number",
+       "label": "z ="
+      }
+     ],
+     "key": {
+      "rx": {
+       "value": "-5"
+      },
+      "ry": {
+       "value": "0"
+      },
+      "rz": {
+       "value": "-1"
+      }
+     },
+     "source": {
+      "item": "9b"
+     },
+     "solution": "$R = Q + \\overrightarrow{PS} = (-5, 0, -1)$."
+    },
+    {
+     "id": "q9c",
+     "label": "c",
+     "prompt": "Show that $PQRS$ is in fact a square and find the length of the side of the square.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "s",
+       "kind": "number",
+       "label": "side =",
+       "hint": "exact, e.g. 3√5, or 3 s.f."
+      }
+     ],
+     "key": {
+      "s": {
+       "value": "7.5sqrt(2)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "9c"
+     },
+     "solution": "$\\overrightarrow{PQ} \\cdot \\overrightarrow{PS} = 42.75 - 24 - 18.75 = 0$, so a square; side $\\sqrt{112.5} = 7.5\\sqrt2$."
+    },
+    {
+     "id": "q9d",
+     "label": "d",
+     "prompt": "The point $T$ is the centre of the square. Find the coordinates of $T$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "tx",
+       "kind": "number",
+       "label": "T: x ="
+      },
+      {
+       "id": "ty",
+       "kind": "number",
+       "label": "y ="
+      },
+      {
+       "id": "tz",
+       "kind": "number",
+       "label": "z ="
+      }
+     ],
+     "key": {
+      "tx": {
+       "value": "2"
+      },
+      "ty": {
+       "value": "1"
+      },
+      "tz": {
+       "value": "1.5"
+      }
+     },
+     "source": {
+      "item": "9d"
+     },
+     "solution": "Mid-point of $PR$: $(2, 1, 1.5)$."
+    },
+    {
+     "id": "q9ei",
+     "label": "e i",
+     "prompt": "The point $V$ has coordinates $(5, 17.5, -13.5)$. Find a vector equation of the line $VT$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "r = … + λ(…)"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "9ei"
+     },
+     "criteria": "B1 a point ($V$ or $T$). M1 direction $\\overrightarrow{VT}$. A1 correct equation.",
+     "solution": "e.g. $\\mathbf r = 5\\mathbf i + 17.5\\mathbf j - 13.5\\mathbf k + \\lambda(-3\\mathbf i - 16.5\\mathbf j + 15\\mathbf k)$."
+    },
+    {
+     "id": "q9eii",
+     "label": "e ii",
+     "prompt": "Verify that $T$ is the foot of the perpendicular from $V$ to $PR$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "9eii"
+     },
+     "criteria": "M1 scalar product of $\\overrightarrow{VT}$ with $\\overrightarrow{PR}$. A1 $= 0$ with $T$ on $PR$.",
+     "solution": "$\\overrightarrow{VT} \\cdot \\overrightarrow{PR} = (-3)(-14) + (-16.5)(-2) + 15(-5) = 0$, and $T$ lies on $PR$."
+    },
+    {
+     "id": "q9eiii",
+     "label": "e iii",
+     "prompt": "Describe the solid $VPQRS$.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "d",
+       "kind": "choice",
+       "label": "",
+       "options": [
+        "A right pyramid with a square base",
+        "A cube",
+        "A tetrahedron",
+        "A prism with a square cross-section"
+       ]
+      }
+     ],
+     "key": {
+      "d": {
+       "value": 0
+      }
+     },
+     "source": {
+      "item": "9eiii"
+     },
+     "solution": "A right, square-based pyramid."
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "stem": "The points $P$ and $Q$ have coordinates $(0, 19, -1)$ and $(-6, 26, -11)$, respectively. The line $L$ has vector equation $\\mathbf r = 3\\mathbf i + 9\\mathbf j + 2\\mathbf k + \\lambda(3\\mathbf i - 10\\mathbf j + 3\\mathbf k)$.",
+   "source": {
+    "question": "10",
+    "printed": 242,
+    "pdf": 254
+   },
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "Show that the point $P$ lies on the line $L$.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "10a"
+     },
+     "criteria": "B1 $\\lambda = -1$ gives $P$.",
+     "solution": "$\\lambda = -1$ gives $(0, 19, -1)$."
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "Find the magnitude of $\\overrightarrow{PQ}$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "|PQ| =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "sqrt(185)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "10b"
+     },
+     "solution": "$\\overrightarrow{PQ} = (-6, 7, -10)$: $\\sqrt{185}$."
+    },
+    {
+     "id": "q10c",
+     "label": "c",
+     "prompt": "Find the obtuse angle between $PQ$ and $L$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "obtuse angle =",
+       "suffix": "°"
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "143.00114202965347",
+       "dp": 1
+      }
+     },
+     "source": {
+      "item": "10c"
+     },
+     "solution": "$\\cos\\theta = \\tfrac{-118}{\\sqrt{185}\\sqrt{118}}$: $143.0°$."
+    },
+    {
+     "id": "q10d",
+     "label": "d",
+     "prompt": "Calculate the perpendicular distance from $Q$ to the line $L$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "d",
+       "kind": "number",
+       "label": "distance =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "d": {
+       "value": "sqrt(67)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "10d"
+     },
+     "solution": "Foot of the perpendicular $(-3, 29, -4)$: distance $\\sqrt{67}$."
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "stem": "The points $A$ and $B$ have coordinates $(7, 1, 6)$ and $(10, 5, 1)$, respectively.",
+   "source": {
+    "question": "11",
+    "printed": 242,
+    "pdf": 254
+   },
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "Write down a vector equation of the line $AB$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "r = … + λ(…)"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "11a"
+     },
+     "criteria": "B1 a point. B1 direction $3\\mathbf i + 4\\mathbf j - 5\\mathbf k$. B1 form $\\mathbf r = \\dots$.",
+     "solution": "$\\mathbf r = 7\\mathbf i + \\mathbf j + 6\\mathbf k + \\lambda(3\\mathbf i + 4\\mathbf j - 5\\mathbf k)$."
+    },
+    {
+     "id": "q11b",
+     "label": "b",
+     "prompt": "The point $P$ lies on the line $AB$. The point $Q$ has coordinates $(0, -5, 7)$. Given that $PQ$ is perpendicular to $AB$, find a vector equation of the line $PQ$.",
+     "marks": 6,
+     "inputs": [
+      {
+       "id": "px",
+       "kind": "number",
+       "label": "P: x ="
+      },
+      {
+       "id": "py",
+       "kind": "number",
+       "label": "y ="
+      },
+      {
+       "id": "pz",
+       "kind": "number",
+       "label": "z ="
+      },
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "r = … + μ(…)"
+      }
+     ],
+     "key": {
+      "px": {
+       "value": "4"
+      },
+      "py": {
+       "value": "-3"
+      },
+      "pz": {
+       "value": "11"
+      }
+     },
+     "source": {
+      "item": "11b"
+     },
+     "criteria": "M1 general point $P$. M1 $\\overrightarrow{QP} \\cdot (3, 4, -5) = 0$. A1 $\\lambda = -1$. A1 $P(4, -3, 11)$. M1 A1 line $PQ$.",
+     "solution": "$P(4, -3, 11)$; $\\mathbf r = -5\\mathbf j + 7\\mathbf k + \\mu(4\\mathbf i + 2\\mathbf j + 4\\mathbf k)$."
+    },
+    {
+     "id": "q11c",
+     "label": "c",
+     "prompt": "Find the shortest distance from $Q$ to the line $AB$.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "d",
+       "kind": "number",
+       "label": "distance ="
+      }
+     ],
+     "key": {
+      "d": {
+       "value": "6"
+      }
+     },
+     "source": {
+      "item": "11c"
+     },
+     "solution": "$|\\overrightarrow{PQ}| = \\sqrt{16 + 4 + 16} = 6$."
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "stem": "The line $L_1$ has vector equation $\\mathbf r = 3\\mathbf i + 2\\mathbf j + 5\\mathbf k + \\lambda(4\\mathbf i + 2\\mathbf j + 3\\mathbf k)$. The points $A(3, p, 5)$ and $B(q, 0, 2)$, where $p$ and $q$ are constants, lie on the line $L_1$.",
+   "source": {
+    "question": "12",
+    "printed": 242,
+    "pdf": 254
+   },
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "a",
+     "prompt": "Find the value of $p$ and the value of $q$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "p ="
+      },
+      {
+       "id": "q",
+       "kind": "number",
+       "label": "q ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "2"
+      },
+      "q": {
+       "value": "-1"
+      }
+     },
+     "source": {
+      "item": "12a"
+     },
+     "solution": "$\\lambda = 0$: $p = 2$; $5 + 3\\lambda = 2$: $\\lambda = -1$, $q = -1$."
+    },
+    {
+     "id": "q12b",
+     "label": "b",
+     "prompt": "The line $L_2$ has vector equation $\\mathbf r = 3\\mathbf j + \\mathbf k + \\mu(7\\mathbf i + \\mathbf j + 7\\mathbf k)$. Show that $L_1$ and $L_2$ intersect and find the position vector of the point of intersection.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "pi",
+       "kind": "number",
+       "label": "position vector: i:"
+      },
+      {
+       "id": "pj",
+       "kind": "number",
+       "label": "j:"
+      },
+      {
+       "id": "pk",
+       "kind": "number",
+       "label": "k:"
+      }
+     ],
+     "key": {
+      "pi": {
+       "value": "7"
+      },
+      "pj": {
+       "value": "4"
+      },
+      "pk": {
+       "value": "8"
+      }
+     },
+     "source": {
+      "item": "12b"
+     },
+     "solution": "$\\lambda = 1$, $\\mu = 1$: $7\\mathbf i + 4\\mathbf j + 8\\mathbf k$."
+    },
+    {
+     "id": "q12c",
+     "label": "c",
+     "prompt": "Find the acute angle between $L_1$ and $L_2$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "angle =",
+       "suffix": "°"
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "17.858408001850883",
+       "dp": 1
+      }
+     },
+     "source": {
+      "item": "12c"
+     },
+     "solution": "$\\cos\\theta = \\tfrac{51}{\\sqrt{29}\\sqrt{99}}$: $17.9°$."
+    }
+   ]
+  }
+ ]
 }
