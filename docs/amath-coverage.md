@@ -28,7 +28,7 @@ Pages: printed page in the coursebook, PDF page in brackets. Questions: "book" �
 | 5 | Integration | ready | book | pp. 131–132 (PDF 143–144) | pp. 326–327 (PDF 338–339) | 15 | 26 | 0 | 13 | 95 | keys complete, sources unique |
 | 6 | Numerical solutions of equations | ready | book | pp. 155–157 (PDF 167–169) | pp. 331–332 (PDF 343–344) | 14 | 39 | 3 | 20 | 103 | keys complete, sources unique |
 | 7 | Further algebra | ready | book | pp. 182–183 (PDF 194–195) | pp. 335–335 (PDF 347–347) | 16 | 19 | 0 | 0 | 87 | keys complete, sources unique |
-| 8 | Further calculus | ready | equivalent | pp. 203–205 (PDF 215–217) | pp. 337–337 (PDF 349–349) | 13 | 23 | 0 | 5 | 101 | keys complete, sources unique |
+| 8 | Further calculus | ready | book | pp. 203–204 (PDF 215–216) | pp. 337–337 (PDF 349–349) | 13 | 23 | 0 | 9 | 101 | keys complete, sources unique |
 | 9 | Vectors | ready | equivalent | pp. 240–243 (PDF 252–255) | pp. 341–342 (PDF 353–354) | 12 | 39 | 0 | 10 | 127 | keys complete, sources unique |
 | 10 | Differential equations | ready | equivalent | pp. 262–264 (PDF 274–276) | pp. 343–344 (PDF 355–356) | 17 | 30 | 0 | 2 | 138 | keys complete, sources unique |
 | 11 | Complex numbers | ready | equivalent | pp. 297–299 (PDF 309–311) | pp. 347–349 (PDF 359–361) | 16 | 43 | 3 | 5 | 132 | keys complete, sources unique |
