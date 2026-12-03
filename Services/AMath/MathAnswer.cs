@@ -256,7 +256,8 @@ public static class MathAnswer
         return true;
     }
 
-    private static readonly double[] Samples = { 0.37, 1.21, 2.53, -0.71, 3.17, 0.83, -1.9, 4.6, 0.11, 6.3 };
+    // Spread over both signs: some answers are only defined on a narrow range (e.g. ln(2 − e^(3x)) for x < 0.23).
+    private static readonly double[] Samples = { 0.37, 1.21, 2.53, -0.71, 3.17, 0.83, -1.9, 4.6, 0.11, 6.3, -0.43, -2.65 };
 
     /// <summary>
     /// Two expressions are the same function: equal wherever both are defined at the sample points (at least four points,

@@ -125,7 +125,7 @@
     for (const g of given) { const i = left.findIndex(k => sameNumber(g, k, rule)); if (i < 0) return false; left.splice(i, 1); }
     return true;
   }
-  const SAMPLES = [0.37, 1.21, 2.53, -0.71, 3.17, 0.83, -1.9, 4.6, 0.11, 6.3];
+  const SAMPLES = [0.37, 1.21, 2.53, -0.71, 3.17, 0.83, -1.9, 4.6, 0.11, 6.3, -0.43, -2.65];
   /** plusC: an indefinite integral — a trailing "+ c" is ignored and any constant difference from the key is accepted. */
   function sameExpression(given, key, plusC = false) {
     let text = stripLeft(given);
