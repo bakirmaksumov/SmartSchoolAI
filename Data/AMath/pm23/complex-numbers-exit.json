@@ -1,185 +1,1711 @@
 {
-  "chapter": "pm23-complex-numbers",
-  "version": 1,
-  "title": "Exit test · Complex numbers",
-  "intro": "Sixteen questions, one for each question of the chapter’s review exercise. Give complex numbers by their real and imaginary parts (or modulus and argument), exactly where you can — e.g. sqrt(3), -5pi/6. Arguments in radians, in −π < θ ≤ π. Sketches of loci and “show that” parts are marked by your teacher.",
-  "source": {
-    "book": "pm23", "bookTitle": "Pure Mathematics 2 & 3 Coursebook (Cambridge University Press, 2018)", "chapter": 11,
-    "exercise": "End-of-chapter review exercise 11", "printed": [ 297, 299 ], "pdf": [ 309, 311 ],
-    "answers": { "printed": [ 347, 349 ], "pdf": [ 359, 361 ] },
-    "reproduction": "equivalent"
+ "chapter": "pm23-complex-numbers",
+ "version": 2,
+ "title": "Exit test · Complex numbers",
+ "intro": "The End-of-chapter review exercise of the coursebook. Type complex numbers as x + iy (e.g. 3 − 2i, or −√3/2 + i/2); roots go one per box in any order; angles in radians, exact or 3 significant figures. Argand diagrams and proofs are marked by your teacher.",
+ "source": {
+  "book": "pm23",
+  "bookTitle": "Pure Mathematics 2 & 3 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 11,
+  "exercise": "End-of-chapter review exercise 11",
+  "printed": [
+   297,
+   299
+  ],
+  "pdf": [
+   309,
+   311
+  ],
+  "answers": {
+   "printed": [
+    347,
+    349
+   ],
+   "pdf": [
+    359,
+    361
+   ]
   },
-  "notes": "Original questions written for SmartSchoolAI, one per item of the source exercise, same skills with different numbers; every value in the keys was checked with complex arithmetic.",
-  "questions": [
-    { "id": "q1", "number": 1, "stem": "", "source": { "question": "1", "printed": 297, "pdf": 309 },
-      "parts": [
-        { "id": "q1a", "label": "(a)", "prompt": "Express $\\dfrac{4 + 7i}{2 - i}$ in the form $x + iy$.", "marks": 3,
-          "inputs": [ { "id": "x", "kind": "number", "label": "x =" }, { "id": "y", "kind": "number", "label": "y =" } ], "key": { "x": { "value": "0.2" }, "y": { "value": "3.6" } }, "source": { "item": "1(a)" },
-          "solution": "$\\dfrac{(4 + 7i)(2 + i)}{5} = \\dfrac{1 + 18i}{5}$." },
-        { "id": "q1b", "label": "(b)", "prompt": "Solve $w^2 - 4w + 13 = 0$. Give the common real part and the two imaginary parts.", "marks": 2,
-          "inputs": [ { "id": "x", "kind": "number", "label": "Re =" }, { "id": "y", "kind": "numbers", "label": "Im =" } ], "key": { "x": { "value": "2" }, "y": { "values": [ "3", "-3" ] } }, "source": { "item": "1(b)" },
-          "solution": "$w = 2 \\pm 3i$." },
-        { "id": "q1c", "label": "(c)", "prompt": "On an Argand diagram, shade the region $|z - 2 + 3i| \\le 2$.", "marks": 3,
-          "inputs": [ { "id": "sketch", "kind": "drawing", "label": "Your sketch", "drawing": { "xMin": -2, "xMax": 6, "yMin": -6, "yMax": 2, "xLabel": "Re", "yLabel": "Im", "base": false, "alt": "Empty Argand diagram", "tools": [ "circle", "shade", "point", "label" ] } } ],
-          "key": {}, "source": { "item": "1(c)" },
-          "criteria": "B1 centre (2, −3). B1 radius 2. B1 inside shaded.", "solution": "The disc of radius $2$ centred at $2 - 3i$." } ] },
-    { "id": "q2", "number": 2, "stem": "", "source": { "question": "2", "printed": 297, "pdf": 309 },
-      "parts": [
-        { "id": "q2a", "label": "(a)", "prompt": "$z = k + 3i$, where $k$ is real. Find, in terms of $k$, $zz^*$ and the real and imaginary parts of $\\dfrac{z}{z^*}$.", "marks": 5,
-          "inputs": [ { "id": "p", "kind": "expression", "label": "zz* =" }, { "id": "r", "kind": "expression", "label": "Re(z/z*) =" }, { "id": "i", "kind": "expression", "label": "Im(z/z*) =" } ],
-          "key": { "p": { "value": "k^2+9" }, "r": { "value": "(k^2-9)/(k^2+9)" }, "i": { "value": "6k/(k^2+9)" } }, "source": { "item": "2(a)" },
-          "solution": "$zz^* = k^2 + 9$; $\\dfrac{z}{z^*} = \\dfrac{(k + 3i)^2}{k^2 + 9} = \\dfrac{k^2 - 9 + 6ki}{k^2 + 9}$." },
-        { "id": "q2b", "label": "(b)", "prompt": "$u = 6\\left(\\cos\\tfrac\\pi3 + i\\sin\\tfrac\\pi3\\right)$ and $w = 3e^{5i\\pi/6}$. Find $uw$ and $\\dfrac uw$ in the form $re^{i\\theta}$, $-\\pi < \\theta \\le \\pi$.", "marks": 2,
-          "inputs": [ { "id": "r1", "kind": "number", "label": "uw: r =" }, { "id": "t1", "kind": "number", "label": "uw: θ =" }, { "id": "r2", "kind": "number", "label": "u/w: r =" }, { "id": "t2", "kind": "number", "label": "u/w: θ =" } ],
-          "key": { "r1": { "value": "18" }, "t1": { "value": "-5pi/6" }, "r2": { "value": "2" }, "t2": { "value": "-pi/2" } }, "source": { "item": "2(b)" },
-          "solution": "$uw = 18e^{7i\\pi/6} = 18e^{-5i\\pi/6}$; $\\dfrac uw = 2e^{-i\\pi/2}$." } ] },
-    { "id": "q3", "number": 3, "stem": "$w = 2 + 3i$.", "source": { "question": "3", "printed": 297, "pdf": 309 },
-      "parts": [
-        { "id": "q3a", "label": "(a)", "prompt": "$P$ and $Q$ represent $w$ and $w^*$ on an Argand diagram with origin $O$. Describe the triangle $OPQ$.", "marks": 3,
-          "inputs": [ { "id": "c", "kind": "choice", "label": "", "options": [ "Equilateral", "Isosceles (OP = OQ)", "Right-angled at O" ] } ], "key": { "c": { "value": 1 } }, "source": { "item": "3(a)" },
-          "solution": "$|w| = |w^*|$ and $PQ$ is vertical: isosceles. ($\\angle POQ = 2\\tan^{-1}1.5 \\ne 90^\\circ$.)" },
-        { "id": "q3b", "label": "(b)", "prompt": "Given $u = -1 - 2i$, write $uw$ in the form $r(\\cos\\theta + i\\sin\\theta)$, $-\\pi < \\theta \\le \\pi$, with $\\theta$ to 4 significant figures.", "marks": 5,
-          "inputs": [ { "id": "r", "kind": "number", "label": "r =" }, { "id": "t", "kind": "number", "label": "θ =" } ], "key": { "r": { "value": "sqrt(65)" }, "t": { "value": "-arctan(7/4)", "sf": 4 } }, "source": { "item": "3(b)" },
-          "solution": "$uw = -2 - 3i - 4i + 6 = 4 - 7i$: $r = \\sqrt{65}$, $\\theta = -\\tan^{-1}\\tfrac74 \\approx -1.052$." } ] },
-    { "id": "q4", "number": 4, "stem": "$z = 3 - 4i$.", "source": { "question": "4", "printed": 297, "pdf": 309 },
-      "parts": [
-        { "id": "q4a", "label": "(a)", "prompt": "Find the real $x$ and $y$ with $z^* = (2x + 1) + (4x + y)i$.", "marks": 3,
-          "inputs": [ { "id": "x", "kind": "number", "label": "x =" }, { "id": "y", "kind": "number", "label": "y =" } ], "key": { "x": { "value": "1" }, "y": { "value": "0" } }, "source": { "item": "4(a)" },
-          "solution": "$z^* = 3 + 4i$: $2x + 1 = 3$, $4x + y = 4$." },
-        { "id": "q4b", "label": "(b)", "prompt": "$A$, $B$, $C$ represent $z$, $z^*$ and $-z$. What type of triangle is $ABC$?", "marks": 3,
-          "inputs": [ { "id": "c", "kind": "choice", "label": "", "options": [ "Equilateral", "Right-angled at B", "Right-angled at A" ] } ], "key": { "c": { "value": 1 } }, "source": { "item": "4(b)" },
-          "solution": "$A(3, -4)$, $B(3, 4)$, $C(-3, 4)$: $AB$ vertical, $BC$ horizontal." },
-        { "id": "q4ci", "label": "(c)(i)", "prompt": "Express $\\dfrac{z^*}{-z}$ in the form $x + iy$.", "marks": 2,
-          "inputs": [ { "id": "x", "kind": "number", "label": "x =" }, { "id": "y", "kind": "number", "label": "y =" } ], "key": { "x": { "value": "7/25" }, "y": { "value": "-24/25" } }, "source": { "item": "4(c)(i)" },
-          "solution": "$\\dfrac{3 + 4i}{-3 + 4i} = \\dfrac{(3 + 4i)(-3 - 4i)}{25} = \\dfrac{7 - 24i}{25}$." },
-        { "id": "q4cii", "label": "(c)(ii)", "prompt": "Express it in the form $r(\\cos\\theta + i\\sin\\theta)$, with $\\theta$ to 4 significant figures.", "marks": 2,
-          "inputs": [ { "id": "r", "kind": "number", "label": "r =" }, { "id": "t", "kind": "number", "label": "θ =" } ], "key": { "r": { "value": "1" }, "t": { "value": "-arctan(24/7)", "sf": 4 } }, "source": { "item": "4(c)(ii)" },
-          "solution": "$r = 1$, $\\theta = -\\tan^{-1}\\tfrac{24}{7} \\approx -1.287$." } ] },
-    { "id": "q5", "number": 5, "stem": "$z^2 + 2\\sqrt3\\,z + 4 = 0$.", "source": { "question": "5", "printed": 297, "pdf": 309 },
-      "parts": [
-        { "id": "q5a", "label": "(a)", "prompt": "Find the roots: give the common real part and the two imaginary parts.", "marks": 3,
-          "inputs": [ { "id": "x", "kind": "number", "label": "Re =" }, { "id": "y", "kind": "numbers", "label": "Im =" } ], "key": { "x": { "value": "-sqrt(3)" }, "y": { "values": [ "1", "-1" ] } }, "source": { "item": "5(a)" },
-          "solution": "$z = \\dfrac{-2\\sqrt3 \\pm \\sqrt{12 - 16}}{2} = -\\sqrt3 \\pm i$." },
-        { "id": "q5b", "label": "(b)", "prompt": "How are the position vectors $\\overrightarrow{OA}$ and $\\overrightarrow{OB}$ of the roots related?", "marks": 2,
-          "inputs": [ { "id": "c", "kind": "choice", "label": "", "options": [ "Perpendicular", "Reflections of each other in the real axis", "Parallel" ] } ], "key": { "c": { "value": 1 } }, "source": { "item": "5(b)" },
-          "solution": "Conjugates: mirror images in the real axis." },
-        { "id": "q5c", "label": "(c)", "prompt": "Find the modulus of each root and their arguments.", "marks": 3,
-          "inputs": [ { "id": "r", "kind": "number", "label": "modulus =" }, { "id": "t", "kind": "numbers", "label": "arguments =" } ], "key": { "r": { "value": "2" }, "t": { "values": [ "5pi/6", "-5pi/6" ] } }, "source": { "item": "5(c)" },
-          "solution": "$|z| = 2$, $\\arg z = \\pm\\tfrac{5\\pi}{6}$." } ] },
-    { "id": "q6", "number": 6, "stem": "$z = 2\\sqrt3 - 2i$.", "source": { "question": "6", "printed": 297, "pdf": 309 },
-      "parts": [
-        { "id": "q6a", "label": "(a)", "prompt": "Find the exact modulus and argument of $z$.", "marks": 2,
-          "inputs": [ { "id": "r", "kind": "number", "label": "|z| =" }, { "id": "t", "kind": "number", "label": "arg z =" } ], "key": { "r": { "value": "4" }, "t": { "value": "-pi/6" } }, "source": { "item": "6(a)" },
-          "solution": "$|z| = \\sqrt{12 + 4} = 4$, $\\arg z = -\\tfrac\\pi6$." },
-        { "id": "q6b", "label": "(b)", "prompt": "$w = 2\\left(\\cos\\tfrac\\pi4 + i\\sin\\tfrac\\pi4\\right)$. Write $\\dfrac zw$ in the form $re^{i\\theta}$.", "marks": 3,
-          "inputs": [ { "id": "r", "kind": "number", "label": "r =" }, { "id": "t", "kind": "number", "label": "θ =" } ], "key": { "r": { "value": "2" }, "t": { "value": "-5pi/12" } }, "source": { "item": "6(b)" },
-          "solution": "$\\tfrac42 e^{i(-\\pi/6 - \\pi/4)} = 2e^{-5i\\pi/12}$." } ] },
-    { "id": "q7", "number": 7, "stem": "", "source": { "question": "7", "printed": 298, "pdf": 310 },
-      "parts": [
-        { "id": "q7a", "label": "(a)", "prompt": "Find the complex number $w$ satisfying $w^* - 1 - i = 2iw$.", "marks": 5,
-          "inputs": [ { "id": "x", "kind": "number", "label": "Re w =" }, { "id": "y", "kind": "number", "label": "Im w =" } ], "key": { "x": { "value": "-1" }, "y": { "value": "1" } }, "source": { "item": "7(a)" },
-          "solution": "$w = a + bi$: $a - 1 = -2b$ and $-b - 1 = 2a$, so $a = -1$, $b = 1$." },
-        { "id": "q7bi", "label": "(b)(i)", "prompt": "On one Argand diagram, sketch the loci $|z - 2 - 2i| = 2$ and $\\arg(z - 2 - 2i) = \\tfrac\\pi4$.", "marks": 4,
-          "inputs": [ { "id": "sketch", "kind": "drawing", "label": "Your sketch", "drawing": { "xMin": -1, "xMax": 6, "yMin": -1, "yMax": 6, "xLabel": "Re", "yLabel": "Im", "base": false, "alt": "Empty Argand diagram", "tools": [ "circle", "line", "segment", "point", "label" ] } } ],
-          "key": {}, "source": { "item": "7(b)(i)" },
-          "criteria": "B1 circle centre (2, 2). B1 radius 2. B1 half-line from (2, 2), excluding the point. B1 at 45° upwards to the right.",
-          "solution": "A circle of radius $2$ about $2 + 2i$, and a half-line from $2 + 2i$ at angle $\\tfrac\\pi4$." },
-        { "id": "q7bii", "label": "(b)(ii)", "prompt": "Hence find the complex number satisfying both loci.", "marks": 2,
-          "inputs": [ { "id": "x", "kind": "number", "label": "Re =" }, { "id": "y", "kind": "number", "label": "Im =" } ], "key": { "x": { "value": "2+sqrt(2)" }, "y": { "value": "2+sqrt(2)" } }, "source": { "item": "7(b)(ii)" },
-          "solution": "$2 + 2i + 2e^{i\\pi/4} = (2 + \\sqrt2) + (2 + \\sqrt2)i$." } ] },
-    { "id": "q8", "number": 8, "stem": "", "source": { "question": "8", "printed": 298, "pdf": 310 },
-      "parts": [
-        { "id": "q8a", "label": "(a)", "prompt": "$(x + iy)^2 = 5 - 12i$ with $x$, $y$ real. Find the solution with $x > 0$.", "marks": 5,
-          "inputs": [ { "id": "x", "kind": "number", "label": "x =" }, { "id": "y", "kind": "number", "label": "y =" } ], "key": { "x": { "value": "3" }, "y": { "value": "-2" } }, "source": { "item": "8(a)" },
-          "solution": "$x^2 - y^2 = 5$, $xy = -6$: $x = 3$, $y = -2$ (or $x = -3$, $y = 2$)." },
-        { "id": "q8bi", "label": "(b)(i)", "prompt": "Show that $z - 2$ is a factor of $2z^3 - 5z^2 + 4z - 4$.", "marks": 1,
-          "inputs": [ { "id": "show", "kind": "text", "placeholder": "Your working…" } ], "key": {}, "source": { "item": "8(b)(i)" },
-          "criteria": "B1 p(2) = 16 − 20 + 8 − 4 = 0.", "solution": "$p(2) = 0$." },
-        { "id": "q8bii", "label": "(b)(ii)", "prompt": "Solve $2z^3 - 5z^2 + 4z - 4 = 0$. Give the real root, then the real part and imaginary parts of the complex roots.", "marks": 4,
-          "inputs": [ { "id": "r", "kind": "number", "label": "real root =" }, { "id": "x", "kind": "number", "label": "Re =" }, { "id": "y", "kind": "numbers", "label": "Im =" } ],
-          "key": { "r": { "value": "2" }, "x": { "value": "1/4" }, "y": { "values": [ "sqrt(15)/4", "-sqrt(15)/4" ] } }, "source": { "item": "8(b)(ii)" },
-          "solution": "$(z - 2)(2z^2 - z + 2) = 0$: $z = 2$ or $z = \\dfrac{1 \\pm i\\sqrt{15}}{4}$." } ] },
-    { "id": "q9", "number": 9, "stem": "", "source": { "question": "9", "printed": 298, "pdf": 310 },
-      "parts": [
-        { "id": "q9a", "label": "(a)", "prompt": "$z_1 = 2 - i$ and $z_1z_2 = 7 + 4i$. Find $z_2$.", "marks": 2,
-          "inputs": [ { "id": "x", "kind": "number", "label": "Re =" }, { "id": "y", "kind": "number", "label": "Im =" } ], "key": { "x": { "value": "2" }, "y": { "value": "3" } }, "source": { "item": "9(a)" },
-          "solution": "$\\dfrac{(7 + 4i)(2 + i)}{5} = 2 + 3i$." },
-        { "id": "q9b", "label": "(b)", "prompt": "Solve $(2z - 1)^3 = -8$. Give the real root, then the real part and imaginary parts of the complex roots.", "marks": 3,
-          "inputs": [ { "id": "r", "kind": "number", "label": "real root =" }, { "id": "x", "kind": "number", "label": "Re =" }, { "id": "y", "kind": "numbers", "label": "Im =" } ],
-          "key": { "r": { "value": "-1/2" }, "x": { "value": "1" }, "y": { "values": [ "sqrt(3)/2", "-sqrt(3)/2" ] } }, "source": { "item": "9(b)" },
-          "solution": "$2z - 1 = -2$ or $1 \\pm i\\sqrt3$: $z = -\\tfrac12$ or $1 \\pm \\tfrac{\\sqrt3}{2}i$." } ] },
-    { "id": "q10", "number": 10, "stem": "", "source": { "question": "10", "printed": 298, "pdf": 310 },
-      "parts": [
-        { "id": "q10ai", "label": "(a)(i)", "prompt": "$w = \\tfrac12$ is a root of $f(w) = 2w^4 + 3w^3 + 3w - 2$. Show that $w + 2$ is a factor of $f(w)$.", "marks": 1,
-          "inputs": [ { "id": "show", "kind": "text", "placeholder": "Your working…" } ], "key": {}, "source": { "item": "10(a)(i)" },
-          "criteria": "B1 f(−2) = 32 − 24 − 6 − 2 = 0.", "solution": "$f(-2) = 0$." },
-        { "id": "q10aii", "label": "(a)(ii)", "prompt": "Solve $f(w) = 0$. Give the real roots, and $b$ where the other roots are $\\pm bi$.", "marks": 4,
-          "inputs": [ { "id": "r", "kind": "numbers", "label": "real roots =" }, { "id": "b", "kind": "number", "label": "b =" } ], "key": { "r": { "values": [ "1/2", "-2" ] }, "b": { "value": "1" } }, "source": { "item": "10(a)(ii)" },
-          "solution": "$f(w) = (2w - 1)(w + 2)(w^2 + 1)$: $\\tfrac12, -2, \\pm i$." },
-        { "id": "q10bi", "label": "(b)(i)", "prompt": "Sketch the locus $|z + 1 - \\sqrt3 i| = 1$.", "marks": 2,
-          "inputs": [ { "id": "sketch", "kind": "drawing", "label": "Your sketch", "drawing": { "xMin": -3, "xMax": 2, "yMin": -1, "yMax": 3.5, "xLabel": "Re", "yLabel": "Im", "base": false, "alt": "Empty Argand diagram", "tools": [ "circle", "point", "label", "segment" ] } } ],
-          "key": {}, "source": { "item": "10(b)(i)" },
-          "criteria": "B1 centre (−1, √3). B1 radius 1.", "solution": "Circle centre $-1 + \\sqrt3 i$, radius $1$." },
-        { "id": "q10bii", "label": "(b)(ii)–(iii)", "prompt": "Find the least and greatest values of $\\arg z$ on this locus.", "marks": 3,
-          "inputs": [ { "id": "l", "kind": "number", "label": "least =" }, { "id": "g", "kind": "number", "label": "greatest =" } ], "key": { "l": { "value": "pi/2" }, "g": { "value": "5pi/6" } }, "source": { "item": "10(b)(ii)–(iii)" },
-          "solution": "The centre is at distance $2$ with argument $\\tfrac{2\\pi}{3}$; tangents through $O$ differ by $\\sin^{-1}\\tfrac12 = \\tfrac\\pi6$." } ] },
-    { "id": "q11", "number": 11, "stem": "", "source": { "question": "11", "printed": 298, "pdf": 310 },
-      "parts": [
-        { "id": "q11ai", "label": "(a)(i)", "prompt": "$z_1 = -1 + 2i$ is a root of $z^2 + pz + q = 0$, where $p$ and $q$ are real. Find $p$ and $q$.", "marks": 3,
-          "inputs": [ { "id": "p", "kind": "number", "label": "p =" }, { "id": "q", "kind": "number", "label": "q =" } ], "key": { "p": { "value": "2" }, "q": { "value": "5" } }, "source": { "item": "11(a)(i)" },
-          "solution": "Roots $-1 \\pm 2i$: sum $-2 = -p$, product $5 = q$." },
-        { "id": "q11aii", "label": "(a)(ii)", "prompt": "Find $|z_1|$.", "marks": 1,
-          "inputs": [ { "id": "m", "kind": "number", "label": "|z₁| =" } ], "key": { "m": { "value": "sqrt(5)" } }, "source": { "item": "11(a)(ii)" }, "solution": "$\\sqrt5$." },
-        { "id": "q11bi", "label": "(b)(i)", "prompt": "Find the roots of $z^3 - 8 = 0$: the real root, and the real part and imaginary parts of the others.", "marks": 3,
-          "inputs": [ { "id": "r", "kind": "number", "label": "real root =" }, { "id": "x", "kind": "number", "label": "Re =" }, { "id": "y", "kind": "numbers", "label": "Im =" } ],
-          "key": { "r": { "value": "2" }, "x": { "value": "-1" }, "y": { "values": [ "sqrt(3)", "-sqrt(3)" ] } }, "source": { "item": "11(b)(i)" },
-          "solution": "$(z - 2)(z^2 + 2z + 4) = 0$: $2$, $-1 \\pm i\\sqrt3$." },
-        { "id": "q11bii", "label": "(b)(ii)", "prompt": "What type of triangle do the three roots form on an Argand diagram?", "marks": 2,
-          "inputs": [ { "id": "c", "kind": "choice", "label": "", "options": [ "Right-angled", "Equilateral", "Isosceles but not equilateral" ] } ], "key": { "c": { "value": 1 } }, "source": { "item": "11(b)(ii)" },
-          "solution": "All have modulus $2$ and are $\\tfrac{2\\pi}{3}$ apart: equilateral." } ] },
-    { "id": "q12", "number": 12, "stem": "$z = 3 + i$.", "source": { "question": "12", "printed": 298, "pdf": 310 },
-      "parts": [
-        { "id": "q12a", "label": "(a)", "prompt": "Express $\\dfrac{z}{z^*}$ in the form $x + iy$.", "marks": 3,
-          "inputs": [ { "id": "x", "kind": "number", "label": "x =" }, { "id": "y", "kind": "number", "label": "y =" } ], "key": { "x": { "value": "0.8" }, "y": { "value": "0.6" } }, "source": { "item": "12(a)" },
-          "solution": "$\\dfrac{(3 + i)^2}{10} = \\dfrac{8 + 6i}{10}$." },
-        { "id": "q12b", "label": "(b)", "prompt": "Find $\\left|\\dfrac{z}{z^*}\\right|$ and $\\arg\\dfrac{z}{z^*}$, the argument to 4 significant figures.", "marks": 2,
-          "inputs": [ { "id": "m", "kind": "number", "label": "modulus =" }, { "id": "t", "kind": "number", "label": "argument =" } ], "key": { "m": { "value": "1" }, "t": { "value": "arctan(0.75)", "sf": 4 } }, "source": { "item": "12(b)" },
-          "solution": "Modulus $1$; argument $2\\tan^{-1}\\tfrac13 = \\tan^{-1}\\tfrac34 \\approx 0.6435$." },
-        { "id": "q12c", "label": "(c)", "prompt": "Find the quadratic equation $z^2 + bz + c = 0$, with integer coefficients, whose roots are $z$ and $z^*$.", "marks": 2,
-          "inputs": [ { "id": "b", "kind": "number", "label": "b =" }, { "id": "c", "kind": "number", "label": "c =" } ], "key": { "b": { "value": "-6" }, "c": { "value": "10" } }, "source": { "item": "12(c)" },
-          "solution": "Sum $6$, product $10$: $z^2 - 6z + 10 = 0$." } ] },
-    { "id": "q13", "number": 13, "stem": "$z = \\dfrac{k + 2i}{1 + i}$, where $k$ is an integer.", "source": { "question": "13", "printed": 298, "pdf": 310 },
-      "parts": [
-        { "id": "q13a", "label": "(a)", "prompt": "The imaginary part of $z$ is $-1.5$. Find $k$.", "marks": 4,
-          "inputs": [ { "id": "k", "kind": "number", "label": "k =" } ], "key": { "k": { "value": "5" } }, "source": { "item": "13(a)" },
-          "solution": "$z = \\dfrac{(k + 2i)(1 - i)}{2} = \\dfrac{(k + 2) + (2 - k)i}{2}$; $\\tfrac{2 - k}{2} = -1.5$." },
-        { "id": "q13b", "label": "(b)", "prompt": "Find the argument of $z$, to 4 significant figures.", "marks": 3,
-          "inputs": [ { "id": "t", "kind": "number", "label": "arg z =" } ], "key": { "t": { "value": "-arctan(3/7)", "sf": 4 } }, "source": { "item": "13(b)" },
-          "solution": "$z = 3.5 - 1.5i$: $-\\tan^{-1}\\tfrac37 \\approx -0.4049$." } ] },
-    { "id": "q14", "number": 14, "stem": "", "source": { "question": "14", "printed": 299, "pdf": 311 },
-      "parts": [
-        { "id": "q14i", "label": "(i)", "prompt": "Without a calculator, solve $2w - iw^* = 3i$.", "marks": 4,
-          "inputs": [ { "id": "x", "kind": "number", "label": "Re w =" }, { "id": "y", "kind": "number", "label": "Im w =" } ], "key": { "x": { "value": "1" }, "y": { "value": "2" } }, "source": { "item": "14(i)" },
-          "solution": "$w = a + bi$: $(2a - b) + (2b - a)i = 3i$, so $b = 2a$, $3a = 3$." },
-        { "id": "q14ii", "label": "(ii)", "prompt": "The loci $\\arg(z - 2i) = \\tfrac\\pi6$ and $|z - 4| = |z - 4i|$ meet at $P$. Write $P$ as $re^{i\\theta}$: give the exact $\\theta$ and $r$ to 3 significant figures.", "marks": 5,
-          "inputs": [ { "id": "r", "kind": "number", "label": "r ≈" }, { "id": "t", "kind": "number", "label": "θ =" } ], "key": { "r": { "value": "sqrt(2)(sqrt(3)+1)sqrt(3)", "sf": 3 }, "t": { "value": "pi/4" } }, "source": { "item": "14(ii)" },
-          "solution": "The second locus is $y = x$. On the half-line $z = 2i + t e^{i\\pi/6}$: $\\tfrac{\\sqrt3}{2}t = 2 + \\tfrac t2$, $t = 2(\\sqrt3 + 1)$, so $P = (\\sqrt3 + 3)(1 + i)$: $\\theta = \\tfrac\\pi4$, $r \\approx 6.69$." } ] },
-    { "id": "q15", "number": 15, "stem": "Do not use a calculator in this question.", "source": { "question": "15", "printed": 299, "pdf": 311 },
-      "parts": [
-        { "id": "q15i", "label": "(i)", "prompt": "$u + 2v = 3i$ and $iu + v = 2$. Find $u$ and $v$.", "marks": 5,
-          "inputs": [ { "id": "ux", "kind": "number", "label": "Re u =" }, { "id": "uy", "kind": "number", "label": "Im u =" }, { "id": "vx", "kind": "number", "label": "Re v =" }, { "id": "vy", "kind": "number", "label": "Im v =" } ],
-          "key": { "ux": { "value": "-2" }, "uy": { "value": "-1" }, "vx": { "value": "1" }, "vy": { "value": "2" } }, "source": { "item": "15(i)" },
-          "solution": "$v = 2 - iu$: $u(1 - 2i) = -4 + 3i$, $u = -2 - i$, $v = 1 + 2i$." },
-        { "id": "q15ii", "label": "(ii)", "prompt": "$z$ lies on $|z + i| = 1$ and $w$ on $\\arg(w - 3) = \\tfrac{3\\pi}{4}$. Find the least value of $|z - w|$.", "marks": 5,
-          "inputs": [ { "id": "d", "kind": "number", "label": "least =" } ], "key": { "d": { "value": "2sqrt(2)-1" } }, "source": { "item": "15(ii)" },
-          "solution": "The half-line lies on $x + y = 3$; the distance from the centre $(0, -1)$ is $\\tfrac{4}{\\sqrt2} = 2\\sqrt2$, with the foot $(2, 1)$ on the half-line. Least $|z - w| = 2\\sqrt2 - 1$." } ] },
-    { "id": "q16", "number": 16, "stem": "Do not use a calculator. $w = \\dfrac{z + 2i}{iz + 3}$.", "source": { "question": "16", "printed": 299, "pdf": 311 },
-      "parts": [
-        { "id": "q16i", "label": "(i)", "prompt": "Given $z = 2$, find $w$ in the form $x + iy$.", "marks": 4,
-          "inputs": [ { "id": "x", "kind": "number", "label": "x =" }, { "id": "y", "kind": "number", "label": "y =" } ], "key": { "x": { "value": "10/13" }, "y": { "value": "2/13" } }, "source": { "item": "16(i)" },
-          "solution": "$\\dfrac{2 + 2i}{3 + 2i} = \\dfrac{(2 + 2i)(3 - 2i)}{13} = \\dfrac{10 + 2i}{13}$." },
-        { "id": "q16ii", "label": "(ii)", "prompt": "Given instead that $w = z$ and the real part of $z$ is negative, find $z$.", "marks": 4,
-          "inputs": [ { "id": "x", "kind": "number", "label": "Re z =" }, { "id": "y", "kind": "number", "label": "Im z =" } ], "key": { "x": { "value": "-1" }, "y": { "value": "1" } }, "source": { "item": "16(ii)" },
-          "solution": "$z(iz + 3) = z + 2i \\Rightarrow z^2 - 2iz - 2 = 0$, $z = i \\pm 1$; negative real part: $-1 + i$." } ] }
-  ]
+  "reproduction": "book"
+ },
+ "notes": "Version 2: the review exercise as printed in the coursebook (used with the school's permission), keys from the book's Answers, each recomputed. Complex answers are compared as expressions in i.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "stem": "",
+   "source": {
+    "question": "1",
+    "printed": 297,
+    "pdf": 309
+   },
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "Express $\\dfrac{5 - 2i}{1 + 3i}$ in the form $x + iy$ where $x$ and $y$ are real numbers.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "z",
+       "kind": "expression",
+       "label": "=",
+       "hint": "x + iy, e.g. 3 − 2i"
+      }
+     ],
+     "key": {
+      "z": {
+       "value": "-0.1-1.7i"
+      }
+     },
+     "source": {
+      "item": "1a"
+     },
+     "solution": "$\\tfrac{(5 - 2i)(1 - 3i)}{10} = \\tfrac{-1 - 17i}{10}$."
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "Solve $w^2 - 2w + 26 = 0$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "w1",
+       "kind": "expression",
+       "label": "roots:",
+       "hint": "one root per box, in any order"
+      },
+      {
+       "id": "w2",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "w1": {
+       "values": [
+        "1-5i",
+        "1+5i"
+       ]
+      },
+      "w2": {
+       "values": [
+        "1-5i",
+        "1+5i"
+       ]
+      }
+     },
+     "source": {
+      "item": "1b"
+     },
+     "solution": "$w = 1 \\pm \\sqrt{-25} = 1 \\pm 5i$."
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "On a sketch of an Argand diagram, shade the region whose points represent complex numbers satisfying the inequality $|z + 1 - 5i| \\le 2$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "sketch",
+       "kind": "drawing",
+       "label": "Your Argand diagram",
+       "drawing": {
+        "xMin": -5,
+        "xMax": 3,
+        "yMin": -1,
+        "yMax": 8,
+        "xLabel": "Re(z)",
+        "yLabel": "Im(z)",
+        "alt": "An Argand diagram for your sketch",
+        "base": false,
+        "tools": [
+         "circle",
+         "shade",
+         "point",
+         "label"
+        ]
+       }
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "1c"
+     },
+     "criteria": "B1 circle centred at $(-1, 5)$. B1 radius 2. B1 the inside shaded.",
+     "solution": "The disc with centre $-1 + 5i$ and radius 2, shaded including its boundary."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "stem": "",
+   "source": {
+    "question": "2",
+    "printed": 297,
+    "pdf": 309
+   },
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "The complex number $z$ is defined as $z = k - 6i$, where $k$ is a real value. Find and simplify expressions, in terms of $k$, for $zz^*$ and $\\dfrac{z}{z^*}$, giving your answers in the form $x + iy$ where $x$ and $y$ are real.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "zz",
+       "kind": "expression",
+       "label": "zz* ="
+      },
+      {
+       "id": "x",
+       "kind": "expression",
+       "label": "z/z*: x ="
+      },
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "zz": {
+       "value": "k^2+36"
+      },
+      "x": {
+       "value": "(k^2-36)/(k^2+36)"
+      },
+      "y": {
+       "value": "-12k/(k^2+36)"
+      }
+     },
+     "source": {
+      "item": "2a"
+     },
+     "solution": "$zz^* = k^2 + 36$; $\\tfrac{z}{z^*} = \\tfrac{(k - 6i)^2}{k^2 + 36} = \\tfrac{k^2 - 36}{k^2 + 36} - \\tfrac{12k}{k^2 + 36}i$."
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "The complex numbers $u$ and $w$ are defined as $u = 4\\left(\\cos\\dfrac{5\\pi}{12} + i\\sin\\dfrac{5\\pi}{12}\\right)$ and $w = 2e^{i\\pi}$. Find and simplify expressions for $uw$ and $\\dfrac uw$, giving your answers in the form $re^{i\\theta}$, where $r > 0$ and $-\\pi < \\theta \\le \\pi$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "r1",
+       "kind": "number",
+       "label": "uw: r ="
+      },
+      {
+       "id": "t1",
+       "kind": "number",
+       "label": "θ =",
+       "hint": "radians, exact or 3 s.f."
+      },
+      {
+       "id": "r2",
+       "kind": "number",
+       "label": "u/w: r ="
+      },
+      {
+       "id": "t2",
+       "kind": "number",
+       "label": "θ =",
+       "hint": "radians, exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "r1": {
+       "value": "8"
+      },
+      "t1": {
+       "value": "-7pi/12",
+       "sf": 3
+      },
+      "r2": {
+       "value": "2"
+      },
+      "t2": {
+       "value": "-7pi/12",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "2b"
+     },
+     "solution": "$uw = 8e^{i(17\\pi/12)} = 8e^{-7\\pi i/12}$; $\\tfrac uw = 2e^{i(5\\pi/12 - \\pi)} = 2e^{-7\\pi i/12}$."
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "stem": "The complex number $w = 1 + 2i$.",
+   "source": {
+    "question": "3",
+    "printed": 297,
+    "pdf": 309
+   },
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "Represent $w$ and $w^*$ by points $P$ and $Q$ on an Argand diagram with origin $O$ and describe the polygon $OPQ$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "sketch",
+       "kind": "drawing",
+       "label": "Your Argand diagram",
+       "drawing": {
+        "xMin": -3,
+        "xMax": 3,
+        "yMin": -3,
+        "yMax": 3,
+        "xLabel": "Re(z)",
+        "yLabel": "Im(z)",
+        "alt": "An Argand diagram for your sketch",
+        "base": false,
+        "tools": [
+         "point",
+         "segment",
+         "label"
+        ]
+       }
+      },
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "OPQ is",
+       "options": [
+        "an isosceles triangle",
+        "an equilateral triangle",
+        "a right-angled triangle",
+        "a square"
+       ]
+      }
+     ],
+     "key": {
+      "c": {
+       "value": 0
+      }
+     },
+     "source": {
+      "item": "3a"
+     },
+     "criteria": "B1 $P(1, 2)$ and $Q(1, -2)$ plotted. B1 isosceles triangle.",
+     "solution": "$P(1, 2)$, $Q(1, -2)$: $OP = OQ$, an isosceles triangle."
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "Given also that $u = -3 - i$, write the complex number $\\dfrac uw$ in the form $r(\\cos\\theta + i\\sin\\theta)$, where $r > 0$ and $-\\pi < \\theta \\le \\pi$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "r =",
+       "hint": "exact or 3 s.f."
+      },
+      {
+       "id": "t",
+       "kind": "number",
+       "label": "θ =",
+       "hint": "radians, exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "sqrt(2)",
+       "sf": 3
+      },
+      "t": {
+       "value": "3pi/4",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "3b"
+     },
+     "solution": "$\\tfrac{(-3 - i)(1 - 2i)}{5} = -1 + i = \\sqrt2\\left(\\cos\\tfrac{3\\pi}{4} + i\\sin\\tfrac{3\\pi}{4}\\right)$."
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "stem": "$z = 2 - 5i$",
+   "source": {
+    "question": "4",
+    "printed": 297,
+    "pdf": 309
+   },
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "Find the real values $x$ and $y$ such that $z^* = (2x + 1) + (4x + y)i$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "1/2"
+      },
+      "y": {
+       "value": "3"
+      }
+     },
+     "source": {
+      "item": "4a"
+     },
+     "solution": "$2x + 1 = 2$, $4x + y = 5$: $x = \\tfrac12$, $y = 3$."
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "On an Argand diagram, show the points $A$, $B$ and $C$ representing the complex numbers $z$, $z^*$ and $-z$. What type of triangle is $ABC$?",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "sketch",
+       "kind": "drawing",
+       "label": "Your Argand diagram",
+       "drawing": {
+        "xMin": -4,
+        "xMax": 4,
+        "yMin": -6,
+        "yMax": 6,
+        "xLabel": "Re(z)",
+        "yLabel": "Im(z)",
+        "alt": "An Argand diagram for your sketch",
+        "base": false,
+        "tools": [
+         "point",
+         "segment",
+         "label"
+        ]
+       }
+      },
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "ABC is",
+       "options": [
+        "right-angled",
+        "equilateral",
+        "isosceles but not right-angled",
+        "not a triangle"
+       ]
+      }
+     ],
+     "key": {
+      "c": {
+       "value": 0
+      }
+     },
+     "source": {
+      "item": "4b"
+     },
+     "criteria": "B1 the three points plotted. B1 right-angled triangle.",
+     "solution": "$A(2, -5)$, $B(2, 5)$, $C(-2, 5)$: right-angled at $B$."
+    },
+    {
+     "id": "q4ci",
+     "label": "c i",
+     "prompt": "Without using a calculator, express $\\dfrac{z^*}{-z}$ in the form $x + iy$ where $x$ and $y$ are real",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "w",
+       "kind": "expression",
+       "label": "=",
+       "hint": "x + iy, e.g. 3 − 2i"
+      }
+     ],
+     "key": {
+      "w": {
+       "value": "21/29-20i/29"
+      }
+     },
+     "source": {
+      "item": "4ci"
+     },
+     "solution": "$\\tfrac{2 + 5i}{-2 + 5i} = \\tfrac{(2 + 5i)(-2 - 5i)}{29} = \\tfrac{21 - 20i}{29}$."
+    },
+    {
+     "id": "q4cii",
+     "label": "c ii",
+     "prompt": "in the form $r(\\cos\\theta + i\\sin\\theta)$, where $r > 0$ and $-\\pi < \\theta \\le \\pi$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "r ="
+      },
+      {
+       "id": "t",
+       "kind": "number",
+       "label": "θ =",
+       "hint": "radians, exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "1"
+      },
+      "t": {
+       "value": "-0.7610127542247297",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "4cii"
+     },
+     "solution": "$r = 1$, $\\theta = -0.761$."
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "stem": "$z^2 + (4\\sqrt3)z + 13 = 0$",
+   "source": {
+    "question": "5",
+    "printed": 297,
+    "pdf": 309
+   },
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "Find the roots of this equation, giving your answers in the form $x + iy$ where $x$ and $y$ are real.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "z1",
+       "kind": "expression",
+       "label": "roots:",
+       "hint": "one root per box, in any order"
+      },
+      {
+       "id": "z2",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "z1": {
+       "values": [
+        "-2sqrt(3)+i",
+        "-2sqrt(3)-i"
+       ]
+      },
+      "z2": {
+       "values": [
+        "-2sqrt(3)+i",
+        "-2sqrt(3)-i"
+       ]
+      }
+     },
+     "source": {
+      "item": "5a"
+     },
+     "solution": "$z = -2\\sqrt3 \\pm \\sqrt{12 - 13} = -2\\sqrt3 \\pm i$."
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "On an Argand diagram with origin $O$, show the position vectors $\\overrightarrow{OA}$ and $\\overrightarrow{OB}$ representing the roots of the equation. Describe the geometrical relationship between $\\overrightarrow{OA}$ and $\\overrightarrow{OB}$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "sketch",
+       "kind": "drawing",
+       "label": "Your Argand diagram",
+       "drawing": {
+        "xMin": -5,
+        "xMax": 2,
+        "yMin": -2,
+        "yMax": 2,
+        "xLabel": "Re(z)",
+        "yLabel": "Im(z)",
+        "alt": "An Argand diagram for your sketch",
+        "base": false,
+        "tools": [
+         "segment",
+         "point",
+         "label"
+        ]
+       }
+      },
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "OB is",
+       "options": [
+        "the reflection of OA in the real axis",
+        "perpendicular to OA",
+        "the reflection of OA in the imaginary axis",
+        "parallel to OA"
+       ]
+      }
+     ],
+     "key": {
+      "c": {
+       "value": 0
+      }
+     },
+     "source": {
+      "item": "5b"
+     },
+     "criteria": "B1 both vectors drawn from $O$. B1 reflection in the real axis.",
+     "solution": "Each is the reflection of the other in the real axis."
+    },
+    {
+     "id": "q5c",
+     "label": "c",
+     "prompt": "Find the modulus and argument of each root.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "modulus =",
+       "hint": "exact or 3 s.f."
+      },
+      {
+       "id": "t1",
+       "kind": "number",
+       "label": "arg (−2√3 + i) =",
+       "hint": "radians, exact or 3 s.f."
+      },
+      {
+       "id": "t2",
+       "kind": "number",
+       "label": "arg (−2√3 − i) =",
+       "hint": "radians, exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "sqrt(13)",
+       "sf": 3
+      },
+      "t1": {
+       "value": "2.8605577520869794",
+       "sf": 3
+      },
+      "t2": {
+       "value": "-2.8605577520869794",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "5c"
+     },
+     "solution": "$|z| = \\sqrt{13}$; arguments $\\pm2.86$."
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "stem": "$z = 4\\sqrt3 - 4i$",
+   "source": {
+    "question": "6",
+    "printed": 297,
+    "pdf": 309
+   },
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "Find the exact values of the modulus and argument of $z$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "modulus ="
+      },
+      {
+       "id": "t",
+       "kind": "number",
+       "label": "argument =",
+       "hint": "radians, exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "8"
+      },
+      "t": {
+       "value": "-pi/6",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "6a"
+     },
+     "solution": "$|z| = 8$, $\\arg z = -\\tfrac\\pi6$."
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "Given that $w = 2\\sqrt2\\left(\\cos\\dfrac{\\pi}{12} + i\\sin\\dfrac{\\pi}{12}\\right)$, write $\\dfrac zw$ in the form $re^{i\\theta}$, where $r > 0$ and $-\\pi < \\theta \\le \\pi$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "r =",
+       "hint": "exact or 3 s.f."
+      },
+      {
+       "id": "t",
+       "kind": "number",
+       "label": "θ =",
+       "hint": "radians, exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "2sqrt(2)",
+       "sf": 3
+      },
+      "t": {
+       "value": "-pi/4",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "6b"
+     },
+     "solution": "$\\tfrac{8}{2\\sqrt2}e^{i(-\\pi/6 - \\pi/12)} = 2\\sqrt2e^{-i\\pi/4}$."
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "stem": "",
+   "source": {
+    "question": "7",
+    "printed": 298,
+    "pdf": 310
+   },
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "Find the complex number $w$ satisfying the equation $w^* - 2 - 2i = 3iw$. Give your answer in the form $x + iy$ where $x$ and $y$ are real.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "w",
+       "kind": "expression",
+       "label": "w =",
+       "hint": "x + iy, e.g. 3 − 2i"
+      }
+     ],
+     "key": {
+      "w": {
+       "value": "-1+i"
+      }
+     },
+     "source": {
+      "item": "7a"
+     },
+     "solution": "$x - 2 = -3y$ and $-y - 2 = 3x$: $w = -1 + i$."
+    },
+    {
+     "id": "q7bi",
+     "label": "b i",
+     "prompt": "On a single Argand diagram, sketch the loci $|z - 3 - 3i| = 2$ and $\\arg(z - 3 - 3i) = \\dfrac\\pi3$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "sketch",
+       "kind": "drawing",
+       "label": "Your Argand diagram",
+       "drawing": {
+        "xMin": 0,
+        "xMax": 8,
+        "yMin": 0,
+        "yMax": 8,
+        "xLabel": "Re(z)",
+        "yLabel": "Im(z)",
+        "alt": "An Argand diagram for your sketch",
+        "base": false,
+        "tools": [
+         "circle",
+         "segment",
+         "line",
+         "point",
+         "label"
+        ]
+       }
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "7bi"
+     },
+     "criteria": "B1 circle centred $(3, 3)$. B1 radius 2. B1 half-line starting at $(3, 3)$ (not through it). B1 at angle $\\tfrac\\pi3$ to the horizontal.",
+     "solution": "A circle centre $(3, 3)$, radius 2, and a half-line from $(3, 3)$ at $\\tfrac\\pi3$ to the positive real direction."
+    },
+    {
+     "id": "q7bii",
+     "label": "b ii",
+     "prompt": "Hence determine the value of $z$ that satisfies both loci, giving your answer in the form $x + iy$, where $x$ and $y$ are real.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "z",
+       "kind": "expression",
+       "label": "z =",
+       "hint": "x + iy, e.g. 3 − 2i"
+      }
+     ],
+     "key": {
+      "z": {
+       "value": "4+(3+sqrt(3))i"
+      }
+     },
+     "source": {
+      "item": "7bii"
+     },
+     "solution": "$z = 3 + 3i + 2e^{i\\pi/3} = 4 + (3 + \\sqrt3)i$."
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "stem": "",
+   "source": {
+    "question": "8",
+    "printed": 298,
+    "pdf": 310
+   },
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "$(x + iy)^2 = 7 - (6\\sqrt2)i$. Given that $x$ and $y$ are real numbers, find the values of $x$ and the values of $y$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "s1",
+       "kind": "expression",
+       "label": "x + iy =",
+       "hint": "one root per box, in any order"
+      },
+      {
+       "id": "s2",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "s1": {
+       "values": [
+        "3-sqrt(2)i",
+        "-3+sqrt(2)i"
+       ]
+      },
+      "s2": {
+       "values": [
+        "3-sqrt(2)i",
+        "-3+sqrt(2)i"
+       ]
+      }
+     },
+     "source": {
+      "item": "8a"
+     },
+     "solution": "$x^2 - y^2 = 7$, $xy = -3\\sqrt2$: $x = 3, y = -\\sqrt2$ or $x = -3, y = \\sqrt2$."
+    },
+    {
+     "id": "q8bi",
+     "label": "b i",
+     "prompt": "Show that $z - 3$ is a factor of $2z^3 - 4z^2 - 5z - 3$.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "8bi"
+     },
+     "criteria": "B1 substitutes $z = 3$ to get 0.",
+     "solution": "$2(27) - 4(9) - 15 - 3 = 0$."
+    },
+    {
+     "id": "q8bii",
+     "label": "b ii",
+     "prompt": "Solve $2z^3 - 4z^2 - 5z - 3 = 0$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "z1",
+       "kind": "expression",
+       "label": "roots:",
+       "hint": "one root per box, in any order"
+      },
+      {
+       "id": "z2",
+       "kind": "expression",
+       "label": ""
+      },
+      {
+       "id": "z3",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "z1": {
+       "values": [
+        "3",
+        "-1/2+i/2",
+        "-1/2-i/2"
+       ]
+      },
+      "z2": {
+       "values": [
+        "3",
+        "-1/2+i/2",
+        "-1/2-i/2"
+       ]
+      },
+      "z3": {
+       "values": [
+        "3",
+        "-1/2+i/2",
+        "-1/2-i/2"
+       ]
+      }
+     },
+     "source": {
+      "item": "8bii"
+     },
+     "solution": "$(z - 3)(2z^2 + 2z + 1) = 0$: $z = 3$, $-\\tfrac12 \\pm \\tfrac12i$."
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "stem": "",
+   "source": {
+    "question": "9",
+    "printed": 298,
+    "pdf": 310
+   },
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "a",
+     "prompt": "Given that $z_1 = 5 - 3i$ and $z_1z_2 = 21 + i$, find $z_2$, giving your answer in the form $x + iy$, where $x$ and $y$ are real.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "z",
+       "kind": "expression",
+       "label": "z₂ =",
+       "hint": "x + iy, e.g. 3 − 2i"
+      }
+     ],
+     "key": {
+      "z": {
+       "value": "3+2i"
+      }
+     },
+     "source": {
+      "item": "9a"
+     },
+     "solution": "$\\tfrac{(21 + i)(5 + 3i)}{34} = 3 + 2i$."
+    },
+    {
+     "id": "q9b",
+     "label": "b",
+     "prompt": "Solve $(3z + 1)^3 = -27$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "z1",
+       "kind": "expression",
+       "label": "roots:",
+       "hint": "one root per box, in any order"
+      },
+      {
+       "id": "z2",
+       "kind": "expression",
+       "label": ""
+      },
+      {
+       "id": "z3",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "z1": {
+       "values": [
+        "-4/3",
+        "1/6-sqrt(3)i/2",
+        "1/6+sqrt(3)i/2"
+       ]
+      },
+      "z2": {
+       "values": [
+        "-4/3",
+        "1/6-sqrt(3)i/2",
+        "1/6+sqrt(3)i/2"
+       ]
+      },
+      "z3": {
+       "values": [
+        "-4/3",
+        "1/6-sqrt(3)i/2",
+        "1/6+sqrt(3)i/2"
+       ]
+      }
+     },
+     "source": {
+      "item": "9b"
+     },
+     "solution": "$3z + 1 = -3$ or $\\tfrac32 \\pm \\tfrac{3\\sqrt3}{2}i$: $z = -\\tfrac43$, $\\tfrac16 \\pm \\tfrac{\\sqrt3}{2}i$."
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "stem": "",
+   "source": {
+    "question": "10",
+    "printed": 298,
+    "pdf": 310
+   },
+   "parts": [
+    {
+     "id": "q10ai",
+     "label": "a i",
+     "prompt": "It is given that $w = 1$ is a root of the equation $\\mathrm f(w) = 2w^4 + 5w^3 - 2w^2 + w - 6 = 0$. Show that $w + 3$ is a factor of $2w^4 + 5w^3 - 2w^2 + w - 6$.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "10ai"
+     },
+     "criteria": "B1 $\\mathrm f(-3) = 0$.",
+     "solution": "$\\mathrm f(-3) = 162 - 135 - 18 - 3 - 6 = 0$."
+    },
+    {
+     "id": "q10aii",
+     "label": "a ii",
+     "prompt": "Solve the equation.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "w1",
+       "kind": "expression",
+       "label": "roots:",
+       "hint": "one root per box, in any order"
+      },
+      {
+       "id": "w2",
+       "kind": "expression",
+       "label": ""
+      },
+      {
+       "id": "w3",
+       "kind": "expression",
+       "label": ""
+      },
+      {
+       "id": "w4",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "w1": {
+       "values": [
+        "1",
+        "-3",
+        "-1/4+sqrt(15)i/4",
+        "-1/4-sqrt(15)i/4"
+       ]
+      },
+      "w2": {
+       "values": [
+        "1",
+        "-3",
+        "-1/4+sqrt(15)i/4",
+        "-1/4-sqrt(15)i/4"
+       ]
+      },
+      "w3": {
+       "values": [
+        "1",
+        "-3",
+        "-1/4+sqrt(15)i/4",
+        "-1/4-sqrt(15)i/4"
+       ]
+      },
+      "w4": {
+       "values": [
+        "1",
+        "-3",
+        "-1/4+sqrt(15)i/4",
+        "-1/4-sqrt(15)i/4"
+       ]
+      }
+     },
+     "source": {
+      "item": "10aii"
+     },
+     "solution": "$(w - 1)(w + 3)(2w^2 + w + 2) = 0$: $1, -3, -\\tfrac14 \\pm \\tfrac{\\sqrt{15}}{4}i$."
+    },
+    {
+     "id": "q10bi",
+     "label": "b i",
+     "prompt": "On an Argand diagram, sketch the locus $|z + 1 - i\\sqrt3| = 1$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "sketch",
+       "kind": "drawing",
+       "label": "Your Argand diagram",
+       "drawing": {
+        "xMin": -3,
+        "xMax": 2,
+        "yMin": -1,
+        "yMax": 3,
+        "xLabel": "Re(z)",
+        "yLabel": "Im(z)",
+        "alt": "An Argand diagram for your sketch",
+        "base": false,
+        "tools": [
+         "circle",
+         "point",
+         "label"
+        ]
+       }
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "10bi"
+     },
+     "criteria": "B1 centre $(-1, \\sqrt3)$. B1 radius 1 (touching the imaginary axis).",
+     "solution": "Circle centre $(-1, \\sqrt3)$, radius 1."
+    },
+    {
+     "id": "q10bii",
+     "label": "b ii",
+     "prompt": "Write down the minimum value of $\\arg z$.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "t",
+       "kind": "number",
+       "label": "minimum arg z =",
+       "hint": "radians, exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "t": {
+       "value": "pi/2",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "10bii"
+     },
+     "solution": "The circle touches the imaginary axis: $\\tfrac\\pi2$."
+    },
+    {
+     "id": "q10biii",
+     "label": "b iii",
+     "prompt": "Find the maximum value of $\\arg z$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "t",
+       "kind": "number",
+       "label": "maximum arg z =",
+       "hint": "radians, exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "t": {
+       "value": "5pi/6",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "10biii"
+     },
+     "solution": "Centre at argument $\\tfrac{2\\pi}{3}$, distance 2; tangent adds $\\sin^{-1}\\tfrac12 = \\tfrac\\pi6$: $\\tfrac{5\\pi}{6}$."
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "stem": "",
+   "source": {
+    "question": "11",
+    "printed": 298,
+    "pdf": 310
+   },
+   "parts": [
+    {
+     "id": "q11ai",
+     "label": "a i",
+     "prompt": "Given that $z_1 = -\\dfrac32 + \\dfrac{\\sqrt7}{2}i$ is a root of the equation $z^2 + pz + q = 0$, where $p$ and $q$ are real constants, find the value of $p$ and the value of $q$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "p ="
+      },
+      {
+       "id": "q",
+       "kind": "number",
+       "label": "q ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "3"
+      },
+      "q": {
+       "value": "4"
+      }
+     },
+     "source": {
+      "item": "11ai"
+     },
+     "solution": "The other root is $z_1^*$: sum $-3$, product $\\tfrac94 + \\tfrac74 = 4$: $z^2 + 3z + 4 = 0$."
+    },
+    {
+     "id": "q11aii",
+     "label": "a ii",
+     "prompt": "Find $|z_1|$.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "|z₁| ="
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "2"
+      }
+     },
+     "source": {
+      "item": "11aii"
+     },
+     "solution": "$\\sqrt{4} = 2$."
+    },
+    {
+     "id": "q11bi",
+     "label": "b i",
+     "prompt": "Find the roots of the equation $z^3 + 1 = 0$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "z1",
+       "kind": "expression",
+       "label": "roots:",
+       "hint": "one root per box, in any order"
+      },
+      {
+       "id": "z2",
+       "kind": "expression",
+       "label": ""
+      },
+      {
+       "id": "z3",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "z1": {
+       "values": [
+        "-1",
+        "1/2+sqrt(3)i/2",
+        "1/2-sqrt(3)i/2"
+       ]
+      },
+      "z2": {
+       "values": [
+        "-1",
+        "1/2+sqrt(3)i/2",
+        "1/2-sqrt(3)i/2"
+       ]
+      },
+      "z3": {
+       "values": [
+        "-1",
+        "1/2+sqrt(3)i/2",
+        "1/2-sqrt(3)i/2"
+       ]
+      }
+     },
+     "source": {
+      "item": "11bi"
+     },
+     "solution": "$(z + 1)(z^2 - z + 1) = 0$: $-1$, $\\tfrac{1 \\pm i\\sqrt3}{2}$."
+    },
+    {
+     "id": "q11bii",
+     "label": "b ii",
+     "prompt": "On an Argand diagram, show the points $A$, $B$ and $C$ representing the roots of the equation. What type of triangle is $ABC$?",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "sketch",
+       "kind": "drawing",
+       "label": "Your Argand diagram",
+       "drawing": {
+        "xMin": -2,
+        "xMax": 2,
+        "yMin": -1.5,
+        "yMax": 1.5,
+        "xLabel": "Re(z)",
+        "yLabel": "Im(z)",
+        "alt": "An Argand diagram for your sketch",
+        "base": false,
+        "tools": [
+         "point",
+         "segment",
+         "label"
+        ],
+        "xStep": 0.5,
+        "yStep": 0.5
+       }
+      },
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "ABC is",
+       "options": [
+        "equilateral",
+        "right-angled",
+        "isosceles but not equilateral",
+        "scalene"
+       ]
+      }
+     ],
+     "key": {
+      "c": {
+       "value": 0
+      }
+     },
+     "source": {
+      "item": "11bii"
+     },
+     "criteria": "B1 three points on the unit circle at $-1$ and $\\tfrac12 \\pm \\tfrac{\\sqrt3}{2}i$. B1 equilateral.",
+     "solution": "The three cube roots of $-1$ on the unit circle: an equilateral triangle."
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "stem": "$z = \\sqrt5 - i$",
+   "source": {
+    "question": "12",
+    "printed": 298,
+    "pdf": 310
+   },
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "a",
+     "prompt": "Show that $\\dfrac{z}{z^*} = \\dfrac23 - \\dfrac{\\sqrt5}{3}i$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "12a"
+     },
+     "criteria": "M1 multiplies by $\\tfrac{z}{z}$. M1 expands $(\\sqrt5 - i)^2 = 4 - 2\\sqrt5i$. A1 the result.",
+     "solution": "$\\tfrac{(\\sqrt5 - i)^2}{6} = \\tfrac{4 - 2\\sqrt5i}{6}$."
+    },
+    {
+     "id": "q12b",
+     "label": "b",
+     "prompt": "Find the value of $\\left|\\dfrac{z}{z^*}\\right|$ and $\\arg\\left(\\dfrac{z}{z^*}\\right)$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "modulus ="
+      },
+      {
+       "id": "t",
+       "kind": "number",
+       "label": "argument =",
+       "hint": "radians, exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "1"
+      },
+      "t": {
+       "value": "-0.8410686705679302",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "12b"
+     },
+     "solution": "$|z/z^*| = 1$; $\\arg = 2\\arg z = -0.841$."
+    },
+    {
+     "id": "q12c",
+     "label": "c",
+     "prompt": "Find and simplify a quadratic equation with integer coefficients that has roots $\\dfrac{z}{z^*}$ and its conjugate.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "e",
+       "kind": "expression",
+       "label": "equation: … = 0",
+       "hint": "type the left-hand side, e.g. 2z^2 + z − 5"
+      }
+     ],
+     "key": {
+      "e": {
+       "value": "3z^2-4z+3"
+      }
+     },
+     "source": {
+      "item": "12c"
+     },
+     "solution": "Sum $\\tfrac43$, product 1: $3z^2 - 4z + 3 = 0$."
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "stem": "The complex number $z$ is defined by $z = \\dfrac{k - 4i}{2k - i}$ where $k$ is an integer.",
+   "source": {
+    "question": "13",
+    "printed": 298,
+    "pdf": 310
+   },
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "a",
+     "prompt": "The imaginary part of $z$ is $\\operatorname{Im} z = \\dfrac75$. Find the value of $k$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "-1"
+      }
+     },
+     "source": {
+      "item": "13a"
+     },
+     "solution": "$\\operatorname{Im} z = -\\tfrac{7k}{4k^2 + 1} = \\tfrac75$: $4k^2 + 5k + 1 = 0$, $k = -1$ (integer)."
+    },
+    {
+     "id": "q13b",
+     "label": "b",
+     "prompt": "Find the argument of $z$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "t",
+       "kind": "number",
+       "label": "arg z =",
+       "hint": "radians, exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "t": {
+       "value": "0.8621700546672264",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "13b"
+     },
+     "solution": "$z = \\tfrac{6 + 7i}{5}$: $\\arg z = \\tan^{-1}\\tfrac76 = 0.862$."
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "stem": "",
+   "source": {
+    "question": "14",
+    "printed": 299,
+    "pdf": 311
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q7 June 2013",
+   "parts": [
+    {
+     "id": "q14i",
+     "label": "i",
+     "prompt": "Without using a calculator, solve the equation $3w + 2iw^* = 17 + 8i$, where $w^*$ denotes the complex conjugate of $w$. Give your answer in the form $a + bi$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "w",
+       "kind": "expression",
+       "label": "w =",
+       "hint": "x + iy, e.g. 3 − 2i"
+      }
+     ],
+     "key": {
+      "w": {
+       "value": "7-2i"
+      }
+     },
+     "source": {
+      "item": "14i"
+     },
+     "solution": "$3a + 2b = 17$, $2a + 3b = 8$: $w = 7 - 2i$."
+    },
+    {
+     "id": "q14ii",
+     "label": "ii",
+     "prompt": "In an Argand diagram, the loci $\\arg(z - 2i) = \\tfrac16\\pi$ and $|z - 3| = |z - 3i|$ intersect at the point $P$. Express the complex number represented by $P$ in the form $re^{i\\theta}$, giving the exact value of $\\theta$ and the value of $r$ correct to 3 significant figures.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "r ="
+      },
+      {
+       "id": "t",
+       "kind": "number",
+       "label": "θ =",
+       "hint": "radians, exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "6.692130429902465",
+       "sf": 3
+      },
+      "t": {
+       "value": "pi/4",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "14ii"
+     },
+     "solution": "$y = x$ meets $y = 2 + \\tfrac{x}{\\sqrt3}$ at $x = 4.73$: $P = 6.69e^{\\frac14\\pi i}$."
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "stem": "Throughout this question the use of a calculator is not permitted.",
+   "source": {
+    "question": "15",
+    "printed": 299,
+    "pdf": 311
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q8 November 2013",
+   "parts": [
+    {
+     "id": "q15i",
+     "label": "i",
+     "prompt": "The complex numbers $u$ and $v$ satisfy the equations $u + 2v = 2i$ and $iu + v = 3$. Solve the equations for $u$ and $v$, giving both answers in the form $x + iy$, where $x$ and $y$ are real.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "u",
+       "kind": "expression",
+       "label": "u =",
+       "hint": "x + iy, e.g. 3 − 2i"
+      },
+      {
+       "id": "v",
+       "kind": "expression",
+       "label": "v =",
+       "hint": "x + iy, e.g. 3 − 2i"
+      }
+     ],
+     "key": {
+      "u": {
+       "value": "-2-2i"
+      },
+      "v": {
+       "value": "1+2i"
+      }
+     },
+     "source": {
+      "item": "15i"
+     },
+     "solution": "$v = 3 - iu$: $u(1 - 2i) = -6 + 2i$, $u = -2 - 2i$, $v = 1 + 2i$."
+    },
+    {
+     "id": "q15ii",
+     "label": "ii",
+     "prompt": "On an Argand diagram, sketch the locus representing complex numbers $z$ satisfying $|z + i| = 1$ and the locus representing complex numbers $w$ satisfying $\\arg(w - 2) = \\tfrac34\\pi$. Find the least value of $|z - w|$ for points on these loci.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "sketch",
+       "kind": "drawing",
+       "label": "Your Argand diagram",
+       "drawing": {
+        "xMin": -3,
+        "xMax": 4,
+        "yMin": -3,
+        "yMax": 3,
+        "xLabel": "Re(z)",
+        "yLabel": "Im(z)",
+        "alt": "An Argand diagram for your sketch",
+        "base": false,
+        "tools": [
+         "circle",
+         "segment",
+         "line",
+         "point",
+         "label"
+        ]
+       }
+      },
+      {
+       "id": "l",
+       "kind": "number",
+       "label": "least |z − w| =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "l": {
+       "value": "3sqrt(2)/2-1",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "15ii"
+     },
+     "criteria": "B1 circle centre $(0, -1)$, radius 1. B1 half-line from $(2, 0)$ at $\\tfrac{3\\pi}{4}$. M1 A1 perpendicular distance from the centre $\\tfrac{3\\sqrt2}{2}$. A1 subtract the radius.",
+     "solution": "Circle centre $-i$, radius 1; half-line from 2 at $\\tfrac{3\\pi}{4}$. Least distance $= 3\\sin\\tfrac\\pi4 - 1 = \\tfrac{3\\sqrt2}{2} - 1$."
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "stem": "Throughout this question the use of a calculator is not permitted. The complex numbers $w$ and $z$ satisfy the relation $w = \\dfrac{z + i}{iz + 2}$.",
+   "source": {
+    "question": "16",
+    "printed": 299,
+    "pdf": 311
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q5 November 2014",
+   "parts": [
+    {
+     "id": "q16i",
+     "label": "i",
+     "prompt": "Given that $z = 1 + i$, find $w$, giving your answer in the form $x + iy$, where $x$ and $y$ are real.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "w",
+       "kind": "expression",
+       "label": "w =",
+       "hint": "x + iy, e.g. 3 − 2i"
+      }
+     ],
+     "key": {
+      "w": {
+       "value": "3/2+i/2"
+      }
+     },
+     "source": {
+      "item": "16i"
+     },
+     "solution": "$w = \\tfrac{1 + 2i}{1 + i} = \\tfrac32 + \\tfrac12i$."
+    },
+    {
+     "id": "q16ii",
+     "label": "ii",
+     "prompt": "Given instead that $w = z$ and the real part of $z$ is negative, find $z$, giving your answer in the form $x + iy$, where $x$ and $y$ are real.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "z",
+       "kind": "expression",
+       "label": "z =",
+       "hint": "x + iy, e.g. 3 − 2i"
+      }
+     ],
+     "key": {
+      "z": {
+       "value": "-sqrt(3)/2+i/2"
+      }
+     },
+     "source": {
+      "item": "16ii"
+     },
+     "solution": "$iz^2 + z - i = 0 \\Rightarrow z^2 - iz - 1 = 0$: $z = \\tfrac{i \\pm \\sqrt3}{2}$; real part negative: $-\\tfrac{\\sqrt3}{2} + \\tfrac12i$."
+    }
+   ]
+  }
+ ]
 }
