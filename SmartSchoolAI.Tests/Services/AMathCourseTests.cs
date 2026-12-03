@@ -141,6 +141,18 @@ public class AMathCourseTests : IDisposable
     public void GreekLetters_TypedOrSpelled(string given, string key, bool same) => Assert.Equal(same, MathAnswer.SameExpression(given, key));
 
     [Theory]
+    [InlineData("(x - 4)(2x + 3)(3x + 1)", true)]
+    [InlineData("(3x+1)(2x+3)(x-4)", true)]
+    [InlineData("6x^3 - 13x^2 - 41x - 12", false)]                                                 // equal, but not factorised
+    [InlineData("(x - 4)(6x^2 + 11x + 3)", false)]                                                 // not completely
+    [InlineData("(x - 4)(2x + 3)(3x - 1)", false)]                                                 // wrong factor
+    public void FactoriseCompletely_NeedsTheFactors(string given, bool right)
+    {
+        var key = JsonNode.Parse("""{ "value": "(3x+1)(2x+3)(x-4)", "factors": 3 }""")!;
+        Assert.Equal(right, ExitTest.Correct(new ExitInput("f", "expression", 0), JsonValue.Create(given), key));
+    }
+
+    [Theory]
     [InlineData("x^4 - x^2 + c", true)]
     [InlineData("x^4 - x^2 + C", true)]
     [InlineData("x^4 - x^2", true)]

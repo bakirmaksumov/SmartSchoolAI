@@ -1,194 +1,1458 @@
 {
-  "chapter": "pm23-algebra",
-  "version": 1,
-  "title": "Exit test · Algebra",
-  "intro": "Twenty-four questions, one for each question of the chapter’s review exercise. Give exact answers; list several roots separated by commas. Where a question asks you to factorise completely, give the roots of the polynomial. “Show that” parts are marked by your teacher.",
-  "source": {
-    "book": "pm23", "bookTitle": "Pure Mathematics 2 & 3 Coursebook (Cambridge University Press, 2018)", "chapter": 1,
-    "exercise": "End-of-chapter review exercise 1", "printed": [ 22, 24 ], "pdf": [ 34, 36 ],
-    "answers": { "printed": [ 312, 313 ], "pdf": [ 324, 325 ] },
-    "reproduction": "equivalent"
+ "chapter": "pm23-algebra",
+ "version": 2,
+ "title": "Exit test · Algebra",
+ "intro": "The End-of-chapter review exercise of the coursebook. Typed answers are marked when you hand in; “show that” answers are marked by your teacher. Exact answers or 3 significant figures; when asked to factorise, type the product of factors.",
+ "source": {
+  "book": "pm23",
+  "bookTitle": "Pure Mathematics 2 & 3 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 1,
+  "exercise": "End-of-chapter review exercise 1",
+  "printed": [
+   22,
+   24
+  ],
+  "pdf": [
+   34,
+   36
+  ],
+  "answers": {
+   "printed": [
+    312,
+    313
+   ],
+   "pdf": [
+    324,
+    325
+   ]
   },
-  "notes": "Original questions written for SmartSchoolAI, one per item of the source exercise, same skills with different polynomials and numbers; answers worked out independently.",
-  "questions": [
-    { "id": "q1", "number": 1, "stem": "", "source": { "question": "1", "printed": 22, "pdf": 34 },
-      "parts": [ { "id": "q1", "label": "", "prompt": "Solve the equation $|3x - 2| = |x + 4|$.", "marks": 3,
-        "inputs": [ { "id": "x", "kind": "numbers", "label": "x =" } ], "key": { "x": { "values": [ "3", "-1/2" ] } }, "source": { "item": "1" },
-        "solution": "$3x - 2 = x + 4 \\Rightarrow x = 3$; $3x - 2 = -(x + 4) \\Rightarrow x = -\\tfrac12$." } ] },
-    { "id": "q2", "number": 2, "stem": "", "source": { "question": "2", "printed": 22, "pdf": 34 },
-      "parts": [ { "id": "q2", "label": "", "prompt": "Solve the inequality $|4x - 1| > 9$, giving the answer as $x < a$ or $x > b$.", "marks": 3,
-        "inputs": [ { "id": "a", "kind": "number", "label": "a =" }, { "id": "b", "kind": "number", "label": "b =" } ], "key": { "a": { "value": "-2" }, "b": { "value": "2.5" } }, "source": { "item": "2" },
-        "solution": "$4x - 1 < -9$ or $4x - 1 > 9$: $x < -2$ or $x > \\tfrac52$." } ] },
-    { "id": "q3", "number": 3, "stem": "", "source": { "question": "3", "printed": 22, "pdf": 34 },
-      "parts": [ { "id": "q3", "label": "", "prompt": "Solve the inequality $|3x - 1| < |x + 3|$, giving the answer as $a < x < b$.", "marks": 3,
-        "inputs": [ { "id": "a", "kind": "number", "label": "a =" }, { "id": "b", "kind": "number", "label": "b =" } ], "key": { "a": { "value": "-1/2" }, "b": { "value": "2" } }, "source": { "item": "3" },
-        "solution": "$(3x - 1)^2 < (x + 3)^2 \\Rightarrow 8x^2 - 12x - 8 < 0 \\Rightarrow (2x + 1)(x - 2) < 0$: $-\\tfrac12 < x < 2$." } ] },
-    { "id": "q4", "number": 4, "stem": "", "source": { "question": "4", "printed": 22, "pdf": 34 },
-      "parts": [ { "id": "q4", "label": "", "prompt": "Solve the equation $|x^2 - 10| = 6$.", "marks": 4,
-        "inputs": [ { "id": "x", "kind": "numbers", "label": "x =" } ], "key": { "x": { "values": [ "4", "-4", "2", "-2" ] } }, "source": { "item": "4" },
-        "solution": "$x^2 - 10 = 6$ gives $x = \\pm4$; $x^2 - 10 = -6$ gives $x = \\pm2$." } ] },
-    { "id": "q5", "number": 5, "stem": "The polynomial $ax^3 - x^2 - 13x - 3a$, where $a$ is a constant, is denoted by $p(x)$.", "source": { "question": "5", "printed": 22, "pdf": 34 },
-      "parts": [
-        { "id": "q5a", "label": "(a)", "prompt": "Given that $(x - 3)$ is a factor of $p(x)$, find the value of $a$.", "marks": 2,
-          "inputs": [ { "id": "a", "kind": "number", "label": "a =" } ], "key": { "a": { "value": "2" } }, "source": { "item": "5(a)" },
-          "solution": "$p(3) = 27a - 9 - 39 - 3a = 24a - 48 = 0$, $a = 2$." },
-        { "id": "q5b", "label": "(b)", "prompt": "When $a$ has this value, factorise $p(x)$ completely, and give the roots of $p(x) = 0$.", "marks": 3,
-          "inputs": [ { "id": "x", "kind": "numbers", "label": "roots:" } ], "key": { "x": { "values": [ "3", "-1/2", "-2" ] } }, "source": { "item": "5(b)" },
-          "solution": "$2x^3 - x^2 - 13x - 6 = (x - 3)(2x^2 + 5x + 2) = (x - 3)(2x + 1)(x + 2)$." } ] },
-    { "id": "q6", "number": 6, "stem": "The polynomial $6x^3 - 17x^2 - 31x + 12$ is denoted by $f(x)$.", "source": { "question": "6", "printed": 22, "pdf": 34 },
-      "parts": [
-        { "id": "q6a", "label": "(a)", "prompt": "Show that $(x - 4)$ is a factor of $f(x)$ and hence factorise $f(x)$ completely.", "marks": 4,
-          "inputs": [ { "id": "show", "kind": "text", "placeholder": "Your working…" } ], "key": {}, "source": { "item": "6(a)" },
-          "criteria": "B1 f(4) = 384 − 272 − 124 + 12 = 0. M1 division (or comparing coefficients) to 6x² + 7x − 3. A1 (3x − 1)(2x + 3). A1 f(x) = (x − 4)(3x − 1)(2x + 3).",
-          "solution": "$f(4) = 0$; $f(x) = (x - 4)(6x^2 + 7x - 3) = (x - 4)(3x - 1)(2x + 3)$." },
-        { "id": "q6b", "label": "(b)", "prompt": "Write down the roots of $f(x) = 0$.", "marks": 1,
-          "inputs": [ { "id": "x", "kind": "numbers", "label": "x =" } ], "key": { "x": { "values": [ "4", "1/3", "-3/2" ] } }, "source": { "item": "6(b)" },
-          "solution": "$x = 4, \\tfrac13, -\\tfrac32$." } ] },
-    { "id": "q7", "number": 7, "stem": "The polynomial $x^3 - 4x^2 + ax + b$ is denoted by $f(x)$. $(x + 1)$ is a factor of $f(x)$, and when $f(x)$ is divided by $(x - 2)$ the remainder is $-12$.", "source": { "question": "7", "printed": 22, "pdf": 34 },
-      "parts": [ { "id": "q7", "label": "", "prompt": "Find the value of $a$ and the value of $b$.", "marks": 5,
-        "inputs": [ { "id": "a", "kind": "number", "label": "a =" }, { "id": "b", "kind": "number", "label": "b =" } ], "key": { "a": { "value": "-3" }, "b": { "value": "2" } }, "source": { "item": "7" },
-        "solution": "$f(-1) = -5 - a + b = 0$ and $f(2) = -8 + 2a + b = -12$: $b - a = 5$, $2a + b = -4$, so $a = -3$, $b = 2$." } ] },
-    { "id": "q8", "number": 8, "stem": "The polynomial $x^3 - 4x^2 + x + 6$ is denoted by $p(x)$.", "source": { "question": "8", "printed": 22, "pdf": 34 },
-      "parts": [
-        { "id": "q8a", "label": "(a)", "prompt": "Find the quotient and remainder when $p(x)$ is divided by $(x^2 - 3x + 1)$.", "marks": 4,
-          "inputs": [ { "id": "q", "kind": "expression", "label": "quotient =" }, { "id": "r", "kind": "expression", "label": "remainder =" } ], "key": { "q": { "value": "x-1" }, "r": { "value": "-3x+7" } }, "source": { "item": "8(a)" },
-          "solution": "$x$: leaves $-x^2 + 0x + 6$; $-1$: leaves $-3x + 7$. Quotient $x - 1$, remainder $-3x + 7$." },
-        { "id": "q8b", "label": "(b)", "prompt": "Use the factor theorem to show that $(x - 2)$ is a factor of $p(x)$.", "marks": 2,
-          "inputs": [ { "id": "show", "kind": "text", "placeholder": "Your working…" } ], "key": {}, "source": { "item": "8(b)" },
-          "criteria": "M1 substituting x = 2. A1 p(2) = 8 − 16 + 2 + 6 = 0, so (x − 2) is a factor.",
-          "solution": "$p(2) = 8 - 16 + 2 + 6 = 0$." } ] },
-    { "id": "q9", "number": 9, "stem": "The polynomial $2x^4 - x^3 - 5x^2 + x + 7$ is denoted by $p(x)$.", "source": { "question": "9", "printed": 22, "pdf": 34 },
-      "parts": [
-        { "id": "q9a", "label": "(a)", "prompt": "Find the quotient and remainder when $p(x)$ is divided by $(x^2 - 1)$.", "marks": 3,
-          "inputs": [ { "id": "q", "kind": "expression", "label": "quotient =" }, { "id": "r", "kind": "expression", "label": "remainder =" } ], "key": { "q": { "value": "2x^2-x-3" }, "r": { "value": "4" } }, "source": { "item": "9(a)" },
-          "solution": "$p(x) = (x^2 - 1)(2x^2 - x - 3) + 4$." },
-        { "id": "q9b", "label": "(b)", "prompt": "Hence solve the equation $2x^4 - x^3 - 5x^2 + x + 3 = 0$.", "marks": 3,
-          "inputs": [ { "id": "x", "kind": "numbers", "label": "x =" } ], "key": { "x": { "values": [ "1", "-1", "3/2" ] } }, "source": { "item": "9(b)" },
-          "solution": "$(x^2 - 1)(2x^2 - x - 3) = (x - 1)(x + 1)(2x - 3)(x + 1) = 0$: $x = 1, -1, \\tfrac32$." } ] },
-    { "id": "q10", "number": 10, "stem": "The polynomial $x^4 - 14x^2 - 16x - 3$ is denoted by $f(x)$.", "source": { "question": "10", "printed": 22, "pdf": 34 },
-      "parts": [
-        { "id": "q10a", "label": "(a)", "prompt": "Find the value of the constant $k$ for which $f(x) \\equiv (x^2 + kx + 3)(x^2 - kx - 1)$.", "marks": 3,
-          "inputs": [ { "id": "k", "kind": "number", "label": "k =" } ], "key": { "k": { "value": "4" } }, "source": { "item": "10(a)" },
-          "solution": "Expanding: $x^4 + (2 - k^2)x^2 - 4kx - 3$; $-4k = -16$, $k = 4$ (and $2 - 16 = -14$ ✓)." },
-        { "id": "q10b", "label": "(b)", "prompt": "Hence solve $f(x) = 0$, giving exact answers.", "marks": 3,
-          "inputs": [ { "id": "x", "kind": "numbers", "label": "x =" } ], "key": { "x": { "values": [ "-1", "-3", "2+sqrt(5)", "2-sqrt(5)" ] } }, "source": { "item": "10(b)" },
-          "solution": "$x^2 + 4x + 3 = 0$: $-1, -3$; $x^2 - 4x - 1 = 0$: $2 \\pm \\sqrt5$." } ] },
-    { "id": "q11", "number": 11, "stem": "The polynomial $2x^4 - x^3 - 14x^2 - 5x + a$ is denoted by $p(x)$.", "source": { "question": "11", "printed": 22, "pdf": 34 },
-      "parts": [
-        { "id": "q11a", "label": "(a)", "prompt": "Given that $(2x - 1)$ is a factor of $p(x)$, find the value of $a$.", "marks": 2,
-          "inputs": [ { "id": "a", "kind": "number", "label": "a =" } ], "key": { "a": { "value": "6" } }, "source": { "item": "11(a)" },
-          "solution": "$p\\left(\\tfrac12\\right) = \\tfrac18 - \\tfrac18 - \\tfrac72 - \\tfrac52 + a = 0$, $a = 6$." },
-        { "id": "q11b", "label": "(b)", "prompt": "When $a$ has this value, verify that $(x + 2)$ is also a factor, factorise $p(x)$ completely and give the roots of $p(x) = 0$.", "marks": 4,
-          "inputs": [ { "id": "x", "kind": "numbers", "label": "roots:" } ], "key": { "x": { "values": [ "1/2", "-2", "3", "-1" ] } }, "source": { "item": "11(b)" },
-          "solution": "$p(-2) = 32 + 8 - 56 + 10 + 6 = 0$. $p(x) = (2x - 1)(x + 2)(x^2 - 2x - 3) = (2x - 1)(x + 2)(x - 3)(x + 1)$." } ] },
-    { "id": "q12", "number": 12, "stem": "The polynomial $2x^3 + ax^2 - 17x + 6$ is denoted by $p(x)$.", "source": { "question": "12", "printed": 22, "pdf": 34 },
-      "parts": [
-        { "id": "q12a", "label": "(a)", "prompt": "Given that $(x - 3)$ is a factor of $p(x)$, find the value of $a$.", "marks": 2,
-          "inputs": [ { "id": "a", "kind": "number", "label": "a =" } ], "key": { "a": { "value": "-1" } }, "source": { "item": "12(a)" },
-          "solution": "$54 + 9a - 51 + 6 = 0$, $a = -1$." },
-        { "id": "q12b", "label": "(b)", "prompt": "When $a$ has this value, solve the equation $p(x) = 0$, giving exact answers.", "marks": 4,
-          "inputs": [ { "id": "x", "kind": "numbers", "label": "x =" } ], "key": { "x": { "values": [ "3", "(-5+sqrt(41))/4", "(-5-sqrt(41))/4" ] } }, "source": { "item": "12(b)" },
-          "solution": "$(x - 3)(2x^2 + 5x - 2) = 0$: $x = 3$ or $x = \\dfrac{-5 \\pm \\sqrt{41}}{4}$." } ] },
-    { "id": "q13", "number": 13, "stem": "The polynomial $3x^3 - 4x^2 + 5x - 6$ is denoted by $f(x)$.", "source": { "question": "13", "printed": 22, "pdf": 34 },
-      "parts": [
-        { "id": "q13a", "label": "(a)", "prompt": "Find the remainder when $f(x)$ is divided by $(x - 2)$.", "marks": 2,
-          "inputs": [ { "id": "r", "kind": "number", "label": "remainder =" } ], "key": { "r": { "value": "12" } }, "source": { "item": "13(a)" },
-          "solution": "$f(2) = 24 - 16 + 10 - 6 = 12$." },
-        { "id": "q13b", "label": "(b)", "prompt": "Find the quotient and remainder when $f(x)$ is divided by $(x^2 - 2x + 3)$.", "marks": 4,
-          "inputs": [ { "id": "q", "kind": "expression", "label": "quotient =" }, { "id": "r", "kind": "expression", "label": "remainder =" } ], "key": { "q": { "value": "3x+2" }, "r": { "value": "-12" } }, "source": { "item": "13(b)" },
-          "solution": "$3x$: leaves $2x^2 - 4x - 6$; $+2$: leaves $-12$." } ] },
-    { "id": "q14", "number": 14, "stem": "The polynomial $ax^3 + bx^2 - 13x + 6$ is denoted by $p(x)$.", "source": { "question": "14", "printed": 22, "pdf": 34 },
-      "parts": [
-        { "id": "q14a", "label": "(a)", "prompt": "Given that $(x - 2)$ and $(x + 3)$ are factors of $p(x)$, find the value of $a$ and the value of $b$.", "marks": 4,
-          "inputs": [ { "id": "a", "kind": "number", "label": "a =" }, { "id": "b", "kind": "number", "label": "b =" } ], "key": { "a": { "value": "2" }, "b": { "value": "1" } }, "source": { "item": "14(a)" },
-          "solution": "$p(2) = 8a + 4b - 20 = 0$ and $p(-3) = -27a + 9b + 45 = 0$: $2a + b = 5$, $3a - b = 5$, so $a = 2$, $b = 1$." },
-        { "id": "q14b", "label": "(b)", "prompt": "When $a$ and $b$ take these values, find the other linear factor of $p(x)$.", "marks": 2,
-          "inputs": [ { "id": "f", "kind": "expression", "label": "factor:" } ], "key": { "f": { "values": [ "2x-1", "1-2x" ] } }, "source": { "item": "14(b)" },
-          "solution": "$2x^3 + x^2 - 13x + 6 = (x - 2)(x + 3)(2x - 1)$." } ] },
-    { "id": "q15", "number": 15, "stem": "The polynomial $4x^3 + 4x^2 + ax - 3$, where $a$ is a constant, is denoted by $P(x)$. When $P(x)$ is divided by $(x + 2)$ the remainder is $-9$.", "source": { "question": "15", "printed": 23, "pdf": 35 },
-      "parts": [
-        { "id": "q15a", "label": "(a)", "prompt": "Find the value of $a$ (and check that $(2x + 3)$ is then a factor of $P(x)$).", "marks": 3,
-          "inputs": [ { "id": "a", "kind": "number", "label": "a =" } ], "key": { "a": { "value": "-5" } }, "source": { "item": "15(a)" },
-          "solution": "$P(-2) = -32 + 16 - 2a - 3 = -9$, $a = -5$. $P\\left(-\\tfrac32\\right) = -\\tfrac{27}{2} + 9 + \\tfrac{15}{2} - 3 = 0$." },
-        { "id": "q15b", "label": "(b)", "prompt": "When $a$ has this value, solve the equation $P(x) = 0$.", "marks": 4,
-          "inputs": [ { "id": "x", "kind": "numbers", "label": "x =" } ], "key": { "x": { "values": [ "-3/2", "1", "-1/2" ] } }, "source": { "item": "15(b)" },
-          "solution": "$(2x + 3)(2x^2 - x - 1) = (2x + 3)(2x + 1)(x - 1)$." } ] },
-    { "id": "q16", "number": 16, "stem": "The polynomial $3x^3 + ax^2 + bx - 8$ is denoted by $p(x)$.", "source": { "question": "16", "printed": 23, "pdf": 35 },
-      "parts": [
-        { "id": "q16a", "label": "(a)", "prompt": "Given that $(x + 1)$ and $(x - 2)$ are factors of $p(x)$, find the value of $a$ and the value of $b$.", "marks": 4,
-          "inputs": [ { "id": "a", "kind": "number", "label": "a =" }, { "id": "b", "kind": "number", "label": "b =" } ], "key": { "a": { "value": "1" }, "b": { "value": "-10" } }, "source": { "item": "16(a)" },
-          "solution": "$p(-1) = -3 + a - b - 8 = 0$ and $p(2) = 24 + 4a + 2b - 8 = 0$: $a - b = 11$, $2a + b = -8$, so $a = 1$, $b = -10$." },
-        { "id": "q16b", "label": "(b)", "prompt": "When $a$ and $b$ take these values, factorise $p(x)$ completely and give the roots of $p(x) = 0$.", "marks": 3,
-          "inputs": [ { "id": "x", "kind": "numbers", "label": "roots:" } ], "key": { "x": { "values": [ "-1", "2", "-4/3" ] } }, "source": { "item": "16(b)" },
-          "solution": "$3x^3 + x^2 - 10x - 8 = (x + 1)(x - 2)(3x + 4)$." } ] },
-    { "id": "q17", "number": 17, "stem": "$P(x) = x^3 + ax^2 + b$ and $Q(x) = x^3 + bx^2 + a$. $(x - 1)$ is a factor of $P(x)$, and when $Q(x)$ is divided by $(x + 2)$ the remainder is $-21$.", "source": { "question": "17", "printed": 23, "pdf": 35 },
-      "parts": [
-        { "id": "q17a", "label": "(a)", "prompt": "Find the value of $a$ and the value of $b$.", "marks": 5,
-          "inputs": [ { "id": "a", "kind": "number", "label": "a =" }, { "id": "b", "kind": "number", "label": "b =" } ], "key": { "a": { "value": "3" }, "b": { "value": "-4" } }, "source": { "item": "17(a)" },
-          "solution": "$1 + a + b = 0$ and $-8 + 4b + a = -21$: $a + b = -1$, $a + 4b = -13$, so $b = -4$, $a = 3$." },
-        { "id": "q17b", "label": "(b)", "prompt": "When $a$ and $b$ take these values, find the least possible value of $P(x) - Q(x)$ as $x$ varies.", "marks": 2,
-          "inputs": [ { "id": "m", "kind": "number", "label": "least value =" } ], "key": { "m": { "value": "-7" } }, "source": { "item": "17(b)" },
-          "solution": "$P - Q = (3 + 4)x^2 + (-4 - 3) = 7x^2 - 7 \\ge -7$." } ] },
-    { "id": "q18", "number": 18, "stem": "The polynomial $3x^3 - 7x^2 + 9x - 2$ is denoted by $p(x)$.", "source": { "question": "18", "printed": 23, "pdf": 35 },
-      "parts": [
-        { "id": "q18a", "label": "(a)", "prompt": "Find the quotient and the remainder when $p(x)$ is divided by $(x - 1)$.", "marks": 4,
-          "inputs": [ { "id": "q", "kind": "expression", "label": "quotient =" }, { "id": "r", "kind": "number", "label": "remainder =" } ], "key": { "q": { "value": "3x^2-4x+5" }, "r": { "value": "3" } }, "source": { "item": "18(a)" },
-          "solution": "Quotient $3x^2 - 4x + 5$, remainder $3$." },
-        { "id": "q18b", "label": "(b)", "prompt": "Hence show that the polynomial $3x^3 - 7x^2 + 9x - 5$ has exactly one real root.", "marks": 3,
-          "inputs": [ { "id": "show", "kind": "text", "placeholder": "Your working…" } ], "key": {}, "source": { "item": "18(b)" },
-          "criteria": "M1 3x³ − 7x² + 9x − 5 = p(x) − 3 = (x − 1)(3x² − 4x + 5). M1 discriminant 16 − 60 < 0. A1 so x = 1 is the only real root.",
-          "solution": "It equals $(x - 1)(3x^2 - 4x + 5)$, and $3x^2 - 4x + 5$ has discriminant $-44 < 0$." } ] },
-    { "id": "q19", "number": 19, "stem": "The polynomial $3x^3 + kx^2 - 26x - 8$ is denoted by $f(x)$.", "source": { "question": "19", "printed": 23, "pdf": 35 },
-      "parts": [
-        { "id": "q19a", "label": "(a)", "prompt": "Given that $(x + 2)$ is a factor of $f(x)$, find the value of $k$.", "marks": 2,
-          "inputs": [ { "id": "k", "kind": "number", "label": "k =" } ], "key": { "k": { "value": "-5" } }, "source": { "item": "19(a)" },
-          "solution": "$-24 + 4k + 52 - 8 = 0$, $k = -5$." },
-        { "id": "q19b", "label": "(b)", "prompt": "When $k$ has this value, solve the equation $f(x) = 0$.", "marks": 4,
-          "inputs": [ { "id": "x", "kind": "numbers", "label": "x =" } ], "key": { "x": { "values": [ "-2", "4", "-1/3" ] } }, "source": { "item": "19(b)" },
-          "solution": "$(x + 2)(3x^2 - 11x - 4) = (x + 2)(3x + 1)(x - 4)$." },
-        { "id": "q19c", "label": "(c)", "prompt": "Write down the roots of $f(x^2) = 0$.", "marks": 1,
-          "inputs": [ { "id": "x", "kind": "numbers", "label": "x =" } ], "key": { "x": { "values": [ "2", "-2" ] } }, "source": { "item": "19(c)" },
-          "solution": "$x^2 = 4$ is the only possibility with $x^2 \\ge 0$: $x = \\pm 2$." } ] },
-    { "id": "q20", "number": 20, "stem": "The polynomial $2x^3 - 3x^2 + ax + b$, where $a$ and $b$ are constants, is denoted by $f(x)$. When $f(x)$ is divided by $(x + 1)$ the remainder is $2$, and when divided by $(x - 2)$ the remainder is $23$.", "source": { "question": "20", "printed": 23, "pdf": 35 },
-      "parts": [
-        { "id": "q20a", "label": "(a)", "prompt": "Find the value of $a$ and the value of $b$.", "marks": 5,
-          "inputs": [ { "id": "a", "kind": "number", "label": "a =" }, { "id": "b", "kind": "number", "label": "b =" } ], "key": { "a": { "value": "4" }, "b": { "value": "11" } }, "source": { "item": "20(a)" },
-          "solution": "$-5 - a + b = 2$ and $4 + 2a + b = 23$: $b - a = 7$, $2a + b = 19$, so $a = 4$, $b = 11$." },
-        { "id": "q20b", "label": "(b)", "prompt": "When $a$ and $b$ have these values, find the quotient and remainder when $f(x)$ is divided by $(x^2 - x + 2)$.", "marks": 3,
-          "inputs": [ { "id": "q", "kind": "expression", "label": "quotient =" }, { "id": "r", "kind": "expression", "label": "remainder =" } ], "key": { "q": { "value": "2x-1" }, "r": { "value": "13-x" } }, "source": { "item": "20(b)" },
-          "solution": "$2x$: leaves $-x^2 + 0x + 11$; $-1$: leaves $-x + 13$." } ] },
-    { "id": "q21", "number": 21, "stem": "The polynomial $2x^3 - 7x^2 + ax + b$, where $a$ and $b$ are constants, is denoted by $f(x)$. $(x - 3)$ is a factor of $f(x)$, and when $f(x)$ is divided by $(x + 1)$ the remainder is $-24$.", "source": { "question": "21", "printed": 23, "pdf": 35 },
-      "parts": [
-        { "id": "q21a", "label": "(a)", "prompt": "Find the value of $a$ and the value of $b$.", "marks": 5,
-          "inputs": [ { "id": "a", "kind": "number", "label": "a =" }, { "id": "b", "kind": "number", "label": "b =" } ], "key": { "a": { "value": "6" }, "b": { "value": "-9" } }, "source": { "item": "21(a)" },
-          "solution": "$54 - 63 + 3a + b = 0$ and $-9 - a + b = -24$: $3a + b = 9$, $b - a = -15$, so $a = 6$, $b = -9$." },
-        { "id": "q21b", "label": "(b)", "prompt": "When $a$ and $b$ have these values, solve the equation $f(x) = 0$ (real roots only).", "marks": 4,
-          "inputs": [ { "id": "x", "kind": "numbers", "label": "x =" } ], "key": { "x": { "values": [ "3" ] } }, "source": { "item": "21(b)" },
-          "solution": "$(x - 3)(2x^2 - x + 3) = 0$; the quadratic has discriminant $1 - 24 < 0$, so $x = 3$ only." } ] },
-    { "id": "q22", "number": 22, "stem": "The polynomial $x^3 + 4x^2 + 6x + 3$ is denoted by $f(x)$.", "source": { "question": "22", "printed": 23, "pdf": 35 },
-      "parts": [
-        { "id": "q22i", "label": "(i)", "prompt": "Find the quotient and remainder when $f(x)$ is divided by $(x^2 + 2x - 1)$.", "marks": 4,
-          "inputs": [ { "id": "q", "kind": "expression", "label": "quotient =" }, { "id": "r", "kind": "expression", "label": "remainder =" } ], "key": { "q": { "value": "x+2" }, "r": { "value": "3x+5" } }, "source": { "item": "22(i)" },
-          "solution": "$x$: leaves $2x^2 + 7x + 3$; $+2$: leaves $3x + 5$." },
-        { "id": "q22ii", "label": "(ii)", "prompt": "Use the factor theorem to show that $(x + 1)$ is a factor of $f(x)$.", "marks": 2,
-          "inputs": [ { "id": "show", "kind": "text", "placeholder": "Your working…" } ], "key": {}, "source": { "item": "22(ii)" },
-          "criteria": "M1 substituting x = −1. A1 f(−1) = −1 + 4 − 6 + 3 = 0, so (x + 1) is a factor.",
-          "solution": "$f(-1) = -1 + 4 - 6 + 3 = 0$." } ] },
-    { "id": "q23", "number": 23, "stem": "The polynomial $2x^3 + ax^2 + 5x + 6$, where $a$ is a constant, is denoted by $p(x)$. When $p(x)$ is divided by $(2x + 1)$ the remainder is $\\tfrac54$.", "source": { "question": "23", "printed": 24, "pdf": 36 },
-      "parts": [
-        { "id": "q23i", "label": "(i)", "prompt": "Find the value of $a$ (and check that $(x - 2)$ is then a factor of $p(x)$).", "marks": 3,
-          "inputs": [ { "id": "a", "kind": "number", "label": "a =" } ], "key": { "a": { "value": "-8" } }, "source": { "item": "23(i)" },
-          "solution": "$p\\left(-\\tfrac12\\right) = -\\tfrac14 + \\tfrac a4 - \\tfrac52 + 6 = \\tfrac54$, $a = -8$. $p(2) = 16 - 32 + 10 + 6 = 0$." },
-        { "id": "q23ii", "label": "(ii)", "prompt": "When $a$ has this value, solve the equation $p(x) = 0$, giving exact answers.", "marks": 4,
-          "inputs": [ { "id": "x", "kind": "numbers", "label": "x =" } ], "key": { "x": { "values": [ "2", "1+sqrt(10)/2", "1-sqrt(10)/2" ] } }, "source": { "item": "23(ii)" },
-          "solution": "$(x - 2)(2x^2 - 4x - 3) = 0$: $x = 2$ or $x = \\dfrac{4 \\pm \\sqrt{40}}{4} = 1 \\pm \\tfrac{\\sqrt{10}}{2}$." } ] },
-    { "id": "q24", "number": 24, "stem": "The polynomial $ax^3 - 5x^2 + bx + 6$, where $a$ and $b$ are constants, is denoted by $p(x)$. $(3x - 1)$ is a factor of $p(x)$, and when $p(x)$ is divided by $(x + 1)$ the remainder is $12$.", "source": { "question": "24", "printed": 24, "pdf": 36 },
-      "parts": [
-        { "id": "q24i", "label": "(i)", "prompt": "Find the values of $a$ and $b$.", "marks": 5,
-          "inputs": [ { "id": "a", "kind": "number", "label": "a =" }, { "id": "b", "kind": "number", "label": "b =" } ], "key": { "a": { "value": "6" }, "b": { "value": "-17" } }, "source": { "item": "24(i)" },
-          "solution": "$p\\left(\\tfrac13\\right) = 0 \\Rightarrow a + 9b = -147$; $p(-1) = -a - 5 - b + 6 = 12 \\Rightarrow a + b = -11$. So $b = -17$, $a = 6$." },
-        { "id": "q24ii", "label": "(ii)", "prompt": "When $a$ and $b$ have these values, factorise $p(x)$ completely and give the roots of $p(x) = 0$.", "marks": 3,
-          "inputs": [ { "id": "x", "kind": "numbers", "label": "roots:" } ], "key": { "x": { "values": [ "1/3", "2", "-3/2" ] } }, "source": { "item": "24(ii)" },
-          "solution": "$6x^3 - 5x^2 - 17x + 6 = (3x - 1)(x - 2)(2x + 3)$." } ] }
-  ]
+  "reproduction": "book"
+ },
+ "notes": "Version 2: the review exercise as printed in the coursebook (used with the school's permission), keys from the book's Answers, each recomputed. “Factorise completely” answers must be a product of the factors (key option factors).",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "stem": "",
+   "source": {
+    "question": "1",
+    "printed": 22,
+    "pdf": 34
+   },
+   "parts": [
+    {
+     "id": "q1",
+     "label": "",
+     "prompt": "Solve the equation $|2x - 3| = |5x + 1|$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "-4/3",
+        "2/7"
+       ]
+      }
+     },
+     "source": {
+      "item": "1"
+     },
+     "solution": "$2x - 3 = \\pm(5x + 1)$: $x = -\\tfrac43$ or $\\tfrac27$."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "stem": "",
+   "source": {
+    "question": "2",
+    "printed": 22,
+    "pdf": 34
+   },
+   "parts": [
+    {
+     "id": "q2",
+     "label": "",
+     "prompt": "Solve the inequality $|5x - 3| \\ge 7$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "low",
+       "kind": "number",
+       "label": "x ≤"
+      },
+      {
+       "id": "high",
+       "kind": "number",
+       "label": "or x ≥"
+      }
+     ],
+     "key": {
+      "low": {
+       "value": "-4/5"
+      },
+      "high": {
+       "value": "2"
+      }
+     },
+     "source": {
+      "item": "2"
+     },
+     "solution": "$5x - 3 \\ge 7$ or $5x - 3 \\le -7$: $x \\le -\\tfrac45$ or $x \\ge 2$."
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "stem": "",
+   "source": {
+    "question": "3",
+    "printed": 22,
+    "pdf": 34
+   },
+   "parts": [
+    {
+     "id": "q3",
+     "label": "",
+     "prompt": "Solve the inequality $|2x - 3| < |2 - x|$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "low",
+       "kind": "number",
+       "label": "from x >"
+      },
+      {
+       "id": "high",
+       "kind": "number",
+       "label": "to x <"
+      }
+     ],
+     "key": {
+      "low": {
+       "value": "1"
+      },
+      "high": {
+       "value": "5/3"
+      }
+     },
+     "source": {
+      "item": "3"
+     },
+     "solution": "$(2x - 3)^2 < (2 - x)^2 \\Rightarrow 3x^2 - 8x + 5 < 0$: $1 < x < \\tfrac53$."
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "stem": "",
+   "source": {
+    "question": "4",
+    "printed": 22,
+    "pdf": 34
+   },
+   "parts": [
+    {
+     "id": "q4",
+     "label": "",
+     "prompt": "Solve the equation $|x^2 - 14| = 11$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x =",
+       "hint": "all solutions, exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "5",
+        "-5",
+        "sqrt(3)",
+        "-sqrt(3)"
+       ],
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "4"
+     },
+     "solution": "$x^2 = 25$ or $3$: $x = \\pm5, \\pm\\sqrt3$."
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "stem": "The polynomial $ax^3 - 13x^2 - 41x - 2a$, where $a$ is a constant, is denoted by $\\mathrm p(x)$.",
+   "source": {
+    "question": "5",
+    "printed": 22,
+    "pdf": 34
+   },
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "Given that $(x - 4)$ is a factor of $\\mathrm p(x)$, find the value of $a$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "6"
+      }
+     },
+     "source": {
+      "item": "5a"
+     },
+     "solution": "$64a - 208 - 164 - 2a = 0$: $a = 6$."
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "When $a$ has this value, factorise $\\mathrm p(x)$ completely.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "f",
+       "kind": "expression",
+       "label": "p(x) =",
+       "hint": "as a product of factors"
+      }
+     ],
+     "key": {
+      "f": {
+       "value": "(3x+1)(2x+3)(x-4)",
+       "factors": 3
+      }
+     },
+     "source": {
+      "item": "5b"
+     },
+     "solution": "$(x - 4)(6x^2 + 11x + 3) = (3x + 1)(2x + 3)(x - 4)$."
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "stem": "The polynomial $6x^3 - 23x^2 - 38x + 15$ is denoted by $\\mathrm f(x)$.",
+   "source": {
+    "question": "6",
+    "printed": 22,
+    "pdf": 34
+   },
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "Show that $(x - 5)$ is a factor of $\\mathrm f(x)$ and hence factorise $\\mathrm f(x)$ completely.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "f",
+       "kind": "expression",
+       "label": "f(x) =",
+       "hint": "as a product of factors"
+      }
+     ],
+     "key": {
+      "f": {
+       "value": "(3x-1)(2x+3)(x-5)",
+       "factors": 3
+      }
+     },
+     "source": {
+      "item": "6a"
+     },
+     "solution": "$\\mathrm f(5) = 750 - 575 - 190 + 15 = 0$; $\\mathrm f(x) = (x - 5)(6x^2 + 7x - 3) = (3x - 1)(2x + 3)(x - 5)$."
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "Write down the roots of $\\mathrm f(|x|) = 0$.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "1/3",
+        "-1/3",
+        "5",
+        "-5"
+       ]
+      }
+     },
+     "source": {
+      "item": "6b"
+     },
+     "solution": "$|x| = \\tfrac13$ or $5$ ($|x| = -\\tfrac32$ is impossible): $\\pm\\tfrac13, \\pm5$."
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "stem": "",
+   "source": {
+    "question": "7",
+    "printed": 22,
+    "pdf": 34
+   },
+   "parts": [
+    {
+     "id": "q7",
+     "label": "",
+     "prompt": "The polynomial $x^3 - 5x^2 + ax + b$ is denoted by $\\mathrm f(x)$. It is given that $(x + 2)$ is a factor of $\\mathrm f(x)$ and that when $\\mathrm f(x)$ is divided by $(x - 1)$ the remainder is $-6$. Find the value of $a$ and the value of $b$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "-10"
+      },
+      "b": {
+       "value": "8"
+      }
+     },
+     "source": {
+      "item": "7"
+     },
+     "solution": "$-8 - 20 - 2a + b = 0$ and $1 - 5 + a + b = -6$: $a = -10$, $b = 8$."
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "stem": "The polynomial $x^3 - 5x^2 + 7x - 3$ is denoted by $\\mathrm p(x)$.",
+   "source": {
+    "question": "8",
+    "printed": 22,
+    "pdf": 34
+   },
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "Find the quotient and remainder when $\\mathrm p(x)$ is divided by $(x^2 - 2x - 1)$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "q",
+       "kind": "expression",
+       "label": "quotient ="
+      },
+      {
+       "id": "r",
+       "kind": "expression",
+       "label": "remainder ="
+      }
+     ],
+     "key": {
+      "q": {
+       "value": "x-3"
+      },
+      "r": {
+       "value": "2x-6"
+      }
+     },
+     "source": {
+      "item": "8a"
+     },
+     "solution": "Quotient $x - 3$, remainder $2x - 6$."
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "Use the factor theorem to show that $(x - 3)$ is a factor of $\\mathrm p(x)$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "8b"
+     },
+     "criteria": "M1 evaluates $\\mathrm p(3)$. A1 $= 0$, so $(x - 3)$ is a factor.",
+     "solution": "$\\mathrm p(3) = 27 - 45 + 21 - 3 = 0$."
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "stem": "The polynomial $4x^4 + 4x^3 - 7x^2 - 4x + 8$ is denoted by $\\mathrm p(x)$.",
+   "source": {
+    "question": "9",
+    "printed": 22,
+    "pdf": 34
+   },
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "a",
+     "prompt": "Find the quotient and remainder when $\\mathrm p(x)$ is divided by $(x^2 - 1)$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "q",
+       "kind": "expression",
+       "label": "quotient ="
+      },
+      {
+       "id": "r",
+       "kind": "expression",
+       "label": "remainder ="
+      }
+     ],
+     "key": {
+      "q": {
+       "value": "4x^2+4x-3"
+      },
+      "r": {
+       "value": "5"
+      }
+     },
+     "source": {
+      "item": "9a"
+     },
+     "solution": "Quotient $4x^2 + 4x - 3$, remainder 5."
+    },
+    {
+     "id": "q9b",
+     "label": "b",
+     "prompt": "Hence solve the equation $4x^4 + 4x^3 - 7x^2 - 4x + 3 = 0$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "-3/2",
+        "-1",
+        "1/2",
+        "1"
+       ]
+      }
+     },
+     "source": {
+      "item": "9b"
+     },
+     "solution": "$(x^2 - 1)(4x^2 + 4x - 3) = 0$: $x = -\\tfrac32, -1, \\tfrac12, 1$."
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "stem": "The polynomial $x^4 - 48x^2 - 21x - 2$ is denoted by $\\mathrm f(x)$.",
+   "source": {
+    "question": "10",
+    "printed": 22,
+    "pdf": 34
+   },
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "Find the value of the constant $k$ for which $\\mathrm f(x) = (x^2 + kx + 2)(x^2 - kx - 1)$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "7"
+      }
+     },
+     "source": {
+      "item": "10a"
+     },
+     "solution": "Expanding: $x^4 + (1 - k^2)x^2 - 3kx - 2$: $k = 7$."
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "Hence solve the equation $\\mathrm f(x) = 0$. Give your answers in exact form.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x =",
+       "hint": "exact, e.g. (3 + √5)/2"
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "(-7-sqrt(41))/2",
+        "(-7+sqrt(41))/2",
+        "(7-sqrt(53))/2",
+        "(7+sqrt(53))/2"
+       ],
+       "sf": 4
+      }
+     },
+     "source": {
+      "item": "10b"
+     },
+     "solution": "$x^2 + 7x + 2 = 0$ or $x^2 - 7x - 1 = 0$: $\\tfrac12(-7 \\pm \\sqrt{41})$, $\\tfrac12(7 \\pm \\sqrt{53})$."
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "stem": "The polynomial $2x^4 + 3x^3 - 12x^2 - 7x + a$ is denoted by $\\mathrm p(x)$.",
+   "source": {
+    "question": "11",
+    "printed": 22,
+    "pdf": 34
+   },
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "Given that $(2x - 1)$ is a factor of $\\mathrm p(x)$, find the value of $a$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "6"
+      }
+     },
+     "source": {
+      "item": "11a"
+     },
+     "solution": "$\\mathrm p\\left(\\tfrac12\\right) = \\tfrac18 + \\tfrac38 - 3 - \\tfrac72 + a = 0$: $a = 6$."
+    },
+    {
+     "id": "q11b",
+     "label": "b",
+     "prompt": "When $a$ has this value, verify that $(x + 3)$ is also a factor of $\\mathrm p(x)$ and hence factorise $\\mathrm p(x)$ completely.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "f",
+       "kind": "expression",
+       "label": "p(x) =",
+       "hint": "as a product of factors"
+      }
+     ],
+     "key": {
+      "f": {
+       "value": "(2x-1)(x+3)(x-2)(x+1)",
+       "factors": 4
+      }
+     },
+     "source": {
+      "item": "11b"
+     },
+     "solution": "$\\mathrm p(-3) = 162 - 81 - 108 + 21 + 6 = 0$; $\\mathrm p(x) = (2x - 1)(x + 3)(x - 2)(x + 1)$."
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "stem": "The polynomial $3x^3 + ax^2 - 36x + 20$ is denoted by $\\mathrm p(x)$.",
+   "source": {
+    "question": "12",
+    "printed": 22,
+    "pdf": 34
+   },
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "a",
+     "prompt": "Given that $(x - 2)$ is a factor of $\\mathrm p(x)$, find the value of $a$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "7"
+      }
+     },
+     "source": {
+      "item": "12a"
+     },
+     "solution": "$24 + 4a - 72 + 20 = 0$: $a = 7$."
+    },
+    {
+     "id": "q12b",
+     "label": "b",
+     "prompt": "When $a$ has this value, solve the equation $\\mathrm p(x) = 0$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "-5",
+        "2/3",
+        "2"
+       ]
+      }
+     },
+     "source": {
+      "item": "12b"
+     },
+     "solution": "$(x - 2)(3x - 2)(x + 5) = 0$."
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "stem": "The polynomial $2x^3 + 5x^2 - 7x + 11$ is denoted by $\\mathrm f(x)$.",
+   "source": {
+    "question": "13",
+    "printed": 22,
+    "pdf": 34
+   },
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "a",
+     "prompt": "Find the remainder when $\\mathrm f(x)$ is divided by $(x - 2)$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "remainder ="
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "33"
+      }
+     },
+     "source": {
+      "item": "13a"
+     },
+     "solution": "$\\mathrm f(2) = 16 + 20 - 14 + 11 = 33$."
+    },
+    {
+     "id": "q13b",
+     "label": "b",
+     "prompt": "Find the quotient and remainder when $\\mathrm f(x)$ is divided by $(x^2 - 4x + 2)$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "q",
+       "kind": "expression",
+       "label": "quotient ="
+      },
+      {
+       "id": "r",
+       "kind": "expression",
+       "label": "remainder ="
+      }
+     ],
+     "key": {
+      "q": {
+       "value": "2x+13"
+      },
+      "r": {
+       "value": "41x-15"
+      }
+     },
+     "source": {
+      "item": "13b"
+     },
+     "solution": "Quotient $2x + 13$, remainder $41x - 15$."
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "stem": "The polynomial $ax^3 + bx^2 - x + 12$ is denoted by $\\mathrm p(x)$.",
+   "source": {
+    "question": "14",
+    "printed": 22,
+    "pdf": 34
+   },
+   "parts": [
+    {
+     "id": "q14a",
+     "label": "a",
+     "prompt": "Given that $(x - 3)$ and $(x + 1)$ are factors of $\\mathrm p(x)$, find the value of $a$ and the value of $b$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "3"
+      },
+      "b": {
+       "value": "-10"
+      }
+     },
+     "source": {
+      "item": "14a"
+     },
+     "solution": "$27a + 9b + 9 = 0$ and $-a + b + 13 = 0$: $a = 3$, $b = -10$."
+    },
+    {
+     "id": "q14b",
+     "label": "b",
+     "prompt": "When $a$ and $b$ take these values, find the other linear factor of $\\mathrm p(x)$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "f",
+       "kind": "expression",
+       "label": "factor:"
+      }
+     ],
+     "key": {
+      "f": {
+       "value": "3x-4"
+      }
+     },
+     "source": {
+      "item": "14b"
+     },
+     "solution": "$\\mathrm p(x) = (x - 3)(x + 1)(3x - 4)$."
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "stem": "The polynomial $6x^3 + x^2 + ax - 10$, where $a$ is a constant, is denoted by $\\mathrm P(x)$. It is given that when $\\mathrm P(x)$ is divided by $(x + 2)$ the remainder is $-12$.",
+   "source": {
+    "question": "15",
+    "printed": 23,
+    "pdf": 35
+   },
+   "parts": [
+    {
+     "id": "q15a",
+     "label": "a",
+     "prompt": "Find the value of $a$ and hence verify that $(2x + 1)$ is a factor of $\\mathrm P(x)$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "-21"
+      }
+     },
+     "source": {
+      "item": "15a"
+     },
+     "solution": "$-48 + 4 - 2a - 10 = -12$: $a = -21$; $\\mathrm P\\left(-\\tfrac12\\right) = -\\tfrac34 + \\tfrac14 + \\tfrac{21}{2} - 10 = 0$."
+    },
+    {
+     "id": "q15b",
+     "label": "b",
+     "prompt": "When $a$ has this value, solve the equation $\\mathrm P(x) = 0$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "-5/3",
+        "-1/2",
+        "2"
+       ]
+      }
+     },
+     "source": {
+      "item": "15b"
+     },
+     "solution": "$(2x + 1)(3x + 5)(x - 2) = 0$."
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "stem": "The polynomial $2x^3 + ax^2 + bx + 6$ is denoted by $\\mathrm p(x)$.",
+   "source": {
+    "question": "16",
+    "printed": 23,
+    "pdf": 35
+   },
+   "parts": [
+    {
+     "id": "q16a",
+     "label": "a",
+     "prompt": "Given that $(x + 2)$ and $(x - 3)$ are factors of $\\mathrm p(x)$, find the value of $a$ and the value of $b$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "-3"
+      },
+      "b": {
+       "value": "-11"
+      }
+     },
+     "source": {
+      "item": "16a"
+     },
+     "solution": "$4a - 2b = 10$ and $9a + 3b = -60$: $a = -3$, $b = -11$."
+    },
+    {
+     "id": "q16b",
+     "label": "b",
+     "prompt": "When $a$ and $b$ take these values, factorise $\\mathrm p(x)$ completely.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "f",
+       "kind": "expression",
+       "label": "p(x) =",
+       "hint": "as a product of factors"
+      }
+     ],
+     "key": {
+      "f": {
+       "value": "(2x-1)(x+2)(x-3)",
+       "factors": 3
+      }
+     },
+     "source": {
+      "item": "16b"
+     },
+     "solution": "$(2x - 1)(x + 2)(x - 3)$."
+    }
+   ]
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "stem": "The polynomials $\\mathrm P(x)$ and $\\mathrm Q(x)$ are defined as: $\\mathrm P(x) = x^3 + ax^2 + b$ and $\\mathrm Q(x) = x^3 + bx^2 + a$. It is given that $(x - 2)$ is a factor of $\\mathrm P(x)$ and that when $\\mathrm Q(x)$ is divided by $(x + 1)$ the remainder is $-15$.",
+   "source": {
+    "question": "17",
+    "printed": 23,
+    "pdf": 35
+   },
+   "parts": [
+    {
+     "id": "q17a",
+     "label": "a",
+     "prompt": "Find the value of $a$ and the value of $b$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "2"
+      },
+      "b": {
+       "value": "-16"
+      }
+     },
+     "source": {
+      "item": "17a"
+     },
+     "solution": "$8 + 4a + b = 0$ and $-1 + b + a = -15$: $a = 2$, $b = -16$."
+    },
+    {
+     "id": "q17b",
+     "label": "b",
+     "prompt": "When $a$ and $b$ take these values, find the least possible value of $\\mathrm P(x) - \\mathrm Q(x)$ as $x$ varies.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "least value ="
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "-18"
+      }
+     },
+     "source": {
+      "item": "17b"
+     },
+     "solution": "$\\mathrm P(x) - \\mathrm Q(x) = 18x^2 - 18 \\ge -18$."
+    }
+   ]
+  },
+  {
+   "id": "q18",
+   "number": 18,
+   "stem": "The polynomial $5x^3 - 13x^2 + 17x - 7$ is denoted by $\\mathrm p(x)$.",
+   "source": {
+    "question": "18",
+    "printed": 23,
+    "pdf": 35
+   },
+   "parts": [
+    {
+     "id": "q18a",
+     "label": "a",
+     "prompt": "Find the quotient when $\\mathrm p(x)$ is divided by $(x - 1)$, and show that the remainder is 2.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "q",
+       "kind": "expression",
+       "label": "quotient ="
+      }
+     ],
+     "key": {
+      "q": {
+       "value": "5x^2-8x+9"
+      }
+     },
+     "source": {
+      "item": "18a"
+     },
+     "solution": "Quotient $5x^2 - 8x + 9$; $\\mathrm p(1) = 2$."
+    },
+    {
+     "id": "q18b",
+     "label": "b",
+     "prompt": "Hence show that the polynomial $5x^3 - 13x^2 + 17x - 9$ has exactly one real root.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "18b"
+     },
+     "criteria": "M1 writes the polynomial as $(x - 1)(5x^2 - 8x + 9)$. M1 discriminant of the quadratic $= -116 < 0$. A1 so $x = 1$ is the only real root.",
+     "solution": "$5x^3 - 13x^2 + 17x - 9 = (x - 1)(5x^2 - 8x + 9)$ and $5x^2 - 8x + 9$ has discriminant $64 - 180 < 0$."
+    }
+   ]
+  },
+  {
+   "id": "q19",
+   "number": 19,
+   "stem": "The polynomial $4x^3 + kx^2 - 65x + 18$ is denoted by $\\mathrm f(x)$.",
+   "source": {
+    "question": "19",
+    "printed": 23,
+    "pdf": 35
+   },
+   "parts": [
+    {
+     "id": "q19a",
+     "label": "a",
+     "prompt": "Given that $(x + 2)$ is a factor of $\\mathrm f(x)$, find the value of $k$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "-29"
+      }
+     },
+     "source": {
+      "item": "19a"
+     },
+     "solution": "$-32 + 4k + 130 + 18 = 0$: $k = -29$."
+    },
+    {
+     "id": "q19b",
+     "label": "b",
+     "prompt": "When $k$ has this value, solve the equation $\\mathrm f(x) = 0$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "-2",
+        "1/4",
+        "9"
+       ]
+      }
+     },
+     "source": {
+      "item": "19b"
+     },
+     "solution": "$(x + 2)(4x - 1)(x - 9) = 0$."
+    },
+    {
+     "id": "q19c",
+     "label": "c",
+     "prompt": "Write down the roots of $\\mathrm f(x^2) = 0$.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "3",
+        "-3",
+        "1/2",
+        "-1/2"
+       ]
+      }
+     },
+     "source": {
+      "item": "19c"
+     },
+     "solution": "$x^2 = \\tfrac14$ or $9$: $\\pm\\tfrac12, \\pm3$."
+    }
+   ]
+  },
+  {
+   "id": "q20",
+   "number": 20,
+   "stem": "The polynomial $2x^3 - 5x^2 + ax + b$, where $a$ and $b$ are constants, is denoted by $\\mathrm f(x)$. It is given that when $\\mathrm f(x)$ is divided by $(x + 2)$ the remainder is 8 and that when $\\mathrm f(x)$ is divided by $(x - 1)$ the remainder is 50.",
+   "source": {
+    "question": "20",
+    "printed": 23,
+    "pdf": 35
+   },
+   "parts": [
+    {
+     "id": "q20a",
+     "label": "a",
+     "prompt": "Find the value of $a$ and the value of $b$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "3"
+      },
+      "b": {
+       "value": "50"
+      }
+     },
+     "source": {
+      "item": "20a"
+     },
+     "solution": "$-36 - 2a + b = 8$ and $-3 + a + b = 50$: $a = 3$, $b = 50$."
+    },
+    {
+     "id": "q20b",
+     "label": "b",
+     "prompt": "When $a$ and $b$ have these values, find the quotient and remainder when $\\mathrm f(x)$ is divided by $x^2 - x + 2$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "q",
+       "kind": "expression",
+       "label": "quotient ="
+      },
+      {
+       "id": "r",
+       "kind": "expression",
+       "label": "remainder ="
+      }
+     ],
+     "key": {
+      "q": {
+       "value": "2x-3"
+      },
+      "r": {
+       "value": "56-4x"
+      }
+     },
+     "source": {
+      "item": "20b"
+     },
+     "solution": "Quotient $2x - 3$, remainder $56 - 4x$."
+    }
+   ]
+  },
+  {
+   "id": "q21",
+   "number": 21,
+   "stem": "The polynomial $2x^3 - 9x^2 + ax + b$, where $a$ and $b$ are constants, is denoted by $\\mathrm f(x)$. It is given that $(x + 2)$ is a factor of $\\mathrm f(x)$, and that when $\\mathrm f(x)$ is divided by $(x + 1)$ the remainder is 30.",
+   "source": {
+    "question": "21",
+    "printed": 23,
+    "pdf": 35
+   },
+   "parts": [
+    {
+     "id": "q21a",
+     "label": "a",
+     "prompt": "Find the value of $a$ and the value of $b$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "-11"
+      },
+      "b": {
+       "value": "30"
+      }
+     },
+     "source": {
+      "item": "21a"
+     },
+     "solution": "$-52 - 2a + b = 0$ and $-11 - a + b = 30$: $a = -11$, $b = 30$."
+    },
+    {
+     "id": "q21b",
+     "label": "b",
+     "prompt": "When $a$ and $b$ have these values, solve the equation $\\mathrm f(x) = 0$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "-2",
+        "3/2",
+        "5"
+       ]
+      }
+     },
+     "source": {
+      "item": "21b"
+     },
+     "solution": "$(x + 2)(2x - 3)(x - 5) = 0$."
+    }
+   ]
+  },
+  {
+   "id": "q22",
+   "number": 22,
+   "stem": "The polynomial $x^3 + 3x^2 + 4x + 2$ is denoted by $\\mathrm f(x)$.",
+   "source": {
+    "question": "22",
+    "printed": 23,
+    "pdf": 35
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 21 Q4 June 2010",
+   "parts": [
+    {
+     "id": "q22i",
+     "label": "i",
+     "prompt": "Find the quotient and remainder when $\\mathrm f(x)$ is divided by $x^2 + x - 1$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "q",
+       "kind": "expression",
+       "label": "quotient ="
+      },
+      {
+       "id": "r",
+       "kind": "expression",
+       "label": "remainder ="
+      }
+     ],
+     "key": {
+      "q": {
+       "value": "x+2"
+      },
+      "r": {
+       "value": "3x+4"
+      }
+     },
+     "source": {
+      "item": "22i"
+     },
+     "solution": "Quotient $x + 2$, remainder $3x + 4$."
+    },
+    {
+     "id": "q22ii",
+     "label": "ii",
+     "prompt": "Use the factor theorem to show that $(x + 1)$ is a factor of $\\mathrm f(x)$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "22ii"
+     },
+     "criteria": "M1 evaluates $\\mathrm f(-1)$. A1 $= 0$, so $(x + 1)$ is a factor.",
+     "solution": "$\\mathrm f(-1) = -1 + 3 - 4 + 2 = 0$."
+    }
+   ]
+  },
+  {
+   "id": "q23",
+   "number": 23,
+   "stem": "The polynomial $4x^3 + ax^2 + 9x + 9$, where $a$ is a constant, is denoted by $\\mathrm p(x)$. It is given that when $\\mathrm p(x)$ is divided by $(2x - 1)$ the remainder is 10.",
+   "source": {
+    "question": "23",
+    "printed": 24,
+    "pdf": 36
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 21 Q5 November 2011",
+   "parts": [
+    {
+     "id": "q23i",
+     "label": "i",
+     "prompt": "Find the value of $a$ and hence verify that $(x - 3)$ is a factor of $\\mathrm p(x)$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "-16"
+      }
+     },
+     "source": {
+      "item": "23i"
+     },
+     "solution": "$\\tfrac12 + \\tfrac a4 + \\tfrac92 + 9 = 10$: $a = -16$; $\\mathrm p(3) = 108 - 144 + 27 + 9 = 0$."
+    },
+    {
+     "id": "q23ii",
+     "label": "ii",
+     "prompt": "When $a$ has this value, solve the equation $\\mathrm p(x) = 0$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "-1/2",
+        "3/2",
+        "3"
+       ]
+      }
+     },
+     "source": {
+      "item": "23ii"
+     },
+     "solution": "$(x - 3)(2x - 3)(2x + 1) = 0$."
+    }
+   ]
+  },
+  {
+   "id": "q24",
+   "number": 24,
+   "stem": "The polynomial $ax^3 - 5x^2 + bx + 9$, where $a$ and $b$ are constants, is denoted by $\\mathrm p(x)$. It is given that $(2x + 3)$ is a factor of $\\mathrm p(x)$, and that when $\\mathrm p(x)$ is divided by $(x + 1)$ the remainder is 8.",
+   "source": {
+    "question": "24",
+    "printed": 24,
+    "pdf": 36
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 21 Q4 June 2013",
+   "parts": [
+    {
+     "id": "q24i",
+     "label": "i",
+     "prompt": "Find the values of $a$ and $b$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "2"
+      },
+      "b": {
+       "value": "-6"
+      }
+     },
+     "source": {
+      "item": "24i"
+     },
+     "solution": "$-\\tfrac{27}{8}a - \\tfrac{45}{4} - \\tfrac32b + 9 = 0$ and $-a - 5 - b + 9 = 8$: $a = 2$, $b = -6$."
+    },
+    {
+     "id": "q24ii",
+     "label": "ii",
+     "prompt": "When $a$ and $b$ have these values, factorise $\\mathrm p(x)$ completely.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "f",
+       "kind": "expression",
+       "label": "p(x) =",
+       "hint": "as a product of factors"
+      }
+     ],
+     "key": {
+      "f": {
+       "value": "(2x+3)(x-1)(x-3)",
+       "factors": 3
+      }
+     },
+     "source": {
+      "item": "24ii"
+     },
+     "solution": "$(2x + 3)(x - 1)(x - 3)$."
+    }
+   ]
+  }
+ ]
 }

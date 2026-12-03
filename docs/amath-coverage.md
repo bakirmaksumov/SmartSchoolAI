@@ -21,7 +21,7 @@ Pages: printed page in the coursebook, PDF page in brackets. Questions: "book" �
 
 | Ch | Title | Status | Questions from | Review exercise | Answers | Questions | Parts | Drawing parts | Teacher-marked parts | Marks | Checks |
 |---:|---|---|---|---|---|---:|---:|---:|---:|---:|---|
-| 1 | Algebra | ready | equivalent | pp. 22–24 (PDF 34–36) | pp. 312–313 (PDF 324–325) | 24 | 44 | 0 | 4 | 143 | keys complete, sources unique |
+| 1 | Algebra | ready | book | pp. 22–24 (PDF 34–36) | pp. 312–313 (PDF 324–325) | 24 | 44 | 0 | 3 | 143 | keys complete, sources unique |
 | 2 | Logarithmic and exponential functions | ready | equivalent | pp. 50–51 (PDF 62–63) | pp. 315–316 (PDF 327–328) | 15 | 18 | 0 | 1 | 67 | keys complete, sources unique |
 | 3 | Trigonometry | ready | equivalent | pp. 74–75 (PDF 86–87) | pp. 319–319 (PDF 331–331) | 17 | 34 | 1 | 11 | 119 | keys complete, sources unique |
 | 4 | Differentiation | ready | equivalent | pp. 108–110 (PDF 120–122) | pp. 324–324 (PDF 336–336) | 13 | 26 | 0 | 6 | 100 | keys complete, sources unique |

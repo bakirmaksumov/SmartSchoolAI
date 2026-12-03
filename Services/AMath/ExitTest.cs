@@ -105,6 +105,18 @@ public sealed class ExitTest
 
     private static string? Text(JsonNode? n) => n is JsonValue v && v.TryGetValue<string>(out var s) ? s : null;
 
+    /// <summary>How many bracketed groups stand at the top level of the answer: "(3x + 1)(2x + 3)(x − 4)" → 3.</summary>
+    public static int BracketedFactors(string? text)
+    {
+        int depth = 0, groups = 0;
+        foreach (var c in text ?? "")
+        {
+            if (c == '(') { if (depth == 0) groups++; depth++; }
+            else if (c == ')') depth = Math.Max(0, depth - 1);
+        }
+        return groups;
+    }
+
     public static bool Correct(ExitInput input, JsonNode? given, JsonNode key)
     {
         int? dp = (int?)key["dp"], sf = (int?)key["sf"];
@@ -131,6 +143,9 @@ public sealed class ExitTest
                 var text = Text(given);
                 var accepted = key["values"] is JsonArray alts ? alts.Select(a => (string)a!).ToList() : new List<string> { (string)key["value"]! };
                 var plusC = (bool?)key["plusC"] ?? false;
+                // factors: "factorise completely" — the answer must be a product of at least this many bracketed
+                // factors, so typing the polynomial back unfactorised is not accepted.
+                if ((int?)key["factors"] is { } n && BracketedFactors(text) < n) return false;
                 return accepted.Any(a => MathAnswer.SameExpression(text, a, plusC));
             }
             case "choice":
