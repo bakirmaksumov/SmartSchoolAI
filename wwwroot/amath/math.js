@@ -17,7 +17,7 @@
     return String(raw ?? '').trim()
       .replace(/[−–—]/g, '-').replace(/[×·⋅]/g, '*').replace(/÷/g, '/').replace(/²/g, '^2').replace(/³/g, '^3').replace(/⁴/g, '^4')
       .replace(/(sin|cos|tan)\s*(\^\s*\(?\s*-\s*1\s*\)?|⁻¹)/g, 'arc$1')
-      .replace(/½/g, '(1/2)').replace(/π/g, 'pi').replace(/√/g, 'sqrt').replace(/∞/g, 'inf').replace(/\*\*/g, '^').replace(/theta/g, 'θ');
+      .replace(/½/g, '(1/2)').replace(/π/g, 'pi').replace(/√/g, 'sqrt').replace(/∞/g, 'inf').replace(/\*\*/g, '^').replace(/theta/g, 'θ').replace(/alpha/g, 'α');
   }
   function pow(b, e) {
     if (b < 0 && Math.abs(e - Math.round(e)) > 1e-12) {
@@ -50,7 +50,7 @@
       for (;;) {
         const c = peek();
         if (c === '*' || c === '/') { i++; const r = unary(), l = left; left = c === '*' ? v => l(v) * r(v) : v => l(v) / r(v); }
-        else if (/[A-Za-zθ0-9.(|]/.test(c)) { const r = power(), l = left; left = v => l(v) * r(v); }
+        else if (/[A-Za-zθα0-9.(|]/.test(c)) { const r = power(), l = left; left = v => l(v) * r(v); }
         else return left;
       }
     }
@@ -74,7 +74,7 @@
         i += m[0].length; const n = Number(m[0]); if (!Number.isFinite(n)) fail();
         return () => n;
       }
-      if (/[A-Za-zθ]/.test(c)) {
+      if (/[A-Za-zθα]/.test(c)) {
         for (const f of FUNC_NAMES) {
           if (s.startsWith(f, i) && (f === 'sqrt' || !/[A-Za-z]/.test(s[i + f.length] || ''))) {
             i += f.length;
@@ -222,6 +222,9 @@
   }
   function figure(spec, f) {
     let g = '';
+    // fills: shaded regions [{ points: [[x, y], …] }], under everything else; dashes: dashed segments [x1, y1, x2, y2].
+    for (const r of spec.fills || []) g += `<polygon class="am-fill" points="${r.points.map(p => f.X(p[0]).toFixed(1) + ',' + f.Y(p[1]).toFixed(1)).join(' ')}"/>`;
+    for (const s of spec.dashes || []) g += `<line class="am-curve am-dashed" x1="${f.X(s[0])}" y1="${f.Y(s[1])}" x2="${f.X(s[2])}" y2="${f.Y(s[3])}"/>`;
     for (const c of spec.curves || []) {
       const d = c.points ? c.points.map((p, i) => (i ? 'L' : 'M') + f.X(p[0]).toFixed(1) + ' ' + f.Y(p[1]).toFixed(1)).join(' ')
                          : curvePath(c.fn, c.from ?? f.x0, c.to ?? f.x1, f);

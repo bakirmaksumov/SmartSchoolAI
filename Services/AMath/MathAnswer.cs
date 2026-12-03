@@ -42,8 +42,8 @@ public static class MathAnswer
                 _ => ch.ToString()
             });
         }
-        // "theta" is how θ is typed on most keyboards.
-        return sb.ToString().Replace("**", "^").Replace("theta", "θ").Trim();
+        // "theta" and "alpha" are how θ and α are typed on most keyboards.
+        return sb.ToString().Replace("**", "^").Replace("theta", "θ").Replace("alpha", "α").Trim();
     }
 
     public static Expr? Parse(string? raw)

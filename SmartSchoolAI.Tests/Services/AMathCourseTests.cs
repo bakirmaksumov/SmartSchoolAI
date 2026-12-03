@@ -133,6 +133,14 @@ public class AMathCourseTests : IDisposable
     public void ReciprocalTrigonometry_IsUnderstood(string given, string key, bool same) => Assert.Equal(same, MathAnswer.SameExpression(given, key));
 
     [Theory]
+    [InlineData("8tan(alpha) - 2alpha", "8tan(α)-2α", true)]
+    [InlineData("8 tan α − 2α", "8tan(α)-2α", true)]
+    [InlineData("8tan(a) - 2a", "8tan(α)-2α", false)]                                            // a is another letter
+    [InlineData("r(1 + theta + cos theta + sin theta)", "r(1+θ+cos(θ)+sin(θ))", true)]
+    [InlineData("2πr + rα + 2r", "2pi r+r α+2r", true)]
+    public void GreekLetters_TypedOrSpelled(string given, string key, bool same) => Assert.Equal(same, MathAnswer.SameExpression(given, key));
+
+    [Theory]
     [InlineData("x^4 - x^2 + c", true)]
     [InlineData("x^4 - x^2 + C", true)]
     [InlineData("x^4 - x^2", true)]

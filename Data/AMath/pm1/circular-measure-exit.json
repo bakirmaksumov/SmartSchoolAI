@@ -1,102 +1,4451 @@
 {
-  "chapter": "pm1-circular-measure",
-  "version": 1,
-  "title": "Exit test · Circular measure",
-  "intro": "Ten questions, one for each question of the chapter’s review exercise. Give exact answers (with π and √) where asked, otherwise to 3 significant figures. Type θ as “theta” if your keyboard has no θ.",
-  "source": {
-    "book": "pm1", "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)", "chapter": 4,
-    "exercise": "End-of-chapter review exercise 4", "printed": [ 112, 115 ], "pdf": [ 124, 127 ],
-    "answers": { "printed": [ 300, 300 ], "pdf": [ 312, 312 ] },
-    "reproduction": "equivalent"
+ "chapter": "pm1-circular-measure",
+ "version": 2,
+ "title": "Exit test · Circular measure",
+ "intro": "The End-of-chapter review exercise of the coursebook. Typed answers are marked when you hand in; “show that” answers are marked by your teacher. Give exact answers (in terms of π, √3, …) or 3 significant figures. Type θ as theta and α as alpha.",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 4,
+  "exercise": "End-of-chapter review exercise 4",
+  "printed": [
+   112,
+   115
+  ],
+  "pdf": [
+   124,
+   127
+  ],
+  "answers": {
+   "printed": [
+    300,
+    300
+   ],
+   "pdf": [
+    312,
+    312
+   ]
   },
-  "notes": "Original questions written for SmartSchoolAI, one per item of the source exercise, same skills with different numbers; answers worked out independently. Diagrams are described in words.",
-  "questions": [
-    { "id": "q1", "number": 1, "stem": "$PQR$ is an equilateral triangle with sides $6$ cm; $M$ is the mid-point of $QR$. An arc of a circle with centre $P$ touches $QR$ at $M$ and meets $PQ$ at $X$ and $PR$ at $Y$. The two regions inside the triangle but outside the sector $PXY$ (near $Q$ and near $R$) are shaded.", "source": { "question": "1", "printed": 112, "pdf": 124 },
-      "parts": [
-        { "id": "q1a", "label": "(a)", "prompt": "Find the total perimeter of the shaded regions, exactly.", "marks": 5,
-          "inputs": [ { "id": "p", "kind": "number", "label": "perimeter =", "hint": "exact, e.g. 4 − √3 + π" } ], "key": { "p": { "value": "18-6sqrt(3)+sqrt(3)pi", "sf": 3 } }, "source": { "item": "1(a)" },
-          "solution": "Radius $PM = 3\\sqrt3$. Each region: $QX = 6 - 3\\sqrt3$ and $QM = 3$; the arc $XMY = 3\\sqrt3 \\times \\tfrac\\pi3 = \\sqrt3\\pi$. Total $2(9 - 3\\sqrt3) + \\sqrt3\\pi = 18 - 6\\sqrt3 + \\sqrt3\\pi$." },
-        { "id": "q1b", "label": "(b)", "prompt": "Find the total area of the shaded regions, exactly.", "marks": 3,
-          "inputs": [ { "id": "a", "kind": "number", "label": "area =" } ], "key": { "a": { "value": "9sqrt(3)-9pi/2", "sf": 3 } }, "source": { "item": "1(b)" },
-          "solution": "Triangle $\\tfrac{\\sqrt3}{4} \\times 36 = 9\\sqrt3$; sector $\\tfrac12 \\times 27 \\times \\tfrac\\pi3 = \\tfrac{9\\pi}{2}$; shaded $9\\sqrt3 - \\tfrac{9\\pi}{2}$." } ] },
-    { "id": "q2", "number": 2, "stem": "$OAB$ is a sector of a circle with centre $O$ and radius $6$ cm, with angle $BOA = \\theta$ radians. $OAC$ is a semicircle on the diameter $OA$, on the other side of $OA$. The area of the semicircle is twice the area of the sector.", "source": { "question": "2", "printed": 112, "pdf": 124 },
-      "parts": [
-        { "id": "q2i", "label": "(i)", "prompt": "Find $\\theta$ in terms of $\\pi$.", "marks": 3,
-          "inputs": [ { "id": "t", "kind": "number", "label": "θ =" } ], "key": { "t": { "value": "pi/8" } }, "source": { "item": "2(i)" },
-          "solution": "Semicircle $\\tfrac12\\pi \\times 3^2 = \\tfrac{9\\pi}{2} = 2 \\times \\tfrac12 \\times 36\\theta$, so $\\theta = \\tfrac{\\pi}{8}$." },
-        { "id": "q2ii", "label": "(ii)", "prompt": "Find the perimeter of the whole figure in terms of $\\pi$.", "marks": 2,
-          "inputs": [ { "id": "p", "kind": "number", "label": "perimeter =" } ], "key": { "p": { "value": "6+15pi/4" } }, "source": { "item": "2(ii)" },
-          "solution": "Arc $AB = \\tfrac{3\\pi}{4}$, $OB = 6$, semicircular arc $3\\pi$: $6 + \\tfrac{15\\pi}{4}$." } ] },
-    { "id": "q3", "number": 3, "stem": "In triangle $ABC$, $AB$ is perpendicular to $BC$, $AB = 6$ cm and angle $CAB = \\tfrac{\\pi}{3}$. The arc $DE$, centre $A$ and radius $3$ cm, meets $AC$ at $D$ and $AB$ at $E$. The region $BCDE$ (inside the triangle, outside the sector) is shaded.", "source": { "question": "3", "printed": 112, "pdf": 124 },
-      "parts": [
-        { "id": "q3i", "label": "(i)", "prompt": "Find the area of the shaded region, exactly.", "marks": 3,
-          "inputs": [ { "id": "a", "kind": "number", "label": "area =" } ], "key": { "a": { "value": "18sqrt(3)-3pi/2", "sf": 3 } }, "source": { "item": "3(i)" },
-          "solution": "$BC = 6\\tan\\tfrac\\pi3 = 6\\sqrt3$: triangle $18\\sqrt3$; sector $\\tfrac12 \\times 9 \\times \\tfrac\\pi3 = \\tfrac{3\\pi}{2}$." },
-        { "id": "q3ii", "label": "(ii)", "prompt": "Find the perimeter of the shaded region, exactly.", "marks": 3,
-          "inputs": [ { "id": "p", "kind": "number", "label": "perimeter =" } ], "key": { "p": { "value": "12+6sqrt(3)+pi", "sf": 3 } }, "source": { "item": "3(ii)" },
-          "solution": "$EB = 3$, $BC = 6\\sqrt3$, $CD = AC - 3 = 12 - 3 = 9$, arc $DE = \\pi$: $12 + 6\\sqrt3 + \\pi$." } ] },
-    { "id": "q4", "number": 4, "stem": "A metal plate $OABC$ is made of a sector $OAB$ of a circle with centre $O$ and radius $8$ cm, with angle $AOB = \\tfrac{\\pi}{3}$, and a triangle $OCB$ right-angled at $C$, where $OC$ is perpendicular to $OA$.", "source": { "question": "4", "printed": 113, "pdf": 125 },
-      "parts": [
-        { "id": "q4i", "label": "(i)", "prompt": "Find the perimeter of the plate, exactly.", "marks": 3,
-          "inputs": [ { "id": "p", "kind": "number", "label": "perimeter =" } ], "key": { "p": { "value": "12+4sqrt(3)+8pi/3", "sf": 3 } }, "source": { "item": "4(i)" },
-          "solution": "Angle $BOC = \\tfrac\\pi6$: $OC = 8\\cos\\tfrac\\pi6 = 4\\sqrt3$, $CB = 8\\sin\\tfrac\\pi6 = 4$. Perimeter $OA + \\text{arc } AB + BC + CO = 8 + \\tfrac{8\\pi}{3} + 4 + 4\\sqrt3$." },
-        { "id": "q4ii", "label": "(ii)", "prompt": "Find the area of the plate, exactly.", "marks": 3,
-          "inputs": [ { "id": "a", "kind": "number", "label": "area =" } ], "key": { "a": { "value": "32pi/3+8sqrt(3)", "sf": 3 } }, "source": { "item": "4(ii)" },
-          "solution": "Sector $\\tfrac12 \\times 64 \\times \\tfrac\\pi3 = \\tfrac{32\\pi}{3}$; triangle $\\tfrac12 \\times 4\\sqrt3 \\times 4 = 8\\sqrt3$." } ] },
-    { "id": "q5", "number": 5, "stem": "$OAB$ is a sector with centre $O$, radius $6$ cm and angle $AOB = \\tfrac{\\pi}{3}$. $C$ on $OA$ is such that $BC$ is perpendicular to $OA$. $D$ is on $BC$ and the arc $AD$ has centre $C$. The region $ABD$ is shaded.", "source": { "question": "5", "printed": 113, "pdf": 125 },
-      "parts": [
-        { "id": "q5i", "label": "(i)", "prompt": "Find $AC$.", "marks": 1,
-          "inputs": [ { "id": "ac", "kind": "number", "label": "AC =" } ], "key": { "ac": { "value": "3" } }, "source": { "item": "5(i)" },
-          "solution": "$OC = 6\\cos\\tfrac\\pi3 = 3$, so $AC = 6 - 3 = 3$." },
-        { "id": "q5ii", "label": "(ii)", "prompt": "Find the perimeter of the shaded region $ABD$, exactly.", "marks": 6,
-          "inputs": [ { "id": "p", "kind": "number", "label": "perimeter =" } ], "key": { "p": { "value": "7pi/2+3sqrt(3)-3", "sf": 3 } }, "source": { "item": "5(ii)" },
-          "solution": "Arc $AB = 2\\pi$; $BC = 6\\sin\\tfrac\\pi3 = 3\\sqrt3$, $CD = 3$, so $BD = 3\\sqrt3 - 3$; arc $AD$ is a quarter circle of radius 3: $\\tfrac{3\\pi}{2}$. Total $\\tfrac{7\\pi}{2} + 3\\sqrt3 - 3$." } ] },
-    { "id": "q6", "number": 6, "stem": "A piece of wire $20$ cm long is bent to form the perimeter of a sector of a circle of radius $r$ cm.", "source": { "question": "6", "printed": 113, "pdf": 125 },
-      "parts": [
-        { "id": "q6i", "label": "(i)", "prompt": "Show that the area of the sector, $A$ cm², is given by $A = 10r - r^2$.", "marks": 3,
-          "inputs": [ { "id": "show", "kind": "text", "placeholder": "Your working…" } ], "key": {}, "source": { "item": "6(i)" },
-          "criteria": "M1 2r + rθ = 20. M1 A = ½r²θ with rθ = 20 − 2r substituted. A1 A = 10r − r².",
-          "solution": "$2r + r\\theta = 20 \\Rightarrow r\\theta = 20 - 2r$; $A = \\tfrac12 r \\cdot r\\theta = \\tfrac12 r(20 - 2r) = 10r - r^2$." },
-        { "id": "q6ii", "label": "(ii)", "prompt": "Express $A$ in the form $a - (r - b)^2$.", "marks": 2,
-          "inputs": [ { "id": "a", "kind": "number", "label": "a =" }, { "id": "b", "kind": "number", "label": "b =" } ], "key": { "a": { "value": "25" }, "b": { "value": "5" } }, "source": { "item": "6(ii)" },
-          "solution": "$10r - r^2 = 25 - (r - 5)^2$." },
-        { "id": "q6iii", "label": "(iii)", "prompt": "State the greatest value of $A$ and find the angle of the sector for it.", "marks": 2,
-          "inputs": [ { "id": "a", "kind": "number", "label": "greatest A =" }, { "id": "t", "kind": "number", "label": "angle θ =" } ], "key": { "a": { "value": "25" }, "t": { "value": "2" } }, "source": { "item": "6(iii)" },
-          "solution": "$A = 25$ when $r = 5$; then $5\\theta = 20 - 10$, $\\theta = 2$ radians." } ] },
-    { "id": "q7", "number": 7, "stem": "A circle has centre $A$ and radius $r$; its diameters $CAD$ and $BAE$ are perpendicular. A larger circle has centre $B$ and passes through $C$ and $D$. The region inside the smaller circle but outside the larger one is shaded.", "source": { "question": "7", "printed": 114, "pdf": 126 },
-      "parts": [
-        { "id": "q7i", "label": "(i)", "prompt": "Show that the radius of the larger circle is $r\\sqrt2$.", "marks": 1,
-          "inputs": [ { "id": "show", "kind": "text", "placeholder": "Your working…" } ], "key": {}, "source": { "item": "7(i)" },
-          "criteria": "B1 BC² = r² + r² (right angle at A), so BC = r√2.", "solution": "Triangle $BAC$ has a right angle at $A$: $BC^2 = r^2 + r^2$, $BC = r\\sqrt2$." },
-        { "id": "q7ii", "label": "(ii)", "prompt": "Find the area of the shaded region in terms of $r$.", "marks": 6,
-          "inputs": [ { "id": "a", "kind": "expression", "label": "area =" } ], "key": { "a": { "value": "r^2" } }, "source": { "item": "7(ii)" },
-          "solution": "Half the small circle beyond $CD$: $\\tfrac12\\pi r^2$. The large circle's segment beyond $CD$: sector $\\tfrac12(2r^2)\\tfrac\\pi2 = \\tfrac{\\pi r^2}{2}$ minus triangle $BCD$, $r^2$. Shaded: $\\tfrac{\\pi r^2}{2} - \\left(\\tfrac{\\pi r^2}{2} - r^2\\right) = r^2$." } ] },
-    { "id": "q8", "number": 8, "stem": "$AOB$ is a quarter circle with centre $O$ and radius $10$ cm. $C$ lies on the arc $AB$ and $D$ on $OB$, with $CD$ parallel to $AO$, and angle $AOC = \\tfrac{\\pi}{6}$. The region $BCD$ (bounded by the arc $CB$, $BD$ and $DC$) is shaded.", "source": { "question": "8", "printed": 114, "pdf": 126 },
-      "parts": [
-        { "id": "q8i", "label": "(i)", "prompt": "Find the perimeter of the shaded region, exactly.", "marks": 4,
-          "inputs": [ { "id": "p", "kind": "number", "label": "perimeter =" } ], "key": { "p": { "value": "10pi/3+5sqrt(3)+5", "sf": 3 } }, "source": { "item": "8(i)" },
-          "solution": "Arc $CB = 10 \\times \\tfrac\\pi3$; $CD = 10\\cos\\tfrac\\pi6 = 5\\sqrt3$; $OD = 10\\sin\\tfrac\\pi6 = 5$, so $BD = 5$." },
-        { "id": "q8ii", "label": "(ii)", "prompt": "Find the area of the shaded region, exactly.", "marks": 3,
-          "inputs": [ { "id": "a", "kind": "number", "label": "area =" } ], "key": { "a": { "value": "50pi/3-25sqrt(3)/2", "sf": 3 } }, "source": { "item": "8(ii)" },
-          "solution": "Sector $OCB$: $\\tfrac12 \\times 100 \\times \\tfrac\\pi3 = \\tfrac{50\\pi}{3}$, minus triangle $OCD$: $\\tfrac12 \\times 5 \\times 5\\sqrt3 = \\tfrac{25\\sqrt3}{2}$." } ] },
-    { "id": "q9", "number": 9, "stem": "$AB$ is an arc of a circle with centre $O$ and radius $6$ cm, with angle $AOB = \\theta$ radians. $D$ on $OB$ is such that $AD$ is perpendicular to $OB$. The arc $DC$, centre $O$, meets $OA$ at $C$. The region $ABDC$ is shaded.", "source": { "question": "9", "printed": 114, "pdf": 126 },
-      "parts": [
-        { "id": "q9i", "label": "(i)", "prompt": "For $\\theta = \\tfrac{\\pi}{3}$, find the perimeter of the shaded region, exactly.", "marks": 4,
-          "inputs": [ { "id": "p", "kind": "number", "label": "perimeter =" } ], "key": { "p": { "value": "6+3pi", "sf": 3 } }, "source": { "item": "9(i)" },
-          "solution": "$OD = 6\\cos\\tfrac\\pi3 = 3$: arc $AB = 2\\pi$, $BD = 3$, arc $DC = 3 \\times \\tfrac\\pi3 = \\pi$, $CA = 3$: $6 + 3\\pi$." },
-        { "id": "q9ii", "label": "(ii)", "prompt": "For $\\theta = \\tfrac{\\pi}{3}$, the area of the shaded region is $k\\pi$. Find $k$.", "marks": 4,
-          "inputs": [ { "id": "k", "kind": "number", "label": "k =" } ], "key": { "k": { "value": "9/2" } }, "source": { "item": "9(ii)" },
-          "solution": "$\\tfrac12 \\times 36 \\times \\tfrac\\pi3 - \\tfrac12 \\times 9 \\times \\tfrac\\pi3 = 6\\pi - \\tfrac{3\\pi}{2} = \\tfrac{9\\pi}{2}$." } ] },
-    { "id": "q10", "number": 10, "stem": "A metal plate is made of two pieces fixed together: a minor sector $OABCD$ of a circle with centre $O$ and radius $2r$, with angle $AOD = \\theta$ radians, and a major sector $OAED$ of a circle with centre $O$ and radius $r$ (angle $2\\pi - \\theta$). Type θ as “theta”.", "source": { "question": "10", "printed": 115, "pdf": 127 },
-      "parts": [
-        { "id": "q10i", "label": "(i)", "prompt": "Find the perimeter of the plate in terms of $r$, $\\theta$ and $\\pi$.", "marks": 3,
-          "inputs": [ { "id": "p", "kind": "expression", "label": "perimeter =" } ], "key": { "p": { "value": "rθ+2πr+2r" } }, "source": { "item": "10(i)" },
-          "solution": "Arc of radius $2r$: $2r\\theta$; arc of radius $r$: $r(2\\pi - \\theta)$; two straight edges of length $r$: total $r\\theta + 2\\pi r + 2r$." },
-        { "id": "q10ii", "label": "(ii)", "prompt": "Find the area of the plate in terms of $r$, $\\theta$ and $\\pi$.", "marks": 3,
-          "inputs": [ { "id": "a", "kind": "expression", "label": "area =" } ], "key": { "a": { "value": "3r^2θ/2+πr^2" } }, "source": { "item": "10(ii)" },
-          "solution": "$\\tfrac12(2r)^2\\theta + \\tfrac12 r^2(2\\pi - \\theta) = \\tfrac32 r^2\\theta + \\pi r^2$." },
-        { "id": "q10iii", "label": "(iii)", "prompt": "The two pieces are equal in area. Find $\\theta$ in terms of $\\pi$.", "marks": 2,
-          "inputs": [ { "id": "t", "kind": "number", "label": "θ =" } ], "key": { "t": { "value": "2pi/5" } }, "source": { "item": "10(iii)" },
-          "solution": "$2r^2\\theta = \\tfrac12 r^2(2\\pi - \\theta) \\Rightarrow 5\\theta = 2\\pi$, $\\theta = \\tfrac{2\\pi}{5}$." } ] }
-  ]
+  "reproduction": "book"
+ },
+ "notes": "Version 2: the review exercise as printed in the coursebook (used with the school's permission), keys from the book's Answers, each recomputed. Diagrams redrawn from the stated geometry (angles chosen to look like the book's).",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "stem": "The diagram shows an equilateral triangle, $PQR$, with side length 5 cm. $M$ is the midpoint of the line $QR$. An arc of a circle, centre $P$, touches $QR$ at $M$ and meets $PQ$ at $X$ and $PR$ at $Y$. Find in terms of $\\pi$ and $\\sqrt3$:",
+   "figure": {
+    "xMin": -0.6,
+    "xMax": 5.6,
+    "yMin": -0.7,
+    "yMax": 4.8,
+    "axes": false,
+    "grid": false,
+    "width": 460,
+    "height": 405,
+    "alt": "Equilateral triangle PQR; an arc centre P touches QR at M and meets PQ at X and PR at Y; the two pieces of the triangle outside the arc are shaded",
+    "fills": [
+     {
+      "points": [
+       [
+        4.330127018922193,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        3.75,
+        2.1650635094610964
+       ],
+       [
+        3.75,
+        2.165
+       ],
+       [
+        3.819,
+        2.041
+       ],
+       [
+        3.884,
+        1.915
+       ],
+       [
+        3.944,
+        1.787
+       ],
+       [
+        4.001,
+        1.657
+       ],
+       [
+        4.053,
+        1.525
+       ],
+       [
+        4.1,
+        1.392
+       ],
+       [
+        4.144,
+        1.257
+       ],
+       [
+        4.183,
+        1.121
+       ],
+       [
+        4.217,
+        0.983
+       ],
+       [
+        4.247,
+        0.845
+       ],
+       [
+        4.272,
+        0.705
+       ],
+       [
+        4.293,
+        0.565
+       ],
+       [
+        4.309,
+        0.424
+       ],
+       [
+        4.321,
+        0.283
+       ],
+       [
+        4.328,
+        0.142
+       ],
+       [
+        4.33,
+        0
+       ]
+      ]
+     },
+     {
+      "points": [
+       [
+        3.75,
+        2.1650635094610964
+       ],
+       [
+        2.5,
+        4.330127018922193
+       ],
+       [
+        2.165,
+        3.75
+       ],
+       [
+        2.165,
+        3.75
+       ],
+       [
+        2.287,
+        3.677
+       ],
+       [
+        2.406,
+        3.6
+       ],
+       [
+        2.522,
+        3.52
+       ],
+       [
+        2.636,
+        3.435
+       ],
+       [
+        2.747,
+        3.347
+       ],
+       [
+        2.855,
+        3.256
+       ],
+       [
+        2.96,
+        3.16
+       ],
+       [
+        3.062,
+        3.062
+       ],
+       [
+        3.16,
+        2.96
+       ],
+       [
+        3.256,
+        2.855
+       ],
+       [
+        3.347,
+        2.747
+       ],
+       [
+        3.435,
+        2.636
+       ],
+       [
+        3.52,
+        2.522
+       ],
+       [
+        3.6,
+        2.406
+       ],
+       [
+        3.677,
+        2.287
+       ],
+       [
+        3.75,
+        2.165
+       ]
+      ]
+     }
+    ],
+    "segments": [
+     [
+      0,
+      0,
+      5,
+      0
+     ],
+     [
+      5,
+      0,
+      2.5,
+      4.33
+     ],
+     [
+      2.5,
+      4.33,
+      0,
+      0
+     ]
+    ],
+    "curves": [
+     {
+      "points": [
+       [
+        4.33,
+        0
+       ],
+       [
+        4.329,
+        0.094
+       ],
+       [
+        4.326,
+        0.189
+       ],
+       [
+        4.321,
+        0.283
+       ],
+       [
+        4.314,
+        0.377
+       ],
+       [
+        4.304,
+        0.471
+       ],
+       [
+        4.293,
+        0.565
+       ],
+       [
+        4.28,
+        0.659
+       ],
+       [
+        4.264,
+        0.752
+       ],
+       [
+        4.247,
+        0.845
+       ],
+       [
+        4.227,
+        0.937
+       ],
+       [
+        4.206,
+        1.029
+       ],
+       [
+        4.183,
+        1.121
+       ],
+       [
+        4.157,
+        1.212
+       ],
+       [
+        4.13,
+        1.302
+       ],
+       [
+        4.1,
+        1.392
+       ],
+       [
+        4.069,
+        1.481
+       ],
+       [
+        4.036,
+        1.569
+       ],
+       [
+        4.001,
+        1.657
+       ],
+       [
+        3.963,
+        1.744
+       ],
+       [
+        3.924,
+        1.83
+       ],
+       [
+        3.884,
+        1.915
+       ],
+       [
+        3.841,
+        1.999
+       ],
+       [
+        3.796,
+        2.083
+       ],
+       [
+        3.75,
+        2.165
+       ],
+       [
+        3.702,
+        2.246
+       ],
+       [
+        3.652,
+        2.327
+       ],
+       [
+        3.6,
+        2.406
+       ],
+       [
+        3.547,
+        2.484
+       ],
+       [
+        3.492,
+        2.56
+       ],
+       [
+        3.435,
+        2.636
+       ],
+       [
+        3.377,
+        2.71
+       ],
+       [
+        3.317,
+        2.783
+       ],
+       [
+        3.256,
+        2.855
+       ],
+       [
+        3.193,
+        2.925
+       ],
+       [
+        3.128,
+        2.994
+       ],
+       [
+        3.062,
+        3.062
+       ],
+       [
+        2.994,
+        3.128
+       ],
+       [
+        2.925,
+        3.193
+       ],
+       [
+        2.855,
+        3.256
+       ],
+       [
+        2.783,
+        3.317
+       ],
+       [
+        2.71,
+        3.377
+       ],
+       [
+        2.636,
+        3.435
+       ],
+       [
+        2.56,
+        3.492
+       ],
+       [
+        2.484,
+        3.547
+       ],
+       [
+        2.406,
+        3.6
+       ],
+       [
+        2.327,
+        3.652
+       ],
+       [
+        2.246,
+        3.702
+       ],
+       [
+        2.165,
+        3.75
+       ]
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "x": -0.35,
+      "y": -0.35,
+      "text": "P"
+     },
+     {
+      "x": 5.1,
+      "y": -0.35,
+      "text": "Q"
+     },
+     {
+      "x": 2.45,
+      "y": 4.55,
+      "text": "R"
+     },
+     {
+      "x": 4.230127018922193,
+      "y": -0.4,
+      "text": "X"
+     },
+     {
+      "x": 1.75,
+      "y": 3.85,
+      "text": "Y"
+     },
+     {
+      "x": 3.95,
+      "y": 2.25,
+      "text": "M"
+     }
+    ]
+   },
+   "source": {
+    "question": "1",
+    "printed": 112,
+    "pdf": 124
+   },
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "the total perimeter of the shaded region",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "perimeter =",
+       "suffix": "cm",
+       "hint": "exact (π, √3 …) or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "15-5sqrt(3)+5sqrt(3)pi/6",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "1a"
+     },
+     "solution": "Radius $PM = \\tfrac{5\\sqrt3}{2}$; arc $XY = \\tfrac{5\\sqrt3}{2} \\cdot \\tfrac\\pi3$; $XQ + RY = 2\\left(5 - \\tfrac{5\\sqrt3}{2}\\right)$, $QR = 5$: $15 - 5\\sqrt3 + \\tfrac{5\\sqrt3\\pi}{6}$."
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "the total area of the shaded region.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "area =",
+       "suffix": "cm²",
+       "hint": "exact (π, √3 …) or 3 s.f."
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "25sqrt(3)/4-25pi/8",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "1b"
+     },
+     "solution": "Triangle $\\tfrac{25\\sqrt3}{4}$ minus sector $\\tfrac12 \\cdot \\tfrac{75}{4} \\cdot \\tfrac\\pi3$: $\\tfrac{25\\sqrt3}{4} - \\tfrac{25\\pi}{8}$."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "stem": "In the diagram, $OAB$ is a sector of a circle with centre $O$ and radius 8 cm. Angle $BOA$ is $\\alpha$ radians. $OAC$ is a semicircle with diameter $OA$. The area of the semicircle $OAC$ is twice the area of the sector $OAB$.",
+   "figure": {
+    "xMin": -1,
+    "xMax": 9.4,
+    "yMin": -4.8,
+    "yMax": 3.9,
+    "axes": false,
+    "grid": false,
+    "width": 460,
+    "height": 385,
+    "alt": "Sector OAB of radius 8 cm with angle α at O above the dashed diameter OA, and a semicircle OCA below OA",
+    "segments": [
+     [
+      0,
+      0,
+      7.391,
+      3.061
+     ]
+    ],
+    "dashes": [
+     [
+      0,
+      0,
+      8,
+      0
+     ]
+    ],
+    "curves": [
+     {
+      "points": [
+       [
+        8,
+        0
+       ],
+       [
+        7.996,
+        0.262
+       ],
+       [
+        7.983,
+        0.523
+       ],
+       [
+        7.961,
+        0.784
+       ],
+       [
+        7.932,
+        1.044
+       ],
+       [
+        7.893,
+        1.303
+       ],
+       [
+        7.846,
+        1.561
+       ],
+       [
+        7.791,
+        1.817
+       ],
+       [
+        7.727,
+        2.071
+       ],
+       [
+        7.656,
+        2.322
+       ],
+       [
+        7.575,
+        2.572
+       ],
+       [
+        7.487,
+        2.818
+       ],
+       [
+        7.391,
+        3.061
+       ]
+      ]
+     },
+     {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        0.009,
+        -0.262
+       ],
+       [
+        0.034,
+        -0.522
+       ],
+       [
+        0.077,
+        -0.78
+       ],
+       [
+        0.136,
+        -1.035
+       ],
+       [
+        0.212,
+        -1.286
+       ],
+       [
+        0.304,
+        -1.531
+       ],
+       [
+        0.413,
+        -1.769
+       ],
+       [
+        0.536,
+        -2
+       ],
+       [
+        0.674,
+        -2.222
+       ],
+       [
+        0.827,
+        -2.435
+       ],
+       [
+        0.993,
+        -2.637
+       ],
+       [
+        1.172,
+        -2.828
+       ],
+       [
+        1.363,
+        -3.007
+       ],
+       [
+        1.565,
+        -3.173
+       ],
+       [
+        1.778,
+        -3.326
+       ],
+       [
+        2,
+        -3.464
+       ],
+       [
+        2.231,
+        -3.587
+       ],
+       [
+        2.469,
+        -3.696
+       ],
+       [
+        2.714,
+        -3.788
+       ],
+       [
+        2.965,
+        -3.864
+       ],
+       [
+        3.22,
+        -3.923
+       ],
+       [
+        3.478,
+        -3.966
+       ],
+       [
+        3.738,
+        -3.991
+       ],
+       [
+        4,
+        -4
+       ],
+       [
+        4.262,
+        -3.991
+       ],
+       [
+        4.522,
+        -3.966
+       ],
+       [
+        4.78,
+        -3.923
+       ],
+       [
+        5.035,
+        -3.864
+       ],
+       [
+        5.286,
+        -3.788
+       ],
+       [
+        5.531,
+        -3.696
+       ],
+       [
+        5.769,
+        -3.587
+       ],
+       [
+        6,
+        -3.464
+       ],
+       [
+        6.222,
+        -3.326
+       ],
+       [
+        6.435,
+        -3.173
+       ],
+       [
+        6.637,
+        -3.007
+       ],
+       [
+        6.828,
+        -2.828
+       ],
+       [
+        7.007,
+        -2.637
+       ],
+       [
+        7.173,
+        -2.435
+       ],
+       [
+        7.326,
+        -2.222
+       ],
+       [
+        7.464,
+        -2
+       ],
+       [
+        7.587,
+        -1.769
+       ],
+       [
+        7.696,
+        -1.531
+       ],
+       [
+        7.788,
+        -1.286
+       ],
+       [
+        7.864,
+        -1.035
+       ],
+       [
+        7.923,
+        -0.78
+       ],
+       [
+        7.966,
+        -0.522
+       ],
+       [
+        7.991,
+        -0.262
+       ],
+       [
+        8,
+        0
+       ]
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "x": -0.6,
+      "y": -0.15,
+      "text": "O"
+     },
+     {
+      "x": 8.2,
+      "y": -0.15,
+      "text": "A"
+     },
+     {
+      "x": 7.5,
+      "y": 3.35,
+      "text": "B"
+     },
+     {
+      "x": 3.9,
+      "y": -4.6,
+      "text": "C"
+     },
+     {
+      "x": 3.4,
+      "y": 1.75,
+      "text": "8 cm"
+     },
+     {
+      "x": 3.4,
+      "y": -0.55,
+      "text": "8 cm"
+     },
+     {
+      "x": 1.4,
+      "y": 0.25,
+      "text": "α rad"
+     }
+    ]
+   },
+   "source": {
+    "question": "2",
+    "printed": 112,
+    "pdf": 124
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 11 Q3 June 2013",
+   "parts": [
+    {
+     "id": "q2i",
+     "label": "i",
+     "prompt": "Find $\\alpha$ in terms of $\\pi$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "α =",
+       "hint": "e.g. π/5"
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "pi/8",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "2i"
+     },
+     "solution": "$8\\pi = 2 \\cdot 32\\alpha$: $\\alpha = \\tfrac\\pi8$."
+    },
+    {
+     "id": "q2ii",
+     "label": "ii",
+     "prompt": "Find the perimeter of the complete figure in terms of $\\pi$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "perimeter =",
+       "suffix": "cm",
+       "hint": "exact (π, √3 …) or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "8+5pi",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "2ii"
+     },
+     "solution": "$OB + \\text{arc } AB + \\text{semicircle} = 8 + \\pi + 4\\pi$."
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "stem": "The diagram shows triangle $ABC$ in which $AB$ is perpendicular to $BC$. The length of $AB$ is 4 cm and angle $CAB$ is $\\alpha$ radians. The arc $DE$ with centre $A$ and radius 2 cm meets $AC$ at $D$ and $AB$ at $E$. Find, in terms of $\\alpha$,",
+   "figure": {
+    "xMin": -0.6,
+    "xMax": 4.8,
+    "yMin": -0.7,
+    "yMax": 2.9,
+    "axes": false,
+    "grid": false,
+    "width": 460,
+    "height": 317,
+    "alt": "Right-angled triangle ABC with the right angle at B; an arc DE of radius 2 cm centre A; the region between the arc and BC is shaded",
+    "fills": [
+     {
+      "points": [
+       [
+        1.715,
+        1.028
+       ],
+       [
+        4,
+        2.398
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        1.999,
+        0.067
+       ],
+       [
+        1.995,
+        0.135
+       ],
+       [
+        1.99,
+        0.202
+       ],
+       [
+        1.982,
+        0.269
+       ],
+       [
+        1.972,
+        0.336
+       ],
+       [
+        1.959,
+        0.402
+       ],
+       [
+        1.944,
+        0.468
+       ],
+       [
+        1.928,
+        0.533
+       ],
+       [
+        1.908,
+        0.598
+       ],
+       [
+        1.887,
+        0.662
+       ],
+       [
+        1.864,
+        0.726
+       ],
+       [
+        1.838,
+        0.788
+       ],
+       [
+        1.811,
+        0.85
+       ],
+       [
+        1.781,
+        0.91
+       ],
+       [
+        1.749,
+        0.97
+       ],
+       [
+        1.715,
+        1.028
+       ]
+      ]
+     }
+    ],
+    "segments": [
+     [
+      0,
+      0,
+      4,
+      0
+     ],
+     [
+      4,
+      0,
+      4,
+      2.398
+     ],
+     [
+      4,
+      2.398,
+      0,
+      0
+     ]
+    ],
+    "curves": [
+     {
+      "points": [
+       [
+        2,
+        0
+       ],
+       [
+        1.999,
+        0.067
+       ],
+       [
+        1.995,
+        0.135
+       ],
+       [
+        1.99,
+        0.202
+       ],
+       [
+        1.982,
+        0.269
+       ],
+       [
+        1.972,
+        0.336
+       ],
+       [
+        1.959,
+        0.402
+       ],
+       [
+        1.944,
+        0.468
+       ],
+       [
+        1.928,
+        0.533
+       ],
+       [
+        1.908,
+        0.598
+       ],
+       [
+        1.887,
+        0.662
+       ],
+       [
+        1.864,
+        0.726
+       ],
+       [
+        1.838,
+        0.788
+       ],
+       [
+        1.811,
+        0.85
+       ],
+       [
+        1.781,
+        0.91
+       ],
+       [
+        1.749,
+        0.97
+       ],
+       [
+        1.715,
+        1.028
+       ]
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "x": -0.4,
+      "y": -0.1,
+      "text": "A"
+     },
+     {
+      "x": 4.12,
+      "y": -0.1,
+      "text": "B"
+     },
+     {
+      "x": 4.1,
+      "y": 2.45,
+      "text": "C"
+     },
+     {
+      "x": 1.62,
+      "y": 1.3,
+      "text": "D"
+     },
+     {
+      "x": 1.95,
+      "y": -0.4,
+      "text": "E"
+     },
+     {
+      "x": 0.45,
+      "y": 0.1,
+      "text": "α rad"
+     },
+     {
+      "x": 1.9,
+      "y": -0.65,
+      "text": "4 cm"
+     },
+     {
+      "x": 0.6,
+      "y": 0.85,
+      "text": "2 cm"
+     }
+    ]
+   },
+   "source": {
+    "question": "3",
+    "printed": 112,
+    "pdf": 124
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 11 Q6 June 2014",
+   "parts": [
+    {
+     "id": "q3i",
+     "label": "i",
+     "prompt": "the area of the shaded region,",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "expression",
+       "label": "area =",
+       "hint": "type α as alpha, e.g. 3tan(alpha) − alpha"
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "8tan(α)-2α"
+      }
+     },
+     "source": {
+      "item": "3i"
+     },
+     "solution": "$\\tfrac12 \\cdot 4 \\cdot 4\\tan\\alpha - \\tfrac12 \\cdot 2^2\\alpha = 8\\tan\\alpha - 2\\alpha$."
+    },
+    {
+     "id": "q3ii",
+     "label": "ii",
+     "prompt": "the perimeter of the shaded region.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "expression",
+       "label": "perimeter ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "4/cos(α)+4tan(α)+2α"
+      }
+     },
+     "source": {
+      "item": "3ii"
+     },
+     "solution": "$DC + CB + BE + \\text{arc } ED = \\left(\\tfrac{4}{\\cos\\alpha} - 2\\right) + 4\\tan\\alpha + 2 + 2\\alpha$."
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "stem": "The diagram represents a metal plate $OABC$, consisting of a sector $OAB$ of a circle with centre $O$ and radius $r$, together with a triangle $OCB$ which is right-angled at $C$. Angle $AOB = \\theta$ radians and $OC$ is perpendicular to $OA$.",
+   "figure": {
+    "xMin": -0.6,
+    "xMax": 5.6,
+    "yMin": -0.6,
+    "yMax": 3.3,
+    "axes": false,
+    "grid": false,
+    "width": 460,
+    "height": 302,
+    "alt": "Plate OABC: sector OAB of radius r and angle θ, with triangle OCB right-angled at C above O",
+    "segments": [
+     [
+      0,
+      0,
+      5,
+      0
+     ],
+     [
+      4.236,
+      2.656,
+      0,
+      2.656
+     ],
+     [
+      0,
+      2.656,
+      0,
+      0
+     ]
+    ],
+    "dashes": [
+     [
+      0,
+      0,
+      4.236,
+      2.656
+     ]
+    ],
+    "curves": [
+     {
+      "points": [
+       [
+        5,
+        0
+       ],
+       [
+        4.997,
+        0.175
+       ],
+       [
+        4.988,
+        0.35
+       ],
+       [
+        4.972,
+        0.524
+       ],
+       [
+        4.951,
+        0.698
+       ],
+       [
+        4.924,
+        0.871
+       ],
+       [
+        4.89,
+        1.042
+       ],
+       [
+        4.851,
+        1.213
+       ],
+       [
+        4.805,
+        1.382
+       ],
+       [
+        4.754,
+        1.549
+       ],
+       [
+        4.697,
+        1.714
+       ],
+       [
+        4.634,
+        1.878
+       ],
+       [
+        4.565,
+        2.039
+       ],
+       [
+        4.491,
+        2.197
+       ],
+       [
+        4.412,
+        2.353
+       ],
+       [
+        4.327,
+        2.506
+       ],
+       [
+        4.236,
+        2.656
+       ]
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "x": -0.4,
+      "y": -0.35,
+      "text": "O"
+     },
+     {
+      "x": 5.05,
+      "y": -0.35,
+      "text": "A"
+     },
+     {
+      "x": 4.2,
+      "y": 2.9,
+      "text": "B"
+     },
+     {
+      "x": -0.35,
+      "y": 2.9,
+      "text": "C"
+     },
+     {
+      "x": 0.75,
+      "y": 0.15,
+      "text": "θ rad"
+     },
+     {
+      "x": 3.3,
+      "y": 2.25,
+      "text": "θ rad"
+     },
+     {
+      "x": 2.4,
+      "y": -0.4,
+      "text": "r"
+     },
+     {
+      "x": 2,
+      "y": 1.45,
+      "text": "r"
+     }
+    ]
+   },
+   "source": {
+    "question": "4",
+    "printed": 113,
+    "pdf": 125
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 11 Q5 November 2011",
+   "parts": [
+    {
+     "id": "q4i",
+     "label": "i",
+     "prompt": "Find an expression in terms of $r$ and $\\theta$ for the perimeter of the plate.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "expression",
+       "label": "perimeter =",
+       "hint": "type θ as theta"
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "r(1+θ+cos(θ)+sin(θ))"
+      }
+     },
+     "source": {
+      "item": "4i"
+     },
+     "solution": "$OA + \\text{arc } AB + BC + CO = r + r\\theta + r\\cos\\theta + r\\sin\\theta$."
+    },
+    {
+     "id": "q4ii",
+     "label": "ii",
+     "prompt": "For the case where $r = 10$ and $\\theta = \\tfrac15\\pi$, find the area of the plate.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "area ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "10pi+50sin(pi/5)cos(pi/5)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "4ii"
+     },
+     "solution": "$\\tfrac12 \\cdot 100 \\cdot \\tfrac\\pi5 + \\tfrac12 \\cdot 10\\cos\\tfrac\\pi5 \\cdot 10\\sin\\tfrac\\pi5 \\approx 55.2$."
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "stem": "The diagram shows a sector $OAB$ of a circle with centre $O$ and radius $r$. Angle $AOB$ is $\\theta$ radians. The point $C$ on $OA$ is such that $BC$ is perpendicular to $OA$. The point $D$ is on $BC$ and the circular arc $AD$ has centre $C$.",
+   "figure": {
+    "xMin": -0.6,
+    "xMax": 5.7,
+    "yMin": -0.6,
+    "yMax": 4.4,
+    "axes": false,
+    "grid": false,
+    "width": 460,
+    "height": 368,
+    "alt": "Sector OAB with angle θ at O; BC perpendicular to OA; an arc AD with centre C; the region ABD between the two arcs is shaded",
+    "fills": [
+     {
+      "points": [
+       [
+        3.108,
+        3.917
+       ],
+       [
+        3.281,
+        3.773
+       ],
+       [
+        3.447,
+        3.621
+       ],
+       [
+        3.607,
+        3.463
+       ],
+       [
+        3.759,
+        3.297
+       ],
+       [
+        3.904,
+        3.124
+       ],
+       [
+        4.04,
+        2.946
+       ],
+       [
+        4.169,
+        2.761
+       ],
+       [
+        4.289,
+        2.571
+       ],
+       [
+        4.4,
+        2.375
+       ],
+       [
+        4.502,
+        2.175
+       ],
+       [
+        4.596,
+        1.97
+       ],
+       [
+        4.679,
+        1.761
+       ],
+       [
+        4.754,
+        1.549
+       ],
+       [
+        4.819,
+        1.334
+       ],
+       [
+        4.874,
+        1.116
+       ],
+       [
+        4.919,
+        0.895
+       ],
+       [
+        4.955,
+        0.673
+       ],
+       [
+        4.98,
+        0.449
+       ],
+       [
+        4.995,
+        0.225
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        4.991,
+        0.185
+       ],
+       [
+        4.964,
+        0.369
+       ],
+       [
+        4.918,
+        0.549
+       ],
+       [
+        4.856,
+        0.724
+       ],
+       [
+        4.777,
+        0.892
+       ],
+       [
+        4.681,
+        1.051
+       ],
+       [
+        4.57,
+        1.2
+       ],
+       [
+        4.446,
+        1.338
+       ],
+       [
+        4.308,
+        1.462
+       ],
+       [
+        4.159,
+        1.573
+       ],
+       [
+        4,
+        1.669
+       ],
+       [
+        3.832,
+        1.748
+       ],
+       [
+        3.657,
+        1.81
+       ],
+       [
+        3.477,
+        1.856
+       ],
+       [
+        3.293,
+        1.883
+       ],
+       [
+        3.108,
+        1.892
+       ]
+      ]
+     }
+    ],
+    "segments": [
+     [
+      0,
+      0,
+      5,
+      0
+     ],
+     [
+      0,
+      0,
+      3.108,
+      3.917
+     ],
+     [
+      3.108,
+      3.917,
+      3.108,
+      0
+     ]
+    ],
+    "curves": [
+     {
+      "points": [
+       [
+        5,
+        0
+       ],
+       [
+        4.995,
+        0.225
+       ],
+       [
+        4.98,
+        0.449
+       ],
+       [
+        4.955,
+        0.673
+       ],
+       [
+        4.919,
+        0.895
+       ],
+       [
+        4.874,
+        1.116
+       ],
+       [
+        4.819,
+        1.334
+       ],
+       [
+        4.754,
+        1.549
+       ],
+       [
+        4.679,
+        1.761
+       ],
+       [
+        4.596,
+        1.97
+       ],
+       [
+        4.502,
+        2.175
+       ],
+       [
+        4.4,
+        2.375
+       ],
+       [
+        4.289,
+        2.571
+       ],
+       [
+        4.169,
+        2.761
+       ],
+       [
+        4.04,
+        2.946
+       ],
+       [
+        3.904,
+        3.124
+       ],
+       [
+        3.759,
+        3.297
+       ],
+       [
+        3.607,
+        3.463
+       ],
+       [
+        3.447,
+        3.621
+       ],
+       [
+        3.281,
+        3.773
+       ],
+       [
+        3.108,
+        3.917
+       ]
+      ]
+     },
+     {
+      "points": [
+       [
+        5,
+        0
+       ],
+       [
+        4.991,
+        0.185
+       ],
+       [
+        4.964,
+        0.369
+       ],
+       [
+        4.918,
+        0.549
+       ],
+       [
+        4.856,
+        0.724
+       ],
+       [
+        4.777,
+        0.892
+       ],
+       [
+        4.681,
+        1.051
+       ],
+       [
+        4.57,
+        1.2
+       ],
+       [
+        4.446,
+        1.338
+       ],
+       [
+        4.308,
+        1.462
+       ],
+       [
+        4.159,
+        1.573
+       ],
+       [
+        4,
+        1.669
+       ],
+       [
+        3.832,
+        1.748
+       ],
+       [
+        3.657,
+        1.81
+       ],
+       [
+        3.477,
+        1.856
+       ],
+       [
+        3.293,
+        1.883
+       ],
+       [
+        3.108,
+        1.892
+       ]
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "x": -0.4,
+      "y": -0.4,
+      "text": "O"
+     },
+     {
+      "x": 4.9,
+      "y": -0.4,
+      "text": "A"
+     },
+     {
+      "x": 3,
+      "y": 4.1,
+      "text": "B"
+     },
+     {
+      "x": 2.95,
+      "y": -0.4,
+      "text": "C"
+     },
+     {
+      "x": 2.75,
+      "y": 1.95,
+      "text": "D"
+     },
+     {
+      "x": 0.65,
+      "y": 0.15,
+      "text": "θ rad"
+     },
+     {
+      "x": 1.35,
+      "y": 2.15,
+      "text": "r"
+     }
+    ]
+   },
+   "source": {
+    "question": "5",
+    "printed": 113,
+    "pdf": 125
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 11 Q6 November 2012",
+   "parts": [
+    {
+     "id": "q5i",
+     "label": "i",
+     "prompt": "Find $AC$ in terms of $r$ and $\\theta$.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "ac",
+       "kind": "expression",
+       "label": "AC =",
+       "hint": "type θ as theta"
+      }
+     ],
+     "key": {
+      "ac": {
+       "value": "r-r cos(θ)"
+      }
+     },
+     "source": {
+      "item": "5i"
+     },
+     "solution": "$AC = r - r\\cos\\theta$."
+    },
+    {
+     "id": "q5ii",
+     "label": "ii",
+     "prompt": "Find the perimeter of the shaded region $ABD$ when $\\theta = \\tfrac13\\pi$ and $r = 4$, giving your answer as an exact value.",
+     "marks": 6,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "perimeter =",
+       "hint": "exact (π, √3 …) or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "7pi/3+2sqrt(3)-2",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "5ii"
+     },
+     "solution": "Arc $AB = \\tfrac{4\\pi}{3}$, $AC = 2$, arc $AD = \\pi$, $BD = 2\\sqrt3 - 2$: $\\tfrac{7\\pi}{3} + 2\\sqrt3 - 2$."
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "stem": "A piece of wire of length 24 cm is bent to form the perimeter of a sector of a circle of radius $r$ cm.",
+   "source": {
+    "question": "6",
+    "printed": 113,
+    "pdf": 125
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 11 Q5 June 2015",
+   "parts": [
+    {
+     "id": "q6i",
+     "label": "i",
+     "prompt": "Show that the area of the sector, $A$ cm², is given by $A = 12r - r^2$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "6i"
+     },
+     "criteria": "B1 $2r + r\\theta = 24$. M1 $A = \\tfrac12r^2\\theta$ with $\\theta = \\tfrac{24 - 2r}{r}$. A1 $A = 12r - r^2$.",
+     "solution": "$r\\theta = 24 - 2r$, so $A = \\tfrac12 r \\cdot r\\theta = \\tfrac12r(24 - 2r) = 12r - r^2$."
+    },
+    {
+     "id": "q6ii",
+     "label": "ii",
+     "prompt": "Express $A$ in the form $a - (r - b)^2$, where $a$ and $b$ are constants.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "36"
+      },
+      "b": {
+       "value": "6"
+      }
+     },
+     "source": {
+      "item": "6ii"
+     },
+     "solution": "$36 - (r - 6)^2$."
+    },
+    {
+     "id": "q6iii",
+     "label": "iii",
+     "prompt": "Given that $r$ can vary, state the greatest value of $A$ and find the corresponding angle of the sector.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "greatest A ="
+      },
+      {
+       "id": "t",
+       "kind": "number",
+       "label": "angle =",
+       "suffix": "rad"
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "36"
+      },
+      "t": {
+       "value": "2"
+      }
+     },
+     "source": {
+      "item": "6iii"
+     },
+     "solution": "$A = 36$ when $r = 6$; $\\theta = \\tfrac{12}{6} = 2$ rad."
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "stem": "The diagram shows a circle with centre $A$ and radius $r$. Diameters $CAD$ and $BAE$ are perpendicular to each other. A larger circle has centre $B$ and passes through $C$ and $D$.",
+   "figure": {
+    "xMin": -2.6,
+    "xMax": 1.3,
+    "yMin": -1.5,
+    "yMax": 1.5,
+    "axes": false,
+    "grid": false,
+    "width": 460,
+    "height": 358,
+    "alt": "A circle centre A with perpendicular diameters CAD and BAE, and a larger circle centre B through C and D; the part of the small circle outside the large one is shaded",
+    "fills": [
+     {
+      "points": [
+       [
+        0,
+        1
+       ],
+       [
+        0.098,
+        0.995
+       ],
+       [
+        0.195,
+        0.981
+       ],
+       [
+        0.29,
+        0.957
+       ],
+       [
+        0.383,
+        0.924
+       ],
+       [
+        0.471,
+        0.882
+       ],
+       [
+        0.556,
+        0.831
+       ],
+       [
+        0.634,
+        0.773
+       ],
+       [
+        0.707,
+        0.707
+       ],
+       [
+        0.773,
+        0.634
+       ],
+       [
+        0.831,
+        0.556
+       ],
+       [
+        0.882,
+        0.471
+       ],
+       [
+        0.924,
+        0.383
+       ],
+       [
+        0.957,
+        0.29
+       ],
+       [
+        0.981,
+        0.195
+       ],
+       [
+        0.995,
+        0.098
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        0.995,
+        -0.098
+       ],
+       [
+        0.981,
+        -0.195
+       ],
+       [
+        0.957,
+        -0.29
+       ],
+       [
+        0.924,
+        -0.383
+       ],
+       [
+        0.882,
+        -0.471
+       ],
+       [
+        0.831,
+        -0.556
+       ],
+       [
+        0.773,
+        -0.634
+       ],
+       [
+        0.707,
+        -0.707
+       ],
+       [
+        0.634,
+        -0.773
+       ],
+       [
+        0.556,
+        -0.831
+       ],
+       [
+        0.471,
+        -0.882
+       ],
+       [
+        0.383,
+        -0.924
+       ],
+       [
+        0.29,
+        -0.957
+       ],
+       [
+        0.195,
+        -0.981
+       ],
+       [
+        0.098,
+        -0.995
+       ],
+       [
+        0,
+        -1
+       ],
+       [
+        0,
+        -1
+       ],
+       [
+        0.063,
+        -0.932
+       ],
+       [
+        0.122,
+        -0.861
+       ],
+       [
+        0.176,
+        -0.786
+       ],
+       [
+        0.225,
+        -0.707
+       ],
+       [
+        0.268,
+        -0.625
+       ],
+       [
+        0.307,
+        -0.541
+       ],
+       [
+        0.339,
+        -0.455
+       ],
+       [
+        0.366,
+        -0.366
+       ],
+       [
+        0.387,
+        -0.276
+       ],
+       [
+        0.402,
+        -0.185
+       ],
+       [
+        0.411,
+        -0.092
+       ],
+       [
+        0.414,
+        0
+       ],
+       [
+        0.411,
+        0.092
+       ],
+       [
+        0.402,
+        0.185
+       ],
+       [
+        0.387,
+        0.276
+       ],
+       [
+        0.366,
+        0.366
+       ],
+       [
+        0.339,
+        0.455
+       ],
+       [
+        0.307,
+        0.541
+       ],
+       [
+        0.268,
+        0.625
+       ],
+       [
+        0.225,
+        0.707
+       ],
+       [
+        0.176,
+        0.786
+       ],
+       [
+        0.122,
+        0.861
+       ],
+       [
+        0.063,
+        0.932
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     }
+    ],
+    "segments": [
+     [
+      0,
+      1,
+      0,
+      -1
+     ],
+     [
+      -1,
+      0,
+      1,
+      0
+     ]
+    ],
+    "curves": [
+     {
+      "points": [
+       [
+        1,
+        0
+       ],
+       [
+        0.996,
+        0.087
+       ],
+       [
+        0.985,
+        0.174
+       ],
+       [
+        0.966,
+        0.259
+       ],
+       [
+        0.94,
+        0.342
+       ],
+       [
+        0.906,
+        0.423
+       ],
+       [
+        0.866,
+        0.5
+       ],
+       [
+        0.819,
+        0.574
+       ],
+       [
+        0.766,
+        0.643
+       ],
+       [
+        0.707,
+        0.707
+       ],
+       [
+        0.643,
+        0.766
+       ],
+       [
+        0.574,
+        0.819
+       ],
+       [
+        0.5,
+        0.866
+       ],
+       [
+        0.423,
+        0.906
+       ],
+       [
+        0.342,
+        0.94
+       ],
+       [
+        0.259,
+        0.966
+       ],
+       [
+        0.174,
+        0.985
+       ],
+       [
+        0.087,
+        0.996
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        -0.087,
+        0.996
+       ],
+       [
+        -0.174,
+        0.985
+       ],
+       [
+        -0.259,
+        0.966
+       ],
+       [
+        -0.342,
+        0.94
+       ],
+       [
+        -0.423,
+        0.906
+       ],
+       [
+        -0.5,
+        0.866
+       ],
+       [
+        -0.574,
+        0.819
+       ],
+       [
+        -0.643,
+        0.766
+       ],
+       [
+        -0.707,
+        0.707
+       ],
+       [
+        -0.766,
+        0.643
+       ],
+       [
+        -0.819,
+        0.574
+       ],
+       [
+        -0.866,
+        0.5
+       ],
+       [
+        -0.906,
+        0.423
+       ],
+       [
+        -0.94,
+        0.342
+       ],
+       [
+        -0.966,
+        0.259
+       ],
+       [
+        -0.985,
+        0.174
+       ],
+       [
+        -0.996,
+        0.087
+       ],
+       [
+        -1,
+        0
+       ],
+       [
+        -0.996,
+        -0.087
+       ],
+       [
+        -0.985,
+        -0.174
+       ],
+       [
+        -0.966,
+        -0.259
+       ],
+       [
+        -0.94,
+        -0.342
+       ],
+       [
+        -0.906,
+        -0.423
+       ],
+       [
+        -0.866,
+        -0.5
+       ],
+       [
+        -0.819,
+        -0.574
+       ],
+       [
+        -0.766,
+        -0.643
+       ],
+       [
+        -0.707,
+        -0.707
+       ],
+       [
+        -0.643,
+        -0.766
+       ],
+       [
+        -0.574,
+        -0.819
+       ],
+       [
+        -0.5,
+        -0.866
+       ],
+       [
+        -0.423,
+        -0.906
+       ],
+       [
+        -0.342,
+        -0.94
+       ],
+       [
+        -0.259,
+        -0.966
+       ],
+       [
+        -0.174,
+        -0.985
+       ],
+       [
+        -0.087,
+        -0.996
+       ],
+       [
+        0,
+        -1
+       ],
+       [
+        0.087,
+        -0.996
+       ],
+       [
+        0.174,
+        -0.985
+       ],
+       [
+        0.259,
+        -0.966
+       ],
+       [
+        0.342,
+        -0.94
+       ],
+       [
+        0.423,
+        -0.906
+       ],
+       [
+        0.5,
+        -0.866
+       ],
+       [
+        0.574,
+        -0.819
+       ],
+       [
+        0.643,
+        -0.766
+       ],
+       [
+        0.707,
+        -0.707
+       ],
+       [
+        0.766,
+        -0.643
+       ],
+       [
+        0.819,
+        -0.574
+       ],
+       [
+        0.866,
+        -0.5
+       ],
+       [
+        0.906,
+        -0.423
+       ],
+       [
+        0.94,
+        -0.342
+       ],
+       [
+        0.966,
+        -0.259
+       ],
+       [
+        0.985,
+        -0.174
+       ],
+       [
+        0.996,
+        -0.087
+       ],
+       [
+        1,
+        0
+       ]
+      ]
+     },
+     {
+      "points": [
+       [
+        0.414,
+        0
+       ],
+       [
+        0.411,
+        0.092
+       ],
+       [
+        0.402,
+        0.185
+       ],
+       [
+        0.387,
+        0.276
+       ],
+       [
+        0.366,
+        0.366
+       ],
+       [
+        0.339,
+        0.455
+       ],
+       [
+        0.307,
+        0.541
+       ],
+       [
+        0.268,
+        0.625
+       ],
+       [
+        0.225,
+        0.707
+       ],
+       [
+        0.176,
+        0.786
+       ],
+       [
+        0.122,
+        0.861
+       ],
+       [
+        0.063,
+        0.932
+       ],
+       [
+        0,
+        1
+       ],
+       [
+        -0.068,
+        1.063
+       ],
+       [
+        -0.139,
+        1.122
+       ],
+       [
+        -0.214,
+        1.176
+       ],
+       [
+        -0.293,
+        1.225
+       ],
+       [
+        -0.375,
+        1.268
+       ],
+       [
+        -0.459,
+        1.307
+       ],
+       [
+        -0.545,
+        1.339
+       ],
+       [
+        -0.634,
+        1.366
+       ],
+       [
+        -0.724,
+        1.387
+       ],
+       [
+        -0.815,
+        1.402
+       ],
+       [
+        -0.908,
+        1.411
+       ],
+       [
+        -1,
+        1.414
+       ],
+       [
+        -1.092,
+        1.411
+       ],
+       [
+        -1.185,
+        1.402
+       ],
+       [
+        -1.276,
+        1.387
+       ],
+       [
+        -1.366,
+        1.366
+       ],
+       [
+        -1.455,
+        1.339
+       ],
+       [
+        -1.541,
+        1.307
+       ],
+       [
+        -1.625,
+        1.268
+       ],
+       [
+        -1.707,
+        1.225
+       ],
+       [
+        -1.786,
+        1.176
+       ],
+       [
+        -1.861,
+        1.122
+       ],
+       [
+        -1.932,
+        1.063
+       ],
+       [
+        -2,
+        1
+       ],
+       [
+        -2.063,
+        0.932
+       ],
+       [
+        -2.122,
+        0.861
+       ],
+       [
+        -2.176,
+        0.786
+       ],
+       [
+        -2.225,
+        0.707
+       ],
+       [
+        -2.268,
+        0.625
+       ],
+       [
+        -2.307,
+        0.541
+       ],
+       [
+        -2.339,
+        0.455
+       ],
+       [
+        -2.366,
+        0.366
+       ],
+       [
+        -2.387,
+        0.276
+       ],
+       [
+        -2.402,
+        0.185
+       ],
+       [
+        -2.411,
+        0.092
+       ],
+       [
+        -2.414,
+        0
+       ],
+       [
+        -2.411,
+        -0.092
+       ],
+       [
+        -2.402,
+        -0.185
+       ],
+       [
+        -2.387,
+        -0.276
+       ],
+       [
+        -2.366,
+        -0.366
+       ],
+       [
+        -2.339,
+        -0.455
+       ],
+       [
+        -2.307,
+        -0.541
+       ],
+       [
+        -2.268,
+        -0.625
+       ],
+       [
+        -2.225,
+        -0.707
+       ],
+       [
+        -2.176,
+        -0.786
+       ],
+       [
+        -2.122,
+        -0.861
+       ],
+       [
+        -2.063,
+        -0.932
+       ],
+       [
+        -2,
+        -1
+       ],
+       [
+        -1.932,
+        -1.063
+       ],
+       [
+        -1.861,
+        -1.122
+       ],
+       [
+        -1.786,
+        -1.176
+       ],
+       [
+        -1.707,
+        -1.225
+       ],
+       [
+        -1.625,
+        -1.268
+       ],
+       [
+        -1.541,
+        -1.307
+       ],
+       [
+        -1.455,
+        -1.339
+       ],
+       [
+        -1.366,
+        -1.366
+       ],
+       [
+        -1.276,
+        -1.387
+       ],
+       [
+        -1.185,
+        -1.402
+       ],
+       [
+        -1.092,
+        -1.411
+       ],
+       [
+        -1,
+        -1.414
+       ],
+       [
+        -0.908,
+        -1.411
+       ],
+       [
+        -0.815,
+        -1.402
+       ],
+       [
+        -0.724,
+        -1.387
+       ],
+       [
+        -0.634,
+        -1.366
+       ],
+       [
+        -0.545,
+        -1.339
+       ],
+       [
+        -0.459,
+        -1.307
+       ],
+       [
+        -0.375,
+        -1.268
+       ],
+       [
+        -0.293,
+        -1.225
+       ],
+       [
+        -0.214,
+        -1.176
+       ],
+       [
+        -0.139,
+        -1.122
+       ],
+       [
+        -0.068,
+        -1.063
+       ],
+       [
+        0,
+        -1
+       ],
+       [
+        0.063,
+        -0.932
+       ],
+       [
+        0.122,
+        -0.861
+       ],
+       [
+        0.176,
+        -0.786
+       ],
+       [
+        0.225,
+        -0.707
+       ],
+       [
+        0.268,
+        -0.625
+       ],
+       [
+        0.307,
+        -0.541
+       ],
+       [
+        0.339,
+        -0.455
+       ],
+       [
+        0.366,
+        -0.366
+       ],
+       [
+        0.387,
+        -0.276
+       ],
+       [
+        0.402,
+        -0.185
+       ],
+       [
+        0.411,
+        -0.092
+       ],
+       [
+        0.414,
+        0
+       ]
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "x": -0.05,
+      "y": 1.1,
+      "text": "C"
+     },
+     {
+      "x": -0.05,
+      "y": -1.25,
+      "text": "D"
+     },
+     {
+      "x": -1.22,
+      "y": -0.05,
+      "text": "B"
+     },
+     {
+      "x": 1.05,
+      "y": -0.05,
+      "text": "E"
+     },
+     {
+      "x": 0.06,
+      "y": 0.07,
+      "text": "A"
+     },
+     {
+      "x": -0.18,
+      "y": 0.5,
+      "text": "r"
+     }
+    ]
+   },
+   "source": {
+    "question": "7",
+    "printed": 114,
+    "pdf": 126
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 11 Q7 November 2015",
+   "parts": [
+    {
+     "id": "q7i",
+     "label": "i",
+     "prompt": "Show that the radius of the larger circle is $r\\sqrt2$.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "7i"
+     },
+     "criteria": "B1 $BC^2 = r^2 + r^2$ (Pythagoras in triangle $BAC$), so $BC = r\\sqrt2$.",
+     "solution": "$BC = \\sqrt{r^2 + r^2} = r\\sqrt2$."
+    },
+    {
+     "id": "q7ii",
+     "label": "ii",
+     "prompt": "Find the area of the shaded region in terms of $r$.",
+     "marks": 6,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "expression",
+       "label": "area ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "r^2"
+      }
+     },
+     "source": {
+      "item": "7ii"
+     },
+     "solution": "Semicircle $CED = \\tfrac12\\pi r^2$; segment of the large circle cut off by $CD$: $\\tfrac12(2r^2)\\tfrac\\pi2 - r^2 = \\tfrac{\\pi r^2}{2} - r^2$; shaded $= \\tfrac{\\pi r^2}{2} - \\left(\\tfrac{\\pi r^2}{2} - r^2\\right) = r^2$."
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "stem": "In the diagram, $AOB$ is a quarter circle with centre $O$ and radius $r$. The point $C$ lies on the arc $AB$ and the point $D$ lies on $OB$. The line $CD$ is parallel to $AO$ and angle $AOC = \\theta$ radians.",
+   "figure": {
+    "xMin": -5.7,
+    "xMax": 0.8,
+    "yMin": -0.7,
+    "yMax": 5.5,
+    "axes": false,
+    "grid": false,
+    "width": 460,
+    "height": 432,
+    "alt": "Quarter circle AOB with centre O; C on the arc with angle AOC = θ; CD parallel to AO meets OB at D; the region CBD is shaded",
+    "fills": [
+     {
+      "points": [
+       [
+        -4.127,
+        2.823
+       ],
+       [
+        -4.127,
+        2.823
+       ],
+       [
+        -3.948,
+        3.068
+       ],
+       [
+        -3.755,
+        3.302
+       ],
+       [
+        -3.547,
+        3.524
+       ],
+       [
+        -3.327,
+        3.732
+       ],
+       [
+        -3.095,
+        3.927
+       ],
+       [
+        -2.851,
+        4.108
+       ],
+       [
+        -2.597,
+        4.273
+       ],
+       [
+        -2.333,
+        4.422
+       ],
+       [
+        -2.06,
+        4.556
+       ],
+       [
+        -1.78,
+        4.672
+       ],
+       [
+        -1.494,
+        4.772
+       ],
+       [
+        -1.202,
+        4.853
+       ],
+       [
+        -0.905,
+        4.917
+       ],
+       [
+        -0.605,
+        4.963
+       ],
+       [
+        -0.303,
+        4.991
+       ],
+       [
+        0,
+        5
+       ],
+       [
+        0,
+        2.823
+       ]
+      ]
+     }
+    ],
+    "segments": [
+     [
+      -5,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      5
+     ],
+     [
+      0,
+      0,
+      -4.127,
+      2.823
+     ],
+     [
+      -4.127,
+      2.823,
+      0,
+      2.823
+     ]
+    ],
+    "curves": [
+     {
+      "points": [
+       [
+        0,
+        5
+       ],
+       [
+        -0.262,
+        4.993
+       ],
+       [
+        -0.523,
+        4.973
+       ],
+       [
+        -0.782,
+        4.938
+       ],
+       [
+        -1.04,
+        4.891
+       ],
+       [
+        -1.294,
+        4.83
+       ],
+       [
+        -1.545,
+        4.755
+       ],
+       [
+        -1.792,
+        4.668
+       ],
+       [
+        -2.034,
+        4.568
+       ],
+       [
+        -2.27,
+        4.455
+       ],
+       [
+        -2.5,
+        4.33
+       ],
+       [
+        -2.723,
+        4.193
+       ],
+       [
+        -2.939,
+        4.045
+       ],
+       [
+        -3.147,
+        3.886
+       ],
+       [
+        -3.346,
+        3.716
+       ],
+       [
+        -3.536,
+        3.536
+       ],
+       [
+        -3.716,
+        3.346
+       ],
+       [
+        -3.886,
+        3.147
+       ],
+       [
+        -4.045,
+        2.939
+       ],
+       [
+        -4.193,
+        2.723
+       ],
+       [
+        -4.33,
+        2.5
+       ],
+       [
+        -4.455,
+        2.27
+       ],
+       [
+        -4.568,
+        2.034
+       ],
+       [
+        -4.668,
+        1.792
+       ],
+       [
+        -4.755,
+        1.545
+       ],
+       [
+        -4.83,
+        1.294
+       ],
+       [
+        -4.891,
+        1.04
+       ],
+       [
+        -4.938,
+        0.782
+       ],
+       [
+        -4.973,
+        0.523
+       ],
+       [
+        -4.993,
+        0.262
+       ],
+       [
+        -5,
+        0
+       ]
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "x": -5.45,
+      "y": -0.1,
+      "text": "A"
+     },
+     {
+      "x": 0.12,
+      "y": -0.25,
+      "text": "O"
+     },
+     {
+      "x": 0.12,
+      "y": 5.05,
+      "text": "B"
+     },
+     {
+      "x": -4.6,
+      "y": 3,
+      "text": "C"
+     },
+     {
+      "x": 0.12,
+      "y": 2.75,
+      "text": "D"
+     },
+     {
+      "x": -0.95,
+      "y": 0.15,
+      "text": "θ"
+     },
+     {
+      "x": -2.6,
+      "y": -0.5,
+      "text": "r"
+     },
+     {
+      "x": -2.2,
+      "y": 1.75,
+      "text": "r"
+     }
+    ]
+   },
+   "source": {
+    "question": "8",
+    "printed": 114,
+    "pdf": 126
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 11 Q7 June 2016",
+   "parts": [
+    {
+     "id": "q8i",
+     "label": "i",
+     "prompt": "Express the perimeter of the shaded region in terms of $r$, $\\theta$ and $\\pi$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "expression",
+       "label": "perimeter =",
+       "hint": "type θ as theta, π as pi"
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "r(cos(θ)+1-sin(θ)+pi/2-θ)"
+      }
+     },
+     "source": {
+      "item": "8i"
+     },
+     "solution": "$CD = r\\cos\\theta$, $DB = r - r\\sin\\theta$, arc $BC = r\\left(\\tfrac\\pi2 - \\theta\\right)$."
+    },
+    {
+     "id": "q8ii",
+     "label": "ii",
+     "prompt": "For the case where $r = 5$ cm and $\\theta = 0.6$, find the area of the shaded region.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "area =",
+       "suffix": "cm²"
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "12.5(pi/2-0.6)-12.5cos(0.6)sin(0.6)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "8ii"
+     },
+     "solution": "Sector $BOC$ minus triangle $OCD$: $\\tfrac12 \\cdot 25(\\tfrac\\pi2 - 0.6) - \\tfrac12 \\cdot 5\\cos0.6 \\cdot 5\\sin0.6 \\approx 6.31$ cm²."
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "stem": "In the diagram, $AB$ is an arc of a circle with centre $O$ and radius 4 cm. Angle $AOB$ is $\\alpha$ radians. The point $D$ on $OB$ is such that $AD$ is perpendicular to $OB$. The arc $DC$, with centre $O$, meets $OA$ at $C$.",
+   "figure": {
+    "xMin": -0.5,
+    "xMax": 4.5,
+    "yMin": -0.7,
+    "yMax": 2.4,
+    "axes": false,
+    "grid": false,
+    "width": 460,
+    "height": 299,
+    "alt": "Arc AB with centre O and radius 4 cm, angle α at O; D on OB with AD perpendicular to OB; arc DC with centre O; the region ABDC is shaded",
+    "fills": [
+     {
+      "points": [
+       [
+        3.51,
+        1.918
+       ],
+       [
+        3.569,
+        1.807
+       ],
+       [
+        3.623,
+        1.695
+       ],
+       [
+        3.674,
+        1.581
+       ],
+       [
+        3.722,
+        1.465
+       ],
+       [
+        3.766,
+        1.348
+       ],
+       [
+        3.806,
+        1.23
+       ],
+       [
+        3.843,
+        1.11
+       ],
+       [
+        3.876,
+        0.99
+       ],
+       [
+        3.905,
+        0.868
+       ],
+       [
+        3.93,
+        0.746
+       ],
+       [
+        3.951,
+        0.622
+       ],
+       [
+        3.969,
+        0.499
+       ],
+       [
+        3.982,
+        0.374
+       ],
+       [
+        3.992,
+        0.25
+       ],
+       [
+        3.998,
+        0.125
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        3.51,
+        0
+       ],
+       [
+        3.509,
+        0.11
+       ],
+       [
+        3.503,
+        0.219
+       ],
+       [
+        3.495,
+        0.329
+       ],
+       [
+        3.483,
+        0.438
+       ],
+       [
+        3.468,
+        0.546
+       ],
+       [
+        3.449,
+        0.654
+       ],
+       [
+        3.427,
+        0.762
+       ],
+       [
+        3.401,
+        0.868
+       ],
+       [
+        3.372,
+        0.974
+       ],
+       [
+        3.34,
+        1.079
+       ],
+       [
+        3.305,
+        1.183
+       ],
+       [
+        3.266,
+        1.286
+       ],
+       [
+        3.225,
+        1.387
+       ],
+       [
+        3.18,
+        1.487
+       ],
+       [
+        3.132,
+        1.586
+       ],
+       [
+        3.081,
+        1.683
+       ]
+      ]
+     }
+    ],
+    "segments": [
+     [
+      0,
+      0,
+      4,
+      0
+     ],
+     [
+      0,
+      0,
+      3.51,
+      1.918
+     ]
+    ],
+    "dashes": [
+     [
+      3.51,
+      1.918,
+      3.51,
+      0
+     ]
+    ],
+    "curves": [
+     {
+      "points": [
+       [
+        4,
+        0
+       ],
+       [
+        3.998,
+        0.125
+       ],
+       [
+        3.992,
+        0.25
+       ],
+       [
+        3.982,
+        0.374
+       ],
+       [
+        3.969,
+        0.499
+       ],
+       [
+        3.951,
+        0.622
+       ],
+       [
+        3.93,
+        0.746
+       ],
+       [
+        3.905,
+        0.868
+       ],
+       [
+        3.876,
+        0.99
+       ],
+       [
+        3.843,
+        1.11
+       ],
+       [
+        3.806,
+        1.23
+       ],
+       [
+        3.766,
+        1.348
+       ],
+       [
+        3.722,
+        1.465
+       ],
+       [
+        3.674,
+        1.581
+       ],
+       [
+        3.623,
+        1.695
+       ],
+       [
+        3.569,
+        1.807
+       ],
+       [
+        3.51,
+        1.918
+       ]
+      ]
+     },
+     {
+      "points": [
+       [
+        3.51,
+        0
+       ],
+       [
+        3.509,
+        0.11
+       ],
+       [
+        3.503,
+        0.219
+       ],
+       [
+        3.495,
+        0.329
+       ],
+       [
+        3.483,
+        0.438
+       ],
+       [
+        3.468,
+        0.546
+       ],
+       [
+        3.449,
+        0.654
+       ],
+       [
+        3.427,
+        0.762
+       ],
+       [
+        3.401,
+        0.868
+       ],
+       [
+        3.372,
+        0.974
+       ],
+       [
+        3.34,
+        1.079
+       ],
+       [
+        3.305,
+        1.183
+       ],
+       [
+        3.266,
+        1.286
+       ],
+       [
+        3.225,
+        1.387
+       ],
+       [
+        3.18,
+        1.487
+       ],
+       [
+        3.132,
+        1.586
+       ],
+       [
+        3.081,
+        1.683
+       ]
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "x": -0.35,
+      "y": -0.1,
+      "text": "O"
+     },
+     {
+      "x": 3.45,
+      "y": 2.05,
+      "text": "A"
+     },
+     {
+      "x": 4.08,
+      "y": -0.1,
+      "text": "B"
+     },
+     {
+      "x": 2.85,
+      "y": 1.75,
+      "text": "C"
+     },
+     {
+      "x": 3.4,
+      "y": -0.35,
+      "text": "D"
+     },
+     {
+      "x": 0.55,
+      "y": 0.08,
+      "text": "α rad"
+     },
+     {
+      "x": 1.9,
+      "y": -0.6,
+      "text": "4 cm"
+     }
+    ]
+   },
+   "source": {
+    "question": "9",
+    "printed": 114,
+    "pdf": 126
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 11 Q8 November 2014",
+   "parts": [
+    {
+     "id": "q9i",
+     "label": "i",
+     "prompt": "Find an expression in terms of $\\alpha$ for the perimeter of the shaded region $ABDC$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "expression",
+       "label": "perimeter =",
+       "hint": "type α as alpha"
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "4α cos(α)+4α+8-8cos(α)"
+      }
+     },
+     "source": {
+      "item": "9i"
+     },
+     "solution": "Arc $AB = 4\\alpha$, $BD = 4 - 4\\cos\\alpha$, arc $DC = 4\\alpha\\cos\\alpha$, $CA = 4 - 4\\cos\\alpha$."
+    },
+    {
+     "id": "q9ii",
+     "label": "ii",
+     "prompt": "For the case where $\\alpha = \\tfrac16\\pi$, find the area of the shaded region $ABDC$, giving your answer in the form $k\\pi$, where $k$ is a constant to be determined.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "1/3",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "9ii"
+     },
+     "solution": "$\\tfrac12 \\cdot 16\\alpha - \\tfrac12(4\\cos\\alpha)^2\\alpha = 8\\alpha\\sin^2\\alpha = \\tfrac{8\\pi}{6} \\cdot \\tfrac14 = \\tfrac\\pi3$."
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "stem": "The diagram shows a metal plate made by fixing together two pieces, $OABCD$ (shaded) and $OAED$ (unshaded). The piece $OABCD$ is a minor sector of a circle with centre $O$ and radius $2r$. The piece $OAED$ is a major sector of a circle with centre $O$ and radius $r$. Angle $AOD$ is $\\alpha$ radians. Simplifying your answers where possible, find, in terms of $\\alpha$, $\\pi$ and $r$,",
+   "figure": {
+    "xMin": -2.5,
+    "xMax": 4.6,
+    "yMin": -2.4,
+    "yMax": 2.4,
+    "axes": false,
+    "grid": false,
+    "width": 460,
+    "height": 321,
+    "alt": "A shaded minor sector of radius 2r and angle α joined to an unshaded major sector of radius r with the same centre O",
+    "fills": [
+     {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        3.722,
+        1.465
+       ],
+       [
+        3.774,
+        1.325
+       ],
+       [
+        3.821,
+        1.182
+       ],
+       [
+        3.863,
+        1.038
+       ],
+       [
+        3.899,
+        0.892
+       ],
+       [
+        3.93,
+        0.746
+       ],
+       [
+        3.955,
+        0.598
+       ],
+       [
+        3.975,
+        0.449
+       ],
+       [
+        3.989,
+        0.3
+       ],
+       [
+        3.997,
+        0.15
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        3.997,
+        -0.15
+       ],
+       [
+        3.989,
+        -0.3
+       ],
+       [
+        3.975,
+        -0.449
+       ],
+       [
+        3.955,
+        -0.598
+       ],
+       [
+        3.93,
+        -0.746
+       ],
+       [
+        3.899,
+        -0.892
+       ],
+       [
+        3.863,
+        -1.038
+       ],
+       [
+        3.821,
+        -1.182
+       ],
+       [
+        3.774,
+        -1.325
+       ],
+       [
+        3.722,
+        -1.465
+       ]
+      ]
+     }
+    ],
+    "segments": [
+     [
+      1.861,
+      0.733,
+      3.722,
+      1.465
+     ],
+     [
+      1.861,
+      -0.733,
+      3.722,
+      -1.465
+     ]
+    ],
+    "dashes": [
+     [
+      0,
+      0,
+      1.861,
+      0.733
+     ],
+     [
+      0,
+      0,
+      1.861,
+      -0.733
+     ]
+    ],
+    "curves": [
+     {
+      "points": [
+       [
+        3.722,
+        -1.465
+       ],
+       [
+        3.774,
+        -1.325
+       ],
+       [
+        3.821,
+        -1.182
+       ],
+       [
+        3.863,
+        -1.038
+       ],
+       [
+        3.899,
+        -0.892
+       ],
+       [
+        3.93,
+        -0.746
+       ],
+       [
+        3.955,
+        -0.598
+       ],
+       [
+        3.975,
+        -0.449
+       ],
+       [
+        3.989,
+        -0.3
+       ],
+       [
+        3.997,
+        -0.15
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        3.997,
+        0.15
+       ],
+       [
+        3.989,
+        0.3
+       ],
+       [
+        3.975,
+        0.449
+       ],
+       [
+        3.955,
+        0.598
+       ],
+       [
+        3.93,
+        0.746
+       ],
+       [
+        3.899,
+        0.892
+       ],
+       [
+        3.863,
+        1.038
+       ],
+       [
+        3.821,
+        1.182
+       ],
+       [
+        3.774,
+        1.325
+       ],
+       [
+        3.722,
+        1.465
+       ]
+      ]
+     },
+     {
+      "points": [
+       [
+        1.861,
+        0.733
+       ],
+       [
+        1.806,
+        0.859
+       ],
+       [
+        1.742,
+        0.982
+       ],
+       [
+        1.67,
+        1.1
+       ],
+       [
+        1.59,
+        1.213
+       ],
+       [
+        1.503,
+        1.32
+       ],
+       [
+        1.408,
+        1.421
+       ],
+       [
+        1.306,
+        1.515
+       ],
+       [
+        1.198,
+        1.601
+       ],
+       [
+        1.085,
+        1.68
+       ],
+       [
+        0.966,
+        1.751
+       ],
+       [
+        0.843,
+        1.814
+       ],
+       [
+        0.715,
+        1.868
+       ],
+       [
+        0.585,
+        1.913
+       ],
+       [
+        0.451,
+        1.948
+       ],
+       [
+        0.315,
+        1.975
+       ],
+       [
+        0.178,
+        1.992
+       ],
+       [
+        0.04,
+        2
+       ],
+       [
+        -0.098,
+        1.998
+       ],
+       [
+        -0.236,
+        1.986
+       ],
+       [
+        -0.373,
+        1.965
+       ],
+       [
+        -0.508,
+        1.934
+       ],
+       [
+        -0.64,
+        1.895
+       ],
+       [
+        -0.77,
+        1.846
+       ],
+       [
+        -0.895,
+        1.788
+       ],
+       [
+        -1.017,
+        1.722
+       ],
+       [
+        -1.133,
+        1.648
+       ],
+       [
+        -1.245,
+        1.566
+       ],
+       [
+        -1.35,
+        1.476
+       ],
+       [
+        -1.449,
+        1.379
+       ],
+       [
+        -1.54,
+        1.276
+       ],
+       [
+        -1.625,
+        1.166
+       ],
+       [
+        -1.702,
+        1.051
+       ],
+       [
+        -1.77,
+        0.931
+       ],
+       [
+        -1.83,
+        0.806
+       ],
+       [
+        -1.882,
+        0.678
+       ],
+       [
+        -1.924,
+        0.546
+       ],
+       [
+        -1.957,
+        0.412
+       ],
+       [
+        -1.981,
+        0.276
+       ],
+       [
+        -1.995,
+        0.138
+       ],
+       [
+        -2,
+        0
+       ],
+       [
+        -1.995,
+        -0.138
+       ],
+       [
+        -1.981,
+        -0.276
+       ],
+       [
+        -1.957,
+        -0.412
+       ],
+       [
+        -1.924,
+        -0.546
+       ],
+       [
+        -1.882,
+        -0.678
+       ],
+       [
+        -1.83,
+        -0.806
+       ],
+       [
+        -1.77,
+        -0.931
+       ],
+       [
+        -1.702,
+        -1.051
+       ],
+       [
+        -1.625,
+        -1.166
+       ],
+       [
+        -1.54,
+        -1.276
+       ],
+       [
+        -1.449,
+        -1.379
+       ],
+       [
+        -1.35,
+        -1.476
+       ],
+       [
+        -1.245,
+        -1.566
+       ],
+       [
+        -1.133,
+        -1.648
+       ],
+       [
+        -1.017,
+        -1.722
+       ],
+       [
+        -0.895,
+        -1.788
+       ],
+       [
+        -0.77,
+        -1.846
+       ],
+       [
+        -0.64,
+        -1.895
+       ],
+       [
+        -0.508,
+        -1.934
+       ],
+       [
+        -0.373,
+        -1.965
+       ],
+       [
+        -0.236,
+        -1.986
+       ],
+       [
+        -0.098,
+        -1.998
+       ],
+       [
+        0.04,
+        -2
+       ],
+       [
+        0.178,
+        -1.992
+       ],
+       [
+        0.315,
+        -1.975
+       ],
+       [
+        0.451,
+        -1.948
+       ],
+       [
+        0.585,
+        -1.913
+       ],
+       [
+        0.715,
+        -1.868
+       ],
+       [
+        0.843,
+        -1.814
+       ],
+       [
+        0.966,
+        -1.751
+       ],
+       [
+        1.085,
+        -1.68
+       ],
+       [
+        1.198,
+        -1.601
+       ],
+       [
+        1.306,
+        -1.515
+       ],
+       [
+        1.408,
+        -1.421
+       ],
+       [
+        1.503,
+        -1.32
+       ],
+       [
+        1.59,
+        -1.213
+       ],
+       [
+        1.67,
+        -1.1
+       ],
+       [
+        1.742,
+        -0.982
+       ],
+       [
+        1.806,
+        -0.859
+       ],
+       [
+        1.861,
+        -0.733
+       ]
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "x": -0.45,
+      "y": -0.08,
+      "text": "O"
+     },
+     {
+      "x": 1.95,
+      "y": 0.95,
+      "text": "A"
+     },
+     {
+      "x": 3.75,
+      "y": 1.75,
+      "text": "B"
+     },
+     {
+      "x": 3.75,
+      "y": -1.9,
+      "text": "C"
+     },
+     {
+      "x": 1.95,
+      "y": -1.15,
+      "text": "D"
+     },
+     {
+      "x": -1.75,
+      "y": -1.7,
+      "text": "E"
+     },
+     {
+      "x": 0.35,
+      "y": -0.08,
+      "text": "α rad"
+     },
+     {
+      "x": 2.75,
+      "y": 1.4,
+      "text": "r"
+     },
+     {
+      "x": 0.8,
+      "y": 0.62,
+      "text": "r"
+     }
+    ]
+   },
+   "source": {
+    "question": "10",
+    "printed": 115,
+    "pdf": 127
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 11 Q6 November 2013",
+   "parts": [
+    {
+     "id": "q10i",
+     "label": "i",
+     "prompt": "the perimeter of the metal plate,",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "expression",
+       "label": "perimeter =",
+       "hint": "type α as alpha, π as pi"
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "2pi r+r α+2r"
+      }
+     },
+     "source": {
+      "item": "10i"
+     },
+     "solution": "$2r\\alpha + r + r + r(2\\pi - \\alpha) = 2\\pi r + r\\alpha + 2r$."
+    },
+    {
+     "id": "q10ii",
+     "label": "ii",
+     "prompt": "the area of the metal plate.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "expression",
+       "label": "area ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "3r^2 α/2+pi r^2"
+      }
+     },
+     "source": {
+      "item": "10ii"
+     },
+     "solution": "$\\tfrac12(2r)^2\\alpha + \\tfrac12r^2(2\\pi - \\alpha) = \\tfrac32r^2\\alpha + \\pi r^2$."
+    },
+    {
+     "id": "q10iii",
+     "label": "iii",
+     "prompt": "It is now given that the shaded and unshaded pieces are equal in area. Find $\\alpha$ in terms of $\\pi$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "α ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "2pi/5",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "10iii"
+     },
+     "solution": "$2r^2\\alpha = \\tfrac12r^2(2\\pi - \\alpha)$: $\\alpha = \\tfrac25\\pi$."
+    }
+   ]
+  }
+ ]
 }
