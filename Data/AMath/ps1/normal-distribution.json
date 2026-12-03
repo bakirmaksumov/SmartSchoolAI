@@ -135,5 +135,13 @@
     [ "Standardising", "$Z = \\dfrac{X - \\mu}{\\sigma}$", "8.2" ],
     [ "Symmetry", "$\\Phi(-z) = 1 - \\Phi(z)$", "8.2" ],
     [ "Approximation", "$B(n, p) \\approx N(np, npq)$, $np, nq > 5$", "8.4" ]
+  ],
+  "keyPointsSource": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018), chapter 8",
+  "keyPoints": [
+    {"n":"8.1","text":"$X \\sim \\mathrm N(\\mu, \\sigma^2)$ describes a normally distributed random variable.\nWe read this as ‘$X$ has a normal distribution with mean $\\mu$ and variance $\\sigma^2$’"},
+    {"n":"8.2","text":"The standard normal variable is $Z \\sim \\mathrm N(0, 1)$"},
+    {"n":"8.3","text":"When $X \\sim \\mathrm N(\\mu, \\sigma^2)$ then $Z = \\dfrac{X - \\mu}{\\sigma}$ has a standard normal distribution.\nA standardised value $z = \\dfrac{x - \\mu}{\\sigma}$ tells us how many standard deviations $x$ is from the mean."},
+    {"n":"8.4","text":"$X \\sim \\mathrm B(n, p)$ can be approximated by $\\mathrm N(\\mu, \\sigma^2)$, where $\\mu = np$ and $\\sigma^2 = npq$, provided that $n$ is large enough to ensure that $np > 5$ and $nq > 5$."},
+    {"n":"8.5","text":"Continuity corrections must be made when a discrete distribution is approximated by a continuous distribution."}
   ]
 }

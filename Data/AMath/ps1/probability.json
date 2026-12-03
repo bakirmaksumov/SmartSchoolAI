@@ -170,5 +170,18 @@
     [ "Addition law", "$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$", "4.2" ],
     [ "Independence", "$P(A \\cap B) = P(A)P(B)$", "4.3" ],
     [ "Conditional", "$P(A \\mid B) = \\dfrac{P(A \\cap B)}{P(B)}$", "4.4" ]
+  ],
+  "keyPointsSource": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018), chapter 4",
+  "keyPoints": [
+    {"n":"4.1","text":"When one object is randomly selected from $n$ objects, P(selecting any particular object) $= \\dfrac1n$."},
+    {"n":"4.2","text":"$\\text{P(event)} = \\dfrac{\\text{Number of favourable equally likely outcomes}}{\\text{Total number of equally likely outcomes}}$"},
+    {"n":"4.3","text":"$\\mathrm P(A) + \\mathrm P(\\text{not } A) = 1$\nor\n$\\mathrm P(A) + \\mathrm P(A') = 1$"},
+    {"n":"4.4","text":"In $n$ trials, event $A$ is expected to occur $n \\times \\mathrm P(A)$ times."},
+    {"n":"4.5","text":"The addition law for mutually exclusive events is $\\mathrm P(A \\text{ or } B) = \\mathrm P(A) + \\mathrm P(B)$.\nThis can be extended for any number of mutually exclusive events:\n$\\mathrm P(A \\text{ or } B \\text{ or } C \\text{ or } \\dots) = \\mathrm P(A) + \\mathrm P(B) + \\mathrm P(C) + \\dots$"},
+    {"n":"4.6","text":"Using set notation, the addition law for two mutually exclusive events is $\\mathrm P(A \\cup B) = \\mathrm P(A) + \\mathrm P(B)$.\n$A$ and $B$ are mutually exclusive when $\\mathrm P(A \\cap B) = 0$; that is, when $A \\cap B = \\varnothing$ ($\\varnothing$ means the empty set)."},
+    {"n":"4.7","text":"For any two events, $A$ and $B$, $\\mathrm P(A \\text{ or } B) = \\mathrm P(A \\cup B) = \\mathrm P(A) + \\mathrm P(B) - \\mathrm P(A \\cap B)$."},
+    {"n":"4.8","text":"The multiplication law for independent events is $\\mathrm P(A \\text{ and } B) = \\mathrm P(A \\cap B) = \\mathrm P(A) \\times \\mathrm P(B)$.\nThis can be extended for any number of independent events:\n$\\mathrm P(A \\text{ and } B \\text{ and } C \\text{ and } \\dots) = \\mathrm P(A \\cap B \\cap C \\cap \\dots) = \\mathrm P(A) \\times \\mathrm P(B) \\times \\mathrm P(C) \\times \\dots$"},
+    {"n":"4.9","text":"$\\mathrm P(A \\text{ and } B) = \\mathrm P(A \\cap B) = \\mathrm P(A) \\times \\mathrm P(B \\mid A)$\n$\\mathrm P(B \\text{ and } A) = \\mathrm P(B \\cap A) = \\mathrm P(B) \\times \\mathrm P(A \\mid B)$\n$\\mathrm P(A) \\times \\mathrm P(B \\mid A) \\equiv \\mathrm P(B) \\times \\mathrm P(A \\mid B)$."},
+    {"n":"4.10","text":"$\\mathrm P(B \\mid A) = \\dfrac{\\mathrm P(A \\cap B)}{\\mathrm P(A)}$ and $\\mathrm P(A \\mid B) = \\dfrac{\\mathrm P(B \\cap A)}{\\mathrm P(B)}$, where $\\mathrm P(A \\cap B) \\equiv \\mathrm P(B \\cap A)$."}
   ]
 }

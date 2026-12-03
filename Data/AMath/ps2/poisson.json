@@ -149,5 +149,14 @@
     [ "Mean and variance", "$\\lambda$", "2.1" ],
     [ "Binomial approximation", "$B(n, p) \\approx \\text{Po}(np)$, $n > 50$, $np < 5$", "2.3" ],
     [ "Normal approximation", "$\\text{Po}(\\lambda) \\approx N(\\lambda, \\lambda)$, $\\lambda > 15$", "2.4" ]
+  ],
+  "keyPointsSource": "Probability & Statistics 2 Coursebook (Cambridge University Press, 2018), chapter 2",
+  "keyPoints": [
+    {"n":"2.1","text":"A Poisson distribution can be used to model a discrete probability distribution in which the events occur singly, at random and independently, in a given interval of space or time. The mean and variance of a Poisson distribution are equal; hence, a Poisson distribution has only one parameter."},
+    {"n":"2.2","text":"When modelling data using a Poisson distribution:\n• Work out the mean and variance and check if they are approximately equal.\nIf the mean and variance are not approximately equal, the Poisson distribution is not a suitable model to use with the data.\n• Use the mean to calculate probabilities and expected frequencies.\n• Compare expected frequencies with observed frequencies."},
+    {"n":"2.3","text":"If the random variable $X$ has a Poisson distribution with parameter $\\lambda$, where $\\lambda > 0$, we write $X \\sim \\text{Po}(\\lambda)$ and:\n• $\\mathrm P(X = r) = \\mathrm e^{-\\lambda}\\dfrac{\\lambda^r}{r!}$, where $r = 0, 1, 2, \\dots$\n• $\\mathrm E(X) = \\lambda$\n• $\\text{Var}(X) = \\lambda$"},
+    {"n":"2.4","text":"In a Poisson distribution, events occur at a constant rate; the mean average number of events in a given interval is proportional to that interval."},
+    {"n":"2.5","text":"For a binomial distribution when the value of $n$ is large and $p$ is small (implying occurrence of the event is rare), such that $np$ is moderate (as a guide, $n > 50$ and $np < 5$), the Poisson distribution with mean $np$ can be used as an approximation for the binomial distribution."},
+    {"n":"2.6","text":"For $\\lambda > 15$, the Poisson distribution with mean $\\lambda$ can be reasonably approximated by the normal distribution with mean $\\lambda$ and variance $\\lambda$, with a continuity correction applied. The accuracy of this approximation improves as $\\lambda$ increases."}
   ]
 }

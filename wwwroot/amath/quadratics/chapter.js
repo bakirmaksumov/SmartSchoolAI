@@ -277,6 +277,7 @@
     if (slide().kind === 'quiz') return renderExit(focus);
     if (slide().kind !== 'lab') {
       $('case').innerHTML = Study.render(slide(), cases, total());
+      window.AMathMath.tex($('case'));
       nav(); document.title = slide().label + ' · A* Math · SmartSchoolAI';
       if (focus) { $('title').focus({ preventScroll: true }); window.scrollTo(0, 0); }
       return;

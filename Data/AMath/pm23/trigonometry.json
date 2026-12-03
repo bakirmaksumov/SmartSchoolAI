@@ -213,5 +213,14 @@
     [ "Compound tangent", "$\\tan(A \\pm B) = \\dfrac{\\tan A \\pm \\tan B}{1 \\mp \\tan A\\tan B}$", "3.2" ],
     [ "Double angles", "$\\sin 2A = 2\\sin A\\cos A$, $\\cos 2A = 2\\cos^2 A - 1 = 1 - 2\\sin^2 A$", "3.3" ],
     [ "R-formula", "$a\\sin\\theta + b\\cos\\theta = R\\sin(\\theta + \\alpha)$, $R = \\sqrt{a^2 + b^2}$", "3.5" ]
+  ],
+  "keyPointsSource": "Pure Mathematics 2 & 3 Coursebook (Cambridge University Press, 2018), chapter 3",
+  "keyPoints": [
+    {"n":"3.1","text":"The three reciprocal trigonometric ratios are defined as:\n$\\operatorname{cosec}\\theta = \\dfrac{1}{\\sin\\theta} \\qquad \\sec\\theta = \\dfrac{1}{\\cos\\theta} \\qquad \\cot\\theta = \\dfrac{1}{\\tan\\theta}\\left(= \\dfrac{\\cos\\theta}{\\sin\\theta}\\right)$"},
+    {"n":"3.2","text":"$1 + \\tan^2\\theta \\equiv \\sec^2\\theta$\n$\\cot^2\\theta + 1 \\equiv \\operatorname{cosec}^2\\theta$"},
+    {"n":"3.3","text":"Summarising, the six **compound angle formulae** are:\n$\\sin(A + B) \\equiv \\sin A\\cos B + \\cos A\\sin B$\n$\\sin(A - B) \\equiv \\sin A\\cos B - \\cos A\\sin B$\n$\\cos(A + B) \\equiv \\cos A\\cos B - \\sin A\\sin B$\n$\\cos(A - B) \\equiv \\cos A\\cos B + \\sin A\\sin B$\n$\\tan(A + B) \\equiv \\dfrac{\\tan A + \\tan B}{1 - \\tan A\\tan B}$\n$\\tan(A - B) \\equiv \\dfrac{\\tan A - \\tan B}{1 + \\tan A\\tan B}$"},
+    {"n":"3.4","text":"$\\sin 2A \\equiv 2\\sin A\\cos A$\n$\\cos 2A \\equiv \\cos^2 A - \\sin^2 A \\equiv 2\\cos^2 A - 1 \\equiv 1 - 2\\sin^2 A$\n$\\tan 2A \\equiv \\dfrac{2\\tan A}{1 - \\tan^2 A}$"},
+    {"n":"3.5","text":"$a\\sin\\theta \\pm b\\cos\\theta \\equiv R\\sin(\\theta \\pm \\alpha)$ and $a\\cos\\theta \\pm b\\sin\\theta \\equiv R\\cos(\\theta \\mp \\alpha)$\nwhere $R = \\sqrt{a^2 + b^2}$, $\\tan\\alpha = \\dfrac ba$ and $0° < \\alpha < 90°$."},
+    {"n":"3.6","text":"The maximum value of $a\\sin\\theta + b\\cos\\theta$ is $\\sqrt{a^2 + b^2}$ and occurs when $\\sin(\\theta + \\alpha) = 1$.\nThe minimum value of $a\\sin\\theta + b\\cos\\theta$ is $-\\sqrt{a^2 + b^2}$ and occurs when $\\sin(\\theta + \\alpha) = -1$."}
   ]
 }

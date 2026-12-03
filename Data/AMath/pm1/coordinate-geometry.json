@@ -215,5 +215,15 @@
     [ "Line", "$y - y_1 = m(x - x_1)$", "3.3" ],
     [ "Circle", "$(x - a)^2 + (y - b)^2 = r^2$", "3.4" ],
     [ "Line and circle", "$\\text{discriminant of the substituted quadratic}$", "3.5" ]
+  ],
+  "keyPointsSource": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018), chapter 3",
+  "keyPoints": [
+    {"n":"3.1","text":"To find the midpoint, $M$, of the line segment $PQ$: $M = \\left(\\dfrac{x_1 + x_2}{2}, \\dfrac{y_1 + y_2}{2}\\right)$\nTo find the length of $PQ$: $PQ = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$"},
+    {"n":"3.2","text":"Gradient of $PQ = \\dfrac{y_2 - y_1}{x_2 - x_1}$"},
+    {"n":"3.3","text":"If the gradients of two perpendicular lines are $m_1$ and $m_2$, then $m_1 \\times m_2 = -1$."},
+    {"n":"3.4","text":"$y = mx + c$, where $m$ is the gradient and $c$ is the $y$-intercept, when the line is non-vertical.\n$x = b$ when the line is vertical, where $b$ is the $x$-intercept."},
+    {"n":"3.5","text":"The equation of a straight line, with gradient $m$, that passes through the point $(x_1, y_1)$ is:\n$y - y_1 = m(x - x_1)$"},
+    {"n":"3.6","text":"The equation of a circle with centre $(a, b)$ and radius $r$ can be written in **completed square form** as:\n$(x - a)^2 + (y - b)^2 = r^2$"},
+    {"n":"3.7","text":"$x^2 + y^2 + 2gx + 2fy + c = 0$\nwhere $(-g, -f)$ is the centre and $\\sqrt{g^2 + f^2 - c}$ is the radius.\nThis is the equation of a circle in expanded **general form**."}
   ]
 }

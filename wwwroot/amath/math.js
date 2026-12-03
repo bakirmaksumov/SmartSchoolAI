@@ -262,5 +262,19 @@
       ${spec.title ? `<title>${esc(spec.title)}</title>` : ''}${axes(spec, f)}<g clip-path="url(#${clip})">${figure(spec, f)}</g>${extra.inner || ''}</svg>`;
   }
 
-  window.AMathMath = { parse, number, numbers, sameNumber, sameSet, sameExpression, check, tex, plot, table, frame, esc, fmt };
+  // ── Key Points from the coursebook ─────────────────────────────────────────────────────────────────────────────
+  /** The chapter's Key Point boxes as printed in the coursebook: [{ n: '4.2', text }], text with $…$ maths, one line per
+   *  line, "• " for a bullet and **bold**. Escaped first, so < and > in maths stay text for KaTeX. */
+  function keyPoints(list, book) {
+    if (!Array.isArray(list) || !list.length) return '';
+    const line = l => esc(l).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    const body = t => t.split(/\r?\n/).map(l => l.startsWith('• ') ? `<li>${line(l.slice(2))}</li>` : `<p>${line(l)}</p>`).join('')
+      .replace(/(<li>.*?<\/li>)+/g, s => `<ul>${s}</ul>`);
+    return `<section class="am-keypoints" data-keypoints aria-labelledby="kp-title"><h2 id="kp-title">Key points from the coursebook</h2>`
+      + (book ? `<p class="am-citation">${esc(book)}</p>` : '')
+      + list.map(k => `<div class="am-keypoint" data-keypoint="${esc(k.n)}"><div class="am-keypoint-head">KEY POINT ${esc(k.n)}</div><div class="am-keypoint-body">${body(k.text)}</div></div>`).join('')
+      + '</section>';
+  }
+
+  window.AMathMath = { parse, number, numbers, sameNumber, sameSet, sameExpression, check, tex, plot, table, frame, esc, fmt, keyPoints };
 })();

@@ -291,3 +291,13 @@ html.dark-style .amath {
 
 .amath .am-citation { font-size: .8rem; font-style: italic; color: var(--am-muted); text-align: right; margin: .4rem 0 0; }
 .amath .am-fill { fill: #cfe8ec; stroke: none; }
+
+/* Key Points from the coursebook, on the formula sheet: the book's orange box. */
+.amath .am-keypoints { margin: 0 0 1.5rem; }
+.amath .am-keypoint { border: 2px solid #f15a29; border-radius: 6px; margin: 0 0 .75rem; background: #fde3d6; overflow: hidden; }
+.amath .am-keypoint-head { background: #f15a29; color: #fff; font-weight: 700; padding: .3rem .75rem; letter-spacing: .02em; }
+.amath .am-keypoint-body { padding: .5rem .9rem; color: #1f2328; }
+.amath .am-keypoint-body p { margin: .25rem 0; }
+.amath .am-keypoint-body ul { margin: .25rem 0; padding-left: 1.25rem; }
+html.dark-style .amath .am-keypoint { background: #43392a; border-color: #f15a29; }
+html.dark-style .amath .am-keypoint-body { color: var(--am-ink); }

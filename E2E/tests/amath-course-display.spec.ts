@@ -61,8 +61,19 @@ test("the course page: two groups, four books, every chapter in the order of its
   student = await (await browserRef.newContext({ viewport: { width: 1360, height: 900 } })).newPage();
   await register(student, `Nodira ${stamp.slice(-4)}`, studentEmail, invite);
 
-  await expect(student.locator('[data-menu="amath"] a')).toContainText("Cambridge Mathematics 9709");
-  await student.locator('[data-menu="amath"] a').click();
+  // The menu has one item per book; each opens a page with that book only.
+  await expect(student.locator('[data-menu="amath-pm1"] a')).toContainText("Pure Mathematics 1");
+  await expect(student.locator('[data-menu="amath-ps1"] a')).toContainText("Probability and Statistics 1");
+  await student.locator('[data-menu="amath-ps1"] a').click();
+  await expect(student.locator("h1")).toHaveText("Probability & Statistics 1");
+  await expect(student.locator("[data-book]")).toHaveCount(1);
+  await expect(student.locator('[data-book="ps1"] [data-chapter-card]')).toHaveCount(8);
+  await expect(student.locator('[data-menu="amath-ps1"]')).toHaveClass(/active/);
+  await student.locator('[data-menu="amath-pm1"] a').click();
+  await expect(student.locator("h1")).toHaveText("Pure Mathematics 1");
+  await expect(student.locator("[data-book]")).toHaveCount(1);
+  // The whole course (all four books) stays at /AMath.
+  await student.goto("/AMath");
   await expect(student.locator("h1")).toHaveText("Cambridge Mathematics 9709");
   await expect(student.locator("[data-group]")).toHaveCount(2);
   await expect(student.locator('[data-group="pure"] [data-book]')).toHaveCount(2);
@@ -217,7 +228,10 @@ test("every ready chapter on the lesson engine: all its slides open, graphs draw
   for (const path of ["/AMath/pm1/Functions", "/AMath/pm1/CoordinateGeometry", "/AMath/pm1/CircularMeasure", "/AMath/pm1/Trigonometry", "/AMath/pm1/Series", "/AMath/pm1/Differentiation", "/AMath/pm1/FurtherDifferentiation", "/AMath/pm1/Integration", "/AMath/pm23/Algebra", "/AMath/pm23/LogarithmsAndExponentials", "/AMath/pm23/Trigonometry", "/AMath/pm23/Differentiation", "/AMath/pm23/Integration", "/AMath/pm23/NumericalSolutions", "/AMath/pm23/FurtherAlgebra", "/AMath/pm23/FurtherCalculus", "/AMath/pm23/Vectors", "/AMath/pm23/DifferentialEquations", "/AMath/pm23/ComplexNumbers", "/AMath/ps1/RepresentationOfData", "/AMath/ps1/CentralTendency", "/AMath/ps1/Variation", "/AMath/ps1/Probability", "/AMath/ps1/PermutationsCombinations", "/AMath/ps1/ProbabilityDistributions", "/AMath/ps1/BinomialGeometric", "/AMath/ps1/NormalDistribution", "/AMath/ps2/HypothesisTesting", "/AMath/ps2/PoissonDistribution", "/AMath/ps2/LinearCombinations", "/AMath/ps2/ContinuousRandomVariables", "/AMath/ps2/Sampling", "/AMath/ps2/Estimation"]) {
     await student.goto(path + "#s-1");
     const total = await student.evaluate(() => JSON.parse(document.getElementById("amath-config")!.textContent!).slides.length);
-    let graphs = 0;
+    // The chapter's Key Points from the coursebook, as printed, on its formula sheet (PM2&3 ch. 6 has none in the book).
+    const keyPoints = await student.evaluate(() => (JSON.parse(document.getElementById("lesson-data")!.textContent!).keyPoints || []).length);
+    if (!path.endsWith("/NumericalSolutions")) expect(keyPoints, `${path}: Key Points`).toBeGreaterThan(0);
+    let graphs = 0, shown = 0;
     for (let n = 1; n <= total; n++) {
       await student.goto(`${path}#s-${n}`);
       await expect(student.locator("#position")).toHaveText(`Slide ${n} of ${total}`);
@@ -226,7 +240,10 @@ test("every ready chapter on the lesson engine: all its slides open, graphs draw
       const text = await student.locator("#case").innerText(), raw = /\$(?!\s*\d)|\\frac|\\sqrt|\\dfrac|undefined|NaN/;
       expect(text, `${path} slide ${n}: …${(text.match(new RegExp(".{0,60}(" + raw.source + ").{0,60}")) || [""])[0]}…`).not.toMatch(raw);
       graphs += await student.locator("#case .am-graph path.am-curve").count();
+      shown += await student.locator("#case [data-keypoint]").count();
+      await expect(student.locator("#case .katex-error")).toHaveCount(0);
     }
+    expect(shown, `${path}: every Key Point shown once`).toBe(keyPoints);
     expect(graphs, `${path}: curves drawn across its slides`).toBeGreaterThan(0);
   }
   // Statistics questions carry data tables, drawn as real tables under the question (not raw text).
@@ -236,6 +253,15 @@ test("every ready chapter on the lesson engine: all its slides open, graphs draw
   await expect(student.locator('#case [data-question="q1"] table.am-table th', { hasText: "Cumulative frequency" })).toBeVisible();
   await expect(student.locator('#case [data-question="q4"] table.am-table caption')).toHaveText("Key: 1 | 5 represents 15 messages");
   expect(await student.locator("#case table.am-table").count()).toBe(5);
+  // Quadratics (its own engine) shows Key Points 1.1–1.5 on its formula and method sheet.
+  let quadratic = 0;
+  for (let n = 1; n <= 51; n++) {
+    await student.goto(`/AMath/Quadratics#s-${n}`);
+    await expect(student.locator("#position")).toContainText(`Slide ${n} of`);
+    quadratic += await student.locator("#case [data-keypoint]").count();
+  }
+  expect(quadratic).toBe(5);
+  await expect(student.locator(".katex-error")).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 

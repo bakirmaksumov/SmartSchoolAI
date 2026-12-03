@@ -288,5 +288,13 @@
     [ "Change of base", "$\\log_a b = \\dfrac{\\ln b}{\\ln a}$", "2.3" ],
     [ "Natural log", "$e^{\\ln x} = x$, $\\ln e^x = x$", "2.7" ],
     [ "Linear forms", "$\\ln y = n\\ln x + \\ln k$; $\\ln y = x\\ln b + \\ln k$", "2.8" ]
+  ],
+  "keyPointsSource": "Pure Mathematics 2 & 3 Coursebook (Cambridge University Press, 2018), chapter 2",
+  "keyPoints": [
+    {"n":"2.1","text":"The rule for base 10 is:\nIf $y = 10^x$ then $x = \\log_{10} y$\nThis rule can be described in words as:\n$\\log_{10} y$ is the power that 10 must be raised to in order to obtain $y$.\nFor example, $\\log_{10} 100 = 2$ since $100 = 10^2$.\n$y = 10^x$ and $y = \\log_{10} x$ are inverse functions.\nWe say that $y = 10^x \\Leftrightarrow x = \\log_{10} y$.\nThis is read as: $y = 10^x$ is equivalent to saying that $x = \\log_{10} y$."},
+    {"n":"2.2","text":"If $y = a^x$ then $x = \\log_a y$\n$\\log_a a = 1 \\qquad \\log_a 1 = 0$\n$\\log_a a^x = x \\qquad a^{\\log_a x} = x$"},
+    {"n":"2.3","text":"**Multiplication law** $\\log_a(xy) = \\log_a x + \\log_a y$\n**Division law** $\\log_a\\left(\\dfrac xy\\right) = \\log_a x - \\log_a y$\n**Power law** $\\log_a(x)^m = m\\log_a x$"},
+    {"n":"2.4","text":"$\\log_a\\left(\\dfrac1x\\right) = -\\log_a x$"},
+    {"n":"2.5","text":"If $y = \\mathrm e^x$ then $x = \\ln y$"}
   ]
 }

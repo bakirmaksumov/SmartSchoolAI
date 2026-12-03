@@ -342,5 +342,28 @@
     [ "Area between graphs", "$\\int_a^b (y_{\\text{upper}} - y_{\\text{lower}})\\,dx$", "9.7" ],
     [ "Volume about $x$-axis", "$\\pi\\int_a^b y^2\\,dx$", "9.9" ],
     [ "Volume about $y$-axis", "$\\pi\\int_c^d x^2\\,dy$", "9.9" ]
+  ],
+  "keyPointsSource": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018), chapter 9",
+  "keyPoints": [
+    {"n":"9.1","text":"If $y = x^n$, then $\\dfrac{\\mathrm dy}{\\mathrm dx} = nx^{n-1}$."},
+    {"n":"9.2","text":"If $\\dfrac{\\mathrm dy}{\\mathrm dx} = x^n$, then $y = \\dfrac{1}{n + 1}x^{n+1} + c$ (where $c$ is an arbitrary constant and $n \\ne -1$)."},
+    {"n":"9.3","text":"If $\\mathrm f'(x) = x^n$, then $\\mathrm f(x) = \\dfrac{1}{n + 1}x^{n+1} + c$ (where $c$ is an arbitrary constant and $n \\ne -1$)."},
+    {"n":"9.4","text":"$\\displaystyle\\int x^n\\,\\mathrm dx = \\frac{1}{n + 1}x^{n+1} + c$ (where $c$ is a constant and $n \\ne -1$)."},
+    {"n":"9.5","text":"$\\displaystyle\\int k\\mathrm f(x)\\,\\mathrm dx = k\\int \\mathrm f(x)\\,\\mathrm dx$, where $k$ is a constant."},
+    {"n":"9.6","text":"$\\displaystyle\\int [\\mathrm f(x) \\pm \\mathrm g(x)]\\,\\mathrm dx = \\int \\mathrm f(x)\\,\\mathrm dx \\pm \\int \\mathrm g(x)\\,\\mathrm dx$"},
+    {"n":"9.7","text":"If $n \\ne -1$ and $a \\ne 0$, then $\\displaystyle\\int (ax + b)^n\\,\\mathrm dx = \\frac{1}{a(n + 1)}(ax + b)^{n+1} + c$"},
+    {"n":"9.8","text":"If $\\dfrac{\\mathrm d}{\\mathrm dx}[\\mathrm F(x)] = \\mathrm f(x)$, then $\\displaystyle\\int \\mathrm f(x)\\,\\mathrm dx = \\mathrm F(x) + c$"},
+    {"n":"9.9","text":"$\\displaystyle\\int_a^b \\mathrm f(x)\\,\\mathrm dx = \\big[\\mathrm F(x)\\big]_a^b = \\mathrm F(b) - \\mathrm F(a)$"},
+    {"n":"9.10","text":"$\\displaystyle\\int_a^b k\\mathrm f(x)\\,\\mathrm dx = k\\int_a^b \\mathrm f(x)\\,\\mathrm dx$, where $k$ is a constant\n$\\displaystyle\\int_a^b [\\mathrm f(x) \\pm \\mathrm g(x)]\\,\\mathrm dx = \\int_a^b \\mathrm f(x)\\,\\mathrm dx \\pm \\int_a^b \\mathrm g(x)\\,\\mathrm dx$\n$\\displaystyle\\int_a^b \\mathrm f(x)\\,\\mathrm dx = -\\int_b^a \\mathrm f(x)\\,\\mathrm dx$"},
+    {"n":"9.11","text":"$\\displaystyle\\int_a^b \\mathrm f(x)\\,\\mathrm dx + \\int_b^c \\mathrm f(x)\\,\\mathrm dx = \\int_a^c \\mathrm f(x)\\,\\mathrm dx$"},
+    {"n":"9.12","text":"If $y = \\mathrm f(x)$ is a function with $y \\ge 0$, then the area, $A$, bounded by the curve $y = \\mathrm f(x)$, the $x$-axis and the lines $x = a$ and $x = b$ is given by the formula $A = \\displaystyle\\int_a^b y\\,\\mathrm dx$."},
+    {"n":"9.13","text":"If $x = \\mathrm f(y)$ is a function with $x \\ge 0$, then the area, $A$, bounded by the curve $x = \\mathrm f(y)$, the $y$-axis and the lines $y = a$ and $y = b$ is given by the formula $A = \\displaystyle\\int_a^b x\\,\\mathrm dy$ when $x \\ge 0$."},
+    {"n":"9.14","text":"$A = \\displaystyle\\int_a^b \\mathrm f(x)\\,\\mathrm dx - \\int_a^b \\mathrm g(x)\\,\\mathrm dx$ or $A = \\displaystyle\\int_a^b [\\mathrm f(x) - \\mathrm g(x)]\\,\\mathrm dx$"},
+    {"n":"9.15","text":"We can evaluate integrals of the form $\\displaystyle\\int_a^\\infty \\mathrm f(x)\\,\\mathrm dx$ by replacing the infinite limit with a finite value, $X$, and then taking the limit as $X \\to \\infty$, provided the limit exists."},
+    {"n":"9.16","text":"We can evaluate integrals of the form $\\displaystyle\\int_{-\\infty}^b \\mathrm f(x)\\,\\mathrm dx$ by replacing the infinite limit with a finite value, $X$, and then taking the limit as $X \\to -\\infty$, provided the limit exists."},
+    {"n":"9.17","text":"We can evaluate integrals of the form $\\displaystyle\\int_a^b \\mathrm f(x)\\,\\mathrm dx$ where $\\mathrm f(x)$ is not defined when $x = a$ can be evaluated by replacing the limit $a$ with an $X$ and then taking the limit as $X \\to a$, provided the limit exists."},
+    {"n":"9.18","text":"We can evaluate integrals of the form $\\displaystyle\\int_a^b \\mathrm f(x)\\,\\mathrm dx$ where $\\mathrm f(x)$ is not defined when $x = b$ by replacing the limit $b$ with an $X$ and then taking the limit as $X \\to b$, provided the limit exists."},
+    {"n":"9.19","text":"The volume, $V$, obtained when the function $y = \\mathrm f(x)$ is rotated through $360°$ about the $x$-axis between the boundary values $x = a$ and $x = b$ is given by the formula $V = \\displaystyle\\int_a^b \\pi y^2\\,\\mathrm dx$."},
+    {"n":"9.20","text":"The volume, $V$, obtained when the function $x = \\mathrm f(y)$ is rotated through $360°$ about the $y$-axis between the boundary values $y = a$ and $y = b$ is given by the formula $V = \\displaystyle\\int_a^b \\pi x^2\\,\\mathrm dy$."}
   ]
 }

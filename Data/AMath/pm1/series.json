@@ -252,5 +252,20 @@
     [ "GP $n$th term", "$u_n = ar^{n-1}$", "6.4" ],
     [ "GP sum", "$S_n = \\dfrac{a(1 - r^n)}{1 - r}$", "6.4" ],
     [ "Sum to infinity", "$S_\\infty = \\dfrac{a}{1 - r},\\ |r| < 1$", "6.5" ]
+  ],
+  "keyPointsSource": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018), chapter 6",
+  "keyPoints": [
+    {"n":"6.1","text":"If $n$ is a positive integer, then $(1 + x)^n = \\dbinom{n}{0} + \\dbinom{n}{1}x + \\dbinom{n}{2}x^2 + \\dots + \\dbinom{n}{n}x^n$."},
+    {"n":"6.2","text":"$(a + b)^n = \\dbinom{n}{0}a^n + \\dbinom{n}{1}a^{n-1}b^1 + \\dbinom{n}{2}a^{n-2}b^2 + \\dots + \\dbinom{n}{n}b^n$"},
+    {"n":"6.3","text":"$\\dbinom{n}{0} = 1$ and $\\dbinom{n}{n} = 1$"},
+    {"n":"6.4","text":"$\\dbinom{n}{r} = \\dfrac{n \\times (n - 1) \\times (n - 2) \\times \\dots \\times (n - r + 1)}{r \\times (r - 1) \\times (r - 2) \\times \\dots \\times 3 \\times 2 \\times 1}$"},
+    {"n":"6.5","text":"$n! = n \\times (n - 1) \\times (n - 2) \\times (n - 3) \\times \\dots \\times 3 \\times 2 \\times 1$"},
+    {"n":"6.6","text":"$\\dbinom{n}{r} = \\dfrac{n!}{r!\\,(n - r)!}$"},
+    {"n":"6.7","text":"$n$th term $= a + (n - 1)d$"},
+    {"n":"6.8","text":"$S_n = \\dfrac{n}{2}(a + l)$ or $S_n = \\dfrac{n}{2}[2a + (n - 1)d]$"},
+    {"n":"6.9","text":"$n$th term $= S_n - S_{n-1}$"},
+    {"n":"6.10","text":"$n$th term $= ar^{n-1}$"},
+    {"n":"6.11","text":"$S_n = \\dfrac{a(1 - r^n)}{1 - r}$ or $S_n = \\dfrac{a(r^n - 1)}{r - 1}$"},
+    {"n":"6.12","text":"$S_\\infty = \\dfrac{a}{1 - r}$ provided that $-1 < r < 1$."}
   ]
 }

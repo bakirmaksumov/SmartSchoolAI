@@ -474,5 +474,14 @@
       "$\\sum x^2 = n(\\sigma^2 + \\bar x^2)$",
       "3.3"
     ]
+  ],
+  "keyPointsSource": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018), chapter 3",
+  "keyPoints": [
+    {"n":"3.1","text":"Interquartile range $=$ upper quartile $-$ lower quartile or $\\text{IQR} = Q_3 - Q_1$."},
+    {"n":"3.2","text":"For grouped data with total frequency $n = \\Sigma f$, the positions of the quartiles are shown in the following table.\n$\\begin{array}{|l|c|c|c|}\\hline \\textbf{Quartile} & \\text{lower } (Q_1) & \\text{median } (Q_2) & \\text{upper } (Q_3) \\\\ \\hline \\textbf{Position} & \\dfrac n4 \\text{ or } \\dfrac14\\Sigma f & \\dfrac n2 \\text{ or } \\dfrac12\\Sigma f & \\dfrac{3n}{4} \\text{ or } \\dfrac34\\Sigma f \\\\ \\hline \\end{array}$"},
+    {"n":"3.3","text":"For ungrouped data:\nStandard deviation $= \\sqrt{\\text{Variance}} = \\sqrt{\\dfrac{\\Sigma(x - \\bar x)^2}{n}} = \\sqrt{\\dfrac{\\Sigma x^2}{n} - \\bar x^2}$, where $\\bar x = \\dfrac{\\Sigma x}{n}$.\nFor grouped data:\nStandard deviation $= \\sqrt{\\text{Variance}} = \\sqrt{\\dfrac{\\Sigma(x - \\bar x)^2 f}{\\Sigma f}} = \\sqrt{\\dfrac{\\Sigma x^2 f}{\\Sigma f} - \\bar x^2}$, where $\\bar x = \\dfrac{\\Sigma xf}{\\Sigma f}$."},
+    {"n":"3.4","text":"The mean of $x$ and $y$ combined is $\\dfrac{\\Sigma x + \\Sigma y}{n_x + n_y}$.\nThe variance of $x$ and $y$ combined is $\\dfrac{\\Sigma x^2 + \\Sigma y^2}{n_x + n_y} - \\left(\\dfrac{\\Sigma x + \\Sigma y}{n_x + n_y}\\right)^2$."},
+    {"n":"3.5","text":"For ungrouped data: $\\dfrac{\\Sigma x^2}{n} - \\bar x^2 = \\dfrac{\\Sigma(x - b)^2}{n} - \\left(\\dfrac{\\Sigma(x - b)}{n}\\right)^2$\nFor grouped data: $\\dfrac{\\Sigma x^2 f}{\\Sigma f} - \\bar x^2 = \\dfrac{\\Sigma(x - b)^2 f}{\\Sigma f} - \\left(\\dfrac{\\Sigma(x - b)f}{\\Sigma f}\\right)^2$\nThese formulae can be summarised by writing $\\text{Var}(x) = \\text{Var}(x - b)$."},
+    {"n":"3.6","text":"For ungrouped data: $\\dfrac{\\Sigma x^2}{n} - \\bar x^2 = \\dfrac{1}{a^2}\\left[\\dfrac{\\Sigma(ax - b)^2}{n} - \\left(\\dfrac{\\Sigma(ax - b)}{n}\\right)^2\\right]$\nFor grouped data: $\\dfrac{\\Sigma x^2 f}{\\Sigma f} - \\bar x^2 = \\dfrac{1}{a^2}\\left[\\dfrac{\\Sigma(ax - b)^2 f}{\\Sigma f} - \\left(\\dfrac{\\Sigma(ax - b)f}{\\Sigma f}\\right)^2\\right]$\nThese formulae can be summarised by writing $\\text{Var}(x) = \\dfrac{1}{a^2} \\times \\text{Var}(ax - b)$ or $\\text{Var}(ax - b) = a^2 \\times \\text{Var}(x)$."}
   ]
 }

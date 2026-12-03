@@ -264,5 +264,17 @@
     [ "Logarithms", "$(\\ln f)' = \\dfrac{f'}{f}$", "4.4" ],
     [ "Trigonometric", "$(\\sin x)' = \\cos x$, $(\\cos x)' = -\\sin x$, $(\\tan x)' = \\sec^2 x$", "4.5" ],
     [ "Parametric", "$\\dfrac{dy}{dx} = \\dfrac{dy/dt}{dx/dt}$", "4.7" ]
+  ],
+  "keyPointsSource": "Pure Mathematics 2 & 3 Coursebook (Cambridge University Press, 2018), chapter 4",
+  "keyPoints": [
+    {"n":"4.1","text":"The product rule is:\n$\\dfrac{\\mathrm d}{\\mathrm dx}(uv) = u\\dfrac{\\mathrm dv}{\\mathrm dx} + v\\dfrac{\\mathrm du}{\\mathrm dx}$"},
+    {"n":"4.2","text":"The quotient rule is:\n$\\dfrac{\\mathrm d}{\\mathrm dx}\\left(\\dfrac uv\\right) = \\dfrac{v\\dfrac{\\mathrm du}{\\mathrm dx} - u\\dfrac{\\mathrm dv}{\\mathrm dx}}{v^2}$"},
+    {"n":"4.3","text":"Hence, we have the rule:\n$\\dfrac{\\mathrm d}{\\mathrm dx}(\\mathrm e^x) = \\mathrm e^x$"},
+    {"n":"4.4","text":"In particular,\n$\\dfrac{\\mathrm d}{\\mathrm dx}[\\mathrm e^{ax+b}] = a\\,\\mathrm e^{ax+b}$"},
+    {"n":"4.5","text":"$\\dfrac{\\mathrm d}{\\mathrm dx}(\\ln x) = \\dfrac1x$"},
+    {"n":"4.6","text":"In particular,\n$\\dfrac{\\mathrm d}{\\mathrm dx}[\\ln(ax + b)] = \\dfrac{a}{ax + b}$"},
+    {"n":"4.7","text":"$\\dfrac{\\mathrm d}{\\mathrm dx}(\\sin x) = \\cos x$\nSimilarly, we can show that\n$\\dfrac{\\mathrm d}{\\mathrm dx}(\\cos x) = -\\sin x$"},
+    {"n":"4.8","text":"$\\dfrac{\\mathrm d}{\\mathrm dx}(\\tan x) = \\sec^2 x$"},
+    {"n":"4.9","text":"$\\dfrac{\\mathrm d}{\\mathrm dx}[\\sin(ax + b)] = a\\cos(ax + b)$\nSimilarly, it can be shown that:\n$\\dfrac{\\mathrm d}{\\mathrm dx}[\\cos(ax + b)] = -a\\sin(ax + b)$\n$\\dfrac{\\mathrm d}{\\mathrm dx}[\\tan(ax + b)] = a\\sec^2(ax + b)$"}
   ]
 }

@@ -110,5 +110,9 @@
     [ "Separation", "$\\int \\tfrac{1}{g(y)}\\,dy = \\int f(x)\\,dx$", "10.1" ],
     [ "Exponential change", "$\\tfrac{dx}{dt} = kx \\Rightarrow x = Ae^{kt}$", "10.2" ],
     [ "Logistic", "$\\tfrac{dP}{dt} = kP(N - P)$, $P \\to N$", "10.2" ]
+  ],
+  "keyPointsSource": "Pure Mathematics 2 & 3 Coursebook (Cambridge University Press, 2018), chapter 10",
+  "keyPoints": [
+    {"n":"10.1","text":"Integrating an expression of the form $\\mathrm f(y)\\dfrac{\\mathrm dy}{\\mathrm dx}$ with respect to $x$ is equivalent to integrating $\\mathrm f(y)$ with respect to $y$.\nTherefore $\\displaystyle\\int \\mathrm f(y)\\frac{\\mathrm dy}{\\mathrm dx}\\,\\mathrm dx$ is equivalent to $\\displaystyle\\int \\mathrm f(y)\\,\\mathrm dy$."}
   ]
 }

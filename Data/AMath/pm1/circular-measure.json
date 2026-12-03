@@ -146,5 +146,14 @@
     [ "Arc length", "$s = r\\theta$", "4.2" ],
     [ "Sector area", "$A = \\tfrac12 r^2\\theta$", "4.3" ],
     [ "Segment area", "$\\tfrac12 r^2(\\theta - \\sin\\theta)$", "4.3" ]
+  ],
+  "keyPointsSource": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018), chapter 4",
+  "keyPoints": [
+    {"n":"4.1","text":"An arc equal in length to the radius of a circle subtends an angle of 1 radian at the centre."},
+    {"n":"4.2","text":"$2\\pi$ radians $= 360°$\n$\\pi$ radians $= 180°$"},
+    {"n":"4.3","text":"To change from degrees to radians, multiply by $\\dfrac{\\pi}{180}$."},
+    {"n":"4.4","text":"To change from radians to degrees, multiply by $\\dfrac{180}{\\pi}$."},
+    {"n":"4.5","text":"Arc length $= r\\theta$"},
+    {"n":"4.6","text":"Area of sector $= \\dfrac12 r^2\\theta$"}
   ]
 }

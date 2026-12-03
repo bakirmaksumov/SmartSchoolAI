@@ -351,5 +351,23 @@
     [ "Translations", "$y = f(x - p) + q:\\ \\begin{pmatrix} p \\\\ q \\end{pmatrix}$", "2.5" ],
     [ "Reflections", "$y = -f(x),\\quad y = f(-x)$", "2.6" ],
     [ "Stretches", "$y = af(x)\\ (\\parallel y),\\quad y = f(ax)\\ (\\parallel x, \\text{ factor } \\tfrac1a)$", "2.7" ]
+  ],
+  "keyPointsSource": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018), chapter 2",
+  "keyPoints": [
+    {"n":"2.1","text":"$\\mathrm{fg}(x)$ means the function g acts on $x$ first, then f acts on the result."},
+    {"n":"2.2","text":"fg only exists if the range of g is contained within the domain of f.\nIn general, $\\mathrm{fg}(x) \\ne \\mathrm{gf}(x)$.\n$\\mathrm{ff}(x)$ means you apply the function f twice."},
+    {"n":"2.3","text":"$\\mathrm{ff}^{-1}(x) = \\mathrm f^{-1}\\mathrm f(x) = x$\nThe domain of $\\mathrm f^{-1}(x)$ is the range of $\\mathrm f(x)$.\nThe range of $\\mathrm f^{-1}(x)$ is the domain of $\\mathrm f(x)$."},
+    {"n":"2.4","text":"An inverse function $\\mathrm f^{-1}(x)$ exists if, and only if, the function $\\mathrm f(x)$ is a one-one mapping."},
+    {"n":"2.5","text":"The graphs of f and $\\mathrm f^{-1}$ are reflections of each other in the line $y = x$.\nThis is because $\\mathrm{ff}^{-1}(x) = x = \\mathrm f^{-1}\\mathrm f(x)$\nWhen a function f is self-inverse, the graph of f will be symmetrical about the line $y = x$."},
+    {"n":"2.6","text":"The graph of $y = \\mathrm f(x) + a$ is a translation of the graph $y = \\mathrm f(x)$ by the vector $\\begin{pmatrix} 0 \\\\ a \\end{pmatrix}$."},
+    {"n":"2.7","text":"The graph of $y = \\mathrm f(x - a)$ is a translation of the graph $y = \\mathrm f(x)$ by the vector $\\begin{pmatrix} a \\\\ 0 \\end{pmatrix}$."},
+    {"n":"2.8","text":"The graph of $y = \\mathrm f(x - a) + b$ is a translation of the graph $y = \\mathrm f(x)$ by the vector $\\begin{pmatrix} a \\\\ b \\end{pmatrix}$."},
+    {"n":"2.9","text":"The graph of $y = -\\mathrm f(x)$ is a reflection of the graph $y = \\mathrm f(x)$ in the $x$-axis."},
+    {"n":"2.10","text":"The graph of $y = \\mathrm f(-x)$ is a reflection of the graph $y = \\mathrm f(x)$ in the $y$-axis."},
+    {"n":"2.11","text":"The graph of $y = a\\mathrm f(x)$ is a stretch of the graph $y = \\mathrm f(x)$ with stretch factor $a$ parallel to the $y$-axis."},
+    {"n":"2.12","text":"The graph of $y = \\mathrm f(ax)$ is a stretch of the graph $y = \\mathrm f(x)$ with stretch factor $\\dfrac1a$ parallel to the $x$-axis."},
+    {"n":"2.13","text":"• When two vertical transformations or two horizontal transformations are combined, the order in which they are applied may affect the outcome.\n• When one horizontal and one vertical transformation are combined, the order in which they are applied does **not** affect the outcome."},
+    {"n":"2.14","text":"Vertical transformations follow the ‘normal’ order of operations, as used in arithmetic."},
+    {"n":"2.15","text":"Horizontal transformations follow the **opposite** order to the ‘normal’ order of operations, as used in arithmetic."}
   ]
 }

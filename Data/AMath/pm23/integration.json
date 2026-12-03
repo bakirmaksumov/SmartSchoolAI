@@ -205,5 +205,13 @@
     [ "Secant squared", "$\\int \\sec^2(ax + b)\\,dx = \\tfrac1a\\tan(ax + b) + c$", "5.3" ],
     [ "Squares", "$\\sin^2 x = \\tfrac12(1 - \\cos 2x)$, $\\cos^2 x = \\tfrac12(1 + \\cos 2x)$", "5.4" ],
     [ "Trapezium rule", "$\\tfrac h2[y_0 + 2(y_1 + \\dots + y_{n-1}) + y_n]$", "5.5" ]
+  ],
+  "keyPointsSource": "Pure Mathematics 2 & 3 Coursebook (Cambridge University Press, 2018), chapter 5",
+  "keyPoints": [
+    {"n":"5.1","text":"$\\displaystyle\\int \\mathrm e^x\\,\\mathrm dx = \\mathrm e^x + c \\qquad \\int \\mathrm e^{ax+b}\\,\\mathrm dx = \\frac1a\\mathrm e^{ax+b} + c$"},
+    {"n":"5.2","text":"$\\displaystyle\\int \\frac1x\\,\\mathrm dx = \\ln x + c,\\ x > 0 \\qquad \\int \\frac{1}{ax + b}\\,\\mathrm dx = \\frac1a\\ln(ax + b) + c,\\ ax + b > 0$"},
+    {"n":"5.3","text":"$\\displaystyle\\int \\frac1x\\,\\mathrm dx = \\ln|x| + c \\qquad \\int \\frac{1}{ax + b}\\,\\mathrm dx = \\frac1a\\ln|ax + b| + c$"},
+    {"n":"5.4","text":"Since integration is the reverse process of differentiation, the rules for integrating are:\n$\\displaystyle\\int \\cos x\\,\\mathrm dx = \\sin x + c \\qquad \\int \\cos(ax + b)\\,\\mathrm dx = \\frac1a\\sin(ax + b) + c$\n$\\displaystyle\\int \\sin x\\,\\mathrm dx = -\\cos x + c \\qquad \\int \\sin(ax + b)\\,\\mathrm dx = -\\frac1a\\cos(ax + b) + c$\n$\\displaystyle\\int \\sec^2 x\\,\\mathrm dx = \\tan x + c \\qquad \\int \\sec^2(ax + b)\\,\\mathrm dx = \\frac1a\\tan(ax + b) + c$"},
+    {"n":"5.5","text":"$\\displaystyle\\int_a^b \\mathrm f(x)\\,\\mathrm dx \\approx \\frac h2[y_0 + y_n + 2(y_1 + y_2 + y_3 + \\dots + y_{n-1})]$ where $h = \\dfrac{b - a}{n}$.\nAn easy way to remember this rule in terms of the ordinates is:\n$\\displaystyle\\int_a^b \\mathrm f(x)\\,\\mathrm dx \\approx$ half width of strip $\\times$ (first $+$ last $+$ twice the sum of all the others)."}
   ]
 }

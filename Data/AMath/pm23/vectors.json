@@ -199,5 +199,17 @@
     [ "Between points", "$\\overrightarrow{AB} = \\mathbf b - \\mathbf a$", "9.2" ],
     [ "Scalar product", "$\\mathbf a \\cdot \\mathbf b = |\\mathbf a||\\mathbf b|\\cos\\theta$", "9.3" ],
     [ "Line", "$\\mathbf r = \\mathbf a + \\lambda\\mathbf d$", "9.4" ]
+  ],
+  "keyPointsSource": "Pure Mathematics 2 & 3 Coursebook (Cambridge University Press, 2018), chapter 9",
+  "keyPoints": [
+    {"n":"9.1","text":"The formula for vector addition:\n$\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$"},
+    {"n":"9.2","text":"$\\overrightarrow{CA} = -\\overrightarrow{AC}$ is always true."},
+    {"n":"9.3","text":"$\\mathbf a + \\mathbf b = \\mathbf b + \\mathbf a$ means that the addition of vectors is commutative."},
+    {"n":"9.4","text":"In general, the geometric definition of the scalar product of two vectors is:\n$\\mathbf a \\cdot \\mathbf b = |\\mathbf a||\\mathbf b|\\cos\\theta$"},
+    {"n":"9.5","text":"This is very important. When two vectors are perpendicular, their scalar product is zero. It is also true that when the scalar product is zero, the two vectors are perpendicular."},
+    {"n":"9.6","text":"In general, the algebraic definition of the scalar product of two vectors is:\n$\\mathbf a \\cdot \\mathbf b = a_1b_1 + a_2b_2 + a_3b_3$"},
+    {"n":"9.7","text":"Using lower case notation for vectors, the vector equation of the line is:\n$\\mathbf r = \\mathbf a + t\\mathbf b$"},
+    {"n":"9.8","text":"Using lower case notation for vectors, the vector equation of a line is:\n$\\mathbf r = \\mathbf a + t(\\mathbf c - \\mathbf a)$"},
+    {"n":"9.9","text":"The angle between two lines is the angle between the two direction vectors of the lines."}
   ]
 }

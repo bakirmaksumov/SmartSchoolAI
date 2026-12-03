@@ -120,7 +120,8 @@
         break;
       }
       case 'reference':
-        html = head(s, 'Formula sheet', 'The results of this chapter in one place. Open a section to revisit it.')
+        html = head(s, 'Formula sheet', 'The Key Points of the coursebook chapter, then the results of each section. Open a section to revisit it.')
+          + m.keyPoints(lesson.keyPoints, lesson.keyPointsSource)
           + `<div class="readgrid">${lesson.formulas.map(([t, f, sec2]) => `<section class="reading-card"><h2>${t}</h2><div class="equation">${f}</div>${sec2 ? `<a class="study-link" href="${linkTo(`s${sec2.replace('.', '-')}-theory`)}">Revisit §${esc(sec2)} →</a>` : ''}</section>`).join('')}</div>`;
         break;
       case 'quiz':

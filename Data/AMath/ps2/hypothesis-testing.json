@@ -113,5 +113,14 @@
     [ "Decision", "reject $H_0$ if $P(\\text{as extreme} \\mid H_0) < \\alpha$", "1.1" ],
     [ "Mean test", "$z = \\dfrac{\\bar x - \\mu}{\\sigma/\\sqrt n}$", "1.2" ],
     [ "Errors", "Type I: reject true $H_0$; Type II: accept false $H_0$", "1.3" ]
+  ],
+  "keyPointsSource": "Probability & Statistics 2 Coursebook (Cambridge University Press, 2018), chapter 1",
+  "keyPoints": [
+    {"n":"1.1","text":"The significance level is the probability of rejecting a claim. A claim cannot be proven by scientific testing and analysis, but if the probability of it occurring by chance is very small it is said that there is sufficient evidence to reject the claim.\nThe range of values at which you reject the claim is the critical region or rejection region.\nThe value at which you change from accepting to rejecting the claim is the critical value."},
+    {"n":"1.2","text":"In a hypothesis test, the claim is called the **null hypothesis**, abbreviated to $\\mathrm H_0$.\nIf you are not going to accept the null hypothesis, then you must have an **alternative hypothesis** to accept; the alternative hypothesis abbreviation is $\\mathrm H_1$.\nBoth the null and alternative hypotheses are expressed in terms of a parameter, such as a probability or a mean value."},
+    {"n":"1.3","text":"When you investigate a claim using a hypothesis test, you are not interested in the probability of an exact number occurring, but the probability of a range of values up to and including that number occurring. In effect that is the probability of a region. The test statistic is the calculated region using sample data in a hypothesis test.\nThe range of values for which you reject the null hypothesis is the critical region or **rejection region**.\nThe value at which you change from accepting the null hypothesis to rejecting it is the critical value."},
+    {"n":"1.4","text":"To carry out a hypothesis test:\n• Define the random variable and its parameters.\n• Define the null and alternative hypotheses.\n• Determine the critical region.\n• Calculate the test statistic.\n• Compare the test statistic with the critical region.\n• Write your conclusion in context."},
+    {"n":"1.5","text":"The lower the percentage significance level, the smaller the rejection region and the more confident you can be of the result."},
+    {"n":"1.6","text":"If a claim is for neither an increase nor a decrease, just a different value of the parameter, then the hypothesis test is two-tailed.\nIn a two-tailed test use $\\ne$ to express the alternative hypothesis and share the significance level percentage between the two tails; that is, between the two critical regions."}
   ]
 }

@@ -110,5 +110,13 @@
     [ "Median", "$\\int^{m} f(x)\\,dx = 0.5$", "4.2" ],
     [ "Mean", "$E(X) = \\int x f(x)\\,dx$", "4.3" ],
     [ "Variance", "$\\int x^2 f(x)\\,dx - \\mu^2$", "4.3" ]
+  ],
+  "keyPointsSource": "Probability & Statistics 2 Coursebook (Cambridge University Press, 2018), chapter 4",
+  "keyPoints": [
+    {"n":"4.1","text":"A graph, $\\mathrm f(x)$, representing a continuous random variable is the probability density function (PDF).\nThe PDF has the following properties:\n• It cannot be negative since you cannot have a negative probability; $\\mathrm f(x) \\ge 0$.\n• Total probability of all outcomes $= 1$; hence, $\\displaystyle\\int_{-\\infty}^{\\infty} \\mathrm f(x)\\,\\mathrm dx = 1$.\nIn many situations, the data are defined across a specified interval or across specified intervals, outside of which $\\mathrm f(x) = 0$."},
+    {"n":"4.2","text":"• With continuous random variables, each individual value has zero probability of occurring.\nFor a continuous random variable with PDF $\\mathrm f(x)$, $\\mathrm P(X = a) = 0$.\n• Because we cannot find the probability of an exact value, when finding the probability in a given interval it does not matter whether you use $<$ or $\\le$.\n$\\mathrm P(a < x < b) = \\mathrm P(a \\le x < b) = \\mathrm P(a < x \\le b) = \\mathrm P(a \\le x \\le b)$\nNote that this does not imply that $X$ cannot take the value $a$, it just means the probability of the exact value $a$ is zero."},
+    {"n":"4.3","text":"The probability of $X$ lying in the interval $(a, b)$ is given by the area under the graph between $a$ and $b$. That is:\n$\\mathrm P(a < X < b) = \\displaystyle\\int_a^b \\mathrm f(x)\\,\\mathrm dx$"},
+    {"n":"4.4","text":"The median, $m$, of a continuous random variable is that value for which\n$\\mathrm P(X < m) = \\displaystyle\\int_{-\\infty}^m \\mathrm f(x)\\,\\mathrm dx = \\frac12$"},
+    {"n":"4.5","text":"For continuous random variables with PDF $\\mathrm f(x)$:\n$\\mathrm E(X) = \\displaystyle\\int_{-\\infty}^{\\infty} x\\,\\mathrm f(x)\\,\\mathrm dx$ and $\\text{Var}(X) = \\displaystyle\\int_{-\\infty}^{\\infty} x^2\\,\\mathrm f(x)\\,\\mathrm dx - \\left\\{\\int_{-\\infty}^{\\infty} x\\,\\mathrm f(x)\\,\\mathrm dx\\right\\}^2$"}
   ]
 }

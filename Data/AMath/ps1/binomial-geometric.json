@@ -90,5 +90,14 @@
     [ "Binomial mean and variance", "$np$, $npq$", "7.1" ],
     [ "Geometric", "$P(X = r) = q^{r - 1}p$, $P(X > r) = q^r$", "7.2" ],
     [ "Geometric mean", "$E(X) = \\dfrac1p$", "7.2" ]
+  ],
+  "keyPointsSource": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018), chapter 7",
+  "keyPoints": [
+    {"n":"7.1","text":"If $X \\sim \\mathrm B(n, p)$ then the probability of $r$ successes is $p_r = \\dbinom{n}{r}p^r(1 - p)^{n-r}$."},
+    {"n":"7.2","text":"The mean and variance of $X \\sim \\mathrm B(n, p)$ are given by $\\mu = np$ and $\\sigma^2 = np(1 - p) = npq$."},
+    {"n":"7.3","text":"A random variable $X$ that has a geometric distribution is denoted by $X \\sim \\text{Geo}(p)$, and the probability that the first success occurs on the $r$th trial is\n$p_r = p(1 - p)^{r-1}$ for $r = 1, 2, 3, \\dots$"},
+    {"n":"7.4","text":"When $X \\sim \\text{Geo}(p)$ and $q = 1 - p$, then\n• $\\mathrm P(X \\le r) = 1 - q^r$\n• $\\mathrm P(X > r) = q^r$"},
+    {"n":"7.5","text":"The mode of all geometric distributions is 1."},
+    {"n":"7.6","text":"If $X \\sim \\text{Geo}(p)$ then $\\mu = \\dfrac1p$."}
   ]
 }

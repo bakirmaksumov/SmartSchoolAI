@@ -210,5 +210,12 @@
     [ "Nature", "$\\dfrac{d^2y}{dx^2} < 0$ max, $> 0$ min", "8.2" ],
     [ "Connected rates", "$\\dfrac{dy}{dt} = \\dfrac{dy}{dx} \\times \\dfrac{dx}{dt}$", "8.4" ],
     [ "Sphere", "$V = \\tfrac43\\pi r^3$, $S = 4\\pi r^2$", "8.5" ]
+  ],
+  "keyPointsSource": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018), chapter 8",
+  "keyPoints": [
+    {"n":"8.1","text":"If $\\dfrac{\\mathrm dy}{\\mathrm dx} = 0$ and $\\dfrac{\\mathrm d^2y}{\\mathrm dx^2} < 0$, then the point is a maximum point."},
+    {"n":"8.2","text":"If $\\dfrac{\\mathrm dy}{\\mathrm dx} = 0$ and $\\dfrac{\\mathrm d^2y}{\\mathrm dx^2} > 0$, then the point is a minimum point."},
+    {"n":"8.3","text":"The chain rule states: $\\dfrac{\\mathrm dy}{\\mathrm dt} = \\dfrac{\\mathrm dy}{\\mathrm dx} \\times \\dfrac{\\mathrm dx}{\\mathrm dt}$"},
+    {"n":"8.4","text":"$\\dfrac{\\mathrm dx}{\\mathrm dy} = \\dfrac{1}{\\;\\dfrac{\\mathrm dy}{\\mathrm dx}\\;}$"}
   ]
 }

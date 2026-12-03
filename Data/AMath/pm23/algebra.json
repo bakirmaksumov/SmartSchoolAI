@@ -247,5 +247,14 @@
     [ "Division", "$P(x) \\equiv D(x)Q(x) + R(x)$", "1.4" ],
     [ "Factor theorem", "$p(a) = 0 \\iff (x - a) \\mid p(x)$", "1.5" ],
     [ "Remainder theorem", "$p(x) \\div (ax - b)$ leaves $p\\left(\\tfrac ba\\right)$", "1.6" ]
+  ],
+  "keyPointsSource": "Pure Mathematics 2 & 3 Coursebook (Cambridge University Press, 2018), chapter 1",
+  "keyPoints": [
+    {"n":"1.1","text":"To solve equations of the form $|cx + d| = |ex + f|$ we can use the rule:\n$|a| = |b| \\Leftrightarrow a^2 = b^2$"},
+    {"n":"1.2","text":"The **division algorithm for polynomials** is:\ndividend $=$ divisor $\\times$ quotient $+$ remainder"},
+    {"n":"1.3","text":"If for a polynomial $\\mathrm P(x)$, $\\mathrm P(c) = 0$ then $x - c$ is a factor of $\\mathrm P(x)$."},
+    {"n":"1.4","text":"If for a polynomial $\\mathrm P(x)$, $\\mathrm P\\left(\\dfrac ba\\right) = 0$ then $ax - b$ is a factor of $\\mathrm P(x)$."},
+    {"n":"1.5","text":"The remainder theorem:\nIf a polynomial $\\mathrm P(x)$ is divided by $x - c$, the remainder is $\\mathrm P(c)$."},
+    {"n":"1.6","text":"If a polynomial $\\mathrm P(x)$ is divided by $ax - b$, the remainder is $\\mathrm P\\left(\\dfrac ba\\right)$."}
   ]
 }

@@ -195,5 +195,14 @@
     [ "Tangent", "$y - y_1 = m(x - x_1)$", "7.3" ],
     [ "Normal gradient", "$-\\dfrac{1}{m}$", "7.3" ],
     [ "Second derivative", "$\\dfrac{d^2y}{dx^2} = \\dfrac{d}{dx}\\left(\\dfrac{dy}{dx}\\right)$", "7.4" ]
+  ],
+  "keyPointsSource": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018), chapter 7",
+  "keyPoints": [
+    {"n":"7.1","text":"$\\dfrac{\\mathrm d}{\\mathrm dx}(x^n) = nx^{n-1}$\nThis is true for any real power $n$, not only for positive integer values of $n$."},
+    {"n":"7.2","text":"$\\dfrac{\\mathrm d}{\\mathrm dx}[k\\mathrm f(x)] = k\\dfrac{\\mathrm d}{\\mathrm dx}[\\mathrm f(x)]$"},
+    {"n":"7.3","text":"$\\dfrac{\\mathrm d}{\\mathrm dx}[\\mathrm f(x) \\pm \\mathrm g(x)] = \\dfrac{\\mathrm d}{\\mathrm dx}[\\mathrm f(x)] \\pm \\dfrac{\\mathrm d}{\\mathrm dx}[\\mathrm g(x)]$"},
+    {"n":"7.4","text":"$\\dfrac{\\mathrm dy}{\\mathrm dx} = \\dfrac{\\mathrm dy}{\\mathrm du} \\times \\dfrac{\\mathrm du}{\\mathrm dx}$"},
+    {"n":"7.5","text":"$y - y_1 = m(x - x_1)$"},
+    {"n":"7.6","text":"$y - y_1 = -\\dfrac{1}{m}(x - x_1)$"}
   ]
 }

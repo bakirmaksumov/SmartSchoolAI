@@ -137,5 +137,13 @@
     [ "Repeats", "$\\dfrac{n!}{p!\\,q!\\cdots}$", "5.1" ],
     [ "Permutations", "${}^nP_r = \\dfrac{n!}{(n - r)!}$", "5.2" ],
     [ "Combinations", "${}^nC_r = \\dfrac{n!}{r!(n - r)!}$", "5.3" ]
+  ],
+  "keyPointsSource": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018), chapter 5",
+  "keyPoints": [
+    {"n":"5.1","text":"$n! = n(n - 1)(n - 2) \\dots \\times 3 \\times 2 \\times 1$, for any integer $n > 0$. $\\quad 0! = 1$"},
+    {"n":"5.2","text":"The number of permutations of $n$ distinct objects is $ {}^nP_n = n! = n(n - 1)(n - 2) \\dots \\times 3 \\times 2 \\times 1$, for any integer $n > 0$."},
+    {"n":"5.3","text":"The number of permutations of $n$ objects, of which $p$ are of one type, $q$ are of another type, $r$ are of another type, and so on, is $\\dfrac{{}^nP_n}{p! \\times q! \\times r! \\times \\dots} = \\dfrac{n!}{p! \\times q! \\times r! \\times \\dots}$, where $p + q + r + \\dots = n$."},
+    {"n":"5.4","text":"There are $ {}^nP_r = \\dfrac{n!}{(n - r)!}$ permutations of $r$ objects from $n$ distinct objects."},
+    {"n":"5.5","text":"There are $ {}^nC_r = \\dfrac{n!}{r!(n - r)!}$ combinations of $r$ objects from $n$ distinct objects."}
   ]
 }

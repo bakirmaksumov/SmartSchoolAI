@@ -681,5 +681,11 @@
       "$|z - a| = r$; $|z - a| = |z - b|$; $\\arg(z - a) = \\theta$",
       "11.5"
     ]
+  ],
+  "keyPointsSource": "Pure Mathematics 2 & 3 Coursebook (Cambridge University Press, 2018), chapter 11",
+  "keyPoints": [
+    {"n":"11.1","text":"The set of complex numbers combines the real numbers and the imaginary numbers into a 2-dimensional rather than a 1-dimensional number system. Descartes described the numbers in the set of complex numbers as the sum of a real part and an imaginary part. Complex numbers are represented as points on a plane rather than points on a number line because of their 2-dimensional nature."},
+    {"n":"11.2","text":"When we multiply a complex number by its conjugate the result is always a real number as, if we let $z = x + \\mathrm iy$, and so $z^* = x - \\mathrm iy$, then $zz^* = (x + \\mathrm iy)(x - \\mathrm iy) = x^2 + y^2$. Since $x$ and $y$ are real, $x^2 + y^2$ is also real."},
+    {"n":"11.3","text":"When a polynomial equation with real coefficients has complex roots, they occur in complex conjugate **pairs**."}
   ]
 }

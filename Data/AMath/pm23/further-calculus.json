@@ -240,5 +240,12 @@
     [ "Log form", "$\\int\\dfrac{kf'}{f}\\,dx = k\\ln|f| + c$", "8.3" ],
     [ "Substitution", "$\\int f(g(x))g'(x)\\,dx = \\int f(u)\\,du$", "8.4" ],
     [ "By parts", "$\\int uv'\\,dx = uv - \\int vu'\\,dx$", "8.6" ]
+  ],
+  "keyPointsSource": "Pure Mathematics 2 & 3 Coursebook (Cambridge University Press, 2018), chapter 8",
+  "keyPoints": [
+    {"n":"8.1","text":"$\\dfrac{\\mathrm d}{\\mathrm dx}(\\tan^{-1} x) = \\dfrac{1}{x^2 + 1}$"},
+    {"n":"8.2","text":"$\\displaystyle\\int \\frac{1}{x^2 + 1}\\,\\mathrm dx = \\tan^{-1} x + c$\nThis can be extended to:\n$\\displaystyle\\int \\frac{1}{x^2 + a^2}\\,\\mathrm dx = \\frac1a\\tan^{-1}\\frac xa + c$"},
+    {"n":"8.3","text":"$\\displaystyle\\int \\frac{\\mathrm f'(x)}{\\mathrm f(x)}\\,\\mathrm dx = \\ln|\\mathrm f(x)| + c$\nThis can be extended to:\n$\\displaystyle\\int \\frac{k\\mathrm f'(x)}{\\mathrm f(x)}\\,\\mathrm dx = k\\ln|\\mathrm f(x)| + c$"},
+    {"n":"8.4","text":"$\\displaystyle\\int u\\frac{\\mathrm dv}{\\mathrm dx}\\,\\mathrm dx = uv - \\int v\\frac{\\mathrm du}{\\mathrm dx}\\,\\mathrm dx$"}
   ]
 }

@@ -108,5 +108,11 @@
     [ "Total probability", "$\\sum P(X = x) = 1$", "6.2" ],
     [ "Expectation", "$E(X) = \\sum xp$", "6.3" ],
     [ "Variance", "$\\operatorname{Var}(X) = \\sum x^2p - [E(X)]^2$", "6.3" ]
+  ],
+  "keyPointsSource": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018), chapter 6",
+  "keyPoints": [
+    {"n":"6.1","text":"A probability distribution shows all the possible values of a variable and the sum of the probabilities is $\\Sigma p = 1$"},
+    {"n":"6.2","text":"The expectation of a discrete random variable is $\\mathrm E(X) = \\Sigma xp$"},
+    {"n":"6.3","text":"The variance of a discrete random variable is $\\text{Var}(X) = \\Sigma x^2p - \\{\\mathrm E(X)\\}^2$."}
   ]
 }

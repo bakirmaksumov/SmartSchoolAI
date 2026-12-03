@@ -86,5 +86,14 @@
   "formulas": [
     [ "Sample mean", "$\\bar X \\sim N\\left(\\mu, \\tfrac{\\sigma^2}{n}\\right)$", "5.2" ],
     [ "Sample total", "$\\sum X \\sim N(n\\mu, n\\sigma^2)$", "5.2" ]
+  ],
+  "keyPointsSource": "Probability & Statistics 2 Coursebook (Cambridge University Press, 2018), chapter 5",
+  "keyPoints": [
+    {"n":"5.1","text":"A population is the complete set of items of interest.\nA sample is part of a population.\nA sample should be representative of the population.\nA sampling technique that results in an unrepresentative sample is said to be biased."},
+    {"n":"5.2","text":"Random sampling means that every possible sample of a given size is equally likely to be chosen.\nA sampling technique can be described as biased; the resulting sample is described as unrepresentative."},
+    {"n":"5.3","text":"Random numbers can be used to generate a sample in which you have no control over the selection. However, bear in mind that using a random sampling method does not guarantee that the resulting sample will be representative of the whole population."},
+    {"n":"5.4","text":"If you take many samples and calculate the mean of each sample, these means have a distribution called the distribution of the sample mean. A sample mean can be regarded as a random variable.\nIf a random sample consists of $n$ observations of a random variable $X$ and the mean $\\bar X$ is found, then:\n$\\mathrm E(\\bar X(n)) = \\mu$ where $\\mu = \\mathrm E(X)$ and $\\text{Var}(\\bar X(n)) = \\dfrac{\\sigma^2}{n}$ where $\\sigma^2 = \\text{Var}(X)$."},
+    {"n":"5.5","text":"For large sample sizes, the distribution of a sample mean is approximately normal. This normal distribution will have mean $\\mu$ and variance $\\dfrac{\\sigma^2}{n}$.\nThis result is true for all distributions of sample means, regardless of whether the underlying population is normal. This is the fundamental property of the central limit theorem."},
+    {"n":"5.6","text":"The central limit theorem is important when samples of data are being explored, because the distribution of means of samples is approximately normal even when the parent population is not normal. The central limit theorem allows the use of the normal distribution to make statistical judgements from sample data from any distribution."}
   ]
 }

@@ -382,5 +382,14 @@
       "$L + \\dfrac{\\frac n2 - F}{f}w$",
       "2.3"
     ]
+  ],
+  "keyPointsSource": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018), chapter 2",
+  "keyPoints": [
+    {"n":"2.1","text":"In histograms, the modal class has the greatest column height. If there is no modal class then all classes have the same frequency density."},
+    {"n":"2.2","text":"For ungrouped data, the mean is $\\bar x = \\dfrac{\\Sigma x}{n}$.\nFor grouped data, $\\bar x = \\dfrac{\\Sigma xf}{\\Sigma f}$ or $\\dfrac{\\Sigma fx}{\\Sigma f}$."},
+    {"n":"2.3","text":"For ungrouped data, $\\bar x = \\dfrac{\\Sigma(x - b)}{n} + b$.\nFor grouped data, $\\bar x = \\dfrac{\\Sigma(x - b)f}{\\Sigma f} + b$.\nThese formulae can be summarised by writing $\\bar x = \\text{mean}(x - b) + b$."},
+    {"n":"2.4","text":"For ungrouped data, $\\bar x = \\dfrac1a\\left[\\dfrac{\\Sigma(ax - b)}{n} + b\\right]$.\nFor grouped data, $\\bar x = \\dfrac1a\\left[\\dfrac{\\Sigma(ax - b)f}{\\Sigma f} + b\\right]$.\nThese formulae can be summarised by writing $\\bar x = \\dfrac1a \\times [\\text{mean}(ax - b) + b]$."},
+    {"n":"2.5","text":"For $n$ ordered values, the median is at the $\\left(\\dfrac{n + 1}{2}\\right)$th value.\nFor even values of $n$, the median is the mean of the two middle values."},
+    {"n":"2.6","text":"On a cumulative frequency graph with total frequency $n = \\Sigma f$, the median is at the $\\dfrac n2$th value."}
   ]
 }

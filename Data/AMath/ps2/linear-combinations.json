@@ -128,5 +128,15 @@
     [ "Combinations", "$\\operatorname{Var}(aX \\pm bY) = a^2\\operatorname{Var}(X) + b^2\\operatorname{Var}(Y)$", "3.2" ],
     [ "Normal", "linear combinations of independent normals are normal", "3.3" ],
     [ "Poisson", "$\\text{Po}(\\lambda) + \\text{Po}(\\mu) = \\text{Po}(\\lambda + \\mu)$", "3.4" ]
+  ],
+  "keyPointsSource": "Probability & Statistics 2 Coursebook (Cambridge University Press, 2018), chapter 3",
+  "keyPoints": [
+    {"n":"3.1","text":"For a random variable $X$ and constant $b$:\n$\\mathrm E(X + b) = \\mathrm E(X) + b$ and $\\text{Var}(X + b) = \\text{Var}(X)$"},
+    {"n":"3.2","text":"For a random variable $X$ and constant $a$:\n$\\mathrm E(aX) = a\\mathrm E(X)$ and $\\text{Var}(aX) = a^2\\text{Var}(X)$"},
+    {"n":"3.3","text":"For a random variable $X$ and constants $a$ and $b$:\n$\\mathrm E(aX + b) = a\\mathrm E(X) + b$ and $\\text{Var}(aX + b) = a^2\\text{Var}(X)$"},
+    {"n":"3.4","text":"For two independent random variables $X$ and $Y$:\n$\\mathrm E(X + Y) = \\mathrm E(X) + \\mathrm E(Y)$ and $\\text{Var}(X + Y) = \\text{Var}(X) + \\text{Var}(Y)$"},
+    {"n":"3.5","text":"For two independent random variables $X$ and $Y$ and constants $a$ and $b$:\n$\\mathrm E(aX + bY) = a\\mathrm E(X) + b\\mathrm E(Y)$ and $\\text{Var}(aX + bY) = a^2\\text{Var}(X) + b^2\\text{Var}(Y)$\nThese results can be extended to any number of independent random variables."},
+    {"n":"3.6","text":"If a continuous random variable $X$ has a normal distribution, then $aX + b$, where $a$ and $b$ are constants, also has a normal distribution.\nIf continuous random variables $X$ and $Y$ have independent normal distributions, then $aX + bY$, where $a$ and $b$ are constants, has a normal distribution."},
+    {"n":"3.7","text":"If $X$ and $Y$ have independent Poisson distributions, then $X + Y$ has a Poisson distribution.\nIf $X \\sim \\text{Po}(\\lambda)$ and $Y \\sim \\text{Po}(\\mu)$, then $X + Y \\sim \\text{Po}(\\lambda + \\mu)$.\nThis result can be extended to any number of independent Poisson distributions."}
   ]
 }
