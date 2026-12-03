@@ -1,99 +1,803 @@
 {
-  "chapter": "pm23-further-algebra",
-  "version": 1,
-  "title": "Exit test · Further algebra",
-  "intro": "Sixteen questions, one for each question of the chapter’s review exercise. Type expansions as polynomials, e.g. 1 - 9x + 54x^2 - 270x^3. For partial fractions, give the constants in the form shown.",
-  "source": {
-    "book": "pm23", "bookTitle": "Pure Mathematics 2 & 3 Coursebook (Cambridge University Press, 2018)", "chapter": 7,
-    "exercise": "End-of-chapter review exercise 7", "printed": [ 182, 183 ], "pdf": [ 194, 195 ],
-    "answers": { "printed": [ 335, 335 ], "pdf": [ 347, 347 ] },
-    "reproduction": "equivalent"
+ "chapter": "pm23-further-algebra",
+ "version": 2,
+ "title": "Exit test · Further algebra",
+ "intro": "The End-of-chapter review exercise of the coursebook. Answers are marked when you hand in. Type an expansion as a polynomial (e.g. 1 + 8x + 40x^2); give partial fractions as the constants of the form shown.",
+ "source": {
+  "book": "pm23",
+  "bookTitle": "Pure Mathematics 2 & 3 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 7,
+  "exercise": "End-of-chapter review exercise 7",
+  "printed": [
+   182,
+   183
+  ],
+  "pdf": [
+   194,
+   195
+  ],
+  "answers": {
+   "printed": [
+    335,
+    335
+   ],
+   "pdf": [
+    347,
+    347
+   ]
   },
-  "notes": "Original questions written for SmartSchoolAI, one per item of the source exercise, same skills with different fractions and powers; every expansion and decomposition in the keys was checked numerically.",
-  "questions": [
-    { "id": "q1", "number": 1, "stem": "", "source": { "question": "1", "printed": 182, "pdf": 194 },
-      "parts": [ { "id": "q1", "label": "", "prompt": "Expand $(1 + 3x)^{-3}$ in ascending powers of $x$, up to and including the term in $x^3$.", "marks": 4,
-        "inputs": [ { "id": "e", "kind": "expression", "label": "=" } ], "key": { "e": { "value": "1-9x+54x^2-270x^3" } }, "source": { "item": "1" },
-        "solution": "$1 + (-3)(3x) + \\dfrac{(-3)(-4)}{2}(3x)^2 + \\dfrac{(-3)(-4)(-5)}{6}(3x)^3 = 1 - 9x + 54x^2 - 270x^3$." } ] },
-    { "id": "q2", "number": 2, "stem": "", "source": { "question": "2", "printed": 182, "pdf": 194 },
-      "parts": [ { "id": "q2", "label": "", "prompt": "Expand $\\sqrt[3]{1 + 6x}$ in ascending powers of $x$, up to and including the term in $x^3$.", "marks": 4,
-        "inputs": [ { "id": "e", "kind": "expression", "label": "=" } ], "key": { "e": { "value": "1+2x-4x^2+40x^3/3" } }, "source": { "item": "2" },
-        "solution": "$n = \\tfrac13$, with $6x$: $1 + 2x - 4x^2 + \\tfrac{40}{3}x^3$." } ] },
-    { "id": "q3", "number": 3, "stem": "", "source": { "question": "3", "printed": 182, "pdf": 194 },
-      "parts": [ { "id": "q3", "label": "", "prompt": "Expand $(3 + x)(1 - 2x)^{-1/2}$ in ascending powers of $x$, up to and including the term in $x^2$.", "marks": 4,
-        "inputs": [ { "id": "e", "kind": "expression", "label": "=" } ], "key": { "e": { "value": "3+4x+5.5x^2" } }, "source": { "item": "3" },
-        "solution": "$(1 - 2x)^{-1/2} = 1 + x + \\tfrac32 x^2$; times $(3 + x)$: $3 + 4x + \\tfrac{11}{2}x^2$." } ] },
-    { "id": "q4", "number": 4, "stem": "", "source": { "question": "4", "printed": 182, "pdf": 194 },
-      "parts": [ { "id": "q4", "label": "", "prompt": "Expand $\\dfrac{1 + x}{\\sqrt{1 - 4x}}$ in ascending powers of $x$, up to and including the term in $x^2$.", "marks": 4,
-        "inputs": [ { "id": "e", "kind": "expression", "label": "=" } ], "key": { "e": { "value": "1+3x+8x^2" } }, "source": { "item": "4" },
-        "solution": "$(1 - 4x)^{-1/2} = 1 + 2x + 6x^2$; times $(1 + x)$: $1 + 3x + 8x^2$." } ] },
-    { "id": "q5", "number": 5, "stem": "", "source": { "question": "5", "printed": 182, "pdf": 194 },
-      "parts": [ { "id": "q5", "label": "", "prompt": "Expand $\\dfrac{1}{\\sqrt[3]{1 - 3x}}$ in ascending powers of $x$, up to and including the term in $x^3$.", "marks": 4,
-        "inputs": [ { "id": "e", "kind": "expression", "label": "=" } ], "key": { "e": { "value": "1+x+2x^2+14x^3/3" } }, "source": { "item": "5" },
-        "solution": "$n = -\\tfrac13$, with $-3x$: $1 + x + 2x^2 + \\tfrac{14}{3}x^3$." } ] },
-    { "id": "q6", "number": 6, "stem": "", "source": { "question": "6", "printed": 182, "pdf": 194 },
-      "parts": [ { "id": "q6", "label": "", "prompt": "Expand $\\dfrac{9}{(3 + x)^2}$ in ascending powers of $x$, up to and including the term in $x^2$.", "marks": 4,
-        "inputs": [ { "id": "e", "kind": "expression", "label": "=" } ], "key": { "e": { "value": "1-2x/3+x^2/3" } }, "source": { "item": "6" },
-        "solution": "$9 \\cdot 3^{-2}\\left(1 + \\tfrac x3\\right)^{-2} = 1 - \\tfrac23 x + \\tfrac13 x^2$." } ] },
-    { "id": "q7", "number": 7, "stem": "", "source": { "question": "7", "printed": 182, "pdf": 194 },
-      "parts": [ { "id": "q7", "label": "", "prompt": "Expand $\\dfrac{1}{\\sqrt{9 + 4x}}$ in ascending powers of $x$, up to and including the term in $x^2$.", "marks": 4,
-        "inputs": [ { "id": "e", "kind": "expression", "label": "=" } ], "key": { "e": { "value": "1/3-2x/27+2x^2/81" } }, "source": { "item": "7" },
-        "solution": "$\\tfrac13\\left(1 + \\tfrac{4x}{9}\\right)^{-1/2} = \\tfrac13\\left(1 - \\tfrac{2x}{9} + \\tfrac{2x^2}{27}\\right)$." } ] },
-    { "id": "q8", "number": 8, "stem": "", "source": { "question": "8", "printed": 182, "pdf": 194 },
-      "parts": [ { "id": "q8", "label": "", "prompt": "Express $\\dfrac{8}{x^2(2x - 1)}$ in the form $\\dfrac Ax + \\dfrac{B}{x^2} + \\dfrac{C}{2x - 1}$.", "marks": 4,
-        "inputs": [ { "id": "a", "kind": "number", "label": "A =" }, { "id": "b", "kind": "number", "label": "B =" }, { "id": "c", "kind": "number", "label": "C =" } ],
-        "key": { "a": { "value": "-16" }, "b": { "value": "-8" }, "c": { "value": "32" } }, "source": { "item": "8" },
-        "solution": "$8 = Ax(2x - 1) + B(2x - 1) + Cx^2$: $x = 0$ gives $B = -8$; $x = \\tfrac12$ gives $C = 32$; $x^2$: $2A + C = 0$, $A = -16$." } ] },
-    { "id": "q9", "number": 9, "stem": "", "source": { "question": "9", "printed": 182, "pdf": 194 },
-      "parts": [ { "id": "q9", "label": "", "prompt": "Express $\\dfrac{5x^2 + x + 8}{(x + 1)(x^2 + 3)}$ in the form $\\dfrac{A}{x + 1} + \\dfrac{Bx + C}{x^2 + 3}$.", "marks": 4,
-        "inputs": [ { "id": "a", "kind": "number", "label": "A =" }, { "id": "b", "kind": "number", "label": "B =" }, { "id": "c", "kind": "number", "label": "C =" } ],
-        "key": { "a": { "value": "3" }, "b": { "value": "2" }, "c": { "value": "-1" } }, "source": { "item": "9" },
-        "solution": "$x = -1$: $4A = 12$, $A = 3$; then $5x^2 + x + 8 - 3(x^2 + 3) = 2x^2 + x - 1 = (2x - 1)(x + 1)$, so $B = 2$, $C = -1$." } ] },
-    { "id": "q10", "number": 10, "stem": "", "source": { "question": "10", "printed": 182, "pdf": 194 },
-      "parts": [ { "id": "q10", "label": "", "prompt": "Express $\\dfrac{x^2 + 5x + 2}{x(x + 1)^2}$ in partial fractions, as $\\dfrac Ax + \\dfrac{B}{x + 1} + \\dfrac{C}{(x + 1)^2}$.", "marks": 5,
-        "inputs": [ { "id": "a", "kind": "number", "label": "A =" }, { "id": "b", "kind": "number", "label": "B =" }, { "id": "c", "kind": "number", "label": "C =" } ],
-        "key": { "a": { "value": "2" }, "b": { "value": "-1" }, "c": { "value": "2" } }, "source": { "item": "10" },
-        "solution": "$x = 0$: $A = 2$; $x = -1$: $-C = -2$, $C = 2$; $x^2$: $A + B = 1$, $B = -1$." } ] },
-    { "id": "q11", "number": 11, "stem": "", "source": { "question": "11", "printed": 182, "pdf": 194 },
-      "parts": [ { "id": "q11", "label": "", "prompt": "Given that $\\dfrac{6x^3 - x^2 + 2x + 4}{x^2(2x + 1)} \\equiv A + \\dfrac Bx + \\dfrac{C}{x^2} + \\dfrac{D}{2x + 1}$, find $A$, $B$, $C$ and $D$.", "marks": 5,
-        "inputs": [ { "id": "a", "kind": "number", "label": "A =" }, { "id": "b", "kind": "number", "label": "B =" }, { "id": "c", "kind": "number", "label": "C =" }, { "id": "d", "kind": "number", "label": "D =" } ],
-        "key": { "a": { "value": "3" }, "b": { "value": "-6" }, "c": { "value": "4" }, "d": { "value": "8" } }, "source": { "item": "11" },
-        "solution": "$A = \\tfrac62 = 3$, leaving $\\dfrac{-4x^2 + 2x + 4}{x^2(2x + 1)}$: $C = 4$, $D = 8$, $B = -6$." } ] },
-    { "id": "q12", "number": 12, "stem": "", "source": { "question": "12", "printed": 182, "pdf": 194 },
-      "parts": [ { "id": "q12", "label": "", "prompt": "Express $\\dfrac{6x^2 + x + 2}{(x - 1)(2x + 1)}$ in partial fractions, as $A + \\dfrac{B}{x - 1} + \\dfrac{C}{2x + 1}$.", "marks": 5,
-        "inputs": [ { "id": "a", "kind": "number", "label": "A =" }, { "id": "b", "kind": "number", "label": "B =" }, { "id": "c", "kind": "number", "label": "C =" } ],
-        "key": { "a": { "value": "3" }, "b": { "value": "3" }, "c": { "value": "-2" } }, "source": { "item": "12" },
-        "solution": "Improper: $A = 3$. $6x^2 + x + 2 = 3(x - 1)(2x + 1) + B(2x + 1) + C(x - 1)$: $x = 1$ gives $B = 3$; $x = -\\tfrac12$ gives $C = -2$." } ] },
-    { "id": "q13", "number": 13, "stem": "", "source": { "question": "13", "printed": 182, "pdf": 194 },
-      "parts": [ { "id": "q13", "label": "", "prompt": "For small $x$, $\\sqrt{1 + 4x^2} - (1 - 2x^2)^{-1} \\approx kx^4$. Find $k$.", "marks": 6,
-        "inputs": [ { "id": "k", "kind": "number", "label": "k =" } ], "key": { "k": { "value": "-6" } }, "source": { "item": "13" },
-        "solution": "$\\sqrt{1 + 4x^2} = 1 + 2x^2 - 2x^4 + \\dots$, $(1 - 2x^2)^{-1} = 1 + 2x^2 + 4x^4 + \\dots$; the difference is $-6x^4$." } ] },
-    { "id": "q14", "number": 14, "stem": "Let $f(x) = \\dfrac{x^2 - 4x + 13}{(x + 1)(x - 2)^2}$.", "source": { "question": "14", "printed": 182, "pdf": 194 },
-      "parts": [
-        { "id": "q14i", "label": "(i)", "prompt": "Express $f(x)$ as $\\dfrac{A}{x + 1} + \\dfrac{B}{x - 2} + \\dfrac{C}{(x - 2)^2}$.", "marks": 5,
-          "inputs": [ { "id": "a", "kind": "number", "label": "A =" }, { "id": "b", "kind": "number", "label": "B =" }, { "id": "c", "kind": "number", "label": "C =" } ],
-          "key": { "a": { "value": "2" }, "b": { "value": "-1" }, "c": { "value": "3" } }, "source": { "item": "14(i)" },
-          "solution": "$x = -1$: $9A = 18$; $x = 2$: $3C = 9$; $x^2$: $A + B = 1$." },
-        { "id": "q14ii", "label": "(ii)", "prompt": "Hence obtain the expansion of $f(x)$ in ascending powers of $x$, up to and including the term in $x^2$.", "marks": 5,
-          "inputs": [ { "id": "e", "kind": "expression", "label": "f(x) ≈" } ], "key": { "e": { "value": "13/4-x+43x^2/16" } }, "source": { "item": "14(ii)" },
-          "solution": "$2(1 - x + x^2) + \\left(\\tfrac12 + \\tfrac x4 + \\tfrac{x^2}{8}\\right) + \\tfrac34\\left(1 + x + \\tfrac34 x^2\\right) = \\tfrac{13}{4} - x + \\tfrac{43}{16}x^2$." } ] },
-    { "id": "q15", "number": 15, "stem": "Let $f(x) = \\dfrac{3x^2 - 3x + 6}{(x - 1)(x^2 + 2)}$.", "source": { "question": "15", "printed": 183, "pdf": 195 },
-      "parts": [
-        { "id": "q15i", "label": "(i)", "prompt": "Express $f(x)$ as $\\dfrac{A}{x - 1} + \\dfrac{Bx + C}{x^2 + 2}$.", "marks": 5,
-          "inputs": [ { "id": "a", "kind": "number", "label": "A =" }, { "id": "b", "kind": "number", "label": "B =" }, { "id": "c", "kind": "number", "label": "C =" } ],
-          "key": { "a": { "value": "2" }, "b": { "value": "1" }, "c": { "value": "-2" } }, "source": { "item": "15(i)" },
-          "solution": "$x = 1$: $3A = 6$; then $3x^2 - 3x + 6 - 2(x^2 + 2) = x^2 - 3x + 2 = (x - 2)(x - 1)$." },
-        { "id": "q15ii", "label": "(ii)", "prompt": "Hence obtain the expansion of $f(x)$ in ascending powers of $x$, up to and including the term in $x^2$.", "marks": 5,
-          "inputs": [ { "id": "e", "kind": "expression", "label": "f(x) ≈" } ], "key": { "e": { "value": "-3-1.5x-1.5x^2" } }, "source": { "item": "15(ii)" },
-          "solution": "$-2(1 + x + x^2) + \\tfrac12(x - 2)\\left(1 - \\tfrac{x^2}{2}\\right) = -3 - \\tfrac32 x - \\tfrac32 x^2$." } ] },
-    { "id": "q16", "number": 16, "stem": "Let $f(x) = \\dfrac{5x}{(1 - x)(1 + 4x^2)}$.", "source": { "question": "16", "printed": 183, "pdf": 195 },
-      "parts": [
-        { "id": "q16i", "label": "(i)", "prompt": "Express $f(x)$ as $\\dfrac{A}{1 - x} + \\dfrac{Bx + C}{1 + 4x^2}$.", "marks": 5,
-          "inputs": [ { "id": "a", "kind": "number", "label": "A =" }, { "id": "b", "kind": "number", "label": "B =" }, { "id": "c", "kind": "number", "label": "C =" } ],
-          "key": { "a": { "value": "1" }, "b": { "value": "4" }, "c": { "value": "-1" } }, "source": { "item": "16(i)" },
-          "solution": "$x = 1$: $5A = 5$; $x^2$: $4A - B = 0$; constant: $A + C = 0$." },
-        { "id": "q16ii", "label": "(ii)", "prompt": "Hence obtain the expansion of $f(x)$ in ascending powers of $x$, up to and including the term in $x^3$.", "marks": 5,
-          "inputs": [ { "id": "e", "kind": "expression", "label": "f(x) ≈" } ], "key": { "e": { "value": "5x+5x^2-15x^3" } }, "source": { "item": "16(ii)" },
-          "solution": "$(1 + x + x^2 + x^3) + (4x - 1)(1 - 4x^2) = 5x + 5x^2 - 15x^3$." } ] }
-  ]
+  "reproduction": "book"
+ },
+ "notes": "Version 2: the review exercise as printed in the coursebook (used with the school's permission), keys from the book's Answers, each recomputed. Question 12: the book's printed answer belongs to the numerator 4x² − 5x − 3; the key is for the question as printed (4x² − 5x + 3).",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "stem": "",
+   "source": {
+    "question": "1",
+    "printed": 182,
+    "pdf": 194
+   },
+   "parts": [
+    {
+     "id": "q1",
+     "label": "",
+     "prompt": "Expand $(1 - 2x)^{-4}$ in ascending powers of $x$, up to and including the term in $x^3$, simplifying the coefficients.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "s",
+       "kind": "expression",
+       "label": "≈",
+       "hint": "e.g. 1 + 2x − 3x² + …, without the dots"
+      }
+     ],
+     "key": {
+      "s": {
+       "value": "1+8x+40x^2+160x^3"
+      }
+     },
+     "source": {
+      "item": "1"
+     },
+     "solution": "$1 + 8x + 40x^2 + 160x^3$."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "stem": "",
+   "source": {
+    "question": "2",
+    "printed": 182,
+    "pdf": 194
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q1 June 2011",
+   "parts": [
+    {
+     "id": "q2",
+     "label": "",
+     "prompt": "Expand $\\sqrt[3]{1 - (6x)}$ in ascending powers of $x$ up to and including the term in $x^3$, simplifying the coefficients.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "s",
+       "kind": "expression",
+       "label": "≈",
+       "hint": "e.g. 1 + 2x − 3x² + …, without the dots"
+      }
+     ],
+     "key": {
+      "s": {
+       "value": "1-2x-4x^2-40x^3/3"
+      }
+     },
+     "source": {
+      "item": "2"
+     },
+     "solution": "$1 - 2x - 4x^2 - \\tfrac{40}{3}x^3$."
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "stem": "",
+   "source": {
+    "question": "3",
+    "printed": 182,
+    "pdf": 194
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q2 November 2016",
+   "parts": [
+    {
+     "id": "q3",
+     "label": "",
+     "prompt": "Expand $(2 - x)(1 + 2x)^{-\\frac32}$ in ascending powers of $x$, up to and including the term in $x^2$, simplifying the coefficients.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "s",
+       "kind": "expression",
+       "label": "≈",
+       "hint": "e.g. 1 + 2x − 3x² + …, without the dots"
+      }
+     ],
+     "key": {
+      "s": {
+       "value": "2-7x+18x^2"
+      }
+     },
+     "source": {
+      "item": "3"
+     },
+     "solution": "$(1 + 2x)^{-3/2} = 1 - 3x + \\tfrac{15}{2}x^2$; times $(2 - x)$: $2 - 7x + 18x^2$."
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "stem": "",
+   "source": {
+    "question": "4",
+    "printed": 182,
+    "pdf": 194
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q2 June 2013",
+   "parts": [
+    {
+     "id": "q4",
+     "label": "",
+     "prompt": "Expand $\\dfrac{1 + 3x}{\\sqrt{(1 + 2x)}}$ in ascending powers of $x$ up to and including the term in $x^2$, simplifying the coefficients.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "s",
+       "kind": "expression",
+       "label": "≈",
+       "hint": "e.g. 1 + 2x − 3x² + …, without the dots"
+      }
+     ],
+     "key": {
+      "s": {
+       "value": "1+2x-3x^2/2"
+      }
+     },
+     "source": {
+      "item": "4"
+     },
+     "solution": "$(1 + 3x)\\left(1 - x + \\tfrac32x^2\\right) = 1 + 2x - \\tfrac32x^2$."
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "stem": "",
+   "source": {
+    "question": "5",
+    "printed": 182,
+    "pdf": 194
+   },
+   "parts": [
+    {
+     "id": "q5",
+     "label": "",
+     "prompt": "Expand $\\dfrac{1}{\\sqrt{1 + 3x}}$ in ascending powers of $x$, up to and including the term in $x^3$, simplifying the coefficients.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "s",
+       "kind": "expression",
+       "label": "≈",
+       "hint": "e.g. 1 + 2x − 3x² + …, without the dots"
+      }
+     ],
+     "key": {
+      "s": {
+       "value": "1-3x/2+27x^2/8-135x^3/16"
+      }
+     },
+     "source": {
+      "item": "5"
+     },
+     "solution": "$1 - \\tfrac32x + \\tfrac{27}{8}x^2 - \\tfrac{135}{16}x^3$."
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "stem": "",
+   "source": {
+    "question": "6",
+    "printed": 182,
+    "pdf": 194
+   },
+   "parts": [
+    {
+     "id": "q6",
+     "label": "",
+     "prompt": "Expand $\\dfrac{10}{(2 - x)^2}$ in ascending powers of $x$, up to and including the term in $x^2$, simplifying the coefficients.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "s",
+       "kind": "expression",
+       "label": "≈",
+       "hint": "e.g. 1 + 2x − 3x² + …, without the dots"
+      }
+     ],
+     "key": {
+      "s": {
+       "value": "5/2+5x/2+15x^2/8"
+      }
+     },
+     "source": {
+      "item": "6"
+     },
+     "solution": "$\\tfrac{10}{4}\\left(1 - \\tfrac x2\\right)^{-2} = \\tfrac52 + \\tfrac52x + \\tfrac{15}{8}x^2$."
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "stem": "",
+   "source": {
+    "question": "7",
+    "printed": 182,
+    "pdf": 194
+   },
+   "parts": [
+    {
+     "id": "q7",
+     "label": "",
+     "prompt": "Expand $\\dfrac{1}{\\sqrt{4 - 5x}}$ in ascending powers of $x$, up to and including the term in $x^2$, simplifying the coefficients.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "s",
+       "kind": "expression",
+       "label": "≈",
+       "hint": "e.g. 1 + 2x − 3x² + …, without the dots"
+      }
+     ],
+     "key": {
+      "s": {
+       "value": "1/2+5x/16+75x^2/256"
+      }
+     },
+     "source": {
+      "item": "7"
+     },
+     "solution": "$\\tfrac12\\left(1 - \\tfrac54x\\right)^{-1/2} = \\tfrac12 + \\tfrac{5}{16}x + \\tfrac{75}{256}x^2$."
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "stem": "",
+   "source": {
+    "question": "8",
+    "printed": 182,
+    "pdf": 194
+   },
+   "parts": [
+    {
+     "id": "q8",
+     "label": "",
+     "prompt": "Express $\\dfrac{12}{x^2(2x - 3)}$ in the form $\\dfrac Ax + \\dfrac{B}{x^2} + \\dfrac{C}{2x - 3}$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "A",
+       "kind": "number",
+       "label": "A ="
+      },
+      {
+       "id": "B",
+       "kind": "number",
+       "label": "B ="
+      },
+      {
+       "id": "C",
+       "kind": "number",
+       "label": "C ="
+      }
+     ],
+     "key": {
+      "A": {
+       "value": "-8/3"
+      },
+      "B": {
+       "value": "-4"
+      },
+      "C": {
+       "value": "16/3"
+      }
+     },
+     "source": {
+      "item": "8"
+     },
+     "solution": "$12 = Ax(2x - 3) + B(2x - 3) + Cx^2$: $B = -4$, $C = \\tfrac{16}{3}$, $A = -\\tfrac83$."
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "stem": "",
+   "source": {
+    "question": "9",
+    "printed": 182,
+    "pdf": 194
+   },
+   "parts": [
+    {
+     "id": "q9",
+     "label": "",
+     "prompt": "Express $\\dfrac{8x^2 + 4x + 21}{(x + 2)(x^2 + 5)}$ in the form $\\dfrac{A}{x + 2} + \\dfrac{Bx + C}{x^2 + 5}$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "A",
+       "kind": "number",
+       "label": "A ="
+      },
+      {
+       "id": "B",
+       "kind": "number",
+       "label": "B ="
+      },
+      {
+       "id": "C",
+       "kind": "number",
+       "label": "C ="
+      }
+     ],
+     "key": {
+      "A": {
+       "value": "5"
+      },
+      "B": {
+       "value": "3"
+      },
+      "C": {
+       "value": "-2"
+      }
+     },
+     "source": {
+      "item": "9"
+     },
+     "solution": "$x = -2$: $45 = 9A$; comparing coefficients: $B = 3$, $C = -2$."
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "stem": "",
+   "source": {
+    "question": "10",
+    "printed": 182,
+    "pdf": 194
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q3 June 2013",
+   "parts": [
+    {
+     "id": "q10",
+     "label": "",
+     "prompt": "Express $\\dfrac{7x^2 - 3x + 2}{x(x^2 + 1)}$ in partial fractions.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "A",
+       "kind": "number",
+       "label": "A =",
+       "hint": "as A/x + (Bx + C)/(x² + 1)"
+      },
+      {
+       "id": "B",
+       "kind": "number",
+       "label": "B ="
+      },
+      {
+       "id": "C",
+       "kind": "number",
+       "label": "C ="
+      }
+     ],
+     "key": {
+      "A": {
+       "value": "2"
+      },
+      "B": {
+       "value": "5"
+      },
+      "C": {
+       "value": "-3"
+      }
+     },
+     "source": {
+      "item": "10"
+     },
+     "solution": "$\\tfrac2x + \\tfrac{5x - 3}{x^2 + 1}$."
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "stem": "",
+   "source": {
+    "question": "11",
+    "printed": 182,
+    "pdf": 194
+   },
+   "parts": [
+    {
+     "id": "q11",
+     "label": "",
+     "prompt": "Given that $\\dfrac{9x^3 - 11x^2 + 8x - 4}{x^2(3x - 2)} \\equiv A + \\dfrac Bx + \\dfrac{C}{x^2} + \\dfrac{D}{3x - 2}$, find the values of $A$, $B$, $C$ and $D$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "A",
+       "kind": "number",
+       "label": "A ="
+      },
+      {
+       "id": "B",
+       "kind": "number",
+       "label": "B ="
+      },
+      {
+       "id": "C",
+       "kind": "number",
+       "label": "C ="
+      },
+      {
+       "id": "D",
+       "kind": "number",
+       "label": "D ="
+      }
+     ],
+     "key": {
+      "A": {
+       "value": "3"
+      },
+      "B": {
+       "value": "-1"
+      },
+      "C": {
+       "value": "2"
+      },
+      "D": {
+       "value": "-2"
+      }
+     },
+     "source": {
+      "item": "11"
+     },
+     "solution": "$A = 3$; then $-5x^2 + 8x - 4 = Bx(3x - 2) + C(3x - 2) + Dx^2$: $C = 2$, $D = -2$, $B = -1$."
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "stem": "",
+   "source": {
+    "question": "12",
+    "printed": 182,
+    "pdf": 194
+   },
+   "parts": [
+    {
+     "id": "q12",
+     "label": "",
+     "prompt": "Express $\\dfrac{4x^2 - 5x + 3}{(x + 2)(2x - 1)}$ in partial fractions.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "A",
+       "kind": "number",
+       "label": "A =",
+       "hint": "as A + B/(x + 2) + C/(2x − 1)"
+      },
+      {
+       "id": "B",
+       "kind": "number",
+       "label": "B ="
+      },
+      {
+       "id": "C",
+       "kind": "number",
+       "label": "C ="
+      }
+     ],
+     "key": {
+      "A": {
+       "value": "2"
+      },
+      "B": {
+       "value": "-29/5"
+      },
+      "C": {
+       "value": "3/5"
+      }
+     },
+     "source": {
+      "item": "12"
+     },
+     "solution": "Dividing: $2 + \\tfrac{7 - 11x}{(x + 2)(2x - 1)}$; $7 - 11x = B(2x - 1) + C(x + 2)$: $B = -\\tfrac{29}{5}$, $C = \\tfrac35$. (The book’s printed answer, $2 - \\tfrac{9}{5(2x - 1)} - \\tfrac{23}{5(x + 2)}$, is for the numerator $4x^2 - 5x - 3$.)"
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "stem": "",
+   "source": {
+    "question": "13",
+    "printed": 182,
+    "pdf": 194
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q3 June 2015",
+   "parts": [
+    {
+     "id": "q13",
+     "label": "",
+     "prompt": "Show that for small values of $x^2$, $(1 - 2x^2)^{-2} - (1 + 6x^2)^{\\frac23} \\approx kx^4$, where the value of the constant $k$ is to be determined.",
+     "marks": 6,
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "16"
+      }
+     },
+     "source": {
+      "item": "13"
+     },
+     "solution": "$(1 + 4x^2 + 12x^4) - (1 + 4x^2 - 4x^4) = 16x^4$."
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "stem": "Let $\\mathrm f(x) = \\dfrac{4x^2 + 12}{(x + 1)(x - 3)^2}$.",
+   "source": {
+    "question": "14",
+    "printed": 182,
+    "pdf": 194
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q8 June 2016",
+   "parts": [
+    {
+     "id": "q14i",
+     "label": "i",
+     "prompt": "Express $\\mathrm f(x)$ in partial fractions.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "A",
+       "kind": "number",
+       "label": "A =",
+       "hint": "as A/(x + 1) + B/(x − 3) + C/(x − 3)²"
+      },
+      {
+       "id": "B",
+       "kind": "number",
+       "label": "B ="
+      },
+      {
+       "id": "C",
+       "kind": "number",
+       "label": "C ="
+      }
+     ],
+     "key": {
+      "A": {
+       "value": "1"
+      },
+      "B": {
+       "value": "3"
+      },
+      "C": {
+       "value": "12"
+      }
+     },
+     "source": {
+      "item": "14i"
+     },
+     "solution": "$\\tfrac{1}{x + 1} + \\tfrac{3}{x - 3} + \\tfrac{12}{(x - 3)^2}$."
+    },
+    {
+     "id": "q14ii",
+     "label": "ii",
+     "prompt": "Hence obtain the expansion of $\\mathrm f(x)$ in ascending powers of $x$, up to and including the term in $x^2$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "s",
+       "kind": "expression",
+       "label": "≈",
+       "hint": "e.g. 1 + 2x − 3x² + …, without the dots"
+      }
+     ],
+     "key": {
+      "s": {
+       "value": "4/3-4x/9+4x^2/3"
+      }
+     },
+     "source": {
+      "item": "14ii"
+     },
+     "solution": "$(1 - x + x^2) - \\left(1 + \\tfrac x3 + \\tfrac{x^2}{9}\\right) + \\tfrac43\\left(1 + \\tfrac{2x}{3} + \\tfrac{x^2}{3}\\right) = \\tfrac43 - \\tfrac49x + \\tfrac43x^2$."
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "stem": "Let $\\mathrm f(x) = \\dfrac{2x^2 - 7x - 1}{(x - 2)(x^2 + 3)}$.",
+   "source": {
+    "question": "15",
+    "printed": 183,
+    "pdf": 195
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q7 November 2013",
+   "parts": [
+    {
+     "id": "q15i",
+     "label": "i",
+     "prompt": "Express $\\mathrm f(x)$ in partial fractions.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "A",
+       "kind": "number",
+       "label": "A =",
+       "hint": "as A/(x − 2) + (Bx + C)/(x² + 3)"
+      },
+      {
+       "id": "B",
+       "kind": "number",
+       "label": "B ="
+      },
+      {
+       "id": "C",
+       "kind": "number",
+       "label": "C ="
+      }
+     ],
+     "key": {
+      "A": {
+       "value": "-1"
+      },
+      "B": {
+       "value": "3"
+      },
+      "C": {
+       "value": "-1"
+      }
+     },
+     "source": {
+      "item": "15i"
+     },
+     "solution": "$-\\tfrac{1}{x - 2} + \\tfrac{3x - 1}{x^2 + 3}$."
+    },
+    {
+     "id": "q15ii",
+     "label": "ii",
+     "prompt": "Hence obtain the expansion of $\\mathrm f(x)$ in ascending powers of $x$, up to and including the term in $x^2$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "s",
+       "kind": "expression",
+       "label": "≈",
+       "hint": "e.g. 1 + 2x − 3x² + …, without the dots"
+      }
+     ],
+     "key": {
+      "s": {
+       "value": "1/6+5x/4+17x^2/72"
+      }
+     },
+     "source": {
+      "item": "15ii"
+     },
+     "solution": "$\\tfrac12\\left(1 + \\tfrac x2 + \\tfrac{x^2}{4}\\right) + (3x - 1)\\tfrac13\\left(1 - \\tfrac{x^2}{3}\\right) = \\tfrac16 + \\tfrac54x + \\tfrac{17}{72}x^2$."
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "stem": "Let $\\mathrm f(x) = \\dfrac{3x}{(1 + x)(1 + 2x^2)}$.",
+   "source": {
+    "question": "16",
+    "printed": 183,
+    "pdf": 195
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q8 November 2010",
+   "parts": [
+    {
+     "id": "q16i",
+     "label": "i",
+     "prompt": "Express $\\mathrm f(x)$ in partial fractions.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "A",
+       "kind": "number",
+       "label": "A =",
+       "hint": "as A/(1 + x) + (Bx + C)/(1 + 2x²)"
+      },
+      {
+       "id": "B",
+       "kind": "number",
+       "label": "B ="
+      },
+      {
+       "id": "C",
+       "kind": "number",
+       "label": "C ="
+      }
+     ],
+     "key": {
+      "A": {
+       "value": "-1"
+      },
+      "B": {
+       "value": "2"
+      },
+      "C": {
+       "value": "1"
+      }
+     },
+     "source": {
+      "item": "16i"
+     },
+     "solution": "$-\\tfrac{1}{1 + x} + \\tfrac{2x + 1}{1 + 2x^2}$."
+    },
+    {
+     "id": "q16ii",
+     "label": "ii",
+     "prompt": "Hence obtain the expansion of $\\mathrm f(x)$ in ascending powers of $x$, up to and including the term in $x^3$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "s",
+       "kind": "expression",
+       "label": "≈",
+       "hint": "e.g. 1 + 2x − 3x² + …, without the dots"
+      }
+     ],
+     "key": {
+      "s": {
+       "value": "3x-3x^2-3x^3"
+      }
+     },
+     "source": {
+      "item": "16ii"
+     },
+     "solution": "$(-1 + x - x^2 + x^3) + (1 + 2x)(1 - 2x^2) = 3x - 3x^2 - 3x^3$."
+    }
+   ]
+  }
+ ]
 }
