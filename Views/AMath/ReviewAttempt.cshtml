@@ -50,6 +50,7 @@
         ${q.parts.map(p => {
           const r = d.results[p.id] || {}, ans = d.answers[p.id] || {}, manual = r.status === 'review' || r.status === 'reviewed';
           return `<div class="am-part" data-part="${p.id}" data-status="${r.status || ''}"><p class="am-part-prompt">${p.label ? `<span class="am-part-label">${esc(p.label)}</span> ` : ''}${p.prompt} <span class="am-marks">[${p.marks}]</span></p>
+            ${p.table ? m.table(p.table) : ''}${p.figure ? `<figure class="am-figure">${m.plot(p.figure)}</figure>` : ''}
             ${p.inputs.map(i => i.kind === 'drawing'
               ? `<div class="am-review-drawing"><div class="small text-muted mb-1">The student's drawing over the question's figure (${(ans[i.id]?.objects || []).length} objects)</div><div class="am-draw" data-show="${p.id}:${i.id}"></div></div>`
               : `<div class="am-review-answer"><span class="text-muted">${esc(i.label || 'Answer')}</span> ${i.kind === 'choice' ? (Number.isInteger(ans[i.id]) ? i.options[ans[i.id]] : '<em>no answer</em>') : i.kind === 'text' ? `<div class="am-review-text">${shown(ans[i.id])}</div>` : `<code>${shown(ans[i.id])}</code>`}

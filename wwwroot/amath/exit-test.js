@@ -70,7 +70,7 @@
             ${q.figure ? `<figure class="am-figure">${m.plot(q.figure)}${q.figure.caption ? `<figcaption>${q.figure.caption}</figcaption>` : ''}</figure>` : ''}
             ${q.parts.map(p => `<div class="am-part" data-part="${p.id}">
               <p class="am-part-prompt">${p.label ? `<span class="am-part-label">${esc(p.label)}</span> ` : ''}${p.prompt || ''} <span class="am-marks">[${p.marks}]</span></p>
-              ${p.figure ? `<figure class="am-figure">${m.plot(p.figure)}</figure>` : ''}
+              ${p.table ? m.table(p.table) : ''}${p.figure ? `<figure class="am-figure">${m.plot(p.figure)}</figure>` : ''}
               <div class="am-inputs">${p.inputs.map(i => inputHtml(p, i)).join('')}</div>
               ${shown && shown.version === test.version ? resultFor(shown, p) : ''}
             </div>`).join('')}
