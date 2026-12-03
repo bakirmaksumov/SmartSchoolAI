@@ -41,7 +41,7 @@ Pages: printed page in the coursebook, PDF page in brackets. Questions: "book" �
 | 2 | Measures of central tendency | ready | book | pp. 51–53 (PDF 63–65) | pp. 228–228 (PDF 240–240) | 15 | 30 | 2 | 7 | 69 | keys complete, sources unique |
 | 3 | Measures of variation | ready | book | pp. 83–85 (PDF 95–97) | pp. 230–230 (PDF 242–242) | 18 | 34 | 0 | 8 | 105 | keys complete, sources unique |
 | 4 | Probability | ready | book | pp. 118–121 (PDF 130–133) | pp. 234–234 (PDF 246–246) | 20 | 38 | 0 | 3 | 107 | keys complete, sources unique |
-| 5 | Permutations and combinations | ready | equivalent | pp. 143–145 (PDF 155–157) | pp. 236–236 (PDF 248–248) | 20 | 38 | 0 | 0 | 107 | keys complete, sources unique |
+| 5 | Permutations and combinations | ready | book | pp. 143–145 (PDF 155–157) | pp. 236–236 (PDF 248–248) | 20 | 38 | 0 | 0 | 107 | keys complete, sources unique |
 | 6 | Probability distributions | ready | equivalent | pp. 162–164 (PDF 174–176) | pp. 239–239 (PDF 251–251) | 15 | 33 | 0 | 0 | 95 | keys complete, sources unique |
 | 7 | The binomial and geometric distributions | ready | equivalent | pp. 185–187 (PDF 197–199) | pp. 241–241 (PDF 253–253) | 14 | 31 | 0 | 1 | 76 | keys complete, sources unique |
 | 8 | The normal distribution | ready | equivalent | pp. 215–216 (PDF 227–228) | pp. 243–243 (PDF 255–255) | 16 | 28 | 1 | 1 | 109 | keys complete, sources unique |
