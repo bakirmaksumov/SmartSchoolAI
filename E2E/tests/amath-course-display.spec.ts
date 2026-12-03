@@ -64,6 +64,11 @@ test("the course page: two groups, four books, every chapter in the order of its
   // The menu has one item per book; each opens a page with that book only.
   await expect(student.locator('[data-menu="amath-pm1"] a')).toContainText("Pure Mathematics 1");
   await expect(student.locator('[data-menu="amath-ps1"] a')).toContainText("Probability and Statistics 1");
+  await expect(student.locator('[data-menu="amath-pm23"] a')).toContainText("Pure Mathematics 2 & 3");
+  await expect(student.locator('[data-menu="amath-ps2"] a')).toContainText("Probability and Statistics 2");
+  await student.locator('[data-menu="amath-ps2"] a').click();
+  await expect(student.locator("[data-book]")).toHaveCount(1);
+  await expect(student.locator('[data-book="ps2"] [data-chapter-card]')).toHaveCount(6);
   await student.locator('[data-menu="amath-ps1"] a').click();
   await expect(student.locator("h1")).toHaveText("Probability & Statistics 1");
   await expect(student.locator("[data-book]")).toHaveCount(1);
