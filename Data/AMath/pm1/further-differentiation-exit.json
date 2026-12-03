@@ -1,140 +1,1678 @@
 {
-  "chapter": "pm1-further-differentiation",
-  "version": 1,
-  "title": "Exit test · Further differentiation",
-  "intro": "Thirteen questions, one for each question of the chapter’s review exercise. Give exact answers unless a question asks for a rounded value; “show that” parts are marked by your teacher.",
-  "source": {
-    "book": "pm1", "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)", "chapter": 8,
-    "exercise": "End-of-chapter review exercise 8", "printed": [ 235, 237 ], "pdf": [ 247, 249 ],
-    "answers": { "printed": [ 312, 313 ], "pdf": [ 324, 325 ] },
-    "reproduction": "equivalent"
+ "chapter": "pm1-further-differentiation",
+ "version": 2,
+ "title": "Exit test · Further differentiation",
+ "intro": "The End-of-chapter review exercise of the coursebook. Typed answers are marked when you hand in; “show that” answers are marked by your teacher. Exact answers or 3 significant figures.",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 8,
+  "exercise": "End-of-chapter review exercise 8",
+  "printed": [
+   235,
+   237
+  ],
+  "pdf": [
+   247,
+   249
+  ],
+  "answers": {
+   "printed": [
+    312,
+    313
+   ],
+   "pdf": [
+    324,
+    325
+   ]
   },
-  "notes": "Original questions written for SmartSchoolAI, one per item of the source exercise, same skills with different numbers and shapes; answers worked out independently.",
-  "questions": [
-    { "id": "q1", "number": 1, "stem": "The volume of a spherical balloon is increasing at a constant rate of $50$ cm³ per second. [The volume of a sphere of radius $r$ is $V = \\tfrac43\\pi r^3$.]", "source": { "question": "1", "printed": 235, "pdf": 247 },
-      "parts": [ { "id": "q1", "label": "", "prompt": "Find the rate of increase of the radius when the radius is $10$ cm, correct to 3 significant figures.", "marks": 4,
-        "inputs": [ { "id": "r", "kind": "number", "label": "dr/dt =" } ], "key": { "r": { "value": "1/(8pi)", "sf": 3 } }, "source": { "item": "1" },
-        "solution": "$\\dfrac{dV}{dr} = 4\\pi r^2 = 400\\pi$; $\\dfrac{dr}{dt} = \\dfrac{50}{400\\pi} = \\dfrac{1}{8\\pi} \\approx 0.0398$ cm s⁻¹." } ] },
-    { "id": "q2", "number": 2, "stem": "A circular patch of oil is spreading on a lake. At noon its radius is $40$ m and is increasing at $2$ metres per hour.", "source": { "question": "2", "printed": 235, "pdf": 247 },
-      "parts": [ { "id": "q2", "label": "", "prompt": "Find the rate at which the area of the patch is increasing at noon, correct to 3 significant figures.", "marks": 4,
-        "inputs": [ { "id": "a", "kind": "number", "label": "dA/dt =" } ], "key": { "a": { "value": "160pi", "sf": 3 } }, "source": { "item": "2" },
-        "solution": "$\\dfrac{dA}{dr} = 2\\pi r = 80\\pi$; $\\dfrac{dA}{dt} = 80\\pi \\times 2 = 160\\pi \\approx 503$ m² per hour." } ] },
-    { "id": "q3", "number": 3, "stem": "A curve has equation $y = 54x + \\dfrac{1}{(x - 1)^2}$.", "source": { "question": "3", "printed": 235, "pdf": 247 },
-      "parts": [ { "id": "q3", "label": "", "prompt": "Find the $x$-coordinate of the stationary point on the curve and determine its nature.", "marks": 5,
-        "inputs": [ { "id": "x", "kind": "number", "label": "x =" }, { "id": "n", "kind": "choice", "label": "Nature", "options": [ "Maximum", "Minimum" ] } ],
-        "key": { "x": { "value": "4/3" }, "n": { "value": 1 } }, "source": { "item": "3" },
-        "solution": "$\\dfrac{dy}{dx} = 54 - \\dfrac{2}{(x - 1)^3} = 0 \\Rightarrow (x - 1)^3 = \\tfrac{1}{27}$, $x = \\tfrac43$. $\\dfrac{d^2y}{dx^2} = \\dfrac{6}{(x - 1)^4} > 0$: a minimum." } ] },
-    { "id": "q4", "number": 4, "stem": "A growing pumpkin is modelled as a sphere. Its mass, $M$ kg, and radius, $r$ cm, are related by $M = kr^3$, where $k$ is a constant. The radius increases at a constant rate of $0.2$ cm per day. On a particular day the radius is $8$ cm and the mass is $2.048$ kg.", "source": { "question": "4", "printed": 235, "pdf": 247 },
-      "parts": [ { "id": "q4", "label": "", "prompt": "Find the value of $k$ and the rate at which the mass is increasing on that day.", "marks": 5,
-        "inputs": [ { "id": "k", "kind": "number", "label": "k =" }, { "id": "m", "kind": "number", "label": "dM/dt =" } ], "key": { "k": { "value": "0.004" }, "m": { "value": "0.1536" } }, "source": { "item": "4" },
-        "solution": "$k = \\dfrac{2.048}{512} = 0.004$; $\\dfrac{dM}{dt} = 3kr^2 \\times 0.2 = 0.012 \\times 64 \\times 0.2 = 0.1536$ kg per day." } ] },
-    { "id": "q5", "number": 5, "stem": "The diagram shows the curve $y = 3x^2$ and the points $X(-1, 0)$ and $P(p, 0)$, where $p > 0$. The point $Q$ lies on the curve and $PQ$ is parallel to the $y$-axis.", "source": { "question": "5", "printed": 235, "pdf": 247 },
-      "figure": { "xMin": -1.5, "xMax": 2.3, "yMin": -0.8, "yMax": 9, "yStep": 2, "alt": "The curve y = 3x², the point X(−1, 0), P on the positive x-axis and Q on the curve above P, forming triangle XPQ",
-        "curves": [ { "fn": "3x^2", "from": -1.5, "to": 1.75 } ], "segments": [ [ -1, 0, 1.5, 6.75 ], [ 1.5, 0, 1.5, 6.75 ] ],
-        "points": [ { "x": -1, "y": 0, "label": "X(−1, 0)", "dx": -24, "dy": 18 }, { "x": 1.5, "y": 0, "label": "P(p, 0)", "dy": 16 }, { "x": 1.5, "y": 6.75, "label": "Q", "dx": 8 } ] },
-      "parts": [
-        { "id": "q5i", "label": "(i)", "prompt": "Express the area, $A$, of triangle $XPQ$ in terms of $p$.", "marks": 2,
-          "inputs": [ { "id": "e", "kind": "expression", "label": "A =" } ], "key": { "e": { "value": "1.5p^3+1.5p^2" } }, "source": { "item": "5(i)" },
-          "solution": "$A = \\tfrac12(p + 1)(3p^2) = \\tfrac32 p^3 + \\tfrac32 p^2$." },
-        { "id": "q5ii", "label": "(ii)", "prompt": "$P$ moves along the $x$-axis at a constant $0.05$ units per second, with $PQ$ staying parallel to the $y$-axis. Find the rate at which $A$ is increasing when $p = 2$.", "marks": 3,
-          "inputs": [ { "id": "r", "kind": "number", "label": "dA/dt =" } ], "key": { "r": { "value": "1.2" } }, "source": { "item": "5(ii)" },
-          "solution": "$\\dfrac{dA}{dp} = \\tfrac92 p^2 + 3p = 24$ at $p = 2$; $\\dfrac{dA}{dt} = 24 \\times 0.05 = 1.2$ units² per second." } ] },
-    { "id": "q6", "number": 6, "stem": "A farmer divides a rectangular field into 6 equal rectangular pens, in 2 rows of 3, as in the diagram. Each pen measures $x$ m by $y$ m and every edge is fenced. The farmer uses $360$ m of fencing.", "source": { "question": "6", "printed": 235, "pdf": 247 },
-      "figure": { "xMin": -0.4, "xMax": 4.2, "yMin": -0.4, "yMax": 2.6, "axes": false, "grid": false, "alt": "A rectangle divided into 2 rows of 3 pens, each x by y",
-        "segments": [ [ 0, 0, 3.6, 0 ], [ 0, 1, 3.6, 1 ], [ 0, 2, 3.6, 2 ], [ 0, 0, 0, 2 ], [ 1.2, 0, 1.2, 2 ], [ 2.4, 0, 2.4, 2 ], [ 3.6, 0, 3.6, 2 ] ],
-        "labels": [ { "x": 0.6, "y": 2.15, "text": "x m", "anchor": "middle" }, { "x": 3.7, "y": 0.45, "text": "y m" } ] },
-      "parts": [
-        { "id": "q6i", "label": "(i)", "prompt": "Show that the total area, $A$ m², is given by $A = 270x - 6.75x^2$.", "marks": 3,
-          "inputs": [ { "id": "show", "kind": "text", "placeholder": "Your working…" } ], "key": {}, "source": { "item": "6(i)" },
-          "criteria": "M1 fencing 9x + 8y = 360 (3 lines of 3x, 4 lines of 2y). A1 y = 45 − 9x/8. A1 A = 6xy = 270x − 6.75x².",
-          "solution": "$9x + 8y = 360 \\Rightarrow y = 45 - \\tfrac98 x$; $A = 6xy = 270x - 6.75x^2$." },
-        { "id": "q6ii", "label": "(ii)", "prompt": "Find the dimensions of each pen for which $A$ is a maximum.", "marks": 3,
-          "inputs": [ { "id": "x", "kind": "number", "label": "x =" }, { "id": "y", "kind": "number", "label": "y =" } ], "key": { "x": { "value": "20" }, "y": { "value": "22.5" } }, "source": { "item": "6(ii)" },
-          "solution": "$\\dfrac{dA}{dx} = 270 - 13.5x = 0$, $x = 20$; $y = 45 - 22.5 = 22.5$." } ] },
-    { "id": "q7", "number": 7, "stem": "The variables $x$, $y$ and $z$ take only positive values, with $z = 2x + 5y$ and $xy = 360$.", "source": { "question": "7", "printed": 236, "pdf": 248 },
-      "parts": [
-        { "id": "q7i", "label": "(i)", "prompt": "Show that $z = 2x + \\dfrac{1800}{x}$.", "marks": 1,
-          "inputs": [ { "id": "show", "kind": "text", "placeholder": "Your working…" } ], "key": {}, "source": { "item": "7(i)" },
-          "criteria": "B1 y = 360/x substituted into z = 2x + 5y.", "solution": "$y = \\dfrac{360}{x}$, so $5y = \\dfrac{1800}{x}$." },
-        { "id": "q7ii", "label": "(ii)", "prompt": "Find the stationary value of $z$ and determine its nature.", "marks": 6,
-          "inputs": [ { "id": "z", "kind": "number", "label": "z =" }, { "id": "n", "kind": "choice", "label": "Nature", "options": [ "Maximum", "Minimum" ] } ],
-          "key": { "z": { "value": "120" }, "n": { "value": 1 } }, "source": { "item": "7(ii)" },
-          "solution": "$\\dfrac{dz}{dx} = 2 - \\dfrac{1800}{x^2} = 0$, $x = 30$, $z = 60 + 60 = 120$; $\\dfrac{d^2z}{dx^2} = \\dfrac{3600}{x^3} > 0$: a minimum." } ] },
-    { "id": "q8", "number": 8, "stem": "The diagram shows an L-shaped garden, with lengths in metres. Its perimeter is $60$ m.", "source": { "question": "8", "printed": 236, "pdf": 248 },
-      "figure": { "xMin": -0.6, "xMax": 3.6, "yMin": -0.5, "yMax": 3.4, "axes": false, "grid": false, "alt": "An L-shaped garden: bottom 3x, right side y, a step in of 2x, up 2y, top x, left side 3y",
-        "segments": [ [ 0, 0, 3, 0 ], [ 3, 0, 3, 1 ], [ 3, 1, 1, 1 ], [ 1, 1, 1, 3 ], [ 1, 3, 0, 3 ], [ 0, 3, 0, 0 ] ],
-        "labels": [ { "x": 1.5, "y": -0.3, "text": "3x", "anchor": "middle" }, { "x": 3.1, "y": 0.45, "text": "y" }, { "x": 2, "y": 1.12, "text": "2x", "anchor": "middle" }, { "x": 1.1, "y": 2, "text": "2y" }, { "x": 0.5, "y": 3.1, "text": "x", "anchor": "middle" }, { "x": -0.1, "y": 1.5, "text": "3y", "anchor": "end" } ] },
-      "parts": [
-        { "id": "q8i", "label": "(i)", "prompt": "Find an expression for $y$ in terms of $x$.", "marks": 1,
-          "inputs": [ { "id": "e", "kind": "expression", "label": "y =" } ], "key": { "e": { "value": "10-x" } }, "source": { "item": "8(i)" },
-          "solution": "$3x + y + 2x + 2y + x + 3y = 6x + 6y = 60$, so $y = 10 - x$." },
-        { "id": "q8ii", "label": "(ii)", "prompt": "Given that the area of the garden is $A$ m², show that $A = 50x - 5x^2$.", "marks": 2,
-          "inputs": [ { "id": "show", "kind": "text", "placeholder": "Your working…" } ], "key": {}, "source": { "item": "8(ii)" },
-          "criteria": "M1 area = 3x·3y − 2x·2y = 5xy (or the sum of two rectangles). A1 5x(10 − x) = 50x − 5x².",
-          "solution": "$A = 9xy - 4xy = 5xy = 5x(10 - x)$." },
-        { "id": "q8iii", "label": "(iii)", "prompt": "Given that $x$ can vary, find the maximum area of the garden.", "marks": 4,
-          "inputs": [ { "id": "a", "kind": "number", "label": "maximum A =" } ], "key": { "a": { "value": "125" } }, "source": { "item": "8(iii)" },
-          "solution": "$\\dfrac{dA}{dx} = 50 - 10x = 0$, $x = 5$, $A = 125$; $\\dfrac{d^2A}{dx^2} = -10 < 0$, so a maximum." } ] },
-    { "id": "q9", "number": 9, "stem": "A curve has equation $y = \\dfrac{18}{x} + 2x$.", "source": { "question": "9", "printed": 236, "pdf": 248 },
-      "parts": [
-        { "id": "q9i", "label": "(i)", "prompt": "Find $\\dfrac{dy}{dx}$ and $\\dfrac{d^2y}{dx^2}$.", "marks": 3,
-          "inputs": [ { "id": "d1", "kind": "expression", "label": "dy/dx =" }, { "id": "d2", "kind": "expression", "label": "d²y/dx² =" } ],
-          "key": { "d1": { "value": "2-18/x^2" }, "d2": { "value": "36/x^3" } }, "source": { "item": "9(i)" },
-          "solution": "$\\dfrac{dy}{dx} = 2 - \\dfrac{18}{x^2}$, $\\dfrac{d^2y}{dx^2} = \\dfrac{36}{x^3}$." },
-        { "id": "q9ii", "label": "(ii)", "prompt": "Find the coordinates of the maximum point and of the minimum point.", "marks": 5,
-          "inputs": [ { "id": "maxx", "kind": "number", "label": "maximum x =" }, { "id": "maxy", "kind": "number", "label": "maximum y =" }, { "id": "minx", "kind": "number", "label": "minimum x =" }, { "id": "miny", "kind": "number", "label": "minimum y =" } ],
-          "key": { "maxx": { "value": "-3" }, "maxy": { "value": "-12" }, "minx": { "value": "3" }, "miny": { "value": "12" } }, "source": { "item": "9(ii)" },
-          "solution": "$x^2 = 9$: at $(3, 12)$, $\\tfrac{36}{27} > 0$, a minimum; at $(-3, -12)$, $-\\tfrac{36}{27} < 0$, a maximum." } ] },
-    { "id": "q10", "number": 10, "stem": "The diagram shows a metal plate made of a rectangle with sides $x$ cm and $y$ cm and a quarter-circle of radius $x$ cm. The perimeter of the plate is $80$ cm.", "source": { "question": "10", "printed": 236, "pdf": 248 },
-      "figure": { "xMin": -0.6, "xMax": 6.6, "yMin": -0.6, "yMax": 2.8, "axes": false, "grid": false, "alt": "A rectangle y long and x high with a quarter-circle of radius x on its right side",
-        "curves": [ { "fn": "sqrt(4-(x-4)^2)", "from": 4, "to": 6 } ],
-        "segments": [ [ 0, 0, 6, 0 ], [ 0, 0, 0, 2 ], [ 0, 2, 4, 2 ], [ 4, 0, 4, 2 ] ],
-        "labels": [ { "x": 2, "y": 2.2, "text": "y cm", "anchor": "middle" }, { "x": -0.1, "y": 1, "text": "x cm", "anchor": "end" }, { "x": 5, "y": -0.35, "text": "x cm", "anchor": "middle" } ] },
-      "parts": [
-        { "id": "q10i", "label": "(i)", "prompt": "Express $y$ in terms of $x$.", "marks": 2,
-          "inputs": [ { "id": "e", "kind": "expression", "label": "y =" } ], "key": { "e": { "value": "40-x-pi*x/4" } }, "source": { "item": "10(i)" },
-          "solution": "Perimeter $2y + 2x + \\tfrac{\\pi x}{2} = 80$, so $y = 40 - x - \\tfrac{\\pi x}{4}$." },
-        { "id": "q10ii", "label": "(ii)", "prompt": "Show that the area of the plate, $A$ cm², is given by $A = 40x - x^2$.", "marks": 2,
-          "inputs": [ { "id": "show", "kind": "text", "placeholder": "Your working…" } ], "key": {}, "source": { "item": "10(ii)" },
-          "criteria": "M1 A = xy + πx²/4. A1 substituting y: the π terms cancel, A = 40x − x².",
-          "solution": "$A = x\\left(40 - x - \\tfrac{\\pi x}{4}\\right) + \\tfrac{\\pi x^2}{4} = 40x - x^2$." },
-        { "id": "q10iii", "label": "(iii)", "prompt": "Find the value of $x$ at which $A$ is stationary.", "marks": 2,
-          "inputs": [ { "id": "x", "kind": "number", "label": "x =" } ], "key": { "x": { "value": "20" } }, "source": { "item": "10(iii)" },
-          "solution": "$40 - 2x = 0$, $x = 20$." },
-        { "id": "q10iv", "label": "(iv)", "prompt": "Find this stationary value of $A$ and determine whether it is a maximum or a minimum.", "marks": 2,
-          "inputs": [ { "id": "a", "kind": "number", "label": "A =" }, { "id": "n", "kind": "choice", "label": "Nature", "options": [ "Maximum", "Minimum" ] } ],
-          "key": { "a": { "value": "400" }, "n": { "value": 0 } }, "source": { "item": "10(iv)" },
-          "solution": "$A = 800 - 400 = 400$; $\\dfrac{d^2A}{dx^2} = -2 < 0$: a maximum." } ] },
-    { "id": "q11", "number": 11, "stem": "A curve has equation $y = x^3 + 2x^2 - 4x + 5$.", "source": { "question": "11", "printed": 237, "pdf": 249 },
-      "parts": [
-        { "id": "q11a", "label": "(a)", "prompt": "The gradient of the curve is less than $11$ for $a < x < b$. Find $a$ and $b$.", "marks": 4,
-          "inputs": [ { "id": "a", "kind": "number", "label": "a =" }, { "id": "b", "kind": "number", "label": "b =" } ], "key": { "a": { "value": "-3" }, "b": { "value": "5/3" } }, "source": { "item": "11(a)" },
-          "solution": "$3x^2 + 4x - 4 < 11 \\Rightarrow 3x^2 + 4x - 15 < 0 \\Rightarrow (3x - 5)(x + 3) < 0$: $-3 < x < \\tfrac53$." },
-        { "id": "q11b", "label": "(b)", "prompt": "Find the coordinates of the maximum point and of the minimum point.", "marks": 5,
-          "inputs": [ { "id": "maxx", "kind": "number", "label": "maximum x =" }, { "id": "maxy", "kind": "number", "label": "maximum y =" }, { "id": "minx", "kind": "number", "label": "minimum x =" }, { "id": "miny", "kind": "number", "label": "minimum y =" } ],
-          "key": { "maxx": { "value": "-2" }, "maxy": { "value": "13" }, "minx": { "value": "2/3" }, "miny": { "value": "95/27" } }, "source": { "item": "11(b)" },
-          "solution": "$3x^2 + 4x - 4 = (3x - 2)(x + 2) = 0$. $\\dfrac{d^2y}{dx^2} = 6x + 4$: at $x = -2$ it is $-8$, maximum $(-2, 13)$; at $x = \\tfrac23$ it is $8$, minimum $\\left(\\tfrac23, \\tfrac{95}{27}\\right)$." } ] },
-    { "id": "q12", "number": 12, "stem": "A running track’s inside lane has two straight sections, each $x$ metres long, joined by two semicircles, each of radius $r$ metres. The perimeter of the lane is $300$ metres.", "source": { "question": "12", "printed": 237, "pdf": 249 },
-      "parts": [
-        { "id": "q12i", "label": "(i)", "prompt": "Show that the area enclosed, $A$ m², is given by $A = 300r - \\pi r^2$.", "marks": 4,
-          "inputs": [ { "id": "show", "kind": "text", "placeholder": "Your working…" } ], "key": {}, "source": { "item": "12(i)" },
-          "criteria": "B1 2x + 2πr = 300. M1 A = 2rx + πr². M1 substituting x = 150 − πr. A1 A = 300r − πr².",
-          "solution": "$x = 150 - \\pi r$; $A = 2r(150 - \\pi r) + \\pi r^2 = 300r - \\pi r^2$." },
-        { "id": "q12ii", "label": "(ii)", "prompt": "Find the value of $x$ when $A$ is stationary, and whether the stationary value is a maximum or a minimum.", "marks": 5,
-          "inputs": [ { "id": "x", "kind": "number", "label": "x =" }, { "id": "n", "kind": "choice", "label": "Nature", "options": [ "Maximum", "Minimum" ] } ],
-          "key": { "x": { "value": "0" }, "n": { "value": 0 } }, "source": { "item": "12(ii)" },
-          "solution": "$300 - 2\\pi r = 0$, $r = \\tfrac{150}{\\pi}$, so $x = 150 - 150 = 0$: no straight sections. $\\dfrac{d^2A}{dr^2} = -2\\pi < 0$: a maximum." } ] },
-    { "id": "q13", "number": 13, "stem": "The equation of a curve is $y = x^3 - px^2$, where $p$ is a positive constant.", "source": { "question": "13", "printed": 237, "pdf": 249 },
-      "parts": [
-        { "id": "q13i", "label": "(i)", "prompt": "The origin is one stationary point. Find the coordinates of the other in terms of $p$.", "marks": 4,
-          "inputs": [ { "id": "x", "kind": "expression", "label": "x =" }, { "id": "y", "kind": "expression", "label": "y =" } ], "key": { "x": { "value": "2p/3" }, "y": { "value": "-4p^3/27" } }, "source": { "item": "13(i)" },
-          "solution": "$3x^2 - 2px = x(3x - 2p) = 0$: $x = \\tfrac{2p}{3}$, $y = \\tfrac{8p^3}{27} - \\tfrac{4p^3}{9} = -\\tfrac{4p^3}{27}$." },
-        { "id": "q13ii", "label": "(ii)", "prompt": "Find the nature of each stationary point.", "marks": 3,
-          "inputs": [ { "id": "o", "kind": "choice", "label": "The origin", "options": [ "Maximum", "Minimum" ] }, { "id": "q", "kind": "choice", "label": "The other point", "options": [ "Maximum", "Minimum" ] } ],
-          "key": { "o": { "value": 0 }, "q": { "value": 1 } }, "source": { "item": "13(ii)" },
-          "solution": "$\\dfrac{d^2y}{dx^2} = 6x - 2p$: $-2p < 0$ at the origin (maximum), $2p > 0$ at $x = \\tfrac{2p}{3}$ (minimum)." },
-        { "id": "q13iii", "label": "(iii)", "prompt": "Another curve has equation $y = x^3 + px^2 + 3px$. It has no stationary points for $a < p < b$. Find $a$ and $b$.", "marks": 3,
-          "inputs": [ { "id": "a", "kind": "number", "label": "a =" }, { "id": "b", "kind": "number", "label": "b =" } ], "key": { "a": { "value": "0" }, "b": { "value": "9" } }, "source": { "item": "13(iii)" },
-          "solution": "$3x^2 + 2px + 3p = 0$ has no roots when $4p^2 - 36p < 0$, i.e. $0 < p < 9$." } ] }
-  ]
+  "reproduction": "book"
+ },
+ "notes": "Version 2: the review exercise as printed in the coursebook (used with the school's permission), keys from the book's Answers, each recomputed. Diagrams redrawn, not to scale.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "stem": "The volume of a spherical balloon is increasing at a constant rate of 40 cm³ per second. [The volume, $V$, of a sphere with radius $r$ is $V = \\tfrac43\\pi r^3$.]",
+   "source": {
+    "question": "1",
+    "printed": 235,
+    "pdf": 247
+   },
+   "parts": [
+    {
+     "id": "q1",
+     "label": "",
+     "prompt": "Find the rate of increase of the radius of the balloon when the radius is 15 cm.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "dr/dt =",
+       "suffix": "cm s⁻¹",
+       "hint": "exact (π) or 3 s.f."
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "2/(45pi)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "1"
+     },
+     "solution": "$\\tfrac{dV}{dr} = 4\\pi r^2 = 900\\pi$: $\\tfrac{dr}{dt} = \\tfrac{40}{900\\pi} = \\tfrac{2}{45\\pi}$ cm s⁻¹."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "stem": "An oil pipeline under the sea is leaking oil and a circular patch of oil has formed on the surface of the sea. At midday the radius of the patch of oil is 50 m and is increasing at a rate of 3 metres per hour.",
+   "source": {
+    "question": "2",
+    "printed": 235,
+    "pdf": 247
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 11 Q3 November 2012",
+   "parts": [
+    {
+     "id": "q2",
+     "label": "",
+     "prompt": "Find the rate at which the area of the oil is increasing at midday.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "dA/dt =",
+       "suffix": "m² per hour",
+       "hint": "exact (π) or 3 s.f."
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "300pi",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "2"
+     },
+     "solution": "$\\tfrac{dA}{dt} = 2\\pi r \\cdot \\tfrac{dr}{dt} = 2\\pi(50)(3) = 300\\pi$."
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "stem": "",
+   "source": {
+    "question": "3",
+    "printed": 235,
+    "pdf": 247
+   },
+   "parts": [
+    {
+     "id": "q3",
+     "label": "",
+     "prompt": "A curve has equation $y = 27x - \\dfrac{4}{(x + 2)^2}$. Show that the curve has a stationary point at $x = -\\tfrac83$ and determine its nature.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      },
+      {
+       "id": "nature",
+       "kind": "choice",
+       "label": "nature:",
+       "options": [
+        "maximum",
+        "minimum"
+       ]
+      }
+     ],
+     "key": {
+      "nature": {
+       "value": 0
+      }
+     },
+     "source": {
+      "item": "3"
+     },
+     "criteria": "M1 $\\tfrac{dy}{dx} = 27 + \\tfrac{8}{(x + 2)^3}$. A1 $= 27 - 27 = 0$ at $x = -\\tfrac83$. M1 $\\tfrac{d^2y}{dx^2} = -\\tfrac{24}{(x + 2)^4}$. A1 negative. A1 maximum.",
+     "solution": "$\\tfrac{dy}{dx} = 27 + \\tfrac{8}{(-2/3)^3} = 0$; $\\tfrac{d^2y}{dx^2} = -\\tfrac{24}{(x + 2)^4} < 0$: a maximum."
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "stem": "A watermelon is assumed to be spherical in shape while it is growing. Its mass, $M$ kg, and radius, $r$ cm, are related by the formula $M = kr^3$, where $k$ is a constant. It is also assumed that the radius is increasing at a constant rate of 0.1 centimetres per day. On a particular day the radius is 10 cm and the mass is 3.2 kg.",
+   "source": {
+    "question": "4",
+    "printed": 235,
+    "pdf": 247
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 11 Q4 June 2012",
+   "parts": [
+    {
+     "id": "q4",
+     "label": "",
+     "prompt": "Find the value of $k$ and the rate at which the mass is increasing on this day.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      },
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "dM/dt =",
+       "suffix": "kg per day"
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "0.0032"
+      },
+      "m": {
+       "value": "0.096"
+      }
+     },
+     "source": {
+      "item": "4"
+     },
+     "solution": "$3.2 = 1000k$: $k = 0.0032$; $\\tfrac{dM}{dt} = 3kr^2 \\times 0.1 = 0.096$ kg per day."
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "stem": "The diagram shows the curve $y = 2x^2$ and the points $X(-2, 0)$ and $P(p, 0)$. The point $Q$ lies on the curve and $PQ$ is parallel to the $y$-axis.",
+   "figure": {
+    "xMin": -2.8,
+    "xMax": 2.2,
+    "yMin": -0.6,
+    "yMax": 5,
+    "grid": false,
+    "ticks": false,
+    "alt": "The curve y = 2x² with X(−2, 0) and P(p, 0) on the x-axis and Q on the curve above P; triangle XPQ",
+    "curves": [
+     {
+      "fn": "2x^2",
+      "from": -1.55,
+      "to": 1.55,
+      "accent": true,
+      "label": {
+       "x": 1.6,
+       "y": 4.6,
+       "text": "y = 2x²"
+      }
+     }
+    ],
+    "segments": [
+     [
+      -2,
+      0,
+      1.3,
+      3.38
+     ],
+     [
+      1.3,
+      0,
+      1.3,
+      3.38
+     ]
+    ],
+    "points": [
+     {
+      "x": -2,
+      "y": 0,
+      "label": "X(−2, 0)",
+      "dy": 16
+     },
+     {
+      "x": 1.3,
+      "y": 0,
+      "label": "P(p, 0)",
+      "dy": 16
+     },
+     {
+      "x": 1.3,
+      "y": 3.38,
+      "label": "Q"
+     }
+    ]
+   },
+   "source": {
+    "question": "5",
+    "printed": 235,
+    "pdf": 247
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 11 Q2 June 2015",
+   "parts": [
+    {
+     "id": "q5i",
+     "label": "i",
+     "prompt": "Express the area, $A$, of triangle $XPQ$ in terms of $p$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "expression",
+       "label": "A ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "p^3+2p^2"
+      }
+     },
+     "source": {
+      "item": "5i"
+     },
+     "solution": "$\\tfrac12(p + 2)(2p^2) = p^3 + 2p^2$."
+    },
+    {
+     "id": "q5ii",
+     "label": "ii",
+     "prompt": "The point $P$ moves along the $x$-axis at a constant rate of 0.02 units per second and $Q$ moves along the curve so that $PQ$ remains parallel to the $y$-axis. Find the rate at which $A$ is increasing when $p = 2$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "dA/dt =",
+       "suffix": "units² per second"
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "0.4"
+      }
+     },
+     "source": {
+      "item": "5ii"
+     },
+     "solution": "$\\tfrac{dA}{dp} = 3p^2 + 4p = 20$: $20 \\times 0.02 = 0.4$."
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "stem": "A farmer divides a rectangular piece of land into 8 equal-sized rectangular sheep pens as shown in the diagram. Each sheep pen measures $x$ m by $y$ m and is fully enclosed by metal fencing. The farmer uses 480 m of fencing.",
+   "figure": {
+    "xMin": -0.9,
+    "xMax": 4.3,
+    "yMin": -0.3,
+    "yMax": 2.6,
+    "axes": false,
+    "grid": false,
+    "width": 360,
+    "height": 218,
+    "alt": "A rectangle divided into 8 equal pens, 4 across and 2 down; each pen is x m by y m",
+    "segments": [
+     [
+      0,
+      0,
+      4,
+      0
+     ],
+     [
+      0,
+      1,
+      4,
+      1
+     ],
+     [
+      0,
+      2,
+      4,
+      2
+     ],
+     [
+      0,
+      0,
+      0,
+      2
+     ],
+     [
+      1,
+      0,
+      1,
+      2
+     ],
+     [
+      2,
+      0,
+      2,
+      2
+     ],
+     [
+      3,
+      0,
+      3,
+      2
+     ],
+     [
+      4,
+      0,
+      4,
+      2
+     ]
+    ],
+    "labels": [
+     {
+      "x": 0.3,
+      "y": 2.2,
+      "text": "x m"
+     },
+     {
+      "x": -0.75,
+      "y": 1.45,
+      "text": "y m"
+     }
+    ]
+   },
+   "source": {
+    "question": "6",
+    "printed": 235,
+    "pdf": 247
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 11 Q5 June 2016",
+   "parts": [
+    {
+     "id": "q6i",
+     "label": "i",
+     "prompt": "Show that the total area of land used for the sheep pens, $A$ m², is given by $A = 384x - 9.6x^2$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "6i"
+     },
+     "criteria": "M1 fencing $12x + 10y = 480$. M1 $A = 8xy$. A1 $A = 8x(48 - 1.2x) = 384x - 9.6x^2$.",
+     "solution": "$12x + 10y = 480$, so $y = 48 - 1.2x$ and $A = 8xy = 384x - 9.6x^2$."
+    },
+    {
+     "id": "q6ii",
+     "label": "ii",
+     "prompt": "Given that $x$ and $y$ can vary, find the dimensions of each sheep pen for which the value of $A$ is a maximum. (There is no need to verify that the value of $A$ is a maximum.)",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x =",
+       "suffix": "m"
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y =",
+       "suffix": "m"
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "20"
+      },
+      "y": {
+       "value": "24"
+      }
+     },
+     "source": {
+      "item": "6ii"
+     },
+     "solution": "$384 - 19.2x = 0$: $x = 20$, $y = 24$: each pen 20 m by 24 m."
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "stem": "The variables $x$, $y$ and $z$ can take only positive values and are such that $z = 3x + 2y$ and $xy = 600$.",
+   "source": {
+    "question": "7",
+    "printed": 236,
+    "pdf": 248
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 11 Q6 June 2011",
+   "parts": [
+    {
+     "id": "q7i",
+     "label": "i",
+     "prompt": "Show that $z = 3x + \\dfrac{1200}{x}$.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "7i"
+     },
+     "criteria": "B1 substitutes $y = \\tfrac{600}{x}$.",
+     "solution": "$y = \\tfrac{600}{x}$, so $2y = \\tfrac{1200}{x}$."
+    },
+    {
+     "id": "q7ii",
+     "label": "ii",
+     "prompt": "Find the stationary value of $z$ and determine its nature.",
+     "marks": 6,
+     "inputs": [
+      {
+       "id": "z",
+       "kind": "number",
+       "label": "stationary value z ="
+      },
+      {
+       "id": "nature",
+       "kind": "choice",
+       "label": "nature:",
+       "options": [
+        "maximum",
+        "minimum"
+       ]
+      }
+     ],
+     "key": {
+      "z": {
+       "value": "120"
+      },
+      "nature": {
+       "value": 1
+      }
+     },
+     "source": {
+      "item": "7ii"
+     },
+     "solution": "$3 - \\tfrac{1200}{x^2} = 0$: $x = 20$, $z = 120$; $\\tfrac{d^2z}{dx^2} = \\tfrac{2400}{x^3} > 0$: a minimum."
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "stem": "The diagram shows the dimensions in metres of an L-shaped garden. The perimeter of the garden is 48 m.",
+   "figure": {
+    "xMin": -0.8,
+    "xMax": 4.7,
+    "yMin": -0.6,
+    "yMax": 3.6,
+    "axes": false,
+    "grid": false,
+    "width": 380,
+    "height": 295,
+    "alt": "An L-shaped garden: bottom 4x, left side y, top of the long part 3x, inner step 2y, top x, right side 3y",
+    "segments": [
+     [
+      0,
+      0,
+      4,
+      0
+     ],
+     [
+      4,
+      0,
+      4,
+      3
+     ],
+     [
+      4,
+      3,
+      3,
+      3
+     ],
+     [
+      3,
+      3,
+      3,
+      1
+     ],
+     [
+      3,
+      1,
+      0,
+      1
+     ],
+     [
+      0,
+      1,
+      0,
+      0
+     ]
+    ],
+    "labels": [
+     {
+      "x": 1.9,
+      "y": -0.45,
+      "text": "4x"
+     },
+     {
+      "x": -0.45,
+      "y": 0.4,
+      "text": "y"
+     },
+     {
+      "x": 1.4,
+      "y": 1.15,
+      "text": "3x"
+     },
+     {
+      "x": 2.65,
+      "y": 2,
+      "text": "2y"
+     },
+     {
+      "x": 3.4,
+      "y": 3.15,
+      "text": "x"
+     },
+     {
+      "x": 4.12,
+      "y": 1.5,
+      "text": "3y"
+     }
+    ]
+   },
+   "source": {
+    "question": "8",
+    "printed": 236,
+    "pdf": 248
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 11 Q7 November 2011",
+   "parts": [
+    {
+     "id": "q8i",
+     "label": "i",
+     "prompt": "Find an expression for $y$ in terms of $x$.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "4(6-x)/3"
+      }
+     },
+     "source": {
+      "item": "8i"
+     },
+     "solution": "$8x + 6y = 48$: $y = \\tfrac{4(6 - x)}{3}$."
+    },
+    {
+     "id": "q8ii",
+     "label": "ii",
+     "prompt": "Given that the area of the garden is $A$ m², show that $A = 48x - 8x^2$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "8ii"
+     },
+     "criteria": "M1 $A = 4xy + 2xy = 6xy$. A1 $= 6x \\cdot \\tfrac{4(6 - x)}{3} = 48x - 8x^2$.",
+     "solution": "$A = 6xy = 8x(6 - x)$."
+    },
+    {
+     "id": "q8iii",
+     "label": "iii",
+     "prompt": "Given that $x$ can vary, find the maximum area of the garden, showing that this is a maximum value rather than a minimum value.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "maximum A =",
+       "suffix": "m²"
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "72"
+      }
+     },
+     "source": {
+      "item": "8iii"
+     },
+     "solution": "$48 - 16x = 0$: $x = 3$, $A = 72$; $\\tfrac{d^2A}{dx^2} = -16 < 0$: a maximum."
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "stem": "A curve has equation $y = \\dfrac8x + 2x$.",
+   "source": {
+    "question": "9",
+    "printed": 236,
+    "pdf": 248
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 11 Q5 November 2015",
+   "parts": [
+    {
+     "id": "q9i",
+     "label": "i",
+     "prompt": "Find $\\dfrac{dy}{dx}$ and $\\dfrac{d^2y}{dx^2}$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "d1",
+       "kind": "expression",
+       "label": "dy/dx ="
+      },
+      {
+       "id": "d2",
+       "kind": "expression",
+       "label": "d²y/dx² ="
+      }
+     ],
+     "key": {
+      "d1": {
+       "value": "-8/x^2+2"
+      },
+      "d2": {
+       "value": "16/x^3"
+      }
+     },
+     "source": {
+      "item": "9i"
+     },
+     "solution": "$-\\tfrac{8}{x^2} + 2$; $\\tfrac{16}{x^3}$."
+    },
+    {
+     "id": "q9ii",
+     "label": "ii",
+     "prompt": "Find the coordinates of the stationary points and state, with a reason, the nature of each stationary point.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "xmin",
+       "kind": "number",
+       "label": "minimum at x ="
+      },
+      {
+       "id": "ymin",
+       "kind": "number",
+       "label": "y ="
+      },
+      {
+       "id": "xmax",
+       "kind": "number",
+       "label": "maximum at x ="
+      },
+      {
+       "id": "ymax",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "xmin": {
+       "value": "2"
+      },
+      "ymin": {
+       "value": "8"
+      },
+      "xmax": {
+       "value": "-2"
+      },
+      "ymax": {
+       "value": "-8"
+      }
+     },
+     "source": {
+      "item": "9ii"
+     },
+     "solution": "$x = \\pm2$: $(2, 8)$ minimum since $\\tfrac{d^2y}{dx^2} = 2 > 0$; $(-2, -8)$ maximum since $\\tfrac{d^2y}{dx^2} < 0$."
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "stem": "The diagram shows a metal plate consisting of a rectangle with sides $x$ cm and $y$ cm and a quarter-circle of radius $x$ cm. The perimeter of the plate is 60 cm.",
+   "figure": {
+    "xMin": -0.9,
+    "xMax": 6.3,
+    "yMin": -0.7,
+    "yMax": 2.4,
+    "axes": false,
+    "grid": false,
+    "width": 420,
+    "height": 206,
+    "alt": "A metal plate: a rectangle x cm by y cm with a quarter circle of radius x cm on its right-hand side",
+    "segments": [
+     [
+      0,
+      0,
+      6,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      2
+     ],
+     [
+      0,
+      2,
+      4,
+      2
+     ]
+    ],
+    "dashes": [
+     [
+      4,
+      0,
+      4,
+      2
+     ]
+    ],
+    "curves": [
+     {
+      "points": [
+       [
+        6,
+        0
+       ],
+       [
+        5.996,
+        0.131
+       ],
+       [
+        5.983,
+        0.261
+       ],
+       [
+        5.962,
+        0.39
+       ],
+       [
+        5.932,
+        0.518
+       ],
+       [
+        5.894,
+        0.643
+       ],
+       [
+        5.848,
+        0.765
+       ],
+       [
+        5.794,
+        0.885
+       ],
+       [
+        5.732,
+        1
+       ],
+       [
+        5.663,
+        1.111
+       ],
+       [
+        5.587,
+        1.218
+       ],
+       [
+        5.504,
+        1.319
+       ],
+       [
+        5.414,
+        1.414
+       ],
+       [
+        5.319,
+        1.504
+       ],
+       [
+        5.218,
+        1.587
+       ],
+       [
+        5.111,
+        1.663
+       ],
+       [
+        5,
+        1.732
+       ],
+       [
+        4.885,
+        1.794
+       ],
+       [
+        4.765,
+        1.848
+       ],
+       [
+        4.643,
+        1.894
+       ],
+       [
+        4.518,
+        1.932
+       ],
+       [
+        4.39,
+        1.962
+       ],
+       [
+        4.261,
+        1.983
+       ],
+       [
+        4.131,
+        1.996
+       ],
+       [
+        4,
+        2
+       ]
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "x": -0.85,
+      "y": 0.9,
+      "text": "x cm"
+     },
+     {
+      "x": 1.7,
+      "y": -0.5,
+      "text": "y cm"
+     },
+     {
+      "x": 4.6,
+      "y": -0.5,
+      "text": "x cm"
+     }
+    ]
+   },
+   "source": {
+    "question": "10",
+    "printed": 236,
+    "pdf": 248
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 11 Q8 November 2010",
+   "parts": [
+    {
+     "id": "q10i",
+     "label": "i",
+     "prompt": "Express $y$ in terms of $x$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "30-x-pi x/4"
+      }
+     },
+     "source": {
+      "item": "10i"
+     },
+     "solution": "$2x + 2y + \\tfrac{\\pi x}{2} = 60$: $y = 30 - x - \\tfrac{\\pi x}{4}$."
+    },
+    {
+     "id": "q10ii",
+     "label": "ii",
+     "prompt": "Show that the area of the plate, $A$ cm², is given by $A = 30x - x^2$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "10ii"
+     },
+     "criteria": "M1 $A = xy + \\tfrac14\\pi x^2$. A1 substitutes $y$ to get $30x - x^2$.",
+     "solution": "$xy + \\tfrac{\\pi x^2}{4} = 30x - x^2 - \\tfrac{\\pi x^2}{4} + \\tfrac{\\pi x^2}{4}$."
+    },
+    {
+     "id": "q10iii",
+     "label": "iii",
+     "prompt": "Given that $x$ can vary, find the value of $x$ at which $A$ is stationary,",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "15"
+      }
+     },
+     "source": {
+      "item": "10iii"
+     },
+     "solution": "$30 - 2x = 0$: $x = 15$."
+    },
+    {
+     "id": "q10iv",
+     "label": "iv",
+     "prompt": "find this stationary value of $A$, and determine whether it is a maximum or a minimum value.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "A ="
+      },
+      {
+       "id": "nature",
+       "kind": "choice",
+       "label": "nature:",
+       "options": [
+        "maximum",
+        "minimum"
+       ]
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "225"
+      },
+      "nature": {
+       "value": 0
+      }
+     },
+     "source": {
+      "item": "10iv"
+     },
+     "solution": "$A = 225$; $\\tfrac{d^2A}{dx^2} = -2 < 0$: maximum."
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "stem": "A curve has equation $y = x^3 + x^2 - 5x + 7$.",
+   "source": {
+    "question": "11",
+    "printed": 237,
+    "pdf": 249
+   },
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "Find the set of values of $x$ for which the gradient of the curve is less than 3.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "low",
+       "kind": "number",
+       "label": "from x >"
+      },
+      {
+       "id": "high",
+       "kind": "number",
+       "label": "to x <"
+      }
+     ],
+     "key": {
+      "low": {
+       "value": "-2"
+      },
+      "high": {
+       "value": "4/3"
+      }
+     },
+     "source": {
+      "item": "11a"
+     },
+     "solution": "$3x^2 + 2x - 8 < 0$: $-2 < x < \\tfrac43$."
+    },
+    {
+     "id": "q11b",
+     "label": "b",
+     "prompt": "Find the coordinates of the two stationary points on the curve and determine the nature of each stationary point.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "xmax",
+       "kind": "number",
+       "label": "maximum at x ="
+      },
+      {
+       "id": "ymax",
+       "kind": "number",
+       "label": "y ="
+      },
+      {
+       "id": "xmin",
+       "kind": "number",
+       "label": "minimum at x ="
+      },
+      {
+       "id": "ymin",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "xmax": {
+       "value": "-5/3"
+      },
+      "ymax": {
+       "value": "364/27"
+      },
+      "xmin": {
+       "value": "1"
+      },
+      "ymin": {
+       "value": "4"
+      }
+     },
+     "source": {
+      "item": "11b"
+     },
+     "solution": "$3x^2 + 2x - 5 = 0$: maximum at $\\left(-\\tfrac53, \\tfrac{364}{27}\\right)$, minimum at $(1, 4)$."
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "stem": "The inside lane of a school running track consists of two straight sections each of length $x$ metres, and two semicircular sections each of radius $r$ metres, as shown in the diagram. The straight sections are perpendicular to the diameters of the semicircular sections. The perimeter of the inside lane is 400 metres.",
+   "figure": {
+    "xMin": -1.6,
+    "xMax": 4.6,
+    "yMin": -1.6,
+    "yMax": 1.6,
+    "axes": false,
+    "grid": false,
+    "width": 380,
+    "height": 216,
+    "alt": "A running track: two straight sections of length x metres joined by two semicircles of radius r metres",
+    "segments": [
+     [
+      0,
+      1.3,
+      3,
+      1.3
+     ],
+     [
+      0,
+      -1.3,
+      3,
+      -1.3
+     ]
+    ],
+    "dashes": [
+     [
+      0,
+      0,
+      0,
+      -1.3
+     ]
+    ],
+    "curves": [
+     {
+      "points": [
+       [
+        0,
+        1.3
+       ],
+       [
+        -0.102,
+        1.296
+       ],
+       [
+        -0.203,
+        1.284
+       ],
+       [
+        -0.303,
+        1.264
+       ],
+       [
+        -0.402,
+        1.236
+       ],
+       [
+        -0.497,
+        1.201
+       ],
+       [
+        -0.59,
+        1.158
+       ],
+       [
+        -0.679,
+        1.108
+       ],
+       [
+        -0.764,
+        1.052
+       ],
+       [
+        -0.844,
+        0.989
+       ],
+       [
+        -0.919,
+        0.919
+       ],
+       [
+        -0.989,
+        0.844
+       ],
+       [
+        -1.052,
+        0.764
+       ],
+       [
+        -1.108,
+        0.679
+       ],
+       [
+        -1.158,
+        0.59
+       ],
+       [
+        -1.201,
+        0.497
+       ],
+       [
+        -1.236,
+        0.402
+       ],
+       [
+        -1.264,
+        0.303
+       ],
+       [
+        -1.284,
+        0.203
+       ],
+       [
+        -1.296,
+        0.102
+       ],
+       [
+        -1.3,
+        0
+       ],
+       [
+        -1.296,
+        -0.102
+       ],
+       [
+        -1.284,
+        -0.203
+       ],
+       [
+        -1.264,
+        -0.303
+       ],
+       [
+        -1.236,
+        -0.402
+       ],
+       [
+        -1.201,
+        -0.497
+       ],
+       [
+        -1.158,
+        -0.59
+       ],
+       [
+        -1.108,
+        -0.679
+       ],
+       [
+        -1.052,
+        -0.764
+       ],
+       [
+        -0.989,
+        -0.844
+       ],
+       [
+        -0.919,
+        -0.919
+       ],
+       [
+        -0.844,
+        -0.989
+       ],
+       [
+        -0.764,
+        -1.052
+       ],
+       [
+        -0.679,
+        -1.108
+       ],
+       [
+        -0.59,
+        -1.158
+       ],
+       [
+        -0.497,
+        -1.201
+       ],
+       [
+        -0.402,
+        -1.236
+       ],
+       [
+        -0.303,
+        -1.264
+       ],
+       [
+        -0.203,
+        -1.284
+       ],
+       [
+        -0.102,
+        -1.296
+       ],
+       [
+        0,
+        -1.3
+       ]
+      ]
+     },
+     {
+      "points": [
+       [
+        3,
+        -1.3
+       ],
+       [
+        3.102,
+        -1.296
+       ],
+       [
+        3.203,
+        -1.284
+       ],
+       [
+        3.303,
+        -1.264
+       ],
+       [
+        3.402,
+        -1.236
+       ],
+       [
+        3.497,
+        -1.201
+       ],
+       [
+        3.59,
+        -1.158
+       ],
+       [
+        3.679,
+        -1.108
+       ],
+       [
+        3.764,
+        -1.052
+       ],
+       [
+        3.844,
+        -0.989
+       ],
+       [
+        3.919,
+        -0.919
+       ],
+       [
+        3.989,
+        -0.844
+       ],
+       [
+        4.052,
+        -0.764
+       ],
+       [
+        4.108,
+        -0.679
+       ],
+       [
+        4.158,
+        -0.59
+       ],
+       [
+        4.201,
+        -0.497
+       ],
+       [
+        4.236,
+        -0.402
+       ],
+       [
+        4.264,
+        -0.303
+       ],
+       [
+        4.284,
+        -0.203
+       ],
+       [
+        4.296,
+        -0.102
+       ],
+       [
+        4.3,
+        0
+       ],
+       [
+        4.296,
+        0.102
+       ],
+       [
+        4.284,
+        0.203
+       ],
+       [
+        4.264,
+        0.303
+       ],
+       [
+        4.236,
+        0.402
+       ],
+       [
+        4.201,
+        0.497
+       ],
+       [
+        4.158,
+        0.59
+       ],
+       [
+        4.108,
+        0.679
+       ],
+       [
+        4.052,
+        0.764
+       ],
+       [
+        3.989,
+        0.844
+       ],
+       [
+        3.919,
+        0.919
+       ],
+       [
+        3.844,
+        0.989
+       ],
+       [
+        3.764,
+        1.052
+       ],
+       [
+        3.679,
+        1.108
+       ],
+       [
+        3.59,
+        1.158
+       ],
+       [
+        3.497,
+        1.201
+       ],
+       [
+        3.402,
+        1.236
+       ],
+       [
+        3.303,
+        1.264
+       ],
+       [
+        3.203,
+        1.284
+       ],
+       [
+        3.102,
+        1.296
+       ],
+       [
+        3,
+        1.3
+       ]
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "x": 1,
+      "y": 1,
+      "text": "← x metres →"
+     },
+     {
+      "x": 0.12,
+      "y": -0.7,
+      "text": "r metres"
+     }
+    ]
+   },
+   "source": {
+    "question": "12",
+    "printed": 237,
+    "pdf": 249
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 11 Q8 November 2013",
+   "parts": [
+    {
+     "id": "q12i",
+     "label": "i",
+     "prompt": "Show that the area, $A$ m², of the region enclosed by the inside lane is given by $A = 400r - \\pi r^2$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "12i"
+     },
+     "criteria": "B1 $2x + 2\\pi r = 400$. M1 $A = 2rx + \\pi r^2$. M1 substitutes $x = 200 - \\pi r$. A1 $400r - \\pi r^2$.",
+     "solution": "$x = 200 - \\pi r$; $A = 2r(200 - \\pi r) + \\pi r^2 = 400r - \\pi r^2$."
+    },
+    {
+     "id": "q12ii",
+     "label": "ii",
+     "prompt": "Given that $x$ and $r$ can vary, show that, when $A$ has a stationary value, there are no straight sections in the track. Determine whether the stationary value is a maximum or a minimum.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      },
+      {
+       "id": "nature",
+       "kind": "choice",
+       "label": "nature:",
+       "options": [
+        "maximum",
+        "minimum"
+       ]
+      }
+     ],
+     "key": {
+      "nature": {
+       "value": 0
+      }
+     },
+     "source": {
+      "item": "12ii"
+     },
+     "criteria": "M1 $\\tfrac{dA}{dr} = 400 - 2\\pi r = 0$. A1 $r = \\tfrac{200}{\\pi}$. A1 $x = 200 - \\pi r = 0$. M1 $\\tfrac{d^2A}{dr^2} = -2\\pi$. A1 maximum.",
+     "solution": "$r = \\tfrac{200}{\\pi}$ gives $x = 0$; $\\tfrac{d^2A}{dr^2} = -2\\pi < 0$: a maximum."
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "stem": "The equation of a curve is $y = x^3 + px^2$, where $p$ is a positive constant.",
+   "source": {
+    "question": "13",
+    "printed": 237,
+    "pdf": 249
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 11 Q9 June 2015",
+   "parts": [
+    {
+     "id": "q13i",
+     "label": "i",
+     "prompt": "Show that the origin is a stationary point on the curve and find the coordinates of the other stationary point in terms of $p$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "expression",
+       "label": "other point: x ="
+      },
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "-2p/3"
+      },
+      "y": {
+       "value": "4p^3/27"
+      }
+     },
+     "source": {
+      "item": "13i"
+     },
+     "solution": "$\\tfrac{dy}{dx} = 3x^2 + 2px = x(3x + 2p) = 0$ at $x = 0$ (the origin) and $x = -\\tfrac{2p}{3}$, $y = \\tfrac{4p^3}{27}$."
+    },
+    {
+     "id": "q13ii",
+     "label": "ii",
+     "prompt": "Find the nature of each of the stationary points.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "o",
+       "kind": "choice",
+       "label": "the origin:",
+       "options": [
+        "maximum",
+        "minimum"
+       ]
+      },
+      {
+       "id": "other",
+       "kind": "choice",
+       "label": "the other point:",
+       "options": [
+        "maximum",
+        "minimum"
+       ]
+      }
+     ],
+     "key": {
+      "o": {
+       "value": 1
+      },
+      "other": {
+       "value": 0
+      }
+     },
+     "source": {
+      "item": "13ii"
+     },
+     "solution": "$\\tfrac{d^2y}{dx^2} = 6x + 2p$: $2p > 0$ at the origin (minimum), $-2p < 0$ at the other point (maximum)."
+    },
+    {
+     "id": "q13iii",
+     "label": "iii",
+     "prompt": "Another curve has equation $y = x^3 + px^2 + px$. Find the set of values of $p$ for which this curve has no stationary points.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "low",
+       "kind": "number",
+       "label": "from p >"
+      },
+      {
+       "id": "high",
+       "kind": "number",
+       "label": "to p <"
+      }
+     ],
+     "key": {
+      "low": {
+       "value": "0"
+      },
+      "high": {
+       "value": "3"
+      }
+     },
+     "source": {
+      "item": "13iii"
+     },
+     "solution": "$3x^2 + 2px + p = 0$ has no roots: $4p^2 - 12p < 0$, $0 < p < 3$."
+    }
+   ]
+  }
+ ]
 }
