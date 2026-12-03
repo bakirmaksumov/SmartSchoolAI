@@ -54,6 +54,6 @@ Pages: printed page in the coursebook, PDF page in brackets. Questions: "book" �
 | 2 | The Poisson distribution | ready | book | pp. 47–49 (PDF 59–61) | pp. 160–160 (PDF 172–172) | 13 | 38 | 0 | 2 | 113 | keys complete, sources unique |
 | 3 | Linear combinations of random variables | ready | book | pp. 68–69 (PDF 80–81) | pp. 161–161 (PDF 173–173) | 12 | 19 | 0 | 0 | 75 | keys complete, sources unique |
 | 4 | Continuous random variables | ready | book | pp. 94–98 (PDF 106–110) | pp. 164–165 (PDF 176–177) | 12 | 43 | 3 | 14 | 115 | keys complete, sources unique |
-| 5 | Sampling | ready | equivalent | pp. 118–120 (PDF 130–132) | pp. 165–165 (PDF 177–177) | 10 | 22 | 0 | 5 | 55 | keys complete, sources unique |
+| 5 | Sampling | ready | book | pp. 118–119 (PDF 130–131) | pp. 165–165 (PDF 177–177) | 10 | 22 | 0 | 10 | 55 | keys complete, sources unique |
 | 6 | Estimation | ready | equivalent | pp. 143–146 (PDF 155–158) | pp. 167–167 (PDF 179–179) | 13 | 31 | 0 | 2 | 97 | keys complete, sources unique |
 
