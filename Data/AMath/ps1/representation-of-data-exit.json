@@ -1,862 +1,1435 @@
 {
-  "chapter": "ps1-representation-of-data",
-  "version": 1,
-  "title": "Exit test · Representation of data",
-  "intro": "Nine questions, one for each question of the chapter’s review exercise. Readings from graphs are accepted within a small tolerance. Diagrams you draw and explanations are marked by your teacher.",
-  "source": {
-    "book": "ps1",
-    "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
-    "chapter": 1,
-    "exercise": "End-of-chapter review exercise 1",
-    "printed": [
-      24,
-      25
-    ],
-    "pdf": [
-      36,
-      37
-    ],
-    "answers": {
-      "printed": [
-        225,
-        226
-      ],
-      "pdf": [
-        237,
-        238
-      ]
-    },
-    "reproduction": "equivalent"
+ "chapter": "ps1-representation-of-data",
+ "version": 2,
+ "title": "Exit test · Representation of data",
+ "intro": "The End-of-chapter review exercise of the coursebook. Typed answers are marked when you hand in; graphs and explanations are marked by your teacher. Draw histograms with Segment and Shade; draw cumulative frequency graphs with Point and Smooth curve.",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 1,
+  "exercise": "End-of-chapter review exercise 1",
+  "printed": [
+   24,
+   25
+  ],
+  "pdf": [
+   36,
+   37
+  ],
+  "answers": {
+   "printed": [
+    225,
+    226
+   ],
+   "pdf": [
+    237,
+    238
+   ]
   },
-  "notes": "Original questions written for SmartSchoolAI, one per item of the source exercise, same skills with different data; histograms in the questions are our own.",
-  "questions": [
+  "reproduction": "book"
+ },
+ "notes": "Version 2: the review exercise as printed in the coursebook (used with the school's permission), keys from the book's Answers, each recomputed. Graph readings (9ii, 9iii) accept the book's ranges.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "stem": "The weights of 220 sausages are summarised in the following table.",
+   "source": {
+    "question": "1",
+    "printed": 24,
+    "pdf": 36
+   },
+   "table": {
+    "rows": [
+     [
+      "Weight (grams)",
+      "< 20",
+      "< 30",
+      "< 40",
+      "< 45",
+      "< 50",
+      "< 60",
+      "< 70"
+     ],
+     [
+      "Cumulative frequency",
+      "0",
+      "20",
+      "50",
+      "100",
+      "160",
+      "210",
+      "220"
+     ]
+    ],
+    "rowHeads": true
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 62 Q4 November 2011 [Adapted]",
+   "parts": [
     {
-      "id": "q1",
-      "number": 1,
-      "stem": "The masses of 200 apples are summarised in the table.",
-      "source": {
-        "question": "1",
-        "printed": 24,
-        "pdf": 36
-      },
-      "parts": [
-        {
-          "id": "q1i",
-          "label": "(i)",
-          "prompt": "How many apples have masses between 50 g and 60 g?",
-          "marks": 1,
-          "inputs": [
-            {
-              "id": "n",
-              "kind": "number",
-              "label": "="
-            }
-          ],
-          "key": {
-            "n": {
-              "value": "35"
-            }
-          },
-          "source": {
-            "item": "1(i)"
-          },
-          "solution": "$185 - 150 = 35$."
-        },
-        {
-          "id": "q1ii",
-          "label": "(ii)",
-          "prompt": "Draw a histogram to represent the masses.",
-          "marks": 4,
-          "inputs": [
-            {
-              "id": "sketch",
-              "kind": "drawing",
-              "label": "Your histogram",
-              "drawing": {
-                "xMin": 15,
-                "xMax": 75,
-                "yMin": 0,
-                "yMax": 10,
-                "xStep": 5,
-                "yStep": 1,
-                "xLabel": "mass (g)",
-                "yLabel": "frequency density",
-                "base": false,
-                "alt": "Empty axes for a histogram",
-                "tools": [
-                  "segment",
-                  "label"
-                ]
-              }
-            }
-          ],
-          "key": {},
-          "source": {
-            "item": "1(ii)"
-          },
-          "criteria": "M1 frequencies 30, 40, 40, 40, 35, 15. M1 frequency densities 3, 4, 8, 8, 3.5, 1.5. A1 bars at the correct boundaries with no gaps. B1 axes labelled with a sensible scale.",
-          "solution": "Densities: $20\\text{–}30$: 3; $30\\text{–}40$: 4; $40\\text{–}45$: 8; $45\\text{–}50$: 8; $50\\text{–}60$: 3.5; $60\\text{–}70$: 1.5."
-        }
-      ],
-      "table": {
-        "head": [
-          "Mass (g)",
-          "< 20",
-          "< 30",
-          "< 40",
-          "< 45",
-          "< 50",
-          "< 60",
-          "< 70"
-        ],
-        "rows": [
-          [
-            "Cumulative frequency",
-            "0",
-            "30",
-            "70",
-            "110",
-            "150",
-            "185",
-            "200"
-          ]
-        ],
-        "rowHeads": true
+     "id": "q1i",
+     "label": "i",
+     "prompt": "State how many sausages weighed between 50 g and 60 g.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
       }
-    },
-    {
-      "id": "q2",
-      "number": 2,
-      "stem": "Times are recorded to the nearest minute and grouped as $21\\text{–}25$, $26\\text{–}30$, $31\\text{–}35$, ….",
-      "source": {
-        "question": "2",
-        "printed": 24,
-        "pdf": 36
-      },
-      "parts": [
-        {
-          "id": "q2",
-          "label": "",
-          "prompt": "For the class $26\\text{–}30$, state the lower class boundary, the class width and the mid-value.",
-          "marks": 2,
-          "inputs": [
-            {
-              "id": "b",
-              "kind": "number",
-              "label": "lower boundary ="
-            },
-            {
-              "id": "w",
-              "kind": "number",
-              "label": "width ="
-            },
-            {
-              "id": "m",
-              "kind": "number",
-              "label": "mid-value ="
-            }
-          ],
-          "key": {
-            "b": {
-              "value": "25.5"
-            },
-            "w": {
-              "value": "5"
-            },
-            "m": {
-              "value": "28"
-            }
-          },
-          "source": {
-            "item": "2"
-          },
-          "solution": "$25.5$ to $30.5$: width $5$, mid-value $28$."
-        }
-      ]
-    },
-    {
-      "id": "q3",
-      "number": 3,
-      "stem": "The masses of ten parcels, in kg to 2 decimal places, are: 3.42, 2.87, 3.85, 2.51, 3.08, 3.66, 2.94, 3.71, 2.63, 3.15. They are grouped as $2.5\\text{–}2.9$, $3.0\\text{–}3.4$ and $3.5\\text{–}3.9$.",
-      "source": {
-        "question": "3",
-        "printed": 24,
-        "pdf": 36
-      },
-      "parts": [
-        {
-          "id": "q3a",
-          "label": "(a)",
-          "prompt": "Find the frequency of the class $3.0\\text{–}3.4$.",
-          "marks": 1,
-          "inputs": [
-            {
-              "id": "n",
-              "kind": "number",
-              "label": "="
-            }
-          ],
-          "key": {
-            "n": {
-              "value": "3"
-            }
-          },
-          "source": {
-            "item": "3(a)"
-          },
-          "solution": "The class is $2.95 \\le m < 3.45$: $3.42, 3.08, 3.15$."
-        },
-        {
-          "id": "q3b",
-          "label": "(b)",
-          "prompt": "Which words describe these data?",
-          "marks": 2,
-          "inputs": [
-            {
-              "id": "c",
-              "kind": "choice",
-              "label": "",
-              "options": [
-                "Qualitative, discrete",
-                "Quantitative, discrete",
-                "Quantitative, continuous"
-              ]
-            }
-          ],
-          "key": {
-            "c": {
-              "value": 2
-            }
-          },
-          "source": {
-            "item": "3(b)"
-          },
-          "solution": "Masses are measured: quantitative and continuous."
-        }
-      ]
-    },
-    {
-      "id": "q4",
-      "number": 4,
-      "stem": "The stem-and-leaf diagram shows the number of emails received on 12 days.",
-      "source": {
-        "question": "4",
-        "printed": 24,
-        "pdf": 36
-      },
-      "parts": [
-        {
-          "id": "q4a",
-          "label": "(a)",
-          "prompt": "On how many days were more than 10 but not more than 15 emails received?",
-          "marks": 1,
-          "inputs": [
-            {
-              "id": "n",
-              "kind": "number",
-              "label": "="
-            }
-          ],
-          "key": {
-            "n": {
-              "value": "5"
-            }
-          },
-          "source": {
-            "item": "4(a)"
-          },
-          "solution": "$11, 12, 14, 14, 15$."
-        },
-        {
-          "id": "q4b",
-          "label": "(b)",
-          "prompt": "Two more days, with 3 and 37 emails, are added. How many rows must be added to the diagram?",
-          "marks": 2,
-          "inputs": [
-            {
-              "id": "n",
-              "kind": "number",
-              "label": "rows ="
-            }
-          ],
-          "key": {
-            "n": {
-              "value": "4"
-            }
-          },
-          "source": {
-            "item": "4(b)"
-          },
-          "solution": "$0 \\mid 0\\text{–}4$ for 3; then $2 \\mid 5\\text{–}9$, $3 \\mid 0\\text{–}4$ (empty rows must still be shown) and $3 \\mid 5\\text{–}9$ for 37: four rows."
-        }
-      ],
-      "table": {
-        "caption": "Key: 1 | 5 represents 15",
-        "head": [
-          "Stem",
-          "Leaves"
-        ],
-        "rows": [
-          [
-            "0",
-            "8 9"
-          ],
-          [
-            "1",
-            "1 2 4 4"
-          ],
-          [
-            "1",
-            "5 6 6 7"
-          ],
-          [
-            "2",
-            "0 3"
-          ]
-        ],
-        "rowHeads": true
+     ],
+     "key": {
+      "n": {
+       "value": "50"
       }
+     },
+     "source": {
+      "item": "1i"
+     },
+     "solution": "$210 - 160 = 50$."
     },
     {
-      "id": "q5",
-      "number": 5,
-      "stem": "The stem-and-leaf diagram shows eight numbers between 4 and 6.",
-      "source": {
-        "question": "5",
-        "printed": 24,
-        "pdf": 36
-      },
-      "parts": [
-        {
-          "id": "q5",
-          "label": "",
-          "prompt": "Given that $a - b = 5$ and that the sum of the eight numbers is $40.2$, find $a$ and $b$.",
-          "marks": 3,
-          "inputs": [
-            {
-              "id": "a",
-              "kind": "number",
-              "label": "a ="
-            },
-            {
-              "id": "b",
-              "kind": "number",
-              "label": "b ="
-            }
-          ],
-          "key": {
-            "a": {
-              "value": "7"
-            },
-            "b": {
-              "value": "2"
-            }
-          },
-          "source": {
-            "item": "5"
-          },
-          "solution": "Sum $= 39.3 + \\tfrac{a + b}{10} = 40.2$, so $a + b = 9$; with $a - b = 5$: $a = 7$, $b = 2$."
-        }
-      ],
-      "table": {
-        "caption": "Key: 4 | 2 represents 4.2",
-        "head": [
-          "Stem",
-          "Leaves"
-        ],
-        "rows": [
-          [
-            "4",
-            "2 5 a 8"
-          ],
-          [
-            "5",
-            "b 3 6 9"
-          ]
-        ],
-        "rowHeads": true
-      }
-    },
-    {
-      "id": "q6",
-      "number": 6,
-      "stem": "Eighty files were downloaded and the times taken were recorded.",
-      "source": {
-        "question": "6",
-        "printed": 24,
-        "pdf": 36
-      },
-      "parts": [
-        {
-          "id": "q6a",
-          "label": "(a)",
-          "prompt": "How many downloads took from 4 to 5 minutes?",
-          "marks": 1,
-          "inputs": [
-            {
-              "id": "n",
-              "kind": "number",
-              "label": "="
-            }
-          ],
-          "key": {
-            "n": {
-              "value": "40"
-            }
-          },
-          "source": {
-            "item": "6(a)"
-          },
-          "solution": "$60 - 20 = 40$."
-        },
-        {
-          "id": "q6b",
-          "label": "(b)",
-          "prompt": "On a histogram the 4–5 minute class has height 8 cm. Find the height of the 5–8 minute column.",
-          "marks": 2,
-          "inputs": [
-            {
-              "id": "h",
-              "kind": "number",
-              "label": "height (cm) ="
-            }
-          ],
-          "key": {
-            "h": {
-              "value": "0.8"
-            }
-          },
-          "source": {
-            "item": "6(b)"
-          },
-          "solution": "Densities $40$ and $\\tfrac{12}{3} = 4$: $8 \\times \\tfrac{4}{40} = 0.8$ cm."
-        }
-      ],
-      "table": {
-        "head": [
-          "Time (min)",
-          "< 2",
-          "< 4",
-          "< 5",
-          "< 8"
-        ],
-        "rows": [
-          [
-            "Cumulative frequency",
-            "8",
-            "20",
-            "60",
-            "72"
-          ]
-        ],
-        "rowHeads": true
-      }
-    },
-    {
-      "id": "q7",
-      "number": 7,
-      "stem": "A histogram has three columns whose widths are in the ratio $1 : 3 : 2$ and whose frequency densities are in the ratio $12 : 6 : 3$.",
-      "source": {
-        "question": "7",
-        "printed": 24,
-        "pdf": 36
-      },
-      "parts": [
-        {
-          "id": "q7a",
-          "label": "(a)",
-          "prompt": "The total frequency is 360. Find the frequency of each class.",
-          "marks": 3,
-          "inputs": [
-            {
-              "id": "a",
-              "kind": "number",
-              "label": "1st ="
-            },
-            {
-              "id": "b",
-              "kind": "number",
-              "label": "2nd ="
-            },
-            {
-              "id": "c",
-              "kind": "number",
-              "label": "3rd ="
-            }
-          ],
-          "key": {
-            "a": {
-              "value": "120"
-            },
-            "b": {
-              "value": "180"
-            },
-            "c": {
-              "value": "60"
-            }
-          },
-          "source": {
-            "item": "7(a)"
-          },
-          "solution": "Frequencies $\\propto 12 \\times 1 : 6 \\times 3 : 3 \\times 2 = 12 : 18 : 6$."
-        },
-        {
-          "id": "q7b",
-          "label": "(b)",
-          "prompt": "The two classes with the highest frequencies (the first two) are merged and the new column is 25 cm tall. Find the height of the remaining column.",
-          "marks": 3,
-          "inputs": [
-            {
-              "id": "h",
-              "kind": "number",
-              "label": "height (cm) ="
-            }
-          ],
-          "key": {
-            "h": {
-              "value": "10"
-            }
-          },
-          "source": {
-            "item": "7(b)"
-          },
-          "solution": "Merged: $300$ over width $4$ units, density $75$; third: $60$ over $2$, density $30$. Height $= 25 \\times \\tfrac{30}{75} = 10$ cm."
-        },
-        {
-          "id": "q7c",
-          "label": "(c)",
-          "prompt": "Explain the problem in merging the two classes with the lowest frequencies.",
-          "marks": 1,
-          "inputs": [
-            {
-              "id": "why",
-              "kind": "text",
-              "placeholder": "Your explanation…"
-            }
-          ],
-          "key": {},
-          "source": {
-            "item": "7(c)"
-          },
-          "criteria": "B1 the lowest two (1st and 3rd) are not adjacent, so they cannot form a single class.",
-          "solution": "The lowest frequencies are the 1st and 3rd classes, which are not next to each other."
-        }
-      ]
-    },
-    {
-      "id": "q8",
-      "number": 8,
-      "stem": "The histograms show the daily hours of sunshine during August (31 days) in two towns, A (left) and B (right). No day had more than 8 hours.",
-      "source": {
-        "question": "8",
-        "printed": 25,
-        "pdf": 37
-      },
-      "figure": {
-        "xMin": -0.5,
-        "xMax": 19,
-        "yMin": -0.5,
-        "yMax": 8,
-        "xStep": 2,
+     "id": "q1ii",
+     "label": "ii",
+     "prompt": "On graph paper, draw a histogram to represent the weights of the sausages.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "sketch",
+       "kind": "drawing",
+       "label": "Your histogram",
+       "drawing": {
+        "xMin": 0,
+        "xMax": 75,
+        "yMin": 0,
+        "yMax": 13,
+        "xStep": 5,
         "yStep": 1,
-        "xLabel": "hours (A: 0–8, B: 10–18)",
-        "yLabel": "days per hour",
-        "alt": "Two histograms: town A with densities 2, 3, 5, 5.5 and town B with densities 1, 2, 4, 7, each over 0–2, 2–4, 4–6, 6–8 hours",
-        "segments": [
-          [
-            0,
-            0,
-            8,
-            0
-          ],
-          [
-            0,
-            0,
-            0,
-            2
-          ],
-          [
-            0,
-            2,
-            2,
-            2
-          ],
-          [
-            2,
-            0,
-            2,
-            3
-          ],
-          [
-            2,
-            3,
-            4,
-            3
-          ],
-          [
-            4,
-            0,
-            4,
-            5
-          ],
-          [
-            4,
-            5,
-            6,
-            5
-          ],
-          [
-            6,
-            0,
-            6,
-            5.5
-          ],
-          [
-            6,
-            5.5,
-            8,
-            5.5
-          ],
-          [
-            8,
-            0,
-            8,
-            5.5
-          ],
-          [
-            10,
-            0,
-            18,
-            0
-          ],
-          [
-            10,
-            0,
-            10,
-            1
-          ],
-          [
-            10,
-            1,
-            12,
-            1
-          ],
-          [
-            12,
-            0,
-            12,
-            2
-          ],
-          [
-            12,
-            2,
-            14,
-            2
-          ],
-          [
-            14,
-            0,
-            14,
-            4
-          ],
-          [
-            14,
-            4,
-            16,
-            4
-          ],
-          [
-            16,
-            0,
-            16,
-            7
-          ],
-          [
-            16,
-            7,
-            18,
-            7
-          ],
-          [
-            18,
-            0,
-            18,
-            7
-          ]
-        ],
-        "labels": [
-          {
-            "x": 4,
-            "y": 7,
-            "text": "A",
-            "anchor": "middle"
-          },
-          {
-            "x": 14,
-            "y": 7.5,
-            "text": "B",
-            "anchor": "middle"
-          }
+        "xLabel": "Weight (g)",
+        "yLabel": "Frequency density",
+        "alt": "Axes for your histogram",
+        "base": false,
+        "tools": [
+         "segment",
+         "shade",
+         "point",
+         "label"
         ]
+       }
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "1ii"
+     },
+     "criteria": "B1 frequencies 20, 30, 50, 60, 50, 10. M1 frequency density = frequency ÷ class width. A1 heights proportional to 2, 3, 10, 12, 5, 1. B1 bars at boundaries 20, 30, 40, 45, 50, 60, 70 with no gaps, axes labelled.",
+     "solution": "Class boundaries 20, 30, 40, 45, 50, 60, 70 g; frequency densities 2, 3, 10, 12, 5, 1 (per gram)."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "stem": "",
+   "source": {
+    "question": "2",
+    "printed": 24,
+    "pdf": 36
+   },
+   "parts": [
+    {
+     "id": "q2",
+     "label": "",
+     "prompt": "The lengths of children’s feet, in centimetres, are classified as 14–16, 17–19, 20–22 and so on. State the lower class boundary, the class width and the class mid-value for the lengths given as 17–19.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "lb",
+       "kind": "number",
+       "label": "lower boundary =",
+       "suffix": "cm"
       },
-      "parts": [
-        {
-          "id": "q8a",
-          "label": "(a)",
-          "prompt": "Explain how you know that some information for one of the towns is missing.",
-          "marks": 2,
-          "inputs": [
-            {
-              "id": "why",
-              "kind": "text",
-              "placeholder": "Your explanation…"
-            }
-          ],
-          "key": {},
-          "source": {
-            "item": "8(a)"
-          },
-          "criteria": "M1 total frequency = area: A: 2(2 + 3 + 5 + 5.5) = 31, B: 2(1 + 2 + 4 + 7) = 28. A1 B accounts for only 28 of 31 days.",
-          "solution": "Areas give 31 days for A but 28 for B, so three days are missing for B."
-        },
-        {
-          "id": "q8b",
-          "label": "(b)",
-          "prompt": "Ravi says: “A was sunnier than B in the first week of August.” Mei says: “Over August, B had more sunshine than A.” Discuss each statement.",
-          "marks": 3,
-          "inputs": [
-            {
-              "id": "why",
-              "kind": "text",
-              "placeholder": "Your discussion…"
-            }
-          ],
-          "key": {},
-          "source": {
-            "item": "8(b)"
-          },
-          "criteria": "B1 Ravi: a histogram shows no information about dates, so it cannot be judged. M1 estimate totals with mid-values: A ≈ 4·1 + 6·3 + 10·5 + 11·7 = 149 h, B ≈ 2·1 + 4·3 + 8·5 + 14·7 = 152 h for 28 days. A1 B’s recorded total already exceeds A’s, and 3 days are missing, so Mei is probably right.",
-          "solution": "Ravi’s claim cannot be checked. Estimated totals: A about 149 h, B about 152 h even with 3 days missing — Mei’s statement is supported."
-        }
-      ]
+      {
+       "id": "w",
+       "kind": "number",
+       "label": "class width =",
+       "suffix": "cm"
+      },
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "mid-value =",
+       "suffix": "cm"
+      }
+     ],
+     "key": {
+      "lb": {
+       "value": "16.5"
+      },
+      "w": {
+       "value": "3"
+      },
+      "m": {
+       "value": "18"
+      }
+     },
+     "source": {
+      "item": "2"
+     },
+     "solution": "The class 17–19 covers $16.5 \\le l < 19.5$: boundary 16.5, width 3, mid-value 18."
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "stem": "The capacities of ten engines, in litres, are given rounded to 2 decimal places, as follows: 1.86, 2.07, 1.74, 1.08, 1.99, 1.96, 1.83, 1.45, 1.28 and 2.19. These capacities are to be grouped in three classes as 1.0–1.4, 1.5–2.0 and 2.1–2.2.",
+   "source": {
+    "question": "3",
+    "printed": 24,
+    "pdf": 36
+   },
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "Find the frequency of the class 1.5–2.0 litres.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "f",
+       "kind": "number",
+       "label": "frequency ="
+      }
+     ],
+     "key": {
+      "f": {
+       "value": "6"
+      }
+     },
+     "source": {
+      "item": "3a"
+     },
+     "solution": "The class 1.5–2.0 has boundaries 1.45 and 2.05: 1.86, 1.74, 1.99, 1.96, 1.83 and 1.45 — 6 engines."
     },
     {
-      "id": "q9",
-      "number": 9,
-      "stem": "A hotel has 100 rooms. The table shows the number of rooms occupied each day over 200 days.",
-      "source": {
-        "question": "9",
-        "printed": 25,
-        "pdf": 37
-      },
-      "parts": [
-        {
-          "id": "q9i",
-          "label": "(i)",
-          "prompt": "Draw a cumulative frequency graph.",
-          "marks": 4,
-          "inputs": [
-            {
-              "id": "sketch",
-              "kind": "drawing",
-              "label": "Your graph",
-              "drawing": {
-                "xMin": 0,
-                "xMax": 105,
-                "yMin": 0,
-                "yMax": 210,
-                "xStep": 10,
-                "yStep": 20,
-                "xLabel": "rooms",
-                "yLabel": "cumulative frequency",
-                "base": false,
-                "alt": "Empty axes for a cumulative frequency graph",
-                "tools": [
-                  "point",
-                  "curve",
-                  "segment",
-                  "label"
-                ]
-              }
-            }
-          ],
-          "key": {},
-          "source": {
-            "item": "9(i)"
-          },
-          "criteria": "B1 cumulative frequencies 12, 42, 100, 152, 182, 200. B1 plotted at upper boundaries 20.5, 40.5, 50.5, 60.5, 70.5, 100.5. B1 starting at (0.5, 0). B1 smooth curve or ruled lines.",
-          "solution": "Points $(0.5, 0)$, $(20.5, 12)$, $(40.5, 42)$, $(50.5, 100)$, $(60.5, 152)$, $(70.5, 182)$, $(100.5, 200)$."
-        },
-        {
-          "id": "q9ii",
-          "label": "(ii)",
-          "prompt": "Estimate the number of days on which more than 30 rooms were occupied.",
-          "marks": 2,
-          "inputs": [
-            {
-              "id": "n",
-              "kind": "number",
-              "label": "≈"
-            }
-          ],
-          "key": {
-            "n": {
-              "value": "173",
-              "tol": 3
-            }
-          },
-          "source": {
-            "item": "9(ii)"
-          },
-          "solution": "At $30.5$: about $12 + \\tfrac12 \\times 30 = 27$; $200 - 27 = 173$."
-        },
-        {
-          "id": "q9iii",
-          "label": "(iii)",
-          "prompt": "On 75% of the days at most $n$ rooms were occupied. Estimate $n$.",
-          "marks": 2,
-          "inputs": [
-            {
-              "id": "n",
-              "kind": "number",
-              "label": "n ≈"
-            }
-          ],
-          "key": {
-            "n": {
-              "value": "60.1",
-              "tol": 1.5
-            }
-          },
-          "source": {
-            "item": "9(iii)"
-          },
-          "solution": "At cumulative frequency 150: $50.5 + \\tfrac{50}{52} \\times 10 \\approx 60$."
-        }
-      ],
-      "table": {
-        "head": [
-          "Rooms occupied",
-          "1–20",
-          "21–40",
-          "41–50",
-          "51–60",
-          "61–70",
-          "71–100"
-        ],
-        "rows": [
-          [
-            "Frequency",
-            "12",
-            "30",
-            "58",
-            "52",
-            "30",
-            "18"
-          ]
-        ],
-        "rowHeads": true
+     "id": "q3b",
+     "label": "b",
+     "prompt": "Write down two words that describe the type of data given about the engines.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "",
+       "options": [
+        "quantitative and continuous",
+        "quantitative and discrete",
+        "qualitative and continuous",
+        "qualitative and discrete"
+       ]
       }
+     ],
+     "key": {
+      "c": {
+       "value": 0
+      }
+     },
+     "source": {
+      "item": "3b"
+     },
+     "solution": "Capacities are measured: quantitative and continuous."
     }
-  ]
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "stem": "Over a 10-day period, Alina recorded the number of text messages she received each day. The following stem-and-leaf diagram shows her results.",
+   "source": {
+    "question": "4",
+    "printed": 24,
+    "pdf": 36
+   },
+   "table": {
+    "rows": [
+     [
+      "0",
+      "9"
+     ],
+     [
+      "1",
+      "0 3 4 4"
+     ],
+     [
+      "1",
+      "5 5 5 6 8"
+     ]
+    ],
+    "rowHeads": true,
+    "caption": "Key: 1 | 5 represents 15 messages"
+   },
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "On how many days did she receive more than 10 but not more than 15 messages?",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "days ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "6"
+      }
+     },
+     "source": {
+      "item": "4a"
+     },
+     "solution": "13, 14, 14, 15, 15, 15: 6 days."
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "How many more rows would need to be added to the stem-and-leaf diagram if Alina included data for two extra days on which she received 4 and 36 messages? Explain your answer.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "extra rows ="
+      },
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Explain…"
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "5"
+      }
+     },
+     "source": {
+      "item": "4b"
+     },
+     "criteria": "B1 5 rows. B1 the rows 0–4, 20–24, 25–29, 30–34, 35–39 (stems split in fives).",
+     "solution": "Five rows: 0–4, 20–24, 25–29, 30–34, 35–39."
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "stem": "The following stem-and-leaf diagram shows eight randomly selected numbers between 2 and 4. Given that $a - b = 7$ and that the sum of the eight numbers correct to the nearest integer is 24, find the value of $a$ and of $b$.",
+   "source": {
+    "question": "5",
+    "printed": 24,
+    "pdf": 36
+   },
+   "table": {
+    "rows": [
+     [
+      "2",
+      "1 3 3 a"
+     ],
+     [
+      "3",
+      "b 5 6 7"
+     ]
+    ],
+    "rowHeads": true,
+    "caption": "Key: 2 | 1 represents 2.1"
+   },
+   "parts": [
+    {
+     "id": "q5",
+     "label": "",
+     "prompt": "Find the value of $a$ and of $b$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "9"
+      },
+      "b": {
+       "value": "2"
+      }
+     },
+     "source": {
+      "item": "5"
+     },
+     "solution": "Sum $= 22.5 + 0.1(a + b) = 23.2 + 0.2b$ with $a = b + 7$; it rounds to 24 when $1.5 \\le b < 6.5$, and $a \\le 9$ forces $b = 2$: $a = 9$."
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "stem": "Eighty people downloaded a particular application and recorded the time taken for the download to complete. The times are given in the following table.",
+   "source": {
+    "question": "6",
+    "printed": 24,
+    "pdf": 36
+   },
+   "table": {
+    "rows": [
+     [
+      "Download time (min)",
+      "< 3",
+      "< 5",
+      "< 6",
+      "< 10"
+     ],
+     [
+      "No. downloads (cf)",
+      "6",
+      "18",
+      "66",
+      "80"
+     ]
+    ],
+    "rowHeads": true
+   },
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "Find the number of downloads that completed in 5 to 6 minutes.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "48"
+      }
+     },
+     "source": {
+      "item": "6a"
+     },
+     "solution": "$66 - 18 = 48$."
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "On a histogram, the download times from 5 to 6 minutes are represented by a column of height 9.6 cm. Find the height of the column that represents the download times of 6 to 10 minutes.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "h",
+       "kind": "number",
+       "label": "height =",
+       "suffix": "cm"
+      }
+     ],
+     "key": {
+      "h": {
+       "value": "0.7"
+      }
+     },
+     "source": {
+      "item": "6b"
+     },
+     "solution": "Densities 48 per minute → 9.6 cm; 14 in 4 minutes = 3.5 per minute → $9.6 \\times \\tfrac{3.5}{48} = 0.7$ cm."
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "stem": "A histogram is drawn with three columns whose widths are in the ratio 1 : 2 : 4. The frequency densities of these classes are in the ratio 16 : 12 : 3, respectively.",
+   "source": {
+    "question": "7",
+    "printed": 24,
+    "pdf": 36
+   },
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "Given that the total frequency of the data is 390, find the frequency of each class.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "f1",
+       "kind": "number",
+       "label": "first class ="
+      },
+      {
+       "id": "f2",
+       "kind": "number",
+       "label": "second class ="
+      },
+      {
+       "id": "f3",
+       "kind": "number",
+       "label": "third class ="
+      }
+     ],
+     "key": {
+      "f1": {
+       "value": "120"
+      },
+      "f2": {
+       "value": "180"
+      },
+      "f3": {
+       "value": "90"
+      }
+     },
+     "source": {
+      "item": "7a"
+     },
+     "solution": "Frequencies in the ratio $16 : 24 : 12$, i.e. $4 : 6 : 3$: 120, 180, 90."
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "The classes with the two highest frequencies are to be merged and a new histogram drawn. Given that the height of the column representing the merged classes is to be 30 cm, find the correct height for the remaining column.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "h",
+       "kind": "number",
+       "label": "height =",
+       "suffix": "cm"
+      }
+     ],
+     "key": {
+      "h": {
+       "value": "6.75"
+      }
+     },
+     "source": {
+      "item": "7b"
+     },
+     "solution": "Merged: 300 over width 3 → density 100 ↔ 30 cm; remaining: 90 over width 4 → 22.5 ↔ 6.75 cm."
+    },
+    {
+     "id": "q7c",
+     "label": "c",
+     "prompt": "Explain what problems you would encounter if asked to construct a histogram in which the classes with the two lowest frequencies are to be merged.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Explain…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "7c"
+     },
+     "criteria": "B1 the two classes are not adjacent (a class lies between them), so they cannot form one continuous class.",
+     "solution": "The first and third classes are not next to each other: there is a class between them."
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "stem": "The histograms below illustrate the number of hours of sunshine during August in two regions, A and B. Neither region had more than 8 hours of sunshine per day.",
+   "source": {
+    "question": "8",
+    "printed": 25,
+    "pdf": 37
+   },
+   "figure": {
+    "xMin": -1.6,
+    "xMax": 19,
+    "yMin": -1.6,
+    "yMax": 7.6,
+    "axes": false,
+    "grid": false,
+    "width": 600,
+    "height": 300,
+    "alt": "Two histograms of hours of sunshine per day in August. Region A: 6, 6, 6, 5, 3, 2, 1, 1 days per hour for 0–1 … 7–8 hours. Region B: 3, 0, 3, 4, 3, 6, 6, 6.",
+    "fills": [
+     {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        6
+       ],
+       [
+        1,
+        6
+       ],
+       [
+        1,
+        0
+       ]
+      ]
+     },
+     {
+      "points": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        6
+       ],
+       [
+        2,
+        6
+       ],
+       [
+        2,
+        0
+       ]
+      ]
+     },
+     {
+      "points": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        6
+       ],
+       [
+        3,
+        6
+       ],
+       [
+        3,
+        0
+       ]
+      ]
+     },
+     {
+      "points": [
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        4,
+        0
+       ]
+      ]
+     },
+     {
+      "points": [
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        5,
+        0
+       ]
+      ]
+     },
+     {
+      "points": [
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        6,
+        2
+       ],
+       [
+        6,
+        0
+       ]
+      ]
+     },
+     {
+      "points": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        1
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        7,
+        0
+       ]
+      ]
+     },
+     {
+      "points": [
+       [
+        7,
+        0
+       ],
+       [
+        7,
+        1
+       ],
+       [
+        8,
+        1
+       ],
+       [
+        8,
+        0
+       ]
+      ]
+     },
+     {
+      "points": [
+       [
+        10,
+        0
+       ],
+       [
+        10,
+        3
+       ],
+       [
+        11,
+        3
+       ],
+       [
+        11,
+        0
+       ]
+      ]
+     },
+     {
+      "points": [
+       [
+        12,
+        0
+       ],
+       [
+        12,
+        3
+       ],
+       [
+        13,
+        3
+       ],
+       [
+        13,
+        0
+       ]
+      ]
+     },
+     {
+      "points": [
+       [
+        13,
+        0
+       ],
+       [
+        13,
+        4
+       ],
+       [
+        14,
+        4
+       ],
+       [
+        14,
+        0
+       ]
+      ]
+     },
+     {
+      "points": [
+       [
+        14,
+        0
+       ],
+       [
+        14,
+        3
+       ],
+       [
+        15,
+        3
+       ],
+       [
+        15,
+        0
+       ]
+      ]
+     },
+     {
+      "points": [
+       [
+        15,
+        0
+       ],
+       [
+        15,
+        6
+       ],
+       [
+        16,
+        6
+       ],
+       [
+        16,
+        0
+       ]
+      ]
+     },
+     {
+      "points": [
+       [
+        16,
+        0
+       ],
+       [
+        16,
+        6
+       ],
+       [
+        17,
+        6
+       ],
+       [
+        17,
+        0
+       ]
+      ]
+     },
+     {
+      "points": [
+       [
+        17,
+        0
+       ],
+       [
+        17,
+        6
+       ],
+       [
+        18,
+        6
+       ],
+       [
+        18,
+        0
+       ]
+      ]
+     }
+    ],
+    "segments": [
+     [
+      0,
+      0,
+      0,
+      6
+     ],
+     [
+      0,
+      6,
+      1,
+      6
+     ],
+     [
+      1,
+      6,
+      1,
+      0
+     ],
+     [
+      1,
+      0,
+      1,
+      6
+     ],
+     [
+      1,
+      6,
+      2,
+      6
+     ],
+     [
+      2,
+      6,
+      2,
+      0
+     ],
+     [
+      2,
+      0,
+      2,
+      6
+     ],
+     [
+      2,
+      6,
+      3,
+      6
+     ],
+     [
+      3,
+      6,
+      3,
+      0
+     ],
+     [
+      3,
+      0,
+      3,
+      5
+     ],
+     [
+      3,
+      5,
+      4,
+      5
+     ],
+     [
+      4,
+      5,
+      4,
+      0
+     ],
+     [
+      4,
+      0,
+      4,
+      3
+     ],
+     [
+      4,
+      3,
+      5,
+      3
+     ],
+     [
+      5,
+      3,
+      5,
+      0
+     ],
+     [
+      5,
+      0,
+      5,
+      2
+     ],
+     [
+      5,
+      2,
+      6,
+      2
+     ],
+     [
+      6,
+      2,
+      6,
+      0
+     ],
+     [
+      6,
+      0,
+      6,
+      1
+     ],
+     [
+      6,
+      1,
+      7,
+      1
+     ],
+     [
+      7,
+      1,
+      7,
+      0
+     ],
+     [
+      7,
+      0,
+      7,
+      1
+     ],
+     [
+      7,
+      1,
+      8,
+      1
+     ],
+     [
+      8,
+      1,
+      8,
+      0
+     ],
+     [
+      10,
+      0,
+      10,
+      3
+     ],
+     [
+      10,
+      3,
+      11,
+      3
+     ],
+     [
+      11,
+      3,
+      11,
+      0
+     ],
+     [
+      12,
+      0,
+      12,
+      3
+     ],
+     [
+      12,
+      3,
+      13,
+      3
+     ],
+     [
+      13,
+      3,
+      13,
+      0
+     ],
+     [
+      13,
+      0,
+      13,
+      4
+     ],
+     [
+      13,
+      4,
+      14,
+      4
+     ],
+     [
+      14,
+      4,
+      14,
+      0
+     ],
+     [
+      14,
+      0,
+      14,
+      3
+     ],
+     [
+      14,
+      3,
+      15,
+      3
+     ],
+     [
+      15,
+      3,
+      15,
+      0
+     ],
+     [
+      15,
+      0,
+      15,
+      6
+     ],
+     [
+      15,
+      6,
+      16,
+      6
+     ],
+     [
+      16,
+      6,
+      16,
+      0
+     ],
+     [
+      16,
+      0,
+      16,
+      6
+     ],
+     [
+      16,
+      6,
+      17,
+      6
+     ],
+     [
+      17,
+      6,
+      17,
+      0
+     ],
+     [
+      17,
+      0,
+      17,
+      6
+     ],
+     [
+      17,
+      6,
+      18,
+      6
+     ],
+     [
+      18,
+      6,
+      18,
+      0
+     ],
+     [
+      0,
+      0,
+      8.4,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      7
+     ],
+     [
+      10,
+      0,
+      18.4,
+      0
+     ],
+     [
+      10,
+      0,
+      10,
+      7
+     ]
+    ],
+    "labels": [
+     {
+      "x": -0.1,
+      "y": -0.55,
+      "text": "0"
+     },
+     {
+      "x": 1.9,
+      "y": -0.55,
+      "text": "2"
+     },
+     {
+      "x": 3.9,
+      "y": -0.55,
+      "text": "4"
+     },
+     {
+      "x": 5.9,
+      "y": -0.55,
+      "text": "6"
+     },
+     {
+      "x": 7.9,
+      "y": -0.55,
+      "text": "8"
+     },
+     {
+      "x": 9.9,
+      "y": -0.55,
+      "text": "0"
+     },
+     {
+      "x": 11.9,
+      "y": -0.55,
+      "text": "2"
+     },
+     {
+      "x": 13.9,
+      "y": -0.55,
+      "text": "4"
+     },
+     {
+      "x": 15.9,
+      "y": -0.55,
+      "text": "6"
+     },
+     {
+      "x": 17.9,
+      "y": -0.55,
+      "text": "8"
+     },
+     {
+      "x": -0.55,
+      "y": 1.85,
+      "text": "2"
+     },
+     {
+      "x": 9.45,
+      "y": 1.85,
+      "text": "2"
+     },
+     {
+      "x": -0.55,
+      "y": 3.85,
+      "text": "4"
+     },
+     {
+      "x": 9.45,
+      "y": 3.85,
+      "text": "4"
+     },
+     {
+      "x": -0.55,
+      "y": 5.85,
+      "text": "6"
+     },
+     {
+      "x": 9.45,
+      "y": 5.85,
+      "text": "6"
+     },
+     {
+      "x": 2.9,
+      "y": 7.2,
+      "text": "Region A"
+     },
+     {
+      "x": 12.9,
+      "y": 7.2,
+      "text": "Region B"
+     },
+     {
+      "x": 2.2,
+      "y": -1.4,
+      "text": "Hours of sunshine"
+     },
+     {
+      "x": 12.2,
+      "y": -1.4,
+      "text": "Hours of sunshine"
+     },
+     {
+      "x": -1.5,
+      "y": 7.2,
+      "text": "Days per hour"
+     }
+    ]
+   },
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "Explain how you know that some information for one of the regions has been omitted.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Explain…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "8a"
+     },
+     "criteria": "M1 finds the totals from the areas: 30 days (A) and 31 days (B). A1 August has 31 days, so region A is missing one day.",
+     "solution": "The areas give 30 days for region A and 31 days for region B; August has 31 days, so a day is missing for A."
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "After studying the histograms, two students make the following statements. Bindu: There was more sunshine in region A than in region B during the first 2 weeks of August. Janet: In August there was less sunshine in region A than in region B. Discuss these statements and decide whether or not you agree with each of them. In each case, explain your reasoning.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your reasoning…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "8b"
+     },
+     "criteria": "B1 Bindu cannot be checked: the histograms give no information about particular days. M1 maximum total for A (106 h) and minimum for B (138 h). A1 Janet is right.",
+     "solution": "Bindu: we cannot tell — the histograms do not show which days had the sunshine. Janet: true — region A had at most 106 hours, region B at least 138 hours."
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "stem": "A hotel has 90 rooms. The table summarises information about the number of rooms occupied each day for a period of 200 days.",
+   "source": {
+    "question": "9",
+    "printed": 25,
+    "pdf": 37
+   },
+   "table": {
+    "rows": [
+     [
+      "Number of rooms occupied",
+      "1–20",
+      "21–40",
+      "41–50",
+      "51–60",
+      "61–70",
+      "71–90"
+     ],
+     [
+      "Frequency",
+      "10",
+      "32",
+      "62",
+      "50",
+      "28",
+      "18"
+     ]
+    ],
+    "rowHeads": true
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 62 Q5 June 2011",
+   "parts": [
+    {
+     "id": "q9i",
+     "label": "i",
+     "prompt": "Draw a cumulative frequency graph on graph paper to illustrate this information.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "sketch",
+       "kind": "drawing",
+       "label": "Your cumulative frequency graph",
+       "drawing": {
+        "xMin": 0,
+        "xMax": 95,
+        "yMin": 0,
+        "yMax": 210,
+        "xStep": 10,
+        "yStep": 20,
+        "xLabel": "Rooms occupied",
+        "yLabel": "Cumulative frequency",
+        "alt": "Axes for your cumulative frequency graph",
+        "base": false,
+        "tools": [
+         "point",
+         "curve",
+         "segment",
+         "label"
+        ]
+       }
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "9i"
+     },
+     "criteria": "M1 cumulative frequencies 10, 42, 104, 154, 182, 200. M1 plotted at the upper class boundaries (20.5, 40.5, …). A1 all points correct. A1 joined, axes labelled.",
+     "solution": "Plot (20.5, 10), (40.5, 42), (50.5, 104), (60.5, 154), (70.5, 182), (90.5, 200) and join with a smooth curve or straight lines."
+    },
+    {
+     "id": "q9ii",
+     "label": "ii",
+     "prompt": "Estimate the number of days when more than 30 rooms were occupied.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "days ≈"
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "177",
+       "tol": 3
+      }
+     },
+     "source": {
+      "item": "9ii"
+     },
+     "solution": "About $200 - 23 = 177$ (174 to 180)."
+    },
+    {
+     "id": "q9iii",
+     "label": "iii",
+     "prompt": "On 75% of the days at most $n$ rooms were occupied. Estimate the value of $n$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "n ≈"
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "59",
+       "tol": 1
+      }
+     },
+     "source": {
+      "item": "9iii"
+     },
+     "solution": "At cumulative frequency 150: $n \\approx 59$ (58 to 60)."
+    }
+   ]
+  }
+ ]
 }

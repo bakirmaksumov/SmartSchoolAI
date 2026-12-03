@@ -234,7 +234,7 @@ test("every ready chapter on the lesson engine: all its slides open, graphs draw
   const last = await student.evaluate(() => JSON.parse(document.getElementById("amath-config")!.textContent!).slides.length);
   await student.goto(`/AMath/ps1/RepresentationOfData#s-${last}`);
   await expect(student.locator('#case [data-question="q1"] table.am-table th', { hasText: "Cumulative frequency" })).toBeVisible();
-  await expect(student.locator('#case [data-question="q4"] table.am-table caption')).toHaveText("Key: 1 | 5 represents 15");
+  await expect(student.locator('#case [data-question="q4"] table.am-table caption')).toHaveText("Key: 1 | 5 represents 15 messages");
   expect(await student.locator("#case table.am-table").count()).toBe(5);
   expect(errors).toEqual([]);
 });
