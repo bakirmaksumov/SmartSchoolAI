@@ -115,9 +115,9 @@ test("the exit test: a sketch over the question's figure by keyboard and mouse, 
   await expect(student.locator("#case h1")).toHaveText("Exit test · Functions");
   await expect(student.locator("#case")).toContainText("End-of-chapter review exercise 2");
   // A typed part.
-  await student.locator('[data-input="q1:a"]').fill("9");
-  await student.locator('[data-input="q1:b"]').fill("4");
-  await student.locator('[data-input="q1:c"]').fill("3");
+  await student.locator('[data-input="q1:a"]').fill("25/4");
+  await student.locator('[data-input="q1:b"]').fill("9");
+  await student.locator('[data-input="q1:c"]').fill("7/6");
   // The figure is there (the given curve) and no answer is shown.
   await expect(editor(student).locator(".am-curve")).toHaveCount(1);
   // Keyboard: the curve tool, three points, Finish.
@@ -160,7 +160,7 @@ test("the exit test: a sketch over the question's figure by keyboard and mouse, 
   await student.reload();
   await expect(objectsDrawn(student)).toHaveCount(3);
   await expect(editor(student).locator(".am-curve")).toHaveCount(1);
-  await expect(student.locator('[data-input="q1:a"]')).toHaveValue("9");
+  await expect(student.locator('[data-input="q1:a"]')).toHaveValue("25/4");
 });
 
 test("handing in: typed answers marked, the sketch waits — Submitted · Needs review", async () => {
@@ -170,9 +170,9 @@ test("handing in: typed answers marked, the sketch waits — Submitted · Needs 
   await expect(student.locator('[data-attempt="1"]')).toHaveAttribute("data-status", "Submitted · Needs review");
   // No marks or solutions before the teacher's review.
   await expect(student.locator("[data-result]")).toHaveCount(0);
-  // The page (and the data it was given) has no key or solution: e.g. the answer to 4(a), √(x + 5), never appears.
+  // The page (and the data it was given) has no key or solution: e.g. the answer to 8iii, 3 − ½√(x + 25), never appears.
   const html = await student.content();
-  for (const secret of ['sqrt(x+5)', '24x - 27', '"criteria"', '3x^2+6x', '9x^2+12x+2', '1-sqrt((x-2)/3)']) expect(html).not.toContain(secret);
+  for (const secret of ['5-4/x', '3-sqrt(x+25)/2', '"criteria"', '(x^2-3)/2', '2-sqrt((x-2)/2)', '3+sqrt(4-x)']) expect(html).not.toContain(secret);
 });
 
 test("the teacher marks the sketch, seeing the figure and the drawing together; the student then sees the result", async () => {

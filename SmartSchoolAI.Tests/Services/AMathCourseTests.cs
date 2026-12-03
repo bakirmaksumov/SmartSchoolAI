@@ -244,7 +244,7 @@ public class AMathCourseTests : IDisposable
     {
         var s = await _db.UserAsync(Role.Student, "Submitter");
         var answers = Json("""
-          { "q1": { "a": "9", "b": "4", "c": "3" }, "q2b": { "pick": 0 }, "q3b": { "eq": "3x^2 + 6x" }, "q4a": { "inv": "√(x+5)", "dom": "-4" },
+          { "q1": { "a": "25/4", "b": "9", "c": "7/6" }, "q2b": { "why": "translate, then reflect" }, "q3b": { "a": "3", "b": "6" }, "q4a": { "inv": "√(x+2)", "dom": "-4" },
             "q2a": { "sketch": { "objects": [ { "type": "curve", "points": [[-4, 0], [2, -2.25], [8, 0]] } ] } } }
         """);
         var first = await new ExitTestService(_db.NewContext()).SubmitAsync(s.Id, Functions, answers);
@@ -253,10 +253,10 @@ public class AMathCourseTests : IDisposable
         var results = JsonNode.Parse(first.Results)!;
         Assert.Equal("correct", (string)results["q1"]!["status"]!);
         Assert.Equal("correct", (string)results["q3b"]!["status"]!);
-        Assert.Equal("incorrect", (string)results["q4a"]!["status"]!);                          // the domain is x ≥ −5
+        Assert.Equal("incorrect", (string)results["q4a"]!["status"]!);                          // the domain is x ≥ −2
         Assert.Equal("review", (string)results["q2a"]!["status"]!);
         Assert.Equal("blank", (string)results["q13v"]!["status"]!);
-        Assert.Equal(5 + 2 + 4, first.Score);
+        Assert.Equal(5 + 4, first.Score);
         // Nothing shown before review: no marks, no keys.
         var view = ExitTestService.View(first, Functions);
         Assert.Equal("Submitted · Needs review", (string)view["status"]!);
@@ -272,9 +272,10 @@ public class AMathCourseTests : IDisposable
         var attempt = await db.AMathExitAttempts.FirstAsync(x => x.Id == first.Id);
         var svc = new ExitTestService(db);
         Assert.False((await svc.ReviewAsync(attempt, Functions, new Dictionary<string, decimal> { ["q2a"] = 9 }, Guid.NewGuid())).Ok);
-        Assert.True((await svc.ReviewAsync(attempt, Functions, new Dictionary<string, decimal> { ["q2a"] = 2 }, Guid.NewGuid())).Ok);
+        Assert.False((await svc.ReviewAsync(attempt, Functions, new Dictionary<string, decimal> { ["q2a"] = 2 }, Guid.NewGuid())).Ok);   // q2b waits too
+        Assert.True((await svc.ReviewAsync(attempt, Functions, new Dictionary<string, decimal> { ["q2a"] = 2, ["q2b"] = 1 }, Guid.NewGuid())).Ok);
         var reviewed = ExitTestService.View(attempt, Functions);
-        Assert.Equal(5 + 2 + 4 + 2, (decimal)reviewed["score"]!);
+        Assert.Equal(5 + 4 + 2 + 1, (decimal)reviewed["score"]!);
         Assert.NotNull(reviewed["keys"]!["q4a"]!["solution"]);
         Assert.Equal(AMathAttemptStatus.Reviewed, attempt.Status);
     }
