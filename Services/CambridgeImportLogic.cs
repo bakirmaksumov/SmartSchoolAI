@@ -298,6 +298,18 @@ public static class CambridgeImportLogic
         return (matches, unused);
     }
 
+    /// <summary>
+    /// The separate results the mark scheme requires for a subpart, and those the given key does not state. Used again
+    /// when the teacher edits a key, so a corrected key clears "Incomplete answer key" without a new reading.
+    /// </summary>
+    public static (List<string> Required, List<string> Missing) KeyCheck(string number, SchemeReading scheme, string? key)
+    {
+        var main = scheme.Rows.Where(r => Targets(r).Contains(number) && !IsAlternative(r)).ToList();
+        var final = main.Where(r => r.Final && !string.IsNullOrWhiteSpace(r.Answer)).Select(r => r.Answer!.Trim()).DistinctBy(Canon).ToList();
+        var required = RequiredResults(main, final);
+        return (required, string.IsNullOrWhiteSpace(key) ? required : required.Where(r => !KeyHas(key, r)).ToList());
+    }
+
     // ── Required results ─────────────────────────────────────────────────────────────────────────────────────────
     /// <summary>A row of another method: under an "Alternative method" heading, or printed as "OR …".</summary>
     private static bool IsAlternative(SchemeRow r) =>
@@ -327,6 +339,9 @@ public static class CambridgeImportLogic
     /// not inside a longer number, so "2" is not found in "2.5").</summary>
     private static bool KeyHas(string key, string result)
     {
+        // "(4x – 3)² or a = –3": the mark scheme accepts any one of the forms.
+        var forms = Regex.Split(result, @"\s+or\s+", RegexOptions.IgnoreCase).Where(f => f.Trim().Length > 0).ToList();
+        if (forms.Count > 1) return forms.Any(f => KeyHas(key, f));
         var k = Canon(key);
         var r = Canon(result);
         if (k.Contains(r)) return true;
@@ -336,7 +351,8 @@ public static class CambridgeImportLogic
     }
 
     /// <summary>Lower case, no spaces and no $ delimiters, for comparing answers.</summary>
-    private static string Canon(string s) => Regex.Replace(s, @"[\s$]+", "").ToLowerInvariant();
+    private static string Canon(string s) => Regex.Replace(s, @"[\s$]+", "").ToLowerInvariant()
+        .Replace('–', '-').Replace('—', '-').Replace('−', '-').Replace("²", "^2").Replace("³", "^3");
 
     // ── Answer format ────────────────────────────────────────────────────────────────────────────────────────────
     /// <summary>Starts the review reason while the answer format still needs the teacher's choice.</summary>

@@ -487,6 +487,41 @@ public class CambridgeImportTests : IDisposable
         Assert.Equal(ImportPartStatus.Matched, m[1].Status);
     }
 
+    // Question 1(a) of a 9709 Paper 1 mark scheme: "Express 16x² − 24x + 10 in the form (4x + a)² + b", two independent
+    // B1 rows; the reading kept only the second as the key.
+    private const string CompletedSquareScheme = """
+    {"rows":[
+      {"question":"1(a)","appliesTo":["1(a)"],"answer":"(4x – 3)² or (4x + (–3))² or a = –3","codes":"B1","marks":1,"final":false,"page":6},
+      {"question":"1(a)","appliesTo":["1(a)"],"answer":"+ 1 or b = 1","codes":"B1","marks":1,"final":true,"page":6}
+    ]}
+    """;
+
+    [Fact]
+    public void Saving_a_corrected_key_rechecks_the_part_and_it_becomes_matched()
+    {
+        var import = new CambridgeImport { MarkSchemeJson = CompletedSquareScheme };
+        var part = new CambridgeImportPart { Number = "1(a)", Marks = 2, SchemeMarks = 2, AnswerKey = "+ 1 or b = 1",
+                                             Status = ImportPartStatus.NeedsReview, ReviewReason = "Incomplete answer key" };
+        CambridgeImportService.Recheck(part, import);                               // still incomplete
+        Assert.Equal(ImportPartStatus.NeedsReview, part.Status);
+        Assert.Contains("Missing: (4x – 3)² or (4x + (–3))² or a = –3.", part.ReviewReason);
+
+        // The teacher's key, typed with a minus sign (−) where the mark scheme has an en dash (–): any one form counts.
+        part.AnswerKey = "16x² − 24x + 10 = (4x − 3)² + 1 a = −3; b = 1";
+        CambridgeImportService.Recheck(part, import);
+        Assert.Equal(ImportPartStatus.Matched, part.Status);
+        Assert.Null(part.ReviewReason);
+
+        part.Marks = 3;                                                             // a real difference stays in review
+        CambridgeImportService.Recheck(part, import);
+        Assert.Equal(ImportPartStatus.NeedsReview, part.Status);
+        Assert.Equal("Marks differ: paper [3], mark scheme 2.", part.ReviewReason);
+
+        part.Marks = 2; part.Status = ImportPartStatus.Confirmed;                   // a confirmed part stays confirmed
+        CambridgeImportService.Recheck(part, import);
+        Assert.Equal(ImportPartStatus.Confirmed, part.Status);
+    }
+
     [Fact]
     public void Two_required_results_both_marked_final_make_a_complete_key()
     {
