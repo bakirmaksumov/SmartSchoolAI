@@ -386,6 +386,22 @@ test("saved parts in an assignment: the student sees stem, formulas and figure; 
   await teacher.locator("#libTopic").selectOption({ label: "1.3 Coordinate geometry" });
   await expect(teacher.locator("#libCounter")).toHaveText("3 questions");
   for (const src of await teacher.locator("#libraryModal .lib-q-source").allInnerTexts()) expect(src).toContain("Topic 1.3 Coordinate geometry");
+  // Details: a question opens in place — shared stem, figure, marks, key and mark scheme — without being ticked.
+  await teacher.locator("#libTopic").selectOption("");
+  const withFigure = teacher.locator("#libraryModal .lib-question-item").filter({ hasText: "Calculate the value of" });
+  await expect(withFigure.locator(".lib-q-details")).toBeHidden();
+  await withFigure.locator(".lib-q-details-btn").click();
+  const details = withFigure.locator(".lib-q-details");
+  await expect(details).toBeVisible();
+  await expect(details).toContainText("The diagram shows the curve");
+  await expect(details.locator("img")).toBeVisible();
+  await expect(details).toContainText("Answer key");
+  await expect(details).toContainText("Mark scheme");
+  await expect(details.locator(".katex").first()).toBeVisible();
+  await expect(withFigure.locator(".lib-q-checkbox")).not.toBeChecked();
+  await expect(withFigure.locator(".lib-q-details-btn")).toHaveAttribute("aria-expanded", "true");
+  await withFigure.locator(".lib-q-details-btn").click();
+  await expect(details).toBeHidden();
   await teacher.keyboard.press("Escape");
   await expect(teacher.locator("#libraryModal")).toBeHidden();
 

@@ -2114,10 +2114,38 @@ function libRenderQuestionList(questions) {
         <div class="fw-semibold mb-1">${pdfEscapeHtml(q.title)}</div>
         ${q.sourceLabel || q.topic ? '<div class="text-muted small lib-q-source">' + [q.sourceLabel, q.topic ? 'Topic ' + q.topic : null].filter(Boolean).map(pdfEscapeHtml).join(' · ') + '</div>' : ''}
         ${optionsHtml}
+        <button type="button" class="btn btn-link btn-sm p-0 mt-1 lib-q-details-btn" aria-expanded="false" onclick="libToggleDetails(event, this)">
+          <i class="bx bx-chevron-down"></i> Details
+        </button>
+        <div class="lib-q-details d-none mt-2 p-2 rounded border bg-light small">${libDetailsHtml(q, options)}</div>
       </div>`;
     list.appendChild(item);
   });
   renderMath(list);   // $…$ in library questions shown as maths, not LaTeX
+}
+
+// The details of a library question, shown under it on demand: the shared stem, the figure, all options, marks,
+// answer key and mark scheme (teacher-only view; all text escaped, maths rendered with the list).
+function libDetailsHtml(q, options) {
+  const row = (label, html) => `<div class="mb-2"><div class="text-uppercase text-muted fw-semibold" style="font-size:.7rem;">${label}</div>${html}</div>`;
+  const text = s => `<div style="white-space:pre-line;">${pdfEscapeHtml(s)}</div>`;
+  let h = '';
+  if (q.stem) h += row('Shared question', text(q.stem));
+  if (q.imagePath) h += row('Figure', `<img src="${pdfEscapeHtml(q.imagePath)}" alt="Figure of the question" class="img-fluid rounded border bg-white" style="max-height:260px;" loading="lazy">`);
+  h += row('Question', text(q.title));
+  if (options.length) h += row('Options', '<ol class="mb-0 ps-3">' + options.map(o => '<li>' + pdfEscapeHtml(o) + '</li>').join('') + '</ol>');
+  if (q.marks) h += row('Marks', String(q.marks));
+  h += row('Answer key', q.answerKey ? text(q.answerKey) : '<span class="text-muted">—</span>');
+  if (q.markScheme) h += row('Mark scheme', text(q.markScheme));
+  return h;
+}
+
+// Opens or closes a question's details without ticking its checkbox (the row is a label).
+function libToggleDetails(e, btn) {
+  e.preventDefault(); e.stopPropagation();
+  const box = btn.nextElementSibling, open = box.classList.toggle('d-none') === false;
+  btn.setAttribute('aria-expanded', String(open));
+  btn.innerHTML = `<i class="bx bx-chevron-${open ? 'up' : 'down'}"></i> ${open ? 'Hide details' : 'Details'}`;
 }
 
 // Update counter and badges

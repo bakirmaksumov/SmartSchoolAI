@@ -565,6 +565,10 @@ public class ContentLibraryController : Controller
                 q.AnswerKey,
                 q.Options,
                 q.SourceLabel,
+                q.Stem,
+                q.ImagePath,
+                q.Marks,
+                q.MarkScheme,
                 Topic = q.SyllabusTopic == null ? null : (q.SyllabusTopic.Number == null ? "" : q.SyllabusTopic.Number + " ") + q.SyllabusTopic.Title,
                 TopicGroup = q.SyllabusTopic == null ? null : q.SyllabusTopic.Component.Title
             })
