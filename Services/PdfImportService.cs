@@ -446,7 +446,7 @@ public class PdfImportService
 
     /// <summary>Model used to parse scanned/image-based PDFs (needs native PDF support).</summary>
     private string GetPdfModel()
-        => _config["OpenRouter:PdfModel"] ?? "google/gemini-2.5-flash";
+        => _config["OpenRouter:PdfModel"] ?? "google/gemini-3.5-flash";
 
     /// <summary>Model used to parse standalone image uploads (photos, scans).</summary>
     private string GetImageModel()

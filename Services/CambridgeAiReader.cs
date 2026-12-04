@@ -28,7 +28,7 @@ public class OpenRouterCambridgeReader : ICambridgeAiReader
 
     private string Model =>
         _config["OpenRouter:CambridgeImport:Model"] is { Length: > 0 } m ? m
-        : _config["OpenRouter:PdfModel"] is { Length: > 0 } p ? p : "google/gemini-2.5-flash";
+        : _config["OpenRouter:PdfModel"] is { Length: > 0 } p ? p : "google/gemini-3.5-flash";
 
     private TimeSpan Timeout => TimeSpan.FromSeconds(Math.Clamp(_config.GetValue("OpenRouter:CambridgeImport:TimeoutSeconds", 300), 30, 900));
 
