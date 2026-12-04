@@ -112,30 +112,7 @@
             </li>
 
             <!-- A* Math: the interactive course -->
-            <li class="menu-item @((ViewContext.RouteData.Values["controller"]?.ToString() == "AMath") && Context.Request.Query["book"] == "pm1" ? "active" : "")" data-menu="amath-pm1">
-              <a href="/AMath?book=pm1" class="menu-link">
-                <i class="menu-icon tf-icons bx bx-calculator"></i>
-                <div>Pure Mathematics 1</div>
-              </a>
-            </li>
-            <li class="menu-item @((ViewContext.RouteData.Values["controller"]?.ToString() == "AMath") && Context.Request.Query["book"] == "pm23" ? "active" : "")" data-menu="amath-pm23">
-              <a href="/AMath?book=pm23" class="menu-link">
-                <i class="menu-icon tf-icons bx bx-book-alt"></i>
-                <div>Pure Mathematics 2 &amp; 3</div>
-              </a>
-            </li>
-            <li class="menu-item @((ViewContext.RouteData.Values["controller"]?.ToString() == "AMath") && Context.Request.Query["book"] == "ps1" ? "active" : "")" data-menu="amath-ps1">
-              <a href="/AMath?book=ps1" class="menu-link">
-                <i class="menu-icon tf-icons bx bx-bar-chart-alt-2"></i>
-                <div>Probability and Statistics 1</div>
-              </a>
-            </li>
-            <li class="menu-item @((ViewContext.RouteData.Values["controller"]?.ToString() == "AMath") && Context.Request.Query["book"] == "ps2" ? "active" : "")" data-menu="amath-ps2">
-              <a href="/AMath?book=ps2" class="menu-link">
-                <i class="menu-icon tf-icons bx bx-line-chart"></i>
-                <div>Probability and Statistics 2</div>
-              </a>
-            </li>
+            <partial name="_MathMenu" model="false" />
           }
           else
           {
@@ -177,30 +154,7 @@
             @if (isAdmin)
             {
               <!-- A* Math: administrators preview the lessons (nothing is saved) -->
-              <li class="menu-item @((ctrl == "AMath") && Context.Request.Query["book"] == "pm1" ? "active" : "")" data-menu="amath-pm1">
-                <a href="/AMath?book=pm1" class="menu-link">
-                  <i class="menu-icon tf-icons bx bx-calculator"></i>
-                  <div>Pure Mathematics 1</div>
-                </a>
-              </li>
-              <li class="menu-item @((ctrl == "AMath") && Context.Request.Query["book"] == "pm23" ? "active" : "")" data-menu="amath-pm23">
-                <a href="/AMath?book=pm23" class="menu-link">
-                  <i class="menu-icon tf-icons bx bx-book-alt"></i>
-                  <div>Pure Mathematics 2 &amp; 3</div>
-                </a>
-              </li>
-              <li class="menu-item @((ctrl == "AMath") && Context.Request.Query["book"] == "ps1" ? "active" : "")" data-menu="amath-ps1">
-                <a href="/AMath?book=ps1" class="menu-link">
-                  <i class="menu-icon tf-icons bx bx-bar-chart-alt-2"></i>
-                  <div>Probability and Statistics 1</div>
-                </a>
-              </li>
-              <li class="menu-item @((ctrl == "AMath") && Context.Request.Query["book"] == "ps2" ? "active" : "")" data-menu="amath-ps2">
-                <a href="/AMath?book=ps2" class="menu-link">
-                  <i class="menu-icon tf-icons bx bx-line-chart"></i>
-                  <div>Probability and Statistics 2</div>
-                </a>
-              </li>
+              <partial name="_MathMenu" model="false" />
             }
             else
             {
@@ -251,36 +205,7 @@
             </li>
 
             <!-- Cambridge Mathematics 9709 (A* Math): teachers preview the lessons (nothing is saved) and mark drawn answers -->
-            <li class="menu-item @((ViewContext.RouteData.Values["controller"]?.ToString() == "AMath" && ViewContext.RouteData.Values["action"]?.ToString()?.StartsWith("Review") != true) && Context.Request.Query["book"] == "pm1" ? "active" : "")" data-menu="amath-pm1">
-              <a href="/AMath?book=pm1" class="menu-link">
-                <i class="menu-icon tf-icons bx bx-calculator"></i>
-                <div>Pure Mathematics 1</div>
-              </a>
-            </li>
-            <li class="menu-item @((ViewContext.RouteData.Values["controller"]?.ToString() == "AMath" && ViewContext.RouteData.Values["action"]?.ToString()?.StartsWith("Review") != true) && Context.Request.Query["book"] == "pm23" ? "active" : "")" data-menu="amath-pm23">
-              <a href="/AMath?book=pm23" class="menu-link">
-                <i class="menu-icon tf-icons bx bx-book-alt"></i>
-                <div>Pure Mathematics 2 &amp; 3</div>
-              </a>
-            </li>
-            <li class="menu-item @((ViewContext.RouteData.Values["controller"]?.ToString() == "AMath" && ViewContext.RouteData.Values["action"]?.ToString()?.StartsWith("Review") != true) && Context.Request.Query["book"] == "ps1" ? "active" : "")" data-menu="amath-ps1">
-              <a href="/AMath?book=ps1" class="menu-link">
-                <i class="menu-icon tf-icons bx bx-bar-chart-alt-2"></i>
-                <div>Probability and Statistics 1</div>
-              </a>
-            </li>
-            <li class="menu-item @((ViewContext.RouteData.Values["controller"]?.ToString() == "AMath" && ViewContext.RouteData.Values["action"]?.ToString()?.StartsWith("Review") != true) && Context.Request.Query["book"] == "ps2" ? "active" : "")" data-menu="amath-ps2">
-              <a href="/AMath?book=ps2" class="menu-link">
-                <i class="menu-icon tf-icons bx bx-line-chart"></i>
-                <div>Probability and Statistics 2</div>
-              </a>
-            </li>
-            <li class="menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "AMath" && ViewContext.RouteData.Values["action"]?.ToString()?.StartsWith("Review") == true ? "active" : "")" data-menu="amath-review">
-              <a href="/AMath/Review" class="menu-link">
-                <i class="menu-icon tf-icons bx bx-pencil"></i>
-                <div>9709 exit tests to mark</div>
-              </a>
-            </li>
+            <partial name="_MathMenu" model="true" />
 
             <!-- Analytics -->
             <li class="menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Analytics" ? "active" : "")">

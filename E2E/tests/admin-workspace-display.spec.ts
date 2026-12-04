@@ -96,6 +96,7 @@ test("an admin lands on Admin Overview with the admin menu; a page asked for bef
     await admin.locator(`[data-admin-menu="${item}"] a`).click();
     await expect(admin).toHaveURL(path);
   }
+  await menu.locator('[data-menu="amath"] > a').click();                      // opens the Math materials group
   await menu.locator('[data-menu="amath-pm1"] a').click();
   await expect(admin).toHaveURL(/\/AMath\?book=pm1$/);
   await admin.goto("/");

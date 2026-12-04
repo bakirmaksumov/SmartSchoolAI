@@ -66,7 +66,12 @@ test("the course page: two groups, four books, every chapter in the order of its
   await expect(student.locator('[data-menu="amath-ps1"] a')).toContainText("Probability and Statistics 1");
   await expect(student.locator('[data-menu="amath-pm23"] a')).toContainText("Pure Mathematics 2 & 3");
   await expect(student.locator('[data-menu="amath-ps2"] a')).toContainText("Probability and Statistics 2");
+  // One "Math materials" group; its sub-items are the books. Closed elsewhere, open on any A* Math page.
+  await expect(student.locator('[data-menu="amath"] > a')).toContainText("Math materials");
+  await expect(student.locator('[data-menu="amath-ps2"] a')).toBeHidden();
+  await student.locator('[data-menu="amath"] > a').click();
   await student.locator('[data-menu="amath-ps2"] a').click();
+  await expect(student.locator('[data-menu="amath"]')).toHaveClass(/open/);
   await expect(student.locator("[data-book]")).toHaveCount(1);
   await expect(student.locator('[data-book="ps2"] [data-chapter-card]')).toHaveCount(6);
   await student.locator('[data-menu="amath-ps1"] a').click();
