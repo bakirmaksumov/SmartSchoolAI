@@ -1,13 +1,13 @@
 @model SmartSchoolAI.ViewModels.AMathReviewListViewModel
 @{
-    ViewData["Title"] = "9709 exit tests to mark";
+    ViewData["Title"] = "Tests to mark";
 }
 @section Styles { <link rel="stylesheet" href="~/amath/amath.css" asp-append-version="true" /> }
 
 <div class="amath" id="amath-review-list">
-  <nav aria-label="Breadcrumb" class="am-crumbs"><a href="/AMath">Cambridge Mathematics 9709</a> <span aria-hidden="true">/</span> <span aria-current="page">Exit tests to mark</span></nav>
+  <nav aria-label="Breadcrumb" class="am-crumbs"><a href="/AMath">Math materials</a> <span aria-hidden="true">/</span> <span aria-current="page">Tests to mark</span></nav>
   <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-    <h1 class="am-title mb-0 me-auto">Exit tests to mark</h1>
+    <h1 class="am-title mb-0 me-auto">Tests to mark</h1>
     <div class="btn-group btn-group-sm" role="group" aria-label="Which attempts">
       <a class="btn @(Model.Show == "waiting" ? "btn-primary" : "btn-outline-primary")" href="/AMath/Review">Waiting for review</a>
       <a class="btn @(Model.Show == "all" ? "btn-primary" : "btn-outline-primary")" href="/AMath/Review?show=all">All attempts</a>
