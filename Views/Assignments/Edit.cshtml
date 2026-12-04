@@ -2071,6 +2071,7 @@ function libRenderQuestionList(questions) {
       </div>`;
     list.appendChild(item);
   });
+  renderMath(list);   // $…$ in library questions shown as maths, not LaTeX
 }
 
 // Update counter and badges

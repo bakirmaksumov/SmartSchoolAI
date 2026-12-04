@@ -281,6 +281,15 @@ test("the student draws on the sketch pad over the figure and submits; the teach
   }
   await expect(teacher.locator(".question-card")).toHaveCount(3);          // shared question + two parts
   await expect(teacher.locator('input[id^="requireDrawing_"]:checked')).toHaveCount(1);
+  // Import from Content Library: the imported questions are shown as maths, never as LaTeX.
+  await teacher.locator('button[onclick="openAddPanel()"]:visible').first().click();
+  await teacher.locator('#addPanel button[onclick="openLibraryModal()"]').click();
+  const libList = teacher.locator("#libraryModal .lib-question-item");
+  await expect(libList.first()).toBeVisible();
+  await expect(teacher.locator("#libraryModal .lib-question-item .katex").first()).toBeVisible();
+  expect(await teacher.locator("#libraryModal .list-group").innerText()).not.toMatch(/\$|\\frac|\\sqrt|\\le\b|\\text/);
+  await teacher.keyboard.press("Escape");
+  await expect(teacher.locator("#libraryModal")).toBeHidden();
 
   const student = await (await browserRef.newContext({ viewport: { width: 1280, height: 900 } })).newPage();
   student.on("dialog", d => void d.accept());
