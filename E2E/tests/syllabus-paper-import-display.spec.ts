@@ -377,6 +377,18 @@ test("saved parts in an assignment: the student sees stem, formulas and figure; 
   const body = await teacher.locator("body").innerText();
   expect(body).toContain("The diagram shows the curve");
 
+  // Import from Content Library: the Topic filter lists the syllabus topics of the library, grouped by component,
+  // and choosing one keeps only its questions (here 1.3 Coordinate geometry: three parts of question 10).
+  await teacher.locator('button[onclick="openAddPanel()"]:visible').first().click();
+  await teacher.locator('#addPanel button[onclick="openLibraryModal()"]').click();
+  await expect(teacher.locator("#libraryModal .lib-question-item").first()).toBeVisible();
+  await expect(teacher.locator('#libTopic optgroup[label="Pure Mathematics 1"] option', { hasText: "1.3 Coordinate geometry" })).toHaveCount(1);
+  await teacher.locator("#libTopic").selectOption({ label: "1.3 Coordinate geometry" });
+  await expect(teacher.locator("#libCounter")).toHaveText("3 questions");
+  for (const src of await teacher.locator("#libraryModal .lib-q-source").allInnerTexts()) expect(src).toContain("Topic 1.3 Coordinate geometry");
+  await teacher.keyboard.press("Escape");
+  await expect(teacher.locator("#libraryModal")).toBeHidden();
+
   const student = await (await browserRef.newContext({ viewport: { width: 390, height: 844 } })).newPage();
   student.on("dialog", d => void d.accept());
   await register(student, `Lina ${stamp.slice(-4)}`, `${stamp}.student@example.test`, invite);

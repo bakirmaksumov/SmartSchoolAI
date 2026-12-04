@@ -521,7 +521,7 @@ public class ContentLibraryController : Controller
     // ── GET /ContentLibrary/GetQuestions (JSON API for Assignment modal) ───────
 
     [HttpGet]
-    public async Task<IActionResult> GetQuestions(string? subject = null, int? grade = null)
+    public async Task<IActionResult> GetQuestions(string? subject = null, int? grade = null, string? paper = null, int? year = null, Guid? topicId = null)
     {
         // Same "own + public" scoping as Index — this JSON feed powers the
         // "import from library" picker in the assignment editor and must not
@@ -548,7 +548,10 @@ public class ContentLibraryController : Controller
                 query = query.Where(q => q.Difficulty == dl);
         }
 
-        var result = await query
+        if (topicId.HasValue)
+            query = query.Where(q => q.SyllabusTopicId == topicId);
+
+        var rows = await query
             .Where(q => q.DeletedAt == null)
             .OrderByDescending(q => q.CreatedAt)
             .Select(q => new
@@ -560,11 +563,53 @@ public class ContentLibraryController : Controller
                 q.Subject,
                 q.GradeLevel,
                 q.AnswerKey,
-                q.Options
+                q.Options,
+                q.SourceLabel,
+                Topic = q.SyllabusTopic == null ? null : (q.SyllabusTopic.Number == null ? "" : q.SyllabusTopic.Number + " ") + q.SyllabusTopic.Title,
+                TopicGroup = q.SyllabusTopic == null ? null : q.SyllabusTopic.Component.Title
             })
             .ToListAsync();
 
+        // Paper and year come from the question's source ("9709/12 · May/June 2026 · Q1(a)"), filtered here.
+        var result = rows.Where(q =>
+        {
+            var (p, y) = LibrarySource.Parse(q.SourceLabel);
+            return (string.IsNullOrWhiteSpace(paper) || p == paper) && (!year.HasValue || y == year);
+        }).ToList();
+
         return Json(result);
+    }
+
+    // ── GET /ContentLibrary/GetQuestionFilters: the papers, years and syllabus topics of the questions the picker can
+    // show, for its Paper / Year / Topic filters (only values that have questions).
+    [HttpGet]
+    public async Task<IActionResult> GetQuestionFilters()
+    {
+        var rows = await _db.Questions.UsableBy(CurrentUserEmail)
+            .Where(q => q.DeletedAt == null && (q.SourceLabel != null || q.SyllabusTopicId != null))
+            .Select(q => new
+            {
+                q.SourceLabel,
+                TopicId = q.SyllabusTopicId,
+                Number = q.SyllabusTopic == null ? null : q.SyllabusTopic.Number,
+                Title = q.SyllabusTopic == null ? null : q.SyllabusTopic.Title,
+                Order = q.SyllabusTopic == null ? 0 : q.SyllabusTopic.Order,
+                Group = q.SyllabusTopic == null ? null : q.SyllabusTopic.Component.Title,
+                GroupNo = q.SyllabusTopic == null ? 0 : q.SyllabusTopic.Component.Number
+            })
+            .ToListAsync();
+        var sources = rows.Select(r => LibrarySource.Parse(r.SourceLabel)).ToList();
+        return Json(new
+        {
+            papers = sources.Where(s => s.Paper != null).Select(s => s.Paper!).Distinct().OrderBy(p => p).ToList(),
+            years = sources.Where(s => s.Year != null).Select(s => s.Year!.Value).Distinct().OrderByDescending(y => y).ToList(),
+            topics = rows.Where(r => r.TopicId != null)
+                .GroupBy(r => r.TopicId)
+                .Select(g => g.First())
+                .OrderBy(r => r.GroupNo).ThenBy(r => r.Order)
+                .Select(r => new { id = r.TopicId, label = (r.Number == null ? "" : r.Number + " ") + r.Title, group = r.Group })
+                .ToList()
+        });
     }
 
 }
