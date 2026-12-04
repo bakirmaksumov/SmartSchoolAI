@@ -1,0 +1,2506 @@
+{
+ "chapter": "pm23-further-calculus",
+ "version": 2,
+ "title": "Exit test · Further calculus",
+ "intro": "The End-of-chapter review exercise of the coursebook. Typed answers are marked when you hand in; proofs and “show that” answers are marked by your teacher. Exact values may be typed exactly (e.g. 4(ln 4 − 1)) or to 3 significant figures.",
+ "source": {
+  "book": "pm23",
+  "bookTitle": "Pure Mathematics 2 & 3 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 8,
+  "exercise": "End-of-chapter review exercise 8",
+  "printed": [
+   203,
+   204
+  ],
+  "pdf": [
+   215,
+   216
+  ],
+  "answers": {
+   "printed": [
+    337,
+    337
+   ],
+   "pdf": [
+    349,
+    349
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Version 2: the review exercise as printed in the coursebook (used with the school's permission), keys from the book's Answers, each recomputed by numerical integration. Diagrams 10, 12 and 13 redrawn from the equations.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "stem": "",
+   "source": {
+    "question": "1",
+    "printed": 203,
+    "pdf": 215
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q2 June 2016",
+   "parts": [
+    {
+     "id": "q1",
+     "label": "",
+     "prompt": "Find the exact value of $\\displaystyle\\int_0^{\\frac12} xe^{-2x}\\,dx$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "=",
+       "hint": "exact, or 3 s.f."
+      }
+     ],
+     "key": {
+      "v": {
+       "value": "1/4-exp(-1)/2",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "1"
+     },
+     "solution": "By parts: $\\left[-\\tfrac12xe^{-2x} - \\tfrac14e^{-2x}\\right]_0^{1/2} = \\tfrac14 - \\tfrac12e^{-1}$."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "stem": "",
+   "source": {
+    "question": "2",
+    "printed": 203,
+    "pdf": 215
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q3 November 2013",
+   "parts": [
+    {
+     "id": "q2",
+     "label": "",
+     "prompt": "Find the exact value of $\\displaystyle\\int_1^4 \\frac{\\ln x}{\\sqrt x}\\,dx$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "=",
+       "hint": "exact, or 3 s.f."
+      }
+     ],
+     "key": {
+      "v": {
+       "value": "4(ln(4)-1)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "2"
+     },
+     "solution": "By parts: $[2\\sqrt x\\ln x - 4\\sqrt x]_1^4 = 4\\ln4 - 4$."
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "stem": "",
+   "source": {
+    "question": "3",
+    "printed": 203,
+    "pdf": 215
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q2 June 2014",
+   "parts": [
+    {
+     "id": "q3",
+     "label": "",
+     "prompt": "Use the substitution $u = 1 + 3\\tan x$ to find the exact value of $\\displaystyle\\int_0^{\\frac14\\pi}\\frac{\\sqrt{(1 + 3\\tan x)}}{\\cos^2 x}\\,dx$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "=",
+       "hint": "exact, or 3 s.f."
+      }
+     ],
+     "key": {
+      "v": {
+       "value": "14/9",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "3"
+     },
+     "solution": "$du = 3\\sec^2 x\\,dx$: $\\tfrac13\\int_1^4 u^{1/2}du = \\tfrac29[u^{3/2}]_1^4 = \\tfrac{14}{9}$."
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "stem": "",
+   "source": {
+    "question": "4",
+    "printed": 203,
+    "pdf": 215
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q5 November 2013",
+   "parts": [
+    {
+     "id": "q4i",
+     "label": "i",
+     "prompt": "Prove that $\\cot\\theta + \\tan\\theta \\equiv 2\\operatorname{cosec}2\\theta$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "4i"
+     },
+     "criteria": "M1 common denominator. M1 $\\sin^2 + \\cos^2 = 1$. A1 $2\\sin\\theta\\cos\\theta = \\sin2\\theta$.",
+     "solution": "$\\tfrac{\\cos^2\\theta + \\sin^2\\theta}{\\sin\\theta\\cos\\theta} = \\tfrac{2}{\\sin2\\theta}$."
+    },
+    {
+     "id": "q4ii",
+     "label": "ii",
+     "prompt": "Hence show that $\\displaystyle\\int_{\\frac16\\pi}^{\\frac13\\pi}\\operatorname{cosec}2\\theta\\,d\\theta = \\frac12\\ln3$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "4ii"
+     },
+     "criteria": "M1 uses part i. A1 integrates. M1 limits. A1 the result.",
+     "solution": "$\\tfrac12\\int(\\cot\\theta + \\tan\\theta)\\,d\\theta = \\tfrac12[\\ln\\sin\\theta - \\ln\\cos\\theta] = \\tfrac12[\\ln\\tan\\theta]_{\\pi/6}^{\\pi/3} = \\tfrac12\\ln3$."
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "stem": "Let $I = \\displaystyle\\int_0^1 \\frac{x^2}{\\sqrt{(4 - x^2)}}\\,dx$.",
+   "source": {
+    "question": "5",
+    "printed": 203,
+    "pdf": 215
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q5 November 2010",
+   "parts": [
+    {
+     "id": "q5i",
+     "label": "i",
+     "prompt": "Using the substitution $x = 2\\sin\\theta$, show that $I = \\displaystyle\\int_0^{\\frac16\\pi} 4\\sin^2\\theta\\,d\\theta$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "5i"
+     },
+     "criteria": "M1 $dx$. A1 simplifies the integrand. A1 limits.",
+     "solution": "$dx = 2\\cos\\theta\\,d\\theta$, $\\sqrt{4 - 4\\sin^2\\theta} = 2\\cos\\theta$; limits $0$ and $\\tfrac\\pi6$."
+    },
+    {
+     "id": "q5ii",
+     "label": "ii",
+     "prompt": "Hence find the exact value of $I$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "I =",
+       "hint": "exact, or 3 s.f."
+      }
+     ],
+     "key": {
+      "v": {
+       "value": "pi/3-sqrt(3)/2",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "5ii"
+     },
+     "solution": "$\\int_0^{\\pi/6} 2(1 - \\cos2\\theta)\\,d\\theta = [2\\theta - \\sin2\\theta]_0^{\\pi/6} = \\tfrac\\pi3 - \\tfrac{\\sqrt3}{2}$."
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "stem": "The integral $I$ is defined by $I = \\displaystyle\\int_0^2 4t^3\\ln(t^2 + 1)\\,dt$.",
+   "source": {
+    "question": "6",
+    "printed": 203,
+    "pdf": 215
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q7 June 2011",
+   "parts": [
+    {
+     "id": "q6i",
+     "label": "i",
+     "prompt": "Use the substitution $x = t^2 + 1$ to show that $I = \\displaystyle\\int_1^5 (2x - 2)\\ln x\\,dx$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "6i"
+     },
+     "criteria": "M1 $dx = 2t\\,dt$. A1 integrand. A1 limits.",
+     "solution": "$dx = 2t\\,dt$, $4t^3\\,dt = 2t^2 \\cdot 2t\\,dt = 2(x - 1)\\,dx$; limits 1 and 5."
+    },
+    {
+     "id": "q6ii",
+     "label": "ii",
+     "prompt": "Hence find the exact value of $I$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "I =",
+       "hint": "exact, or 3 s.f."
+      }
+     ],
+     "key": {
+      "v": {
+       "value": "15ln(5)-4",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "6ii"
+     },
+     "solution": "By parts: $[(x^2 - 2x)\\ln x]_1^5 - \\int_1^5 (x - 2)\\,dx = 15\\ln5 - 4$."
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "stem": "",
+   "source": {
+    "question": "7",
+    "printed": 203,
+    "pdf": 215
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q8 June 2010",
+   "parts": [
+    {
+     "id": "q7i",
+     "label": "i",
+     "prompt": "Express $\\dfrac{2}{(x + 1)(x + 3)}$ in partial fractions.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "A",
+       "kind": "number",
+       "label": "A =",
+       "hint": "as A/(x + 1) + B/(x + 3)"
+      },
+      {
+       "id": "B",
+       "kind": "number",
+       "label": "B ="
+      }
+     ],
+     "key": {
+      "A": {
+       "value": "1"
+      },
+      "B": {
+       "value": "-1"
+      }
+     },
+     "source": {
+      "item": "7i"
+     },
+     "solution": "$\\tfrac{1}{x + 1} - \\tfrac{1}{x + 3}$."
+    },
+    {
+     "id": "q7ii",
+     "label": "ii",
+     "prompt": "Using your answer to part i, show that $\\left(\\dfrac{2}{(x + 1)(x + 3)}\\right)^2 \\equiv \\dfrac{1}{(x + 1)^2} - \\dfrac{1}{x + 1} + \\dfrac{1}{x + 3} + \\dfrac{1}{(x + 3)^2}$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "7ii"
+     },
+     "criteria": "M1 squares. A1 uses part i for the cross term.",
+     "solution": "Square part i; the cross term $-\\tfrac{2}{(x + 1)(x + 3)} = -\\tfrac{1}{x + 1} + \\tfrac{1}{x + 3}$."
+    },
+    {
+     "id": "q7iii",
+     "label": "iii",
+     "prompt": "Hence show that $\\displaystyle\\int_0^1 \\frac{4}{(x + 1)^2(x + 3)^2}\\,dx = \\frac{7}{12} - \\ln\\frac32$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "7iii"
+     },
+     "criteria": "M1 A1 integrates all four terms. M1 limits. M1 log laws. A1 the result.",
+     "solution": "$\\left[-\\tfrac{1}{x + 1} - \\ln(x + 1) + \\ln(x + 3) - \\tfrac{1}{x + 3}\\right]_0^1 = \\tfrac{7}{12} - \\ln\\tfrac32$."
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "stem": "",
+   "source": {
+    "question": "8",
+    "printed": 203,
+    "pdf": 215
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q5 June 2015",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "Find $\\displaystyle\\int(4 + \\tan^2 2x)\\,dx$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "i",
+       "kind": "expression",
+       "label": "∫ … dx ="
+      }
+     ],
+     "key": {
+      "i": {
+       "value": "3x+tan(2x)/2",
+       "plusC": true
+      }
+     },
+     "source": {
+      "item": "8a"
+     },
+     "solution": "$\\int(3 + \\sec^2 2x)\\,dx = 3x + \\tfrac12\\tan2x + c$."
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "Find the exact value of $\\displaystyle\\int_{\\frac14\\pi}^{\\frac12\\pi}\\frac{\\sin\\left(x + \\frac16\\pi\\right)}{\\sin x}\\,dx$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "=",
+       "hint": "exact, or 3 s.f."
+      }
+     ],
+     "key": {
+      "v": {
+       "value": "sqrt(3)pi/8-ln(1/sqrt(2))/2",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "8b"
+     },
+     "solution": "$\\int\\left(\\tfrac{\\sqrt3}{2} + \\tfrac12\\cot x\\right)dx = \\tfrac{\\sqrt3\\pi}{8} - \\tfrac12\\ln\\tfrac{1}{\\sqrt2}$."
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "stem": "",
+   "source": {
+    "question": "9",
+    "printed": 204,
+    "pdf": 216
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q5 November 2016",
+   "parts": [
+    {
+     "id": "q9i",
+     "label": "i",
+     "prompt": "Prove the identity $\\tan2\\theta - \\tan\\theta \\equiv \\tan\\theta\\sec2\\theta$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "9i"
+     },
+     "criteria": "M1 $\\tan2\\theta$ formula. M1 combines. A1 numerator $t(1 + t^2)$. A1 recognises $\\sec2\\theta$.",
+     "solution": "$\\tfrac{2t}{1 - t^2} - t = \\tfrac{t(1 + t^2)}{1 - t^2}$ and $\\sec2\\theta = \\tfrac{1 + t^2}{1 - t^2}$."
+    },
+    {
+     "id": "q9ii",
+     "label": "ii",
+     "prompt": "Hence show that $\\displaystyle\\int_0^{\\frac16\\pi}\\tan\\theta\\sec2\\theta\\,d\\theta = \\frac12\\ln\\frac32$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "9ii"
+     },
+     "criteria": "M1 uses part i. A1 integrates. M1 limits. A1 the result.",
+     "solution": "$\\int(\\tan2\\theta - \\tan\\theta)\\,d\\theta = \\left[-\\tfrac12\\ln\\cos2\\theta + \\ln\\cos\\theta\\right]_0^{\\pi/6} = \\tfrac12\\ln\\tfrac32$."
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "stem": "The diagram shows part of the curve $y = (2x - x^2)e^{\\frac12x}$ and its maximum point $M$.",
+   "source": {
+    "question": "10",
+    "printed": 204,
+    "pdf": 216
+   },
+   "figure": {
+    "grid": false,
+    "ticks": false,
+    "xMin": -0.4,
+    "xMax": 2.6,
+    "yMin": -0.5,
+    "yMax": 2.1,
+    "alt": "The curve y = (2x − x²)e^(x/2) from O to (2, 0) with its maximum point M; the region under it is shaded",
+    "fills": [
+     {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        0.033,
+        0.067
+       ],
+       [
+        0.067,
+        0.133
+       ],
+       [
+        0.1,
+        0.2
+       ],
+       [
+        0.133,
+        0.266
+       ],
+       [
+        0.167,
+        0.332
+       ],
+       [
+        0.2,
+        0.398
+       ],
+       [
+        0.233,
+        0.463
+       ],
+       [
+        0.267,
+        0.528
+       ],
+       [
+        0.3,
+        0.593
+       ],
+       [
+        0.333,
+        0.656
+       ],
+       [
+        0.367,
+        0.719
+       ],
+       [
+        0.4,
+        0.782
+       ],
+       [
+        0.433,
+        0.843
+       ],
+       [
+        0.467,
+        0.904
+       ],
+       [
+        0.5,
+        0.963
+       ],
+       [
+        0.533,
+        1.021
+       ],
+       [
+        0.567,
+        1.078
+       ],
+       [
+        0.6,
+        1.134
+       ],
+       [
+        0.633,
+        1.188
+       ],
+       [
+        0.667,
+        1.241
+       ],
+       [
+        0.7,
+        1.291
+       ],
+       [
+        0.733,
+        1.34
+       ],
+       [
+        0.767,
+        1.387
+       ],
+       [
+        0.8,
+        1.432
+       ],
+       [
+        0.833,
+        1.475
+       ],
+       [
+        0.867,
+        1.515
+       ],
+       [
+        0.9,
+        1.553
+       ],
+       [
+        0.933,
+        1.588
+       ],
+       [
+        0.967,
+        1.62
+       ],
+       [
+        1,
+        1.649
+       ],
+       [
+        1.033,
+        1.675
+       ],
+       [
+        1.067,
+        1.697
+       ],
+       [
+        1.1,
+        1.716
+       ],
+       [
+        1.133,
+        1.731
+       ],
+       [
+        1.167,
+        1.742
+       ],
+       [
+        1.2,
+        1.749
+       ],
+       [
+        1.233,
+        1.752
+       ],
+       [
+        1.267,
+        1.75
+       ],
+       [
+        1.3,
+        1.743
+       ],
+       [
+        1.333,
+        1.731
+       ],
+       [
+        1.367,
+        1.714
+       ],
+       [
+        1.4,
+        1.692
+       ],
+       [
+        1.433,
+        1.663
+       ],
+       [
+        1.467,
+        1.629
+       ],
+       [
+        1.5,
+        1.588
+       ],
+       [
+        1.533,
+        1.54
+       ],
+       [
+        1.567,
+        1.486
+       ],
+       [
+        1.6,
+        1.424
+       ],
+       [
+        1.633,
+        1.355
+       ],
+       [
+        1.667,
+        1.278
+       ],
+       [
+        1.7,
+        1.193
+       ],
+       [
+        1.733,
+        1.1
+       ],
+       [
+        1.767,
+        0.997
+       ],
+       [
+        1.8,
+        0.885
+       ],
+       [
+        1.833,
+        0.764
+       ],
+       [
+        1.867,
+        0.633
+       ],
+       [
+        1.9,
+        0.491
+       ],
+       [
+        1.933,
+        0.339
+       ],
+       [
+        1.967,
+        0.175
+       ],
+       [
+        2,
+        0
+       ]
+      ]
+     }
+    ],
+    "curves": [
+     {
+      "points": [
+       [
+        -0.15,
+        -0.299
+       ],
+       [
+        -0.122,
+        -0.243
+       ],
+       [
+        -0.093,
+        -0.186
+       ],
+       [
+        -0.065,
+        -0.13
+       ],
+       [
+        -0.036,
+        -0.073
+       ],
+       [
+        -0.008,
+        -0.016
+       ],
+       [
+        0.02,
+        0.04
+       ],
+       [
+        0.049,
+        0.097
+       ],
+       [
+        0.077,
+        0.154
+       ],
+       [
+        0.105,
+        0.21
+       ],
+       [
+        0.134,
+        0.267
+       ],
+       [
+        0.162,
+        0.323
+       ],
+       [
+        0.191,
+        0.379
+       ],
+       [
+        0.219,
+        0.435
+       ],
+       [
+        0.247,
+        0.49
+       ],
+       [
+        0.276,
+        0.546
+       ],
+       [
+        0.304,
+        0.6
+       ],
+       [
+        0.332,
+        0.654
+       ],
+       [
+        0.361,
+        0.708
+       ],
+       [
+        0.389,
+        0.761
+       ],
+       [
+        0.418,
+        0.814
+       ],
+       [
+        0.446,
+        0.866
+       ],
+       [
+        0.474,
+        0.917
+       ],
+       [
+        0.503,
+        0.968
+       ],
+       [
+        0.531,
+        1.017
+       ],
+       [
+        0.559,
+        1.066
+       ],
+       [
+        0.588,
+        1.114
+       ],
+       [
+        0.616,
+        1.16
+       ],
+       [
+        0.645,
+        1.206
+       ],
+       [
+        0.673,
+        1.25
+       ],
+       [
+        0.701,
+        1.293
+       ],
+       [
+        0.73,
+        1.335
+       ],
+       [
+        0.758,
+        1.375
+       ],
+       [
+        0.786,
+        1.414
+       ],
+       [
+        0.815,
+        1.451
+       ],
+       [
+        0.843,
+        1.487
+       ],
+       [
+        0.872,
+        1.521
+       ],
+       [
+        0.9,
+        1.552
+       ],
+       [
+        0.928,
+        1.582
+       ],
+       [
+        0.957,
+        1.61
+       ],
+       [
+        0.985,
+        1.636
+       ],
+       [
+        1.013,
+        1.659
+       ],
+       [
+        1.042,
+        1.681
+       ],
+       [
+        1.07,
+        1.699
+       ],
+       [
+        1.099,
+        1.715
+       ],
+       [
+        1.127,
+        1.728
+       ],
+       [
+        1.155,
+        1.739
+       ],
+       [
+        1.184,
+        1.746
+       ],
+       [
+        1.212,
+        1.751
+       ],
+       [
+        1.24,
+        1.752
+       ],
+       [
+        1.269,
+        1.75
+       ],
+       [
+        1.297,
+        1.744
+       ],
+       [
+        1.326,
+        1.735
+       ],
+       [
+        1.354,
+        1.721
+       ],
+       [
+        1.382,
+        1.704
+       ],
+       [
+        1.411,
+        1.683
+       ],
+       [
+        1.439,
+        1.658
+       ],
+       [
+        1.467,
+        1.628
+       ],
+       [
+        1.496,
+        1.593
+       ],
+       [
+        1.524,
+        1.554
+       ],
+       [
+        1.553,
+        1.51
+       ],
+       [
+        1.581,
+        1.461
+       ],
+       [
+        1.609,
+        1.406
+       ],
+       [
+        1.638,
+        1.346
+       ],
+       [
+        1.666,
+        1.28
+       ],
+       [
+        1.694,
+        1.208
+       ],
+       [
+        1.723,
+        1.13
+       ],
+       [
+        1.751,
+        1.046
+       ],
+       [
+        1.78,
+        0.955
+       ],
+       [
+        1.808,
+        0.858
+       ],
+       [
+        1.836,
+        0.753
+       ],
+       [
+        1.865,
+        0.641
+       ],
+       [
+        1.893,
+        0.522
+       ],
+       [
+        1.921,
+        0.395
+       ],
+       [
+        1.95,
+        0.26
+       ],
+       [
+        1.978,
+        0.116
+       ],
+       [
+        2.007,
+        -0.036
+       ],
+       [
+        2.035,
+        -0.196
+       ],
+       [
+        2.063,
+        -0.366
+       ],
+       [
+        2.092,
+        -0.545
+       ],
+       [
+        2.12,
+        -0.734
+       ]
+      ],
+      "accent": true
+     }
+    ],
+    "points": [
+     {
+      "x": 1.236,
+      "y": 1.752,
+      "label": "M"
+     }
+    ],
+    "labels": [
+     {
+      "x": 1.97,
+      "y": -0.2,
+      "text": "2"
+     }
+    ]
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q7 November 2016",
+   "parts": [
+    {
+     "id": "q10i",
+     "label": "i",
+     "prompt": "Find the exact $x$-coordinate of $M$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x =",
+       "hint": "exact, or 3 s.f."
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "sqrt(5)-1",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "10i"
+     },
+     "solution": "$\\tfrac{dy}{dx} = e^{x/2}\\left(2 - x - \\tfrac12x^2\\right) = 0$: $x^2 + 2x - 4 = 0$, $x = \\sqrt5 - 1$."
+    },
+    {
+     "id": "q10ii",
+     "label": "ii",
+     "prompt": "Find the exact value of the area of the shaded region bounded by the curve and the positive $x$-axis.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "area =",
+       "hint": "exact, or 3 s.f."
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "24-8exp(1)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "10ii"
+     },
+     "solution": "By parts twice: $\\int_0^2 (2x - x^2)e^{x/2}dx = 24 - 8e$."
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "stem": "",
+   "source": {
+    "question": "11",
+    "printed": 204,
+    "pdf": 216
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q9 June 2012",
+   "parts": [
+    {
+     "id": "q11",
+     "label": "",
+     "prompt": "By first expressing $\\dfrac{4x^2 + 5x + 3}{2x^2 + 5x + 2}$ in partial fractions, show that $\\displaystyle\\int_0^4 \\frac{4x^2 + 5x + 3}{2x^2 + 5x + 2}\\,dx = 8 - \\ln9$.",
+     "marks": 10,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "11"
+     },
+     "criteria": "B1 divides: $2 + \\tfrac{\\dots}{\\dots}$. M1 A1 A1 partial fractions. M1 A1 A1 integrates. M1 limits. M1 log laws. A1 $8 - \\ln9$.",
+     "solution": "$2 - \\tfrac{5x + 1}{(2x + 1)(x + 2)} = 2 + \\tfrac{1}{2x + 1} - \\tfrac{3}{x + 2}$; $\\left[2x + \\tfrac12\\ln(2x + 1) - 3\\ln(x + 2)\\right]_0^4 = 8 + \\tfrac12\\ln9 - 3\\ln3 = 8 - \\ln9$."
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "stem": "The diagram shows the curve $y = x^3\\ln x$ and its minimum point $M$.",
+   "source": {
+    "question": "12",
+    "printed": 204,
+    "pdf": 216
+   },
+   "figure": {
+    "grid": false,
+    "ticks": false,
+    "xMin": -0.15,
+    "xMax": 2.4,
+    "yMin": -0.8,
+    "yMax": 7,
+    "alt": "The curve y = x³ ln x with its minimum point M below the x-axis; the region between the curve, the x-axis and x = 2 is shaded",
+    "fills": [
+     {
+      "points": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1.025,
+        0.027
+       ],
+       [
+        1.05,
+        0.056
+       ],
+       [
+        1.075,
+        0.09
+       ],
+       [
+        1.1,
+        0.127
+       ],
+       [
+        1.125,
+        0.168
+       ],
+       [
+        1.15,
+        0.213
+       ],
+       [
+        1.175,
+        0.262
+       ],
+       [
+        1.2,
+        0.315
+       ],
+       [
+        1.225,
+        0.373
+       ],
+       [
+        1.25,
+        0.436
+       ],
+       [
+        1.275,
+        0.504
+       ],
+       [
+        1.3,
+        0.576
+       ],
+       [
+        1.325,
+        0.655
+       ],
+       [
+        1.35,
+        0.738
+       ],
+       [
+        1.375,
+        0.828
+       ],
+       [
+        1.4,
+        0.923
+       ],
+       [
+        1.425,
+        1.025
+       ],
+       [
+        1.45,
+        1.133
+       ],
+       [
+        1.475,
+        1.247
+       ],
+       [
+        1.5,
+        1.368
+       ],
+       [
+        1.525,
+        1.497
+       ],
+       [
+        1.55,
+        1.632
+       ],
+       [
+        1.575,
+        1.775
+       ],
+       [
+        1.6,
+        1.925
+       ],
+       [
+        1.625,
+        2.083
+       ],
+       [
+        1.65,
+        2.25
+       ],
+       [
+        1.675,
+        2.424
+       ],
+       [
+        1.7,
+        2.607
+       ],
+       [
+        1.725,
+        2.799
+       ],
+       [
+        1.75,
+        2.999
+       ],
+       [
+        1.775,
+        3.209
+       ],
+       [
+        1.8,
+        3.428
+       ],
+       [
+        1.825,
+        3.657
+       ],
+       [
+        1.85,
+        3.895
+       ],
+       [
+        1.875,
+        4.144
+       ],
+       [
+        1.9,
+        4.402
+       ],
+       [
+        1.925,
+        4.672
+       ],
+       [
+        1.95,
+        4.952
+       ],
+       [
+        1.975,
+        5.243
+       ],
+       [
+        2,
+        5.545
+       ],
+       [
+        2,
+        0
+       ]
+      ]
+     }
+    ],
+    "curves": [
+     {
+      "points": [
+       [
+        0.001,
+        0
+       ],
+       [
+        0.028,
+        0
+       ],
+       [
+        0.055,
+        0
+       ],
+       [
+        0.082,
+        -0.001
+       ],
+       [
+        0.108,
+        -0.003
+       ],
+       [
+        0.135,
+        -0.005
+       ],
+       [
+        0.162,
+        -0.008
+       ],
+       [
+        0.189,
+        -0.011
+       ],
+       [
+        0.216,
+        -0.015
+       ],
+       [
+        0.243,
+        -0.02
+       ],
+       [
+        0.27,
+        -0.026
+       ],
+       [
+        0.296,
+        -0.032
+       ],
+       [
+        0.323,
+        -0.038
+       ],
+       [
+        0.35,
+        -0.045
+       ],
+       [
+        0.377,
+        -0.052
+       ],
+       [
+        0.404,
+        -0.06
+       ],
+       [
+        0.431,
+        -0.067
+       ],
+       [
+        0.458,
+        -0.075
+       ],
+       [
+        0.485,
+        -0.082
+       ],
+       [
+        0.511,
+        -0.09
+       ],
+       [
+        0.538,
+        -0.097
+       ],
+       [
+        0.565,
+        -0.103
+       ],
+       [
+        0.592,
+        -0.109
+       ],
+       [
+        0.619,
+        -0.114
+       ],
+       [
+        0.646,
+        -0.118
+       ],
+       [
+        0.673,
+        -0.121
+       ],
+       [
+        0.699,
+        -0.122
+       ],
+       [
+        0.726,
+        -0.123
+       ],
+       [
+        0.753,
+        -0.121
+       ],
+       [
+        0.78,
+        -0.118
+       ],
+       [
+        0.807,
+        -0.113
+       ],
+       [
+        0.834,
+        -0.105
+       ],
+       [
+        0.861,
+        -0.096
+       ],
+       [
+        0.887,
+        -0.083
+       ],
+       [
+        0.914,
+        -0.068
+       ],
+       [
+        0.941,
+        -0.051
+       ],
+       [
+        0.968,
+        -0.029
+       ],
+       [
+        0.995,
+        -0.005
+       ],
+       [
+        1.022,
+        0.023
+       ],
+       [
+        1.049,
+        0.055
+       ],
+       [
+        1.076,
+        0.091
+       ],
+       [
+        1.102,
+        0.131
+       ],
+       [
+        1.129,
+        0.175
+       ],
+       [
+        1.156,
+        0.224
+       ],
+       [
+        1.183,
+        0.278
+       ],
+       [
+        1.21,
+        0.337
+       ],
+       [
+        1.237,
+        0.402
+       ],
+       [
+        1.264,
+        0.472
+       ],
+       [
+        1.29,
+        0.548
+       ],
+       [
+        1.317,
+        0.63
+       ],
+       [
+        1.344,
+        0.718
+       ],
+       [
+        1.371,
+        0.813
+       ],
+       [
+        1.398,
+        0.915
+       ],
+       [
+        1.425,
+        1.024
+       ],
+       [
+        1.452,
+        1.14
+       ],
+       [
+        1.478,
+        1.263
+       ],
+       [
+        1.505,
+        1.395
+       ],
+       [
+        1.532,
+        1.535
+       ],
+       [
+        1.559,
+        1.683
+       ],
+       [
+        1.586,
+        1.839
+       ],
+       [
+        1.613,
+        2.005
+       ],
+       [
+        1.64,
+        2.179
+       ],
+       [
+        1.666,
+        2.364
+       ],
+       [
+        1.693,
+        2.557
+       ],
+       [
+        1.72,
+        2.761
+       ],
+       [
+        1.747,
+        2.975
+       ],
+       [
+        1.774,
+        3.2
+       ],
+       [
+        1.801,
+        3.435
+       ],
+       [
+        1.828,
+        3.681
+       ],
+       [
+        1.855,
+        3.939
+       ],
+       [
+        1.881,
+        4.209
+       ],
+       [
+        1.908,
+        4.49
+       ],
+       [
+        1.935,
+        4.784
+       ],
+       [
+        1.962,
+        5.09
+       ],
+       [
+        1.989,
+        5.409
+       ],
+       [
+        2.016,
+        5.741
+       ],
+       [
+        2.043,
+        6.086
+       ],
+       [
+        2.069,
+        6.445
+       ],
+       [
+        2.096,
+        6.818
+       ],
+       [
+        2.123,
+        7.206
+       ],
+       [
+        2.15,
+        7.608
+       ]
+      ],
+      "accent": true
+     }
+    ],
+    "segments": [
+     [
+      2,
+      0,
+      2,
+      5.545
+     ]
+    ],
+    "points": [
+     {
+      "x": 0.717,
+      "y": -0.123,
+      "label": "M",
+      "dy": 16
+     }
+    ],
+    "labels": [
+     {
+      "x": 1.97,
+      "y": -0.55,
+      "text": "2"
+     }
+    ]
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q9 November 2010",
+   "parts": [
+    {
+     "id": "q12i",
+     "label": "i",
+     "prompt": "Find the exact coordinates of $M$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x =",
+       "hint": "exact, or 3 s.f."
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y =",
+       "hint": "exact, or 3 s.f."
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "exp(-1/3)",
+       "sf": 3
+      },
+      "y": {
+       "value": "-1/(3exp(1))",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "12i"
+     },
+     "solution": "$3x^2\\ln x + x^2 = 0$: $\\ln x = -\\tfrac13$, $M\\left(e^{-1/3}, -\\tfrac{1}{3e}\\right)$."
+    },
+    {
+     "id": "q12ii",
+     "label": "ii",
+     "prompt": "Find the exact area of the shaded region bounded by the curve, the $x$-axis and the line $x = 2$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "area =",
+       "hint": "exact, or 3 s.f."
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "4ln(2)-15/16",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "12ii"
+     },
+     "solution": "$\\left[\\tfrac{x^4}{4}\\ln x - \\tfrac{x^4}{16}\\right]_1^2 = 4\\ln2 - \\tfrac{15}{16}$."
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "stem": "The diagram shows the curve $y = \\dfrac{x^2}{1 + x^3}$ for $x \\ge 0$, and its maximum point $M$. The shaded region $R$ is enclosed by the curve, the $x$-axis and the lines $x = 1$ and $x = p$.",
+   "source": {
+    "question": "13",
+    "printed": 204,
+    "pdf": 216
+   },
+   "figure": {
+    "grid": false,
+    "ticks": false,
+    "xMin": -0.2,
+    "xMax": 4.4,
+    "yMin": -0.1,
+    "yMax": 0.8,
+    "alt": "The curve y = x²/(1 + x³) for x ≥ 0 with its maximum point M; the region R under the curve from x = 1 to x = p is shaded",
+    "fills": [
+     {
+      "points": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        0.5
+       ],
+       [
+        1.06,
+        0.513
+       ],
+       [
+        1.12,
+        0.522
+       ],
+       [
+        1.18,
+        0.527
+       ],
+       [
+        1.24,
+        0.529
+       ],
+       [
+        1.3,
+        0.529
+       ],
+       [
+        1.359,
+        0.526
+       ],
+       [
+        1.419,
+        0.522
+       ],
+       [
+        1.479,
+        0.516
+       ],
+       [
+        1.539,
+        0.51
+       ],
+       [
+        1.599,
+        0.502
+       ],
+       [
+        1.659,
+        0.494
+       ],
+       [
+        1.719,
+        0.486
+       ],
+       [
+        1.779,
+        0.477
+       ],
+       [
+        1.839,
+        0.469
+       ],
+       [
+        1.899,
+        0.46
+       ],
+       [
+        1.958,
+        0.451
+       ],
+       [
+        2.018,
+        0.442
+       ],
+       [
+        2.078,
+        0.433
+       ],
+       [
+        2.138,
+        0.424
+       ],
+       [
+        2.198,
+        0.416
+       ],
+       [
+        2.258,
+        0.407
+       ],
+       [
+        2.318,
+        0.399
+       ],
+       [
+        2.378,
+        0.391
+       ],
+       [
+        2.438,
+        0.384
+       ],
+       [
+        2.498,
+        0.376
+       ],
+       [
+        2.558,
+        0.369
+       ],
+       [
+        2.617,
+        0.362
+       ],
+       [
+        2.677,
+        0.355
+       ],
+       [
+        2.737,
+        0.348
+       ],
+       [
+        2.797,
+        0.342
+       ],
+       [
+        2.857,
+        0.336
+       ],
+       [
+        2.917,
+        0.33
+       ],
+       [
+        2.977,
+        0.324
+       ],
+       [
+        3.037,
+        0.318
+       ],
+       [
+        3.097,
+        0.312
+       ],
+       [
+        3.157,
+        0.307
+       ],
+       [
+        3.216,
+        0.302
+       ],
+       [
+        3.276,
+        0.297
+       ],
+       [
+        3.336,
+        0.292
+       ],
+       [
+        3.396,
+        0.287
+       ],
+       [
+        3.396,
+        0
+       ]
+      ]
+     }
+    ],
+    "curves": [
+     {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        0.042,
+        0.002
+       ],
+       [
+        0.084,
+        0.007
+       ],
+       [
+        0.126,
+        0.016
+       ],
+       [
+        0.168,
+        0.028
+       ],
+       [
+        0.21,
+        0.044
+       ],
+       [
+        0.252,
+        0.063
+       ],
+       [
+        0.294,
+        0.084
+       ],
+       [
+        0.336,
+        0.109
+       ],
+       [
+        0.378,
+        0.136
+       ],
+       [
+        0.42,
+        0.164
+       ],
+       [
+        0.462,
+        0.194
+       ],
+       [
+        0.504,
+        0.225
+       ],
+       [
+        0.546,
+        0.256
+       ],
+       [
+        0.588,
+        0.287
+       ],
+       [
+        0.63,
+        0.318
+       ],
+       [
+        0.672,
+        0.346
+       ],
+       [
+        0.714,
+        0.374
+       ],
+       [
+        0.756,
+        0.399
+       ],
+       [
+        0.798,
+        0.422
+       ],
+       [
+        0.84,
+        0.443
+       ],
+       [
+        0.882,
+        0.461
+       ],
+       [
+        0.924,
+        0.477
+       ],
+       [
+        0.966,
+        0.491
+       ],
+       [
+        1.008,
+        0.502
+       ],
+       [
+        1.05,
+        0.511
+       ],
+       [
+        1.092,
+        0.518
+       ],
+       [
+        1.134,
+        0.523
+       ],
+       [
+        1.176,
+        0.527
+       ],
+       [
+        1.218,
+        0.529
+       ],
+       [
+        1.26,
+        0.529
+       ],
+       [
+        1.302,
+        0.529
+       ],
+       [
+        1.344,
+        0.527
+       ],
+       [
+        1.386,
+        0.525
+       ],
+       [
+        1.428,
+        0.521
+       ],
+       [
+        1.47,
+        0.517
+       ],
+       [
+        1.512,
+        0.513
+       ],
+       [
+        1.554,
+        0.508
+       ],
+       [
+        1.596,
+        0.503
+       ],
+       [
+        1.638,
+        0.497
+       ],
+       [
+        1.68,
+        0.492
+       ],
+       [
+        1.722,
+        0.486
+       ],
+       [
+        1.764,
+        0.48
+       ],
+       [
+        1.806,
+        0.473
+       ],
+       [
+        1.848,
+        0.467
+       ],
+       [
+        1.89,
+        0.461
+       ],
+       [
+        1.932,
+        0.455
+       ],
+       [
+        1.974,
+        0.448
+       ],
+       [
+        2.016,
+        0.442
+       ],
+       [
+        2.058,
+        0.436
+       ],
+       [
+        2.1,
+        0.43
+       ],
+       [
+        2.142,
+        0.424
+       ],
+       [
+        2.184,
+        0.418
+       ],
+       [
+        2.226,
+        0.412
+       ],
+       [
+        2.268,
+        0.406
+       ],
+       [
+        2.31,
+        0.4
+       ],
+       [
+        2.352,
+        0.395
+       ],
+       [
+        2.394,
+        0.389
+       ],
+       [
+        2.436,
+        0.384
+       ],
+       [
+        2.478,
+        0.379
+       ],
+       [
+        2.52,
+        0.373
+       ],
+       [
+        2.562,
+        0.368
+       ],
+       [
+        2.604,
+        0.363
+       ],
+       [
+        2.646,
+        0.359
+       ],
+       [
+        2.688,
+        0.354
+       ],
+       [
+        2.73,
+        0.349
+       ],
+       [
+        2.772,
+        0.345
+       ],
+       [
+        2.814,
+        0.34
+       ],
+       [
+        2.856,
+        0.336
+       ],
+       [
+        2.898,
+        0.331
+       ],
+       [
+        2.94,
+        0.327
+       ],
+       [
+        2.982,
+        0.323
+       ],
+       [
+        3.024,
+        0.319
+       ],
+       [
+        3.066,
+        0.315
+       ],
+       [
+        3.108,
+        0.311
+       ],
+       [
+        3.15,
+        0.308
+       ],
+       [
+        3.192,
+        0.304
+       ],
+       [
+        3.234,
+        0.3
+       ],
+       [
+        3.276,
+        0.297
+       ],
+       [
+        3.318,
+        0.293
+       ],
+       [
+        3.36,
+        0.29
+       ],
+       [
+        3.402,
+        0.287
+       ],
+       [
+        3.444,
+        0.283
+       ],
+       [
+        3.486,
+        0.28
+       ],
+       [
+        3.528,
+        0.277
+       ],
+       [
+        3.57,
+        0.274
+       ],
+       [
+        3.612,
+        0.271
+       ],
+       [
+        3.654,
+        0.268
+       ],
+       [
+        3.696,
+        0.265
+       ],
+       [
+        3.738,
+        0.262
+       ],
+       [
+        3.78,
+        0.26
+       ],
+       [
+        3.822,
+        0.257
+       ],
+       [
+        3.864,
+        0.254
+       ],
+       [
+        3.906,
+        0.252
+       ],
+       [
+        3.948,
+        0.249
+       ],
+       [
+        3.99,
+        0.247
+       ],
+       [
+        4.032,
+        0.244
+       ],
+       [
+        4.074,
+        0.242
+       ],
+       [
+        4.116,
+        0.24
+       ],
+       [
+        4.158,
+        0.237
+       ],
+       [
+        4.2,
+        0.235
+       ]
+      ],
+      "accent": true
+     }
+    ],
+    "segments": [
+     [
+      1,
+      0,
+      1,
+      0.5
+     ],
+     [
+      3.396,
+      0,
+      3.396,
+      0.287
+     ]
+    ],
+    "points": [
+     {
+      "x": 1.26,
+      "y": 0.529,
+      "label": "M"
+     }
+    ],
+    "labels": [
+     {
+      "x": 2.1,
+      "y": 0.15,
+      "text": "R"
+     },
+     {
+      "x": 0.97,
+      "y": -0.07,
+      "text": "1"
+     },
+     {
+      "x": 3.36,
+      "y": -0.07,
+      "text": "p"
+     }
+    ]
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q10 November 2015",
+   "parts": [
+    {
+     "id": "q13i",
+     "label": "i",
+     "prompt": "Find the exact value of the $x$-coordinate of $M$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x =",
+       "hint": "exact, or 3 s.f."
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "2^(1/3)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "13i"
+     },
+     "solution": "$\\tfrac{2x(1 + x^3) - 3x^4}{(1 + x^3)^2} = 0$: $x^3 = 2$, $x = \\sqrt[3]2$."
+    },
+    {
+     "id": "q13ii",
+     "label": "ii",
+     "prompt": "Calculate the value of $p$ for which the area of $R$ is equal to 1. Give your answer correct to 3 significant figures.",
+     "marks": 6,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "p ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "3.3961627367955787",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "13ii"
+     },
+     "solution": "$\\left[\\tfrac13\\ln(1 + x^3)\\right]_1^p = 1$: $1 + p^3 = 2e^3$, $p = 3.40$."
+    }
+   ]
+  }
+ ]
+}

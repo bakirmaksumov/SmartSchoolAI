@@ -67,10 +67,20 @@
           Set a new password for <strong id="resetStudentName"></strong>.
           The old password stops working straight away, so give them the new one.
         </p>
-        <label class="form-label">New password <span class="text-danger">*</span></label>
-        <input type="text" class="form-control" name="newPassword" id="resetPasswordInput"
-               minlength="8" required />
-        <div class="form-text">At least 8 characters. It is shown as plain text so you can pass it on.</div>
+        <label class="form-label" for="resetPasswordInput">New password <span class="text-danger">*</span></label>
+        <div class="input-group input-group-merge">
+          <input type="password" class="form-control" name="newPassword" id="resetPasswordInput"
+                 minlength="8" required autocomplete="new-password" />
+          <button type="button" class="input-group-text cursor-pointer" id="resetPasswordToggle"
+                  aria-label="Show password" aria-pressed="false"
+                  onclick="(function (b) { var i = document.getElementById('resetPasswordInput'), show = i.type === 'password';
+                    i.type = show ? 'text' : 'password'; b.setAttribute('aria-pressed', String(show));
+                    b.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+                    b.firstElementChild.className = 'bx ' + (show ? 'bx-show' : 'bx-hide'); })(this)">
+            <i class="bx bx-hide"></i>
+          </button>
+        </div>
+        <div class="form-text">At least 8 characters. Use the eye to check what you typed before you pass it on.</div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
@@ -94,6 +104,10 @@
     document.getElementById('resetStudentId').value          = studentId;
     document.getElementById('resetStudentName').textContent  = name;
     document.getElementById('resetPasswordInput').value      = '';
+    document.getElementById('resetPasswordInput').type       = 'password';     // hidden again each time it opens
+    document.getElementById('resetPasswordToggle').setAttribute('aria-pressed', 'false');
+    document.getElementById('resetPasswordToggle').setAttribute('aria-label', 'Show password');
+    document.getElementById('resetPasswordToggle').firstElementChild.className = 'bx bx-hide';
     new bootstrap.Modal(document.getElementById('resetPasswordModal')).show();
   }
 </script>

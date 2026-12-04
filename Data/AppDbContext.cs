@@ -42,10 +42,24 @@ public class AppDbContext : DbContext
     public DbSet<CambridgeImport>     CambridgeImports     { get; set; }
     public DbSet<CambridgeImportPart> CambridgeImportParts { get; set; }
     public DbSet<AMathProgress>       AMathProgress        { get; set; }
+    public DbSet<AMathExitAttempt>    AMathExitAttempts    { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+
+        // A* Math exit tests: attempts read per student and chapter, and the review queue; one draft per student and chapter.
+        modelBuilder.Entity<AMathExitAttempt>(e =>
+        {
+            e.HasIndex(x => new { x.StudentId, x.ChapterKey, x.Status });
+            e.HasIndex(x => new { x.StudentId, x.ChapterKey }).IsUnique().HasFilter("Status = 0").HasDatabaseName("IX_AMathExitAttempts_OneDraft");
+            e.HasIndex(x => x.NeedsReview);
+            e.Property(x => x.ChapterKey).HasMaxLength(64);
+            e.Property(x => x.Score).HasPrecision(8, 2);
+            e.Property(x => x.MaxScore).HasPrecision(8, 2);
+            e.HasOne(x => x.Student).WithMany().HasForeignKey(x => x.StudentId).OnDelete(DeleteBehavior.Cascade);
+            e.HasQueryFilter(x => x.Student.DeletedAt == null);
+        });
 
         // A* Math: one progress row per student and chapter; removing the student removes it.
         modelBuilder.Entity<AMathProgress>(e =>

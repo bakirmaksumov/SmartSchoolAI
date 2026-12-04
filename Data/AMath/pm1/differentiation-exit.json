@@ -1,0 +1,1603 @@
+{
+ "chapter": "pm1-differentiation",
+ "version": 2,
+ "title": "Exit test · Differentiation",
+ "intro": "The End-of-chapter review exercise of the coursebook. Typed answers are marked when you hand in; “show that” answers are marked by your teacher. Exact answers or 3 significant figures; give a line as y = … .",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 7,
+  "exercise": "End-of-chapter review exercise 7",
+  "printed": [
+   209,
+   210
+  ],
+  "pdf": [
+   221,
+   222
+  ],
+  "answers": {
+   "printed": [
+    310,
+    311
+   ],
+   "pdf": [
+    322,
+    323
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Version 2: the review exercise as printed in the coursebook (used with the school's permission), keys from the book's Answers, each recomputed. Diagrams 13 and 15 redrawn from the equations, not to scale as in the book.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "stem": "",
+   "source": {
+    "question": "1",
+    "printed": 209,
+    "pdf": 221
+   },
+   "parts": [
+    {
+     "id": "q1",
+     "label": "",
+     "prompt": "Differentiate $\\dfrac{3x^5 - 7}{4x}$ with respect to $x$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "d",
+       "kind": "expression",
+       "label": "dy/dx ="
+      }
+     ],
+     "key": {
+      "d": {
+       "value": "3x^3+7/(4x^2)"
+      }
+     },
+     "source": {
+      "item": "1"
+     },
+     "solution": "$\\tfrac34x^4 - \\tfrac74x^{-1}$ differentiates to $3x^3 + \\tfrac{7}{4x^2}$."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "stem": "",
+   "source": {
+    "question": "2",
+    "printed": 209,
+    "pdf": 221
+   },
+   "parts": [
+    {
+     "id": "q2",
+     "label": "",
+     "prompt": "Find the gradient of the curve $y = \\dfrac{8}{4x - 5}$ at the point where $x = 2$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "g",
+       "kind": "number",
+       "label": "gradient ="
+      }
+     ],
+     "key": {
+      "g": {
+       "value": "-32/9"
+      }
+     },
+     "source": {
+      "item": "2"
+     },
+     "solution": "$\\tfrac{dy}{dx} = -\\tfrac{32}{(4x - 5)^2} = -\\tfrac{32}{9} = -3\\tfrac59$."
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "stem": "",
+   "source": {
+    "question": "3",
+    "printed": 209,
+    "pdf": 221
+   },
+   "parts": [
+    {
+     "id": "q3",
+     "label": "",
+     "prompt": "A curve has equation $y = 3x^3 - 3x^2 + x - 7$. Show that the gradient of the curve is never negative.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "3"
+     },
+     "criteria": "M1 $\\tfrac{dy}{dx} = 9x^2 - 6x + 1$. M1 $= (3x - 1)^2$ (or discriminant $= 0$). A1 a square is never negative.",
+     "solution": "$\\tfrac{dy}{dx} = 9x^2 - 6x + 1 = (3x - 1)^2 \\ge 0$."
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "stem": "",
+   "source": {
+    "question": "4",
+    "printed": 209,
+    "pdf": 221
+   },
+   "parts": [
+    {
+     "id": "q4",
+     "label": "",
+     "prompt": "The equation of a curve is $y = (3 - 5x)^3 - 2x$. Find $\\dfrac{dy}{dx}$ and $\\dfrac{d^2y}{dx^2}$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "d1",
+       "kind": "expression",
+       "label": "dy/dx ="
+      },
+      {
+       "id": "d2",
+       "kind": "expression",
+       "label": "d²y/dx² ="
+      }
+     ],
+     "key": {
+      "d1": {
+       "value": "-15(3-5x)^2-2"
+      },
+      "d2": {
+       "value": "150(3-5x)"
+      }
+     },
+     "source": {
+      "item": "4"
+     },
+     "solution": "$\\tfrac{dy}{dx} = -15(3 - 5x)^2 - 2$, $\\tfrac{d^2y}{dx^2} = 150(3 - 5x)$."
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "stem": "",
+   "source": {
+    "question": "5",
+    "printed": 209,
+    "pdf": 221
+   },
+   "parts": [
+    {
+     "id": "q5",
+     "label": "",
+     "prompt": "Find the gradient of the curve $y = \\dfrac{15}{x^2 - 2x}$ at the point where $x = 5$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "g",
+       "kind": "number",
+       "label": "gradient ="
+      }
+     ],
+     "key": {
+      "g": {
+       "value": "-8/15"
+      }
+     },
+     "source": {
+      "item": "5"
+     },
+     "solution": "$-\\tfrac{15(2x - 2)}{(x^2 - 2x)^2} = -\\tfrac{120}{225} = -\\tfrac{8}{15}$."
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "stem": "The normal to the curve $y = 5\\sqrt x$ at the point $P(4, 10)$ meets the $x$-axis at the point $Q$.",
+   "source": {
+    "question": "6",
+    "printed": 209,
+    "pdf": 221
+   },
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "Find the equation of the normal $PQ$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "eq",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "eq": {
+       "value": "-4x/5+66/5"
+      }
+     },
+     "source": {
+      "item": "6a"
+     },
+     "solution": "Gradient $\\tfrac{5}{2\\sqrt x} = \\tfrac54$; normal $y - 10 = -\\tfrac45(x - 4)$, i.e. $4x + 5y = 66$."
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "Find the coordinates of $Q$.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "16.5"
+      },
+      "y": {
+       "value": "0"
+      }
+     },
+     "source": {
+      "item": "6b"
+     },
+     "solution": "$Q(16.5, 0)$."
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "stem": "The equation of a curve is $y = 5x + \\dfrac{12}{x^2}$.",
+   "source": {
+    "question": "7",
+    "printed": 209,
+    "pdf": 221
+   },
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "Find $\\dfrac{dy}{dx}$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "d",
+       "kind": "expression",
+       "label": "dy/dx ="
+      }
+     ],
+     "key": {
+      "d": {
+       "value": "5-24/x^3"
+      }
+     },
+     "source": {
+      "item": "7a"
+     },
+     "solution": "$5 - \\tfrac{24}{x^3}$."
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "Show that the normal to the curve at the point $(2, 13)$ meets the $x$-axis at the point $(28, 0)$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "7b"
+     },
+     "criteria": "M1 gradient at $x = 2$ is $5 - 3 = 2$, normal gradient $-\\tfrac12$. M1 $y - 13 = -\\tfrac12(x - 2)$. A1 $y = 0$ gives $x = 28$.",
+     "solution": "Normal $y - 13 = -\\tfrac12(x - 2)$; $y = 0 \\Rightarrow x = 28$."
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "stem": "The normal to the curve $y = \\dfrac{12}{\\sqrt x}$ at the point $(9, 4)$ meets the $x$-axis at $P$ and the $y$-axis at $Q$.",
+   "source": {
+    "question": "8",
+    "printed": 209,
+    "pdf": 221
+   },
+   "parts": [
+    {
+     "id": "q8",
+     "label": "",
+     "prompt": "Find the length of $PQ$, correct to 3 significant figures.",
+     "marks": 6,
+     "inputs": [
+      {
+       "id": "d",
+       "kind": "number",
+       "label": "PQ ="
+      }
+     ],
+     "key": {
+      "d": {
+       "value": "sqrt((73/9)^2+36.5^2)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "8"
+     },
+     "solution": "Gradient $-6x^{-3/2} = -\\tfrac29$; normal gradient $\\tfrac92$: $P\\left(\\tfrac{73}{9}, 0\\right)$, $Q(0, -36.5)$; $PQ \\approx 37.4$."
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "stem": "The curve $y = x(x - 3)(x - 5)$ crosses the $x$-axis at the points $O(0, 0)$, $A(3, 0)$ and $B(5, 0)$. The tangents to the curve at the points $A$ and $B$ meet at the point $C$.",
+   "source": {
+    "question": "9",
+    "printed": 209,
+    "pdf": 221
+   },
+   "parts": [
+    {
+     "id": "q9",
+     "label": "",
+     "prompt": "Find the coordinates of the point $C$.",
+     "marks": 6,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "4.25"
+      },
+      "y": {
+       "value": "-7.5"
+      }
+     },
+     "source": {
+      "item": "9"
+     },
+     "solution": "$\\tfrac{dy}{dx} = 3x^2 - 16x + 15$: $-6$ at $A$, $10$ at $B$; $-6(x - 3) = 10(x - 5)$: $C(4.25, -7.5)$."
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "stem": "A curve passes through the point $A(4, 2)$ and has equation $y = \\dfrac{2}{(x - 3)^2}$.",
+   "source": {
+    "question": "10",
+    "printed": 209,
+    "pdf": 221
+   },
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "Find the equation of the tangent to the curve at the point $A$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "eq",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "eq": {
+       "value": "-4x+18"
+      }
+     },
+     "source": {
+      "item": "10a"
+     },
+     "solution": "$\\tfrac{dy}{dx} = -\\tfrac{4}{(x - 3)^3} = -4$: $y = -4x + 18$."
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "Find the equation of the normal to the curve at the point $A$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "eq",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "eq": {
+       "value": "x/4+1"
+      }
+     },
+     "source": {
+      "item": "10b"
+     },
+     "solution": "$y - 2 = \\tfrac14(x - 4)$: $y = \\tfrac14x + 1$."
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "stem": "A curve passes through the point $P(5, 1)$ and has equation $y = 3 - \\dfrac{10}{x}$.",
+   "source": {
+    "question": "11",
+    "printed": 209,
+    "pdf": 221
+   },
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "Show that the equation of the normal to the curve at the point $P$ is $5x + 2y = 27$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "11a"
+     },
+     "criteria": "M1 $\\tfrac{dy}{dx} = \\tfrac{10}{x^2} = \\tfrac25$ at $P$. M1 normal gradient $-\\tfrac52$. M1 $y - 1 = -\\tfrac52(x - 5)$. A1 $5x + 2y = 27$.",
+     "solution": "$y - 1 = -\\tfrac52(x - 5) \\Rightarrow 2y - 2 = -5x + 25$."
+    },
+    {
+     "id": "q11bi",
+     "label": "b i",
+     "prompt": "The normal meets the curve again at the point $Q$. Find the coordinates of $Q$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "-0.8"
+      },
+      "y": {
+       "value": "15.5"
+      }
+     },
+     "source": {
+      "item": "11bi"
+     },
+     "solution": "$3 - \\tfrac{10}{x} = \\tfrac{27 - 5x}{2} \\Rightarrow 5x^2 - 21x - 20 = 0$: $x = -0.8$, $Q(-0.8, 15.5)$."
+    },
+    {
+     "id": "q11bii",
+     "label": "b ii",
+     "prompt": "Find the midpoint of $PQ$.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "2.1"
+      },
+      "y": {
+       "value": "8.25"
+      }
+     },
+     "source": {
+      "item": "11bii"
+     },
+     "solution": "$(2.1, 8.25)$."
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "stem": "A curve has equation $y = 3x - \\dfrac4x$ and passes through the points $A(1, -1)$ and $B(4, 11)$.",
+   "source": {
+    "question": "12",
+    "printed": 209,
+    "pdf": 221
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 11 Q8 June 2016",
+   "parts": [
+    {
+     "id": "q12",
+     "label": "",
+     "prompt": "At each of the points $C$ and $D$ on the curve, the tangent is parallel to $AB$. Find the equation of the perpendicular bisector of $CD$.",
+     "marks": 7,
+     "inputs": [
+      {
+       "id": "eq",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "eq": {
+       "value": "-x/2"
+      }
+     },
+     "source": {
+      "item": "12"
+     },
+     "solution": "Gradient of $AB$ is 4; $3 + \\tfrac{4}{x^2} = 4$: $x = \\pm2$, $C(2, 4)$, $D(-2, -4)$; midpoint $O$, gradient of $CD$ is 2: $y = -\\tfrac12x$."
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "stem": "The diagram shows part of the curve $y = 2 - \\dfrac{18}{2x + 3}$, which crosses the $x$-axis at $A$ and the $y$-axis at $B$. The normal to the curve at $A$ crosses the $y$-axis at $C$.",
+   "figure": {
+    "xMin": -1.2,
+    "xMax": 7,
+    "yMin": -6,
+    "yMax": 8,
+    "grid": false,
+    "ticks": false,
+    "alt": "The curve y = 2 − 18/(2x + 3) rising through B on the y-axis and A on the x-axis, with the normal at A meeting the y-axis at C",
+    "curves": [
+     {
+      "fn": "2-18/(2x+3)",
+      "from": -0.25,
+      "to": 6.5,
+      "accent": true,
+      "label": {
+       "x": 4.3,
+       "y": 1.6,
+       "text": "y = 2 − 18/(2x + 3)"
+      }
+     },
+     {
+      "fn": "27/4-9x/4",
+      "from": -0.3,
+      "to": 3.8
+     }
+    ],
+    "points": [
+     {
+      "x": 3,
+      "y": 0,
+      "label": "A",
+      "dx": 6,
+      "dy": -8
+     },
+     {
+      "x": 0,
+      "y": -4,
+      "label": "B",
+      "dx": -16
+     },
+     {
+      "x": 0,
+      "y": 6.75,
+      "label": "C",
+      "dx": 9,
+      "dy": 4
+     }
+    ]
+   },
+   "source": {
+    "question": "13",
+    "printed": 210,
+    "pdf": 222
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 11 Q7 June 2010",
+   "parts": [
+    {
+     "id": "q13i",
+     "label": "i",
+     "prompt": "Show that the equation of the line $AC$ is $9x + 4y = 27$.",
+     "marks": 6,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "13i"
+     },
+     "criteria": "B1 $A(3, 0)$. M1 $\\tfrac{dy}{dx} = \\tfrac{36}{(2x + 3)^2}$. A1 $\\tfrac49$ at $A$. M1 normal gradient $-\\tfrac94$. M1 $y = -\\tfrac94(x - 3)$. A1 $9x + 4y = 27$.",
+     "solution": "$A(3, 0)$, gradient $\\tfrac49$, normal $y = -\\tfrac94(x - 3)$."
+    },
+    {
+     "id": "q13ii",
+     "label": "ii",
+     "prompt": "Find the length of $BC$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "d",
+       "kind": "number",
+       "label": "BC ="
+      }
+     ],
+     "key": {
+      "d": {
+       "value": "43/4"
+      }
+     },
+     "source": {
+      "item": "13ii"
+     },
+     "solution": "$B(0, -4)$, $C\\left(0, \\tfrac{27}{4}\\right)$: $BC = 10\\tfrac34$."
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "stem": "The equation of a curve is $y = 3 + 4x - x^2$.",
+   "source": {
+    "question": "14",
+    "printed": 210,
+    "pdf": 222
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 11 Q10 November 2010",
+   "parts": [
+    {
+     "id": "q14i",
+     "label": "i",
+     "prompt": "Show that the equation of the normal to the curve at the point $(3, 6)$ is $2y = x + 9$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "14i"
+     },
+     "criteria": "M1 $\\tfrac{dy}{dx} = 4 - 2x = -2$ at $x = 3$. M1 normal gradient $\\tfrac12$. M1 $y - 6 = \\tfrac12(x - 3)$. A1 $2y = x + 9$.",
+     "solution": "$y - 6 = \\tfrac12(x - 3)$."
+    },
+    {
+     "id": "q14ii",
+     "label": "ii",
+     "prompt": "Given that the normal meets the coordinate axes at points $A$ and $B$, find the coordinates of the mid-point of $AB$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "-9/2"
+      },
+      "y": {
+       "value": "9/4"
+      }
+     },
+     "source": {
+      "item": "14ii"
+     },
+     "solution": "$A(-9, 0)$, $B(0, 4.5)$: $\\left(-\\tfrac92, \\tfrac94\\right)$."
+    },
+    {
+     "id": "q14iii",
+     "label": "iii",
+     "prompt": "Find the coordinates of the point at which the normal meets the curve again.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "1/2"
+      },
+      "y": {
+       "value": "19/4"
+      }
+     },
+     "source": {
+      "item": "14iii"
+     },
+     "solution": "$2x^2 - 7x + 3 = 0$: $x = \\tfrac12$, $\\left(\\tfrac12, 4\\tfrac34\\right)$."
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "stem": "The diagram shows the curve $y = (6x + 2)^{\\frac13}$ and the point $A(1, 2)$ which lies on the curve. The tangent to the curve at $A$ cuts the $y$-axis at $B$ and the normal to the curve at $A$ cuts the $x$-axis at $C$.",
+   "figure": {
+    "xMin": -0.8,
+    "xMax": 2.9,
+    "yMin": -1.2,
+    "yMax": 3,
+    "grid": false,
+    "ticks": false,
+    "alt": "The curve y = (6x + 2)^(1/3) with the tangent at A(1, 2) meeting the y-axis at B, the normal at A meeting the x-axis at C, and the lines OA and BC crossing at E",
+    "curves": [
+     {
+      "points": [
+       [
+        -0.6,
+        -1.17
+       ],
+       [
+        -0.582,
+        -1.142
+       ],
+       [
+        -0.564,
+        -1.114
+       ],
+       [
+        -0.546,
+        -1.084
+       ],
+       [
+        -0.527,
+        -1.052
+       ],
+       [
+        -0.509,
+        -1.018
+       ],
+       [
+        -0.491,
+        -0.982
+       ],
+       [
+        -0.473,
+        -0.943
+       ],
+       [
+        -0.455,
+        -0.9
+       ],
+       [
+        -0.437,
+        -0.853
+       ],
+       [
+        -0.419,
+        -0.8
+       ],
+       [
+        -0.401,
+        -0.739
+       ],
+       [
+        -0.382,
+        -0.666
+       ],
+       [
+        -0.364,
+        -0.571
+       ],
+       [
+        -0.346,
+        -0.426
+       ],
+       [
+        -0.328,
+        0.315
+       ],
+       [
+        -0.31,
+        0.519
+       ],
+       [
+        -0.292,
+        0.629
+       ],
+       [
+        -0.274,
+        0.71
+       ],
+       [
+        -0.256,
+        0.775
+       ],
+       [
+        -0.237,
+        0.832
+       ],
+       [
+        -0.219,
+        0.881
+       ],
+       [
+        -0.201,
+        0.925
+       ],
+       [
+        -0.183,
+        0.966
+       ],
+       [
+        -0.165,
+        1.003
+       ],
+       [
+        -0.147,
+        1.038
+       ],
+       [
+        -0.129,
+        1.071
+       ],
+       [
+        -0.111,
+        1.101
+       ],
+       [
+        -0.092,
+        1.131
+       ],
+       [
+        -0.074,
+        1.158
+       ],
+       [
+        -0.056,
+        1.185
+       ],
+       [
+        -0.038,
+        1.21
+       ],
+       [
+        -0.02,
+        1.234
+       ],
+       [
+        -0.002,
+        1.258
+       ],
+       [
+        0.016,
+        1.28
+       ],
+       [
+        0.034,
+        1.302
+       ],
+       [
+        0.052,
+        1.323
+       ],
+       [
+        0.071,
+        1.343
+       ],
+       [
+        0.089,
+        1.363
+       ],
+       [
+        0.107,
+        1.382
+       ],
+       [
+        0.125,
+        1.401
+       ],
+       [
+        0.143,
+        1.419
+       ],
+       [
+        0.161,
+        1.437
+       ],
+       [
+        0.179,
+        1.454
+       ],
+       [
+        0.198,
+        1.471
+       ],
+       [
+        0.216,
+        1.488
+       ],
+       [
+        0.234,
+        1.504
+       ],
+       [
+        0.252,
+        1.52
+       ],
+       [
+        0.27,
+        1.535
+       ],
+       [
+        0.288,
+        1.551
+       ],
+       [
+        0.306,
+        1.566
+       ],
+       [
+        0.324,
+        1.58
+       ],
+       [
+        0.342,
+        1.595
+       ],
+       [
+        0.361,
+        1.609
+       ],
+       [
+        0.379,
+        1.623
+       ],
+       [
+        0.397,
+        1.636
+       ],
+       [
+        0.415,
+        1.65
+       ],
+       [
+        0.433,
+        1.663
+       ],
+       [
+        0.451,
+        1.676
+       ],
+       [
+        0.469,
+        1.689
+       ],
+       [
+        0.487,
+        1.701
+       ],
+       [
+        0.506,
+        1.714
+       ],
+       [
+        0.524,
+        1.726
+       ],
+       [
+        0.542,
+        1.738
+       ],
+       [
+        0.56,
+        1.75
+       ],
+       [
+        0.578,
+        1.762
+       ],
+       [
+        0.596,
+        1.773
+       ],
+       [
+        0.614,
+        1.785
+       ],
+       [
+        0.633,
+        1.796
+       ],
+       [
+        0.651,
+        1.807
+       ],
+       [
+        0.669,
+        1.818
+       ],
+       [
+        0.687,
+        1.829
+       ],
+       [
+        0.705,
+        1.84
+       ],
+       [
+        0.723,
+        1.851
+       ],
+       [
+        0.741,
+        1.861
+       ],
+       [
+        0.759,
+        1.872
+       ],
+       [
+        0.778,
+        1.882
+       ],
+       [
+        0.796,
+        1.892
+       ],
+       [
+        0.814,
+        1.902
+       ],
+       [
+        0.832,
+        1.912
+       ],
+       [
+        0.85,
+        1.922
+       ],
+       [
+        0.868,
+        1.932
+       ],
+       [
+        0.886,
+        1.941
+       ],
+       [
+        0.904,
+        1.951
+       ],
+       [
+        0.923,
+        1.96
+       ],
+       [
+        0.941,
+        1.97
+       ],
+       [
+        0.959,
+        1.979
+       ],
+       [
+        0.977,
+        1.988
+       ],
+       [
+        0.995,
+        1.997
+       ],
+       [
+        1.013,
+        2.007
+       ],
+       [
+        1.031,
+        2.016
+       ],
+       [
+        1.049,
+        2.024
+       ],
+       [
+        1.068,
+        2.033
+       ],
+       [
+        1.086,
+        2.042
+       ],
+       [
+        1.104,
+        2.051
+       ],
+       [
+        1.122,
+        2.059
+       ],
+       [
+        1.14,
+        2.068
+       ],
+       [
+        1.158,
+        2.076
+       ],
+       [
+        1.176,
+        2.085
+       ],
+       [
+        1.194,
+        2.093
+       ],
+       [
+        1.213,
+        2.101
+       ],
+       [
+        1.231,
+        2.109
+       ],
+       [
+        1.249,
+        2.117
+       ],
+       [
+        1.267,
+        2.125
+       ],
+       [
+        1.285,
+        2.133
+       ],
+       [
+        1.303,
+        2.141
+       ],
+       [
+        1.321,
+        2.149
+       ],
+       [
+        1.339,
+        2.157
+       ],
+       [
+        1.358,
+        2.165
+       ],
+       [
+        1.376,
+        2.173
+       ],
+       [
+        1.394,
+        2.18
+       ],
+       [
+        1.412,
+        2.188
+       ],
+       [
+        1.43,
+        2.195
+       ],
+       [
+        1.448,
+        2.203
+       ],
+       [
+        1.466,
+        2.21
+       ],
+       [
+        1.484,
+        2.218
+       ],
+       [
+        1.503,
+        2.225
+       ],
+       [
+        1.521,
+        2.232
+       ],
+       [
+        1.539,
+        2.24
+       ],
+       [
+        1.557,
+        2.247
+       ],
+       [
+        1.575,
+        2.254
+       ],
+       [
+        1.593,
+        2.261
+       ],
+       [
+        1.611,
+        2.268
+       ],
+       [
+        1.629,
+        2.275
+       ],
+       [
+        1.647,
+        2.282
+       ],
+       [
+        1.666,
+        2.289
+       ],
+       [
+        1.684,
+        2.296
+       ],
+       [
+        1.702,
+        2.303
+       ],
+       [
+        1.72,
+        2.31
+       ],
+       [
+        1.738,
+        2.316
+       ],
+       [
+        1.756,
+        2.323
+       ],
+       [
+        1.774,
+        2.33
+       ],
+       [
+        1.793,
+        2.336
+       ],
+       [
+        1.811,
+        2.343
+       ],
+       [
+        1.829,
+        2.35
+       ],
+       [
+        1.847,
+        2.356
+       ],
+       [
+        1.865,
+        2.363
+       ],
+       [
+        1.883,
+        2.369
+       ],
+       [
+        1.901,
+        2.376
+       ],
+       [
+        1.919,
+        2.382
+       ],
+       [
+        1.938,
+        2.388
+       ],
+       [
+        1.956,
+        2.395
+       ],
+       [
+        1.974,
+        2.401
+       ],
+       [
+        1.992,
+        2.407
+       ],
+       [
+        2.01,
+        2.414
+       ],
+       [
+        2.028,
+        2.42
+       ],
+       [
+        2.046,
+        2.426
+       ],
+       [
+        2.064,
+        2.432
+       ],
+       [
+        2.083,
+        2.438
+       ],
+       [
+        2.101,
+        2.444
+       ],
+       [
+        2.119,
+        2.45
+       ],
+       [
+        2.137,
+        2.456
+       ],
+       [
+        2.155,
+        2.462
+       ],
+       [
+        2.173,
+        2.468
+       ],
+       [
+        2.191,
+        2.474
+       ],
+       [
+        2.209,
+        2.48
+       ],
+       [
+        2.227,
+        2.486
+       ],
+       [
+        2.246,
+        2.492
+       ],
+       [
+        2.264,
+        2.498
+       ],
+       [
+        2.282,
+        2.504
+       ],
+       [
+        2.3,
+        2.509
+       ]
+      ],
+      "accent": true,
+      "label": {
+       "x": 1.95,
+       "y": 2.75,
+       "text": "y = (6x + 2)^(1/3)"
+      }
+     },
+     {
+      "fn": "x/2+1.5",
+      "from": -0.5,
+      "to": 2
+     }
+    ],
+    "segments": [
+     [
+      0,
+      0,
+      1,
+      2
+     ],
+     [
+      0,
+      1.5,
+      2,
+      0
+     ],
+     [
+      1,
+      2,
+      2.3,
+      -0.6
+     ]
+    ],
+    "points": [
+     {
+      "x": 1,
+      "y": 2,
+      "label": "A(1, 2)",
+      "dx": 8,
+      "dy": 12
+     },
+     {
+      "x": 0,
+      "y": 1.5,
+      "label": "B",
+      "dx": -14
+     },
+     {
+      "x": 2,
+      "y": 0,
+      "label": "C",
+      "dy": -8
+     },
+     {
+      "x": 0.545,
+      "y": 1.091,
+      "label": "E"
+     }
+    ]
+   },
+   "source": {
+    "question": "15",
+    "printed": 210,
+    "pdf": 222
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 11 Q11 November 2012",
+   "parts": [
+    {
+     "id": "q15i",
+     "label": "i",
+     "prompt": "Find the equation of the tangent $AB$ and the equation of the normal $AC$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "t",
+       "kind": "expression",
+       "label": "tangent: y ="
+      },
+      {
+       "id": "n",
+       "kind": "expression",
+       "label": "normal: y ="
+      }
+     ],
+     "key": {
+      "t": {
+       "value": "x/2+3/2"
+      },
+      "n": {
+       "value": "-2x+4"
+      }
+     },
+     "source": {
+      "item": "15i"
+     },
+     "solution": "$\\tfrac{dy}{dx} = 2(6x + 2)^{-2/3} = \\tfrac12$ at $A$: tangent $y - 2 = \\tfrac12(x - 1)$, normal $y - 2 = -2(x - 1)$."
+    },
+    {
+     "id": "q15ii",
+     "label": "ii",
+     "prompt": "Find the distance $BC$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "d",
+       "kind": "number",
+       "label": "BC ="
+      }
+     ],
+     "key": {
+      "d": {
+       "value": "2.5"
+      }
+     },
+     "source": {
+      "item": "15ii"
+     },
+     "solution": "$B(0, 1.5)$, $C(2, 0)$: $BC = 2\\tfrac12$."
+    },
+    {
+     "id": "q15iii",
+     "label": "iii",
+     "prompt": "Find the coordinates of the point of intersection, $E$, of $OA$ and $BC$, and determine whether $E$ is the mid-point of $OA$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      },
+      {
+       "id": "mid",
+       "kind": "choice",
+       "label": "Is E the mid-point of OA?",
+       "options": [
+        "Yes",
+        "No"
+       ]
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "6/11"
+      },
+      "y": {
+       "value": "12/11"
+      },
+      "mid": {
+       "value": 1
+      }
+     },
+     "source": {
+      "item": "15iii"
+     },
+     "solution": "$y = 2x$ and $y = 1.5 - 0.75x$: $E\\left(\\tfrac{6}{11}, \\tfrac{12}{11}\\right)$, not $(0.5, 1)$, so not the mid-point."
+    }
+   ]
+  }
+ ]
+}

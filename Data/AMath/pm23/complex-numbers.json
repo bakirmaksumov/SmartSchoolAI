@@ -1,0 +1,691 @@
+{
+  "key": "pm23-complex-numbers",
+  "title": "Complex numbers",
+  "summary": "Imaginary and complex numbers, arithmetic in Cartesian, polar and exponential form, the Argand diagram, solving polynomial equations, and loci.",
+  "overview": {
+    "lead": "Allowing $i = \\sqrt{-1}$ gives every quadratic two roots. Complex numbers $x + iy$ are points of a plane — the Argand diagram — so they have a length (modulus) and a direction (argument), and multiplying them combines both.",
+    "goals": [
+      "add, subtract, multiply and divide complex numbers in the form $x + iy$",
+      "use the conjugate $z^*$ and solve equations with real and imaginary parts",
+      "find the modulus and argument, and use the forms $r(\\cos\\theta + i\\sin\\theta)$ and $re^{i\\theta}$",
+      "solve polynomial equations, using conjugate pairs of roots",
+      "sketch loci such as $|z - a| = r$ and $\\arg(z - a) = \\theta$"
+    ],
+    "figures": [
+      {
+        "xMin": -1,
+        "xMax": 7,
+        "yMin": -2.8,
+        "yMax": 3.2,
+        "xLabel": "Re",
+        "yLabel": "Im",
+        "alt": "An Argand diagram with z = 3 + 2i, its modulus r and argument θ, and the conjugate 3 − 2i",
+        "segments": [
+          [
+            0,
+            0,
+            3,
+            2
+          ],
+          [
+            0,
+            0,
+            3,
+            -2
+          ]
+        ],
+        "curves": [
+          {
+            "fn": "sqrt(0.36-x^2)",
+            "from": 0.499,
+            "to": 0.6,
+            "accent": true
+          }
+        ],
+        "points": [
+          {
+            "x": 3,
+            "y": 2,
+            "label": "z = 3 + 2i",
+            "dx": 8,
+            "dy": -4
+          },
+          {
+            "x": 3,
+            "y": -2,
+            "label": "z* = 3 − 2i",
+            "dx": 8,
+            "dy": -6
+          }
+        ],
+        "labels": [
+          {
+            "x": 1.2,
+            "y": 1.2,
+            "text": "r = |z|"
+          },
+          {
+            "x": 0.75,
+            "y": 0.15,
+            "text": "θ = arg z"
+          }
+        ],
+        "caption": "$|z| = \\sqrt{13}$, $\\arg z = \\tan^{-1}\\tfrac23$; $z^*$ is the reflection in the real axis."
+      }
+    ]
+  },
+  "vocab": [
+    [
+      "Imaginary unit",
+      "$i^2 = -1$",
+      "The number whose square is $-1$."
+    ],
+    [
+      "Real and imaginary parts",
+      "$\\operatorname{Re}(3 - 4i) = 3$, $\\operatorname{Im}(3 - 4i) = -4$",
+      "The two coordinates of a complex number."
+    ],
+    [
+      "Conjugate",
+      "$(x + iy)^* = x - iy$",
+      "Reflection in the real axis; $zz^* = |z|^2$."
+    ],
+    [
+      "Modulus",
+      "$|x + iy| = \\sqrt{x^2 + y^2}$",
+      "Distance from the origin."
+    ],
+    [
+      "Argument",
+      "$-\\pi < \\arg z \\le \\pi$",
+      "Angle from the positive real axis."
+    ],
+    [
+      "Exponential form",
+      "$re^{i\\theta} = r(\\cos\\theta + i\\sin\\theta)$",
+      "Modulus and argument in one expression."
+    ],
+    [
+      "Locus",
+      "$|z - 2 - i| = 1$",
+      "The set of points satisfying a condition."
+    ]
+  ],
+  "warmupBrief": "Surds, quadratics and angles.",
+  "warmup": [
+    {
+      "prompt": "Find the discriminant of $x^2 - 4x + 13$.",
+      "inputs": [
+        {
+          "label": "=",
+          "kind": "number"
+        }
+      ],
+      "answers": [
+        {
+          "value": "-36"
+        }
+      ],
+      "hint": "$b^2 - 4ac$.",
+      "solution": "$16 - 52 = -36$."
+    },
+    {
+      "prompt": "Simplify $(2 + \\sqrt3)(2 - \\sqrt3)$.",
+      "inputs": [
+        {
+          "label": "=",
+          "kind": "number"
+        }
+      ],
+      "answers": [
+        {
+          "value": "1"
+        }
+      ],
+      "hint": "Difference of two squares.",
+      "solution": "$4 - 3 = 1$."
+    },
+    {
+      "prompt": "Find $\\tan^{-1} 1$ in radians.",
+      "inputs": [
+        {
+          "label": "=",
+          "kind": "number"
+        }
+      ],
+      "answers": [
+        {
+          "value": "pi/4"
+        }
+      ],
+      "hint": "$45^\\circ$.",
+      "solution": "$\\tfrac\\pi4$."
+    }
+  ],
+  "sections": [
+    {
+      "id": "11.1",
+      "title": "Imaginary numbers",
+      "theory": {
+        "lead": "Define $i$ by $i^2 = -1$. Then every negative number has square roots: $\\sqrt{-9} = 3i$.",
+        "rule": "$i^2 = -1, \\qquad \\sqrt{-a} = i\\sqrt a \\ (a > 0)$",
+        "ideas": [
+          [
+            "Powers of $i$",
+            "$i, -1, -i, 1$ repeat with period 4."
+          ],
+          [
+            "Quadratics",
+            "$x^2 - 4x + 13 = 0$: $x = \\dfrac{4 \\pm \\sqrt{-36}}{2} = 2 \\pm 3i$."
+          ],
+          [
+            "Conjugate roots",
+            "Real-coefficient quadratics with no real roots have roots $a \\pm bi$."
+          ],
+          [
+            "Typing answers",
+            "Give real and imaginary parts as separate numbers."
+          ]
+        ]
+      },
+      "worked": {
+        "title": "Complex roots of a quadratic",
+        "problem": "Solve $w^2 - 4w + 13 = 0$.",
+        "steps": [
+          [
+            "$w = \\dfrac{4 \\pm \\sqrt{16 - 52}}{2} = \\dfrac{4 \\pm 6i}{2}$",
+            "Formula."
+          ],
+          [
+            "$w = 2 \\pm 3i$",
+            "A conjugate pair."
+          ]
+        ]
+      },
+      "practice": [
+        {
+          "prompt": "Simplify $i^7$. Give its imaginary part.",
+          "inputs": [
+            {
+              "label": "Im =",
+              "kind": "number"
+            }
+          ],
+          "answers": [
+            {
+              "value": "-1"
+            }
+          ],
+          "hint": "$i^7 = i^4 \\cdot i^3$.",
+          "solution": "$i^3 = -i$."
+        },
+        {
+          "prompt": "Solve $z^2 + 6z + 25 = 0$. Give the real part and the positive imaginary part.",
+          "inputs": [
+            {
+              "label": "Re =",
+              "kind": "number"
+            },
+            {
+              "label": "Im =",
+              "kind": "number"
+            }
+          ],
+          "answers": [
+            {
+              "value": "-3"
+            },
+            {
+              "value": "4"
+            }
+          ],
+          "hint": "$\\sqrt{36 - 100} = 8i$.",
+          "solution": "$-3 \\pm 4i$."
+        }
+      ]
+    },
+    {
+      "id": "11.2",
+      "title": "Complex numbers",
+      "theory": {
+        "lead": "Complex numbers add like vectors and multiply like brackets, with $i^2 = -1$. To divide, multiply top and bottom by the conjugate of the bottom.",
+        "rule": "$\\dfrac{a + bi}{c + di} = \\dfrac{(a + bi)(c - di)}{c^2 + d^2}$",
+        "ideas": [
+          [
+            "Equal complex numbers",
+            "Real parts equal and imaginary parts equal: two equations."
+          ],
+          [
+            "With conjugates",
+            "For $w^* - 1 - i = 2iw$, write $w = a + bi$ and compare parts."
+          ],
+          [
+            "$zz^*$",
+            "$= x^2 + y^2$, a real number."
+          ],
+          [
+            "Square roots",
+            "$(x + iy)^2 = 5 - 12i$: $x^2 - y^2 = 5$, $2xy = -12$."
+          ]
+        ]
+      },
+      "worked": {
+        "title": "Division",
+        "problem": "Express $\\dfrac{4 + 7i}{2 - i}$ as $x + iy$.",
+        "steps": [
+          [
+            "$\\dfrac{(4 + 7i)(2 + i)}{(2 - i)(2 + i)} = \\dfrac{8 + 4i + 14i - 7}{5}$",
+            "Multiply by the conjugate."
+          ],
+          [
+            "$= 0.2 + 3.6i$",
+            "Simplify."
+          ]
+        ]
+      },
+      "practice": [
+        {
+          "prompt": "Find $(2 + 3i)(1 - 4i)$.",
+          "inputs": [
+            {
+              "label": "Re =",
+              "kind": "number"
+            },
+            {
+              "label": "Im =",
+              "kind": "number"
+            }
+          ],
+          "answers": [
+            {
+              "value": "14"
+            },
+            {
+              "value": "-5"
+            }
+          ],
+          "hint": "$2 - 8i + 3i - 12i^2$.",
+          "solution": "$14 - 5i$."
+        },
+        {
+          "prompt": "Find the square root of $5 - 12i$ with positive real part.",
+          "inputs": [
+            {
+              "label": "Re =",
+              "kind": "number"
+            },
+            {
+              "label": "Im =",
+              "kind": "number"
+            }
+          ],
+          "answers": [
+            {
+              "value": "3"
+            },
+            {
+              "value": "-2"
+            }
+          ],
+          "hint": "$x^2 - y^2 = 5$, $xy = -6$.",
+          "solution": "$3 - 2i$."
+        }
+      ],
+      "mistake": {
+        "title": "Treating $i^2$ as $+1$",
+        "work": "$(2 + 3i)(2 - 3i) = 4 - 9i^2 = 4 - 9 = -5$.",
+        "fix": "$-9i^2 = -9(-1) = +9$, so the product is $13$ — always real and positive for $zz^*$.",
+        "question": {
+          "prompt": "What is $(2 + 3i)(2 - 3i)$?",
+          "inputs": [
+            {
+              "kind": "choice",
+              "options": [
+                "$-5$",
+                "$13$",
+                "$4 - 9i$"
+              ]
+            }
+          ],
+          "answers": [
+            {
+              "value": 1
+            }
+          ],
+          "hint": "$i^2 = -1$.",
+          "solution": "$13$."
+        }
+      }
+    },
+    {
+      "id": "11.3",
+      "title": "The complex plane",
+      "theory": {
+        "lead": "Plot $x + iy$ at $(x, y)$. Its distance from $O$ is the modulus, its angle the argument; multiplying multiplies moduli and adds arguments.",
+        "rule": "$z = r(\\cos\\theta + i\\sin\\theta) = re^{i\\theta}, \\quad |z_1z_2| = |z_1||z_2|, \\quad \\arg(z_1z_2) = \\arg z_1 + \\arg z_2$",
+        "ideas": [
+          [
+            "Argument by quadrant",
+            "Sketch first: $\\arg(-1 - i) = -\\tfrac{3\\pi}{4}$, not $\\tfrac\\pi4$."
+          ],
+          [
+            "Principal range",
+            "Add or subtract $2\\pi$ to bring $\\theta$ into $-\\pi < \\theta \\le \\pi$."
+          ],
+          [
+            "Division",
+            "Divide moduli, subtract arguments."
+          ],
+          [
+            "Geometry",
+            "$z^*$ reflects in the real axis; $-z$ rotates by $\\pi$; $iz$ rotates by $\\tfrac\\pi2$."
+          ]
+        ]
+      },
+      "worked": {
+        "title": "Multiplying in exponential form",
+        "problem": "$u = 6e^{i\\pi/3}$ and $w = 3e^{5i\\pi/6}$. Find $uw$ and $\\dfrac uw$ in the form $re^{i\\theta}$, $-\\pi < \\theta \\le \\pi$.",
+        "steps": [
+          [
+            "$uw = 18e^{7i\\pi/6} = 18e^{-5i\\pi/6}$",
+            "Add arguments, then subtract $2\\pi$."
+          ],
+          [
+            "$\\dfrac uw = 2e^{-i\\pi/2}$",
+            "Subtract arguments."
+          ]
+        ]
+      },
+      "practice": [
+        {
+          "prompt": "Find the modulus and argument of $2\\sqrt3 - 2i$.",
+          "inputs": [
+            {
+              "label": "r =",
+              "kind": "number"
+            },
+            {
+              "label": "θ =",
+              "kind": "number"
+            }
+          ],
+          "answers": [
+            {
+              "value": "4"
+            },
+            {
+              "value": "-pi/6"
+            }
+          ],
+          "hint": "Fourth quadrant.",
+          "solution": "$4$, $-\\tfrac\\pi6$."
+        },
+        {
+          "prompt": "Find $\\arg(-1 - i)$.",
+          "inputs": [
+            {
+              "label": "θ =",
+              "kind": "number"
+            }
+          ],
+          "answers": [
+            {
+              "value": "-3pi/4"
+            }
+          ],
+          "hint": "Third quadrant.",
+          "solution": "$-\\tfrac{3\\pi}{4}$."
+        }
+      ]
+    },
+    {
+      "id": "11.4",
+      "title": "Solving equations",
+      "theory": {
+        "lead": "A polynomial with real coefficients has non-real roots in conjugate pairs. Find real roots by the factor theorem, then solve the remaining quadratic.",
+        "rule": "$p(a + bi) = 0 \\Rightarrow p(a - bi) = 0 \\quad (\\text{real coefficients})$",
+        "ideas": [
+          [
+            "Quadratic from a root",
+            "Roots $a \\pm bi$: $z^2 - 2az + (a^2 + b^2) = 0$."
+          ],
+          [
+            "Cubics",
+            "One real root and either two more real roots or a conjugate pair."
+          ],
+          [
+            "Cube roots",
+            "$(3z + 1)^3 = -27$ has three solutions: one real, two complex."
+          ],
+          [
+            "Equating coefficients",
+            "Substitute a known root and set real and imaginary parts to zero."
+          ]
+        ]
+      },
+      "worked": {
+        "title": "A cubic with a real root",
+        "problem": "Solve $2z^3 - 5z^2 + 4z - 4 = 0$.",
+        "steps": [
+          [
+            "$p(2) = 16 - 20 + 8 - 4 = 0$",
+            "Factor $(z - 2)$."
+          ],
+          [
+            "$(z - 2)(2z^2 - z + 2) = 0$",
+            "Divide."
+          ],
+          [
+            "$z = 2$ or $z = \\dfrac{1 \\pm i\\sqrt{15}}{4}$",
+            "Quadratic formula."
+          ]
+        ]
+      },
+      "practice": [
+        {
+          "prompt": "$-1 + 2i$ is a root of $z^2 + pz + q = 0$ with $p, q$ real. Find $p$ and $q$.",
+          "inputs": [
+            {
+              "label": "p =",
+              "kind": "number"
+            },
+            {
+              "label": "q =",
+              "kind": "number"
+            }
+          ],
+          "answers": [
+            {
+              "value": "2"
+            },
+            {
+              "value": "5"
+            }
+          ],
+          "hint": "Sum of roots $-2$, product $5$.",
+          "solution": "$z^2 + 2z + 5$."
+        },
+        {
+          "prompt": "The roots of $z^3 = 8$ are $2$ and $a \\pm bi$ with $b > 0$. Find $a$ and $b$.",
+          "inputs": [
+            {
+              "label": "a =",
+              "kind": "number"
+            },
+            {
+              "label": "b =",
+              "kind": "number"
+            }
+          ],
+          "answers": [
+            {
+              "value": "-1"
+            },
+            {
+              "value": "sqrt(3)"
+            }
+          ],
+          "hint": "$(z - 2)(z^2 + 2z + 4) = 0$.",
+          "solution": "$-1 \\pm i\\sqrt3$."
+        }
+      ]
+    },
+    {
+      "id": "11.5",
+      "title": "Loci",
+      "theory": {
+        "lead": "$|z - a|$ is the distance from $z$ to $a$, and $\\arg(z - a)$ the direction from $a$ to $z$. Conditions on them draw circles, lines and half-lines.",
+        "rule": "$|z - a| = r: \\text{circle}, \\quad |z - a| = |z - b|: \\text{perpendicular bisector}, \\quad \\arg(z - a) = \\theta: \\text{half-line from } a$",
+        "ideas": [
+          [
+            "Inequalities",
+            "$|z - a| \\le r$ is the disc, inside and on the circle."
+          ],
+          [
+            "Sign inside",
+            "$|z + 1 - 2i|$ is the distance from $-1 + 2i$."
+          ],
+          [
+            "Extremes of $\\arg z$",
+            "On a circle, they come from the tangents through $O$."
+          ],
+          [
+            "Least distance",
+            "Between a circle and a line: centre-to-line distance minus radius."
+          ]
+        ],
+        "figures": [
+          {
+            "xMin": -1,
+            "xMax": 6,
+            "yMin": -0.5,
+            "yMax": 4.75,
+            "xLabel": "Re",
+            "yLabel": "Im",
+            "alt": "The circle |z − 2 − 2i| = 2 and the half-line arg(z − 2 − 2i) = π/4, meeting at one point",
+            "curves": [
+              {
+                "fn": "2+sqrt(4-(x-2)^2)",
+                "from": 0,
+                "to": 4,
+                "accent": true
+              },
+              {
+                "fn": "2-sqrt(4-(x-2)^2)",
+                "from": 0,
+                "to": 4,
+                "accent": true
+              },
+              {
+                "fn": "x",
+                "from": 2,
+                "to": 5,
+                "dashed": true
+              }
+            ],
+            "points": [
+              {
+                "x": 2,
+                "y": 2,
+                "label": "2 + 2i",
+                "dx": -40,
+                "dy": 14
+              },
+              {
+                "x": 3.414,
+                "y": 3.414,
+                "label": "meet",
+                "dx": 8
+              }
+            ]
+          }
+        ]
+      },
+      "worked": {
+        "title": "Where two loci meet",
+        "problem": "Find the point satisfying both $|z - 2 - 2i| = 2$ and $\\arg(z - 2 - 2i) = \\tfrac\\pi4$.",
+        "steps": [
+          [
+            "$z = 2 + 2i + 2e^{i\\pi/4}$",
+            "Two units from the centre in direction $\\tfrac\\pi4$."
+          ],
+          [
+            "$= (2 + \\sqrt2) + (2 + \\sqrt2)i$",
+            "Since $2e^{i\\pi/4} = \\sqrt2 + \\sqrt2 i$."
+          ]
+        ]
+      },
+      "practice": [
+        {
+          "prompt": "For $z$ on $|z + 1 - \\sqrt3 i| = 1$, find the greatest value of $\\arg z$.",
+          "inputs": [
+            {
+              "label": "θ =",
+              "kind": "number"
+            }
+          ],
+          "answers": [
+            {
+              "value": "5pi/6"
+            }
+          ],
+          "hint": "Centre at distance $2$, argument $\\tfrac{2\\pi}{3}$; tangents at $\\pm\\tfrac\\pi6$.",
+          "solution": "$\\tfrac{2\\pi}{3} + \\tfrac\\pi6 = \\tfrac{5\\pi}{6}$."
+        },
+        {
+          "prompt": "What is the locus $|z - 3| = |z - 3i|$?",
+          "inputs": [
+            {
+              "kind": "choice",
+              "options": [
+                "A circle",
+                "The line $y = x$",
+                "A half-line"
+              ]
+            }
+          ],
+          "answers": [
+            {
+              "value": 1
+            }
+          ],
+          "hint": "Equidistant from $3$ and $3i$.",
+          "solution": "The perpendicular bisector: $y = x$."
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    [
+      "Division",
+      "$\\dfrac{a + bi}{c + di} = \\dfrac{(a + bi)(c - di)}{c^2 + d^2}$",
+      "11.2"
+    ],
+    [
+      "Polar forms",
+      "$r(\\cos\\theta + i\\sin\\theta) = re^{i\\theta}$",
+      "11.3"
+    ],
+    [
+      "Products",
+      "$|z_1z_2| = |z_1||z_2|$, $\\arg(z_1z_2) = \\arg z_1 + \\arg z_2$",
+      "11.3"
+    ],
+    [
+      "Conjugate roots",
+      "real coefficients ⇒ roots $a \\pm bi$",
+      "11.4"
+    ],
+    [
+      "Loci",
+      "$|z - a| = r$; $|z - a| = |z - b|$; $\\arg(z - a) = \\theta$",
+      "11.5"
+    ]
+  ],
+  "keyPointsSource": "Pure Mathematics 2 & 3 Coursebook (Cambridge University Press, 2018), chapter 11",
+  "keyPoints": [
+    {"n":"11.1","text":"The set of complex numbers combines the real numbers and the imaginary numbers into a 2-dimensional rather than a 1-dimensional number system. Descartes described the numbers in the set of complex numbers as the sum of a real part and an imaginary part. Complex numbers are represented as points on a plane rather than points on a number line because of their 2-dimensional nature."},
+    {"n":"11.2","text":"When we multiply a complex number by its conjugate the result is always a real number as, if we let $z = x + \\mathrm iy$, and so $z^* = x - \\mathrm iy$, then $zz^* = (x + \\mathrm iy)(x - \\mathrm iy) = x^2 + y^2$. Since $x$ and $y$ are real, $x^2 + y^2$ is also real."},
+    {"n":"11.3","text":"When a polynomial equation with real coefficients has complex roots, they occur in complex conjugate **pairs**."}
+  ]
+}

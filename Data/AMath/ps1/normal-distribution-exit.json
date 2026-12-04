@@ -1,0 +1,918 @@
+{
+ "chapter": "ps1-normal-distribution",
+ "version": 2,
+ "title": "Exit test · The normal distribution",
+ "intro": "The End-of-chapter review exercise of the coursebook. Give answers to 3 significant figures; small differences from normal tables are accepted. The sketch and the reason in 3ii are marked by your teacher.",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 8,
+  "exercise": "End-of-chapter review exercise 8",
+  "printed": [
+   215,
+   216
+  ],
+  "pdf": [
+   227,
+   228
+  ],
+  "answers": {
+   "printed": [
+    243,
+    243
+   ],
+   "pdf": [
+    255,
+    255
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Version 2: the review exercise as printed in the coursebook (used with the school's permission), keys computed with an accurate normal function and checked against the book's Answers; tolerances cover table rounding.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "stem": "",
+   "source": {
+    "question": "1",
+    "printed": 215,
+    "pdf": 227
+   },
+   "parts": [
+    {
+     "id": "q1",
+     "label": "",
+     "prompt": "A continuous random variable, $X$, has a normal distribution with mean 8 and standard deviation $\\sigma$. Given that $\\mathrm P(X > 5) = 0.9772$, find $\\mathrm P(X < 9.5)$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.841345",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "1"
+     },
+     "solution": "$\\tfrac{3}{\\sigma} = 2$: $\\sigma = 1.5$; $\\Phi(1) = 0.841$."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "stem": "",
+   "source": {
+    "question": "2",
+    "printed": 215,
+    "pdf": 227
+   },
+   "parts": [
+    {
+     "id": "q2",
+     "label": "",
+     "prompt": "The variable $Y$ is normally distributed. Given that $10\\sigma = 3\\mu$ and $\\mathrm P(Y < 10) = 0.75$, find $\\mathrm P(Y \\ge 6)$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.823462",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "2"
+     },
+     "solution": "$10 - \\mu = 0.674(0.3\\mu)$: $\\mu = 8.32$, $\\sigma = 2.50$; $\\mathrm P(Y \\ge 6) = 0.824$."
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "stem": "In Scotland, in November, on average 80% of days are cloudy. Assume that the weather on any one day is independent of the weather on other days.",
+   "source": {
+    "question": "3",
+    "printed": 215,
+    "pdf": 227
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 62 Q2 June 2011",
+   "parts": [
+    {
+     "id": "q3i",
+     "label": "i",
+     "prompt": "Use a normal approximation to find the probability of there being fewer than 25 cloudy days in Scotland in November (30 days).",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.590262",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "3i"
+     },
+     "solution": "$\\mathrm N(24, 4.8)$: $\\Phi\\left(\\tfrac{24.5 - 24}{\\sqrt{4.8}}\\right) = 0.590$."
+    },
+    {
+     "id": "q3ii",
+     "label": "ii",
+     "prompt": "Give a reason why the use of a normal approximation is justified.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Reason…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "3ii"
+     },
+     "criteria": "B1 $np = 24 > 5$ and $nq = 6 > 5$.",
+     "solution": "$np = 24 > 5$ and $nq = 6 > 5$."
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "stem": "",
+   "source": {
+    "question": "4",
+    "printed": 215,
+    "pdf": 227
+   },
+   "parts": [
+    {
+     "id": "q4",
+     "label": "",
+     "prompt": "At a store, it is known that 1 out of every 9 customers uses a gift voucher in part-payment for purchases. A randomly selected sample of 72 customers is taken. Use a suitable approximation and continuity correction to find the probability that at most 6 of these customers use a gift voucher in part-payment for their purchases.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.286888",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "4"
+     },
+     "solution": "$\\mathrm N\\left(8, \\tfrac{64}{9}\\right)$: $\\Phi\\left(\\tfrac{6.5 - 8}{8/3}\\right) = 0.287$."
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "stem": "",
+   "source": {
+    "question": "5",
+    "printed": 215,
+    "pdf": 227
+   },
+   "parts": [
+    {
+     "id": "q5",
+     "label": "",
+     "prompt": "A survey shows that 54% of parents believe mathematics to be the most important subject that their children study. Use a suitable approximation to find the probability that at least 30 out of a sample of 50 parents believe mathematics to be the most important subject studied.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.239044",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "5"
+     },
+     "solution": "$\\mathrm N(27, 12.42)$: $1 - \\Phi\\left(\\tfrac{29.5 - 27}{\\sqrt{12.42}}\\right) = 0.239$."
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "stem": "",
+   "source": {
+    "question": "6",
+    "printed": 215,
+    "pdf": 227
+   },
+   "parts": [
+    {
+     "id": "q6",
+     "label": "",
+     "prompt": "Two normally distributed continuous random variables are $X$ and $Y$. It is given that $X \\sim \\mathrm N(1.5, 0.2^2)$ and that $Y \\sim \\mathrm N(2.0, 0.5^2)$. On the same diagram, sketch graphs showing the probability density functions of $X$ and of $Y$. Indicate the line of symmetry of each clearly labelled graph.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "sketch",
+       "kind": "drawing",
+       "label": "Your sketch",
+       "drawing": {
+        "xMin": 0,
+        "xMax": 4,
+        "yMin": 0,
+        "yMax": 2.2,
+        "xStep": 0.5,
+        "yStep": 0.5,
+        "alt": "Axes for your sketch of the two normal curves",
+        "base": false,
+        "tools": [
+         "curve",
+         "line",
+         "asymptote",
+         "label",
+         "point"
+        ]
+       }
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "6"
+     },
+     "criteria": "B1 $X$: bell centred on 1.5, taller and narrower. B1 $Y$: bell centred on 2.0, lower and wider. B1 lines of symmetry drawn and the curves labelled.",
+     "solution": "A tall narrow bell for $X$ symmetric about 1.5, and a lower, wider bell for $Y$ symmetric about 2.0, both labelled."
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "stem": "The random variable $X$ is such that $X \\sim \\mathrm N(82, 126)$.",
+   "source": {
+    "question": "7",
+    "printed": 215,
+    "pdf": 227
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 63 Q5 November 2012",
+   "parts": [
+    {
+     "id": "q7i",
+     "label": "i",
+     "prompt": "A value of $X$ is chosen at random and rounded to the nearest whole number. Find the probability that this whole number is 84.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.034970",
+       "tol": 0.001
+      }
+     },
+     "source": {
+      "item": "7i"
+     },
+     "solution": "$\\mathrm P(83.5 < X < 84.5) = 0.035$."
+    },
+    {
+     "id": "q7ii",
+     "label": "ii",
+     "prompt": "Five independent observations of $X$ are taken. Find the probability that at most one of them is greater than 87.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.471477",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "7ii"
+     },
+     "solution": "$p = \\mathrm P(X > 87) = 0.328$; $q^5 + 5pq^4 = 0.471$."
+    },
+    {
+     "id": "q7iii",
+     "label": "iii",
+     "prompt": "Find the value of $k$ such that $\\mathrm P(87 < X < k) = 0.3$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "103.450874",
+       "tol": 0.6
+      }
+     },
+     "source": {
+      "item": "7iii"
+     },
+     "solution": "$\\Phi\\left(\\tfrac{k - 82}{\\sqrt{126}}\\right) = 0.672 + 0.3$: $k = 103$."
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "stem": "",
+   "source": {
+    "question": "8",
+    "printed": 215,
+    "pdf": 227
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 62 Q7 November 2015",
+   "parts": [
+    {
+     "id": "q8ai",
+     "label": "a i",
+     "prompt": "A petrol station finds that its daily sales, in litres, are normally distributed with mean 4520 and standard deviation 560. Find on how many days of the year (365 days) the daily sales can be expected to exceed 3900 litres.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "d",
+       "kind": "number",
+       "label": "days ≈"
+      }
+     ],
+     "key": {
+      "d": {
+       "value": "315.5",
+       "tol": 0.6
+      }
+     },
+     "source": {
+      "item": "8ai"
+     },
+     "solution": "$365 \\times \\Phi(1.107) = 316.1$: about 315 or 316 days."
+    },
+    {
+     "id": "q8aii",
+     "label": "a ii",
+     "prompt": "The daily sales at another petrol station are $X$ litres, where $X$ is normally distributed with mean $m$ and standard deviation 560. It is given that $\\mathrm P(X > 8000) = 0.122$. Find the value of $m$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "m ="
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "7347.573724",
+       "tol": 5
+      }
+     },
+     "source": {
+      "item": "8aii"
+     },
+     "solution": "$\\tfrac{8000 - m}{560} = 1.165$: $m = 7350$."
+    },
+    {
+     "id": "q8aiii",
+     "label": "a iii",
+     "prompt": "Find the probability that daily sales at this petrol station exceed 8000 litres on fewer than 2 of 6 randomly chosen days.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.840037",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "8aiii"
+     },
+     "solution": "$0.878^6 + 6(0.122)(0.878)^5 = 0.840$."
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "The random variable $Y$ is normally distributed with mean $\\mu$ and standard deviation $\\sigma$. Given that $\\sigma = \\tfrac23\\mu$, find the probability that a random value of $Y$ is less than $2\\mu$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.933193",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "8b"
+     },
+     "solution": "$\\Phi\\left(\\tfrac{\\mu}{2\\mu/3}\\right) = \\Phi(1.5) = 0.933$."
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "stem": "",
+   "source": {
+    "question": "9",
+    "printed": 215,
+    "pdf": 227
+   },
+   "parts": [
+    {
+     "id": "q9",
+     "label": "",
+     "prompt": "$V$ and $W$ are continuous random variables. $V \\sim \\mathrm N(9, 16)$ and $W \\sim \\mathrm N(6, \\sigma^2)$. Find the value of $\\sigma$, given that $\\mathrm P(W < 8) = 2 \\times \\mathrm P(V < 8)$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "s",
+       "kind": "number",
+       "label": "σ ="
+      }
+     ],
+     "key": {
+      "s": {
+       "value": "2.350454",
+       "tol": 0.01
+      }
+     },
+     "source": {
+      "item": "9"
+     },
+     "solution": "$\\mathrm P(V < 8) = \\Phi(-0.25) = 0.401$; $\\Phi\\left(\\tfrac2\\sigma\\right) = 0.803$: $\\sigma = 2.35$."
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "stem": "",
+   "source": {
+    "question": "10",
+    "printed": 216,
+    "pdf": 228
+   },
+   "parts": [
+    {
+     "id": "q10",
+     "label": "",
+     "prompt": "The masses, in kilograms, of ‘giant Botswana cabbages’ have a normal distribution with mean $\\mu$ and standard deviation 0.75. It is given that 35.2% of the cabbages have a mass of less than 3 kg. Find the value of $\\mu$ and the percentage of cabbages with masses of less than 3.5 kg.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "μ ="
+      },
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "percentage ≈",
+       "suffix": "%"
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "3.284945",
+       "tol": 0.003
+      },
+      "p": {
+       "value": "61.284437",
+       "tol": 0.2
+      }
+     },
+     "source": {
+      "item": "10"
+     },
+     "solution": "$\\tfrac{3 - \\mu}{0.75} = -0.380$: $\\mu = 3.285$; $\\Phi(0.287) = 61.3\\%$."
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "stem": "",
+   "source": {
+    "question": "11",
+    "printed": 216,
+    "pdf": 228
+   },
+   "parts": [
+    {
+     "id": "q11",
+     "label": "",
+     "prompt": "The ages of the vehicles owned by a large fleet-hire company are normally distributed with mean 43 months and standard deviation $\\sigma$. The probability that a randomly chosen vehicle is more than $4\\tfrac16$ years old is 0.28. Find what percentage of the company’s vehicles are less than two years old.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "percentage ≈",
+       "suffix": "%"
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "5.682497",
+       "tol": 0.05
+      }
+     },
+     "source": {
+      "item": "11"
+     },
+     "solution": "$\\tfrac{50 - 43}{\\sigma} = 0.583$: $\\sigma = 12.0$; $\\Phi\\left(\\tfrac{24 - 43}{12.0}\\right) = 5.69\\%$."
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "stem": "The weights, $X$ grams, of bars of soap are normally distributed with mean 125 grams and standard deviation 4.2 grams.",
+   "source": {
+    "question": "12",
+    "printed": 216,
+    "pdf": 228
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 62 Q7 November 2009",
+   "parts": [
+    {
+     "id": "q12i",
+     "label": "i",
+     "prompt": "Find the probability that a randomly chosen bar of soap weighs more than 128 grams.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.237525",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "12i"
+     },
+     "solution": "$1 - \\Phi(0.714) = 0.238$."
+    },
+    {
+     "id": "q12ii",
+     "label": "ii",
+     "prompt": "Find the value of $k$ such that $\\mathrm P(k < X < 128) = 0.7465$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "115.990823",
+       "tol": 0.3
+      }
+     },
+     "source": {
+      "item": "12ii"
+     },
+     "solution": "$\\Phi\\left(\\tfrac{k - 125}{4.2}\\right) = 0.762 - 0.7465 = 0.016$: $k = 116$."
+    },
+    {
+     "id": "q12iii",
+     "label": "iii",
+     "prompt": "Five bars of soap are chosen at random. Find the probability that more than two of the bars each weigh more than 128 grams.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.090799",
+       "tol": 0.001
+      }
+     },
+     "source": {
+      "item": "12iii"
+     },
+     "solution": "$\\mathrm B(5, 0.238)$: $\\mathrm P(X \\ge 3) = 0.0910$."
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "stem": "Crates of tea should contain 200 kg, but it is known that 1 out of 45 crates, on average, is underweight. A sample of 630 crates is selected at random.",
+   "source": {
+    "question": "13",
+    "printed": 216,
+    "pdf": 228
+   },
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "a",
+     "prompt": "Find the probability that more than 12 but fewer than 17 crates are underweight.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.407802",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "13a"
+     },
+     "solution": "$\\mathrm N(14, 13.69)$: $\\mathrm P(12.5 < X < 16.5) = 0.408$."
+    },
+    {
+     "id": "q13b",
+     "label": "b",
+     "prompt": "Given that more than 12 but fewer than 17 crates are underweight, find the probability that more than 14 crates are underweight.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.482185",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "13b"
+     },
+     "solution": "$\\tfrac{\\mathrm P(14.5 < X < 16.5)}{0.408} = 0.483$."
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "stem": "Once a week, Haziq rows his boat from the island where he lives to the mainland. The journey time, $X$ minutes, is normally distributed with mean $\\mu$ and variance $\\sigma^2$.",
+   "source": {
+    "question": "14",
+    "printed": 216,
+    "pdf": 228
+   },
+   "parts": [
+    {
+     "id": "q14a",
+     "label": "a",
+     "prompt": "Given that $\\mathrm P(20 \\le X < 30) = 0.32$ and that $\\mathrm P(X < 20) = 0.63$, find the values of $\\mu$ and $\\sigma^2$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "μ ="
+      },
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "σ² ="
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "17.472557",
+       "tol": 0.06
+      },
+      "v": {
+       "value": "58.005659",
+       "tol": 0.15
+      }
+     },
+     "source": {
+      "item": "14a"
+     },
+     "solution": "$\\tfrac{20 - \\mu}{\\sigma} = 0.332$, $\\tfrac{30 - \\mu}{\\sigma} = 1.645$: $\\mu = 17.5$, $\\sigma^2 = 58.0$."
+    },
+    {
+     "id": "q14bi",
+     "label": "b i",
+     "prompt": "The time taken for Haziq to row back home, $Y$ minutes, is normally distributed and $\\mathrm P(Y < 20) = 0.6532$. Given that the variances of $X$ and $Y$ are equal, calculate the mean time taken by Haziq to row back home",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "mean =",
+       "suffix": "min"
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "16.999435",
+       "tol": 0.06
+      }
+     },
+     "source": {
+      "item": "14bi"
+     },
+     "solution": "$\\tfrac{20 - \\mu}{7.62} = 0.394$: 17.0 min."
+    },
+    {
+     "id": "q14bii",
+     "label": "b ii",
+     "prompt": "the expected number of days over a period of five years (each of 52 weeks) on which Haziq takes more than 25 minutes to row back home.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "d",
+       "kind": "number",
+       "label": "expected days ≈"
+      }
+     ],
+     "key": {
+      "d": {
+       "value": "38.155004",
+       "tol": 0.3
+      }
+     },
+     "source": {
+      "item": "14bii"
+     },
+     "solution": "$260 \\times \\mathrm P(Y > 25) = 38.2$ (about 38 days)."
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "stem": "The time taken, $T$ seconds, to open a graphics programme on a computer is normally distributed with mean 20 and standard deviation $\\sigma$. Given that $\\mathrm P(T > 13 \\mid T \\le 27) = 0.8$, find the value of:",
+   "source": {
+    "question": "15",
+    "printed": 216,
+    "pdf": 228
+   },
+   "parts": [
+    {
+     "id": "q15a",
+     "label": "a",
+     "prompt": "$\\sigma$",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "s",
+       "kind": "number",
+       "label": "σ ="
+      }
+     ],
+     "key": {
+      "s": {
+       "value": "7.235729",
+       "tol": 0.01
+      }
+     },
+     "source": {
+      "item": "15a"
+     },
+     "solution": "With $z = \\tfrac7\\sigma$: $\\tfrac{2\\Phi(z) - 1}{\\Phi(z)} = 0.8$, $\\Phi(z) = \\tfrac56$, $z = 0.967$: $\\sigma = 7.24$."
+    },
+    {
+     "id": "q15b",
+     "label": "b",
+     "prompt": "$k$ for which $\\mathrm P(T > k) = 0.75$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "15.119575",
+       "tol": 0.06
+      }
+     },
+     "source": {
+      "item": "15b"
+     },
+     "solution": "$k = 20 - 0.674 \\times 7.24 = 15.1$."
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "stem": "",
+   "source": {
+    "question": "16",
+    "printed": 216,
+    "pdf": 228
+   },
+   "parts": [
+    {
+     "id": "q16",
+     "label": "",
+     "prompt": "A law firm has found that their assistants make, on average, one error on every 36 pages that they type. A random sample of 90 typed documents, with a mean of 62 pages per document, is selected. Given that there are more than 140 typing errors in these documents, find an estimate of the probability that there are fewer than 175 typing errors.",
+     "marks": 6,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.936354",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "16"
+     },
+     "solution": "5580 pages: $\\mathrm N(155, 150.7)$; $\\tfrac{\\mathrm P(140.5 < X < 174.5)}{\\mathrm P(X > 140.5)} = 0.936$."
+    }
+   ]
+  }
+ ]
+}

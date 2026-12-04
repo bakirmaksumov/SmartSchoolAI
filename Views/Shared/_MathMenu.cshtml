@@ -1,0 +1,34 @@
+@* Cambridge Mathematics 9709 (A* Math) in the side menu: one "Math materials" group with a sub-item per book
+   (each opens /AMath?book=…), and for teachers the exit tests waiting to be marked. The group is open on any A* Math
+   page, and the book of the page (its ?book=, or the book in a chapter's address) is highlighted. *@
+@model bool
+@{
+    var includeReview = Model;
+    var onMath = ViewContext.RouteData.Values["controller"]?.ToString() == "AMath";
+    var onReview = onMath && ViewContext.RouteData.Values["action"]?.ToString()?.StartsWith("Review") == true;
+    var segments = Context.Request.Path.Value?.Trim('/').Split('/') ?? Array.Empty<string>();
+    string? book = Context.Request.Query["book"];
+    if (string.IsNullOrEmpty(book) && segments.Length > 1 && segments[0].Equals("AMath", StringComparison.OrdinalIgnoreCase))
+        book = segments[1].Equals("Quadratics", StringComparison.OrdinalIgnoreCase) ? "pm1" : segments[1].ToLowerInvariant();
+    var books = new (string Key, string Title)[] { ("pm1", "Pure Mathematics 1"), ("pm23", "Pure Mathematics 2 & 3"), ("ps1", "Probability and Statistics 1"), ("ps2", "Probability and Statistics 2") };
+}
+<li class="menu-item @(onMath ? "active open" : "")" data-menu="amath">
+  <a href="javascript:void(0);" class="menu-link menu-toggle">
+    <i class="menu-icon tf-icons bx bx-calculator"></i>
+    <div>Math materials</div>
+  </a>
+  <ul class="menu-sub">
+    @foreach (var (key, title) in books)
+    {
+      <li class="menu-item @(onMath && !onReview && book == key ? "active" : "")" data-menu="amath-@key">
+        <a href="/AMath?book=@key" class="menu-link"><div>@title</div></a>
+      </li>
+    }
+    @if (includeReview)
+    {
+      <li class="menu-item @(onReview ? "active" : "")" data-menu="amath-review">
+        <a href="/AMath/Review" class="menu-link"><div>Tests to mark</div></a>
+      </li>
+    }
+  </ul>
+</li>

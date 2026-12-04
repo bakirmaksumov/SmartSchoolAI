@@ -1,0 +1,1108 @@
+{
+ "chapter": "pm23-trigonometry",
+ "version": 2,
+ "title": "Exit test · Trigonometry",
+ "intro": "The End-of-chapter review exercise of the coursebook. Typed answers are marked when you hand in; sketches and proofs are marked by your teacher. Angles in degrees to 1 decimal place unless the question asks for 2; exact values where asked.",
+ "source": {
+  "book": "pm23",
+  "bookTitle": "Pure Mathematics 2 & 3 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 3,
+  "exercise": "End-of-chapter review exercise 3",
+  "printed": [
+   74,
+   75
+  ],
+  "pdf": [
+   86,
+   87
+  ],
+  "answers": {
+   "printed": [
+    319,
+    319
+   ],
+   "pdf": [
+    331,
+    331
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Version 2: the review exercise as printed in the coursebook (used with the school's permission), keys from the book's Answers, each recomputed numerically.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "stem": "",
+   "source": {
+    "question": "1",
+    "printed": 74,
+    "pdf": 86
+   },
+   "parts": [
+    {
+     "id": "q1",
+     "label": "",
+     "prompt": "Sketch the graph of $y = 3\\sec(2x - 90°)$ for $0° < x < 180°$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "sketch",
+       "kind": "drawing",
+       "label": "Your sketch",
+       "drawing": {
+        "xMin": 0,
+        "xMax": 190,
+        "yMin": -9,
+        "yMax": 9,
+        "xStep": 45,
+        "yStep": 3,
+        "alt": "Axes from 0° to 180° for your sketch",
+        "base": false,
+        "tools": [
+         "curve",
+         "line",
+         "point",
+         "label"
+        ]
+       }
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "1"
+     },
+     "criteria": "B1 asymptotes at $x = 0°, 90°, 180°$. B1 ∪ branch on $0° < x < 90°$ with minimum $(45°, 3)$. B1 ∩ branch on $90° < x < 180°$ with maximum $(135°, -3)$.",
+     "solution": "Two branches: a ∪ from the asymptote $x = 0°$ down to a minimum at $(45°, 3)$ and up to $x = 90°$; a ∩ from $x = 90°$ up to a maximum at $(135°, -3)$ and down towards $x = 180°$."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "stem": "",
+   "source": {
+    "question": "2",
+    "printed": 74,
+    "pdf": 86
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q3 June 2016",
+   "parts": [
+    {
+     "id": "q2",
+     "label": "",
+     "prompt": "By expressing the equation $\\operatorname{cosec}\\theta = 3\\sin\\theta + \\cot\\theta$ in terms of $\\cos\\theta$ only, solve the equation for $0° < \\theta < 180°$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "t",
+       "kind": "numbers",
+       "label": "θ =",
+       "suffix": "°"
+      }
+     ],
+     "key": {
+      "t": {
+       "values": [
+        "131.810315"
+       ],
+       "dp": 1
+      }
+     },
+     "source": {
+      "item": "2"
+     },
+     "solution": "$1 = 3\\sin^2\\theta + \\cos\\theta \\Rightarrow 3\\cos^2\\theta - \\cos\\theta - 2 = 0$: $\\cos\\theta = -\\tfrac23$ ($\\cos\\theta = 1$ gives $\\theta = 0$): $131.8°$."
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "stem": "",
+   "source": {
+    "question": "3",
+    "printed": 74,
+    "pdf": 86
+   },
+   "parts": [
+    {
+     "id": "q3",
+     "label": "",
+     "prompt": "Given that $\\cos A = \\tfrac14$, where $270° < A < 360°$, find the exact value of $\\sin 2A$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "s",
+       "kind": "number",
+       "label": "sin 2A =",
+       "hint": "exact, e.g. −√7/4"
+      }
+     ],
+     "key": {
+      "s": {
+       "value": "-sqrt(15)/8",
+       "sf": 4
+      }
+     },
+     "source": {
+      "item": "3"
+     },
+     "solution": "$\\sin A = -\\tfrac{\\sqrt{15}}{4}$: $\\sin 2A = 2\\sin A\\cos A = -\\tfrac{\\sqrt{15}}{8}$."
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "stem": "",
+   "source": {
+    "question": "4",
+    "printed": 74,
+    "pdf": 86
+   },
+   "parts": [
+    {
+     "id": "q4",
+     "label": "",
+     "prompt": "Solve the equation $2\\tan^2 x + \\sec x = 1$ for $0° \\le x \\le 360°$.",
+     "marks": 6,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x =",
+       "suffix": "°"
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "0.000000",
+        "131.810315",
+        "228.189685",
+        "360.000000"
+       ],
+       "dp": 1
+      }
+     },
+     "source": {
+      "item": "4"
+     },
+     "solution": "$2\\sec^2 x + \\sec x - 3 = 0$: $\\sec x = 1$ or $-\\tfrac32$: $0°, 131.8°, 228.2°, 360°$."
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "stem": "",
+   "source": {
+    "question": "5",
+    "printed": 74,
+    "pdf": 86
+   },
+   "parts": [
+    {
+     "id": "q5",
+     "label": "",
+     "prompt": "Solve the equation $2\\cot^2 x + 5\\operatorname{cosec} x = 10$ for $0° < x < 360°$.",
+     "marks": 6,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x =",
+       "suffix": "°"
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "41.810315",
+        "138.189685",
+        "194.477512",
+        "345.522488"
+       ],
+       "dp": 1
+      }
+     },
+     "source": {
+      "item": "5"
+     },
+     "solution": "$2\\operatorname{cosec}^2 x + 5\\operatorname{cosec} x - 12 = 0$: $\\operatorname{cosec} x = \\tfrac32$ or $-4$: $41.8°, 138.2°, 194.5°, 345.5°$."
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "stem": "",
+   "source": {
+    "question": "6",
+    "printed": 74,
+    "pdf": 86
+   },
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "Prove that $\\sin(x + 60°) + \\cos(x + 30°) \\equiv \\sqrt3\\cos x$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your proof…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "6a"
+     },
+     "criteria": "M1 expands both compound angles. A1 exact values. A1 simplifies to $\\sqrt3\\cos x$.",
+     "solution": "Expand: $\\tfrac12\\sin x + \\tfrac{\\sqrt3}{2}\\cos x + \\tfrac{\\sqrt3}{2}\\cos x - \\tfrac12\\sin x = \\sqrt3\\cos x$."
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "Hence solve the equation $\\sin(x + 60°) + \\cos(x + 30°) = \\tfrac32$ for $0° < x < 360°$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x =",
+       "suffix": "°"
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "30.000000",
+        "330.000000"
+       ],
+       "dp": 1
+      }
+     },
+     "source": {
+      "item": "6b"
+     },
+     "solution": "$\\cos x = \\tfrac{\\sqrt3}{2}$: $30°, 330°$."
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "stem": "",
+   "source": {
+    "question": "7",
+    "printed": 74,
+    "pdf": 86
+   },
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "Prove that $\\sin(60° - x) + \\cos(30° - x) \\equiv \\sqrt3\\cos x$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your proof…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "7a"
+     },
+     "criteria": "M1 expands both compound angles. A1 exact values. A1 simplifies to $\\sqrt3\\cos x$.",
+     "solution": "Expand: $\\tfrac{\\sqrt3}{2}\\cos x - \\tfrac12\\sin x + \\tfrac{\\sqrt3}{2}\\cos x + \\tfrac12\\sin x$."
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "Hence solve the equation $\\sin(60° - x) + \\cos(30° - x) = \\tfrac25\\sec x$ for $0° < x < 360°$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x =",
+       "suffix": "°"
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "61.277868",
+        "118.722132",
+        "241.277868",
+        "298.722132"
+       ],
+       "dp": 1
+      }
+     },
+     "source": {
+      "item": "7b"
+     },
+     "solution": "$\\cos^2 x = \\tfrac{2}{5\\sqrt3}$: $61.3°, 118.7°, 241.3°, 298.7°$."
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "stem": "",
+   "source": {
+    "question": "8",
+    "printed": 74,
+    "pdf": 86
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 21 Q3 June 2010",
+   "parts": [
+    {
+     "id": "q8i",
+     "label": "i",
+     "prompt": "Show that the equation $\\tan(x + 45°) = 6\\tan x$ can be written in the form $6\\tan^2 x - 5\\tan x + 1 = 0$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your proof…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "8i"
+     },
+     "criteria": "M1 uses $\\tan(A + B)$ with $\\tan45° = 1$. M1 multiplies out. A1 the given form.",
+     "solution": "$\\tfrac{\\tan x + 1}{1 - \\tan x} = 6\\tan x \\Rightarrow \\tan x + 1 = 6\\tan x - 6\\tan^2 x$."
+    },
+    {
+     "id": "q8ii",
+     "label": "ii",
+     "prompt": "Hence solve the equation $\\tan(x + 45°) = 6\\tan x$, for $0° < x < 180°$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x =",
+       "suffix": "°"
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "18.434949",
+        "26.565051"
+       ],
+       "dp": 1
+      }
+     },
+     "source": {
+      "item": "8ii"
+     },
+     "solution": "$\\tan x = \\tfrac13$ or $\\tfrac12$: $18.4°, 26.6°$."
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "stem": "",
+   "source": {
+    "question": "9",
+    "printed": 74,
+    "pdf": 86
+   },
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "a",
+     "prompt": "Prove that $\\tan(x + 45°) - \\tan(45° - x) \\equiv 2\\tan 2x$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your proof…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "9a"
+     },
+     "criteria": "M1 expands both. M1 common denominator $1 - \\tan^2 x$. A1 numerator $4\\tan x$. A1 $= 2\\tan 2x$.",
+     "solution": "$\\tfrac{1 + t}{1 - t} - \\tfrac{1 - t}{1 + t} = \\tfrac{4t}{1 - t^2} = 2\\tan 2x$."
+    },
+    {
+     "id": "q9b",
+     "label": "b",
+     "prompt": "Hence solve the equation $\\tan(x + 45°) - \\tan(45° - x) = 6$ for $0° < x < 180°$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x =",
+       "suffix": "°"
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "35.782526",
+        "125.782526"
+       ],
+       "dp": 1
+      }
+     },
+     "source": {
+      "item": "9b"
+     },
+     "solution": "$\\tan 2x = 3$: $35.8°, 125.8°$."
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "stem": "",
+   "source": {
+    "question": "10",
+    "printed": 74,
+    "pdf": 86
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 21 Q7 November 2013",
+   "parts": [
+    {
+     "id": "q10i",
+     "label": "i",
+     "prompt": "Express $3\\cos\\theta + \\sin\\theta$ in the form $R\\cos(\\theta - \\alpha)$, where $R > 0$ and $0° < \\alpha < 90°$, giving the exact value of $R$ and the value of $\\alpha$ correct to 2 decimal places.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "R",
+       "kind": "number",
+       "label": "R =",
+       "hint": "exact, e.g. √13"
+      },
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "α =",
+       "suffix": "°"
+      }
+     ],
+     "key": {
+      "R": {
+       "value": "sqrt(10)",
+       "sf": 4
+      },
+      "a": {
+       "value": "18.434949",
+       "dp": 2
+      }
+     },
+     "source": {
+      "item": "10i"
+     },
+     "solution": "$R = \\sqrt{10}$, $\\tan\\alpha = \\tfrac13$: $\\alpha = 18.43°$."
+    },
+    {
+     "id": "q10ii",
+     "label": "ii",
+     "prompt": "Hence solve the equation $3\\cos 2x + \\sin 2x = 2$, giving all solutions in the interval $0° \\le x \\le 360°$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x =",
+       "suffix": "°"
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "34.601714",
+        "163.833235",
+        "214.601714",
+        "343.833235"
+       ],
+       "dp": 1
+      }
+     },
+     "source": {
+      "item": "10ii"
+     },
+     "solution": "$\\cos(2x - 18.43°) = \\tfrac{2}{\\sqrt{10}}$: $x = 34.6°, 163.8°, 214.6°, 343.8°$."
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "stem": "",
+   "source": {
+    "question": "11",
+    "printed": 74,
+    "pdf": 86
+   },
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "Prove that $\\cos(60° - x) + \\cos(300° - x) \\equiv \\cos x$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your proof…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "11a"
+     },
+     "criteria": "M1 expands both. A1 exact values ($\\cos300° = \\tfrac12$, $\\sin300° = -\\tfrac{\\sqrt3}{2}$). A1 $= \\cos x$.",
+     "solution": "$\\tfrac12\\cos x + \\tfrac{\\sqrt3}{2}\\sin x + \\tfrac12\\cos x - \\tfrac{\\sqrt3}{2}\\sin x = \\cos x$."
+    },
+    {
+     "id": "q11bi",
+     "label": "b i",
+     "prompt": "Hence find the exact value of $\\cos 15° + \\cos 255°$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "=",
+       "hint": "exact"
+      }
+     ],
+     "key": {
+      "v": {
+       "value": "sqrt(2)/2",
+       "sf": 4
+      }
+     },
+     "source": {
+      "item": "11bi"
+     },
+     "solution": "With $x = 45°$: $\\cos15° + \\cos255° = \\cos45° = \\tfrac{\\sqrt2}{2}$."
+    },
+    {
+     "id": "q11bii",
+     "label": "b ii",
+     "prompt": "Hence solve the equation $\\cos(60° - x) + \\cos(300° - x) = \\tfrac14\\operatorname{cosec} x$ for $0° < x < 180°$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x =",
+       "suffix": "°"
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "15.000000",
+        "75.000000"
+       ],
+       "dp": 1
+      }
+     },
+     "source": {
+      "item": "11bii"
+     },
+     "solution": "$4\\sin x\\cos x = 1$: $\\sin 2x = \\tfrac12$, $x = 15°, 75°$."
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "stem": "",
+   "source": {
+    "question": "12",
+    "printed": 74,
+    "pdf": 86
+   },
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "a",
+     "prompt": "Prove the identity $\\dfrac{2\\sin2\\theta - 3\\cos2\\theta + 3}{\\sin\\theta} \\equiv 4\\cos\\theta + 6\\sin\\theta$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your proof…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "12a"
+     },
+     "criteria": "M1 $\\sin2\\theta = 2\\sin\\theta\\cos\\theta$. M1 $1 - \\cos2\\theta = 2\\sin^2\\theta$. A1 divides by $\\sin\\theta$.",
+     "solution": "$\\tfrac{4\\sin\\theta\\cos\\theta + 6\\sin^2\\theta}{\\sin\\theta}$, using $3 - 3\\cos2\\theta = 6\\sin^2\\theta$."
+    },
+    {
+     "id": "q12b",
+     "label": "b",
+     "prompt": "Express $4\\cos\\theta + 6\\sin\\theta$ in the form $R\\cos(\\theta - \\alpha)$, where $R > 0$ and $0 < \\alpha < \\tfrac\\pi2$. Give the exact value of $R$ and the value of $\\alpha$ correct to 2 decimal places.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "R",
+       "kind": "number",
+       "label": "R =",
+       "hint": "exact"
+      },
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "α =",
+       "suffix": "°"
+      }
+     ],
+     "key": {
+      "R": {
+       "value": "2sqrt(13)",
+       "sf": 4
+      },
+      "a": {
+       "value": "56.309932",
+       "dp": 2
+      }
+     },
+     "source": {
+      "item": "12b"
+     },
+     "solution": "$R = \\sqrt{52} = 2\\sqrt{13}$, $\\tan\\alpha = \\tfrac32$: $\\alpha = 56.31°$ (0.98 rad)."
+    },
+    {
+     "id": "q12c",
+     "label": "c",
+     "prompt": "Write down the greatest value of $\\left(\\dfrac{2\\sin2\\theta - 3\\cos2\\theta + 3}{\\sin\\theta}\\right)^2$.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "g",
+       "kind": "number",
+       "label": "greatest value ="
+      }
+     ],
+     "key": {
+      "g": {
+       "value": "52"
+      }
+     },
+     "source": {
+      "item": "12c"
+     },
+     "solution": "$R^2 = 52$."
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "stem": "",
+   "source": {
+    "question": "13",
+    "printed": 74,
+    "pdf": 86
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 21 Q8 June 2011",
+   "parts": [
+    {
+     "id": "q13i",
+     "label": "i",
+     "prompt": "Express $4\\sin\\theta - 6\\cos\\theta$ in the form $R\\sin(\\theta - \\alpha)$, where $R > 0$ and $0° < \\alpha < 90°$. Give the exact value of $R$ and the value of $\\alpha$ correct to 2 decimal places.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "R",
+       "kind": "number",
+       "label": "R =",
+       "hint": "exact"
+      },
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "α =",
+       "suffix": "°"
+      }
+     ],
+     "key": {
+      "R": {
+       "value": "2sqrt(13)",
+       "sf": 4
+      },
+      "a": {
+       "value": "56.309932",
+       "dp": 2
+      }
+     },
+     "source": {
+      "item": "13i"
+     },
+     "solution": "$R = 2\\sqrt{13}$, $\\tan\\alpha = \\tfrac64$: $\\alpha = 56.31°$."
+    },
+    {
+     "id": "q13ii",
+     "label": "ii",
+     "prompt": "Solve the equation $4\\sin\\theta - 6\\cos\\theta = 3$ for $0° \\le \\theta \\le 360°$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "t",
+       "kind": "numbers",
+       "label": "θ =",
+       "suffix": "°"
+      }
+     ],
+     "key": {
+      "t": {
+       "values": [
+        "80.893824",
+        "211.726041"
+       ],
+       "dp": 1
+      }
+     },
+     "source": {
+      "item": "13ii"
+     },
+     "solution": "$\\sin(\\theta - 56.31°) = \\tfrac{3}{2\\sqrt{13}}$: $\\theta = 80.9°, 211.7°$."
+    },
+    {
+     "id": "q13iii",
+     "label": "iii",
+     "prompt": "Find the greatest and least possible values of $(4\\sin\\theta - 6\\cos\\theta)^2 + 8$ as $\\theta$ varies.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "max",
+       "kind": "number",
+       "label": "greatest ="
+      },
+      {
+       "id": "min",
+       "kind": "number",
+       "label": "least ="
+      }
+     ],
+     "key": {
+      "max": {
+       "value": "60"
+      },
+      "min": {
+       "value": "8"
+      }
+     },
+     "source": {
+      "item": "13iii"
+     },
+     "solution": "$52 + 8 = 60$; $0 + 8 = 8$."
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "stem": "",
+   "source": {
+    "question": "14",
+    "printed": 75,
+    "pdf": 87
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q8 November 2014",
+   "parts": [
+    {
+     "id": "q14i",
+     "label": "i",
+     "prompt": "By first expanding $\\sin(2\\theta + \\theta)$, show that $\\sin 3\\theta = 3\\sin\\theta - 4\\sin^3\\theta$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your proof…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "14i"
+     },
+     "criteria": "M1 expands $\\sin(2\\theta + \\theta)$. M1 double-angle formulae. M1 $\\cos^2\\theta = 1 - \\sin^2\\theta$. A1 the result.",
+     "solution": "$\\sin2\\theta\\cos\\theta + \\cos2\\theta\\sin\\theta = 2\\sin\\theta(1 - \\sin^2\\theta) + (1 - 2\\sin^2\\theta)\\sin\\theta$."
+    },
+    {
+     "id": "q14ii",
+     "label": "ii",
+     "prompt": "Show that, after making the substitution $x = \\dfrac{2\\sin\\theta}{\\sqrt3}$, the equation $x^3 - x + \\tfrac16\\sqrt3 = 0$ can be written in the form $\\sin 3\\theta = \\tfrac34$.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your proof…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "14ii"
+     },
+     "criteria": "B1 substitutes and rearranges to $\\sin3\\theta = \\tfrac34$.",
+     "solution": "$\\tfrac{8\\sin^3\\theta}{3\\sqrt3} - \\tfrac{2\\sin\\theta}{\\sqrt3} + \\tfrac{\\sqrt3}{6} = 0$; multiplying by $\\tfrac{3\\sqrt3}{2}$: $4\\sin^3\\theta - 3\\sin\\theta + \\tfrac34 = 0$, so $\\sin3\\theta = 3\\sin\\theta - 4\\sin^3\\theta = \\tfrac34$."
+    },
+    {
+     "id": "q14iii",
+     "label": "iii",
+     "prompt": "Hence solve the equation $x^3 - x + \\tfrac16\\sqrt3 = 0$, giving your answers correct to 3 significant figures.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "0.322089",
+        "0.799265",
+        "-1.121354"
+       ],
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "14iii"
+     },
+     "solution": "$3\\theta = 48.6°, 131.4°, -228.6°$: $x = 0.322, 0.799, -1.12$."
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "stem": "",
+   "source": {
+    "question": "15",
+    "printed": 75,
+    "pdf": 87
+   },
+   "parts": [
+    {
+     "id": "q15a",
+     "label": "a",
+     "prompt": "Prove the identity $\\dfrac{1}{\\sin(x + 30°) + \\cos(x + 60°)} \\equiv \\sec x$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your proof…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "15a"
+     },
+     "criteria": "M1 expands both. A1 exact values. A1 denominator $= \\cos x$.",
+     "solution": "The denominator is $\\tfrac{\\sqrt3}{2}\\sin x + \\tfrac12\\cos x + \\tfrac12\\cos x - \\tfrac{\\sqrt3}{2}\\sin x = \\cos x$."
+    },
+    {
+     "id": "q15b",
+     "label": "b",
+     "prompt": "Hence solve the equation $\\dfrac{2}{\\sin(x + 30°) + \\cos(x + 60°)} = 7 - \\tan^2 x$ for $0° < x < 360°$.",
+     "marks": 6,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x =",
+       "suffix": "°"
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "60.000000",
+        "104.477512",
+        "255.522488",
+        "300.000000"
+       ],
+       "dp": 1
+      }
+     },
+     "source": {
+      "item": "15b"
+     },
+     "solution": "$2\\sec x = 8 - \\sec^2 x$: $\\sec x = 2$ or $-4$: $60°, 104.5°, 255.5°, 300°$."
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "stem": "",
+   "source": {
+    "question": "16",
+    "printed": 75,
+    "pdf": 87
+   },
+   "parts": [
+    {
+     "id": "q16a",
+     "label": "a",
+     "prompt": "Prove the identity $\\operatorname{cosec}^4 x - \\cot^4 x \\equiv \\operatorname{cosec}^2 x + \\cot^2 x$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your proof…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "16a"
+     },
+     "criteria": "M1 difference of two squares. M1 $1 + \\cot^2 x = \\operatorname{cosec}^2 x$. A1 the result.",
+     "solution": "$(\\operatorname{cosec}^2 x - \\cot^2 x)(\\operatorname{cosec}^2 x + \\cot^2 x)$ and $\\operatorname{cosec}^2 x - \\cot^2 x = 1$."
+    },
+    {
+     "id": "q16b",
+     "label": "b",
+     "prompt": "Hence solve the equation $\\operatorname{cosec}^4 x - \\cot^4 x = 16 - \\cot x$ for $0° < x < 180°$.",
+     "marks": 6,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x =",
+       "suffix": "°"
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "21.801409",
+        "161.565051"
+       ],
+       "dp": 1
+      }
+     },
+     "source": {
+      "item": "16b"
+     },
+     "solution": "$1 + 2\\cot^2 x = 16 - \\cot x$: $\\cot x = 2.5$ or $-3$: $21.8°, 161.6°$."
+    }
+   ]
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "stem": "The curves $C_1$ and $C_2$ have equations $y = 1 + 4\\cos2x$ and $y = 2\\cos^2 x - 4\\sin2x$.",
+   "source": {
+    "question": "17",
+    "printed": 75,
+    "pdf": 87
+   },
+   "parts": [
+    {
+     "id": "q17a",
+     "label": "a",
+     "prompt": "Show that the $x$-coordinates of the points where $C_1$ and $C_2$ intersect satisfy the equation $3\\cos2x + 4\\sin2x = 0$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your proof…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "17a"
+     },
+     "criteria": "M1 equates. M1 $2\\cos^2 x = 1 + \\cos2x$. A1 the given equation.",
+     "solution": "$1 + 4\\cos2x = (1 + \\cos2x) - 4\\sin2x$."
+    },
+    {
+     "id": "q17b",
+     "label": "b",
+     "prompt": "Express $3\\cos2x + 4\\sin2x$ in the form $R\\sin(2x + \\alpha)$, where $R > 0$ and $0° < \\alpha < 90°$. Give the exact value of $R$ and the value of $\\alpha$ correct to 2 decimal places.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "R",
+       "kind": "number",
+       "label": "R ="
+      },
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "α =",
+       "suffix": "°"
+      }
+     ],
+     "key": {
+      "R": {
+       "value": "5"
+      },
+      "a": {
+       "value": "36.869898",
+       "dp": 2
+      }
+     },
+     "source": {
+      "item": "17b"
+     },
+     "solution": "$R = 5$, $\\tan\\alpha = \\tfrac34$: $\\alpha = 36.87°$."
+    },
+    {
+     "id": "q17c",
+     "label": "c",
+     "prompt": "Hence find all the roots of the equation $3\\cos2x + 4\\sin2x = 0$ for $0° < x < 180°$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x =",
+       "suffix": "°"
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "71.565051",
+        "161.565051"
+       ],
+       "dp": 1
+      }
+     },
+     "source": {
+      "item": "17c"
+     },
+     "solution": "$\\sin(2x + 36.87°) = 0$: $2x + 36.87° = 180°, 360°$: $71.6°, 161.6°$."
+    }
+   ]
+  }
+ ]
+}

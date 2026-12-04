@@ -102,7 +102,15 @@ test("teacher manages a student: roster, edit, reset password, student forced to
 
     await teacher.locator("tr", { hasText: "Roster Student Renamed" }).locator('[data-bs-toggle="dropdown"]').click();
     await teacher.getByRole("button", { name: /Reset password/ }).first().click();
-    await teacher.locator("#resetPasswordInput").fill("Brand-New-Pass-456");
+    // The new password is hidden; the eye shows it to check, and hides it again.
+    const pw = teacher.locator("#resetPasswordInput"), eye = teacher.locator("#resetPasswordToggle");
+    await expect(pw).toHaveAttribute("type", "password");
+    await pw.fill("Brand-New-Pass-456");
+    await eye.click();
+    await expect(pw).toHaveAttribute("type", "text");
+    await expect(eye).toHaveAttribute("aria-label", "Hide password");
+    await eye.click();
+    await expect(pw).toHaveAttribute("type", "password");
     await teacher.locator("#resetPasswordModal").getByRole("button", { name: /Reset password/ }).click();
     await expect(teacher.locator("body")).toContainText("Roster Student Renamed");
 

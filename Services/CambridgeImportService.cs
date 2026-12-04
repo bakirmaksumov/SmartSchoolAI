@@ -625,9 +625,41 @@ public class CambridgeImportService
         p.Criteria = string.IsNullOrWhiteSpace(criteria) ? null : criteria.Trim();
         if (marks is > 0 and <= 100) p.Marks = marks;
         p.EditedByTeacher = true;
+        Recheck(p, import);
         p.UpdatedAt = DateTime.UtcNow;
         await _db.SaveChangesAsync();
         return null;
+    }
+
+    /// <summary>
+    /// After the teacher's edit, the part's checks run again on what the teacher saved. The edit settles the judgement
+    /// calls of the reading (which row, which method, an unreadable formula); what can still be checked is checked: a
+    /// key or criteria present, every result the mark scheme requires stated in the key, and the marks agreeing with
+    /// the mark scheme. Nothing left → Matched (a confirmed part stays confirmed); otherwise Needs review with the
+    /// remaining reasons. A pending new reading or an answer format still to choose keeps the part in review.
+    /// </summary>
+    public static void Recheck(CambridgeImportPart p, CambridgeImport? import)
+    {
+        if (p.Status == ImportPartStatus.Saved) return;
+        var reasons = new List<string>();
+        if (p.AnswerKey is null && p.Criteria is null)
+            reasons.Add("Add an answer key or marking criteria.");
+        if (p.AnswerKey is not null && import?.MarkSchemeJson is { } json)
+        {
+            try
+            {
+                var (required, missing) = CambridgeImportLogic.KeyCheck(p.Number, CambridgeImportLogic.ParseScheme(json), p.AnswerKey);
+                if (missing.Count > 0)
+                    reasons.Add($"Incomplete answer key: the mark scheme asks for {required.Count} separate results " +
+                                $"({string.Join("; ", required)}), but the key has only {p.AnswerKey}. Missing: {string.Join("; ", missing)}.");
+            }
+            catch (JsonException) { }
+        }
+        if (p.Marks is > 0 && p.SchemeMarks is > 0 && p.Marks != p.SchemeMarks)
+            reasons.Add($"Marks differ: paper [{p.Marks}], mark scheme {p.SchemeMarks}.");
+        p.ReviewReason = reasons.Count == 0 ? null : string.Join(" ", reasons);
+        if (p.PendingReplacement is not null || p.FormatQuestion is not null || reasons.Count > 0) p.Status = ImportPartStatus.NeedsReview;
+        else if (p.Status != ImportPartStatus.Confirmed) p.Status = ImportPartStatus.Matched;
     }
 
     /// <summary>The teacher's choice of answer format: drawn on the sketch pad, or written. A part that was in review

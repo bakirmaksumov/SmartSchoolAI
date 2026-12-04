@@ -73,7 +73,7 @@
     if (s.kind === 'warmup') return config.questions.filter(q => q.startsWith('warm-')).map(q => 'q:' + q);
     if (s.kind === 'practice') return config.questions.filter(q => q.startsWith('p-' + u + '-')).map(q => 'q:' + q);
     if (s.kind === 'error') return ['q:e-' + u];
-    if (s.kind === 'quiz') return config.questions.filter(q => q.startsWith('exam-')).map(q => 'q:' + q);
+    if (s.kind === 'quiz') return ['exit'];
     if (s.kind === 'lab') return ['lab:' + cases[u].id];
     return [];
   }
@@ -250,10 +250,34 @@
   }
 
   // ── Rendering a slide ────────────────────────────────────────────────────────────────────────────────────────
+  // The exit test (version 2): the shared component, marked on the server. Answers to the first version (nine questions,
+  // first attempt counted, kept in this chapter's progress) stay readable with their original questions.
+  function earlierExit() {
+    const study = JSON.parse($('study-data').textContent);
+    const rows = study.units.map((u, i) => ({ q: u.exit, a: (state.answers || {})['exam-' + i] })).filter(x => x.a && typeof x.a.first === 'boolean');
+    if (!rows.length) return '';
+    const right = rows.filter(x => x.a.first).length;
+    return `<details class="reading-card" id="exit-v1"><summary><strong>Your earlier exit test (version 1)</strong> · first-attempt score ${right} / 9 · ${rows.length} of 9 answered</summary>
+      <ol class="am-v1">${rows.map(({ q, a }) => `<li><div>${q.prompt}</div><div class="minor-note">Your answer: ${q.options ? (a.pick >= 0 ? q.options[a.pick] : '—') : a.inputs.map(v => escape(v || '—')).join(', ')} · first attempt ${a.first ? 'correct' : 'not correct'}</div></li>`).join('')}</ol></details>`;
+  }
+  function renderExit(focus) {
+    $('case').innerHTML = '<div id="exit-root"></div>' + earlierExit();
+    if (config.exit) window.AMathExitTest.mount($('exit-root'), {
+      state: config.exit, preview: config.preview, userId: config.userId,
+      token: document.querySelector('#amath-token input[name="__RequestVerificationToken"]')?.value || '',
+      urls: config.exitUrls, kicker: 'Pure Mathematics 1 / Chapter exit test',
+      onSubmitted: () => { config.progress.completed = (config.progress.completed || []).concat(['exit']); nav(); }
+    });
+    nav(); document.title = 'Exit test · Quadratics · Cambridge Mathematics 9709';
+    if (focus) { $('title')?.focus({ preventScroll: true }); window.scrollTo(0, 0); }
+  }
+
   function render(focus = false) {
     stopFlight();
+    if (slide().kind === 'quiz') return renderExit(focus);
     if (slide().kind !== 'lab') {
       $('case').innerHTML = Study.render(slide(), cases, total());
+      window.AMathMath.tex($('case'));
       nav(); document.title = slide().label + ' · A* Math · SmartSchoolAI';
       if (focus) { $('title').focus({ preventScroll: true }); window.scrollTo(0, 0); }
       return;

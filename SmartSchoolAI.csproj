@@ -26,7 +26,7 @@
     <!-- The Cambridge syllabus topic lists the app adds on start (SyllabusSeed). -->
     <Content Update="Data\Seed\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <!-- A* Math chapters: lesson content and the rules of their investigations (AMathCatalog). -->
-    <Content Update="Data\AMath\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Update="Data\AMath\**\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

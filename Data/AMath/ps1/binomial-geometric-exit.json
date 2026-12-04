@@ -1,0 +1,957 @@
+{
+ "chapter": "ps1-binomial-geometric",
+ "version": 2,
+ "title": "Exit test · The binomial and geometric distributions",
+ "intro": "The End-of-chapter review exercise of the coursebook. Probabilities as exact values or to 3 significant figures; index form where asked (e.g. 2^-12). The assumption in 8b is marked by your teacher.",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 7,
+  "exercise": "End-of-chapter review exercise 7",
+  "printed": [
+   185,
+   186
+  ],
+  "pdf": [
+   197,
+   198
+  ],
+  "answers": {
+   "printed": [
+    241,
+    241
+   ],
+   "pdf": [
+    253,
+    253
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Version 2: the review exercise as printed in the coursebook (used with the school's permission), keys from the book's Answers, each recomputed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "stem": "",
+   "source": {
+    "question": "1",
+    "printed": 185,
+    "pdf": 197
+   },
+   "parts": [
+    {
+     "id": "q1",
+     "label": "",
+     "prompt": "Given that $X \\sim \\mathrm B\\left(n, \\tfrac1n\\right)$ find an expression for $\\mathrm P(X = 1)$ in terms of $n$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "expression",
+       "label": "P(X = 1) ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "((n-1)/n)^(n-1)"
+      }
+     },
+     "source": {
+      "item": "1"
+     },
+     "solution": "$n \\cdot \\tfrac1n\\left(1 - \\tfrac1n\\right)^{n - 1} = \\left(\\tfrac{n - 1}{n}\\right)^{n - 1}$."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "stem": "A family has booked a long holiday in Skragness, where the probability of rain on any particular day is 0.3. Find the probability that:",
+   "source": {
+    "question": "2",
+    "printed": 185,
+    "pdf": 197
+   },
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "the first day of rain is on the third day of their holiday",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.7^2*0.3",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "2a"
+     },
+     "solution": "$0.7^2 \\times 0.3 = 0.147$."
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "it does not rain for the first 2 weeks of their holiday.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.7^14",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "2b"
+     },
+     "solution": "$0.7^{14} = 0.00678$."
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "stem": "One plastic robot is given away free inside each packet of a certain brand of biscuits. There are four colours of plastic robot (red, yellow, blue and green) and each colour is equally likely to occur. Nick buys some packets of these biscuits. Find the probability that",
+   "source": {
+    "question": "3",
+    "printed": 185,
+    "pdf": 197
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 62 Q3 November 2015",
+   "parts": [
+    {
+     "id": "q3i",
+     "label": "i",
+     "prompt": "he gets a green robot on opening his first packet,",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "1/4",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "3i"
+     },
+     "solution": "$\\tfrac14$."
+    },
+    {
+     "id": "q3ii",
+     "label": "ii",
+     "prompt": "he gets his first green robot on opening his fifth packet.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "81/1024",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "3ii"
+     },
+     "solution": "$\\left(\\tfrac34\\right)^4\\tfrac14 = \\tfrac{81}{1024}$."
+    },
+    {
+     "id": "q3iii",
+     "label": "iii",
+     "prompt": "Nick’s friend Amos is also collecting robots. Find the probability that the first four packets Amos opens all contain different coloured robots.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "3/32",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "3iii"
+     },
+     "solution": "$1 \\cdot \\tfrac34 \\cdot \\tfrac24 \\cdot \\tfrac14 = \\tfrac{3}{32}$."
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "stem": "Weiqi has two fair triangular spinners. The sides of one spinner are labelled 1, 2, 3, and the sides of the other are labelled 2, 3, 4. Weiqi spins them simultaneously and notes the two numbers on which they come to rest.",
+   "source": {
+    "question": "4",
+    "printed": 185,
+    "pdf": 197
+   },
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "Find the probability that these two numbers differ by 1.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "4/9",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "4a"
+     },
+     "solution": "(1, 2), (2, 3), (3, 2), (3, 4): $\\tfrac49$."
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "Weiqi spins both spinners simultaneously on 15 occasions. Find the probability that the numbers on which they come to rest do not differ by 1 on exactly eight or nine of the 15 occasions.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.39449975",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "4b"
+     },
+     "solution": "$X \\sim \\mathrm B\\left(15, \\tfrac59\\right)$: $\\mathrm P(X = 8) + \\mathrm P(X = 9) = 0.394$."
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "stem": "A computer generates random numbers using any of the digits 0, 1, 2, 3, 4, 5, 6, 7, 8, 9. The numbers appear on the screen in blocks of five digits, such as 50119 26317 40068 ……. Find the probability that:",
+   "source": {
+    "question": "5",
+    "printed": 185,
+    "pdf": 197
+   },
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "there are no 7s in the first block",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.9^5",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "5a"
+     },
+     "solution": "$0.9^5 = 0.59049$."
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "the first zero appears in the first block",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "1-0.9^5",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "5b"
+     },
+     "solution": "$1 - 0.9^5 = 0.40951$."
+    },
+    {
+     "id": "q5c",
+     "label": "c",
+     "prompt": "the first 9 appears in the second block.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.9^5*(1-0.9^5)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "5c"
+     },
+     "solution": "$0.9^5(1 - 0.9^5) = 0.242$."
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "stem": "Four ordinary fair dice are rolled.",
+   "source": {
+    "question": "6",
+    "printed": 185,
+    "pdf": 197
+   },
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "In how many ways can the four numbers obtained have a sum of 22?",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "10"
+      }
+     },
+     "source": {
+      "item": "6a"
+     },
+     "solution": "6, 6, 6, 4 (4 ways) and 6, 6, 5, 5 (6 ways): 10."
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "Find the probability that the four numbers obtained have a sum of 22.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "5/648",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "6b"
+     },
+     "solution": "$\\tfrac{10}{1296} = \\tfrac{5}{648}$."
+    },
+    {
+     "id": "q6c",
+     "label": "c",
+     "prompt": "The four dice are rolled on eight occasions. Find the probability that the four numbers obtained have a sum of 22 on at least two of these occasions.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.00161633",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "6c"
+     },
+     "solution": "$1 - \\mathrm P(0) - \\mathrm P(1)$ for $\\mathrm B\\left(8, \\tfrac{5}{648}\\right)$: 0.00162."
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "stem": "When a certain driver parks their car in the evenings, they are equally likely to remember or to forget to switch off the headlights. Giving your answers in their simplest index form, find the probability that on the next 16 occasions that they park their car in the evening, they forget to switch off the headlights:",
+   "source": {
+    "question": "7",
+    "printed": 185,
+    "pdf": 197
+   },
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "14 more times than they remember to switch them off",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "index form, e.g. 3×2^-10"
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "2^-12"
+      }
+     },
+     "source": {
+      "item": "7a"
+     },
+     "solution": "Forget 15, remember 1: $\\tfrac{16}{2^{16}} = 2^{-12}$."
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "at least 12 more times than they remember to switch them off.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "137*2^-16"
+      }
+     },
+     "source": {
+      "item": "7b"
+     },
+     "solution": "Forget 14, 15 or 16: $\\tfrac{120 + 16 + 1}{2^{16}} = 137 \\times 2^{-16}$."
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "stem": "Gina has been observing students at a university. Her data indicate that 60% of the males and 70% of the females are wearing earphones at any given time. She decides to interview randomly selected students and to interview males and females alternately.",
+   "source": {
+    "question": "8",
+    "printed": 185,
+    "pdf": 197
+   },
+   "parts": [
+    {
+     "id": "q8ai",
+     "label": "a i",
+     "prompt": "Use Gina’s observation data to find the probability that the first person not wearing earphones is the third male interviewed, given that she first interviews a male",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.6*0.7*0.6*0.7*0.4",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "8ai"
+     },
+     "solution": "M F M F M: $0.6 \\cdot 0.7 \\cdot 0.6 \\cdot 0.7 \\cdot 0.4 = 0.0706$."
+    },
+    {
+     "id": "q8aii",
+     "label": "a ii",
+     "prompt": "a female",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.7*0.6*0.7*0.6*0.7*0.4",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "8aii"
+     },
+     "solution": "F M F M F M: 0.0494."
+    },
+    {
+     "id": "q8aiii",
+     "label": "a iii",
+     "prompt": "a male who is wearing earphones.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.7*0.6*0.7*0.4",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "8aiii"
+     },
+     "solution": "Then F M F M: 0.1176."
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "State any assumptions made about the wearing of earphones in your calculations for part a.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Assumption…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "8b"
+     },
+     "criteria": "B1 independence (and at random / constant probabilities).",
+     "solution": "Students wear earphones independently of each other and at random."
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "stem": "In Restaurant Bijoux 13% of customers rated the food as ‘poor’, 22% of customers rated the food as ‘satisfactory’ and 65% rated it as ‘good’. A random sample of 12 customers who went for a meal at Restaurant Bijoux was taken.",
+   "source": {
+    "question": "9",
+    "printed": 186,
+    "pdf": 198
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 62 Q3 June 2012",
+   "parts": [
+    {
+     "id": "q9i",
+     "label": "i",
+     "prompt": "Find the probability that more than 2 and fewer than 12 of them rated the food as ‘good’.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.99346408",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "9i"
+     },
+     "solution": "$1 - \\mathrm P(0, 1, 2) - \\mathrm P(12)$ for $\\mathrm B(12, 0.65)$: 0.993."
+    },
+    {
+     "id": "q9ii",
+     "label": "ii",
+     "prompt": "On a separate occasion, a random sample of $n$ customers who went for a meal at the restaurant was taken. Find the smallest value of $n$ for which the probability that at least 1 person will rate the food as ‘poor’ is greater than 0.95.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "n ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "22"
+      }
+     },
+     "source": {
+      "item": "9ii"
+     },
+     "solution": "$1 - 0.87^n > 0.95$: $n > 21.5$, so 22."
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "stem": "",
+   "source": {
+    "question": "10",
+    "printed": 186,
+    "pdf": 198
+   },
+   "parts": [
+    {
+     "id": "q10",
+     "label": "",
+     "prompt": "A biased coin is four times as likely to land heads up compared with tails up. The coin is tossed $k$ times so that the probability that it lands tails up on at least one occasion is greater than 99%. Find the least possible value of $k$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "21"
+      }
+     },
+     "source": {
+      "item": "10"
+     },
+     "solution": "P(tails) $= 0.2$: $1 - 0.8^k > 0.99$, $k > 20.6$: 21."
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "stem": "",
+   "source": {
+    "question": "11",
+    "printed": 186,
+    "pdf": 198
+   },
+   "parts": [
+    {
+     "id": "q11",
+     "label": "",
+     "prompt": "Given that $X \\sim \\mathrm B(n, 0.4)$ and that $\\mathrm P(X = 1) = k \\times \\mathrm P(X = n - 1)$, express the constant $k$ in terms of $n$, and find the smallest value of $n$ for which $k > 25$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "expression",
+       "label": "k ="
+      },
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "smallest n ="
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "(3/2)^(n-2)"
+      },
+      "n": {
+       "value": "10"
+      }
+     },
+     "source": {
+      "item": "11"
+     },
+     "solution": "$k = \\tfrac{n(0.4)(0.6)^{n - 1}}{n(0.4)^{n - 1}(0.6)} = \\left(\\tfrac32\\right)^{n - 2}$; $n - 2 > 7.9$: $n = 10$."
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "stem": "A book publisher has noted that, on average, one page in eight contains at least one spelling error, one page in five contains at least one punctuation error, and that these errors occur independently and at random. The publisher checks 480 randomly selected pages from various books for errors.",
+   "source": {
+    "question": "12",
+    "printed": 186,
+    "pdf": 198
+   },
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "a",
+     "prompt": "How many pages are expected to contain at least one of both types of error?",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "expected ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "12"
+      }
+     },
+     "source": {
+      "item": "12a"
+     },
+     "solution": "$480 \\times \\tfrac18 \\times \\tfrac15 = 12$."
+    },
+    {
+     "id": "q12bi",
+     "label": "b i",
+     "prompt": "Find the probability that the first spelling error occurs after the 10th page",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "(7/8)^10",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "12bi"
+     },
+     "solution": "$\\left(\\tfrac78\\right)^{10} = 0.263$."
+    },
+    {
+     "id": "q12bii",
+     "label": "b ii",
+     "prompt": "the first punctuation error occurs before the 10th page",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "1-(4/5)^9",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "12bii"
+     },
+     "solution": "$1 - \\left(\\tfrac45\\right)^9 = 0.866$."
+    },
+    {
+     "id": "q12biii",
+     "label": "b iii",
+     "prompt": "the 10th page is the first to contain both types of error.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "(39/40)^9/40",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "12biii"
+     },
+     "solution": "$\\left(\\tfrac{39}{40}\\right)^9\\tfrac{1}{40} = 0.0199$."
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "stem": "",
+   "source": {
+    "question": "13",
+    "printed": 186,
+    "pdf": 198
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 62 Q4 June 2013",
+   "parts": [
+    {
+     "id": "q13i",
+     "label": "i",
+     "prompt": "Robert uses his calculator to generate 5 random integers between 1 and 9 inclusive. Find the probability that at least 2 of the 5 integers are less than or equal to 4.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.73538925",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "13i"
+     },
+     "solution": "$\\mathrm B\\left(5, \\tfrac49\\right)$: $1 - \\mathrm P(0) - \\mathrm P(1) = 0.735$."
+    },
+    {
+     "id": "q13ii",
+     "label": "ii",
+     "prompt": "Robert now generates $n$ random integers between 1 and 9 inclusive. The random variable $X$ is the number of these $n$ integers which are less than or equal to a certain integer $k$ between 1 and 9 inclusive. It is given that the mean of $X$ is 96 and the variance of $X$ is 32. Find the values of $n$ and $k$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "n ="
+      },
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "144"
+      },
+      "k": {
+       "value": "6"
+      }
+     },
+     "source": {
+      "item": "13ii"
+     },
+     "solution": "$np = 96$, $np(1 - p) = 32$: $p = \\tfrac23$, $n = 144$, $k = 6$."
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "stem": "Anna, Bel and Chai take turns, in that order, at rolling an ordinary fair die. The first person to roll a 6 wins the game.",
+   "source": {
+    "question": "14",
+    "printed": 186,
+    "pdf": 198
+   },
+   "parts": [
+    {
+     "id": "q14",
+     "label": "",
+     "prompt": "Find the ratio P(Anna wins) : P(Bel wins) : P(Chai wins), giving your answer in its simplest form.",
+     "marks": 7,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "Anna :"
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "Bel :"
+      },
+      {
+       "id": "c",
+       "kind": "number",
+       "label": "Chai :"
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "36"
+      },
+      "b": {
+       "value": "30"
+      },
+      "c": {
+       "value": "25"
+      }
+     },
+     "source": {
+      "item": "14"
+     },
+     "solution": "Each player’s chance is $\\tfrac56$ of the previous one’s: $1 : \\tfrac56 : \\tfrac{25}{36} = 36 : 30 : 25$."
+    }
+   ]
+  }
+ ]
+}

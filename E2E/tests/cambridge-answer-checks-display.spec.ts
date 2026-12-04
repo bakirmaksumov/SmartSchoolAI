@@ -281,6 +281,36 @@ test("the student draws on the sketch pad over the figure and submits; the teach
   }
   await expect(teacher.locator(".question-card")).toHaveCount(3);          // shared question + two parts
   await expect(teacher.locator('input[id^="requireDrawing_"]:checked')).toHaveCount(1);
+  // Import from Content Library: the imported questions are shown as maths, never as LaTeX.
+  await teacher.locator('button[onclick="openAddPanel()"]:visible').first().click();
+  await teacher.locator('#addPanel button[onclick="openLibraryModal()"]').click();
+  const libList = teacher.locator("#libraryModal .lib-question-item");
+  await expect(libList.first()).toBeVisible();
+  await expect(teacher.locator("#libraryModal .lib-question-item .katex").first()).toBeVisible();
+  expect(await teacher.locator("#libQuestionList").innerText()).not.toMatch(/\$|\\frac|\\sqrt|\\le\b|\\text/);
+  // Past-paper filters: each question shows its source; choosing the paper and the year keeps only its questions.
+  await expect(libList.first().locator(".lib-q-source")).toContainText(/\d{4}\/\d{2}/);
+  const paper = (await teacher.locator("#libPaper option").nth(1).getAttribute("value"))!;
+  const year = (await teacher.locator("#libYear option").nth(1).getAttribute("value"))!;
+  await teacher.locator("#libPaper").selectOption(paper);
+  await teacher.locator("#libYear").selectOption(year);
+  await expect(teacher.locator("#libCounter")).not.toHaveText("0 questions");
+  for (const src of await teacher.locator("#libraryModal .lib-question-item .lib-q-source").allInnerTexts())
+    expect(src).toContain(`${paper} · `), expect(src).toContain(year);
+  // Topic: the syllabus topics of the library questions, grouped by syllabus component; choosing one keeps its questions.
+  const topics = teacher.locator("#libTopic optgroup option");
+  if (await topics.count() > 0) {
+    const label = (await topics.first().innerText()).trim();
+    await teacher.locator("#libPaper").selectOption(""); await teacher.locator("#libYear").selectOption("");
+    await teacher.locator("#libTopic").selectOption({ label });
+    await expect(teacher.locator("#libCounter")).not.toHaveText("0 questions");
+    for (const src of await teacher.locator("#libraryModal .lib-question-item .lib-q-source").allInnerTexts())
+      expect(src).toContain(`Topic ${label}`);
+  }
+  await teacher.locator('#libraryModal button[onclick="libClearFilters()"]').click();
+  await expect(teacher.locator("#libPaper")).toHaveValue("");
+  await teacher.keyboard.press("Escape");
+  await expect(teacher.locator("#libraryModal")).toBeHidden();
 
   const student = await (await browserRef.newContext({ viewport: { width: 1280, height: 900 } })).newPage();
   student.on("dialog", d => void d.accept());

@@ -1,0 +1,217 @@
+{
+  "key": "pm23-integration",
+  "title": "Integration",
+  "summary": "Integrating exponentials, 1/(ax + b) and the trigonometric functions, using identities to integrate more trigonometric expressions, and the trapezium rule.",
+  "overview": {
+    "lead": "Each new derivative from the last chapter gives a new integral when read backwards. With trigonometric identities many more expressions become integrable, and when nothing works exactly, the trapezium rule estimates the area.",
+    "goals": [
+      "integrate $e^{ax + b}$ and $\\dfrac{1}{ax + b}$",
+      "integrate $\\sin(ax + b)$, $\\cos(ax + b)$ and $\\sec^2(ax + b)$",
+      "use identities to integrate $\\sin^2 x$, $\\cos^2 x$, $\\tan^2 x$ and products",
+      "use the trapezium rule and decide whether it over- or under-estimates"
+    ],
+    "figures": [
+      { "xMin": -0.3, "xMax": 4, "yMin": -0.2, "yMax": 1.6, "yStep": 0.5, "alt": "The area under y = 1/x from x = 1 to x = e equals 1",
+        "curves": [ { "fn": "1/x", "from": 0.65, "to": 4, "accent": true, "label": { "x": 3.2, "y": 0.5, "text": "y = 1/x" } } ],
+        "segments": [ [ 1, 0, 1, 1 ], [ 2.71828, 0, 2.71828, 0.36788 ] ],
+        "labels": [ { "x": 1.85, "y": 0.25, "text": "area = 1", "anchor": "middle" } ],
+        "caption": "$\\displaystyle\\int_1^e \\frac1x\\,dx = \\ln e - \\ln 1 = 1$." }
+    ]
+  },
+  "vocab": [
+    [ "Exponential integral", "$\\displaystyle\\int e^{ax + b}\\,dx = \\tfrac1a e^{ax + b} + c$", "Reverse of the chain rule for $e^{ax + b}$." ],
+    [ "Logarithmic integral", "$\\displaystyle\\int \\frac{1}{ax + b}\\,dx = \\tfrac1a\\ln|ax + b| + c$", "The case $n = -1$ that the power rule could not handle." ],
+    [ "Trigonometric integrals", "$\\displaystyle\\int \\sec^2 x\\,dx = \\tan x + c$", "Reverse of the derivatives of $\\sin$, $\\cos$ and $\\tan$." ],
+    [ "Trapezium rule", "$\\tfrac h2\\big[y_0 + 2(y_1 + \\dots + y_{n-1}) + y_n\\big]$", "An estimate of an area using $n$ trapezia of width $h$." ],
+    [ "Ordinates", "$y_0, y_1, \\dots, y_n$", "The heights of the curve at the ends of the strips." ],
+    [ "Over-estimate", "curve bends upwards", "The trapezia lie above the curve, so the estimate is too large." ]
+  ],
+  "warmupBrief": "Derivatives from chapter 4 — integration reverses them.",
+  "warmup": [
+    { "prompt": "Differentiate $e^{3x}$.", "inputs": [ { "label": "=", "kind": "expression" } ], "answers": [ { "value": "3exp(3x)" } ],
+      "hint": "Chain rule.", "solution": "$3e^{3x}$." },
+    { "prompt": "Differentiate $\\ln(2x + 1)$.", "inputs": [ { "label": "=", "kind": "expression" } ], "answers": [ { "value": "2/(2x+1)" } ],
+      "hint": "$\\dfrac{f'}{f}$.", "solution": "$\\dfrac{2}{2x + 1}$." },
+    { "prompt": "Differentiate $\\tan x$.", "inputs": [ { "label": "=", "kind": "expression" } ], "answers": [ { "value": "sec(x)^2" } ],
+      "hint": "Quotient rule on $\\tfrac{\\sin x}{\\cos x}$.", "solution": "$\\sec^2 x$." }
+  ],
+  "sections": [
+    {
+      "id": "5.1", "title": "Integration of exponential functions",
+      "theory": {
+        "lead": "Differentiating $e^{ax + b}$ multiplies by $a$, so integrating divides by $a$.",
+        "rule": "$\\displaystyle\\int e^{ax + b}\\,dx = \\frac1a e^{ax + b} + c$",
+        "ideas": [
+          [ "Check by differentiating", "$\\dfrac{d}{dx}\\left(\\tfrac13 e^{3x - 1}\\right) = e^{3x - 1}$." ],
+          [ "Expand first", "$(e^x + 1)^2 = e^{2x} + 2e^x + 1$." ],
+          [ "Negative powers", "$\\int e^{-2x}\\,dx = -\\tfrac12 e^{-2x} + c$." ],
+          [ "Exact answers", "Leave $e^2$, $\\ln 2$ unevaluated; $e^{\\ln 2} = 2$." ]
+        ]
+      },
+      "worked": {
+        "title": "A definite exponential integral",
+        "problem": "Find the exact value of $\\displaystyle\\int_0^1 (e^{2x} + 3)\\,dx$.",
+        "steps": [
+          [ "$\\left[\\tfrac12 e^{2x} + 3x\\right]_0^1$", "Integrate." ],
+          [ "$\\left(\\tfrac12 e^2 + 3\\right) - \\tfrac12 = \\tfrac12 e^2 + \\tfrac52$", "Exact." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Find $\\displaystyle\\int e^{3x - 1}\\,dx$.", "inputs": [ { "label": "=", "kind": "expression" } ], "answers": [ { "value": "exp(3x-1)/3", "plusC": true } ],
+          "hint": "Divide by $3$.", "solution": "$\\tfrac13 e^{3x - 1} + c$." },
+        { "prompt": "Evaluate $\\displaystyle\\int_0^{\\ln 2} e^{2x}\\,dx$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "1.5" } ],
+          "hint": "$e^{2\\ln 2} = 4$.", "solution": "$\\tfrac12(4 - 1) = \\tfrac32$." }
+      ],
+      "mistake": {
+        "title": "Multiplying instead of dividing",
+        "work": "$\\displaystyle\\int e^{4x}\\,dx = 4e^{4x} + c$.",
+        "fix": "That is the derivative. The integral is $\\tfrac14 e^{4x} + c$ — differentiate it to check.",
+        "question": { "prompt": "What is $\\displaystyle\\int e^{4x}\\,dx$?", "inputs": [ { "kind": "choice", "options": [ "$4e^{4x} + c$", "$\\tfrac14 e^{4x} + c$", "$e^{4x} + c$" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "Reverse the chain rule.", "solution": "$\\tfrac14 e^{4x} + c$." }
+      }
+    },
+    {
+      "id": "5.2", "title": "Integration of 1/(ax + b)",
+      "theory": {
+        "lead": "The power rule fails for $x^{-1}$; its integral is the natural logarithm.",
+        "rule": "$\\displaystyle\\int \\frac{1}{ax + b}\\,dx = \\frac1a\\ln|ax + b| + c$",
+        "ideas": [
+          [ "Modulus", "$\\ln|x|$ makes the result valid for negative $x$ too." ],
+          [ "Combine logs", "$\\ln 9 - \\ln 3 = \\ln 3$: simplify definite answers." ],
+          [ "Divide first", "$\\dfrac{2x + 3}{x + 1} = 2 + \\dfrac{1}{x + 1}$ before integrating." ],
+          [ "Same sign", "A definite integral of $\\dfrac{1}{ax + b}$ needs $ax + b$ not to change sign between the limits." ]
+        ]
+      },
+      "worked": {
+        "title": "An exact logarithm",
+        "problem": "Find $\\displaystyle\\int_1^3 \\frac{2}{2x - 1}\\,dx$.",
+        "steps": [
+          [ "$\\Big[\\ln|2x - 1|\\Big]_1^3$", "$2 \\times \\tfrac12 = 1$." ],
+          [ "$\\ln 5 - \\ln 1 = \\ln 5$", "Exact." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Evaluate $\\displaystyle\\int_0^2 \\frac{1}{3x + 2}\\,dx$, to 3 decimal places.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "ln(4)/3", "dp": 3 } ],
+          "hint": "$\\tfrac13\\big[\\ln(3x + 2)\\big]_0^2$.", "solution": "$\\tfrac13\\ln\\tfrac82 = \\tfrac13\\ln 4 \\approx 0.462$." },
+        { "prompt": "Find the exact value of $\\displaystyle\\int_2^5 \\frac{3}{x - 1}\\,dx$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "3ln(4)" } ],
+          "hint": "$3\\big[\\ln(x - 1)\\big]_2^5$.", "solution": "$3\\ln 4$." }
+      ],
+      "mistake": {
+        "title": "Forgetting the 1/a",
+        "work": "$\\displaystyle\\int \\frac{1}{2x + 1}\\,dx = \\ln|2x + 1| + c$.",
+        "fix": "Differentiating gives $\\dfrac{2}{2x + 1}$, twice too big. The integral is $\\tfrac12\\ln|2x + 1| + c$.",
+        "question": { "prompt": "What is $\\displaystyle\\int \\frac{1}{2x + 1}\\,dx$?", "inputs": [ { "kind": "choice", "options": [ "$\\ln|2x + 1| + c$", "$\\tfrac12\\ln|2x + 1| + c$", "$2\\ln|2x + 1| + c$" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "Differentiate each.", "solution": "$\\tfrac12\\ln|2x + 1| + c$." }
+      }
+    },
+    {
+      "id": "5.3", "title": "Integration of sin(ax + b), cos(ax + b) and sec²(ax + b)",
+      "theory": {
+        "lead": "Reverse the trigonometric derivatives, dividing by the coefficient of $x$. Angles are in radians.",
+        "rule": "$\\displaystyle\\int \\cos(ax + b)\\,dx = \\tfrac1a\\sin(ax + b) + c, \\quad \\int \\sin(ax + b)\\,dx = -\\tfrac1a\\cos(ax + b) + c, \\quad \\int \\sec^2(ax + b)\\,dx = \\tfrac1a\\tan(ax + b) + c$",
+        "ideas": [
+          [ "The sign", "$\\dfrac{d}{dx}\\cos x = -\\sin x$, so $\\int \\sin x\\,dx = -\\cos x + c$." ],
+          [ "Radians", "The rules are only true with $x$ in radians." ],
+          [ "Exact values", "Limits like $\\tfrac\\pi6$ give exact surds." ],
+          [ "Half angles", "$\\int \\sin\\tfrac x2\\,dx = -2\\cos\\tfrac x2 + c$." ]
+        ]
+      },
+      "worked": {
+        "title": "A cosine integral",
+        "problem": "Evaluate $\\displaystyle\\int_0^{\\pi/6} \\cos 3x\\,dx$.",
+        "steps": [
+          [ "$\\left[\\tfrac13\\sin 3x\\right]_0^{\\pi/6}$", "Integrate." ],
+          [ "$\\tfrac13\\sin\\tfrac\\pi2 - 0 = \\tfrac13$", "Evaluate." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Evaluate $\\displaystyle\\int_0^{\\pi/4} \\sec^2 x\\,dx$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "1" } ],
+          "hint": "$\\big[\\tan x\\big]$.", "solution": "$1 - 0 = 1$." },
+        { "prompt": "Find the exact value of $\\displaystyle\\int_0^{\\pi/3} \\sin\\tfrac x2\\,dx$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "2-sqrt(3)" } ],
+          "hint": "$\\left[-2\\cos\\tfrac x2\\right]$.", "solution": "$-2\\cos\\tfrac\\pi6 + 2 = 2 - \\sqrt3$." }
+      ],
+      "mistake": {
+        "title": "The sign of the sine integral",
+        "work": "$\\displaystyle\\int \\sin x\\,dx = \\cos x + c$.",
+        "fix": "$\\dfrac{d}{dx}\\cos x = -\\sin x$, so $\\int \\sin x\\,dx = -\\cos x + c$.",
+        "question": { "prompt": "What is $\\displaystyle\\int \\sin x\\,dx$?", "inputs": [ { "kind": "choice", "options": [ "$\\cos x + c$", "$-\\cos x + c$", "$-\\sin x + c$" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "Differentiate each option.", "solution": "$-\\cos x + c$." }
+      }
+    },
+    {
+      "id": "5.4", "title": "Further integration of trigonometric functions",
+      "theory": {
+        "lead": "Squares and products of trigonometric functions have no direct rule. Use identities to turn them into terms you can integrate.",
+        "rule": "$\\sin^2 x = \\tfrac12(1 - \\cos 2x), \\quad \\cos^2 x = \\tfrac12(1 + \\cos 2x), \\quad \\tan^2 x = \\sec^2 x - 1$",
+        "ideas": [
+          [ "Squares", "Double angle formulae remove the squares." ],
+          [ "$\\tan^2$ and $\\cot^2$", "$\\tan^2 x = \\sec^2 x - 1$ and $\\cot^2 x = \\operatorname{cosec}^2 x - 1$." ],
+          [ "Products", "$\\sin x\\cos x = \\tfrac12\\sin 2x$; $\\cos A\\cos B$ from compound angles." ],
+          [ "Recognise derivatives", "$\\dfrac{d}{dx}\\cot x = -\\operatorname{cosec}^2 x$, so $\\int \\operatorname{cosec}^2 x\\,dx = -\\cot x + c$." ]
+        ]
+      },
+      "worked": {
+        "title": "A square of sine",
+        "problem": "Evaluate $\\displaystyle\\int_0^{\\pi/2} \\sin^2 x\\,dx$.",
+        "steps": [
+          [ "$\\displaystyle\\int_0^{\\pi/2} \\tfrac12(1 - \\cos 2x)\\,dx$", "Double angle." ],
+          [ "$\\left[\\tfrac x2 - \\tfrac14\\sin 2x\\right]_0^{\\pi/2} = \\tfrac\\pi4$", "Evaluate." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Find the exact value of $\\displaystyle\\int_0^{\\pi/4} \\tan^2 x\\,dx$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "1-pi/4" } ],
+          "hint": "$\\sec^2 x - 1$.", "solution": "$\\big[\\tan x - x\\big]_0^{\\pi/4} = 1 - \\tfrac\\pi4$." },
+        { "prompt": "Find the exact value of $\\displaystyle\\int_0^{\\pi/4} \\cos^2 x\\,dx$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "pi/8+1/4" } ],
+          "hint": "$\\tfrac12(1 + \\cos 2x)$.", "solution": "$\\tfrac\\pi8 + \\tfrac14$." }
+      ]
+    },
+    {
+      "id": "5.5", "title": "The trapezium rule",
+      "theory": {
+        "lead": "Split the area into $n$ strips of width $h$ and replace each by a trapezium.",
+        "rule": "$\\displaystyle\\int_a^b y\\,dx \\approx \\tfrac h2\\big[y_0 + 2(y_1 + y_2 + \\dots + y_{n-1}) + y_n\\big], \\qquad h = \\frac{b - a}{n}$",
+        "ideas": [
+          [ "$n$ intervals, $n + 1$ ordinates", "Four strips need five $y$-values." ],
+          [ "Accuracy", "Keep at least 4 decimal places in the ordinates." ],
+          [ "Over-estimate", "If the curve bends upwards (convex, $y'' > 0$), the trapezia sit above it." ],
+          [ "Under-estimate", "If the curve bends downwards (concave, $y'' < 0$), they sit below it." ]
+        ],
+        "figures": [ { "xMin": 0.5, "xMax": 3.3, "yMin": -0.1, "yMax": 1.2, "yStep": 0.2, "xStep": 0.5, "alt": "The curve y = 1/x from 1 to 3 with four trapezia whose tops lie slightly above the curve",
+          "curves": [ { "fn": "1/x", "from": 0.85, "to": 3.3, "accent": true } ],
+          "segments": [ [ 1, 1, 1.5, 0.6667 ], [ 1.5, 0.6667, 2, 0.5 ], [ 2, 0.5, 2.5, 0.4 ], [ 2.5, 0.4, 3, 0.3333 ], [ 1, 0, 1, 1 ], [ 1.5, 0, 1.5, 0.6667 ], [ 2, 0, 2, 0.5 ], [ 2.5, 0, 2.5, 0.4 ], [ 3, 0, 3, 0.3333 ] ],
+          "caption": "$y = \\tfrac1x$ bends upwards: the trapezia slightly over-estimate the area." } ]
+      },
+      "worked": {
+        "title": "Four strips",
+        "problem": "Use the trapezium rule with 4 intervals to estimate $\\displaystyle\\int_1^3 \\frac1x\\,dx$, and say whether it is an over- or under-estimate.",
+        "steps": [
+          [ "$h = 0.5$: $y = 1, 0.6667, 0.5, 0.4, 0.3333$", "Ordinates." ],
+          [ "$0.25\\big[1 + 0.3333 + 2(1.5667)\\big] \\approx 1.117$", "The rule." ],
+          [ "Over-estimate: the curve is convex", "Compare $\\ln 3 \\approx 1.099$." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Use the trapezium rule with 2 intervals to estimate $\\displaystyle\\int_0^2 \\sqrt{1 + x^3}\\,dx$, to 2 decimal places.", "inputs": [ { "label": "≈", "kind": "number" } ], "answers": [ { "value": "0.5*(1+3+2sqrt(2))", "dp": 2 } ],
+          "hint": "$h = 1$: $y = 1, \\sqrt2, 3$.", "solution": "$\\tfrac12(1 + 3 + 2\\sqrt2) \\approx 3.41$." },
+        { "prompt": "For $y = \\sqrt x$ on $1 \\le x \\le 4$, does the trapezium rule over- or under-estimate the area?", "inputs": [ { "kind": "choice", "options": [ "Over-estimate", "Under-estimate" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "$\\sqrt x$ bends downwards.", "solution": "Concave, so the trapezia lie below: an under-estimate." }
+      ]
+    }
+  ],
+  "formulas": [
+    [ "Exponential", "$\\int e^{ax + b}\\,dx = \\tfrac1a e^{ax + b} + c$", "5.1" ],
+    [ "Logarithm", "$\\int \\dfrac{dx}{ax + b} = \\tfrac1a\\ln|ax + b| + c$", "5.2" ],
+    [ "Sine and cosine", "$\\int \\cos(ax + b)\\,dx = \\tfrac1a\\sin(ax + b) + c$; $\\int \\sin(ax + b)\\,dx = -\\tfrac1a\\cos(ax + b) + c$", "5.3" ],
+    [ "Secant squared", "$\\int \\sec^2(ax + b)\\,dx = \\tfrac1a\\tan(ax + b) + c$", "5.3" ],
+    [ "Squares", "$\\sin^2 x = \\tfrac12(1 - \\cos 2x)$, $\\cos^2 x = \\tfrac12(1 + \\cos 2x)$", "5.4" ],
+    [ "Trapezium rule", "$\\tfrac h2[y_0 + 2(y_1 + \\dots + y_{n-1}) + y_n]$", "5.5" ]
+  ],
+  "keyPointsSource": "Pure Mathematics 2 & 3 Coursebook (Cambridge University Press, 2018), chapter 5",
+  "keyPoints": [
+    {"n":"5.1","text":"$\\displaystyle\\int \\mathrm e^x\\,\\mathrm dx = \\mathrm e^x + c \\qquad \\int \\mathrm e^{ax+b}\\,\\mathrm dx = \\frac1a\\mathrm e^{ax+b} + c$"},
+    {"n":"5.2","text":"$\\displaystyle\\int \\frac1x\\,\\mathrm dx = \\ln x + c,\\ x > 0 \\qquad \\int \\frac{1}{ax + b}\\,\\mathrm dx = \\frac1a\\ln(ax + b) + c,\\ ax + b > 0$"},
+    {"n":"5.3","text":"$\\displaystyle\\int \\frac1x\\,\\mathrm dx = \\ln|x| + c \\qquad \\int \\frac{1}{ax + b}\\,\\mathrm dx = \\frac1a\\ln|ax + b| + c$"},
+    {"n":"5.4","text":"Since integration is the reverse process of differentiation, the rules for integrating are:\n$\\displaystyle\\int \\cos x\\,\\mathrm dx = \\sin x + c \\qquad \\int \\cos(ax + b)\\,\\mathrm dx = \\frac1a\\sin(ax + b) + c$\n$\\displaystyle\\int \\sin x\\,\\mathrm dx = -\\cos x + c \\qquad \\int \\sin(ax + b)\\,\\mathrm dx = -\\frac1a\\cos(ax + b) + c$\n$\\displaystyle\\int \\sec^2 x\\,\\mathrm dx = \\tan x + c \\qquad \\int \\sec^2(ax + b)\\,\\mathrm dx = \\frac1a\\tan(ax + b) + c$"},
+    {"n":"5.5","text":"$\\displaystyle\\int_a^b \\mathrm f(x)\\,\\mathrm dx \\approx \\frac h2[y_0 + y_n + 2(y_1 + y_2 + y_3 + \\dots + y_{n-1})]$ where $h = \\dfrac{b - a}{n}$.\nAn easy way to remember this rule in terms of the ordinates is:\n$\\displaystyle\\int_a^b \\mathrm f(x)\\,\\mathrm dx \\approx$ half width of strip $\\times$ (first $+$ last $+$ twice the sum of all the others)."}
+  ]
+}

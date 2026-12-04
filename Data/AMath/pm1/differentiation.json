@@ -1,0 +1,208 @@
+{
+  "key": "pm1-differentiation",
+  "title": "Differentiation",
+  "summary": "The gradient of a curve: derivatives of powers, the chain rule, tangents and normals, and second derivatives.",
+  "overview": {
+    "lead": "A straight line has one gradient; a curve’s gradient changes from point to point. Differentiation turns the equation of a curve into a gradient function, $\\dfrac{dy}{dx}$, that gives the gradient of the tangent at every point.",
+    "goals": [
+      "differentiate $x^n$ for any rational $n$, with constant multiples, sums and differences",
+      "use the chain rule for composite functions such as $(ax + b)^n$",
+      "find the equations of tangents and normals",
+      "find and use second derivatives"
+    ],
+    "figures": [
+      { "xMin": -2, "xMax": 3, "yMin": -1.5, "yMax": 4.5, "alt": "The curve y = x² with its tangent and normal at (1, 1)",
+        "curves": [ { "fn": "x^2", "from": -2, "to": 2.1, "label": { "x": -1.7, "y": 3.6, "text": "y = x²" } },
+          { "fn": "2x-1", "from": -0.2, "to": 2.5, "accent": true, "label": { "x": 2.25, "y": 2.4, "text": "tangent" } },
+          { "fn": "1.5-x/2", "from": -2, "to": 3, "dashed": true, "label": { "x": -1.6, "y": 2.8, "text": "normal" } } ],
+        "points": [ { "x": 1, "y": 1, "label": "(1, 1)", "dx": 8, "dy": 14 } ],
+        "caption": "At $(1, 1)$ the tangent has gradient $2$ and the normal $-\\tfrac12$." }
+    ]
+  },
+  "vocab": [
+    [ "Derivative", "$\\dfrac{dy}{dx}$ or $f'(x)$", "The gradient function: the gradient of the tangent at each point." ],
+    [ "Tangent", "$y - y_1 = m(x - x_1)$", "The straight line that touches a curve at a point, with the curve’s gradient there." ],
+    [ "Normal", "gradient $-\\dfrac{1}{m}$", "The line through the point perpendicular to the tangent." ],
+    [ "Chain rule", "$\\dfrac{dy}{dx} = \\dfrac{dy}{du} \\times \\dfrac{du}{dx}$", "How to differentiate a function of a function." ],
+    [ "Second derivative", "$\\dfrac{d^2y}{dx^2}$ or $f''(x)$", "The derivative of the derivative: how fast the gradient changes." ],
+    [ "Index form", "$\\dfrac{3}{x^2} = 3x^{-2}$, $\\sqrt{x} = x^{1/2}$", "Writing roots and fractions as powers before differentiating." ]
+  ],
+  "warmupBrief": "Indices and gradients of straight lines.",
+  "warmup": [
+    { "prompt": "Write $\\dfrac{1}{x^3}$ as a power of $x$.", "inputs": [ { "label": "=", "kind": "expression" } ], "answers": [ { "value": "x^-3" } ],
+      "hint": "$\\tfrac{1}{x^n} = x^{-n}$.", "solution": "$x^{-3}$." },
+    { "prompt": "Find the gradient of the line through $(1, 2)$ and $(3, 8)$.", "inputs": [ { "label": "m =", "kind": "number" } ], "answers": [ { "value": "3" } ],
+      "hint": "Rise over run.", "solution": "$\\tfrac{6}{2} = 3$." },
+    { "prompt": "A line has gradient $\\tfrac23$. Find the gradient of a line perpendicular to it.", "inputs": [ { "label": "m =", "kind": "number" } ], "answers": [ { "value": "-3/2" } ],
+      "hint": "$m_1 m_2 = -1$.", "solution": "$-\\tfrac32$." }
+  ],
+  "sections": [
+    {
+      "id": "7.1", "title": "Derivatives and gradient functions",
+      "theory": {
+        "lead": "The gradient of a curve at a point is the limit of the gradients of chords through that point as the chords shrink. For powers of $x$ it follows one rule.",
+        "rule": "$\\dfrac{d}{dx}\\left(x^n\\right) = nx^{n-1}, \\qquad \\dfrac{d}{dx}(c) = 0$",
+        "ideas": [
+          [ "From first principles", "Chord from $x$ to $x + h$ on $y = x^2$: $\\dfrac{(x + h)^2 - x^2}{h} = 2x + h \\to 2x$ as $h \\to 0$." ],
+          [ "Multiples and sums", "Differentiate term by term; constants multiplying a term stay: $\\dfrac{d}{dx}(5x^3) = 15x^2$." ],
+          [ "Rewrite first", "$\\dfrac{4}{x} = 4x^{-1}$, $\\sqrt[3]{x} = x^{1/3}$, $\\dfrac{x^2 + 1}{x} = x + x^{-1}$." ],
+          [ "Gradient at a point", "Substitute the $x$-value into $\\dfrac{dy}{dx}$, not into $y$." ]
+        ],
+        "figures": [ { "xMin": -3, "xMax": 3, "yMin": -5, "yMax": 6, "alt": "The curve y = x² and its gradient function y = 2x",
+          "curves": [ { "fn": "x^2", "from": -2.4, "to": 2.4, "label": { "x": -2.2, "y": 5.4, "text": "y = x²" } },
+            { "fn": "2x", "from": -2.5, "to": 2.8, "accent": true, "label": { "x": 2.2, "y": 3.4, "text": "dy/dx = 2x" } } ],
+          "caption": "Where $y = x^2$ falls the gradient is negative; at the bottom it is $0$." } ]
+      },
+      "worked": {
+        "title": "Differentiating mixed powers",
+        "problem": "Differentiate $y = 4x^3 - \\dfrac{6}{x} + 2\\sqrt{x}$.",
+        "steps": [
+          [ "$y = 4x^3 - 6x^{-1} + 2x^{1/2}$", "Index form." ],
+          [ "$\\dfrac{dy}{dx} = 12x^2 + 6x^{-2} + x^{-1/2}$", "Multiply by the power, reduce it by one." ],
+          [ "$= 12x^2 + \\dfrac{6}{x^2} + \\dfrac{1}{\\sqrt{x}}$", "Back to fractions." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Differentiate $5x^4 - 3x^2 + 7$.", "inputs": [ { "label": "dy/dx =", "kind": "expression" } ], "answers": [ { "value": "20x^3-6x" } ],
+          "hint": "The constant disappears.", "solution": "$20x^3 - 6x$." },
+        { "prompt": "Find the gradient of $y = \\dfrac{8}{x^2}$ at $x = 2$.", "inputs": [ { "label": "gradient =", "kind": "number" } ], "answers": [ { "value": "-2" } ],
+          "hint": "$y = 8x^{-2}$, so $\\tfrac{dy}{dx} = -16x^{-3}$.", "solution": "$-\\tfrac{16}{8} = -2$." },
+        { "prompt": "Find the gradient of $y = 3\\sqrt{x}$ at $x = 9$.", "inputs": [ { "label": "gradient =", "kind": "number" } ], "answers": [ { "value": "0.5" } ],
+          "hint": "$\\tfrac{dy}{dx} = \\tfrac32 x^{-1/2}$.", "solution": "$\\tfrac{3}{2 \\times 3} = \\tfrac12$." }
+      ],
+      "mistake": {
+        "title": "Differentiating the denominator",
+        "work": "$\\dfrac{d}{dx}\\left(\\dfrac{1}{x^3}\\right) = \\dfrac{1}{3x^2}$.",
+        "fix": "Write it as $x^{-3}$ first: $\\dfrac{d}{dx}(x^{-3}) = -3x^{-4} = -\\dfrac{3}{x^4}$.",
+        "question": { "prompt": "What is $\\dfrac{d}{dx}\\left(\\dfrac{1}{x^3}\\right)$?", "inputs": [ { "kind": "choice", "options": [ "$\\dfrac{1}{3x^2}$", "$-\\dfrac{3}{x^4}$", "$-\\dfrac{3}{x^2}$" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "Index form first.", "solution": "$-3x^{-4}$." }
+      }
+    },
+    {
+      "id": "7.2", "title": "The chain rule",
+      "theory": {
+        "lead": "A function of a function — such as $(3x - 1)^5$, where $u = 3x - 1$ sits inside a fifth power — is differentiated outside first, then multiplied by the derivative of the inside.",
+        "rule": "$\\dfrac{dy}{dx} = \\dfrac{dy}{du} \\times \\dfrac{du}{dx}, \\qquad \\dfrac{d}{dx}(ax + b)^n = an(ax + b)^{n-1}$",
+        "ideas": [
+          [ "Spot the inside", "Let $u$ be the bracket; then $y$ is a simple power of $u$." ],
+          [ "Linear inside", "For $(ax + b)^n$ the extra factor is just $a$." ],
+          [ "Roots and fractions", "$\\dfrac{1}{\\sqrt{2x + 5}} = (2x + 5)^{-1/2}$: same rule." ],
+          [ "Any inside", "$\\dfrac{d}{dx}(x^2 + 1)^3 = 3(x^2 + 1)^2 \\times 2x$." ]
+        ]
+      },
+      "worked": {
+        "title": "Two chain-rule derivatives",
+        "problem": "Differentiate (a) $(3x - 1)^5$ and (b) $\\dfrac{1}{\\sqrt{2x + 5}}$.",
+        "steps": [
+          [ "(a) $5(3x - 1)^4 \\times 3 = 15(3x - 1)^4$", "Outside, times the inside’s derivative $3$." ],
+          [ "(b) $(2x + 5)^{-1/2}$", "Index form." ],
+          [ "$-\\tfrac12(2x + 5)^{-3/2} \\times 2 = -(2x + 5)^{-3/2}$", "Times $2$, the inside’s derivative." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Differentiate $(2x + 3)^4$.", "inputs": [ { "label": "dy/dx =", "kind": "expression" } ], "answers": [ { "value": "8(2x+3)^3" } ],
+          "hint": "$4(2x + 3)^3 \\times 2$.", "solution": "$8(2x + 3)^3$." },
+        { "prompt": "Find the gradient of $y = \\sqrt{4x + 1}$ at $x = 2$.", "inputs": [ { "label": "gradient =", "kind": "number" } ], "answers": [ { "value": "2/3" } ],
+          "hint": "$\\tfrac{dy}{dx} = \\tfrac12(4x + 1)^{-1/2} \\times 4$.", "solution": "$\\tfrac{2}{\\sqrt9} = \\tfrac23$." }
+      ],
+      "mistake": {
+        "title": "Forgetting the inside",
+        "work": "$\\dfrac{d}{dx}(5 - 2x)^3 = 3(5 - 2x)^2$.",
+        "fix": "Multiply by the derivative of $5 - 2x$, which is $-2$: the answer is $-6(5 - 2x)^2$.",
+        "question": { "prompt": "What is $\\dfrac{d}{dx}(5 - 2x)^3$?", "inputs": [ { "kind": "choice", "options": [ "$3(5 - 2x)^2$", "$-6(5 - 2x)^2$", "$6(5 - 2x)^2$" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "Inside derivative $-2$.", "solution": "$3(5 - 2x)^2 \\times (-2)$." }
+      }
+    },
+    {
+      "id": "7.3", "title": "Tangents and normals",
+      "theory": {
+        "lead": "The derivative gives the gradient at a point; with the point itself, that is all a straight line needs.",
+        "rule": "$\\text{tangent: } y - y_1 = m(x - x_1), \\qquad \\text{normal: } y - y_1 = -\\dfrac{1}{m}(x - x_1)$",
+        "ideas": [
+          [ "Recipe", "Find $y_1$ if needed, find $m = \\dfrac{dy}{dx}$ at $x_1$, then use the point–gradient form." ],
+          [ "Normal", "Perpendicular to the tangent, so its gradient is the negative reciprocal $-\\dfrac1m$." ],
+          [ "Where it meets", "Put $y = 0$ or $x = 0$ for the axes; solve with the curve for a second intersection." ],
+          [ "Given a gradient", "To find where the gradient is $k$, solve $\\dfrac{dy}{dx} = k$." ]
+        ],
+        "figures": [ { "xMin": -3, "xMax": 4, "yMin": -4, "yMax": 6, "alt": "The curve y = x³ − 3x with its tangent y = 9x − 16 and normal at (2, 2)",
+          "curves": [ { "fn": "x^3-3x", "from": -2.3, "to": 2.55, "label": { "x": -2.4, "y": -3.3, "text": "y = x³ − 3x" } },
+            { "fn": "9x-16", "from": 1.35, "to": 2.45, "accent": true, "label": { "x": 2.6, "y": 5.4, "text": "tangent" } },
+            { "fn": "(20-x)/9", "from": -3, "to": 4, "dashed": true, "label": { "x": -2.3, "y": 3, "text": "normal" } } ],
+          "points": [ { "x": 2, "y": 2, "label": "(2, 2)", "dx": 10, "dy": 12 } ] } ]
+      },
+      "worked": {
+        "title": "Tangent and normal at a point",
+        "problem": "Find the tangent and the normal to $y = x^3 - 3x$ at the point $(2, 2)$.",
+        "steps": [
+          [ "$\\dfrac{dy}{dx} = 3x^2 - 3 = 9$ at $x = 2$", "Gradient of the tangent." ],
+          [ "$y - 2 = 9(x - 2) \\Rightarrow y = 9x - 16$", "The tangent." ],
+          [ "$y - 2 = -\\tfrac19(x - 2) \\Rightarrow x + 9y = 20$", "The normal, gradient $-\\tfrac19$." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Find the equation of the tangent to $y = x^2 + 3x$ at $x = 1$.", "inputs": [ { "label": "y =", "kind": "expression" } ], "answers": [ { "value": "5x-1" } ],
+          "hint": "Point $(1, 4)$, gradient $2x + 3 = 5$.", "solution": "$y - 4 = 5(x - 1)$, $y = 5x - 1$." },
+        { "prompt": "Find the equation of the normal to $y = \\dfrac{6}{x}$ at $(2, 3)$.", "inputs": [ { "label": "y =", "kind": "expression" } ], "answers": [ { "value": "2x/3+5/3" } ],
+          "hint": "$\\tfrac{dy}{dx} = -\\tfrac{6}{x^2} = -\\tfrac32$, so the normal has gradient $\\tfrac23$.", "solution": "$y - 3 = \\tfrac23(x - 2)$, $y = \\tfrac23 x + \\tfrac53$." },
+        { "prompt": "Where does that normal meet the $x$-axis?", "inputs": [ { "label": "x =", "kind": "number" } ], "answers": [ { "value": "-2.5" } ],
+          "hint": "Put $y = 0$.", "solution": "$\\tfrac23 x = -\\tfrac53$, $x = -2.5$." }
+      ],
+      "mistake": {
+        "title": "The wrong normal gradient",
+        "work": "The tangent has gradient $4$, so the normal has gradient $-4$.",
+        "fix": "Perpendicular gradients multiply to $-1$: the normal has gradient $-\\tfrac14$.",
+        "question": { "prompt": "The tangent has gradient $4$. What is the normal’s gradient?", "inputs": [ { "kind": "choice", "options": [ "$-4$", "$\\tfrac14$", "$-\\tfrac14$" ] } ], "answers": [ { "value": 2 } ],
+          "hint": "Negative reciprocal.", "solution": "$-\\tfrac14$." }
+      }
+    },
+    {
+      "id": "7.4", "title": "Second derivatives",
+      "theory": {
+        "lead": "Differentiating again measures how quickly the gradient itself is changing.",
+        "rule": "$\\dfrac{d^2y}{dx^2} = \\dfrac{d}{dx}\\left(\\dfrac{dy}{dx}\\right), \\qquad f''(x) = \\dfrac{d}{dx}f'(x)$",
+        "ideas": [
+          [ "Notation", "$\\dfrac{d^2y}{dx^2}$ is read “d two y by d x squared”; it is not $\\left(\\dfrac{dy}{dx}\\right)^2$." ],
+          [ "Meaning of the sign", "$f''(x) > 0$: the gradient is increasing (the curve bends upwards). $f''(x) < 0$: bending downwards." ],
+          [ "Chain rule twice", "$\\dfrac{d}{dx}(2x - 1)^4 = 8(2x - 1)^3$, then $\\dfrac{d^2y}{dx^2} = 48(2x - 1)^2$." ],
+          [ "Use in the next chapter", "The sign of $\\dfrac{d^2y}{dx^2}$ tells maxima from minima." ]
+        ],
+        "figures": [ { "xMin": -3, "xMax": 3, "yMin": -4, "yMax": 4, "alt": "y = x³ − 3x bending down for x < 0 and up for x > 0",
+          "curves": [ { "fn": "x^3-3x", "from": -2.2, "to": 2.2 } ],
+          "labels": [ { "x": -1.9, "y": 3.2, "text": "f″(x) < 0" }, { "x": 1.1, "y": -3.2, "text": "f″(x) > 0" } ],
+          "caption": "$f''(x) = 6x$: negative on the left, positive on the right." } ]
+      },
+      "worked": {
+        "title": "First and second derivatives",
+        "problem": "Find $\\dfrac{dy}{dx}$ and $\\dfrac{d^2y}{dx^2}$ for $y = 2x^4 - \\dfrac{3}{x}$.",
+        "steps": [
+          [ "$y = 2x^4 - 3x^{-1}$", "Index form." ],
+          [ "$\\dfrac{dy}{dx} = 8x^3 + 3x^{-2}$", "Once." ],
+          [ "$\\dfrac{d^2y}{dx^2} = 24x^2 - 6x^{-3} = 24x^2 - \\dfrac{6}{x^3}$", "Twice." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Find $\\dfrac{d^2y}{dx^2}$ for $y = (2x - 1)^4$.", "inputs": [ { "label": "d²y/dx² =", "kind": "expression" } ], "answers": [ { "value": "48(2x-1)^2" } ],
+          "hint": "First derivative $8(2x - 1)^3$.", "solution": "$24(2x - 1)^2 \\times 2 = 48(2x - 1)^2$." },
+        { "prompt": "For $y = x^3 - 6x^2$, find $\\dfrac{d^2y}{dx^2}$ at $x = 1$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "-6" } ],
+          "hint": "$\\tfrac{d^2y}{dx^2} = 6x - 12$.", "solution": "$6 - 12 = -6$." }
+      ]
+    }
+  ],
+  "formulas": [
+    [ "Power rule", "$\\dfrac{d}{dx}(x^n) = nx^{n-1}$", "7.1" ],
+    [ "Chain rule", "$\\dfrac{dy}{dx} = \\dfrac{dy}{du} \\times \\dfrac{du}{dx}$", "7.2" ],
+    [ "Linear inside", "$\\dfrac{d}{dx}(ax + b)^n = an(ax + b)^{n-1}$", "7.2" ],
+    [ "Tangent", "$y - y_1 = m(x - x_1)$", "7.3" ],
+    [ "Normal gradient", "$-\\dfrac{1}{m}$", "7.3" ],
+    [ "Second derivative", "$\\dfrac{d^2y}{dx^2} = \\dfrac{d}{dx}\\left(\\dfrac{dy}{dx}\\right)$", "7.4" ]
+  ],
+  "keyPointsSource": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018), chapter 7",
+  "keyPoints": [
+    {"n":"7.1","text":"$\\dfrac{\\mathrm d}{\\mathrm dx}(x^n) = nx^{n-1}$\nThis is true for any real power $n$, not only for positive integer values of $n$."},
+    {"n":"7.2","text":"$\\dfrac{\\mathrm d}{\\mathrm dx}[k\\mathrm f(x)] = k\\dfrac{\\mathrm d}{\\mathrm dx}[\\mathrm f(x)]$"},
+    {"n":"7.3","text":"$\\dfrac{\\mathrm d}{\\mathrm dx}[\\mathrm f(x) \\pm \\mathrm g(x)] = \\dfrac{\\mathrm d}{\\mathrm dx}[\\mathrm f(x)] \\pm \\dfrac{\\mathrm d}{\\mathrm dx}[\\mathrm g(x)]$"},
+    {"n":"7.4","text":"$\\dfrac{\\mathrm dy}{\\mathrm dx} = \\dfrac{\\mathrm dy}{\\mathrm du} \\times \\dfrac{\\mathrm du}{\\mathrm dx}$"},
+    {"n":"7.5","text":"$y - y_1 = m(x - x_1)$"},
+    {"n":"7.6","text":"$y - y_1 = -\\dfrac{1}{m}(x - x_1)$"}
+  ]
+}

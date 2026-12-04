@@ -1,0 +1,918 @@
+{
+ "chapter": "pm23-differential-equations",
+ "version": 2,
+ "title": "Exit test · Differential equations",
+ "intro": "The End-of-chapter review exercise of the coursebook. Type solutions as expressions (e.g. y = …); any equivalent form is accepted. Numerical answers to 3 significant figures.",
+ "source": {
+  "book": "pm23",
+  "bookTitle": "Pure Mathematics 2 & 3 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 10,
+  "exercise": "End-of-chapter review exercise 10",
+  "printed": [
+   262,
+   264
+  ],
+  "pdf": [
+   274,
+   276
+  ],
+  "answers": {
+   "printed": [
+    343,
+    344
+   ],
+   "pdf": [
+    355,
+    356
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Version 2: the review exercise as printed in the coursebook (used with the school's permission), keys from the book's Answers, each solution checked against its differential equation numerically (Runge–Kutta). Question 17: the book prints 1.09; the solution of the printed equation gives x = 2e^(π/8) − 2 = 0.962, which is the key.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "stem": "The variables $x$ and $y$ satisfy the differential equation $\\dfrac{dy}{dx} = x^2e^{y + 2x}$ and it is given that $y = 0$ when $x = 0$.",
+   "source": {
+    "question": "1",
+    "printed": 262,
+    "pdf": 274
+   },
+   "parts": [
+    {
+     "id": "q1",
+     "label": "",
+     "prompt": "Solve the differential equation and obtain an expression for $y$ in terms of $x$.",
+     "marks": 9,
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "-ln(5/4-exp(2x)/4+x exp(2x)/2-x^2 exp(2x)/2)"
+      }
+     },
+     "source": {
+      "item": "1"
+     },
+     "solution": "$\\int e^{-y}dy = \\int x^2e^{2x}dx$: $-e^{-y} = e^{2x}\\left(\\tfrac{x^2}{2} - \\tfrac x2 + \\tfrac14\\right) - \\tfrac54$; $y = -\\ln\\left(\\tfrac54 - \\tfrac14e^{2x} + \\tfrac x2e^{2x} - \\tfrac12x^2e^{2x}\\right)$."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "stem": "The number of birds, $x$, in a particular area of land is recorded every year for $t$ years. $x$ is to be modelled as a continuous variable. The rate of change of the number of birds over time is modelled by $\\dfrac{dx}{dt} = \\dfrac{x(2500 - x)}{5000}$. It is given that $x = 500$ when $t = 0$.",
+   "source": {
+    "question": "2",
+    "printed": 262,
+    "pdf": 274
+   },
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "Find an expression for $x$ in terms of $t$.",
+     "marks": 9,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "expression",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "2500exp(t/2)/(4+exp(t/2))"
+      }
+     },
+     "source": {
+      "item": "2a"
+     },
+     "solution": "Partial fractions: $\\tfrac{1}{2500}\\ln\\tfrac{x}{2500 - x} = \\tfrac{t}{5000} + C$; $\\tfrac{x}{2500 - x} = \\tfrac14e^{t/2}$: $x = \\tfrac{2500e^{t/2}}{4 + e^{t/2}}$."
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "How many birds does the model suggest there will be in the long term?",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number →"
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "2500"
+      }
+     },
+     "source": {
+      "item": "2b"
+     },
+     "solution": "As $t \\to \\infty$, $x \\to 2500$."
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "stem": "",
+   "source": {
+    "question": "3",
+    "printed": 262,
+    "pdf": 274
+   },
+   "parts": [
+    {
+     "id": "q3",
+     "label": "",
+     "prompt": "Given that $y = 2$ when $x = 0$, solve the differential equation $y^3\\dfrac{dy}{dx} = 1 + y^4$ obtaining an expression for $y^4$ in terms of $x$.",
+     "marks": 6,
+     "inputs": [
+      {
+       "id": "y4",
+       "kind": "expression",
+       "label": "y⁴ ="
+      }
+     ],
+     "key": {
+      "y4": {
+       "value": "17exp(4x)-1"
+      }
+     },
+     "source": {
+      "item": "3"
+     },
+     "solution": "$\\tfrac14\\ln(1 + y^4) = x + C$, $C = \\tfrac14\\ln17$: $y^4 = 17e^{4x} - 1$."
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "stem": "The gradient of a curve is such that, at the point $(x, y)$, the gradient of the curve is proportional to $x\\sqrt y$. At the point $(3, 4)$ the gradient of this curve is $-5$.",
+   "source": {
+    "question": "4",
+    "printed": 262,
+    "pdf": 274
+   },
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "Form and solve a differential equation to find the equation of this curve.",
+     "marks": 7,
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y =",
+       "hint": "e.g. ((a − bx²)/c)²"
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "((93-5x^2)/24)^2"
+      }
+     },
+     "source": {
+      "item": "4a"
+     },
+     "solution": "$\\tfrac{dy}{dx} = kx\\sqrt y$, $k = -\\tfrac56$; $2\\sqrt y = -\\tfrac{5}{12}x^2 + \\tfrac{31}{4}$: $24\\sqrt y = 93 - 5x^2$."
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "Find the gradient of the curve at the point $(-3, 4)$.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "g",
+       "kind": "number",
+       "label": "gradient ="
+      }
+     ],
+     "key": {
+      "g": {
+       "value": "5"
+      }
+     },
+     "source": {
+      "item": "4b"
+     },
+     "solution": "$-\\tfrac56(-3)(2) = 5$."
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "stem": "",
+   "source": {
+    "question": "5",
+    "printed": 262,
+    "pdf": 274
+   },
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "Given that $x < 5$, find $\\displaystyle\\int\\frac{50}{(5 - x)(10 - x)}\\,dx$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "i",
+       "kind": "expression",
+       "label": "∫ … dx ="
+      }
+     ],
+     "key": {
+      "i": {
+       "value": "10ln(10-x)-10ln(5-x)",
+       "plusC": true
+      }
+     },
+     "source": {
+      "item": "5a"
+     },
+     "solution": "$\\tfrac{10}{5 - x} - \\tfrac{10}{10 - x}$: $10(\\ln|10 - x| - \\ln|5 - x|) + C$."
+    },
+    {
+     "id": "q5bi",
+     "label": "b i",
+     "prompt": "A chemical reaction takes place between two substances $A$ and $B$. When this happens, a third substance, $C$, is produced. After $t$ hours there are $5 - x$ grams of $A$, there are $10 - x$ grams of $B$ and there are $x$ grams of $C$ present. The rate of increase of $x$ is proportional to the product of $5 - x$ and $10 - x$. Initially, $x = 0$ and the rate of increase of $x$ is 1 gram per hour. Show that $x$ and $t$ satisfy the differential equation $50\\dfrac{dx}{dt} = (5 - x)(10 - x)$.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "5bi"
+     },
+     "criteria": "B1 uses the initial rate to find $k = \\tfrac{1}{50}$.",
+     "solution": "$\\tfrac{dx}{dt} = k(5 - x)(10 - x)$ with $1 = 50k$."
+    },
+    {
+     "id": "q5bii",
+     "label": "b ii",
+     "prompt": "Solve this equation, giving $x$ in terms of $t$.",
+     "marks": 6,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "expression",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "10(exp(t/10)-1)/(2exp(t/10)-1)"
+      }
+     },
+     "source": {
+      "item": "5bii"
+     },
+     "solution": "$10\\ln\\tfrac{10 - x}{5 - x} = t + 10\\ln2$: $x = \\tfrac{10(e^{t/10} - 1)}{2e^{t/10} - 1}$."
+    },
+    {
+     "id": "q5biii",
+     "label": "b iii",
+     "prompt": "According to the model, approximately how many grams of chemical $C$ are produced by the reaction?",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "about",
+       "suffix": "grams"
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "5"
+      }
+     },
+     "source": {
+      "item": "5biii"
+     },
+     "solution": "As $t \\to \\infty$, $x \\to 5$."
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "stem": "The variables $x$ and $y$ are related by the differential equation $\\dfrac{dy}{dx} = \\dfrac{xe^x}{5y^4}$. It is given that $y = 4$ when $x = 0$.",
+   "source": {
+    "question": "6",
+    "printed": 262,
+    "pdf": 274
+   },
+   "parts": [
+    {
+     "id": "q6",
+     "label": "",
+     "prompt": "Find a particular solution of the differential equation and hence find the value of $y$ when $x = 3.5$.",
+     "marks": 8,
+     "inputs": [
+      {
+       "id": "y5",
+       "kind": "expression",
+       "label": "y⁵ ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y (x = 3.5) ="
+      }
+     ],
+     "key": {
+      "y5": {
+       "value": "x exp(x)-exp(x)+1025"
+      },
+      "y": {
+       "value": "4.063416882617504",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "6"
+     },
+     "solution": "$y^5 = xe^x - e^x + 1025$; at $x = 3.5$: $y = 4.06$."
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "stem": "",
+   "source": {
+    "question": "7",
+    "printed": 262,
+    "pdf": 274
+   },
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "Use the substitution $u = \\sqrt{y^4 - 1}$ to find $\\displaystyle\\int\\frac{y^3}{\\sqrt{y^4 - 1}}\\,dy$.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "i",
+       "kind": "expression",
+       "label": "∫ … dy ="
+      }
+     ],
+     "key": {
+      "i": {
+       "value": "sqrt(y^4-1)/2",
+       "plusC": true
+      }
+     },
+     "source": {
+      "item": "7a"
+     },
+     "solution": "$du = \\tfrac{2y^3}{\\sqrt{y^4 - 1}}dy$: $\\tfrac12\\sqrt{y^4 - 1} + C$."
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "Given that $\\dfrac{dy}{dx} = \\dfrac{(2x + 1)\\sqrt{y^4 - 1}}{xy^3}$, $y = \\sqrt3$ when $x = 1$, find a relationship between $x$ and $y$.",
+     "marks": 6,
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "expression",
+       "label": "½√(y⁴ − 1) =",
+       "hint": "in terms of x"
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "2x+ln(x)+sqrt(2)-2"
+      }
+     },
+     "source": {
+      "item": "7b"
+     },
+     "solution": "$\\tfrac12\\sqrt{y^4 - 1} = 2x + \\ln|x| + \\sqrt2 - 2$."
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "stem": "The height, $h$ metres, of a cherry tree is recorded every year for $t$ years after it is planted. It is thought that the height of the tree is increasing at a rate proportional to $8 - h$. When the tree is planted it is 0.5 metres tall and after 5 years it is 2 metres tall.",
+   "source": {
+    "question": "8",
+    "printed": 263,
+    "pdf": 275
+   },
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "Form and solve a differential equation to model this information. Give your answer in the form $h = \\mathrm f(t)$.",
+     "marks": 6,
+     "inputs": [
+      {
+       "id": "h",
+       "kind": "expression",
+       "label": "h ="
+      }
+     ],
+     "key": {
+      "h": {
+       "value": "8-7.5exp(ln(0.8)t/5)"
+      }
+     },
+     "source": {
+      "item": "8a"
+     },
+     "solution": "$\\tfrac{dh}{dt} = k(8 - h)$: $h = 8 - 7.5e^{(\\frac15\\ln0.8)t}$."
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "According to the model, what will the height of the cherry tree be when it is fully grown?",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "h",
+       "kind": "number",
+       "label": "height →",
+       "suffix": "m"
+      }
+     ],
+     "key": {
+      "h": {
+       "value": "8"
+      }
+     },
+     "source": {
+      "item": "8b"
+     },
+     "solution": "As $t \\to \\infty$, $h \\to 8$."
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "stem": "The variables $x$ and $y$ satisfy the differential equation $\\dfrac{dy}{dx} = e^{3(x + y)}$ and $y = 0$ when $x = 0$.",
+   "source": {
+    "question": "9",
+    "printed": 263,
+    "pdf": 275
+   },
+   "parts": [
+    {
+     "id": "q9",
+     "label": "",
+     "prompt": "Solve the differential equation and obtain an expression for $y$ in terms of $x$.",
+     "marks": 6,
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "-ln(2-exp(3x))/3"
+      }
+     },
+     "source": {
+      "item": "9"
+     },
+     "solution": "$-\\tfrac13e^{-3y} = \\tfrac13e^{3x} - \\tfrac23$: $y = -\\tfrac13\\ln(2 - e^{3x})$."
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "stem": "At the start of a reaction, there are $x$ grams of chemical $X$ present. At time $t$ seconds after the start, the rate of decrease of $x$ is proportional to $xt$.",
+   "source": {
+    "question": "10",
+    "printed": 263,
+    "pdf": 275
+   },
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "Using $k$ as constant of proportionality, where $k > 0$, form a differential equation to model this reaction rate.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "d",
+       "kind": "expression",
+       "label": "dx/dt ="
+      }
+     ],
+     "key": {
+      "d": {
+       "value": "-k x t"
+      }
+     },
+     "source": {
+      "item": "10a"
+     },
+     "solution": "$\\tfrac{dx}{dt} = -kxt$."
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "Solve the differential equation obtaining a relation between $x$, $t$ and $k$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "ln x = …"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "10b"
+     },
+     "criteria": "M1 separates. A1 $\\ln x$. A1 $-\\tfrac{kt^2}{2}$. B1 constant. A1 a correct relation.",
+     "solution": "$\\ln x = -\\tfrac{kt^2}{2} + C$."
+    },
+    {
+     "id": "q10c",
+     "label": "c",
+     "prompt": "Initially, there are 150 grams of chemical $X$ present and after 10 seconds this has decreased to 120 grams. Find the time after the start of the reaction when the amount of chemical $X$ has decreased to 1 gram.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "t",
+       "kind": "number",
+       "label": "t =",
+       "suffix": "s"
+      }
+     ],
+     "key": {
+      "t": {
+       "value": "47.38645566988909",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "10c"
+     },
+     "solution": "$k = -\\tfrac{\\ln0.8}{50}$; $\\ln\\tfrac{1}{150} = -\\tfrac{kt^2}{2}$: $t = 47.4$ s."
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "stem": "",
+   "source": {
+    "question": "11",
+    "printed": 263,
+    "pdf": 275
+   },
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "Using partial fractions find $\\displaystyle\\int\\frac{1}{P(5 - P)}\\,dP$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "i",
+       "kind": "expression",
+       "label": "∫ … dP ="
+      }
+     ],
+     "key": {
+      "i": {
+       "value": "(ln(P)-ln(5-P))/5",
+       "plusC": true
+      }
+     },
+     "source": {
+      "item": "11a"
+     },
+     "solution": "$\\tfrac15\\left(\\tfrac1P + \\tfrac{1}{5 - P}\\right)$: $\\tfrac15(\\ln|P| - \\ln|5 - P|) + C$."
+    },
+    {
+     "id": "q11b",
+     "label": "b",
+     "prompt": "Given that $P = 3$ when $t = 0$, solve the differential equation $\\dfrac{dP}{dt} = P(5 - P)$, obtaining an expression for $P$ in terms of $t$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "P",
+       "kind": "expression",
+       "label": "P ="
+      }
+     ],
+     "key": {
+      "P": {
+       "value": "15exp(5t)/(2+3exp(5t))"
+      }
+     },
+     "source": {
+      "item": "11b"
+     },
+     "solution": "$\\tfrac{P}{5 - P} = \\tfrac32e^{5t}$: $P = \\tfrac{15e^{5t}}{2 + 3e^{5t}}$."
+    },
+    {
+     "id": "q11c",
+     "label": "c",
+     "prompt": "Describe what happens to $P$ when $t \\to \\infty$.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "l",
+       "kind": "number",
+       "label": "P →"
+      }
+     ],
+     "key": {
+      "l": {
+       "value": "5"
+      }
+     },
+     "source": {
+      "item": "11c"
+     },
+     "solution": "$P \\to 5$."
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "stem": "The population of a country was 50 million in 2000 and 60 million in 2010. The rate of increase of the population is modelled by $\\dfrac{dP}{dt} = \\dfrac{kP(100 - P)}{100}$.",
+   "source": {
+    "question": "12",
+    "printed": 263,
+    "pdf": 275
+   },
+   "parts": [
+    {
+     "id": "q12",
+     "label": "",
+     "prompt": "Use the model to predict the population of the country in 2025.",
+     "marks": 7,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "population ≈",
+       "suffix": "million"
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "73.37363472028701",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "12"
+     },
+     "solution": "$P = \\tfrac{100}{1 + e^{-kt}}$ with $e^{-10k} = \\tfrac23$: $P(25) = \\tfrac{100}{1 + (2/3)^{2.5}} = 73.4$ million."
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "stem": "",
+   "source": {
+    "question": "13",
+    "printed": 263,
+    "pdf": 275
+   },
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "a",
+     "prompt": "Use the substitution $u = x^2$ to find $\\displaystyle\\int x\\sin x^2\\,dx$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "i",
+       "kind": "expression",
+       "label": "∫ … dx ="
+      }
+     ],
+     "key": {
+      "i": {
+       "value": "-cos(x^2)/2",
+       "plusC": true
+      }
+     },
+     "source": {
+      "item": "13a"
+     },
+     "solution": "$\\tfrac12\\int\\sin u\\,du = -\\tfrac12\\cos x^2 + c$."
+    },
+    {
+     "id": "q13b",
+     "label": "b",
+     "prompt": "Given that $\\dfrac{dy}{dx} = \\dfrac{x\\sin x^2}{y}$, $y = -1$ when $x = 0$, find a relationship between $x$ and $y$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "expression",
+       "label": "y² ="
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "2-cos(x^2)"
+      }
+     },
+     "source": {
+      "item": "13b"
+     },
+     "solution": "$\\tfrac{y^2}{2} = -\\tfrac12\\cos x^2 + 1$."
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "stem": "",
+   "source": {
+    "question": "14",
+    "printed": 263,
+    "pdf": 275
+   },
+   "parts": [
+    {
+     "id": "q14",
+     "label": "",
+     "prompt": "Solve the differential equation $\\dfrac{dy}{dx} = \\dfrac{\\tan x}{e^{3y}}$ given that $x = 0$ when $y = 0$. Give your answer in the form $y = \\mathrm f(x)$.",
+     "marks": 6,
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "ln(1-3ln(cos(x)))/3"
+      }
+     },
+     "source": {
+      "item": "14"
+     },
+     "solution": "$\\tfrac13e^{3y} = -\\ln|\\cos x| + \\tfrac13$: $y = \\tfrac13\\ln(1 - 3\\ln|\\cos x|)$."
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "stem": "There are 2000 mice in a field. At time $t$ hours, $x$ mice are infected with a disease. The rate of increase of the number of mice infected is proportional to the product of the number of mice infected and the number of mice not infected. Initially 500 mice are infected and the disease is spreading at a rate of 50 mice per hour.",
+   "source": {
+    "question": "15",
+    "printed": 263,
+    "pdf": 275
+   },
+   "parts": [
+    {
+     "id": "q15a",
+     "label": "a",
+     "prompt": "Form and solve a differential equation to model this data. Give your answer in the form $t = \\mathrm f(x)$.",
+     "marks": 7,
+     "inputs": [
+      {
+       "id": "t",
+       "kind": "expression",
+       "label": "t ="
+      }
+     ],
+     "key": {
+      "t": {
+       "value": "7.5ln(3x/(2000-x))"
+      }
+     },
+     "source": {
+      "item": "15a"
+     },
+     "solution": "$\\tfrac{dx}{dt} = k(2000 - x)x$, $k = \\tfrac{1}{15000}$: $t = \\tfrac{15}{2}\\ln\\left(\\tfrac{3x}{2000 - x}\\right)$."
+    },
+    {
+     "id": "q15b",
+     "label": "b",
+     "prompt": "Find how long it takes for 1900 mice to be infected.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "t",
+       "kind": "number",
+       "label": "t =",
+       "suffix": "hours"
+      }
+     ],
+     "key": {
+      "t": {
+       "value": "7.5ln(57)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "15b"
+     },
+     "solution": "$7.5\\ln57 = 30.3$ hours."
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "stem": "The variables $x$ and $y$ are related by the differential equation $x\\dfrac{dy}{dx} = 1 - y^2$. When $x = 2$, $y = 0$.",
+   "source": {
+    "question": "16",
+    "printed": 264,
+    "pdf": 276
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q6 November 2012",
+   "parts": [
+    {
+     "id": "q16",
+     "label": "",
+     "prompt": "Solve the differential equation, obtaining an expression for $y$ in terms of $x$.",
+     "marks": 8,
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "(x^2-4)/(x^2+4)"
+      }
+     },
+     "source": {
+      "item": "16"
+     },
+     "solution": "$\\tfrac12\\ln\\tfrac{1 + y}{1 - y} = \\ln x - \\ln2$: $y = \\tfrac{x^2 - 4}{x^2 + 4}$."
+    }
+   ]
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "stem": "The variables $x$ and $\\theta$ satisfy the differential equation $\\dfrac{dx}{d\\theta} = (x + 2)\\sin^2 2\\theta$, and it is given that $x = 0$ when $\\theta = 0$.",
+   "source": {
+    "question": "17",
+    "printed": 264,
+    "pdf": 276
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q8 November 2015",
+   "parts": [
+    {
+     "id": "q17",
+     "label": "",
+     "prompt": "Solve the differential equation and calculate the value of $x$ when $\\theta = \\tfrac14\\pi$, giving your answer correct to 3 significant figures.",
+     "marks": 9,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "2exp(pi/8)-2",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "17"
+     },
+     "solution": "$\\ln|x + 2| = \\tfrac\\theta2 - \\tfrac18\\sin4\\theta + \\ln2$; at $\\theta = \\tfrac\\pi4$: $x = 2e^{\\pi/8} - 2 = 0.962$. (The book prints 1.09; integrating the equation gives 0.962.)"
+    }
+   ]
+  }
+ ]
+}

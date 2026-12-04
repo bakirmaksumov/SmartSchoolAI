@@ -51,6 +51,7 @@ builder.Services.AddScoped<AdminInsights>();
 // A* Math: the chapters (content loaded once) and students' saved progress.
 builder.Services.AddSingleton<SmartSchoolAI.Services.AMath.AMathCatalog>();
 builder.Services.AddScoped<SmartSchoolAI.Services.AMath.AMathProgressService>();
+builder.Services.AddScoped<SmartSchoolAI.Services.AMath.ExitTestService>();
 builder.Services.AddMemoryCache();
 builder.Services.AddHostedService<ActivityRetentionSweep>();
 // Marks submissions whose AI marking was cut short by a restart (GradingPending still set).

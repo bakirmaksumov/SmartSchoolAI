@@ -1,0 +1,687 @@
+{
+ "chapter": "ps2-sampling",
+ "version": 2,
+ "title": "Exit test · Sampling",
+ "intro": "The End-of-chapter review exercise of the coursebook. Give answers to 3 significant figures; small differences from normal tables are accepted. Explanations and sampling methods are marked by your teacher.",
+ "source": {
+  "book": "ps2",
+  "bookTitle": "Probability & Statistics 2 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 5,
+  "exercise": "End-of-chapter review exercise 5",
+  "printed": [
+   118,
+   119
+  ],
+  "pdf": [
+   130,
+   131
+  ],
+  "answers": {
+   "printed": [
+    165,
+    166
+   ],
+   "pdf": [
+    177,
+    178
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Version 2: the review exercise as printed in the coursebook (used with the school's permission), keys from the book's Answers, each recomputed. Question 2c follows the book's 0.0207, which uses a continuity correction (349.5).",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "stem": "The mean and standard deviation of the time spent by visitors at an art gallery are 3.5 hours and 1.5 hours, respectively.",
+   "source": {
+    "question": "1",
+    "printed": 118,
+    "pdf": 130
+   },
+   "parts": [
+    {
+     "id": "q1ai",
+     "label": "a i",
+     "prompt": "Find the probability that the mean time spent in the art gallery by a random sample of 60 people is more than 4 hours.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.00491164",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "1ai"
+     },
+     "solution": "$\\bar X \\approx \\mathrm N\\left(3.5, \\tfrac{1.5^2}{60}\\right)$ by the central limit theorem: $1 - \\Phi(2.582) = 0.0049$."
+    },
+    {
+     "id": "q1aii",
+     "label": "a ii",
+     "prompt": "Find the probability that the mean time spent in the art gallery by a random sample of 20 people is less than 4 hours.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.93198144",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "1aii"
+     },
+     "solution": "$\\bar X \\sim \\mathrm N\\left(3.5, \\tfrac{1.5^2}{20}\\right)$: $\\Phi(1.491) = 0.932$."
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "What assumption(s), if any, did you need to make in part a ii?",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Assumption…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "1b"
+     },
+     "criteria": "B1 the times spent are normally distributed (the sample of 20 is too small for the central limit theorem).",
+     "solution": "The original distribution (time spent) is normal, since $n$ is only 20."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "stem": "The score on a four-sided spinner is given by the random variable $X$ with probability distribution as shown in the table.",
+   "source": {
+    "question": "2",
+    "printed": 118,
+    "pdf": 130
+   },
+   "table": {
+    "rows": [
+     [
+      "x",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     [
+      "P(X = x)",
+      "0.1",
+      "0.4",
+      "0.2",
+      "0.3"
+     ]
+    ],
+    "rowHeads": true
+   },
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "Show that the variance is 1.01.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "2a"
+     },
+     "criteria": "B1 $\\mathrm E(X) = 3.7$. M1 $\\sum x^2 p - \\mu^2$. A1 1.01.",
+     "solution": "$\\mathrm E(X) = 3.7$; $\\mathrm{Var}(X) = 2^2 \\times 0.1 + 3^2 \\times 0.4 + 4^2 \\times 0.2 + 5^2 \\times 0.3 - 3.7^2 = 1.01$."
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "The spinner is spun 100 times and each score noted. Let $S$ be the random variable for the sum of 100 observations. Write down the approximate distribution of $S$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "S ~ N( mean ="
+      },
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "variance =",
+       "suffix": ")"
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "370"
+      },
+      "v": {
+       "value": "101"
+      }
+     },
+     "source": {
+      "item": "2b"
+     },
+     "solution": "$S \\sim \\mathrm N(100 \\times 3.7, 100 \\times 1.01) = \\mathrm N(370, 101)$."
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "Use a normal distribution to work out the probability that the sum of the 100 observations is less than 350. Explain why you can use the normal distribution in this situation.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      },
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Explain…"
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.02068382",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "2c"
+     },
+     "criteria": "B1 central limit theorem: $n$ is large, so $S$ is approximately normal.",
+     "solution": "Scores are whole numbers, so use 349.5: $\\Phi\\left(\\tfrac{349.5 - 370}{\\sqrt{101}}\\right) = \\Phi(-2.040) = 0.0207$. The central limit theorem means $S$ is approximately normal ($n = 100$ is large)."
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "stem": "",
+   "source": {
+    "question": "3",
+    "printed": 118,
+    "pdf": 130
+   },
+   "parts": [
+    {
+     "id": "q3",
+     "label": "",
+     "prompt": "The burn time, in minutes, for a certain brand of candle can be modelled by a normal distribution with mean 90 and standard deviation 15.6. Find the probability that a random sample of five candles, each one lit immediately after another burns out, will burn for a total of 500 minutes or less.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.92412492",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "3"
+     },
+     "solution": "Total $\\sim \\mathrm N(450, 5 \\times 15.6^2) = \\mathrm N(450, 1216.8)$: $\\Phi(1.433) = 0.924$."
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "stem": "A random sample of 35 observations is to be taken from a normal distribution with mean 15 and variance 9. If $\\bar X$ is the sample mean, find:",
+   "source": {
+    "question": "4",
+    "printed": 118,
+    "pdf": 130
+   },
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "$\\mathrm P(\\bar X < 16.2)$",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.99101976",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "4a"
+     },
+     "solution": "$\\bar X \\sim \\mathrm N\\left(15, \\tfrac{9}{35}\\right)$: $\\Phi(2.366) = 0.991$."
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "the value of $k$, where $\\mathrm P(\\bar X < k) = 0.75$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "15.34202873",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "4b"
+     },
+     "solution": "$k = 15 + 0.674 \\times \\tfrac{3}{\\sqrt{35}} = 15.3$."
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "stem": "There are 12 equally talented children at a sports club. Jamil wishes to choose one child at random from these children to represent the club. The children are numbered 1, 2, 3 and so on up to 12. Jamil then throws two ordinary fair dice, each numbered 1 to 6, and he finds the sum of the scores. He chooses the child whose number is the same as the sum of the scores.",
+   "source": {
+    "question": "5",
+    "printed": 118,
+    "pdf": 130
+   },
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "Explain why this is a biased method of choosing a child.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Explain…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "5a"
+     },
+     "criteria": "B1 child 1 cannot be chosen / sums are not equally likely. B1 e.g. 7 has probability $\\tfrac16$ but 2 has $\\tfrac{1}{36}$.",
+     "solution": "Not all sums of scores have the same probability (child 1 can never be chosen; 7 is the most likely)."
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "Describe briefly an unbiased method of choosing a child.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Describe…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "5b"
+     },
+     "criteria": "B1 a method giving each child probability $\\tfrac{1}{12}$. B1 described clearly (e.g. how numbers outside 1–12 are ignored).",
+     "solution": "Any valid method: random number tables, numbered pieces of paper drawn from a hat, a calculator or spreadsheet random number function, etc."
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "stem": "Dominic wishes to choose a random sample of five students from the 150 students in his year. He numbers the students from 1 to 150. Then he uses his calculator to generate five random numbers between 0 and 1. He multiplies each random number by 150 and rounds up to the next whole number to give a student number.",
+   "source": {
+    "question": "6",
+    "printed": 118,
+    "pdf": 130
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 73 Q2 November 2016",
+   "parts": [
+    {
+     "id": "q6i",
+     "label": "i",
+     "prompt": "Dominic’s first random number is 0.392. Find the student number that is produced by this random number.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "student number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "59"
+      }
+     },
+     "source": {
+      "item": "6i"
+     },
+     "solution": "$0.392 \\times 150 = 58.8$, rounded up: 59."
+    },
+    {
+     "id": "q6ii",
+     "label": "ii",
+     "prompt": "Dominic’s second student number is 104. Find a possible random number that would produce this student number.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "random number =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "0.69",
+       "tol": 0.003
+      }
+     },
+     "source": {
+      "item": "6ii"
+     },
+     "solution": "Any value from 0.687 to 0.693 (3 s.f.): $103 < 150r \\le 104$."
+    },
+    {
+     "id": "q6iii",
+     "label": "iii",
+     "prompt": "Explain briefly why five random numbers may not be enough to produce a sample of five student numbers.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Explain…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "6iii"
+     },
+     "criteria": "B1 the same student number may come up twice.",
+     "solution": "Repeats may occur, so another random number would have to be chosen."
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "stem": "It is known that the number, $N$, of words contained in the leading article each day in a certain newspaper can be modelled by a normal distribution with mean 352 and variance 29. A researcher takes a random sample of 10 leading articles and finds the sample mean, $\\bar N$, of $N$.",
+   "source": {
+    "question": "7",
+    "printed": 119,
+    "pdf": 131
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 73 Q1 November 2015",
+   "parts": [
+    {
+     "id": "q7i",
+     "label": "i",
+     "prompt": "State the distribution of $\\bar N$, giving the values of any parameters.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "N̄ ~ N( mean ="
+      },
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "variance =",
+       "suffix": ")"
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "352"
+      },
+      "v": {
+       "value": "2.9"
+      }
+     },
+     "source": {
+      "item": "7i"
+     },
+     "solution": "$\\bar N \\sim \\mathrm N(352, 2.9)$."
+    },
+    {
+     "id": "q7ii",
+     "label": "ii",
+     "prompt": "Find $\\mathrm P(\\bar N > 354)$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.12010933",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "7ii"
+     },
+     "solution": "$1 - \\Phi\\left(\\tfrac{2}{\\sqrt{2.9}}\\right) = 1 - \\Phi(1.174) = 0.120$."
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "stem": "Jyothi wishes to choose a representative sample of 5 students from the 82 members of her school year.",
+   "source": {
+    "question": "8",
+    "printed": 119,
+    "pdf": 131
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 73 Q1 June 2015",
+   "parts": [
+    {
+     "id": "q8i",
+     "label": "i",
+     "prompt": "She considers going into the canteen and choosing a table with five students from her year sitting at it, and using these five people as her sample. Give two reasons why this method is unsatisfactory.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Two reasons…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "8i"
+     },
+     "criteria": "B1 students at one table are likely to be friends / similar. B1 only students who use the canteen can be chosen.",
+     "solution": "They are likely to be friends if sitting at the same table; it only considers people who use the canteen."
+    },
+    {
+     "id": "q8ii",
+     "label": "ii",
+     "prompt": "Jyothi decides to use another method. She numbers all the students in her year from 1 to 82. Then she uses her calculator and generates the following random numbers: 231492 762305 346280. From these numbers, she obtains the student numbers 23, 14, 76, 5, 34 and 62. Explain how Jyothi obtained these student numbers from the list of random numbers.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Explain…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "8ii"
+     },
+     "criteria": "B1 split into 2-digit numbers. B1 ignore numbers over 82 (and 00). B1 ignore repeats.",
+     "solution": "She took 2-digit numbers in order, ignored numbers greater than 82 and ignored repeats."
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "stem": "The editor of a magazine wishes to obtain the views of a random sample of readers about the future of the magazine.",
+   "source": {
+    "question": "9",
+    "printed": 119,
+    "pdf": 131
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 73 Q2 November 2010",
+   "parts": [
+    {
+     "id": "q9i",
+     "label": "i",
+     "prompt": "A sub-editor proposes that they include in one issue of the magazine a questionnaire for readers to complete and return. Give two reasons why the readers who return the questionnaire would not form a random sample.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Two reasons…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "9i"
+     },
+     "criteria": "B1 only readers of that one issue. B1 only those who choose to reply (self-selected).",
+     "solution": "The sample includes only readers of that issue; it includes only readers who care sufficiently to complete and return the questionnaire."
+    },
+    {
+     "id": "q9ii",
+     "label": "ii",
+     "prompt": "The editor decides to use a table of random numbers to select a random sample of 50 readers from the 7302 regular readers. These regular readers are numbered from 1 to 7302. The first few random numbers which the editor obtains from the table are as follows: 49757 80239 52038 60882. Use these random numbers to select the first three members in the sample.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Three reader numbers…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "9ii"
+     },
+     "criteria": "B1 4-digit numbers in sequence, ignoring those over 7302. B1 4975, 3952, 386 (or 4975, 5203, 6088).",
+     "solution": "Taking 4-digit numbers in order: 4975, 3952, (0)386 — or, using the first four digits of each block: 4975, 5203, 6088."
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "stem": "The lengths of time people take to complete a certain type of puzzle are normally distributed with mean 48.8 minutes and standard deviation 15.6 minutes. The random variable $X$ represents the time taken, in minutes, by a randomly chosen person to solve this type of puzzle. The times taken by random samples of 5 people are noted. The mean time $\\bar X$ is calculated for each sample.",
+   "source": {
+    "question": "10",
+    "printed": 119,
+    "pdf": 131
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 7 Q2 June 2008",
+   "parts": [
+    {
+     "id": "q10i",
+     "label": "i",
+     "prompt": "State the distribution of $\\bar X$, giving the values of any parameters.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "X̄ ~ N( mean ="
+      },
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "variance =",
+       "hint": "exact or 3 s.f.",
+       "suffix": ")"
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "48.8"
+      },
+      "v": {
+       "value": "48.672",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "10i"
+     },
+     "solution": "$\\bar X \\sim \\mathrm N\\left(48.8, \\tfrac{15.6^2}{5}\\right) = \\mathrm N(48.8, 48.672)$."
+    },
+    {
+     "id": "q10ii",
+     "label": "ii",
+     "prompt": "Find $\\mathrm P(\\bar X < 50)$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.56828329",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "10ii"
+     },
+     "solution": "$\\Phi\\left(\\tfrac{1.2}{6.977}\\right) = \\Phi(0.172) = 0.568$."
+    }
+   ]
+  }
+ ]
+}

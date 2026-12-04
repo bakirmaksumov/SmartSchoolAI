@@ -1,0 +1,685 @@
+{
+ "chapter": "ps2-linear-combinations",
+ "version": 2,
+ "title": "Exit test · Linear combinations of random variables",
+ "intro": "The End-of-chapter review exercise of the coursebook. Give answers to 3 significant figures; small differences from normal tables are accepted.",
+ "source": {
+  "book": "ps2",
+  "bookTitle": "Probability & Statistics 2 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 3,
+  "exercise": "End-of-chapter review exercise 3",
+  "printed": [
+   68,
+   69
+  ],
+  "pdf": [
+   80,
+   81
+  ],
+  "answers": {
+   "printed": [
+    161,
+    161
+   ],
+   "pdf": [
+    173,
+    173
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Version 2: the review exercise as printed in the coursebook (used with the school's permission), keys from the book's Answers, each recomputed. Question 1: the standard deviation in °F is 1.8 × 4 = 7.2; the book prints 3.6.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "stem": "",
+   "source": {
+    "question": "1",
+    "printed": 68,
+    "pdf": 80
+   },
+   "parts": [
+    {
+     "id": "q1",
+     "label": "",
+     "prompt": "Over a long period, it has been found that the average temperature in an area of California is 17.6 °C. The standard deviation in temperature is 4 °C. Using the conversion F = 1.8C + 32, where F is the temperature in degrees Fahrenheit (°F) and C is the temperature in degrees Celsius (°C), work out the average temperature and standard deviation in temperature in degrees Fahrenheit.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "mean =",
+       "suffix": "°F"
+      },
+      {
+       "id": "s",
+       "kind": "number",
+       "label": "SD =",
+       "suffix": "°F"
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "63.68000000",
+       "sf": 3
+      },
+      "s": {
+       "value": "7.2"
+      }
+     },
+     "source": {
+      "item": "1"
+     },
+     "solution": "Mean $1.8 \\times 17.6 + 32 = 63.7$ °F; SD $1.8 \\times 4 = 7.2$ °F (the book prints 3.6)."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "stem": "",
+   "source": {
+    "question": "2",
+    "printed": 68,
+    "pdf": 80
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 73 Q2 June 2012",
+   "parts": [
+    {
+     "id": "q2",
+     "label": "",
+     "prompt": "The independent random variables $X$ and $Y$ have the distributions N(6.5, 14) and N(7.4, 15), respectively. Find $\\mathrm P(3X - Y < 20)$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.74707069",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "2"
+     },
+     "solution": "$3X - Y \\sim \\mathrm N(12.1, 141)$: $\\Phi(0.665) = 0.747$."
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "stem": "",
+   "source": {
+    "question": "3",
+    "printed": 68,
+    "pdf": 80
+   },
+   "parts": [
+    {
+     "id": "q3",
+     "label": "",
+     "prompt": "Large eggs have mean mass 68 g and standard deviation 1.7 g. The packaging for a box of six eggs has mean mass 36 g and standard deviation 4 g. Given that the masses of eggs are independent, find the probability that a randomly chosen box of six eggs has mass greater than 450 g.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.14937294",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "3"
+     },
+     "solution": "Total $\\mathrm N(444, 33.34)$: $1 - \\Phi(1.039) = 0.149$."
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "stem": "",
+   "source": {
+    "question": "4",
+    "printed": 68,
+    "pdf": 80
+   },
+   "parts": [
+    {
+     "id": "q4",
+     "label": "",
+     "prompt": "Porridge oats are packed in two different-sized bags, large and small. The masses, in grams, of the large and small bags are given by $L$ and $S$, respectively, where $L \\sim \\mathrm N(1010, 10^2)$ and $S \\sim \\mathrm N(504, 8^2)$. Assuming that $L$ and $S$ are independent, find the probability that the mass of a randomly chosen large bag is more than twice the mass of a randomly chosen small bag.",
+     "marks": 6,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.54220874",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "4"
+     },
+     "solution": "$L - 2S \\sim \\mathrm N(2, 356)$: $\\mathrm P(L - 2S > 0) = 0.542$."
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "stem": "",
+   "source": {
+    "question": "5",
+    "printed": 68,
+    "pdf": 80
+   },
+   "parts": [
+    {
+     "id": "q5",
+     "label": "",
+     "prompt": "In an ‘eight’ rowing boat there are eight rowers and a coxswain, who gives instructions to the rowers. The distribution of masses, in kg, of rowers is given by $M \\sim \\mathrm N(92.5, 1.8^2)$. The distribution of the mass, in kg, of the coxswain is given by $C \\sim \\mathrm N(57, 0.6^2)$. Assuming that the masses of the rowers are independent, find the probability that in a randomly chosen ‘eight’ rowing boat the total mass of the rowers and coxswain is less than 800 kg.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.72079531",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "5"
+     },
+     "solution": "Total $\\mathrm N(797, 26.28)$: $\\Phi(0.585) = 0.721$."
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "stem": "",
+   "source": {
+    "question": "6",
+    "printed": 68,
+    "pdf": 80
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 73 Q3 November 2016",
+   "parts": [
+    {
+     "id": "q6",
+     "label": "",
+     "prompt": "A men’s triathlon consists of three parts: swimming, cycling and running. Competitors’ times, in minutes, for the three parts can be modelled by three independent normal variables with means 34.0, 87.1 and 56.9, and standard deviations 3.2, 4.1 and 3.8, respectively. For each competitor, the total of his three times is called the race time. Find the probability that the mean race time of a random sample of 15 competitors is less than 175 minutes.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.03562912",
+       "tol": 0.001
+      }
+     },
+     "source": {
+      "item": "6"
+     },
+     "solution": "Race time $\\mathrm N(178, 41.49)$; mean of 15: variance 2.766; $\\Phi(-1.804) = 0.0356$."
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "stem": "Kieran and Andreas are long-jumpers. They model the lengths, in metres, that they jump by the independent random variables $K \\sim \\mathrm N(5.64, 0.0576)$ and $A \\sim \\mathrm N(4.97, 0.0441)$, respectively. They each make a jump and measure the length. Find the probability that:",
+   "source": {
+    "question": "7",
+    "printed": 68,
+    "pdf": 80
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 71 Q7 November 2013",
+   "parts": [
+    {
+     "id": "q7i",
+     "label": "i",
+     "prompt": "the sum of the lengths of their jumps is less than 11 m",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.88932328",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "7i"
+     },
+     "solution": "$K + A \\sim \\mathrm N(10.61, 0.1017)$: 0.889."
+    },
+    {
+     "id": "q7ii",
+     "label": "ii",
+     "prompt": "Kieran jumps more than 1.2 times as far as Andreas.",
+     "marks": 6,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.17591786",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "7ii"
+     },
+     "solution": "$K - 1.2A \\sim \\mathrm N(-0.324, 0.1211)$: $\\mathrm P(> 0) = 0.176$."
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "stem": "The mean and variance of the random variable $X$ are 5.8 and 3.1, respectively. The random variable $S$ is the sum of three independent values of $X$. The independent random variable $T$ is defined by $T = 3X + 2$.",
+   "source": {
+    "question": "8",
+    "printed": 68,
+    "pdf": 80
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 73 Q1 June 2013",
+   "parts": [
+    {
+     "id": "q8i",
+     "label": "i",
+     "prompt": "Find the variance of $S$.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "Var(S) ="
+      }
+     ],
+     "key": {
+      "v": {
+       "value": "9.3"
+      }
+     },
+     "source": {
+      "item": "8i"
+     },
+     "solution": "$3 \\times 3.1 = 9.3$."
+    },
+    {
+     "id": "q8ii",
+     "label": "ii",
+     "prompt": "Find the variance of $T$.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "Var(T) ="
+      }
+     ],
+     "key": {
+      "v": {
+       "value": "27.9"
+      }
+     },
+     "source": {
+      "item": "8ii"
+     },
+     "solution": "$9 \\times 3.1 = 27.9$."
+    },
+    {
+     "id": "q8iii",
+     "label": "iii",
+     "prompt": "Find the mean and variance of $S - T$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "mean ="
+      },
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "variance ="
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "-2"
+      },
+      "v": {
+       "value": "37.2"
+      }
+     },
+     "source": {
+      "item": "8iii"
+     },
+     "solution": "$17.4 - 19.4 = -2.0$; $9.3 + 27.9 = 37.2$."
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "stem": "The cost of hiring a bicycle consists of a fixed charge of 500 cents together with a charge of 3 cents per minute. The number of minutes for which people hire a bicycle has mean 142 and standard deviation 35.",
+   "source": {
+    "question": "9",
+    "printed": 69,
+    "pdf": 81
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 72 Q3 November 2012",
+   "parts": [
+    {
+     "id": "q9i",
+     "label": "i",
+     "prompt": "Find the mean and standard deviation of the amount people pay when hiring a bicycle.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "mean =",
+       "suffix": "cents"
+      },
+      {
+       "id": "s",
+       "kind": "number",
+       "label": "SD =",
+       "suffix": "cents"
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "926"
+      },
+      "s": {
+       "value": "105"
+      }
+     },
+     "source": {
+      "item": "9i"
+     },
+     "solution": "$500 + 3 \\times 142 = 926$; $3 \\times 35 = 105$."
+    },
+    {
+     "id": "q9ii",
+     "label": "ii",
+     "prompt": "Six people hire bicycles independently. Find the mean and standard deviation of the total amount paid by all six people.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "mean =",
+       "suffix": "cents"
+      },
+      {
+       "id": "s",
+       "kind": "number",
+       "label": "SD =",
+       "suffix": "cents"
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "5556"
+      },
+      "s": {
+       "value": "257.19642299",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "9ii"
+     },
+     "solution": "$6 \\times 926 = 5556$; $105\\sqrt6 = 257$."
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "stem": "",
+   "source": {
+    "question": "10",
+    "printed": 69,
+    "pdf": 81
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 73 Q4 November 2010",
+   "parts": [
+    {
+     "id": "q10",
+     "label": "",
+     "prompt": "The masses, in milligrams, of three minerals found in 1 tonne of a certain kind of rock are modelled by three independent random variables $P$, $Q$ and $R$, where $P \\sim \\mathrm N(46, 19^2)$, $Q \\sim \\mathrm N(53, 23^2)$ and $R \\sim \\mathrm N(25, 10^2)$. The total value of the minerals found in 1 tonne of rock is modelled by the random variable $V$, where $V = P + Q + 2R$. Use the model to find the probability of finding minerals with a value of at least 93 in a randomly chosen tonne of rock.",
+     "marks": 7,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.94052180",
+       "tol": 0.001
+      }
+     },
+     "source": {
+      "item": "10"
+     },
+     "solution": "$V \\sim \\mathrm N(149, 1290)$: $1 - \\Phi(-1.559) = 0.9405$."
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "stem": "The weekly distance, in kilometres, driven by Mr Parry has a normal distribution with mean 512 and standard deviation 62. Independently, the weekly distance, in kilometres, driven by Mrs Parry has a normal distribution with mean 89 and standard deviation 7.4.",
+   "source": {
+    "question": "11",
+    "printed": 69,
+    "pdf": 81
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 71 Q4 June 2010",
+   "parts": [
+    {
+     "id": "q11i",
+     "label": "i",
+     "prompt": "Find the probability that, in a randomly chosen week, Mr Parry drives more than five times as far as Mrs Parry.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.82328677",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "11i"
+     },
+     "solution": "$X - 5Y \\sim \\mathrm N(67, 5213)$: 0.823."
+    },
+    {
+     "id": "q11ii",
+     "label": "ii",
+     "prompt": "Find the mean and standard deviation of the total of the weekly distances, in miles, driven by Mr Parry and Mrs Parry. Use the approximation 8 kilometres = 5 miles.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "mean =",
+       "suffix": "miles"
+      },
+      {
+       "id": "s",
+       "kind": "number",
+       "label": "SD =",
+       "suffix": "miles"
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "375.62500000",
+       "sf": 3
+      },
+      "s": {
+       "value": "39.02503203",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "11ii"
+     },
+     "solution": "Total 601 km, SD 62.44 km; × $\\tfrac58$: 376 miles, 39.0 miles."
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "stem": "",
+   "source": {
+    "question": "12",
+    "printed": 69,
+    "pdf": 81
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 72 Q7 November 2009",
+   "parts": [
+    {
+     "id": "q12i",
+     "label": "i",
+     "prompt": "Random variables $Y$ and $X$ are related by $Y = a + bX$, where $a$ and $b$ are constants and $b > 0$. The standard deviation of $Y$ is twice the standard deviation of $X$. The mean of $Y$ is 7.92 and is 0.8 more than the mean of $X$. Find the values of $a$ and $b$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "-6.32"
+      },
+      "b": {
+       "value": "2"
+      }
+     },
+     "source": {
+      "item": "12i"
+     },
+     "solution": "$b = 2$; $a + 2(7.12) = 7.92$: $a = -6.32$."
+    },
+    {
+     "id": "q12iia",
+     "label": "ii a",
+     "prompt": "Random variables $R$ and $S$ are such that $R \\sim \\mathrm N(\\mu, 2^2)$ and $S \\sim \\mathrm N(2\\mu, 3^2)$. It is given that $\\mathrm P(R + S > 1) = 0.9$. Find $\\mu$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "μ ="
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "1.87356663",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "12iia"
+     },
+     "solution": "$R + S \\sim \\mathrm N(3\\mu, 13)$: $\\tfrac{3\\mu - 1}{\\sqrt{13}} = 1.282$, $\\mu = 1.87$."
+    },
+    {
+     "id": "q12iib",
+     "label": "ii b",
+     "prompt": "Hence, find $\\mathrm P(S > R)$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.69834061",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "12iib"
+     },
+     "solution": "$S - R \\sim \\mathrm N(\\mu, 13)$: $\\Phi(0.520) = 0.699$."
+    }
+   ]
+  }
+ ]
+}

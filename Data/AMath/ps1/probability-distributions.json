@@ -1,0 +1,118 @@
+{
+  "key": "ps1-probability-distributions",
+  "title": "Probability distributions",
+  "summary": "Discrete random variables, probability distribution tables, and the expectation and variance of a discrete random variable.",
+  "overview": {
+    "lead": "A random variable turns each outcome of an experiment into a number. Listing its values with their probabilities gives its distribution; from that come its expected (mean) value and its variance.",
+    "goals": [
+      "draw up a probability distribution table from a description, a formula or a counting argument",
+      "use $\\sum P(X = x) = 1$ to find unknown probabilities",
+      "calculate $E(X) = \\sum xp$ and $\\operatorname{Var}(X) = \\sum x^2 p - [E(X)]^2$",
+      "find conditional probabilities from a distribution"
+    ],
+    "figures": [
+      { "xMin": 0, "xMax": 13, "yMin": -0.01, "yMax": 0.2, "yStep": 0.05, "xLabel": "total of two dice", "yLabel": "P", "alt": "The distribution of the total of two dice: probabilities rising from 1/36 at 2 to 6/36 at 7 and falling to 1/36 at 12",
+        "segments": [ [ 2, 0, 2, 0.0278 ], [ 3, 0, 3, 0.0556 ], [ 4, 0, 4, 0.0833 ], [ 5, 0, 5, 0.1111 ], [ 6, 0, 6, 0.1389 ], [ 7, 0, 7, 0.1667 ], [ 8, 0, 8, 0.1389 ], [ 9, 0, 9, 0.1111 ], [ 10, 0, 10, 0.0833 ], [ 11, 0, 11, 0.0556 ], [ 12, 0, 12, 0.0278 ] ],
+        "curves": [ { "points": [ [ 2, 0.0278 ], [ 7, 0.1667 ], [ 12, 0.0278 ] ], "dashed": true } ],
+        "caption": "Symmetric about 7, so $E(X) = 7$." }
+    ]
+  },
+  "vocab": [
+    [ "Discrete random variable", "$X \\in \\{0, 1, 2, \\dots\\}$", "A variable whose values are separate numbers, each with a probability." ],
+    [ "Probability distribution", "table of $x$ and $P(X = x)$", "All values with their probabilities, which add to 1." ],
+    [ "Expectation", "$E(X) = \\sum xp$", "The long-run mean value." ],
+    [ "Variance", "$\\operatorname{Var}(X) = \\sum x^2p - \\mu^2$", "The long-run mean squared distance from $\\mu$." ],
+    [ "Mode", "the most probable value", "The value with the largest probability." ]
+  ],
+  "warmupBrief": "Probabilities that add to 1.",
+  "warmup": [
+    { "prompt": "Probabilities 0.2, 0.35, $p$ and 0.15 make up a distribution. Find $p$.", "inputs": [ { "label": "p =", "kind": "number" } ], "answers": [ { "value": "0.3" } ], "hint": "They add to 1.", "solution": "$0.3$." },
+    { "prompt": "Find $1 \\times 0.5 + 2 \\times 0.3 + 3 \\times 0.2$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "1.7" } ], "hint": "Multiply and add.", "solution": "$1.7$." },
+    { "prompt": "Two coins are tossed. Find P(exactly one head).", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "1/2" } ], "hint": "HT or TH.", "solution": "$\\tfrac12$." }
+  ],
+  "sections": [
+    {
+      "id": "6.1", "title": "Discrete random variables",
+      "theory": {
+        "lead": "Each outcome gives one value of $X$; several outcomes can give the same value.",
+        "rule": "$X: \\text{outcomes} \\to \\text{numbers}, \\qquad P(X = x) = \\text{total probability of the outcomes giving } x$",
+        "ideas": [
+          [ "Listing values", "Two spinners 1–3 and −2, 0, 2 with $X = a^2 + b^2$: values 1, 4, 5, 8, 9, 13." ],
+          [ "Grids", "For two dice, a $6 \\times 6$ grid of values shows every outcome." ],
+          [ "Capital and small letters", "$X$ is the variable, $x$ a particular value." ],
+          [ "Counting", "Selections without replacement give probabilities by ${}^nC_r$." ]
+        ]
+      },
+      "worked": {
+        "title": "Listing values",
+        "problem": "Two fair dice give $a$ and $b$; $S = |a^2 - b^2|$. Find $S$ for 1 and 4, and how many values $S$ can take.",
+        "steps": [ [ "$|1 - 16| = 15$", "Substitute." ], [ "A grid gives 16 different values, from 0 to 35", "List them." ] ]
+      },
+      "practice": [
+        { "prompt": "In the spinner game above, how many different values can $X$ take?", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "6" } ],
+          "hint": "1, 4, 5, 8, 9, 13.", "solution": "$6$." }
+      ]
+    },
+    {
+      "id": "6.2", "title": "Probability distributions",
+      "theory": {
+        "lead": "A distribution table must cover every value, and its probabilities must add to 1.",
+        "rule": "$\\sum_x P(X = x) = 1$",
+        "ideas": [
+          [ "Unknown constants", "$P(X = x) = kx^2$ for $x = 1, \\dots, 4$: $30k = 1$." ],
+          [ "Proportional", "“Proportional to $\\tfrac{1}{y + 1}$” means $P = \\tfrac{c}{y + 1}$, with $c$ fixed by the total." ],
+          [ "Conditional", "$P(X \\le 2 \\mid X > 0) = \\dfrac{P(0 < X \\le 2)}{P(X > 0)}$." ],
+          [ "Stopping processes", "Taking apples until both reds are out: $P(X = k) = \\tfrac{k - 1}{{}^5C_2}$." ]
+        ]
+      },
+      "worked": {
+        "title": "Finding k",
+        "problem": "$P(X = x) = kx^2$ for $x = 1, 2, 3, 4$. Find $k$ and $P(X > 2)$.",
+        "steps": [ [ "$k(1 + 4 + 9 + 16) = 1$, $k = \\tfrac{1}{30}$", "Total 1." ], [ "$\\tfrac{9 + 16}{30} = \\tfrac56$", "Add." ] ]
+      },
+      "practice": [
+        { "prompt": "$Y \\in \\{1, 2, 4, 9, 19\\}$ with $P(Y = y)$ proportional to $\\tfrac{1}{y + 1}$. Find $P(Y > 1)$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "41/71" } ],
+          "hint": "Weights $\\tfrac12, \\tfrac13, \\tfrac15, \\tfrac1{10}, \\tfrac1{20}$ add to $\\tfrac{71}{60}$.", "solution": "$1 - \\tfrac{30}{71}$." }
+      ]
+    },
+    {
+      "id": "6.3", "title": "Expectation and variance of a discrete random variable",
+      "theory": {
+        "lead": "Weight each value by its probability to find the mean, and each squared value to find the variance.",
+        "rule": "$E(X) = \\mu = \\sum xp, \\qquad \\operatorname{Var}(X) = \\sum x^2 p - \\mu^2$",
+        "ideas": [
+          [ "Long-run average", "$E(X)$ need not be a possible value of $X$." ],
+          [ "Money", "Expected profit = investment × expected percentage." ],
+          [ "Unknown values", "A given variance can give an equation for an unknown value." ],
+          [ "Standard deviation", "$\\sigma = \\sqrt{\\operatorname{Var}(X)}$." ]
+        ]
+      },
+      "worked": {
+        "title": "Mean and variance",
+        "problem": "$P(X = x) = \\tfrac{x^2}{30}$, $x = 1, 2, 3, 4$. Find $E(X)$ and $\\operatorname{Var}(X)$.",
+        "steps": [ [ "$E(X) = \\tfrac{1 + 8 + 27 + 64}{30} = \\tfrac{10}{3}$", "$\\sum x^3/30$." ], [ "$E(X^2) = \\tfrac{354}{30} = 11.8$", "$\\sum x^4/30$." ], [ "$\\operatorname{Var}(X) = 11.8 - \\tfrac{100}{9} = \\tfrac{31}{45}$", "Subtract." ] ]
+      },
+      "practice": [
+        { "prompt": "$X$ takes 0, 1, 2 with probabilities 0.2, 0.6, 0.2. Find $\\operatorname{Var}(X)$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "0.4" } ],
+          "hint": "Mean 1; $E(X^2) = 1.4$.", "solution": "$1.4 - 1 = 0.4$." }
+      ],
+      "mistake": {
+        "title": "Squaring the probabilities",
+        "work": "$E(X^2) = \\sum x p^2$.",
+        "fix": "Square the values, not the probabilities: $E(X^2) = \\sum x^2 p$.",
+        "question": { "prompt": "Which is $E(X^2)$?", "inputs": [ { "kind": "choice", "options": [ "$\\sum x p^2$", "$\\sum x^2 p$", "$(\\sum xp)^2$" ] } ], "answers": [ { "value": 1 } ], "hint": "Weight the squared values.", "solution": "$\\sum x^2 p$." }
+      }
+    }
+  ],
+  "formulas": [
+    [ "Total probability", "$\\sum P(X = x) = 1$", "6.2" ],
+    [ "Expectation", "$E(X) = \\sum xp$", "6.3" ],
+    [ "Variance", "$\\operatorname{Var}(X) = \\sum x^2p - [E(X)]^2$", "6.3" ]
+  ],
+  "keyPointsSource": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018), chapter 6",
+  "keyPoints": [
+    {"n":"6.1","text":"A probability distribution shows all the possible values of a variable and the sum of the probabilities is $\\Sigma p = 1$"},
+    {"n":"6.2","text":"The expectation of a discrete random variable is $\\mathrm E(X) = \\Sigma xp$"},
+    {"n":"6.3","text":"The variance of a discrete random variable is $\\text{Var}(X) = \\Sigma x^2p - \\{\\mathrm E(X)\\}^2$."}
+  ]
+}

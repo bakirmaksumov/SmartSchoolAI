@@ -1,0 +1,395 @@
+{
+  "key": "ps1-central-tendency",
+  "title": "Measures of central tendency",
+  "summary": "The mode and modal class, the mean (including grouped data, totals and coded totals) and the median, and choosing the most suitable average.",
+  "overview": {
+    "lead": "An average summarises a data set by one typical value. The mode is the most common value, the mean shares the total equally, and the median is the middle value. Which one is most useful depends on the data — especially on its shape.",
+    "goals": [
+      "find the mode, or the modal class of grouped data (using frequency density)",
+      "calculate the mean from raw data, frequency tables, grouped data and totals",
+      "use coded totals such as $\\sum(x - b)$",
+      "find the median of listed and grouped data",
+      "choose a suitable average and relate the averages to skew"
+    ],
+    "figures": [
+      {
+        "xMin": -0.5,
+        "xMax": 10,
+        "yMin": -0.02,
+        "yMax": 0.32,
+        "yStep": 0.05,
+        "xLabel": "value",
+        "yLabel": "relative frequency",
+        "alt": "A positively skewed distribution with the mode at 2, the median near 2.7 and the mean at 3",
+        "curves": [
+          {
+            "fn": "x^2*exp(-x)/2",
+            "from": 0,
+            "to": 10,
+            "accent": true
+          }
+        ],
+        "lines": [
+          {
+            "x": 2
+          },
+          {
+            "x": 2.674
+          },
+          {
+            "x": 3
+          }
+        ],
+        "caption": "With a long right tail (positive skew): mode < median < mean.",
+        "labels": [
+          {
+            "x": 1.9,
+            "y": 0.3,
+            "text": "mode 2",
+            "anchor": "end"
+          },
+          {
+            "x": 3.3,
+            "y": 0.25,
+            "text": "median ≈ 2.7"
+          },
+          {
+            "x": 3.3,
+            "y": 0.215,
+            "text": "mean 3"
+          }
+        ]
+      }
+    ]
+  },
+  "vocab": [
+    [
+      "Mode",
+      "most frequent value",
+      "The value that occurs most often."
+    ],
+    [
+      "Modal class",
+      "highest frequency density",
+      "With unequal classes, compare densities, not frequencies."
+    ],
+    [
+      "Mean",
+      "$\\bar x = \\dfrac{\\sum x}{n} = \\dfrac{\\sum xf}{\\sum f}$",
+      "The total shared equally."
+    ],
+    [
+      "Coded mean",
+      "$\\bar x = b + \\dfrac{\\sum(x - b)}{n}$",
+      "Working with $x - b$ instead of $x$."
+    ],
+    [
+      "Median",
+      "the $\\tfrac{n + 1}{2}$th ordered value",
+      "The middle value of the ordered data."
+    ],
+    [
+      "Skew",
+      "positive: long right tail",
+      "A lopsided distribution pulls the mean towards its tail."
+    ]
+  ],
+  "warmupBrief": "Sums and orderings.",
+  "warmup": [
+    {
+      "prompt": "Find the mean of 3, 7, 8, 10, 12.",
+      "inputs": [
+        {
+          "label": "=",
+          "kind": "number"
+        }
+      ],
+      "answers": [
+        {
+          "value": "8"
+        }
+      ],
+      "hint": "$\\tfrac{40}{5}$.",
+      "solution": "$8$."
+    },
+    {
+      "prompt": "Find the median of 3, 7, 8, 10, 12, 15.",
+      "inputs": [
+        {
+          "label": "=",
+          "kind": "number"
+        }
+      ],
+      "answers": [
+        {
+          "value": "9"
+        }
+      ],
+      "hint": "Average the middle two.",
+      "solution": "$9$."
+    },
+    {
+      "prompt": "Evaluate $\\dfrac{6 \\times 1.7 + 8 \\times 1.9 + 11 \\times 2.1}{6 + 8 + 11}$ to 3 s.f.",
+      "inputs": [
+        {
+          "label": "=",
+          "kind": "number"
+        }
+      ],
+      "answers": [
+        {
+          "value": "48.5/25",
+          "sf": 3
+        }
+      ],
+      "hint": "$\\tfrac{48.5}{25}$.",
+      "solution": "$1.94$."
+    }
+  ],
+  "sections": [
+    {
+      "id": "2.1",
+      "title": "The mode and the modal class",
+      "theory": {
+        "lead": "The mode is the only average for qualitative data. For grouped data with unequal widths, the modal class has the greatest frequency density.",
+        "rule": "$\\text{modal class: largest } \\dfrac{\\text{frequency}}{\\text{class width}}$",
+        "ideas": [
+          [
+            "Ties",
+            "Data can be bimodal, or have no single mode."
+          ],
+          [
+            "Rounded data",
+            "Heights to the nearest 5 cm in class $140\\text{–}150$ have boundaries $137.5$ and $152.5$: width 15."
+          ],
+          [
+            "Usefulness",
+            "A shoe shop wants the modal size; a mean shoe size is no help."
+          ],
+          [
+            "Weakness",
+            "The mode can be far from the centre, e.g. when most values are 0."
+          ]
+        ]
+      },
+      "worked": {
+        "title": "A modal class with unequal widths",
+        "problem": "Classes of widths 20, 15 and 10 have frequencies 32, $p$ and 17. The middle class is modal. Find the least $p$.",
+        "steps": [
+          [
+            "Densities $1.6$, $\\tfrac{p}{15}$, $1.7$",
+            "Frequency ÷ width."
+          ],
+          [
+            "$\\tfrac{p}{15} > 1.7 \\Rightarrow p > 25.5$, so $p = 26$",
+            "Beat the largest other density."
+          ]
+        ]
+      },
+      "practice": [
+        {
+          "prompt": "Classes $0\\text{–}10$ (frequency 20) and $10\\text{–}15$ (frequency 12). Which is modal?",
+          "inputs": [
+            {
+              "kind": "choice",
+              "options": [
+                "0–10",
+                "10–15"
+              ]
+            }
+          ],
+          "answers": [
+            {
+              "value": 1
+            }
+          ],
+          "hint": "Densities 2 and 2.4.",
+          "solution": "$10\\text{–}15$."
+        }
+      ]
+    },
+    {
+      "id": "2.2",
+      "title": "The mean",
+      "theory": {
+        "lead": "The mean uses every value. From a frequency table, multiply each value by its frequency; for grouped data, use mid-class values, giving an estimate.",
+        "rule": "$\\bar x = \\dfrac{\\sum xf}{\\sum f}, \\qquad \\bar x = b + \\dfrac{\\sum (x - b)}{n}$",
+        "ideas": [
+          [
+            "Combined means",
+            "Add the totals and divide by the combined number of values."
+          ],
+          [
+            "Coded data",
+            "$\\sum(x - b) = \\sum x - nb$."
+          ],
+          [
+            "Transforming values",
+            "If every value has 8 added, the mean has 8 added; doubling values doubles the mean."
+          ],
+          [
+            "Missing values",
+            "A known mean gives the total, and so an unknown value."
+          ]
+        ]
+      },
+      "worked": {
+        "title": "Combining two groups",
+        "problem": "12 jars have mean mass 640 g; $m$ packets weigh 9450 g in total; together the mean is 571 g. Find $m$.",
+        "steps": [
+          [
+            "$\\dfrac{7680 + 9450}{12 + m} = 571$",
+            "Totals over numbers."
+          ],
+          [
+            "$17\\,130 = 6852 + 571m$, $m = 18$",
+            "Solve."
+          ]
+        ]
+      },
+      "practice": [
+        {
+          "prompt": "For 50 values, $\\sum(x - 10) = 35$. Find $\\bar x$.",
+          "inputs": [
+            {
+              "label": "=",
+              "kind": "number"
+            }
+          ],
+          "answers": [
+            {
+              "value": "10.7"
+            }
+          ],
+          "hint": "$10 + \\tfrac{35}{50}$.",
+          "solution": "$10.7$."
+        },
+        {
+          "prompt": "Estimate the mean: classes $0\\text{–}10$, $10\\text{–}20$, $20\\text{–}40$ with frequencies 5, 10, 5.",
+          "inputs": [
+            {
+              "label": "=",
+              "kind": "number"
+            }
+          ],
+          "answers": [
+            {
+              "value": "16.25"
+            }
+          ],
+          "hint": "Mid-values 5, 15, 30.",
+          "solution": "$\\tfrac{25 + 150 + 150}{20} = 16.25$."
+        }
+      ],
+      "mistake": {
+        "title": "Averaging the averages",
+        "work": "Groups of 10 and 30 with means 20 and 40: the combined mean is $\\tfrac{20 + 40}{2} = 30$.",
+        "fix": "The larger group counts more: $\\tfrac{10 \\times 20 + 30 \\times 40}{40} = 35$.",
+        "question": {
+          "prompt": "What is the combined mean?",
+          "inputs": [
+            {
+              "kind": "choice",
+              "options": [
+                "30",
+                "35",
+                "40"
+              ]
+            }
+          ],
+          "answers": [
+            {
+              "value": 1
+            }
+          ],
+          "hint": "Weight by size.",
+          "solution": "$35$."
+        }
+      }
+    },
+    {
+      "id": "2.3",
+      "title": "The median",
+      "theory": {
+        "lead": "The median is the middle of the ordered data, so extreme values hardly affect it.",
+        "rule": "$\\text{median} = \\text{the } \\tfrac{n + 1}{2}\\text{th value}; \\quad \\text{grouped: } L + \\dfrac{\\frac n2 - F}{f} \\times w$",
+        "ideas": [
+          [
+            "Even $n$",
+            "Average the two middle values."
+          ],
+          [
+            "Frequency tables",
+            "Use cumulative frequencies to find the middle position."
+          ],
+          [
+            "Grouped data",
+            "Interpolate in the median class ($L$ lower boundary, $F$ cumulative frequency before it, $f$ its frequency, $w$ its width)."
+          ],
+          [
+            "Choosing",
+            "Skewed data or outliers: the median is usually the better average."
+          ]
+        ]
+      },
+      "worked": {
+        "title": "Median from grouped data",
+        "problem": "216 values: cumulative 72 up to 50, then 72 in $50\\text{–}60$. Estimate the median.",
+        "steps": [
+          [
+            "Middle at $108$",
+            "$\\tfrac n2$."
+          ],
+          [
+            "$50 + \\tfrac{108 - 72}{72} \\times 10 = 55$",
+            "Interpolate."
+          ]
+        ]
+      },
+      "practice": [
+        {
+          "prompt": "Values 0 (45 times), 1 (18 times), 2 (12 times), … with 100 values in all. Find the median.",
+          "inputs": [
+            {
+              "label": "=",
+              "kind": "number"
+            }
+          ],
+          "answers": [
+            {
+              "value": "1"
+            }
+          ],
+          "hint": "50th and 51st values.",
+          "solution": "Both are 1."
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    [
+      "Mean",
+      "$\\bar x = \\dfrac{\\sum xf}{\\sum f}$",
+      "2.2"
+    ],
+    [
+      "Coded mean",
+      "$\\bar x = b + \\dfrac{\\sum(x - b)}{n}$",
+      "2.2"
+    ],
+    [
+      "Grouped median",
+      "$L + \\dfrac{\\frac n2 - F}{f}w$",
+      "2.3"
+    ]
+  ],
+  "keyPointsSource": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018), chapter 2",
+  "keyPoints": [
+    {"n":"2.1","text":"In histograms, the modal class has the greatest column height. If there is no modal class then all classes have the same frequency density."},
+    {"n":"2.2","text":"For ungrouped data, the mean is $\\bar x = \\dfrac{\\Sigma x}{n}$.\nFor grouped data, $\\bar x = \\dfrac{\\Sigma xf}{\\Sigma f}$ or $\\dfrac{\\Sigma fx}{\\Sigma f}$."},
+    {"n":"2.3","text":"For ungrouped data, $\\bar x = \\dfrac{\\Sigma(x - b)}{n} + b$.\nFor grouped data, $\\bar x = \\dfrac{\\Sigma(x - b)f}{\\Sigma f} + b$.\nThese formulae can be summarised by writing $\\bar x = \\text{mean}(x - b) + b$."},
+    {"n":"2.4","text":"For ungrouped data, $\\bar x = \\dfrac1a\\left[\\dfrac{\\Sigma(ax - b)}{n} + b\\right]$.\nFor grouped data, $\\bar x = \\dfrac1a\\left[\\dfrac{\\Sigma(ax - b)f}{\\Sigma f} + b\\right]$.\nThese formulae can be summarised by writing $\\bar x = \\dfrac1a \\times [\\text{mean}(ax - b) + b]$."},
+    {"n":"2.5","text":"For $n$ ordered values, the median is at the $\\left(\\dfrac{n + 1}{2}\\right)$th value.\nFor even values of $n$, the median is the mean of the two middle values."},
+    {"n":"2.6","text":"On a cumulative frequency graph with total frequency $n = \\Sigma f$, the median is at the $\\dfrac n2$th value."}
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "key": "pm23-trigonometry",
+  "title": "Trigonometry",
+  "summary": "Secant, cosecant and cotangent; compound and double angle formulae; proving identities; and writing a sin θ + b cos θ as a single wave R sin(θ ± α) or R cos(θ ± α).",
+  "overview": {
+    "lead": "Three reciprocal functions complete the family of six. Compound and double angle formulae expand $\\sin(A + B)$ and $\\cos 2A$, and together they let you prove identities, find exact values and solve equations that mix several trigonometric terms.",
+    "goals": [
+      "use $\\sec$, $\\operatorname{cosec}$ and $\\cot$, their graphs and the identities $\\sec^2\\theta = 1 + \\tan^2\\theta$, $\\operatorname{cosec}^2\\theta = 1 + \\cot^2\\theta$",
+      "expand $\\sin(A \\pm B)$, $\\cos(A \\pm B)$, $\\tan(A \\pm B)$",
+      "use the double angle formulae for $\\sin 2A$, $\\cos 2A$, $\\tan 2A$",
+      "prove identities and use them to solve equations",
+      "express $a\\sin\\theta + b\\cos\\theta$ as $R\\sin(\\theta \\pm \\alpha)$ or $R\\cos(\\theta \\pm \\alpha)$"
+    ],
+    "figures": [
+      { "xMin": 0, "xMax": 370, "yMin": -4, "yMax": 4, "xStep": 90, "xLabel": "x°", "alt": "y = cos x and y = sec x for 0° to 360°, with asymptotes at 90° and 270°",
+        "curves": [ { "fn": "cos(x*pi/180)", "from": 0, "to": 360, "dashed": true, "label": { "x": 20, "y": 1.5, "text": "y = cos x" } },
+          { "fn": "1/cos(x*pi/180)", "from": 0, "to": 360, "accent": true, "label": { "x": 190, "y": -3.3, "text": "y = sec x" } } ],
+        "lines": [ { "x": 90 }, { "x": 270 } ],
+        "caption": "$\\sec x = \\dfrac{1}{\\cos x}$ is never between $-1$ and $1$, with asymptotes where $\\cos x = 0$." }
+    ]
+  },
+  "vocab": [
+    [ "Secant", "$\\sec\\theta = \\dfrac{1}{\\cos\\theta}$", "The reciprocal of cosine." ],
+    [ "Cosecant", "$\\operatorname{cosec}\\theta = \\dfrac{1}{\\sin\\theta}$", "The reciprocal of sine." ],
+    [ "Cotangent", "$\\cot\\theta = \\dfrac{1}{\\tan\\theta} = \\dfrac{\\cos\\theta}{\\sin\\theta}$", "The reciprocal of tangent." ],
+    [ "Compound angle", "$\\sin(A + B)$", "A trigonometric function of a sum or difference of angles." ],
+    [ "Double angle", "$\\cos 2A$", "The compound angle formulae with $B = A$." ],
+    [ "Identity", "$\\equiv$", "True for every value of the angle." ],
+    [ "R-formula", "$a\\sin\\theta + b\\cos\\theta = R\\sin(\\theta + \\alpha)$", "A combination of sine and cosine written as a single wave." ]
+  ],
+  "warmupBrief": "Exact values and basic equations from Pure Mathematics 1.",
+  "warmup": [
+    { "prompt": "Write down the exact value of $\\cos 45^\\circ$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "sqrt(2)/2" } ],
+      "hint": "Half of a square’s diagonal triangle.", "solution": "$\\dfrac{\\sqrt2}{2}$." },
+    { "prompt": "Solve $\\sin x = \\tfrac12$ for $0^\\circ \\le x \\le 360^\\circ$.", "inputs": [ { "label": "x =", "kind": "numbers" } ], "answers": [ { "values": [ "30", "150" ] } ],
+      "hint": "Sine is positive in the first two quadrants.", "solution": "$30^\\circ, 150^\\circ$." },
+    { "prompt": "Simplify $\\sin^2\\theta + \\cos^2\\theta$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "1" } ],
+      "hint": "Pythagoras.", "solution": "$1$." }
+  ],
+  "sections": [
+    {
+      "id": "3.1", "title": "The cosecant, secant and cotangent ratios",
+      "theory": {
+        "lead": "Each reciprocal function is $1$ divided by one of the familiar three, so it has no value wherever that one is zero.",
+        "rule": "$\\sec^2\\theta \\equiv 1 + \\tan^2\\theta, \\qquad \\operatorname{cosec}^2\\theta \\equiv 1 + \\cot^2\\theta$",
+        "ideas": [
+          [ "Where the identities come from", "Divide $\\sin^2\\theta + \\cos^2\\theta = 1$ by $\\cos^2\\theta$, or by $\\sin^2\\theta$." ],
+          [ "Graphs", "$y = \\sec x$ and $y = \\operatorname{cosec} x$ have asymptotes where $\\cos x = 0$ or $\\sin x = 0$, and $|y| \\ge 1$." ],
+          [ "Solving", "Turn $\\sec x = k$ into $\\cos x = \\tfrac1k$." ],
+          [ "Quadratics", "Replace $\\tan^2$ or $\\cot^2$ using the identities to get a quadratic in one function." ]
+        ]
+      },
+      "worked": {
+        "title": "A quadratic in cosec",
+        "problem": "Solve $3\\cot^2 x = \\operatorname{cosec} x + 1$ for $0^\\circ < x < 360^\\circ$.",
+        "steps": [
+          [ "$3(\\operatorname{cosec}^2 x - 1) = \\operatorname{cosec} x + 1$", "Replace $\\cot^2 x$." ],
+          [ "$3c^2 - c - 4 = 0 \\Rightarrow (3c - 4)(c + 1) = 0$", "With $c = \\operatorname{cosec} x$." ],
+          [ "$\\sin x = \\tfrac34$: $48.6^\\circ, 131.4^\\circ$; $\\sin x = -1$: $270^\\circ$", "Back to sine." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Write down the exact value of $\\sec 60^\\circ$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "2" } ],
+          "hint": "$\\cos 60^\\circ = \\tfrac12$.", "solution": "$2$." },
+        { "prompt": "Write down the exact value of $\\cot 30^\\circ$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "sqrt(3)" } ],
+          "hint": "$\\tan 30^\\circ = \\tfrac{1}{\\sqrt3}$.", "solution": "$\\sqrt3$." },
+        { "prompt": "Solve $\\sec x = 2.5$ for $0^\\circ \\le x \\le 360^\\circ$, to 1 decimal place.", "inputs": [ { "label": "x =", "kind": "numbers" } ], "answers": [ { "values": [ "66.4218", "293.5782" ], "dp": 1 } ],
+          "hint": "$\\cos x = 0.4$.", "solution": "$66.4^\\circ, 293.6^\\circ$." }
+      ],
+      "mistake": {
+        "title": "Mixing up the reciprocals",
+        "work": "$\\sec x = \\dfrac{1}{\\sin x}$.",
+        "fix": "Pair each with the function that has the other “co”: $\\sec$ goes with $\\cos$, $\\operatorname{cosec}$ with $\\sin$.",
+        "question": { "prompt": "Which is $\\sec x$?", "inputs": [ { "kind": "choice", "options": [ "$\\dfrac{1}{\\sin x}$", "$\\dfrac{1}{\\cos x}$", "$\\dfrac{1}{\\tan x}$" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "$\\sec$ ↔ $\\cos$.", "solution": "$\\dfrac{1}{\\cos x}$." }
+      }
+    },
+    {
+      "id": "3.2", "title": "Compound angle formulae",
+      "theory": {
+        "lead": "The sine or cosine of a sum is not the sum of the sines; it mixes both functions.",
+        "rule": "$\\sin(A \\pm B) = \\sin A\\cos B \\pm \\cos A\\sin B, \\quad \\cos(A \\pm B) = \\cos A\\cos B \\mp \\sin A\\sin B, \\quad \\tan(A \\pm B) = \\dfrac{\\tan A \\pm \\tan B}{1 \\mp \\tan A\\tan B}$",
+        "ideas": [
+          [ "Signs", "Sine keeps the sign; cosine flips it ($\\mp$)." ],
+          [ "Exact values", "$75^\\circ = 45^\\circ + 30^\\circ$, $15^\\circ = 45^\\circ - 30^\\circ$." ],
+          [ "Equations", "Expand, then divide by $\\cos x$ to get an equation in $\\tan x$." ],
+          [ "Special angles", "$\\tan(45^\\circ + x) = \\dfrac{1 + \\tan x}{1 - \\tan x}$." ]
+        ]
+      },
+      "worked": {
+        "title": "An exact value",
+        "problem": "Find the exact value of $\\sin 75^\\circ$.",
+        "steps": [
+          [ "$\\sin(45^\\circ + 30^\\circ) = \\sin 45^\\circ\\cos 30^\\circ + \\cos 45^\\circ\\sin 30^\\circ$", "Compound angle." ],
+          [ "$= \\dfrac{\\sqrt2}{2}\\cdot\\dfrac{\\sqrt3}{2} + \\dfrac{\\sqrt2}{2}\\cdot\\dfrac12 = \\dfrac{\\sqrt6 + \\sqrt2}{4}$", "Exact values." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Find the exact value of $\\cos 15^\\circ$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "(sqrt(6)+sqrt(2))/4" } ],
+          "hint": "$\\cos(45^\\circ - 30^\\circ)$.", "solution": "$\\dfrac{\\sqrt6 + \\sqrt2}{4}$." },
+        { "prompt": "Given $\\tan x = \\tfrac13$, find $\\tan(45^\\circ + x)$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "2" } ],
+          "hint": "$\\dfrac{1 + \\frac13}{1 - \\frac13}$.", "solution": "$2$." },
+        { "prompt": "Solve $\\sin(x + 30^\\circ) = 2\\cos x$ for $0^\\circ \\le x \\le 360^\\circ$.", "inputs": [ { "label": "x =", "kind": "numbers" } ], "answers": [ { "values": [ "60", "240" ], "dp": 1 } ],
+          "hint": "$\\tfrac{\\sqrt3}{2}\\sin x + \\tfrac12\\cos x = 2\\cos x$.", "solution": "$\\tan x = \\sqrt3$: $60^\\circ, 240^\\circ$." }
+      ],
+      "mistake": {
+        "title": "Distributing sine over a sum",
+        "work": "$\\sin(60^\\circ + 30^\\circ) = \\sin 60^\\circ + \\sin 30^\\circ = \\dfrac{\\sqrt3 + 1}{2}$.",
+        "fix": "$\\sin 90^\\circ = 1$, not $1.37$. Use $\\sin A\\cos B + \\cos A\\sin B = \\tfrac34 + \\tfrac14 = 1$.",
+        "question": { "prompt": "What is $\\sin(A + B)$?", "inputs": [ { "kind": "choice", "options": [ "$\\sin A + \\sin B$", "$\\sin A\\cos B + \\cos A\\sin B$", "$\\sin A\\sin B + \\cos A\\cos B$" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "Check with $A = 60^\\circ$, $B = 30^\\circ$.", "solution": "$\\sin A\\cos B + \\cos A\\sin B$." }
+      }
+    },
+    {
+      "id": "3.3", "title": "Double angle formulae",
+      "theory": {
+        "lead": "Put $B = A$ in the compound angle formulae.",
+        "rule": "$\\sin 2A = 2\\sin A\\cos A, \\quad \\cos 2A = \\cos^2 A - \\sin^2 A = 2\\cos^2 A - 1 = 1 - 2\\sin^2 A, \\quad \\tan 2A = \\dfrac{2\\tan A}{1 - \\tan^2 A}$",
+        "ideas": [
+          [ "Choose the cos 2A form", "Pick the version that leaves one function: $2\\cos^2 A - 1$ in an equation with $\\cos A$." ],
+          [ "Squares from double angles", "$\\cos^2 A = \\tfrac12(1 + \\cos 2A)$ and $\\sin^2 A = \\tfrac12(1 - \\cos 2A)$." ],
+          [ "Signs from the quadrant", "Given $\\cos A$ and the quadrant, find $\\sin A$ with the right sign first." ],
+          [ "Don’t divide by $\\sin x$", "Factorise instead, or you lose the solutions of $\\sin x = 0$." ]
+        ]
+      },
+      "worked": {
+        "title": "Double angles from one ratio",
+        "problem": "$\\cos A = \\tfrac35$ and $A$ is acute. Find $\\sin 2A$ and $\\cos 2A$.",
+        "steps": [
+          [ "$\\sin A = \\tfrac45$", "3-4-5 triangle." ],
+          [ "$\\sin 2A = 2 \\cdot \\tfrac45 \\cdot \\tfrac35 = \\tfrac{24}{25}$", "Double angle." ],
+          [ "$\\cos 2A = 2 \\cdot \\tfrac{9}{25} - 1 = -\\tfrac{7}{25}$", "Cosine version." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Solve $\\cos 2x = \\cos x$ for $0^\\circ \\le x \\le 360^\\circ$.", "inputs": [ { "label": "x =", "kind": "numbers" } ], "answers": [ { "values": [ "0", "120", "240", "360" ], "dp": 1 } ],
+          "hint": "$2c^2 - c - 1 = 0$.", "solution": "$\\cos x = 1$ or $-\\tfrac12$: $0^\\circ, 120^\\circ, 240^\\circ, 360^\\circ$." },
+        { "prompt": "Given $\\tan A = \\tfrac12$, find $\\tan 2A$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "4/3" } ],
+          "hint": "$\\dfrac{1}{1 - \\frac14}$.", "solution": "$\\tfrac43$." }
+      ]
+    },
+    {
+      "id": "3.4", "title": "Further trigonometric identities",
+      "theory": {
+        "lead": "To prove an identity, start from one side — usually the more complicated — and transform it step by step into the other.",
+        "rule": "$\\sin 3\\theta \\equiv 3\\sin\\theta - 4\\sin^3\\theta, \\qquad \\cos 3\\theta \\equiv 4\\cos^3\\theta - 3\\cos\\theta$",
+        "ideas": [
+          [ "Tools", "Write $\\tan$, $\\sec$, $\\operatorname{cosec}$, $\\cot$ in terms of $\\sin$ and $\\cos$; expand compound and double angles." ],
+          [ "Never cross over", "Don’t treat the identity as an equation and manipulate both sides at once." ],
+          [ "Triple angles", "$\\sin 3\\theta = \\sin(2\\theta + \\theta)$, then double angle formulae." ],
+          [ "Using an identity", "After proving it, “hence” means use it to solve an equation or find an exact value." ]
+        ]
+      },
+      "worked": {
+        "title": "A double-angle identity",
+        "problem": "Prove that $\\dfrac{1 - \\cos 2\\theta}{\\sin 2\\theta} \\equiv \\tan\\theta$.",
+        "steps": [
+          [ "$\\dfrac{1 - (1 - 2\\sin^2\\theta)}{2\\sin\\theta\\cos\\theta}$", "Choose the $\\cos 2\\theta$ form that cancels the $1$." ],
+          [ "$= \\dfrac{2\\sin^2\\theta}{2\\sin\\theta\\cos\\theta} = \\dfrac{\\sin\\theta}{\\cos\\theta} = \\tan\\theta$", "Cancel." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Given $\\sin\\theta = \\tfrac13$, find the exact value of $\\sin 3\\theta$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "23/27" } ],
+          "hint": "$3\\sin\\theta - 4\\sin^3\\theta$.", "solution": "$1 - \\tfrac{4}{27} = \\tfrac{23}{27}$." },
+        { "prompt": "Solve $\\sin 2x = \\sin x$ for $0^\\circ \\le x \\le 360^\\circ$.", "inputs": [ { "label": "x =", "kind": "numbers" } ], "answers": [ { "values": [ "0", "60", "180", "300", "360" ], "dp": 1 } ],
+          "hint": "$\\sin x(2\\cos x - 1) = 0$.", "solution": "$\\sin x = 0$: $0^\\circ, 180^\\circ, 360^\\circ$; $\\cos x = \\tfrac12$: $60^\\circ, 300^\\circ$." }
+      ],
+      "mistake": {
+        "title": "Dividing by sin x",
+        "work": "$\\sin 2x = \\sin x \\Rightarrow 2\\cos x = 1$, so $x = 60^\\circ, 300^\\circ$.",
+        "fix": "Dividing by $\\sin x$ throws away $\\sin x = 0$. Factorise: $\\sin x(2\\cos x - 1) = 0$, which adds $0^\\circ, 180^\\circ, 360^\\circ$.",
+        "question": { "prompt": "How many solutions has $\\sin 2x = \\sin x$ in $0^\\circ \\le x \\le 360^\\circ$?", "inputs": [ { "kind": "choice", "options": [ "2", "3", "5" ] } ], "answers": [ { "value": 2 } ],
+          "hint": "Count both factors.", "solution": "Five." }
+      }
+    },
+    {
+      "id": "3.5", "title": "Expressing a sin θ + b cos θ in the form R sin(θ ± α) or R cos(θ ± α)",
+      "theory": {
+        "lead": "Adding a sine wave and a cosine wave of the same period gives another wave of that period: one amplitude $R$, shifted by $\\alpha$.",
+        "rule": "$a\\sin\\theta \\pm b\\cos\\theta = R\\sin(\\theta \\pm \\alpha), \\quad a\\cos\\theta \\pm b\\sin\\theta = R\\cos(\\theta \\mp \\alpha), \\qquad R = \\sqrt{a^2 + b^2}, \\quad \\tan\\alpha = \\dfrac ba, \\quad 0^\\circ < \\alpha < 90^\\circ$",
+        "ideas": [
+          [ "Match coefficients", "Expand $R\\sin(\\theta + \\alpha)$: $R\\cos\\alpha = a$, $R\\sin\\alpha = b$." ],
+          [ "Pick the form", "Choose $\\sin(\\theta \\pm \\alpha)$ or $\\cos(\\theta \\pm \\alpha)$ so that $\\alpha$ is acute, as the question asks." ],
+          [ "Greatest and least", "$R\\sin(\\theta + \\alpha)$ lies between $-R$ and $R$." ],
+          [ "Solving", "$R\\sin(\\theta + \\alpha) = k$: solve for $\\theta + \\alpha$ over a shifted interval." ]
+        ],
+        "figures": [ { "xMin": 0, "xMax": 370, "yMin": -6, "yMax": 6, "xStep": 90, "yStep": 2, "xLabel": "θ°", "yLabel": "", "alt": "y = 3 sin θ + 4 cos θ, a single wave of amplitude 5",
+          "curves": [ { "fn": "3sin(x*pi/180)+4cos(x*pi/180)", "from": 0, "to": 360, "accent": true, "label": { "x": 200, "y": 5.2, "text": "y = 3 sin θ + 4 cos θ = 5 sin(θ + 53.1°)" } } ],
+          "lines": [ { "y": 5 }, { "y": -5 } ] } ]
+      },
+      "worked": {
+        "title": "Writing and solving with the R-form",
+        "problem": "Express $3\\sin\\theta + 4\\cos\\theta$ as $R\\sin(\\theta + \\alpha)$ and solve $3\\sin\\theta + 4\\cos\\theta = 2$ for $0^\\circ \\le \\theta \\le 360^\\circ$.",
+        "steps": [
+          [ "$R = \\sqrt{9 + 16} = 5$, $\\tan\\alpha = \\tfrac43$, $\\alpha = 53.13^\\circ$", "Match coefficients." ],
+          [ "$\\sin(\\theta + 53.13^\\circ) = 0.4$", "Divide by $R$." ],
+          [ "$\\theta + 53.13^\\circ = 156.42^\\circ$ or $383.58^\\circ$", "Within $53.13^\\circ$ to $413.13^\\circ$." ],
+          [ "$\\theta = 103.3^\\circ, 330.4^\\circ$", "Subtract $\\alpha$." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Express $5\\cos\\theta - 12\\sin\\theta$ as $R\\cos(\\theta + \\alpha)$ with $0^\\circ < \\alpha < 90^\\circ$. Give $R$ and $\\alpha$ to 2 decimal places.", "inputs": [ { "label": "R =", "kind": "number" }, { "label": "α =", "kind": "number" } ], "answers": [ { "value": "13" }, { "value": "67.3801", "dp": 2 } ],
+          "hint": "$R\\cos\\alpha = 5$, $R\\sin\\alpha = 12$.", "solution": "$R = 13$, $\\alpha = 67.38^\\circ$." },
+        { "prompt": "Find the greatest value of $2 + \\sin\\theta + \\sqrt3\\cos\\theta$.", "inputs": [ { "label": "greatest =", "kind": "number" } ], "answers": [ { "value": "4" } ],
+          "hint": "$R = \\sqrt{1 + 3}$.", "solution": "$2 + 2 = 4$." }
+      ]
+    }
+  ],
+  "formulas": [
+    [ "Reciprocal identities", "$\\sec^2\\theta = 1 + \\tan^2\\theta$, $\\operatorname{cosec}^2\\theta = 1 + \\cot^2\\theta$", "3.1" ],
+    [ "Compound sine", "$\\sin(A \\pm B) = \\sin A\\cos B \\pm \\cos A\\sin B$", "3.2" ],
+    [ "Compound cosine", "$\\cos(A \\pm B) = \\cos A\\cos B \\mp \\sin A\\sin B$", "3.2" ],
+    [ "Compound tangent", "$\\tan(A \\pm B) = \\dfrac{\\tan A \\pm \\tan B}{1 \\mp \\tan A\\tan B}$", "3.2" ],
+    [ "Double angles", "$\\sin 2A = 2\\sin A\\cos A$, $\\cos 2A = 2\\cos^2 A - 1 = 1 - 2\\sin^2 A$", "3.3" ],
+    [ "R-formula", "$a\\sin\\theta + b\\cos\\theta = R\\sin(\\theta + \\alpha)$, $R = \\sqrt{a^2 + b^2}$", "3.5" ]
+  ],
+  "keyPointsSource": "Pure Mathematics 2 & 3 Coursebook (Cambridge University Press, 2018), chapter 3",
+  "keyPoints": [
+    {"n":"3.1","text":"The three reciprocal trigonometric ratios are defined as:\n$\\operatorname{cosec}\\theta = \\dfrac{1}{\\sin\\theta} \\qquad \\sec\\theta = \\dfrac{1}{\\cos\\theta} \\qquad \\cot\\theta = \\dfrac{1}{\\tan\\theta}\\left(= \\dfrac{\\cos\\theta}{\\sin\\theta}\\right)$"},
+    {"n":"3.2","text":"$1 + \\tan^2\\theta \\equiv \\sec^2\\theta$\n$\\cot^2\\theta + 1 \\equiv \\operatorname{cosec}^2\\theta$"},
+    {"n":"3.3","text":"Summarising, the six **compound angle formulae** are:\n$\\sin(A + B) \\equiv \\sin A\\cos B + \\cos A\\sin B$\n$\\sin(A - B) \\equiv \\sin A\\cos B - \\cos A\\sin B$\n$\\cos(A + B) \\equiv \\cos A\\cos B - \\sin A\\sin B$\n$\\cos(A - B) \\equiv \\cos A\\cos B + \\sin A\\sin B$\n$\\tan(A + B) \\equiv \\dfrac{\\tan A + \\tan B}{1 - \\tan A\\tan B}$\n$\\tan(A - B) \\equiv \\dfrac{\\tan A - \\tan B}{1 + \\tan A\\tan B}$"},
+    {"n":"3.4","text":"$\\sin 2A \\equiv 2\\sin A\\cos A$\n$\\cos 2A \\equiv \\cos^2 A - \\sin^2 A \\equiv 2\\cos^2 A - 1 \\equiv 1 - 2\\sin^2 A$\n$\\tan 2A \\equiv \\dfrac{2\\tan A}{1 - \\tan^2 A}$"},
+    {"n":"3.5","text":"$a\\sin\\theta \\pm b\\cos\\theta \\equiv R\\sin(\\theta \\pm \\alpha)$ and $a\\cos\\theta \\pm b\\sin\\theta \\equiv R\\cos(\\theta \\mp \\alpha)$\nwhere $R = \\sqrt{a^2 + b^2}$, $\\tan\\alpha = \\dfrac ba$ and $0° < \\alpha < 90°$."},
+    {"n":"3.6","text":"The maximum value of $a\\sin\\theta + b\\cos\\theta$ is $\\sqrt{a^2 + b^2}$ and occurs when $\\sin(\\theta + \\alpha) = 1$.\nThe minimum value of $a\\sin\\theta + b\\cos\\theta$ is $-\\sqrt{a^2 + b^2}$ and occurs when $\\sin(\\theta + \\alpha) = -1$."}
+  ]
+}

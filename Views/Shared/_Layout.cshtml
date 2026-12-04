@@ -112,12 +112,7 @@
             </li>
 
             <!-- A* Math: the interactive course -->
-            <li class="menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "AMath" ? "active" : "")" data-menu="amath">
-              <a href="/AMath" class="menu-link">
-                <i class="menu-icon tf-icons bx bx-calculator"></i>
-                <div>A* Math</div>
-              </a>
-            </li>
+            <partial name="_MathMenu" model="false" />
           }
           else
           {
@@ -159,12 +154,7 @@
             @if (isAdmin)
             {
               <!-- A* Math: administrators preview the lessons (nothing is saved) -->
-              <li class="menu-item @(ctrl == "AMath" ? "active" : "")" data-menu="amath">
-                <a href="/AMath" class="menu-link">
-                  <i class="menu-icon tf-icons bx bx-calculator"></i>
-                  <div>A* Math</div>
-                </a>
-              </li>
+              <partial name="_MathMenu" model="false" />
             }
             else
             {
@@ -214,13 +204,8 @@
               </a>
             </li>
 
-            <!-- A* Math: teachers preview the lessons (nothing is saved) -->
-            <li class="menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "AMath" ? "active" : "")" data-menu="amath">
-              <a href="/AMath" class="menu-link">
-                <i class="menu-icon tf-icons bx bx-calculator"></i>
-                <div>A* Math</div>
-              </a>
-            </li>
+            <!-- Cambridge Mathematics 9709 (A* Math): teachers preview the lessons (nothing is saved) and mark drawn answers -->
+            <partial name="_MathMenu" model="true" />
 
             <!-- Analytics -->
             <li class="menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Analytics" ? "active" : "")">

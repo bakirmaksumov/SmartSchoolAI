@@ -1,0 +1,215 @@
+{
+  "key": "pm23-vectors",
+  "title": "Vectors",
+  "summary": "Vectors in two and three dimensions: displacement and position vectors, magnitude, the scalar product and angles, vector equations of lines, and whether two lines intersect.",
+  "overview": {
+    "lead": "A vector has a size and a direction. Written in components $\\begin{pmatrix} x \\\\ y \\\\ z \\end{pmatrix}$ or as $x\\mathbf i + y\\mathbf j + z\\mathbf k$, vectors describe journeys, positions and directions in space — and with the scalar product they measure angles.",
+    "goals": [
+      "add, subtract and scale vectors; find magnitudes and unit vectors",
+      "use position vectors: $\\overrightarrow{AB} = \\mathbf b - \\mathbf a$",
+      "use the scalar product to find angles and test perpendicularity",
+      "write the vector equation of a line",
+      "decide whether two lines are parallel, intersect or are skew"
+    ],
+    "figures": [
+      { "xMin": -0.5, "xMax": 6.5, "yMin": -0.5, "yMax": 5, "alt": "Position vectors a and b from O to A and B, with the vector AB = b − a joining A to B",
+        "segments": [ [ 0, 0, 5, 1 ], [ 0, 0, 2, 4 ], [ 5, 1, 2, 4 ] ],
+        "points": [ { "x": 0, "y": 0, "label": "O", "dx": -14, "dy": 14 }, { "x": 5, "y": 1, "label": "A", "dx": 6, "dy": 4 }, { "x": 2, "y": 4, "label": "B", "dx": -4, "dy": -8 } ],
+        "labels": [ { "x": 2.6, "y": 0.2, "text": "a" }, { "x": 0.7, "y": 2.3, "text": "b" }, { "x": 3.8, "y": 2.8, "text": "AB = b − a" } ],
+        "caption": "To go from $A$ to $B$, go back along $\\mathbf a$ and out along $\\mathbf b$." }
+    ]
+  },
+  "vocab": [
+    [ "Vector", "$\\begin{pmatrix} 3 \\\\ -1 \\\\ 2 \\end{pmatrix} = 3\\mathbf i - \\mathbf j + 2\\mathbf k$", "A quantity with magnitude and direction." ],
+    [ "Magnitude", "$|\\mathbf a| = \\sqrt{x^2 + y^2 + z^2}$", "The length of a vector." ],
+    [ "Unit vector", "$\\dfrac{\\mathbf a}{|\\mathbf a|}$", "A vector of length 1 in a given direction." ],
+    [ "Position vector", "$\\overrightarrow{OA} = \\mathbf a$", "The vector from the origin to a point." ],
+    [ "Scalar product", "$\\mathbf a \\cdot \\mathbf b = |\\mathbf a||\\mathbf b|\\cos\\theta$", "A number measuring how far two vectors point the same way." ],
+    [ "Skew lines", "", "Lines in three dimensions that are not parallel and do not meet." ]
+  ],
+  "warmupBrief": "Pythagoras and cosines — the ingredients of vector lengths and angles.",
+  "warmup": [
+    { "prompt": "Find the distance from $(0, 0)$ to $(3, 4)$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "5" } ],
+      "hint": "Pythagoras.", "solution": "$5$." },
+    { "prompt": "Find $\\cos^{-1} 0$ in degrees.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "90" } ],
+      "hint": "Where is cosine zero?", "solution": "$90^\\circ$." },
+    { "prompt": "Find the midpoint of $(2, 5)$ and $(6, -1)$. Give the $x$-coordinate.", "inputs": [ { "label": "x =", "kind": "number" } ], "answers": [ { "value": "4" } ],
+      "hint": "Average.", "solution": "$(4, 2)$." }
+  ],
+  "sections": [
+    {
+      "id": "9.1", "title": "Displacement or translation vectors",
+      "theory": {
+        "lead": "A displacement vector describes a movement: how far along each axis. Vectors add head to tail.",
+        "rule": "$|x\\mathbf i + y\\mathbf j + z\\mathbf k| = \\sqrt{x^2 + y^2 + z^2}$",
+        "ideas": [
+          [ "Adding", "Add the components: $(1, 2, 3) + (4, -1, 0) = (5, 1, 3)$." ],
+          [ "Scaling", "$k\\mathbf a$ is parallel to $\\mathbf a$, $|k|$ times as long." ],
+          [ "Parallel vectors", "One is a multiple of the other." ],
+          [ "Unit vector", "Divide by the magnitude." ]
+        ]
+      },
+      "worked": {
+        "title": "Magnitude and unit vector",
+        "problem": "Find $|2\\mathbf i - \\mathbf j + 2\\mathbf k|$ and the unit vector in its direction.",
+        "steps": [
+          [ "$\\sqrt{4 + 1 + 4} = 3$", "Magnitude." ],
+          [ "$\\tfrac13(2\\mathbf i - \\mathbf j + 2\\mathbf k)$", "Divide by 3." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Find $|6\\mathbf i + 2\\mathbf j - 3\\mathbf k|$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "7" } ],
+          "hint": "$\\sqrt{36 + 4 + 9}$.", "solution": "$7$." },
+        { "prompt": "$\\mathbf a = 2\\mathbf i + p\\mathbf j - 4\\mathbf k$ is parallel to $\\mathbf i + 3\\mathbf j - 2\\mathbf k$. Find $p$.", "inputs": [ { "label": "p =", "kind": "number" } ], "answers": [ { "value": "6" } ],
+          "hint": "$\\mathbf a = 2(\\mathbf i + 3\\mathbf j - 2\\mathbf k)$.", "solution": "$p = 6$." }
+      ]
+    },
+    {
+      "id": "9.2", "title": "Position vectors",
+      "theory": {
+        "lead": "A point’s position vector goes from the origin to the point. Every other vector between points follows from these.",
+        "rule": "$\\overrightarrow{AB} = \\mathbf b - \\mathbf a, \\qquad \\text{midpoint } M: \\ \\mathbf m = \\tfrac12(\\mathbf a + \\mathbf b)$",
+        "ideas": [
+          [ "End minus start", "$\\overrightarrow{AB}$ is $B$’s position vector minus $A$’s." ],
+          [ "Distance", "$AB = |\\mathbf b - \\mathbf a|$." ],
+          [ "Shapes", "$ABCD$ is a parallelogram when $\\overrightarrow{AB} = \\overrightarrow{DC}$." ],
+          [ "Dividing a line", "$P$ a third of the way from $A$ to $B$: $\\mathbf p = \\mathbf a + \\tfrac13(\\mathbf b - \\mathbf a)$." ]
+        ]
+      },
+      "worked": {
+        "title": "A fourth vertex",
+        "problem": "$A(1, 2, 0)$, $B(4, 3, 2)$, $C(5, 1, 6)$. Find $D$ so that $ABCD$ is a parallelogram.",
+        "steps": [
+          [ "$\\overrightarrow{AB} = (3, 1, 2)$", "End minus start." ],
+          [ "$\\mathbf d = \\mathbf c - \\overrightarrow{AB} = (2, 0, 4)$", "Since $\\overrightarrow{DC} = \\overrightarrow{AB}$." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "$A(2, -1, 3)$ and $B(4, 5, -1)$. Find the distance $AB$.", "inputs": [ { "label": "AB =", "kind": "number" } ], "answers": [ { "value": "sqrt(56)" } ],
+          "hint": "$\\overrightarrow{AB} = (2, 6, -4)$.", "solution": "$\\sqrt{56} = 2\\sqrt{14}$." },
+        { "prompt": "Find the midpoint of $A(2, -1, 3)$ and $B(4, 5, -1)$.", "inputs": [ { "label": "x =", "kind": "number" }, { "label": "y =", "kind": "number" }, { "label": "z =", "kind": "number" } ], "answers": [ { "value": "3" }, { "value": "2" }, { "value": "1" } ],
+          "hint": "$\\tfrac12(\\mathbf a + \\mathbf b)$.", "solution": "$(3, 2, 1)$." }
+      ],
+      "mistake": {
+        "title": "Start minus end",
+        "work": "$A(1, 2, 0)$, $B(4, 3, 2)$: $\\overrightarrow{AB} = \\mathbf a - \\mathbf b = (-3, -1, -2)$.",
+        "fix": "That is $\\overrightarrow{BA}$. $\\overrightarrow{AB} = \\mathbf b - \\mathbf a = (3, 1, 2)$.",
+        "question": { "prompt": "Which is $\\overrightarrow{AB}$?", "inputs": [ { "kind": "choice", "options": [ "$\\mathbf a - \\mathbf b$", "$\\mathbf b - \\mathbf a$", "$\\mathbf a + \\mathbf b$" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "Where do you end up?", "solution": "$\\mathbf b - \\mathbf a$." }
+      }
+    },
+    {
+      "id": "9.3", "title": "The scalar product",
+      "theory": {
+        "lead": "Multiply matching components and add: the result relates to the angle between the vectors.",
+        "rule": "$\\mathbf a \\cdot \\mathbf b = a_1b_1 + a_2b_2 + a_3b_3 = |\\mathbf a||\\mathbf b|\\cos\\theta$",
+        "ideas": [
+          [ "Perpendicular", "$\\mathbf a \\cdot \\mathbf b = 0$ (for non-zero vectors)." ],
+          [ "Angle", "$\\cos\\theta = \\dfrac{\\mathbf a \\cdot \\mathbf b}{|\\mathbf a||\\mathbf b|}$." ],
+          [ "Angle $ABC$", "Use $\\overrightarrow{BA}$ and $\\overrightarrow{BC}$, both pointing away from $B$." ],
+          [ "Acute angle between lines", "If the cosine is negative, take $180^\\circ$ minus the angle." ]
+        ]
+      },
+      "worked": {
+        "title": "An angle between two vectors",
+        "problem": "Find the angle between $\\mathbf a = (2, 1, 2)$ and $\\mathbf b = (1, -2, 2)$.",
+        "steps": [
+          [ "$\\mathbf a \\cdot \\mathbf b = 2 - 2 + 4 = 4$", "Scalar product." ],
+          [ "$|\\mathbf a| = |\\mathbf b| = 3$", "Magnitudes." ],
+          [ "$\\cos\\theta = \\tfrac49$, $\\theta \\approx 63.6^\\circ$", "Angle." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "$3\\mathbf i - 2\\mathbf j + 4\\mathbf k$ and $2\\mathbf i + 5\\mathbf j + p\\mathbf k$ are perpendicular. Find $p$.", "inputs": [ { "label": "p =", "kind": "number" } ], "answers": [ { "value": "1" } ],
+          "hint": "$6 - 10 + 4p = 0$.", "solution": "$p = 1$." },
+        { "prompt": "Find the angle between $(1, 0, 1)$ and $(0, 1, 1)$, in degrees.", "inputs": [ { "label": "θ =", "kind": "number" } ], "answers": [ { "value": "60", "dp": 1 } ],
+          "hint": "$\\cos\\theta = \\dfrac{1}{\\sqrt2\\sqrt2}$.", "solution": "$\\cos\\theta = \\tfrac12$, $60^\\circ$." }
+      ]
+    },
+    {
+      "id": "9.4", "title": "The vector equation of a line",
+      "theory": {
+        "lead": "A line is fixed by one point on it and its direction. Every point is that point plus some multiple of the direction.",
+        "rule": "$\\mathbf r = \\mathbf a + \\lambda\\mathbf d$",
+        "ideas": [
+          [ "Through two points", "$\\mathbf r = \\mathbf a + \\lambda(\\mathbf b - \\mathbf a)$." ],
+          [ "Not unique", "Any point on the line and any multiple of the direction give the same line." ],
+          [ "Is a point on the line?", "Find $\\lambda$ from one component and check the others." ],
+          [ "Foot of a perpendicular", "Write a general point $P$ on the line and solve $\\overrightarrow{QP} \\cdot \\mathbf d = 0$." ]
+        ],
+        "figures": [ { "xMin": -2, "xMax": 8, "yMin": -1, "yMax": 5, "alt": "In two dimensions, the line r = (1, 1) + λ(2, 1) with the points for λ = −1, 0, 1, 2",
+          "curves": [ { "fn": "1+(x-1)/2", "from": -2, "to": 8, "accent": true, "label": { "x": 5.6, "y": 3.9, "text": "r = (1, 1) + λ(2, 1)" } } ],
+          "segments": [ [ 1, 1, 3, 2 ] ],
+          "points": [ { "x": -1, "y": 0, "label": "λ = −1", "dy": 16 }, { "x": 1, "y": 1, "label": "λ = 0", "dy": 16 }, { "x": 3, "y": 2, "label": "λ = 1", "dy": 16 }, { "x": 5, "y": 3, "label": "λ = 2", "dy": 16 } ],
+          "caption": "Each step of $\\lambda$ moves one direction vector $(2, 1)$ along the line." } ]
+      },
+      "worked": {
+        "title": "Line through two points, and a check",
+        "problem": "Find a vector equation of the line through $A(1, 2, 0)$ and $B(3, 3, 2)$, and test whether $(7, 5, 6)$ lies on it.",
+        "steps": [
+          [ "$\\mathbf r = (1, 2, 0) + \\lambda(2, 1, 2)$", "Point and direction." ],
+          [ "$1 + 2\\lambda = 7 \\Rightarrow \\lambda = 3$: $(7, 5, 6)$", "All three components agree, so yes." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "The line $\\mathbf r = (1, 2, 3) + \\lambda(2, -1, 2)$ passes through $(5, p, 7)$. Find $p$.", "inputs": [ { "label": "p =", "kind": "number" } ], "answers": [ { "value": "0" } ],
+          "hint": "$\\lambda = 2$.", "solution": "$p = 2 - 2 = 0$." },
+        { "prompt": "$Q(7, 8, 0)$ and the line $\\mathbf r = (1, 2, 0) + t(2, 1, 2)$. Find the value of $t$ at the foot of the perpendicular from $Q$.", "inputs": [ { "label": "t =", "kind": "number" } ], "answers": [ { "value": "2" } ],
+          "hint": "$(6 - 2t, 6 - t, -2t) \\cdot (2, 1, 2) = 0$.", "solution": "$18 - 9t = 0$, $t = 2$." }
+      ]
+    },
+    {
+      "id": "9.5", "title": "Intersection of two lines",
+      "theory": {
+        "lead": "In three dimensions two lines may be parallel, may meet in one point, or may be skew — neither parallel nor meeting.",
+        "rule": "$\\mathbf a_1 + \\lambda\\mathbf d_1 = \\mathbf a_2 + \\mu\\mathbf d_2$",
+        "ideas": [
+          [ "Parallel?", "Check whether one direction is a multiple of the other." ],
+          [ "Solve two components", "Find $\\lambda$ and $\\mu$ from two of the three equations." ],
+          [ "Check the third", "If it also holds, the lines meet; otherwise they are skew." ],
+          [ "Angle between lines", "Use the direction vectors only." ]
+        ]
+      },
+      "worked": {
+        "title": "Meeting lines",
+        "problem": "Show that $\\mathbf r = (1, 2, 0) + \\lambda(2, 1, 3)$ and $\\mathbf r = (5, 5, 6) + \\mu(2, 2, 3)$ intersect.",
+        "steps": [
+          [ "$x$: $1 + 2\\lambda = 5 + 2\\mu$; $y$: $2 + \\lambda = 5 + 2\\mu$", "Two equations." ],
+          [ "Subtract: $\\lambda - 1 = 0$, $\\lambda = 1$, $\\mu = -1$", "Solve." ],
+          [ "$z$: $0 + 3 = 6 - 3$ ✓; the point is $(3, 3, 3)$", "Third equation holds." ]
+        ]
+      },
+      "practice": [
+        { "prompt": "Find the acute angle between the lines with directions $(2, 1, 3)$ and $(2, 2, 3)$, to 1 decimal place.", "inputs": [ { "label": "θ =", "kind": "number" } ], "answers": [ { "value": "13.5158", "dp": 1 } ],
+          "hint": "$\\cos\\theta = \\dfrac{15}{\\sqrt{14}\\sqrt{17}}$.", "solution": "$13.5^\\circ$." },
+        { "prompt": "The lines $\\mathbf r = (1, 0, 2) + \\lambda(2, -1, 3)$ and $\\mathbf r = (0, 1, 0) + \\mu(1, 1, -1)$ are not parallel and the third equation fails. They are:", "inputs": [ { "kind": "choice", "options": [ "intersecting", "parallel", "skew" ] } ], "answers": [ { "value": 2 } ],
+          "hint": "Not parallel and not meeting.", "solution": "Skew." }
+      ],
+      "mistake": {
+        "title": "Using the same parameter for both lines",
+        "work": "Set $(1, 2, 0) + \\lambda(2, 1, 3) = (5, 5, 6) + \\lambda(2, 2, 3)$ and find no solution, so the lines are skew.",
+        "fix": "Each line needs its own parameter ($\\lambda$ and $\\mu$): the two points reach the intersection at different parameter values.",
+        "question": { "prompt": "Two lines are written with the same letter $\\lambda$. What should you do?", "inputs": [ { "kind": "choice", "options": [ "Solve as written", "Rename one parameter $\\mu$" ] } ], "answers": [ { "value": 1 } ],
+          "hint": "Independent parameters.", "solution": "Use $\\lambda$ and $\\mu$." }
+      }
+    }
+  ],
+  "formulas": [
+    [ "Magnitude", "$|\\mathbf a| = \\sqrt{a_1^2 + a_2^2 + a_3^2}$", "9.1" ],
+    [ "Between points", "$\\overrightarrow{AB} = \\mathbf b - \\mathbf a$", "9.2" ],
+    [ "Scalar product", "$\\mathbf a \\cdot \\mathbf b = |\\mathbf a||\\mathbf b|\\cos\\theta$", "9.3" ],
+    [ "Line", "$\\mathbf r = \\mathbf a + \\lambda\\mathbf d$", "9.4" ]
+  ],
+  "keyPointsSource": "Pure Mathematics 2 & 3 Coursebook (Cambridge University Press, 2018), chapter 9",
+  "keyPoints": [
+    {"n":"9.1","text":"The formula for vector addition:\n$\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$"},
+    {"n":"9.2","text":"$\\overrightarrow{CA} = -\\overrightarrow{AC}$ is always true."},
+    {"n":"9.3","text":"$\\mathbf a + \\mathbf b = \\mathbf b + \\mathbf a$ means that the addition of vectors is commutative."},
+    {"n":"9.4","text":"In general, the geometric definition of the scalar product of two vectors is:\n$\\mathbf a \\cdot \\mathbf b = |\\mathbf a||\\mathbf b|\\cos\\theta$"},
+    {"n":"9.5","text":"This is very important. When two vectors are perpendicular, their scalar product is zero. It is also true that when the scalar product is zero, the two vectors are perpendicular."},
+    {"n":"9.6","text":"In general, the algebraic definition of the scalar product of two vectors is:\n$\\mathbf a \\cdot \\mathbf b = a_1b_1 + a_2b_2 + a_3b_3$"},
+    {"n":"9.7","text":"Using lower case notation for vectors, the vector equation of the line is:\n$\\mathbf r = \\mathbf a + t\\mathbf b$"},
+    {"n":"9.8","text":"Using lower case notation for vectors, the vector equation of a line is:\n$\\mathbf r = \\mathbf a + t(\\mathbf c - \\mathbf a)$"},
+    {"n":"9.9","text":"The angle between two lines is the angle between the two direction vectors of the lines."}
+  ]
+}

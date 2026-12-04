@@ -1,0 +1,4385 @@
+{
+ "chapter": "ps1-probability",
+ "version": 2,
+ "title": "Exit test · Probability",
+ "intro": "The End-of-chapter review exercise of the coursebook. Probabilities may be typed as exact fractions (e.g. 8/11) or to 3 significant figures. Explanations and the tree diagram are marked by your teacher.",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 4,
+  "exercise": "End-of-chapter review exercise 4",
+  "printed": [
+   118,
+   121
+  ],
+  "pdf": [
+   130,
+   133
+  ],
+  "answers": {
+   "printed": [
+    234,
+    234
+   ],
+   "pdf": [
+    246,
+    246
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Version 2: the review exercise as printed in the coursebook (used with the school's permission), keys from the book's Answers, each recomputed (dice and selections by enumeration). Diagrams redrawn; in question 12 filled balls are blue and hollow balls orange. Question 3's diagram totals 117 although the text says 115; the book's answers use 115.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "stem": "Four quality-control officers were asked to test 1214 randomly selected electronic components from a company’s production line, and to report the proportions that they found to be defective. The proportions reported were: $\\tfrac{2}{333}$, $\\tfrac{3}{411}$, $\\tfrac{0}{187}$ and $\\tfrac{4}{283}$. These figures confirm what the manager thought; that about $k\\%$ of the components produced are defective.",
+   "source": {
+    "question": "1",
+    "printed": 118,
+    "pdf": 130
+   },
+   "parts": [
+    {
+     "id": "q1",
+     "label": "",
+     "prompt": "Of the 7150 components that will be produced next month, approximately how many does the manager expect to be defective?",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "about"
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "53"
+      }
+     },
+     "source": {
+      "item": "1"
+     },
+     "solution": "$\\tfrac{9}{1214} \\times 7150 \\approx 53$."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "stem": "",
+   "source": {
+    "question": "2",
+    "printed": 118,
+    "pdf": 130
+   },
+   "parts": [
+    {
+     "id": "q2",
+     "label": "",
+     "prompt": "Three referees are needed at an international tournament and there are 12 to choose from: three from Bosnia, four from Chad and five from Denmark. If the referees are selected at random, find the probability that at least two of them are from the same country.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact fraction or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "8/11",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "2"
+     },
+     "solution": "$1 - \\tfrac{3 \\times 4 \\times 5}{\\binom{12}{3}} = 1 - \\tfrac{60}{220} = \\tfrac{8}{11}$."
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "stem": "The diagram opposite gives details about a company’s 115 employees. For example, it employs four unqualified, part-time females. Two employees are selected at random. Find the probability that:",
+   "source": {
+    "question": "3",
+    "printed": 118,
+    "pdf": 130
+   },
+   "figure": {
+    "axes": false,
+    "grid": false,
+    "xMin": -2.2,
+    "xMax": 10.5,
+    "yMin": -0.4,
+    "yMax": 6.8,
+    "width": 470,
+    "height": 280,
+    "alt": "A diagram of 115 employees split into part-time/full-time (columns), male/female (rows), with an inner box for unqualified employees: male part-time 10 qualified and 7 unqualified, male full-time 42 and 3, female part-time 16 and 4, female full-time 33 and 2",
+    "segments": [
+     [
+      0,
+      0,
+      10,
+      0
+     ],
+     [
+      10,
+      0,
+      10,
+      6
+     ],
+     [
+      10,
+      6,
+      0,
+      6
+     ],
+     [
+      0,
+      6,
+      0,
+      0
+     ],
+     [
+      2.6,
+      1.3,
+      7.4,
+      1.3
+     ],
+     [
+      7.4,
+      1.3,
+      7.4,
+      4.4
+     ],
+     [
+      7.4,
+      4.4,
+      2.6,
+      4.4
+     ],
+     [
+      2.6,
+      4.4,
+      2.6,
+      1.3
+     ]
+    ],
+    "dashes": [
+     [
+      5,
+      0,
+      5,
+      6
+     ],
+     [
+      0,
+      3,
+      10,
+      3
+     ]
+    ],
+    "labels": [
+     {
+      "x": 1.5,
+      "y": 6.3,
+      "text": "Part-time"
+     },
+     {
+      "x": 6.8,
+      "y": 6.3,
+      "text": "Full-time"
+     },
+     {
+      "x": -2.1,
+      "y": 4.4,
+      "text": "Male"
+     },
+     {
+      "x": -2.1,
+      "y": 1.5,
+      "text": "Female"
+     },
+     {
+      "x": 4,
+      "y": 4.75,
+      "text": "Unqualified"
+     },
+     {
+      "x": 0.5,
+      "y": 5.3,
+      "text": "10"
+     },
+     {
+      "x": 9,
+      "y": 5.3,
+      "text": "42"
+     },
+     {
+      "x": 3.7,
+      "y": 3.6,
+      "text": "7"
+     },
+     {
+      "x": 6,
+      "y": 3.6,
+      "text": "3"
+     },
+     {
+      "x": 3.7,
+      "y": 2.1,
+      "text": "4"
+     },
+     {
+      "x": 6,
+      "y": 2.1,
+      "text": "2"
+     },
+     {
+      "x": 0.5,
+      "y": 0.6,
+      "text": "16"
+     },
+     {
+      "x": 9,
+      "y": 0.6,
+      "text": "33"
+     }
+    ]
+   },
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "one is a qualified male and the other is an unqualified female",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact fraction or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "104/2185",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "3a"
+     },
+     "solution": "$2 \\times \\tfrac{52}{115} \\times \\tfrac{6}{114} = \\tfrac{104}{2185}$."
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "both are unqualified, given that neither is employed part-time.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact fraction or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "1/316",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "3b"
+     },
+     "solution": "80 full-time, 5 unqualified: $\\tfrac{5}{80} \\times \\tfrac{4}{79} = \\tfrac{1}{316}$."
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "stem": "The numbers of books read in the past 3 months by the members of a reading club are shown in the following table.",
+   "source": {
+    "question": "4",
+    "printed": 118,
+    "pdf": 130
+   },
+   "table": {
+    "rows": [
+     [
+      "No. books",
+      "< 2",
+      "2–4",
+      "5–7",
+      "8–9",
+      "10",
+      "> 10"
+     ],
+     [
+      "No. members (f)",
+      "3",
+      "5",
+      "22",
+      "7",
+      "2",
+      "1"
+     ]
+    ],
+    "rowHeads": true
+   },
+   "parts": [
+    {
+     "id": "q4",
+     "label": "",
+     "prompt": "Find the probability that three randomly selected members have all read fewer than eight books, given that they have all read more than four books.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact fraction or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "77/248",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "4"
+     },
+     "solution": "32 members read more than four, 22 of them fewer than eight: $\\tfrac{22 \\cdot 21 \\cdot 20}{32 \\cdot 31 \\cdot 30} = \\tfrac{77}{248}$."
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "stem": "",
+   "source": {
+    "question": "5",
+    "printed": 118,
+    "pdf": 130
+   },
+   "parts": [
+    {
+     "id": "q5",
+     "label": "",
+     "prompt": "When they are switched on, certain small devices independently produce outputs of 1, 2 or 3 volts with respective probabilities of 0.3, 0.6 and 0.1. Find the probability that three of these devices produce an output with a sum of 5 or 6 volts.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact fraction or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "27/40",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "5"
+     },
+     "solution": "Sum 5: (1, 1, 3) and (1, 2, 2) arrangements; sum 6: (2, 2, 2), (1, 2, 3): total 0.675."
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "stem": "One hundred people are attending a conference. The following Venn diagram shows how many are male ($M$), have brown eyes ($BE$) and are right-handed ($RH$).",
+   "source": {
+    "question": "6",
+    "printed": 118,
+    "pdf": 130
+   },
+   "figure": {
+    "axes": false,
+    "grid": false,
+    "xMin": -0.5,
+    "xMax": 11.5,
+    "yMin": -0.5,
+    "yMax": 8.5,
+    "width": 420,
+    "height": 320,
+    "alt": "A Venn diagram for 100 people with circles M (47 in total), BE (55) and RH (87); 39 are in all three",
+    "segments": [
+     [
+      0,
+      0,
+      9,
+      0
+     ],
+     [
+      9,
+      0,
+      9,
+      8
+     ],
+     [
+      9,
+      8,
+      0,
+      8
+     ],
+     [
+      0,
+      8,
+      0,
+      0
+     ],
+     [
+      9,
+      5.6,
+      10.2,
+      5.6
+     ],
+     [
+      8.1,
+      2.6,
+      10.2,
+      2.6
+     ],
+     [
+      -0.3,
+      5.6,
+      2.2,
+      5.6
+     ]
+    ],
+    "curves": [
+     {
+      "points": [
+       [
+        5.4,
+        5.1
+       ],
+       [
+        5.392,
+        5.274
+       ],
+       [
+        5.37,
+        5.447
+       ],
+       [
+        5.332,
+        5.618
+       ],
+       [
+        5.279,
+        5.784
+       ],
+       [
+        5.213,
+        5.945
+       ],
+       [
+        5.132,
+        6.1
+       ],
+       [
+        5.038,
+        6.247
+       ],
+       [
+        4.932,
+        6.386
+       ],
+       [
+        4.814,
+        6.514
+       ],
+       [
+        4.686,
+        6.632
+       ],
+       [
+        4.547,
+        6.738
+       ],
+       [
+        4.4,
+        6.832
+       ],
+       [
+        4.245,
+        6.913
+       ],
+       [
+        4.084,
+        6.979
+       ],
+       [
+        3.918,
+        7.032
+       ],
+       [
+        3.747,
+        7.07
+       ],
+       [
+        3.574,
+        7.092
+       ],
+       [
+        3.4,
+        7.1
+       ],
+       [
+        3.226,
+        7.092
+       ],
+       [
+        3.053,
+        7.07
+       ],
+       [
+        2.882,
+        7.032
+       ],
+       [
+        2.716,
+        6.979
+       ],
+       [
+        2.555,
+        6.913
+       ],
+       [
+        2.4,
+        6.832
+       ],
+       [
+        2.253,
+        6.738
+       ],
+       [
+        2.114,
+        6.632
+       ],
+       [
+        1.986,
+        6.514
+       ],
+       [
+        1.868,
+        6.386
+       ],
+       [
+        1.762,
+        6.247
+       ],
+       [
+        1.668,
+        6.1
+       ],
+       [
+        1.587,
+        5.945
+       ],
+       [
+        1.521,
+        5.784
+       ],
+       [
+        1.468,
+        5.618
+       ],
+       [
+        1.43,
+        5.447
+       ],
+       [
+        1.408,
+        5.274
+       ],
+       [
+        1.4,
+        5.1
+       ],
+       [
+        1.408,
+        4.926
+       ],
+       [
+        1.43,
+        4.753
+       ],
+       [
+        1.468,
+        4.582
+       ],
+       [
+        1.521,
+        4.416
+       ],
+       [
+        1.587,
+        4.255
+       ],
+       [
+        1.668,
+        4.1
+       ],
+       [
+        1.762,
+        3.953
+       ],
+       [
+        1.868,
+        3.814
+       ],
+       [
+        1.986,
+        3.686
+       ],
+       [
+        2.114,
+        3.568
+       ],
+       [
+        2.253,
+        3.462
+       ],
+       [
+        2.4,
+        3.368
+       ],
+       [
+        2.555,
+        3.287
+       ],
+       [
+        2.716,
+        3.221
+       ],
+       [
+        2.882,
+        3.168
+       ],
+       [
+        3.053,
+        3.13
+       ],
+       [
+        3.226,
+        3.108
+       ],
+       [
+        3.4,
+        3.1
+       ],
+       [
+        3.574,
+        3.108
+       ],
+       [
+        3.747,
+        3.13
+       ],
+       [
+        3.918,
+        3.168
+       ],
+       [
+        4.084,
+        3.221
+       ],
+       [
+        4.245,
+        3.287
+       ],
+       [
+        4.4,
+        3.368
+       ],
+       [
+        4.547,
+        3.462
+       ],
+       [
+        4.686,
+        3.568
+       ],
+       [
+        4.814,
+        3.686
+       ],
+       [
+        4.932,
+        3.814
+       ],
+       [
+        5.038,
+        3.953
+       ],
+       [
+        5.132,
+        4.1
+       ],
+       [
+        5.213,
+        4.255
+       ],
+       [
+        5.279,
+        4.416
+       ],
+       [
+        5.332,
+        4.582
+       ],
+       [
+        5.37,
+        4.753
+       ],
+       [
+        5.392,
+        4.926
+       ],
+       [
+        5.4,
+        5.1
+       ]
+      ]
+     },
+     {
+      "points": [
+       [
+        7.6,
+        5.1
+       ],
+       [
+        7.592,
+        5.274
+       ],
+       [
+        7.57,
+        5.447
+       ],
+       [
+        7.532,
+        5.618
+       ],
+       [
+        7.479,
+        5.784
+       ],
+       [
+        7.413,
+        5.945
+       ],
+       [
+        7.332,
+        6.1
+       ],
+       [
+        7.238,
+        6.247
+       ],
+       [
+        7.132,
+        6.386
+       ],
+       [
+        7.014,
+        6.514
+       ],
+       [
+        6.886,
+        6.632
+       ],
+       [
+        6.747,
+        6.738
+       ],
+       [
+        6.6,
+        6.832
+       ],
+       [
+        6.445,
+        6.913
+       ],
+       [
+        6.284,
+        6.979
+       ],
+       [
+        6.118,
+        7.032
+       ],
+       [
+        5.947,
+        7.07
+       ],
+       [
+        5.774,
+        7.092
+       ],
+       [
+        5.6,
+        7.1
+       ],
+       [
+        5.426,
+        7.092
+       ],
+       [
+        5.253,
+        7.07
+       ],
+       [
+        5.082,
+        7.032
+       ],
+       [
+        4.916,
+        6.979
+       ],
+       [
+        4.755,
+        6.913
+       ],
+       [
+        4.6,
+        6.832
+       ],
+       [
+        4.453,
+        6.738
+       ],
+       [
+        4.314,
+        6.632
+       ],
+       [
+        4.186,
+        6.514
+       ],
+       [
+        4.068,
+        6.386
+       ],
+       [
+        3.962,
+        6.247
+       ],
+       [
+        3.868,
+        6.1
+       ],
+       [
+        3.787,
+        5.945
+       ],
+       [
+        3.721,
+        5.784
+       ],
+       [
+        3.668,
+        5.618
+       ],
+       [
+        3.63,
+        5.447
+       ],
+       [
+        3.608,
+        5.274
+       ],
+       [
+        3.6,
+        5.1
+       ],
+       [
+        3.608,
+        4.926
+       ],
+       [
+        3.63,
+        4.753
+       ],
+       [
+        3.668,
+        4.582
+       ],
+       [
+        3.721,
+        4.416
+       ],
+       [
+        3.787,
+        4.255
+       ],
+       [
+        3.868,
+        4.1
+       ],
+       [
+        3.962,
+        3.953
+       ],
+       [
+        4.068,
+        3.814
+       ],
+       [
+        4.186,
+        3.686
+       ],
+       [
+        4.314,
+        3.568
+       ],
+       [
+        4.453,
+        3.462
+       ],
+       [
+        4.6,
+        3.368
+       ],
+       [
+        4.755,
+        3.287
+       ],
+       [
+        4.916,
+        3.221
+       ],
+       [
+        5.082,
+        3.168
+       ],
+       [
+        5.253,
+        3.13
+       ],
+       [
+        5.426,
+        3.108
+       ],
+       [
+        5.6,
+        3.1
+       ],
+       [
+        5.774,
+        3.108
+       ],
+       [
+        5.947,
+        3.13
+       ],
+       [
+        6.118,
+        3.168
+       ],
+       [
+        6.284,
+        3.221
+       ],
+       [
+        6.445,
+        3.287
+       ],
+       [
+        6.6,
+        3.368
+       ],
+       [
+        6.747,
+        3.462
+       ],
+       [
+        6.886,
+        3.568
+       ],
+       [
+        7.014,
+        3.686
+       ],
+       [
+        7.132,
+        3.814
+       ],
+       [
+        7.238,
+        3.953
+       ],
+       [
+        7.332,
+        4.1
+       ],
+       [
+        7.413,
+        4.255
+       ],
+       [
+        7.479,
+        4.416
+       ],
+       [
+        7.532,
+        4.582
+       ],
+       [
+        7.57,
+        4.753
+       ],
+       [
+        7.592,
+        4.926
+       ],
+       [
+        7.6,
+        5.1
+       ]
+      ]
+     },
+     {
+      "points": [
+       [
+        6.5,
+        3.2
+       ],
+       [
+        6.492,
+        3.374
+       ],
+       [
+        6.47,
+        3.547
+       ],
+       [
+        6.432,
+        3.718
+       ],
+       [
+        6.379,
+        3.884
+       ],
+       [
+        6.313,
+        4.045
+       ],
+       [
+        6.232,
+        4.2
+       ],
+       [
+        6.138,
+        4.347
+       ],
+       [
+        6.032,
+        4.486
+       ],
+       [
+        5.914,
+        4.614
+       ],
+       [
+        5.786,
+        4.732
+       ],
+       [
+        5.647,
+        4.838
+       ],
+       [
+        5.5,
+        4.932
+       ],
+       [
+        5.345,
+        5.013
+       ],
+       [
+        5.184,
+        5.079
+       ],
+       [
+        5.018,
+        5.132
+       ],
+       [
+        4.847,
+        5.17
+       ],
+       [
+        4.674,
+        5.192
+       ],
+       [
+        4.5,
+        5.2
+       ],
+       [
+        4.326,
+        5.192
+       ],
+       [
+        4.153,
+        5.17
+       ],
+       [
+        3.982,
+        5.132
+       ],
+       [
+        3.816,
+        5.079
+       ],
+       [
+        3.655,
+        5.013
+       ],
+       [
+        3.5,
+        4.932
+       ],
+       [
+        3.353,
+        4.838
+       ],
+       [
+        3.214,
+        4.732
+       ],
+       [
+        3.086,
+        4.614
+       ],
+       [
+        2.968,
+        4.486
+       ],
+       [
+        2.862,
+        4.347
+       ],
+       [
+        2.768,
+        4.2
+       ],
+       [
+        2.687,
+        4.045
+       ],
+       [
+        2.621,
+        3.884
+       ],
+       [
+        2.568,
+        3.718
+       ],
+       [
+        2.53,
+        3.547
+       ],
+       [
+        2.508,
+        3.374
+       ],
+       [
+        2.5,
+        3.2
+       ],
+       [
+        2.508,
+        3.026
+       ],
+       [
+        2.53,
+        2.853
+       ],
+       [
+        2.568,
+        2.682
+       ],
+       [
+        2.621,
+        2.516
+       ],
+       [
+        2.687,
+        2.355
+       ],
+       [
+        2.768,
+        2.2
+       ],
+       [
+        2.862,
+        2.053
+       ],
+       [
+        2.968,
+        1.914
+       ],
+       [
+        3.086,
+        1.786
+       ],
+       [
+        3.214,
+        1.668
+       ],
+       [
+        3.353,
+        1.562
+       ],
+       [
+        3.5,
+        1.468
+       ],
+       [
+        3.655,
+        1.387
+       ],
+       [
+        3.816,
+        1.321
+       ],
+       [
+        3.982,
+        1.268
+       ],
+       [
+        4.153,
+        1.23
+       ],
+       [
+        4.326,
+        1.208
+       ],
+       [
+        4.5,
+        1.2
+       ],
+       [
+        4.674,
+        1.208
+       ],
+       [
+        4.847,
+        1.23
+       ],
+       [
+        5.018,
+        1.268
+       ],
+       [
+        5.184,
+        1.321
+       ],
+       [
+        5.345,
+        1.387
+       ],
+       [
+        5.5,
+        1.468
+       ],
+       [
+        5.647,
+        1.562
+       ],
+       [
+        5.786,
+        1.668
+       ],
+       [
+        5.914,
+        1.786
+       ],
+       [
+        6.032,
+        1.914
+       ],
+       [
+        6.138,
+        2.053
+       ],
+       [
+        6.232,
+        2.2
+       ],
+       [
+        6.313,
+        2.355
+       ],
+       [
+        6.379,
+        2.516
+       ],
+       [
+        6.432,
+        2.682
+       ],
+       [
+        6.47,
+        2.853
+       ],
+       [
+        6.492,
+        3.026
+       ],
+       [
+        6.5,
+        3.2
+       ]
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "x": 2.4,
+      "y": 7.2,
+      "text": "M"
+     },
+     {
+      "x": 6.6,
+      "y": 7.2,
+      "text": "BE"
+     },
+     {
+      "x": 5.2,
+      "y": 0.8,
+      "text": "RH"
+     },
+     {
+      "x": 4.25,
+      "y": 4.15,
+      "text": "39"
+     },
+     {
+      "x": 10.3,
+      "y": 5.45,
+      "text": "55"
+     },
+     {
+      "x": 10.3,
+      "y": 2.45,
+      "text": "87"
+     },
+     {
+      "x": -0.45,
+      "y": 5.75,
+      "text": "47"
+     },
+     {
+      "x": -0.45,
+      "y": 7.75,
+      "text": "100"
+     }
+    ]
+   },
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "Given that there are 43 males with brown eyes, 42 right-handed males and 46 right-handed people with brown eyes, copy and complete the Venn diagram.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "M only:"
+      },
+      {
+       "id": "mb",
+       "kind": "number",
+       "label": "M and BE only:"
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "BE only:"
+      },
+      {
+       "id": "mr",
+       "kind": "number",
+       "label": "M and RH only:"
+      },
+      {
+       "id": "br",
+       "kind": "number",
+       "label": "BE and RH only:"
+      },
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "RH only:"
+      },
+      {
+       "id": "o",
+       "kind": "number",
+       "label": "none:"
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "1"
+      },
+      "mb": {
+       "value": "4"
+      },
+      "b": {
+       "value": "5"
+      },
+      "mr": {
+       "value": "3"
+      },
+      "br": {
+       "value": "7"
+      },
+      "r": {
+       "value": "38"
+      },
+      "o": {
+       "value": "3"
+      }
+     },
+     "source": {
+      "item": "6a"
+     },
+     "solution": "M∩BE only 4, M∩RH only 3, BE∩RH only 7; then M only 1, BE only 5, RH only 38, none 3."
+    },
+    {
+     "id": "q6bi",
+     "label": "b i",
+     "prompt": "Two attendees are selected at random. Find the probability that they are both females who are not right-handed",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact fraction or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "14/2475",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "6bi"
+     },
+     "solution": "8 such females: $\\tfrac{8}{100} \\times \\tfrac{7}{99} = \\tfrac{14}{2475}$."
+    },
+    {
+     "id": "q6bii",
+     "label": "b ii",
+     "prompt": "exactly one of them is right-handed, given that neither of them have brown eyes.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact fraction or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "82/495",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "6bii"
+     },
+     "solution": "45 without brown eyes, 41 right-handed: $2 \\times \\tfrac{41}{45} \\times \\tfrac{4}{44} = \\tfrac{82}{495}$."
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "stem": "A student travels to college by either of two routes, $A$ or $B$. The probability that they use route $A$ is 0.3, and the probability that they are passed by a bus on their way to college on any particular day is 0.034. They are twice as likely to be passed by a bus when they use route $B$ as when they use route $A$.",
+   "source": {
+    "question": "7",
+    "printed": 119,
+    "pdf": 131
+   },
+   "figure": {
+    "axes": false,
+    "grid": false,
+    "xMin": -0.3,
+    "xMax": 7.5,
+    "yMin": -0.3,
+    "yMax": 5.3,
+    "width": 380,
+    "height": 260,
+    "alt": "A tree diagram: route A with probability 0.3 then Bus with probability x or No bus; route B with probability 0.7 then Bus with probability y or No bus",
+    "segments": [
+     [
+      0,
+      2.5,
+      2.5,
+      4
+     ],
+     [
+      0,
+      2.5,
+      2.5,
+      1
+     ],
+     [
+      3,
+      4,
+      5.3,
+      4.8
+     ],
+     [
+      3,
+      4,
+      5.3,
+      3.2
+     ],
+     [
+      3,
+      1,
+      5.3,
+      1.8
+     ],
+     [
+      3,
+      1,
+      5.3,
+      0.2
+     ]
+    ],
+    "labels": [
+     {
+      "x": 0.9,
+      "y": 3.6,
+      "text": "0.3"
+     },
+     {
+      "x": 0.9,
+      "y": 1.1,
+      "text": "0.7"
+     },
+     {
+      "x": 2.6,
+      "y": 3.9,
+      "text": "A"
+     },
+     {
+      "x": 2.6,
+      "y": 0.9,
+      "text": "B"
+     },
+     {
+      "x": 4,
+      "y": 4.65,
+      "text": "x"
+     },
+     {
+      "x": 4,
+      "y": 1.65,
+      "text": "y"
+     },
+     {
+      "x": 5.4,
+      "y": 4.7,
+      "text": "Bus"
+     },
+     {
+      "x": 5.4,
+      "y": 3.1,
+      "text": "No bus"
+     },
+     {
+      "x": 5.4,
+      "y": 1.7,
+      "text": "Bus"
+     },
+     {
+      "x": 5.4,
+      "y": 0.1,
+      "text": "No bus"
+     }
+    ]
+   },
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "Use the tree diagram opposite to form and solve a pair of simultaneous equations in $x$ and $y$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "0.02"
+      },
+      "y": {
+       "value": "0.04"
+      }
+     },
+     "source": {
+      "item": "7a"
+     },
+     "solution": "$0.3x + 0.7y = 0.034$, $y = 2x$: $x = 0.02$, $y = 0.04$."
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "Find the probability that the student uses route $B$, given that they are not passed by a bus on their way to college.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact fraction or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "16/23",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "7b"
+     },
+     "solution": "$\\tfrac{0.7 \\times 0.96}{0.966} = \\tfrac{16}{23}$."
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "stem": "Two ordinary fair dice are rolled. If the first shows a number less than 3, then the score is the mean of the numbers obtained; otherwise the score is equal to half the absolute (non-negative) difference between the numbers obtained. Find the probability that the score is:",
+   "source": {
+    "question": "8",
+    "printed": 119,
+    "pdf": 131
+   },
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "positive",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact fraction or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "8/9",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "8a"
+     },
+     "solution": "Zero only for equal numbers with the first die ≥ 3 (4 outcomes): $\\tfrac{32}{36}$."
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "greater than 1, given that it is less than 2",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact fraction or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "1/4",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "8b"
+     },
+     "solution": "By listing the 36 outcomes: $\\tfrac14$."
+    },
+    {
+     "id": "q8c",
+     "label": "c",
+     "prompt": "less than 2, given that it is greater than 1.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact fraction or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "1/3",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "8c"
+     },
+     "solution": "By listing the 36 outcomes: $\\tfrac13$."
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "stem": "Three friends, Rick, Brenda and Ali, go to a football match but forget to say which entrance to the ground they will meet at. There are four entrances, $A$, $B$, $C$ and $D$. Each friend chooses an entrance independently. The probability that Rick chooses entrance $A$ is $\\tfrac13$. The probabilities that he chooses entrances $B$, $C$ or $D$ are all equal. Brenda is equally likely to choose any of the four entrances. The probability that Ali chooses entrance $C$ is $\\tfrac27$ and the probability that he chooses entrance $D$ is $\\tfrac35$. The probabilities that he chooses the other two entrances are equal.",
+   "source": {
+    "question": "9",
+    "printed": 119,
+    "pdf": 131
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 61 Q5 November 2010",
+   "parts": [
+    {
+     "id": "q9i",
+     "label": "i",
+     "prompt": "Find the probability that at least 2 friends will choose entrance $B$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact fraction or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "8/105",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "9i"
+     },
+     "solution": "P(B) $= \\tfrac29, \\tfrac14, \\tfrac{2}{35}$: $\\tfrac{8}{105}$."
+    },
+    {
+     "id": "q9ii",
+     "label": "ii",
+     "prompt": "Find the probability that the three friends will all choose the same entrance.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact fraction or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "2/35",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "9ii"
+     },
+     "solution": "Sum over entrances of the products: $\\tfrac{2}{35}$."
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "stem": "Maria chooses toast for her breakfast with probability 0.85. If she does not choose toast then she has a bread roll. If she chooses toast then the probability that she will have jam on it is 0.8. If she has a bread roll then the probability that she will have jam on it is 0.4.",
+   "source": {
+    "question": "10",
+    "printed": 119,
+    "pdf": 131
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 62 Q3 November 2009",
+   "parts": [
+    {
+     "id": "q10i",
+     "label": "i",
+     "prompt": "Draw a fully labelled tree diagram to show this information.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Describe your tree: branches and probabilities"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "10i"
+     },
+     "criteria": "B1 first branches toast 0.85, roll 0.15. B1 second branches with 0.8, 0.2 and 0.4, 0.6, all labelled.",
+     "solution": "Toast 0.85 / roll 0.15; then jam 0.8 / no jam 0.2 after toast, jam 0.4 / no jam 0.6 after a roll."
+    },
+    {
+     "id": "q10ii",
+     "label": "ii",
+     "prompt": "Given that Maria did not have jam for breakfast, find the probability that she had toast.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact fraction or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "17/26",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "10ii"
+     },
+     "solution": "$\\tfrac{0.85 \\times 0.2}{0.17 + 0.09} = \\tfrac{17}{26}$."
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "stem": "Ronnie obtained data about the gross domestic product (GDP) and the birth rate for 170 countries. He classified each GDP and each birth rate as either ‘low’, ‘medium’ or ‘high’. The table shows the number of countries in each category. One of these countries is chosen at random.",
+   "source": {
+    "question": "11",
+    "printed": 119,
+    "pdf": 131
+   },
+   "table": {
+    "rows": [
+     [
+      "GDP \\ Birth rate",
+      "Low",
+      "Medium",
+      "High"
+     ],
+     [
+      "Low",
+      "3",
+      "5",
+      "45"
+     ],
+     [
+      "Medium",
+      "20",
+      "42",
+      "12"
+     ],
+     [
+      "High",
+      "35",
+      "8",
+      "0"
+     ]
+    ],
+    "rowHeads": true
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 63 Q3 November 2012",
+   "parts": [
+    {
+     "id": "q11i",
+     "label": "i",
+     "prompt": "Find the probability that the country chosen has a medium GDP.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact fraction or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "37/85",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "11i"
+     },
+     "solution": "$\\tfrac{74}{170}$."
+    },
+    {
+     "id": "q11ii",
+     "label": "ii",
+     "prompt": "Find the probability that the country chosen has a low birth rate, given that it does not have a medium GDP.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact fraction or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "19/48",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "11ii"
+     },
+     "solution": "$\\tfrac{38}{96}$."
+    },
+    {
+     "id": "q11iii",
+     "label": "iii",
+     "prompt": "State with a reason whether or not the events ‘the country chosen has a high GDP’ and ‘the country chosen has a high birth rate’ are exclusive.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "",
+       "options": [
+        "Exclusive: no country has both (frequency 0)",
+        "Not exclusive",
+        "Independent"
+       ]
+      }
+     ],
+     "key": {
+      "c": {
+       "value": 0
+      }
+     },
+     "source": {
+      "item": "11iii"
+     },
+     "solution": "Yes: P(high GDP and high birth rate) = 0."
+    },
+    {
+     "id": "q11iv",
+     "label": "iv",
+     "prompt": "One country is chosen at random from those countries which have a medium GDP and then a different country is chosen at random from those which have a medium birth rate. Find the probability that both countries chosen have a medium GDP and a medium birth rate.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact fraction or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "287/666",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "11iv"
+     },
+     "solution": "$\\tfrac{42}{74} \\times \\tfrac{41}{54} = \\tfrac{287}{666}$."
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "stem": "Three boxes, A, B and C, each contain orange balls and blue balls, as shown.",
+   "source": {
+    "question": "12",
+    "printed": 120,
+    "pdf": 132
+   },
+   "figure": {
+    "axes": false,
+    "grid": false,
+    "xMin": -0.3,
+    "xMax": 11.3,
+    "yMin": -0.9,
+    "yMax": 2.2,
+    "width": 520,
+    "height": 170,
+    "alt": "Three boxes of balls: box A has 3 blue and 2 orange, box B has 2 blue and 2 orange, box C has 2 blue and 3 orange (filled = blue, hollow = orange)",
+    "segments": [
+     [
+      0,
+      0,
+      3.4,
+      0
+     ],
+     [
+      3.4,
+      0,
+      3.4,
+      1.4
+     ],
+     [
+      3.4,
+      1.4,
+      0,
+      1.4
+     ],
+     [
+      0,
+      1.4,
+      0,
+      0
+     ],
+     [
+      3.9,
+      0,
+      7,
+      0
+     ],
+     [
+      7,
+      0,
+      7,
+      1.4
+     ],
+     [
+      7,
+      1.4,
+      3.9,
+      1.4
+     ],
+     [
+      3.9,
+      1.4,
+      3.9,
+      0
+     ],
+     [
+      7.5,
+      0,
+      11,
+      0
+     ],
+     [
+      11,
+      0,
+      11,
+      1.4
+     ],
+     [
+      11,
+      1.4,
+      7.5,
+      1.4
+     ],
+     [
+      7.5,
+      1.4,
+      7.5,
+      0
+     ]
+    ],
+    "points": [
+     {
+      "x": 0.5,
+      "y": 0.5,
+      "open": false
+     },
+     {
+      "x": 1.1,
+      "y": 0.75,
+      "open": false
+     },
+     {
+      "x": 1.7,
+      "y": 0.5,
+      "open": true
+     },
+     {
+      "x": 2.3,
+      "y": 0.75,
+      "open": false
+     },
+     {
+      "x": 2.9,
+      "y": 0.5,
+      "open": true
+     },
+     {
+      "x": 4.4,
+      "y": 0.5,
+      "open": false
+     },
+     {
+      "x": 5,
+      "y": 0.75,
+      "open": true
+     },
+     {
+      "x": 5.6000000000000005,
+      "y": 0.5,
+      "open": false
+     },
+     {
+      "x": 6.2,
+      "y": 0.75,
+      "open": true
+     },
+     {
+      "x": 8,
+      "y": 0.5,
+      "open": false
+     },
+     {
+      "x": 8.6,
+      "y": 0.75,
+      "open": true
+     },
+     {
+      "x": 9.2,
+      "y": 0.5,
+      "open": true
+     },
+     {
+      "x": 9.8,
+      "y": 0.75,
+      "open": false
+     },
+     {
+      "x": 10.4,
+      "y": 0.5,
+      "open": true
+     }
+    ],
+    "labels": [
+     {
+      "x": 1.2,
+      "y": -0.45,
+      "text": "box A"
+     },
+     {
+      "x": 5,
+      "y": -0.45,
+      "text": "box B"
+     },
+     {
+      "x": 8.8,
+      "y": -0.45,
+      "text": "box C"
+     },
+     {
+      "x": 0,
+      "y": 1.85,
+      "text": "● blue   ○ orange"
+     }
+    ]
+   },
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "a",
+     "prompt": "A girl selects a ball at random from a randomly selected box. Given that she selects a blue ball, find the probability that it is from box C.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact fraction or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "4/15",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "12a"
+     },
+     "solution": "$\\tfrac{\\frac13 \\cdot \\frac25}{\\frac13\\left(\\frac35 + \\frac24 + \\frac25\\right)} = \\tfrac{4}{15}$."
+    },
+    {
+     "id": "q12b",
+     "label": "b",
+     "prompt": "A boy randomly selects one ball from each box. Given that he selects exactly one blue ball, find the probability that it is from box A.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact fraction or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "9/19",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "12b"
+     },
+     "solution": "$\\tfrac{0.18}{0.18 + 0.12 + 0.08} = \\tfrac{9}{19}$."
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "stem": "",
+   "source": {
+    "question": "13",
+    "printed": 120,
+    "pdf": 132
+   },
+   "parts": [
+    {
+     "id": "q13",
+     "label": "",
+     "prompt": "$A$ and $B$ are independent events. If $\\mathrm P(A) = 0.45$ and $\\mathrm P(B) = 0.64$, find $\\mathrm P[(A \\cup B)']$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.198"
+      }
+     },
+     "source": {
+      "item": "13"
+     },
+     "solution": "$(0.55)(0.36) = 0.198$."
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "stem": "Two ordinary fair dice are rolled. Event $A$ is ‘the sum of the numbers rolled is 2, 3 or 4’. Event $B$ is ‘the absolute difference between the numbers rolled is 2, 3 or 4’.",
+   "source": {
+    "question": "14",
+    "printed": 120,
+    "pdf": 132
+   },
+   "parts": [
+    {
+     "id": "q14a",
+     "label": "a",
+     "prompt": "When the dice are rolled, they show a 1 and a 3. Explain why this result shows that events $A$ and $B$ are not mutually exclusive.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Explain…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "14a"
+     },
+     "criteria": "B1 both $A$ and $B$ occur, so $\\mathrm P(A \\cap B) \\ne 0$.",
+     "solution": "Sum 4 and difference 2: both events occur together."
+    },
+    {
+     "id": "q14b",
+     "label": "b",
+     "prompt": "Explain how you know that $\\mathrm P(A \\cap B) = \\tfrac{1}{18}$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Explain…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "14b"
+     },
+     "criteria": "B1 lists (1, 3) and (3, 1). B1 $\\tfrac{2}{36} = \\tfrac{1}{18}$.",
+     "solution": "Only (1, 3) and (3, 1) of the 36 outcomes are in both."
+    },
+    {
+     "id": "q14c",
+     "label": "c",
+     "prompt": "Determine whether events $A$ and $B$ are independent.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "",
+       "options": [
+        "Not independent: 1/18 ≠ 1/6 × 1/2",
+        "Independent: 1/18 = 1/6 × 1/3",
+        "Independent: they are not mutually exclusive"
+       ]
+      }
+     ],
+     "key": {
+      "c": {
+       "value": 0
+      }
+     },
+     "source": {
+      "item": "14c"
+     },
+     "solution": "$\\mathrm P(A) = \\tfrac16$, $\\mathrm P(B) = \\tfrac12$: $\\tfrac{1}{18} \\ne \\tfrac{1}{12}$."
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "stem": "",
+   "source": {
+    "question": "15",
+    "printed": 120,
+    "pdf": 132
+   },
+   "parts": [
+    {
+     "id": "q15",
+     "label": "",
+     "prompt": "$A$ and $B$ are independent events, where $\\mathrm P(A \\cap B') = 0.14$, $\\mathrm P(A' \\cap B) = 0.39$ and $\\mathrm P(A \\cap B) < 0.25$. Use a Venn diagram, or otherwise, to find $\\mathrm P[(A \\cup B)']$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.26"
+      }
+     },
+     "source": {
+      "item": "15"
+     },
+     "solution": "$\\mathrm P(A) = 0.35$, $\\mathrm P(B) = 0.6$ (the other solution gives $\\mathrm P(A \\cap B) = 0.26$): $0.65 \\times 0.4 = 0.26$."
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "stem": "In a survey, adults were asked to answer yes or no to the question ‘Do you regularly watch the evening TV news?’ Some of the results from the survey are detailed in the Venn diagram opposite. One adult is selected at random and it is found that the events ‘a female is selected’ and ‘a person who regularly watches the evening TV news is selected’ are independent.",
+   "source": {
+    "question": "16",
+    "printed": 120,
+    "pdf": 132
+   },
+   "figure": {
+    "axes": false,
+    "grid": false,
+    "xMin": -0.3,
+    "xMax": 8.3,
+    "yMin": -0.3,
+    "yMax": 5.3,
+    "width": 360,
+    "height": 230,
+    "alt": "A Venn diagram: Male circle with 90 only, overlap x with the No circle, 63 in No only, and 105 outside both",
+    "segments": [
+     [
+      0,
+      0,
+      8,
+      0
+     ],
+     [
+      8,
+      0,
+      8,
+      5
+     ],
+     [
+      8,
+      5,
+      0,
+      5
+     ],
+     [
+      0,
+      5,
+      0,
+      0
+     ]
+    ],
+    "curves": [
+     {
+      "points": [
+       [
+        4.9,
+        2.5
+       ],
+       [
+        4.894,
+        2.648
+       ],
+       [
+        4.874,
+        2.795
+       ],
+       [
+        4.842,
+        2.94
+       ],
+       [
+        4.797,
+        3.081
+       ],
+       [
+        4.741,
+        3.218
+       ],
+       [
+        4.672,
+        3.35
+       ],
+       [
+        4.593,
+        3.475
+       ],
+       [
+        4.502,
+        3.593
+       ],
+       [
+        4.402,
+        3.702
+       ],
+       [
+        4.293,
+        3.802
+       ],
+       [
+        4.175,
+        3.893
+       ],
+       [
+        4.05,
+        3.972
+       ],
+       [
+        3.918,
+        4.041
+       ],
+       [
+        3.781,
+        4.097
+       ],
+       [
+        3.64,
+        4.142
+       ],
+       [
+        3.495,
+        4.174
+       ],
+       [
+        3.348,
+        4.194
+       ],
+       [
+        3.2,
+        4.2
+       ],
+       [
+        3.052,
+        4.194
+       ],
+       [
+        2.905,
+        4.174
+       ],
+       [
+        2.76,
+        4.142
+       ],
+       [
+        2.619,
+        4.097
+       ],
+       [
+        2.482,
+        4.041
+       ],
+       [
+        2.35,
+        3.972
+       ],
+       [
+        2.225,
+        3.893
+       ],
+       [
+        2.107,
+        3.802
+       ],
+       [
+        1.998,
+        3.702
+       ],
+       [
+        1.898,
+        3.593
+       ],
+       [
+        1.807,
+        3.475
+       ],
+       [
+        1.728,
+        3.35
+       ],
+       [
+        1.659,
+        3.218
+       ],
+       [
+        1.603,
+        3.081
+       ],
+       [
+        1.558,
+        2.94
+       ],
+       [
+        1.526,
+        2.795
+       ],
+       [
+        1.506,
+        2.648
+       ],
+       [
+        1.5,
+        2.5
+       ],
+       [
+        1.506,
+        2.352
+       ],
+       [
+        1.526,
+        2.205
+       ],
+       [
+        1.558,
+        2.06
+       ],
+       [
+        1.603,
+        1.919
+       ],
+       [
+        1.659,
+        1.782
+       ],
+       [
+        1.728,
+        1.65
+       ],
+       [
+        1.807,
+        1.525
+       ],
+       [
+        1.898,
+        1.407
+       ],
+       [
+        1.998,
+        1.298
+       ],
+       [
+        2.107,
+        1.198
+       ],
+       [
+        2.225,
+        1.107
+       ],
+       [
+        2.35,
+        1.028
+       ],
+       [
+        2.482,
+        0.959
+       ],
+       [
+        2.619,
+        0.903
+       ],
+       [
+        2.76,
+        0.858
+       ],
+       [
+        2.905,
+        0.826
+       ],
+       [
+        3.052,
+        0.806
+       ],
+       [
+        3.2,
+        0.8
+       ],
+       [
+        3.348,
+        0.806
+       ],
+       [
+        3.495,
+        0.826
+       ],
+       [
+        3.64,
+        0.858
+       ],
+       [
+        3.781,
+        0.903
+       ],
+       [
+        3.918,
+        0.959
+       ],
+       [
+        4.05,
+        1.028
+       ],
+       [
+        4.175,
+        1.107
+       ],
+       [
+        4.293,
+        1.198
+       ],
+       [
+        4.402,
+        1.298
+       ],
+       [
+        4.502,
+        1.407
+       ],
+       [
+        4.593,
+        1.525
+       ],
+       [
+        4.672,
+        1.65
+       ],
+       [
+        4.741,
+        1.782
+       ],
+       [
+        4.797,
+        1.919
+       ],
+       [
+        4.842,
+        2.06
+       ],
+       [
+        4.874,
+        2.205
+       ],
+       [
+        4.894,
+        2.352
+       ],
+       [
+        4.9,
+        2.5
+       ]
+      ]
+     },
+     {
+      "points": [
+       [
+        6.5,
+        2.5
+       ],
+       [
+        6.494,
+        2.648
+       ],
+       [
+        6.474,
+        2.795
+       ],
+       [
+        6.442,
+        2.94
+       ],
+       [
+        6.397,
+        3.081
+       ],
+       [
+        6.341,
+        3.218
+       ],
+       [
+        6.272,
+        3.35
+       ],
+       [
+        6.193,
+        3.475
+       ],
+       [
+        6.102,
+        3.593
+       ],
+       [
+        6.002,
+        3.702
+       ],
+       [
+        5.893,
+        3.802
+       ],
+       [
+        5.775,
+        3.893
+       ],
+       [
+        5.65,
+        3.972
+       ],
+       [
+        5.518,
+        4.041
+       ],
+       [
+        5.381,
+        4.097
+       ],
+       [
+        5.24,
+        4.142
+       ],
+       [
+        5.095,
+        4.174
+       ],
+       [
+        4.948,
+        4.194
+       ],
+       [
+        4.8,
+        4.2
+       ],
+       [
+        4.652,
+        4.194
+       ],
+       [
+        4.505,
+        4.174
+       ],
+       [
+        4.36,
+        4.142
+       ],
+       [
+        4.219,
+        4.097
+       ],
+       [
+        4.082,
+        4.041
+       ],
+       [
+        3.95,
+        3.972
+       ],
+       [
+        3.825,
+        3.893
+       ],
+       [
+        3.707,
+        3.802
+       ],
+       [
+        3.598,
+        3.702
+       ],
+       [
+        3.498,
+        3.593
+       ],
+       [
+        3.407,
+        3.475
+       ],
+       [
+        3.328,
+        3.35
+       ],
+       [
+        3.259,
+        3.218
+       ],
+       [
+        3.203,
+        3.081
+       ],
+       [
+        3.158,
+        2.94
+       ],
+       [
+        3.126,
+        2.795
+       ],
+       [
+        3.106,
+        2.648
+       ],
+       [
+        3.1,
+        2.5
+       ],
+       [
+        3.106,
+        2.352
+       ],
+       [
+        3.126,
+        2.205
+       ],
+       [
+        3.158,
+        2.06
+       ],
+       [
+        3.203,
+        1.919
+       ],
+       [
+        3.259,
+        1.782
+       ],
+       [
+        3.328,
+        1.65
+       ],
+       [
+        3.407,
+        1.525
+       ],
+       [
+        3.498,
+        1.407
+       ],
+       [
+        3.598,
+        1.298
+       ],
+       [
+        3.707,
+        1.198
+       ],
+       [
+        3.825,
+        1.107
+       ],
+       [
+        3.95,
+        1.028
+       ],
+       [
+        4.082,
+        0.959
+       ],
+       [
+        4.219,
+        0.903
+       ],
+       [
+        4.36,
+        0.858
+       ],
+       [
+        4.505,
+        0.826
+       ],
+       [
+        4.652,
+        0.806
+       ],
+       [
+        4.8,
+        0.8
+       ],
+       [
+        4.948,
+        0.806
+       ],
+       [
+        5.095,
+        0.826
+       ],
+       [
+        5.24,
+        0.858
+       ],
+       [
+        5.381,
+        0.903
+       ],
+       [
+        5.518,
+        0.959
+       ],
+       [
+        5.65,
+        1.028
+       ],
+       [
+        5.775,
+        1.107
+       ],
+       [
+        5.893,
+        1.198
+       ],
+       [
+        6.002,
+        1.298
+       ],
+       [
+        6.102,
+        1.407
+       ],
+       [
+        6.193,
+        1.525
+       ],
+       [
+        6.272,
+        1.65
+       ],
+       [
+        6.341,
+        1.782
+       ],
+       [
+        6.397,
+        1.919
+       ],
+       [
+        6.442,
+        2.06
+       ],
+       [
+        6.474,
+        2.205
+       ],
+       [
+        6.494,
+        2.352
+       ],
+       [
+        6.5,
+        2.5
+       ]
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "x": 0.4,
+      "y": 4.4,
+      "text": "Male"
+     },
+     {
+      "x": 6.9,
+      "y": 4.4,
+      "text": "No"
+     },
+     {
+      "x": 2.1,
+      "y": 2.4,
+      "text": "90"
+     },
+     {
+      "x": 3.85,
+      "y": 2.4,
+      "text": "x"
+     },
+     {
+      "x": 5.4,
+      "y": 2.4,
+      "text": "63"
+     },
+     {
+      "x": 6.8,
+      "y": 0.4,
+      "text": "105"
+     }
+    ]
+   },
+   "parts": [
+    {
+     "id": "q16",
+     "label": "",
+     "prompt": "Find the number of adults questioned in the survey.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "312"
+      }
+     },
+     "source": {
+      "item": "16"
+     },
+     "solution": "$\\tfrac{105}{n} = \\tfrac{168}{n} \\cdot \\tfrac{195}{n}$: $n = 312$ (so $x = 54$)."
+    }
+   ]
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "stem": "Bookings made at a hotel include a room plus any meal combination of breakfast ($B$), lunch ($L$) and supper ($S$). The Venn diagram opposite shows the number of each type of booking made by 71 guests on Friday.",
+   "source": {
+    "question": "17",
+    "printed": 121,
+    "pdf": 133
+   },
+   "figure": {
+    "axes": false,
+    "grid": false,
+    "xMin": -0.5,
+    "xMax": 9.5,
+    "yMin": -0.5,
+    "yMax": 8.5,
+    "width": 360,
+    "height": 310,
+    "alt": "A Venn diagram for 71 bookings: B only 24, B and L only 6, L only 9, B and S only 7, all three 3, L and S only 5, S only 16, none 1",
+    "segments": [
+     [
+      0,
+      0,
+      9,
+      0
+     ],
+     [
+      9,
+      0,
+      9,
+      8
+     ],
+     [
+      9,
+      8,
+      0,
+      8
+     ],
+     [
+      0,
+      8,
+      0,
+      0
+     ]
+    ],
+    "curves": [
+     {
+      "points": [
+       [
+        5.4,
+        5.1
+       ],
+       [
+        5.392,
+        5.274
+       ],
+       [
+        5.37,
+        5.447
+       ],
+       [
+        5.332,
+        5.618
+       ],
+       [
+        5.279,
+        5.784
+       ],
+       [
+        5.213,
+        5.945
+       ],
+       [
+        5.132,
+        6.1
+       ],
+       [
+        5.038,
+        6.247
+       ],
+       [
+        4.932,
+        6.386
+       ],
+       [
+        4.814,
+        6.514
+       ],
+       [
+        4.686,
+        6.632
+       ],
+       [
+        4.547,
+        6.738
+       ],
+       [
+        4.4,
+        6.832
+       ],
+       [
+        4.245,
+        6.913
+       ],
+       [
+        4.084,
+        6.979
+       ],
+       [
+        3.918,
+        7.032
+       ],
+       [
+        3.747,
+        7.07
+       ],
+       [
+        3.574,
+        7.092
+       ],
+       [
+        3.4,
+        7.1
+       ],
+       [
+        3.226,
+        7.092
+       ],
+       [
+        3.053,
+        7.07
+       ],
+       [
+        2.882,
+        7.032
+       ],
+       [
+        2.716,
+        6.979
+       ],
+       [
+        2.555,
+        6.913
+       ],
+       [
+        2.4,
+        6.832
+       ],
+       [
+        2.253,
+        6.738
+       ],
+       [
+        2.114,
+        6.632
+       ],
+       [
+        1.986,
+        6.514
+       ],
+       [
+        1.868,
+        6.386
+       ],
+       [
+        1.762,
+        6.247
+       ],
+       [
+        1.668,
+        6.1
+       ],
+       [
+        1.587,
+        5.945
+       ],
+       [
+        1.521,
+        5.784
+       ],
+       [
+        1.468,
+        5.618
+       ],
+       [
+        1.43,
+        5.447
+       ],
+       [
+        1.408,
+        5.274
+       ],
+       [
+        1.4,
+        5.1
+       ],
+       [
+        1.408,
+        4.926
+       ],
+       [
+        1.43,
+        4.753
+       ],
+       [
+        1.468,
+        4.582
+       ],
+       [
+        1.521,
+        4.416
+       ],
+       [
+        1.587,
+        4.255
+       ],
+       [
+        1.668,
+        4.1
+       ],
+       [
+        1.762,
+        3.953
+       ],
+       [
+        1.868,
+        3.814
+       ],
+       [
+        1.986,
+        3.686
+       ],
+       [
+        2.114,
+        3.568
+       ],
+       [
+        2.253,
+        3.462
+       ],
+       [
+        2.4,
+        3.368
+       ],
+       [
+        2.555,
+        3.287
+       ],
+       [
+        2.716,
+        3.221
+       ],
+       [
+        2.882,
+        3.168
+       ],
+       [
+        3.053,
+        3.13
+       ],
+       [
+        3.226,
+        3.108
+       ],
+       [
+        3.4,
+        3.1
+       ],
+       [
+        3.574,
+        3.108
+       ],
+       [
+        3.747,
+        3.13
+       ],
+       [
+        3.918,
+        3.168
+       ],
+       [
+        4.084,
+        3.221
+       ],
+       [
+        4.245,
+        3.287
+       ],
+       [
+        4.4,
+        3.368
+       ],
+       [
+        4.547,
+        3.462
+       ],
+       [
+        4.686,
+        3.568
+       ],
+       [
+        4.814,
+        3.686
+       ],
+       [
+        4.932,
+        3.814
+       ],
+       [
+        5.038,
+        3.953
+       ],
+       [
+        5.132,
+        4.1
+       ],
+       [
+        5.213,
+        4.255
+       ],
+       [
+        5.279,
+        4.416
+       ],
+       [
+        5.332,
+        4.582
+       ],
+       [
+        5.37,
+        4.753
+       ],
+       [
+        5.392,
+        4.926
+       ],
+       [
+        5.4,
+        5.1
+       ]
+      ]
+     },
+     {
+      "points": [
+       [
+        7.6,
+        5.1
+       ],
+       [
+        7.592,
+        5.274
+       ],
+       [
+        7.57,
+        5.447
+       ],
+       [
+        7.532,
+        5.618
+       ],
+       [
+        7.479,
+        5.784
+       ],
+       [
+        7.413,
+        5.945
+       ],
+       [
+        7.332,
+        6.1
+       ],
+       [
+        7.238,
+        6.247
+       ],
+       [
+        7.132,
+        6.386
+       ],
+       [
+        7.014,
+        6.514
+       ],
+       [
+        6.886,
+        6.632
+       ],
+       [
+        6.747,
+        6.738
+       ],
+       [
+        6.6,
+        6.832
+       ],
+       [
+        6.445,
+        6.913
+       ],
+       [
+        6.284,
+        6.979
+       ],
+       [
+        6.118,
+        7.032
+       ],
+       [
+        5.947,
+        7.07
+       ],
+       [
+        5.774,
+        7.092
+       ],
+       [
+        5.6,
+        7.1
+       ],
+       [
+        5.426,
+        7.092
+       ],
+       [
+        5.253,
+        7.07
+       ],
+       [
+        5.082,
+        7.032
+       ],
+       [
+        4.916,
+        6.979
+       ],
+       [
+        4.755,
+        6.913
+       ],
+       [
+        4.6,
+        6.832
+       ],
+       [
+        4.453,
+        6.738
+       ],
+       [
+        4.314,
+        6.632
+       ],
+       [
+        4.186,
+        6.514
+       ],
+       [
+        4.068,
+        6.386
+       ],
+       [
+        3.962,
+        6.247
+       ],
+       [
+        3.868,
+        6.1
+       ],
+       [
+        3.787,
+        5.945
+       ],
+       [
+        3.721,
+        5.784
+       ],
+       [
+        3.668,
+        5.618
+       ],
+       [
+        3.63,
+        5.447
+       ],
+       [
+        3.608,
+        5.274
+       ],
+       [
+        3.6,
+        5.1
+       ],
+       [
+        3.608,
+        4.926
+       ],
+       [
+        3.63,
+        4.753
+       ],
+       [
+        3.668,
+        4.582
+       ],
+       [
+        3.721,
+        4.416
+       ],
+       [
+        3.787,
+        4.255
+       ],
+       [
+        3.868,
+        4.1
+       ],
+       [
+        3.962,
+        3.953
+       ],
+       [
+        4.068,
+        3.814
+       ],
+       [
+        4.186,
+        3.686
+       ],
+       [
+        4.314,
+        3.568
+       ],
+       [
+        4.453,
+        3.462
+       ],
+       [
+        4.6,
+        3.368
+       ],
+       [
+        4.755,
+        3.287
+       ],
+       [
+        4.916,
+        3.221
+       ],
+       [
+        5.082,
+        3.168
+       ],
+       [
+        5.253,
+        3.13
+       ],
+       [
+        5.426,
+        3.108
+       ],
+       [
+        5.6,
+        3.1
+       ],
+       [
+        5.774,
+        3.108
+       ],
+       [
+        5.947,
+        3.13
+       ],
+       [
+        6.118,
+        3.168
+       ],
+       [
+        6.284,
+        3.221
+       ],
+       [
+        6.445,
+        3.287
+       ],
+       [
+        6.6,
+        3.368
+       ],
+       [
+        6.747,
+        3.462
+       ],
+       [
+        6.886,
+        3.568
+       ],
+       [
+        7.014,
+        3.686
+       ],
+       [
+        7.132,
+        3.814
+       ],
+       [
+        7.238,
+        3.953
+       ],
+       [
+        7.332,
+        4.1
+       ],
+       [
+        7.413,
+        4.255
+       ],
+       [
+        7.479,
+        4.416
+       ],
+       [
+        7.532,
+        4.582
+       ],
+       [
+        7.57,
+        4.753
+       ],
+       [
+        7.592,
+        4.926
+       ],
+       [
+        7.6,
+        5.1
+       ]
+      ]
+     },
+     {
+      "points": [
+       [
+        6.5,
+        3.2
+       ],
+       [
+        6.492,
+        3.374
+       ],
+       [
+        6.47,
+        3.547
+       ],
+       [
+        6.432,
+        3.718
+       ],
+       [
+        6.379,
+        3.884
+       ],
+       [
+        6.313,
+        4.045
+       ],
+       [
+        6.232,
+        4.2
+       ],
+       [
+        6.138,
+        4.347
+       ],
+       [
+        6.032,
+        4.486
+       ],
+       [
+        5.914,
+        4.614
+       ],
+       [
+        5.786,
+        4.732
+       ],
+       [
+        5.647,
+        4.838
+       ],
+       [
+        5.5,
+        4.932
+       ],
+       [
+        5.345,
+        5.013
+       ],
+       [
+        5.184,
+        5.079
+       ],
+       [
+        5.018,
+        5.132
+       ],
+       [
+        4.847,
+        5.17
+       ],
+       [
+        4.674,
+        5.192
+       ],
+       [
+        4.5,
+        5.2
+       ],
+       [
+        4.326,
+        5.192
+       ],
+       [
+        4.153,
+        5.17
+       ],
+       [
+        3.982,
+        5.132
+       ],
+       [
+        3.816,
+        5.079
+       ],
+       [
+        3.655,
+        5.013
+       ],
+       [
+        3.5,
+        4.932
+       ],
+       [
+        3.353,
+        4.838
+       ],
+       [
+        3.214,
+        4.732
+       ],
+       [
+        3.086,
+        4.614
+       ],
+       [
+        2.968,
+        4.486
+       ],
+       [
+        2.862,
+        4.347
+       ],
+       [
+        2.768,
+        4.2
+       ],
+       [
+        2.687,
+        4.045
+       ],
+       [
+        2.621,
+        3.884
+       ],
+       [
+        2.568,
+        3.718
+       ],
+       [
+        2.53,
+        3.547
+       ],
+       [
+        2.508,
+        3.374
+       ],
+       [
+        2.5,
+        3.2
+       ],
+       [
+        2.508,
+        3.026
+       ],
+       [
+        2.53,
+        2.853
+       ],
+       [
+        2.568,
+        2.682
+       ],
+       [
+        2.621,
+        2.516
+       ],
+       [
+        2.687,
+        2.355
+       ],
+       [
+        2.768,
+        2.2
+       ],
+       [
+        2.862,
+        2.053
+       ],
+       [
+        2.968,
+        1.914
+       ],
+       [
+        3.086,
+        1.786
+       ],
+       [
+        3.214,
+        1.668
+       ],
+       [
+        3.353,
+        1.562
+       ],
+       [
+        3.5,
+        1.468
+       ],
+       [
+        3.655,
+        1.387
+       ],
+       [
+        3.816,
+        1.321
+       ],
+       [
+        3.982,
+        1.268
+       ],
+       [
+        4.153,
+        1.23
+       ],
+       [
+        4.326,
+        1.208
+       ],
+       [
+        4.5,
+        1.2
+       ],
+       [
+        4.674,
+        1.208
+       ],
+       [
+        4.847,
+        1.23
+       ],
+       [
+        5.018,
+        1.268
+       ],
+       [
+        5.184,
+        1.321
+       ],
+       [
+        5.345,
+        1.387
+       ],
+       [
+        5.5,
+        1.468
+       ],
+       [
+        5.647,
+        1.562
+       ],
+       [
+        5.786,
+        1.668
+       ],
+       [
+        5.914,
+        1.786
+       ],
+       [
+        6.032,
+        1.914
+       ],
+       [
+        6.138,
+        2.053
+       ],
+       [
+        6.232,
+        2.2
+       ],
+       [
+        6.313,
+        2.355
+       ],
+       [
+        6.379,
+        2.516
+       ],
+       [
+        6.432,
+        2.682
+       ],
+       [
+        6.47,
+        2.853
+       ],
+       [
+        6.492,
+        3.026
+       ],
+       [
+        6.5,
+        3.2
+       ]
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "x": 2.4,
+      "y": 7.3,
+      "text": "B"
+     },
+     {
+      "x": 6.6,
+      "y": 7.3,
+      "text": "L"
+     },
+     {
+      "x": 5.9,
+      "y": 1.4,
+      "text": "S"
+     },
+     {
+      "x": 2.5,
+      "y": 5.4,
+      "text": "24"
+     },
+     {
+      "x": 4.3,
+      "y": 5.9,
+      "text": "6"
+     },
+     {
+      "x": 6.2,
+      "y": 5.4,
+      "text": "9"
+     },
+     {
+      "x": 3.3,
+      "y": 3.6,
+      "text": "7"
+     },
+     {
+      "x": 4.3,
+      "y": 4.3,
+      "text": "3"
+     },
+     {
+      "x": 5.4,
+      "y": 3.6,
+      "text": "5"
+     },
+     {
+      "x": 4.2,
+      "y": 2.1,
+      "text": "16"
+     },
+     {
+      "x": 0.7,
+      "y": 0.6,
+      "text": "1"
+     },
+     {
+      "x": -0.45,
+      "y": 7.75,
+      "text": "71"
+     }
+    ]
+   },
+   "parts": [
+    {
+     "id": "q17ai",
+     "label": "a i",
+     "prompt": "A guest who has not booked all three meals is selected at random. Find the probability that this guest has booked breakfast or supper",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact fraction or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "29/34",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "17ai"
+     },
+     "solution": "$\\tfrac{58}{68}$."
+    },
+    {
+     "id": "q17aii",
+     "label": "a ii",
+     "prompt": "has not booked supper, given that they have booked lunch.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact fraction or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "3/4",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "17aii"
+     },
+     "solution": "$\\tfrac{15}{20}$."
+    },
+    {
+     "id": "q17b",
+     "label": "b",
+     "prompt": "Find the probability that two randomly selected guests have both booked lunch, given that they have both booked at least two meals.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact fraction or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "13/30",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "17b"
+     },
+     "solution": "21 booked at least two meals, 14 of them lunch: $\\tfrac{14}{21} \\times \\tfrac{13}{20} = \\tfrac{13}{30}$."
+    }
+   ]
+  },
+  {
+   "id": "q18",
+   "number": 18,
+   "stem": "",
+   "source": {
+    "question": "18",
+    "printed": 121,
+    "pdf": 133
+   },
+   "parts": [
+    {
+     "id": "q18",
+     "label": "",
+     "prompt": "Three strangers meet on a train. Assuming that a person is equally likely to be born in any of the 12 months of the year, find the probability that at least two of these three people were born in the same month of the year.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact fraction or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "17/72",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "18"
+     },
+     "solution": "$1 - \\tfrac{11}{12} \\times \\tfrac{10}{12} = \\tfrac{17}{72}$."
+    }
+   ]
+  },
+  {
+   "id": "q19",
+   "number": 19,
+   "stem": "",
+   "source": {
+    "question": "19",
+    "printed": 121,
+    "pdf": 133
+   },
+   "parts": [
+    {
+     "id": "q19",
+     "label": "",
+     "prompt": "A box contains three black and four white chess pieces. Find the probability that a random selection of five chess pieces, taken one at a time without replacement, contains exactly two black pieces which are selected one immediately after the other.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact fraction or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "8/35",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "19"
+     },
+     "solution": "By counting arrangements: $\\tfrac{8}{35}$."
+    }
+   ]
+  },
+  {
+   "id": "q20",
+   "number": 20,
+   "stem": "The following table shows the numbers of IGCSE (I) and A Level (A) examinations passed by a group of university students.",
+   "source": {
+    "question": "20",
+    "printed": 121,
+    "pdf": 133
+   },
+   "table": {
+    "rows": [
+     [
+      "A Levels \\ IGCSEs",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+     ],
+     [
+      "2",
+      "13",
+      "9",
+      "5",
+      "4",
+      "2",
+      "0"
+     ],
+     [
+      "3",
+      "7",
+      "8",
+      "9",
+      "6",
+      "1",
+      "0"
+     ],
+     [
+      "4",
+      "0",
+      "0",
+      "1",
+      "0",
+      "1",
+      "0"
+     ],
+     [
+      "5",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1"
+     ]
+    ],
+    "rowHeads": true
+   },
+   "parts": [
+    {
+     "id": "q20ai",
+     "label": "a i",
+     "prompt": "For a student selected at random, find $\\mathrm P(\\mathrm I + \\mathrm A = 11 \\mid \\mathrm A < 4)$",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact fraction or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "1/8",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "20ai"
+     },
+     "solution": "$\\tfrac{9}{72} = \\tfrac18$."
+    },
+    {
+     "id": "q20aii",
+     "label": "a ii",
+     "prompt": "$\\mathrm P(\\mathrm I - \\mathrm A > 5 \\mid \\mathrm I + \\mathrm A > 10)$",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact fraction or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "1/4",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "20aii"
+     },
+     "solution": "$\\tfrac14$."
+    },
+    {
+     "id": "q20b",
+     "label": "b",
+     "prompt": "Six students who all have at least three A Level passes are selected at random. Find the greatest possible range of the total number of IGCSE passes that they could have.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "range ="
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "22"
+      }
+     },
+     "source": {
+      "item": "20b"
+     },
+     "solution": "Greatest total $10 + 9 + 9 + 8 + 8 + 8 = 52$, least $6 \\times 5 = 30$: range 22."
+    }
+   ]
+  }
+ ]
+}

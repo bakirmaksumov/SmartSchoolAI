@@ -59,11 +59,14 @@ public class AMathTests : IDisposable
     public void Chapter_Activities_AreTheCheckedQuestionsAndTheTenInvestigations()
     {
         Assert.Equal(10, Chapter.Labs.Count);
-        Assert.Contains("q:exam-8", Chapter.Activities);
+        // The first exit test (exam-0 … exam-8) is kept for earlier answers but is no longer an activity: the exit test is "exit".
+        Assert.DoesNotContain("q:exam-8", Chapter.Activities);
+        Assert.Contains("exam-8", Chapter.Questions.Keys);
+        Assert.Contains("exit", Chapter.Activities);
         Assert.Contains("q:warm-2", Chapter.Activities);
         Assert.Contains("lab:garden", Chapter.Activities);
         Assert.DoesNotContain(Chapter.Activities, a => a.StartsWith("q:hw-"));          // homework has no slide in the chapter
-        Assert.Equal(Chapter.Questions.Count + 10, Chapter.Activities.Count);
+        Assert.Equal(Chapter.Questions.Count - 9 + 10 + 1, Chapter.Activities.Count);
         Assert.Equal(new[] { 1, 9, 2 }, Chapter.Labs["garden"].Params["w"]);
     }
 
@@ -145,7 +148,7 @@ public class AMathTests : IDisposable
         // Tab B, opened before: never touched exam-0 or the garden, and claims a "first" of true for exam-0.
         var r = await new AMathProgressService(_db.NewContext()).SaveAsync(s.Id, Chapter, Save(tabB, 1, "u3-theory",
             """{"answers":{"exam-0":{"inputs":["",""],"status":"","first":null},"exam-1":{"inputs":["5","6"],"status":"ok","first":true}},"labs":{"garden":{"model":{"w":2}}}}"""));
-        Assert.Equal(3, r.Completed);
+        Assert.Equal(1, r.Completed);                                       // only current activities count (exam-* is the first exit test)
 
         var tabC = Guid.NewGuid();
         await new AMathProgressService(_db.NewContext()).SaveAsync(s.Id, Chapter, Save(tabC, 1, "u3-theory",
@@ -179,7 +182,7 @@ public class AMathTests : IDisposable
     public async Task Controller_RefusesASaveForAnotherAccount_AndOnlyStudentsMaySave()
     {
         var (svc, s) = await StudentAsync();
-        var controller = new AMathController(_db.NewContext(), Catalog, svc);
+        var controller = new AMathController(_db.NewContext(), Catalog, svc, new ExitTestService(_db.NewContext()));
         ControllerTestContext.SignIn(controller, s.Id, "s@example.test", "Student");
         var body = new AMathController.SaveProgressBody(Guid.NewGuid(), Guid.NewGuid(), 1, "intro", Json("{}"));   // opened for someone else
         Assert.IsType<ConflictObjectResult>(await controller.SaveProgress("Quadratics", body));

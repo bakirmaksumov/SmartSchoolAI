@@ -955,7 +955,7 @@ public class StudentController : Controller
     /// than sharing the pricier grading model. Still overridable via config.
     /// </summary>
     private string TutorModel()
-        => _config["OpenRouter:TutorModel"] ?? "google/gemini-2.5-flash";
+        => _config["OpenRouter:TutorModel"] ?? "google/gemini-3.1-flash-lite";
 
     /// <summary>
     /// Builds the tutor's system prompt for a mode. Hint mode escalates with the

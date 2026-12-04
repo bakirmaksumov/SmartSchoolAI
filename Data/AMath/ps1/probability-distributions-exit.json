@@ -1,0 +1,1207 @@
+{
+ "chapter": "ps1-probability-distributions",
+ "version": 2,
+ "title": "Exit test · Probability distributions",
+ "intro": "The End-of-chapter review exercise of the coursebook. Probabilities may be typed as exact fractions or to 3 significant figures; a probability distribution is entered value by value. “Show that” answers are marked by your teacher.",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 6,
+  "exercise": "End-of-chapter review exercise 6",
+  "printed": [
+   162,
+   164
+  ],
+  "pdf": [
+   174,
+   176
+  ],
+  "answers": {
+   "printed": [
+    239,
+    239
+   ],
+   "pdf": [
+    251,
+    251
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Version 2: the review exercise as printed in the coursebook (used with the school's permission), keys from the book's Answers, each recomputed (dice and spinners by enumeration).",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "stem": "Find the mean and the variance of the discrete random variable $X$, whose probability distribution is given in the following table.",
+   "source": {
+    "question": "1",
+    "printed": 162,
+    "pdf": 174
+   },
+   "table": {
+    "rows": [
+     [
+      "x",
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     [
+      "P(X = x)",
+      "1 − k",
+      "2 − 3k",
+      "3 − 4k",
+      "4 − 6k"
+     ]
+    ],
+    "rowHeads": true
+   },
+   "parts": [
+    {
+     "id": "q1",
+     "label": "",
+     "prompt": "Find the mean and the variance of $X$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "E(X) =",
+       "hint": "exact or 3 s.f."
+      },
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "Var(X) =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "33/14",
+       "sf": 3
+      },
+      "v": {
+       "value": "1+45/196",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "1"
+     },
+     "solution": "Probabilities sum to 1: $k = \\tfrac{9}{14}$; $\\mathrm E(X) = 2\\tfrac{5}{14}$, $\\mathrm{Var}(X) = 1\\tfrac{45}{196}$."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "stem": "The following table shows the probability distribution for the random variable $Y$.",
+   "source": {
+    "question": "2",
+    "printed": 162,
+    "pdf": 174
+   },
+   "table": {
+    "rows": [
+     [
+      "y",
+      "1",
+      "10",
+      "q",
+      "101"
+     ],
+     [
+      "P(Y = y)",
+      "0.2",
+      "0.4",
+      "0.2",
+      "0.2"
+     ]
+    ],
+    "rowHeads": true
+   },
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "Given that $\\mathrm{Var}(Y) = 1385.2$, show that $q^2 - 61q + 624 = 0$ and solve this equation.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "q",
+       "kind": "numbers",
+       "label": "q ="
+      }
+     ],
+     "key": {
+      "q": {
+       "values": [
+        "13",
+        "48"
+       ]
+      }
+     },
+     "source": {
+      "item": "2a"
+     },
+     "solution": "$\\mathrm E(Y^2) - [\\mathrm E(Y)]^2 = 1385.2$ simplifies to $q^2 - 61q + 624 = 0$: $q = 13$ or $48$."
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "Find the greatest possible value of $\\mathrm E(Y)$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "e",
+       "kind": "number",
+       "label": "greatest E(Y) ="
+      }
+     ],
+     "key": {
+      "e": {
+       "value": "34"
+      }
+     },
+     "source": {
+      "item": "2b"
+     },
+     "solution": "$q = 48$: $0.2 + 4 + 9.6 + 20.2 = 34$."
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "stem": "An investment company has produced the following table, which shows the probabilities of various percentage profits on money invested over a period of 3 years.",
+   "source": {
+    "question": "3",
+    "printed": 162,
+    "pdf": 174
+   },
+   "table": {
+    "rows": [
+     [
+      "Profit (%)",
+      "1",
+      "5",
+      "10",
+      "15",
+      "20",
+      "30",
+      "40",
+      "45",
+      "50"
+     ],
+     [
+      "Probability",
+      "0.05",
+      "0.10",
+      "0.50",
+      "0.20",
+      "0.05",
+      "0.04",
+      "0.03",
+      "0.02",
+      "0.01"
+     ]
+    ],
+    "rowHeads": true
+   },
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "Calculate the expected profit on an investment of $\\$50000$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "e",
+       "kind": "number",
+       "label": "expected profit =",
+       "suffix": "dollars"
+      }
+     ],
+     "key": {
+      "e": {
+       "value": "6675"
+      }
+     },
+     "source": {
+      "item": "3a"
+     },
+     "solution": "Expected profit 13.35%: $50000 \\times 0.1335 = 6675$."
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "A woman considers investing $\\$50000$ with the company, but decides that her money is likely to earn more when invested over the same period in a savings account that pays $r\\%$ compound interest per annum. Calculate, correct to 2 decimal places, the least possible value of $r$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "r ="
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "4.27",
+       "dp": 2
+      }
+     },
+     "source": {
+      "item": "3b"
+     },
+     "solution": "$(1 + \\tfrac{r}{100})^3 > 1.1335$: $r > 4.266$, least value 4.27."
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "stem": "",
+   "source": {
+    "question": "4",
+    "printed": 162,
+    "pdf": 174
+   },
+   "parts": [
+    {
+     "id": "q4",
+     "label": "",
+     "prompt": "A chef wishes to decorate each of four cupcakes with one randomly selected sweet. They choose the sweets at random from eight toffees, three chocolates and one jelly. Find the variance of the number of cupcakes that will be decorated with a chocolate sweet.",
+     "marks": 6,
+     "inputs": [
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "variance =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "v": {
+       "value": "6/11",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "4"
+     },
+     "solution": "Distribution of the number of chocolates (without replacement): 0 to 3; variance $\\tfrac{6}{11}$."
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "stem": "The faces of a biased die are numbered 1, 2, 3, 4, 5 and 6. The random variable $X$ is the score when the die is thrown. The probability distribution table for $X$ is given.",
+   "source": {
+    "question": "5",
+    "printed": 162,
+    "pdf": 174
+   },
+   "table": {
+    "rows": [
+     [
+      "x",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+     ],
+     [
+      "P(X = x)",
+      "p",
+      "p",
+      "p",
+      "p",
+      "0.2",
+      "0.2"
+     ]
+    ],
+    "rowHeads": true
+   },
+   "citation": "Cambridge international AS & A Level Mathematics 9709 Paper 61 Q2 June 2016 [Adapted]",
+   "parts": [
+    {
+     "id": "q5",
+     "label": "",
+     "prompt": "The die is thrown 3 times. Find the probability that the score is at least 4 on at least 1 of the 3 throws.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "1-0.45^3",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "5"
+     },
+     "solution": "$p = 0.15$; P(at least 4) $= 0.55$: $1 - 0.45^3 = 0.909$."
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "stem": "A picnic basket contains five jars: one of marmalade, two of peanut butter and two of jam. A boy removes one jar at random from the basket and then his sister takes two jars, both selected at random.",
+   "source": {
+    "question": "6",
+    "printed": 162,
+    "pdf": 174
+   },
+   "parts": [
+    {
+     "id": "q6ai",
+     "label": "a i",
+     "prompt": "Find the probability that the sister selects her jars from a basket that contains exactly one jar of jam",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "2/5",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "6ai"
+     },
+     "solution": "The boy took a jar of jam: $\\tfrac25$."
+    },
+    {
+     "id": "q6aii",
+     "label": "a ii",
+     "prompt": "exactly two jars of jam.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "3/5",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "6aii"
+     },
+     "solution": "$\\tfrac35$."
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "Draw up the probability distribution table for $J$, the number of jars of jam selected by the sister, and show that $\\mathrm E(J) = 0.8$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "p0",
+       "kind": "number",
+       "label": "P(X = 0) =",
+       "hint": "exact or 3 s.f."
+      },
+      {
+       "id": "p1",
+       "kind": "number",
+       "label": "P(X = 1) =",
+       "hint": "exact or 3 s.f."
+      },
+      {
+       "id": "p2",
+       "kind": "number",
+       "label": "P(X = 2) =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p0": {
+       "value": "0.3",
+       "sf": 3
+      },
+      "p1": {
+       "value": "0.6",
+       "sf": 3
+      },
+      "p2": {
+       "value": "0.1",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "6b"
+     },
+     "solution": "$\\mathrm P(J = 0) = 0.3$, $\\mathrm P(J = 1) = 0.6$, $\\mathrm P(J = 2) = 0.1$; $\\mathrm E(J) = 0.6 + 0.2 = 0.8$."
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "stem": "Two ordinary fair dice are rolled. The product and the sum of the two numbers obtained are calculated. The score awarded, $S$, is equal to the absolute (i.e. non-negative) difference between the product and the sum. For example, if 5 and 3 are rolled, then $S = (5 \\times 3) - (5 + 3) = 7$.",
+   "source": {
+    "question": "7",
+    "printed": 163,
+    "pdf": 175
+   },
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "State the value of $S$ when 1 and 4 are rolled.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "s",
+       "kind": "number",
+       "label": "S ="
+      }
+     ],
+     "key": {
+      "s": {
+       "value": "1"
+      }
+     },
+     "source": {
+      "item": "7a"
+     },
+     "solution": "$|4 - 5| = 1$."
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "Draw up a table showing the probability distribution for the 14 possible values of $S$, and use it to calculate $\\mathrm E(S)$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "e",
+       "kind": "number",
+       "label": "E(S) =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "e": {
+       "value": "211/36",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "7b"
+     },
+     "solution": "Values 0, 1, 2, 3, 4, 5, 7, 8, 9, 11, 14, 15, 19, 24 with probabilities $\\tfrac{1}{36}, \\tfrac{13}{36}, \\dots$: $\\mathrm E(S) = 5\\tfrac{31}{36}$."
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "stem": "A fair triangular spinner has sides labelled 0, 1 and 2, and another fair triangular spinner has sides labelled −1, 0 and 1. The score, $X$, is equal to the sum of the squares of the two numbers on which the spinners come to rest.",
+   "source": {
+    "question": "8",
+    "printed": 163,
+    "pdf": 175
+   },
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "List the five possible values of $X$.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "X ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "0",
+        "1",
+        "2",
+        "4",
+        "5"
+       ]
+      }
+     },
+     "source": {
+      "item": "8a"
+     },
+     "solution": "0, 1, 2, 4, 5."
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "Draw up the probability distribution table for $X$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p0",
+       "kind": "number",
+       "label": "P(X = 0) =",
+       "hint": "exact or 3 s.f."
+      },
+      {
+       "id": "p1",
+       "kind": "number",
+       "label": "P(X = 1) =",
+       "hint": "exact or 3 s.f."
+      },
+      {
+       "id": "p2",
+       "kind": "number",
+       "label": "P(X = 2) =",
+       "hint": "exact or 3 s.f."
+      },
+      {
+       "id": "p3",
+       "kind": "number",
+       "label": "P(X = 4) =",
+       "hint": "exact or 3 s.f."
+      },
+      {
+       "id": "p4",
+       "kind": "number",
+       "label": "P(X = 5) =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p0": {
+       "value": "1/9",
+       "sf": 3
+      },
+      "p1": {
+       "value": "3/9",
+       "sf": 3
+      },
+      "p2": {
+       "value": "2/9",
+       "sf": 3
+      },
+      "p3": {
+       "value": "1/9",
+       "sf": 3
+      },
+      "p4": {
+       "value": "2/9",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "8b"
+     },
+     "solution": "$\\tfrac19, \\tfrac39, \\tfrac29, \\tfrac19, \\tfrac29$."
+    },
+    {
+     "id": "q8c",
+     "label": "c",
+     "prompt": "Given that $X < 4$, find the probability that a score of 1 is obtained with at least one of the spinners.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "2/3",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "8c"
+     },
+     "solution": "4 of the 6 outcomes with $X < 4$: $\\tfrac23$."
+    },
+    {
+     "id": "q8d",
+     "label": "d",
+     "prompt": "Find the exact value of $a$, such that the standard deviation of $X$ is $\\tfrac1a \\times \\mathrm E(X)$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a =",
+       "hint": "exact"
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "sqrt(7)/2",
+       "sf": 4
+      }
+     },
+     "source": {
+      "item": "8d"
+     },
+     "solution": "$\\mathrm E(X) = \\tfrac73$, SD $= \\tfrac{2\\sqrt7}{3}$: $a = \\tfrac{\\sqrt7}{2}$."
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "stem": "A discrete random variable $X$, where $X \\in \\{2, 3, 4, 5\\}$, is such that $\\mathrm P(X = x) = \\dfrac{(b - x)^2}{30}$.",
+   "source": {
+    "question": "9",
+    "printed": 163,
+    "pdf": 175
+   },
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "a",
+     "prompt": "Calculate the two possible values of $b$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "b",
+       "kind": "numbers",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "b": {
+       "values": [
+        "1",
+        "6"
+       ]
+      }
+     },
+     "source": {
+      "item": "9a"
+     },
+     "solution": "$\\sum (b - x)^2 = 30$: $b^2 - 7b + 6 = 0$, $b = 1$ or $6$."
+    },
+    {
+     "id": "q9b",
+     "label": "b",
+     "prompt": "Hence, find $\\mathrm P(2 < X < 5)$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "13/30",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "9b"
+     },
+     "solution": "$\\tfrac{4 + 9}{30}$ for either value."
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "stem": "Set $A$ consists of the ten digits 0, 0, 0, 0, 0, 0, 2, 2, 2, 4. Set $B$ consists of the seven digits 0, 0, 0, 0, 2, 2, 2. One digit is chosen at random from each set. The random variable $X$ is defined as the sum of these two digits.",
+   "source": {
+    "question": "10",
+    "printed": 163,
+    "pdf": 175
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 63 Q5 June 2010",
+   "parts": [
+    {
+     "id": "q10i",
+     "label": "i",
+     "prompt": "Show that $\\mathrm P(X = 2) = \\tfrac37$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "10i"
+     },
+     "criteria": "M1 the two ways (0 + 2 and 2 + 0). A1 $\\tfrac{30}{70} = \\tfrac37$.",
+     "solution": "$\\tfrac{6}{10} \\cdot \\tfrac37 + \\tfrac{3}{10} \\cdot \\tfrac47 = \\tfrac{30}{70}$."
+    },
+    {
+     "id": "q10ii",
+     "label": "ii",
+     "prompt": "Tabulate the probability distribution of $X$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p0",
+       "kind": "number",
+       "label": "P(X = 0) =",
+       "hint": "exact or 3 s.f."
+      },
+      {
+       "id": "p1",
+       "kind": "number",
+       "label": "P(X = 2) =",
+       "hint": "exact or 3 s.f."
+      },
+      {
+       "id": "p2",
+       "kind": "number",
+       "label": "P(X = 4) =",
+       "hint": "exact or 3 s.f."
+      },
+      {
+       "id": "p3",
+       "kind": "number",
+       "label": "P(X = 6) =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p0": {
+       "value": "24/70",
+       "sf": 3
+      },
+      "p1": {
+       "value": "30/70",
+       "sf": 3
+      },
+      "p2": {
+       "value": "13/70",
+       "sf": 3
+      },
+      "p3": {
+       "value": "3/70",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "10ii"
+     },
+     "solution": "$\\tfrac{24}{70}, \\tfrac{30}{70}, \\tfrac{13}{70}, \\tfrac{3}{70}$."
+    },
+    {
+     "id": "q10iii",
+     "label": "iii",
+     "prompt": "Find $\\mathrm E(X)$ and $\\mathrm{Var}(X)$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "e",
+       "kind": "number",
+       "label": "E(X) =",
+       "hint": "exact or 3 s.f."
+      },
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "Var(X) =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "e": {
+       "value": "13/7",
+       "sf": 3
+      },
+      "v": {
+       "value": "436/70-169/49",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "10iii"
+     },
+     "solution": "$\\mathrm E(X) = 1\\tfrac67$, $\\mathrm{Var}(X) = 2.78$."
+    },
+    {
+     "id": "q10iv",
+     "label": "iv",
+     "prompt": "Given that $X = 2$, find the probability that the digit chosen from set $A$ was 2.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "2/5",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "10iv"
+     },
+     "solution": "$\\tfrac{12/70}{30/70} = 0.4$."
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "stem": "",
+   "source": {
+    "question": "11",
+    "printed": 163,
+    "pdf": 175
+   },
+   "parts": [
+    {
+     "id": "q11",
+     "label": "",
+     "prompt": "The discrete random variable $Y$ is such that $Y \\in \\{4, 5, 8, 14, 17\\}$ and $\\mathrm P(Y = y)$ is directly proportional to $\\dfrac{1}{y + 1}$. Find $\\mathrm P(Y > 4)$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "2/3",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "11"
+     },
+     "solution": "$k\\left(\\tfrac15 + \\tfrac16 + \\tfrac19 + \\tfrac1{15} + \\tfrac1{18}\\right) = 1$: $k = \\tfrac53$; $1 - \\tfrac13 = \\tfrac23$."
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "stem": "",
+   "source": {
+    "question": "12",
+    "printed": 163,
+    "pdf": 175
+   },
+   "parts": [
+    {
+     "id": "q12",
+     "label": "",
+     "prompt": "$X$ is a discrete random variable and $X \\in \\{0, 1, 2, 3\\}$. Given that $\\mathrm P(X > 1) = 0.24$, $\\mathrm P(0 < X < 3) = 0.5$ and $\\mathrm P(X = 0 \\text{ or } 2) = 0.62$, find $\\mathrm P(X \\le 2 \\mid X > 0)$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "25/28",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "12"
+     },
+     "solution": "$\\mathrm P(X = 0, 1, 2, 3) = 0.44, 0.32, 0.18, 0.06$: $\\tfrac{0.5}{0.56} = \\tfrac{25}{28}$."
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "stem": "Four students are to be selected at random from a group that consists of seven boys and $x$ girls. The variables $B$ and $G$ are, respectively, the number of boys selected and the number of girls selected.",
+   "source": {
+    "question": "13",
+    "printed": 163,
+    "pdf": 175
+   },
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "a",
+     "prompt": "Given that $\\mathrm P(B = 1) = \\mathrm P(B = 2)$, find the value of $x$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "11"
+      }
+     },
+     "source": {
+      "item": "13a"
+     },
+     "solution": "$7\\binom x3 = \\binom72\\binom x2$: $\\tfrac{x - 2}{3} = 3$, $x = 11$."
+    },
+    {
+     "id": "q13b",
+     "label": "b",
+     "prompt": "Given $G \\ne 3$, find the probability that $G = 4$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "22/127",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "13b"
+     },
+     "solution": "$\\tfrac{\\binom{11}{4}}{\\binom{18}{4} - 7\\binom{11}{3}} = \\tfrac{330}{1905} = \\tfrac{22}{127}$."
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "stem": "A box contains 2 green apples and 2 red apples. Apples are taken from the box, one at a time, without replacement. When both red apples have been taken, the process stops. The random variable $X$ is the number of apples which have been taken when the process stops.",
+   "source": {
+    "question": "14",
+    "printed": 164,
+    "pdf": 176
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 63 Q7 November 2014",
+   "parts": [
+    {
+     "id": "q14i",
+     "label": "i",
+     "prompt": "Show that $\\mathrm P(X = 3) = \\tfrac13$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "14i"
+     },
+     "criteria": "M1 identifies RGR and GRR. M1 probabilities. A1 $\\tfrac13$.",
+     "solution": "RGR or GRR: $2 \\times \\tfrac24 \\cdot \\tfrac23 \\cdot \\tfrac12 = \\tfrac13$."
+    },
+    {
+     "id": "q14ii",
+     "label": "ii",
+     "prompt": "Draw up the probability distribution table for $X$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p0",
+       "kind": "number",
+       "label": "P(X = 2) =",
+       "hint": "exact or 3 s.f."
+      },
+      {
+       "id": "p1",
+       "kind": "number",
+       "label": "P(X = 3) =",
+       "hint": "exact or 3 s.f."
+      },
+      {
+       "id": "p2",
+       "kind": "number",
+       "label": "P(X = 4) =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p0": {
+       "value": "1/6",
+       "sf": 3
+      },
+      "p1": {
+       "value": "1/3",
+       "sf": 3
+      },
+      "p2": {
+       "value": "1/2",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "14ii"
+     },
+     "solution": "$\\tfrac16, \\tfrac13, \\tfrac12$."
+    },
+    {
+     "id": "q14iii",
+     "label": "iii",
+     "prompt": "Another box contains 2 yellow peppers and 5 orange peppers. Three peppers are taken from the box without replacement. Given that at least 2 of the peppers taken from the box are orange, find the probability that all 3 peppers are orange.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "1/3",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "14iii"
+     },
+     "solution": "$\\tfrac{\\binom53}{\\binom53 + \\binom52\\binom21} = \\tfrac{10}{30}$."
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "stem": "In a particular discrete probability distribution the random variable $X$ takes the value $\\dfrac{120}{r}$ with probability $\\dfrac{r}{45}$, where $r$ takes all integer values from 1 to 9 inclusive.",
+   "source": {
+    "question": "15",
+    "printed": 164,
+    "pdf": 176
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 62 Q5 November 2009",
+   "parts": [
+    {
+     "id": "q15i",
+     "label": "i",
+     "prompt": "Show that $\\mathrm P(X = 40) = \\tfrac{1}{15}$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "15i"
+     },
+     "criteria": "M1 $r = 3$. A1 $\\tfrac{3}{45} = \\tfrac{1}{15}$.",
+     "solution": "$\\tfrac{120}{r} = 40$ when $r = 3$: $\\tfrac{3}{45}$."
+    },
+    {
+     "id": "q15ii",
+     "label": "ii",
+     "prompt": "Construct the probability distribution table for $X$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "List x and P(X = x)…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "15ii"
+     },
+     "criteria": "B1 the nine values of $x$. B1 probabilities $\\tfrac{r}{45}$. B1 matched correctly.",
+     "solution": "$x$: 120, 60, 40, 30, 24, 20, $17\\tfrac17$, 15, $13\\tfrac13$ with probabilities $\\tfrac{1}{45}, \\dots, \\tfrac{9}{45}$."
+    },
+    {
+     "id": "q15iii",
+     "label": "iii",
+     "prompt": "Which is the modal value of $X$?",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "mode ="
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "40/3",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "15iii"
+     },
+     "solution": "$r = 9$: $13\\tfrac13$."
+    },
+    {
+     "id": "q15iv",
+     "label": "iv",
+     "prompt": "Find the probability that $X$ lies between 18 and 100.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "4/9",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "15iv"
+     },
+     "solution": "$r = 2$ to 6: $\\tfrac{20}{45} = \\tfrac49$."
+    }
+   ]
+  }
+ ]
+}

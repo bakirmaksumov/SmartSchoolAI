@@ -1,0 +1,44 @@
+@model SmartSchoolAI.ViewModels.AMathReviewListViewModel
+@{
+    ViewData["Title"] = "Tests to mark";
+}
+@section Styles { <link rel="stylesheet" href="~/amath/amath.css" asp-append-version="true" /> }
+
+<div class="amath" id="amath-review-list">
+  <nav aria-label="Breadcrumb" class="am-crumbs"><a href="/AMath">Math materials</a> <span aria-hidden="true">/</span> <span aria-current="page">Tests to mark</span></nav>
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+    <h1 class="am-title mb-0 me-auto">Tests to mark</h1>
+    <div class="btn-group btn-group-sm" role="group" aria-label="Which attempts">
+      <a class="btn @(Model.Show == "waiting" ? "btn-primary" : "btn-outline-primary")" href="/AMath/Review">Waiting for review</a>
+      <a class="btn @(Model.Show == "all" ? "btn-primary" : "btn-outline-primary")" href="/AMath/Review?show=all">All attempts</a>
+    </div>
+  </div>
+  <p class="text-muted small">Attempts by students in your classes. Sketches and written explanations wait for you; typed answers were marked when the student handed in. The exit test is a self-check: marks here do not reach the gradebook.</p>
+  <div class="am-card">
+    @if (Model.Rows.Count == 0)
+    {
+      <p class="p-4 mb-0 text-muted" data-empty>Nothing is waiting for review.</p>
+    }
+    else
+    {
+      <div class="table-responsive">
+        <table class="table mb-0" id="review-table">
+          <thead><tr><th>Student</th><th>Chapter</th><th>Attempt</th><th>Handed in</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            @foreach (var r in Model.Rows)
+            {
+              <tr data-attempt="@r.Id">
+                <td>@r.Student<div class="small text-muted">@r.Email</div></td>
+                <td>@r.Chapter<div class="small text-muted">@r.Book</div></td>
+                <td>#@r.Number</td>
+                <td class="text-nowrap">@SmartSchoolAI.Services.SchoolTime.Show(r.SubmittedAt, "dd MMM yyyy, HH:mm")</td>
+                <td>@if (r.NeedsReview) { <span class="badge bg-label-warning">Submitted · Needs review</span> } else { <span class="badge bg-label-success">@r.Score / @r.MaxScore</span> }</td>
+                <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="/AMath/Review/@r.Id">@(r.NeedsReview ? "Mark" : "View")</a></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,142 @@
+{
+  "key": "ps2-linear-combinations",
+  "title": "Linear combinations of random variables",
+  "summary": "Expectation and variance of aX + b; sums and differences of independent random variables; linear combinations of normal and of Poisson variables.",
+  "overview": {
+    "lead": "Totals, differences and rescalings of random quantities — the mass of a box of eggs, the difference between two jumps, a cost in cents from a time in minutes — have means and variances that follow simple rules. When the parts are normal (or Poisson), so is the combination.",
+    "goals": [
+      "use $E(aX + b) = aE(X) + b$ and $\\operatorname{Var}(aX + b) = a^2\\operatorname{Var}(X)$",
+      "use $E(X \\pm Y)$ and $\\operatorname{Var}(X \\pm Y) = \\operatorname{Var}(X) + \\operatorname{Var}(Y)$ for independent $X, Y$",
+      "tell apart $X_1 + X_2 + \\dots + X_n$ and $nX$",
+      "find probabilities for linear combinations of normal variables",
+      "add independent Poisson variables"
+    ],
+    "figures": [
+      { "xMin": 140, "xMax": 170, "yMin": -0.01, "yMax": 0.27, "yStep": 0.05, "xStep": 5, "xLabel": "minutes", "yLabel": "", "alt": "The distribution of one competitor’s race time, N(154.1, 32.66), and the narrower distribution of the mean of 12 race times",
+        "curves": [ { "fn": "exp(-(x-154.1)^2/(2*32.66))/sqrt(2pi*32.66)", "from": 140, "to": 170, "dashed": true, "label": { "x": 162, "y": 0.06, "text": "one race time" } },
+          { "fn": "exp(-(x-154.1)^2/(2*2.7217))/sqrt(2pi*2.7217)", "from": 148, "to": 160, "accent": true, "label": { "x": 157, "y": 0.22, "text": "mean of 12" } } ],
+        "caption": "Variances add for a sum, so the mean of 12 has variance $\\tfrac{32.66}{12}$." }
+    ]
+  },
+  "vocab": [
+    [ "Linear function", "$aX + b$", "Rescaling and shifting a random variable." ],
+    [ "Independent sum", "$X + Y$", "Means add; variances add." ],
+    [ "Difference", "$X - Y$", "Means subtract; variances still add." ],
+    [ "Repeated observations", "$X_1 + X_2 + X_3$", "Variance $3\\sigma^2$ — not the same as $3X$, whose variance is $9\\sigma^2$." ],
+    [ "Poisson sums", "$\\text{Po}(\\lambda) + \\text{Po}(\\mu) = \\text{Po}(\\lambda + \\mu)$", "Independent Poisson variables combine." ]
+  ],
+  "warmupBrief": "Mean and variance, and the normal table.",
+  "warmup": [
+    { "prompt": "$\\operatorname{Var}(X) = 4$. Find $\\operatorname{Var}(3X)$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "36" } ], "hint": "Multiply by $3^2$.", "solution": "$36$." },
+    { "prompt": "Find $\\Phi(1)$ from the table.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "0.8413", "tol": 0.0002 } ], "hint": "Table.", "solution": "$0.8413$." },
+    { "prompt": "Find the standard deviation of a variable with variance 26.44, to 3 s.f.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "sqrt(26.44)", "sf": 3 } ], "hint": "Square root.", "solution": "$5.14$." }
+  ],
+  "sections": [
+    {
+      "id": "3.1", "title": "Expectation and variance",
+      "theory": {
+        "lead": "Shifting a variable moves its mean but not its spread; scaling multiplies the mean by $a$ and the variance by $a^2$.",
+        "rule": "$E(aX + b) = aE(X) + b, \\qquad \\operatorname{Var}(aX + b) = a^2\\operatorname{Var}(X)$",
+        "ideas": [
+          [ "Standard deviation", "$\\operatorname{sd}(aX + b) = |a|\\operatorname{sd}(X)$." ],
+          [ "Unit changes", "°F $= 1.8$°C $+ 32$: mean $\\times 1.8$ plus 32, SD $\\times 1.8$." ],
+          [ "Costs", "Fixed charge $+$ rate × time." ],
+          [ "Finding $a$ and $b$", "Two facts about means and SDs give two equations." ]
+        ]
+      },
+      "worked": {
+        "title": "Temperatures",
+        "problem": "Temperatures have mean 22.5 °C and SD 3.5 °C. Find the mean and SD in °F, using $F = 1.8C + 32$.",
+        "steps": [ [ "Mean $1.8 \\times 22.5 + 32 = 72.5$", "Scale and shift." ], [ "SD $1.8 \\times 3.5 = 6.3$", "Shift has no effect." ] ]
+      },
+      "practice": [
+        { "prompt": "Hire costs 300 cents plus 4 cents a minute; time has mean 95 and SD 28 minutes. Find the SD of the cost.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "112" } ], "hint": "$4 \\times 28$.", "solution": "$112$ cents." }
+      ]
+    },
+    {
+      "id": "3.2", "title": "Sum and difference of independent random variables",
+      "theory": {
+        "lead": "For independent variables, means combine as you would expect, but variances always add — a difference is no less uncertain than a sum.",
+        "rule": "$E(aX \\pm bY) = aE(X) \\pm bE(Y), \\qquad \\operatorname{Var}(aX \\pm bY) = a^2\\operatorname{Var}(X) + b^2\\operatorname{Var}(Y)$",
+        "ideas": [
+          [ "Independence needed", "The variance rule requires independent variables." ],
+          [ "Repeated values", "$X_1 + X_2 + X_3 + X_4$: variance $4\\sigma^2$." ],
+          [ "Multiple", "$4X$: variance $16\\sigma^2$." ],
+          [ "Totals of people", "Five hirers: mean $5\\mu$, SD $\\sigma\\sqrt5$." ]
+        ]
+      },
+      "worked": {
+        "title": "S − T",
+        "problem": "$E(X) = 4.2$, $\\operatorname{Var}(X) = 2.5$. $S$ is the sum of four independent values of $X$ and $T = 2X + 3$ (independent of $S$). Find $E(S - T)$ and $\\operatorname{Var}(S - T)$.",
+        "steps": [ [ "$E(S) = 16.8$, $\\operatorname{Var}(S) = 10$", "Four values." ], [ "$E(T) = 11.4$, $\\operatorname{Var}(T) = 10$", "Scale and shift." ], [ "$E = 5.4$, $\\operatorname{Var} = 20$", "Variances add." ] ]
+      },
+      "practice": [
+        { "prompt": "Find the SD of the total amount paid by 5 independent hirers (cost SD 112 cents each), to 3 s.f.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "112sqrt(5)", "sf": 3 } ], "hint": "$\\sqrt{5 \\times 112^2}$.", "solution": "$\\approx 250$ cents." }
+      ],
+      "mistake": {
+        "title": "Subtracting variances",
+        "work": "$\\operatorname{Var}(X - Y) = \\operatorname{Var}(X) - \\operatorname{Var}(Y)$.",
+        "fix": "Variances add for differences too: $\\operatorname{Var}(X - Y) = \\operatorname{Var}(X) + \\operatorname{Var}(Y)$.",
+        "question": { "prompt": "$\\operatorname{Var}(X) = 5$, $\\operatorname{Var}(Y) = 3$, independent. $\\operatorname{Var}(X - Y) = $", "inputs": [ { "kind": "choice", "options": [ "2", "8", "34" ] } ], "answers": [ { "value": 1 } ], "hint": "Add.", "solution": "$8$." }
+      }
+    },
+    {
+      "id": "3.3", "title": "Working with normal distributions",
+      "theory": {
+        "lead": "Any linear combination of independent normal variables is normal, so find its mean and variance and standardise.",
+        "rule": "$X \\sim N(\\mu_1, \\sigma_1^2),\\ Y \\sim N(\\mu_2, \\sigma_2^2) \\Rightarrow aX + bY \\sim N(a\\mu_1 + b\\mu_2,\\ a^2\\sigma_1^2 + b^2\\sigma_2^2)$",
+        "ideas": [
+          [ "Comparisons", "“$L$ more than twice $S$” is $P(L - 2S > 0)$." ],
+          [ "Boxes", "Twelve eggs plus packaging: sum of 13 independent masses." ],
+          [ "Means of samples", "$\\bar X \\sim N\\left(\\mu, \\tfrac{\\sigma^2}{n}\\right)$." ],
+          [ "Unknown parameters", "Use $\\Phi^{-1}$ on the combined distribution." ]
+        ]
+      },
+      "worked": {
+        "title": "A large bag versus two small",
+        "problem": "$L \\sim N(2020, 15^2)$ and $S \\sim N(1005, 9^2)$. Find $P(L > 2S)$.",
+        "steps": [ [ "$L - 2S \\sim N(10, 225 + 324)$", "$\\operatorname{Var}(2S) = 4 \\times 81$." ], [ "$P(L - 2S > 0) = \\Phi\\left(\\tfrac{10}{\\sqrt{549}}\\right) \\approx 0.665$", "Standardise." ] ]
+      },
+      "practice": [
+        { "prompt": "Eggs are $N(62, 1.5^2)$ g; packaging $N(40, 3^2)$ g. Find P(a box of 12 eggs with packaging weighs more than 790 g).", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "0.1587", "tol": 0.002 } ], "hint": "Total $N(784, 36)$.", "solution": "$1 - \\Phi(1) = 0.159$." }
+      ]
+    },
+    {
+      "id": "3.4", "title": "Linear combinations of Poisson distributions",
+      "theory": {
+        "lead": "The sum of independent Poisson variables is Poisson, with the means added.",
+        "rule": "$X \\sim \\text{Po}(\\lambda),\\ Y \\sim \\text{Po}(\\mu) \\text{ independent} \\Rightarrow X + Y \\sim \\text{Po}(\\lambda + \\mu)$",
+        "ideas": [
+          [ "Only sums", "$X - Y$ or $2X$ are not Poisson (values or variances don’t fit)." ],
+          [ "Different sources", "Calls to two lines: add the rates." ],
+          [ "Different intervals", "Scale each rate first, then add." ],
+          [ "Check", "Mean and variance of $X + Y$ are both $\\lambda + \\mu$." ]
+        ]
+      },
+      "worked": {
+        "title": "Two kinds of fault",
+        "problem": "Faults of type A are $\\text{Po}(1.2)$ per metre and type B $\\text{Po}(0.8)$ per metre, independently. Find P(no faults in 1 metre).",
+        "steps": [ [ "Total $\\text{Po}(2)$", "Add the means." ], [ "$e^{-2} \\approx 0.135$", "Zero faults." ] ]
+      },
+      "practice": [
+        { "prompt": "Is $2X$ Poisson when $X \\sim \\text{Po}(3)$?", "inputs": [ { "kind": "choice", "options": [ "Yes, Po(6)", "No — its variance 12 is not its mean 6" ] } ], "answers": [ { "value": 1 } ], "hint": "Compare mean and variance.", "solution": "No." }
+      ]
+    }
+  ],
+  "formulas": [
+    [ "Linear function", "$E(aX + b) = aE(X) + b$, $\\operatorname{Var}(aX + b) = a^2\\operatorname{Var}(X)$", "3.1" ],
+    [ "Combinations", "$\\operatorname{Var}(aX \\pm bY) = a^2\\operatorname{Var}(X) + b^2\\operatorname{Var}(Y)$", "3.2" ],
+    [ "Normal", "linear combinations of independent normals are normal", "3.3" ],
+    [ "Poisson", "$\\text{Po}(\\lambda) + \\text{Po}(\\mu) = \\text{Po}(\\lambda + \\mu)$", "3.4" ]
+  ],
+  "keyPointsSource": "Probability & Statistics 2 Coursebook (Cambridge University Press, 2018), chapter 3",
+  "keyPoints": [
+    {"n":"3.1","text":"For a random variable $X$ and constant $b$:\n$\\mathrm E(X + b) = \\mathrm E(X) + b$ and $\\text{Var}(X + b) = \\text{Var}(X)$"},
+    {"n":"3.2","text":"For a random variable $X$ and constant $a$:\n$\\mathrm E(aX) = a\\mathrm E(X)$ and $\\text{Var}(aX) = a^2\\text{Var}(X)$"},
+    {"n":"3.3","text":"For a random variable $X$ and constants $a$ and $b$:\n$\\mathrm E(aX + b) = a\\mathrm E(X) + b$ and $\\text{Var}(aX + b) = a^2\\text{Var}(X)$"},
+    {"n":"3.4","text":"For two independent random variables $X$ and $Y$:\n$\\mathrm E(X + Y) = \\mathrm E(X) + \\mathrm E(Y)$ and $\\text{Var}(X + Y) = \\text{Var}(X) + \\text{Var}(Y)$"},
+    {"n":"3.5","text":"For two independent random variables $X$ and $Y$ and constants $a$ and $b$:\n$\\mathrm E(aX + bY) = a\\mathrm E(X) + b\\mathrm E(Y)$ and $\\text{Var}(aX + bY) = a^2\\text{Var}(X) + b^2\\text{Var}(Y)$\nThese results can be extended to any number of independent random variables."},
+    {"n":"3.6","text":"If a continuous random variable $X$ has a normal distribution, then $aX + b$, where $a$ and $b$ are constants, also has a normal distribution.\nIf continuous random variables $X$ and $Y$ have independent normal distributions, then $aX + bY$, where $a$ and $b$ are constants, has a normal distribution."},
+    {"n":"3.7","text":"If $X$ and $Y$ have independent Poisson distributions, then $X + Y$ has a Poisson distribution.\nIf $X \\sim \\text{Po}(\\lambda)$ and $Y \\sim \\text{Po}(\\mu)$, then $X + Y \\sim \\text{Po}(\\lambda + \\mu)$.\nThis result can be extended to any number of independent Poisson distributions."}
+  ]
+}

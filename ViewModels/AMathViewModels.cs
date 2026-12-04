@@ -1,3 +1,5 @@
+using System.Text.Json.Nodes;
+using SmartSchoolAI.Models;
 using SmartSchoolAI.Services.AMath;
 
 namespace SmartSchoolAI.ViewModels;
@@ -12,8 +14,11 @@ public sealed record AMathChapterCard(AMathChapter Chapter, int Completed, int T
 
 public class AMathIndexViewModel
 {
-    public List<AMathChapterCard> Chapters { get; init; } = new();
+    public AMathCatalog Catalog { get; init; } = null!;
+    public Dictionary<string, AMathChapterCard> Cards { get; init; } = new();
     public bool Preview { get; init; }
+    /// <summary>Set when the page shows one book only (/AMath?book=pm1).</summary>
+    public AMathBook? Book { get; init; }
 }
 
 public class AMathChapterViewModel
@@ -24,4 +29,25 @@ public class AMathChapterViewModel
     public bool Preview { get; init; }
     public Guid UserId { get; init; }
     public AMathSyllabusTopic? SyllabusTopic { get; init; }
+    /// <summary>The exit test for the page: questions without keys, the draft, the attempts (what may be shown of each).</summary>
+    public JsonObject? Exit { get; init; }
+}
+
+public sealed record AMathReviewRow(Guid Id, string Chapter, string Book, int Number, bool NeedsReview, AMathAttemptStatus Status,
+    decimal Score, decimal MaxScore, DateTime? SubmittedAt, string Student, string Email);
+
+public class AMathReviewListViewModel
+{
+    public List<AMathReviewRow> Rows { get; init; } = new();
+    public string Show { get; init; } = "waiting";
+}
+
+public class AMathReviewViewModel
+{
+    public AMathExitAttempt Attempt { get; init; } = null!;
+    public AMathChapter Chapter { get; init; } = null!;
+    public bool SameVersion { get; init; }
+    public string TestJson { get; init; } = "{}";
+    public string ResultsJson { get; init; } = "{}";
+    public string AnswersJson { get; init; } = "{}";
 }

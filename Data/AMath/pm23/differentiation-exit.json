@@ -1,0 +1,1858 @@
+{
+ "chapter": "pm23-differentiation",
+ "version": 2,
+ "title": "Exit test · Differentiation",
+ "intro": "The End-of-chapter review exercise of the coursebook. Typed answers are marked when you hand in; “show that” answers are marked by your teacher. Exact answers or 3 significant figures; give lines as y = … .",
+ "source": {
+  "book": "pm23",
+  "bookTitle": "Pure Mathematics 2 & 3 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 4,
+  "exercise": "End-of-chapter review exercise 4",
+  "printed": [
+   108,
+   110
+  ],
+  "pdf": [
+   120,
+   122
+  ],
+  "answers": {
+   "printed": [
+    324,
+    324
+   ],
+   "pdf": [
+    336,
+    336
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Version 2: the review exercise as printed in the coursebook (used with the school's permission), keys from the book's Answers, each recomputed. Diagrams 8 and 10 redrawn from the equations, not to scale.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "stem": "The parametric equations of a curve are $x = 1 + \\ln(t - 2)$, $y = t + \\dfrac9t$, for $t > 2$.",
+   "source": {
+    "question": "1",
+    "printed": 108,
+    "pdf": 120
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 21 Q4 November 2010",
+   "parts": [
+    {
+     "id": "q1i",
+     "label": "i",
+     "prompt": "Show that $\\dfrac{dy}{dx} = \\dfrac{(t^2 - 9)(t - 2)}{t^2}$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "1i"
+     },
+     "criteria": "B1 $\\tfrac{dx}{dt}$. B1 $\\tfrac{dy}{dt}$. B1 $\\tfrac{dy}{dx} = \\tfrac{dy/dt}{dx/dt}$ simplified to the given form.",
+     "solution": "$\\tfrac{dy}{dt} = 1 - \\tfrac{9}{t^2}$, $\\tfrac{dx}{dt} = \\tfrac{1}{t - 2}$; divide."
+    },
+    {
+     "id": "q1ii",
+     "label": "ii",
+     "prompt": "Find the coordinates of the only point on the curve at which the gradient is equal to 0.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "1"
+      },
+      "y": {
+       "value": "6"
+      }
+     },
+     "source": {
+      "item": "1ii"
+     },
+     "solution": "$t = 3$ ($t > 2$): $(1, 6)$."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "stem": "Find the value of $\\dfrac{dy}{dx}$ when $x = 4$ in each of the following cases:",
+   "source": {
+    "question": "2",
+    "printed": 108,
+    "pdf": 120
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 21 Q5 June 2011",
+   "parts": [
+    {
+     "id": "q2i",
+     "label": "i",
+     "prompt": "$y = x\\ln(x - 3)$,",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "d",
+       "kind": "number",
+       "label": "dy/dx ="
+      }
+     ],
+     "key": {
+      "d": {
+       "value": "4"
+      }
+     },
+     "source": {
+      "item": "2i"
+     },
+     "solution": "$\\ln(x - 3) + \\tfrac{x}{x - 3} = 0 + 4$."
+    },
+    {
+     "id": "q2ii",
+     "label": "ii",
+     "prompt": "$y = \\dfrac{x - 1}{x + 1}$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "d",
+       "kind": "number",
+       "label": "dy/dx ="
+      }
+     ],
+     "key": {
+      "d": {
+       "value": "2/25"
+      }
+     },
+     "source": {
+      "item": "2ii"
+     },
+     "solution": "$\\tfrac{2}{(x + 1)^2} = \\tfrac{2}{25}$."
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "stem": "The parametric equations of a curve are $x = e^{3t}$, $y = t^2e^t + 3$.",
+   "source": {
+    "question": "3",
+    "printed": 108,
+    "pdf": 120
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 21 Q7 November 2011",
+   "parts": [
+    {
+     "id": "q3i",
+     "label": "i",
+     "prompt": "Show that $\\dfrac{dy}{dx} = \\dfrac{t(t + 2)}{3e^{2t}}$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "3i"
+     },
+     "criteria": "M1 product rule for $\\tfrac{dy}{dt}$. B1 $\\tfrac{dx}{dt} = 3e^{3t}$. M1 divides. A1 the given form.",
+     "solution": "$\\tfrac{dy}{dt} = (2t + t^2)e^t$, $\\tfrac{dx}{dt} = 3e^{3t}$."
+    },
+    {
+     "id": "q3ii",
+     "label": "ii",
+     "prompt": "Show that the tangent to the curve at the point $(1, 3)$ is parallel to the $x$-axis.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "3ii"
+     },
+     "criteria": "M1 $t = 0$ at $(1, 3)$. A1 gradient 0.",
+     "solution": "At $(1, 3)$, $t = 0$ and $\\tfrac{dy}{dx} = 0$."
+    },
+    {
+     "id": "q3iii",
+     "label": "iii",
+     "prompt": "Find the exact coordinates of the other point on the curve at which the tangent is parallel to the $x$-axis.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x =",
+       "hint": "exact, e.g. e^-2"
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "exp(-6)",
+       "sf": 4
+      },
+      "y": {
+       "value": "4exp(-2)+3",
+       "sf": 4
+      }
+     },
+     "source": {
+      "item": "3iii"
+     },
+     "solution": "$t = -2$: $\\left(e^{-6}, 4e^{-2} + 3\\right)$."
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "stem": "Find the gradient of each of the following curves at the point for which $x = 0$.",
+   "source": {
+    "question": "4",
+    "printed": 108,
+    "pdf": 120
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 21 Q2 June 2014",
+   "parts": [
+    {
+     "id": "q4i",
+     "label": "i",
+     "prompt": "$y = 3\\sin x + \\tan 2x$",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "g",
+       "kind": "number",
+       "label": "gradient ="
+      }
+     ],
+     "key": {
+      "g": {
+       "value": "5"
+      }
+     },
+     "source": {
+      "item": "4i"
+     },
+     "solution": "$3\\cos x + 2\\sec^2 2x = 5$."
+    },
+    {
+     "id": "q4ii",
+     "label": "ii",
+     "prompt": "$y = \\dfrac{6}{1 + e^{2x}}$",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "g",
+       "kind": "number",
+       "label": "gradient ="
+      }
+     ],
+     "key": {
+      "g": {
+       "value": "-3"
+      }
+     },
+     "source": {
+      "item": "4ii"
+     },
+     "solution": "$-\\tfrac{12e^{2x}}{(1 + e^{2x})^2} = -3$."
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "stem": "The equation of a curve is $2x^2 + 3xy + y^2 = 3$.",
+   "source": {
+    "question": "5",
+    "printed": 108,
+    "pdf": 120
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 21 Q7 June 2014",
+   "parts": [
+    {
+     "id": "q5i",
+     "label": "i",
+     "prompt": "Find the equation of the tangent to the curve at the point $(2, -1)$, giving your answer in the form $ax + by + c = 0$, where $a$, $b$ and $c$ are integers.",
+     "marks": 6,
+     "inputs": [
+      {
+       "id": "eq",
+       "kind": "expression",
+       "label": "tangent: y =",
+       "hint": "type it as y = …"
+      }
+     ],
+     "key": {
+      "eq": {
+       "value": "-5x/4+3/2"
+      }
+     },
+     "source": {
+      "item": "5i"
+     },
+     "solution": "$4x + 3y + 3x\\tfrac{dy}{dx} + 2y\\tfrac{dy}{dx} = 0$: $\\tfrac{dy}{dx} = -\\tfrac54$; $5x + 4y - 6 = 0$."
+    },
+    {
+     "id": "q5ii",
+     "label": "ii",
+     "prompt": "Show that the curve has no stationary points.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "5ii"
+     },
+     "criteria": "M1 sets $4x + 3y = 0$. M1 substitutes into the curve. A1 $x^2 = -\\tfrac{27}{2}$. A1 no real solutions, so no stationary points.",
+     "solution": "$\\tfrac{dy}{dx} = 0 \\Rightarrow y = -\\tfrac43x$; then $2x^2 - 4x^2 + \\tfrac{16}{9}x^2 = 3$ gives $-\\tfrac29x^2 = 3$, impossible."
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "stem": "The equation of a curve is $y^3 + 4xy = 16$.",
+   "source": {
+    "question": "6",
+    "printed": 108,
+    "pdf": 120
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 21 Q7 June 2015",
+   "parts": [
+    {
+     "id": "q6i",
+     "label": "i",
+     "prompt": "Show that $\\dfrac{dy}{dx} = -\\dfrac{4y}{3y^2 + 4x}$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "6i"
+     },
+     "criteria": "M1 implicit differentiation of $y^3$. M1 product rule for $4xy$. A1 A1 rearranged.",
+     "solution": "$3y^2\\tfrac{dy}{dx} + 4y + 4x\\tfrac{dy}{dx} = 0$."
+    },
+    {
+     "id": "q6ii",
+     "label": "ii",
+     "prompt": "Show that the curve has no stationary points.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "6ii"
+     },
+     "criteria": "M1 $y = 0$. A1 contradiction with $y^3 + 4xy = 16$.",
+     "solution": "$\\tfrac{dy}{dx} = 0$ needs $y = 0$, but then $0 = 16$."
+    },
+    {
+     "id": "q6iii",
+     "label": "iii",
+     "prompt": "Find the coordinates of the point on the curve where the tangent is parallel to the $y$-axis.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "-3"
+      },
+      "y": {
+       "value": "-2"
+      }
+     },
+     "source": {
+      "item": "6iii"
+     },
+     "solution": "$3y^2 + 4x = 0$; $y^3 - 3y^3 = 16$: $y = -2$, $x = -3$."
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "stem": "The equation of a curve is $y = 6\\sin x - 2\\cos 2x$.",
+   "source": {
+    "question": "7",
+    "printed": 108,
+    "pdf": 120
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 21 Q3 June 2015",
+   "parts": [
+    {
+     "id": "q7",
+     "label": "",
+     "prompt": "Find the equation of the tangent to the curve at the point $\\left(\\tfrac16\\pi, 2\\right)$. Give the answer in the form $y = mx + c$, where the values of $m$ and $c$ are correct to 3 significant figures.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "m ="
+      },
+      {
+       "id": "c",
+       "kind": "number",
+       "label": "c ="
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "6cos(pi/6)+4sin(pi/3)",
+       "sf": 3
+      },
+      "c": {
+       "value": "2-(6cos(pi/6)+4sin(pi/3))*pi/6",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "7"
+     },
+     "solution": "$\\tfrac{dy}{dx} = 6\\cos x + 4\\sin 2x = 5\\sqrt3 \\approx 8.66$; $c = 2 - 8.66 \\times \\tfrac\\pi6 \\approx -2.53$."
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "stem": "The parametric equations of a curve are $x = 6\\sin^2 t$, $y = 2\\sin 2t + 3\\cos 2t$, for $0 \\le t < \\pi$. The curve crosses the $x$-axis at the points $B$ and $D$ and the stationary points are $A$ and $C$, as shown in the diagram.",
+   "source": {
+    "question": "8",
+    "printed": 109,
+    "pdf": 121
+   },
+   "figure": {
+    "xMin": -0.8,
+    "xMax": 7.5,
+    "yMin": -4.3,
+    "yMax": 4.3,
+    "grid": false,
+    "ticks": false,
+    "alt": "A closed curve (an ellipse) crossing the x-axis at D and B, with stationary points A at the top left and C at the bottom right",
+    "curves": [
+     {
+      "points": [
+       [
+        0,
+        3
+       ],
+       [
+        0.004,
+        3.101
+       ],
+       [
+        0.016,
+        3.193
+       ],
+       [
+        0.037,
+        3.276
+       ],
+       [
+        0.066,
+        3.35
+       ],
+       [
+        0.102,
+        3.415
+       ],
+       [
+        0.147,
+        3.471
+       ],
+       [
+        0.199,
+        3.517
+       ],
+       [
+        0.259,
+        3.554
+       ],
+       [
+        0.327,
+        3.581
+       ],
+       [
+        0.402,
+        3.598
+       ],
+       [
+        0.484,
+        3.605
+       ],
+       [
+        0.573,
+        3.603
+       ],
+       [
+        0.669,
+        3.59
+       ],
+       [
+        0.771,
+        3.568
+       ],
+       [
+        0.879,
+        3.536
+       ],
+       [
+        0.993,
+        3.494
+       ],
+       [
+        1.112,
+        3.442
+       ],
+       [
+        1.237,
+        3.381
+       ],
+       [
+        1.366,
+        3.311
+       ],
+       [
+        1.5,
+        3.232
+       ],
+       [
+        1.638,
+        3.144
+       ],
+       [
+        1.78,
+        3.047
+       ],
+       [
+        1.925,
+        2.942
+       ],
+       [
+        2.073,
+        2.829
+       ],
+       [
+        2.224,
+        2.708
+       ],
+       [
+        2.376,
+        2.58
+       ],
+       [
+        2.531,
+        2.445
+       ],
+       [
+        2.686,
+        2.303
+       ],
+       [
+        2.843,
+        2.154
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3.157,
+        1.84
+       ],
+       [
+        3.314,
+        1.675
+       ],
+       [
+        3.469,
+        1.506
+       ],
+       [
+        3.624,
+        1.333
+       ],
+       [
+        3.776,
+        1.155
+       ],
+       [
+        3.927,
+        0.975
+       ],
+       [
+        4.075,
+        0.792
+       ],
+       [
+        4.22,
+        0.607
+       ],
+       [
+        4.362,
+        0.42
+       ],
+       [
+        4.5,
+        0.232
+       ],
+       [
+        4.634,
+        0.043
+       ],
+       [
+        4.763,
+        -0.145
+       ],
+       [
+        4.888,
+        -0.334
+       ],
+       [
+        5.007,
+        -0.521
+       ],
+       [
+        5.121,
+        -0.707
+       ],
+       [
+        5.229,
+        -0.891
+       ],
+       [
+        5.331,
+        -1.073
+       ],
+       [
+        5.427,
+        -1.251
+       ],
+       [
+        5.516,
+        -1.427
+       ],
+       [
+        5.598,
+        -1.598
+       ],
+       [
+        5.673,
+        -1.765
+       ],
+       [
+        5.741,
+        -1.927
+       ],
+       [
+        5.801,
+        -2.084
+       ],
+       [
+        5.853,
+        -2.235
+       ],
+       [
+        5.898,
+        -2.38
+       ],
+       [
+        5.934,
+        -2.519
+       ],
+       [
+        5.963,
+        -2.65
+       ],
+       [
+        5.984,
+        -2.775
+       ],
+       [
+        5.996,
+        -2.891
+       ],
+       [
+        6,
+        -3
+       ],
+       [
+        5.996,
+        -3.101
+       ],
+       [
+        5.984,
+        -3.193
+       ],
+       [
+        5.963,
+        -3.276
+       ],
+       [
+        5.934,
+        -3.35
+       ],
+       [
+        5.898,
+        -3.415
+       ],
+       [
+        5.853,
+        -3.471
+       ],
+       [
+        5.801,
+        -3.517
+       ],
+       [
+        5.741,
+        -3.554
+       ],
+       [
+        5.673,
+        -3.581
+       ],
+       [
+        5.598,
+        -3.598
+       ],
+       [
+        5.516,
+        -3.605
+       ],
+       [
+        5.427,
+        -3.603
+       ],
+       [
+        5.331,
+        -3.59
+       ],
+       [
+        5.229,
+        -3.568
+       ],
+       [
+        5.121,
+        -3.536
+       ],
+       [
+        5.007,
+        -3.494
+       ],
+       [
+        4.888,
+        -3.442
+       ],
+       [
+        4.763,
+        -3.381
+       ],
+       [
+        4.634,
+        -3.311
+       ],
+       [
+        4.5,
+        -3.232
+       ],
+       [
+        4.362,
+        -3.144
+       ],
+       [
+        4.22,
+        -3.047
+       ],
+       [
+        4.075,
+        -2.942
+       ],
+       [
+        3.927,
+        -2.829
+       ],
+       [
+        3.776,
+        -2.708
+       ],
+       [
+        3.624,
+        -2.58
+       ],
+       [
+        3.469,
+        -2.445
+       ],
+       [
+        3.314,
+        -2.303
+       ],
+       [
+        3.157,
+        -2.154
+       ],
+       [
+        3,
+        -2
+       ],
+       [
+        2.843,
+        -1.84
+       ],
+       [
+        2.686,
+        -1.675
+       ],
+       [
+        2.531,
+        -1.506
+       ],
+       [
+        2.376,
+        -1.333
+       ],
+       [
+        2.224,
+        -1.155
+       ],
+       [
+        2.073,
+        -0.975
+       ],
+       [
+        1.925,
+        -0.792
+       ],
+       [
+        1.78,
+        -0.607
+       ],
+       [
+        1.638,
+        -0.42
+       ],
+       [
+        1.5,
+        -0.232
+       ],
+       [
+        1.366,
+        -0.043
+       ],
+       [
+        1.237,
+        0.145
+       ],
+       [
+        1.112,
+        0.334
+       ],
+       [
+        0.993,
+        0.521
+       ],
+       [
+        0.879,
+        0.707
+       ],
+       [
+        0.771,
+        0.891
+       ],
+       [
+        0.669,
+        1.073
+       ],
+       [
+        0.573,
+        1.251
+       ],
+       [
+        0.484,
+        1.427
+       ],
+       [
+        0.402,
+        1.598
+       ],
+       [
+        0.327,
+        1.765
+       ],
+       [
+        0.259,
+        1.927
+       ],
+       [
+        0.199,
+        2.084
+       ],
+       [
+        0.147,
+        2.235
+       ],
+       [
+        0.102,
+        2.38
+       ],
+       [
+        0.066,
+        2.519
+       ],
+       [
+        0.037,
+        2.65
+       ],
+       [
+        0.016,
+        2.775
+       ],
+       [
+        0.004,
+        2.891
+       ],
+       [
+        0,
+        3
+       ]
+      ],
+      "accent": true
+     }
+    ],
+    "points": [
+     {
+      "x": 0.504,
+      "y": 3.606,
+      "label": "A"
+     },
+     {
+      "x": 5.496,
+      "y": -3.606,
+      "label": "C",
+      "dy": 16
+     }
+    ],
+    "labels": [
+     {
+      "x": 1,
+      "y": 0.35,
+      "text": "D"
+     },
+     {
+      "x": 4.6,
+      "y": 0.35,
+      "text": "B"
+     }
+    ]
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 21 Q7 November 2015",
+   "parts": [
+    {
+     "id": "q8i",
+     "label": "i",
+     "prompt": "Show that $\\dfrac{dy}{dx} = \\dfrac23\\cot 2t - 1$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "8i"
+     },
+     "criteria": "B1 $\\tfrac{dx}{dt} = 6\\sin2t$. B1 $\\tfrac{dy}{dt}$. M1 divides. A1 A1 simplified.",
+     "solution": "$\\tfrac{dx}{dt} = 12\\sin t\\cos t = 6\\sin 2t$, $\\tfrac{dy}{dt} = 4\\cos 2t - 6\\sin 2t$."
+    },
+    {
+     "id": "q8ii",
+     "label": "ii",
+     "prompt": "Find the values of $t$ at $A$ and $C$, giving each answer correct to 3 decimal places.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "t",
+       "kind": "numbers",
+       "label": "t ="
+      }
+     ],
+     "key": {
+      "t": {
+       "values": [
+        "0.29400130177378375",
+        "1.8647976285686803"
+       ],
+       "dp": 3
+      }
+     },
+     "source": {
+      "item": "8ii"
+     },
+     "solution": "$\\tan 2t = \\tfrac23$: $t = 0.294$, $1.865$."
+    },
+    {
+     "id": "q8iii",
+     "label": "iii",
+     "prompt": "Find the value of the gradient of the curve at $B$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "g",
+       "kind": "number",
+       "label": "gradient ="
+      }
+     ],
+     "key": {
+      "g": {
+       "value": "-13/9"
+      }
+     },
+     "source": {
+      "item": "8iii"
+     },
+     "solution": "At $B$, $y = 0$: $\\tan 2t = -\\tfrac32$, $\\cot 2t = -\\tfrac23$: gradient $-\\tfrac49 - 1 = -\\tfrac{13}{9}$."
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "stem": "",
+   "source": {
+    "question": "9",
+    "printed": 109,
+    "pdf": 121
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 21 Q6 November 2016",
+   "parts": [
+    {
+     "id": "q9",
+     "label": "",
+     "prompt": "The equation of a curve is $3x^2 + 4xy + y^2 = 24$. Find the equation of the normal to the curve at the point $(1, 3)$, giving your answer in the form $ax + by + c = 0$ where $a$, $b$ and $c$ are integers.",
+     "marks": 8,
+     "inputs": [
+      {
+       "id": "eq",
+       "kind": "expression",
+       "label": "normal: y =",
+       "hint": "type it as y = …"
+      }
+     ],
+     "key": {
+      "eq": {
+       "value": "5x/9+22/9"
+      }
+     },
+     "source": {
+      "item": "9"
+     },
+     "solution": "$6x + 4y + (4x + 2y)\\tfrac{dy}{dx} = 0$: $\\tfrac{dy}{dx} = -\\tfrac95$; normal gradient $\\tfrac59$: $5x - 9y + 22 = 0$."
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "stem": "The diagram shows the curve $y = \\sqrt{\\left(\\dfrac{1 - x}{1 + x}\\right)}$.",
+   "source": {
+    "question": "10",
+    "printed": 109,
+    "pdf": 121
+   },
+   "figure": {
+    "xMin": -1.3,
+    "xMax": 1.3,
+    "yMin": -0.3,
+    "yMax": 5.4,
+    "grid": false,
+    "ticks": false,
+    "alt": "The curve y = √((1 − x)/(1 + x)) falling from near the asymptote x = −1 through (0, 1) to (1, 0), with the point P on it",
+    "curves": [
+     {
+      "points": [
+       [
+        -0.93,
+        5.251
+       ],
+       [
+        -0.914,
+        4.715
+       ],
+       [
+        -0.898,
+        4.31
+       ],
+       [
+        -0.882,
+        3.989
+       ],
+       [
+        -0.866,
+        3.727
+       ],
+       [
+        -0.85,
+        3.507
+       ],
+       [
+        -0.833,
+        3.318
+       ],
+       [
+        -0.817,
+        3.155
+       ],
+       [
+        -0.801,
+        3.011
+       ],
+       [
+        -0.785,
+        2.883
+       ],
+       [
+        -0.769,
+        2.768
+       ],
+       [
+        -0.753,
+        2.665
+       ],
+       [
+        -0.737,
+        2.57
+       ],
+       [
+        -0.721,
+        2.483
+       ],
+       [
+        -0.705,
+        2.403
+       ],
+       [
+        -0.689,
+        2.329
+       ],
+       [
+        -0.673,
+        2.261
+       ],
+       [
+        -0.657,
+        2.196
+       ],
+       [
+        -0.641,
+        2.136
+       ],
+       [
+        -0.624,
+        2.08
+       ],
+       [
+        -0.608,
+        2.026
+       ],
+       [
+        -0.592,
+        1.976
+       ],
+       [
+        -0.576,
+        1.928
+       ],
+       [
+        -0.56,
+        1.883
+       ],
+       [
+        -0.544,
+        1.84
+       ],
+       [
+        -0.528,
+        1.799
+       ],
+       [
+        -0.512,
+        1.76
+       ],
+       [
+        -0.496,
+        1.722
+       ],
+       [
+        -0.48,
+        1.686
+       ],
+       [
+        -0.464,
+        1.652
+       ],
+       [
+        -0.448,
+        1.619
+       ],
+       [
+        -0.431,
+        1.587
+       ],
+       [
+        -0.415,
+        1.556
+       ],
+       [
+        -0.399,
+        1.526
+       ],
+       [
+        -0.383,
+        1.497
+       ],
+       [
+        -0.367,
+        1.47
+       ],
+       [
+        -0.351,
+        1.443
+       ],
+       [
+        -0.335,
+        1.417
+       ],
+       [
+        -0.319,
+        1.391
+       ],
+       [
+        -0.303,
+        1.367
+       ],
+       [
+        -0.287,
+        1.343
+       ],
+       [
+        -0.271,
+        1.32
+       ],
+       [
+        -0.255,
+        1.297
+       ],
+       [
+        -0.238,
+        1.275
+       ],
+       [
+        -0.222,
+        1.254
+       ],
+       [
+        -0.206,
+        1.233
+       ],
+       [
+        -0.19,
+        1.212
+       ],
+       [
+        -0.174,
+        1.192
+       ],
+       [
+        -0.158,
+        1.173
+       ],
+       [
+        -0.142,
+        1.154
+       ],
+       [
+        -0.126,
+        1.135
+       ],
+       [
+        -0.11,
+        1.116
+       ],
+       [
+        -0.094,
+        1.098
+       ],
+       [
+        -0.078,
+        1.081
+       ],
+       [
+        -0.062,
+        1.064
+       ],
+       [
+        -0.045,
+        1.046
+       ],
+       [
+        -0.029,
+        1.03
+       ],
+       [
+        -0.013,
+        1.013
+       ],
+       [
+        0.003,
+        0.997
+       ],
+       [
+        0.019,
+        0.981
+       ],
+       [
+        0.035,
+        0.966
+       ],
+       [
+        0.051,
+        0.95
+       ],
+       [
+        0.067,
+        0.935
+       ],
+       [
+        0.083,
+        0.92
+       ],
+       [
+        0.099,
+        0.905
+       ],
+       [
+        0.115,
+        0.891
+       ],
+       [
+        0.131,
+        0.876
+       ],
+       [
+        0.148,
+        0.862
+       ],
+       [
+        0.164,
+        0.848
+       ],
+       [
+        0.18,
+        0.834
+       ],
+       [
+        0.196,
+        0.82
+       ],
+       [
+        0.212,
+        0.806
+       ],
+       [
+        0.228,
+        0.793
+       ],
+       [
+        0.244,
+        0.779
+       ],
+       [
+        0.26,
+        0.766
+       ],
+       [
+        0.276,
+        0.753
+       ],
+       [
+        0.292,
+        0.74
+       ],
+       [
+        0.308,
+        0.727
+       ],
+       [
+        0.324,
+        0.714
+       ],
+       [
+        0.341,
+        0.701
+       ],
+       [
+        0.357,
+        0.689
+       ],
+       [
+        0.373,
+        0.676
+       ],
+       [
+        0.389,
+        0.663
+       ],
+       [
+        0.405,
+        0.651
+       ],
+       [
+        0.421,
+        0.638
+       ],
+       [
+        0.437,
+        0.626
+       ],
+       [
+        0.453,
+        0.613
+       ],
+       [
+        0.469,
+        0.601
+       ],
+       [
+        0.485,
+        0.589
+       ],
+       [
+        0.501,
+        0.576
+       ],
+       [
+        0.518,
+        0.564
+       ],
+       [
+        0.534,
+        0.551
+       ],
+       [
+        0.55,
+        0.539
+       ],
+       [
+        0.566,
+        0.527
+       ],
+       [
+        0.582,
+        0.514
+       ],
+       [
+        0.598,
+        0.502
+       ],
+       [
+        0.614,
+        0.489
+       ],
+       [
+        0.63,
+        0.476
+       ],
+       [
+        0.646,
+        0.464
+       ],
+       [
+        0.662,
+        0.451
+       ],
+       [
+        0.678,
+        0.438
+       ],
+       [
+        0.694,
+        0.425
+       ],
+       [
+        0.71,
+        0.411
+       ],
+       [
+        0.727,
+        0.398
+       ],
+       [
+        0.743,
+        0.384
+       ],
+       [
+        0.759,
+        0.37
+       ],
+       [
+        0.775,
+        0.356
+       ],
+       [
+        0.791,
+        0.342
+       ],
+       [
+        0.807,
+        0.327
+       ],
+       [
+        0.823,
+        0.312
+       ],
+       [
+        0.839,
+        0.296
+       ],
+       [
+        0.855,
+        0.279
+       ],
+       [
+        0.871,
+        0.262
+       ],
+       [
+        0.887,
+        0.244
+       ],
+       [
+        0.903,
+        0.225
+       ],
+       [
+        0.92,
+        0.205
+       ],
+       [
+        0.936,
+        0.182
+       ],
+       [
+        0.952,
+        0.157
+       ],
+       [
+        0.968,
+        0.128
+       ],
+       [
+        0.984,
+        0.09
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "accent": true
+     }
+    ],
+    "lines": [
+     {
+      "x": -1
+     }
+    ],
+    "points": [
+     {
+      "x": 0.5,
+      "y": 0.577,
+      "label": "P"
+     }
+    ],
+    "labels": [
+     {
+      "x": -1.1,
+      "y": -0.25,
+      "text": "−1"
+     },
+     {
+      "x": 0.97,
+      "y": -0.25,
+      "text": "1"
+     }
+    ]
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q9 June 2010",
+   "parts": [
+    {
+     "id": "q10i",
+     "label": "i",
+     "prompt": "By first differentiating $\\dfrac{1 - x}{1 + x}$, obtain an expression for $\\dfrac{dy}{dx}$ in terms of $x$. Hence show that the gradient of the normal to the curve at the point $(x, y)$ is $(1 + x)\\sqrt{(1 - x^2)}$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "d",
+       "kind": "expression",
+       "label": "dy/dx ="
+      }
+     ],
+     "key": {
+      "d": {
+       "value": "-1/(sqrt(1-x)(1+x)^(3/2))"
+      }
+     },
+     "source": {
+      "item": "10i"
+     },
+     "solution": "$\\tfrac{d}{dx}\\tfrac{1 - x}{1 + x} = -\\tfrac{2}{(1 + x)^2}$, so $\\tfrac{dy}{dx} = -\\tfrac{1}{\\sqrt{1 - x}(1 + x)^{3/2}}$; the normal gradient is $(1 + x)\\sqrt{1 - x^2}$."
+    },
+    {
+     "id": "q10ii",
+     "label": "ii",
+     "prompt": "The gradient of the normal to the curve has its maximum value at the point $P$ shown in the diagram. Find, by differentiation, the $x$-coordinate of $P$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "1/2"
+      }
+     },
+     "source": {
+      "item": "10ii"
+     },
+     "solution": "$\\tfrac{d}{dx}\\left[(1 + x)\\sqrt{1 - x^2}\\right] = \\tfrac{1 - x - 2x^2}{\\sqrt{1 - x^2}} = 0$: $x = \\tfrac12$."
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "stem": "The parametric equations of a curve are $x = 3(1 + \\sin^2 t)$, $y = 2\\cos^3 t$.",
+   "source": {
+    "question": "11",
+    "printed": 110,
+    "pdf": 122
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q2 November 2011",
+   "parts": [
+    {
+     "id": "q11",
+     "label": "",
+     "prompt": "Find $\\dfrac{dy}{dx}$ in terms of $t$, simplifying your answer as far as possible.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "d",
+       "kind": "expression",
+       "label": "dy/dx ="
+      }
+     ],
+     "key": {
+      "d": {
+       "value": "-cos(t)"
+      }
+     },
+     "source": {
+      "item": "11"
+     },
+     "solution": "$\\tfrac{dy}{dt} = -6\\cos^2 t\\sin t$, $\\tfrac{dx}{dt} = 6\\sin t\\cos t$: $\\tfrac{dy}{dx} = -\\cos t$."
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "stem": "The equation of a curve is $\\ln(xy) - y^3 = 1$.",
+   "source": {
+    "question": "12",
+    "printed": 110,
+    "pdf": 122
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q7 November 2012",
+   "parts": [
+    {
+     "id": "q12i",
+     "label": "i",
+     "prompt": "Show that $\\dfrac{dy}{dx} = \\dfrac{y}{x(3y^3 - 1)}$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "12i"
+     },
+     "criteria": "M1 differentiates $\\ln x + \\ln y$. M1 implicit $-3y^2\\tfrac{dy}{dx}$. A1 A1 rearranged.",
+     "solution": "$\\tfrac1x + \\tfrac1y\\tfrac{dy}{dx} - 3y^2\\tfrac{dy}{dx} = 0$."
+    },
+    {
+     "id": "q12ii",
+     "label": "ii",
+     "prompt": "Find the coordinates of the point where the tangent to the curve is parallel to the $y$-axis, giving each coordinate correct to 3 significant figures.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "exp(4/3)/(1/3)^(1/3)",
+       "sf": 3
+      },
+      "y": {
+       "value": "(1/3)^(1/3)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "12ii"
+     },
+     "solution": "$3y^3 = 1$: $y = 0.693$; $\\ln(xy) = \\tfrac43$: $x = 5.47$."
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "stem": "The curve with equation $6e^{2x} + ke^y + e^{2y} = c$, where $k$ and $c$ are constants, passes through the point $P$ with coordinates $(\\ln3, \\ln2)$.",
+   "source": {
+    "question": "13",
+    "printed": 110,
+    "pdf": 122
+   },
+   "citation": "Cambridge International A Level Mathematics 9709 Paper 31 Q5 June 2011",
+   "parts": [
+    {
+     "id": "q13i",
+     "label": "i",
+     "prompt": "Show that $58 + 2k = c$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "13i"
+     },
+     "criteria": "M1 substitutes. A1 $58 + 2k = c$.",
+     "solution": "$6 \\cdot 9 + 2k + 4 = c$."
+    },
+    {
+     "id": "q13ii",
+     "label": "ii",
+     "prompt": "Given also that the gradient of the curve at $P$ is $-6$, find the values of $k$ and $c$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      },
+      {
+       "id": "c",
+       "kind": "number",
+       "label": "c ="
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "5"
+      },
+      "c": {
+       "value": "68"
+      }
+     },
+     "source": {
+      "item": "13ii"
+     },
+     "solution": "$12e^{2x} + (ke^y + 2e^{2y})\\tfrac{dy}{dx} = 0$: $108 - 6(2k + 8) = 0$, $k = 5$, $c = 68$."
+    }
+   ]
+  }
+ ]
+}

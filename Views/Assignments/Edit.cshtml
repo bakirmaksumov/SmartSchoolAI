@@ -847,6 +847,22 @@
                             <i class="bx bx-x"></i>
                         </button>
                     </div>
+                    <!-- Past papers: the paper, its year and the syllabus topic (from imported Cambridge papers). -->
+                    <div class="col-md-3">
+                        <select class="form-select form-select-sm" id="libPaper" onchange="libLoadQuestions()" aria-label="Paper">
+                            <option value="">All Papers</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <select class="form-select form-select-sm" id="libYear" onchange="libLoadQuestions()" aria-label="Year">
+                            <option value="">All Years</option>
+                        </select>
+                    </div>
+                    <div class="col-md-7">
+                        <select class="form-select form-select-sm" id="libTopic" onchange="libLoadQuestions()" aria-label="Topic">
+                            <option value="">All Topics</option>
+                        </select>
+                    </div>
                 </div>
 
                 <!-- Select all + counter -->
@@ -1951,8 +1967,33 @@ function openLibraryModal() {
   libModalInstance.show();
   document.getElementById('libraryModal').addEventListener('shown.bs.modal', function onShown() {
     this.removeEventListener('shown.bs.modal', onShown);
+    libLoadFilters();
     libLoadQuestions();
   });
+}
+
+// Paper / Year / Topic choices: only values that some library question has.
+let libFiltersLoaded = false;
+async function libLoadFilters() {
+  if (libFiltersLoaded) return;
+  try {
+    const f = await (await fetch('/ContentLibrary/GetQuestionFilters')).json();
+    const fill = (id, items) => {
+      const sel = document.getElementById(id);
+      items.forEach(([value, label, group]) => {
+        let parent = sel;
+        if (group) {
+          parent = [...sel.querySelectorAll('optgroup')].find(g => g.label === group);
+          if (!parent) { parent = document.createElement('optgroup'); parent.label = group; sel.appendChild(parent); }
+        }
+        const o = document.createElement('option'); o.value = value; o.textContent = label; parent.appendChild(o);
+      });
+    };
+    fill('libPaper', f.papers.map(p => [p, p]));
+    fill('libYear', f.years.map(y => [String(y), String(y)]));
+    fill('libTopic', f.topics.map(t => [t.id, t.label, t.group || 'Other']));
+    libFiltersLoaded = true;
+  } catch (e) { console.warn('Library filters could not be loaded', e); }
 }
 
 // Load questions from API with current filters
@@ -1975,6 +2016,10 @@ async function libLoadQuestions() {
   if (grade) params.append('grade', grade);
   if (difficulty) params.append('difficulty', difficulty);
   if (search) params.append('search', search);
+  for (const [id, name] of [['libPaper', 'paper'], ['libYear', 'year'], ['libTopic', 'topicId']]) {
+    const v = document.getElementById(id).value;
+    if (v) params.append(name, v);
+  }
 
   try {
     const res = await fetch('/ContentLibrary/GetQuestions?' + params.toString());
@@ -2067,10 +2112,40 @@ function libRenderQuestionList(questions) {
           ${q.gradeLevel ? '<span class="badge bg-light text-dark">Grade ' + pdfEscapeHtml(String(q.gradeLevel)) + '</span>' : ''}
         </div>
         <div class="fw-semibold mb-1">${pdfEscapeHtml(q.title)}</div>
+        ${q.sourceLabel || q.topic ? '<div class="text-muted small lib-q-source">' + [q.sourceLabel, q.topic ? 'Topic ' + q.topic : null].filter(Boolean).map(pdfEscapeHtml).join(' · ') + '</div>' : ''}
         ${optionsHtml}
+        <button type="button" class="btn btn-link btn-sm p-0 mt-1 lib-q-details-btn" aria-expanded="false" onclick="libToggleDetails(event, this)">
+          <i class="bx bx-chevron-down"></i> Details
+        </button>
+        <div class="lib-q-details d-none mt-2 p-2 rounded border bg-light small">${libDetailsHtml(q, options)}</div>
       </div>`;
     list.appendChild(item);
   });
+  renderMath(list);   // $…$ in library questions shown as maths, not LaTeX
+}
+
+// The details of a library question, shown under it on demand: the shared stem, the figure, all options, marks,
+// answer key and mark scheme (teacher-only view; all text escaped, maths rendered with the list).
+function libDetailsHtml(q, options) {
+  const row = (label, html) => `<div class="mb-2"><div class="text-uppercase text-muted fw-semibold" style="font-size:.7rem;">${label}</div>${html}</div>`;
+  const text = s => `<div style="white-space:pre-line;">${pdfEscapeHtml(s)}</div>`;
+  let h = '';
+  if (q.stem) h += row('Shared question', text(q.stem));
+  if (q.imagePath) h += row('Figure', `<img src="${pdfEscapeHtml(q.imagePath)}" alt="Figure of the question" class="img-fluid rounded border bg-white" style="max-height:260px;" loading="lazy">`);
+  h += row('Question', text(q.title));
+  if (options.length) h += row('Options', '<ol class="mb-0 ps-3">' + options.map(o => '<li>' + pdfEscapeHtml(o) + '</li>').join('') + '</ol>');
+  if (q.marks) h += row('Marks', String(q.marks));
+  h += row('Answer key', q.answerKey ? text(q.answerKey) : '<span class="text-muted">—</span>');
+  if (q.markScheme) h += row('Mark scheme', text(q.markScheme));
+  return h;
+}
+
+// Opens or closes a question's details without ticking its checkbox (the row is a label).
+function libToggleDetails(e, btn) {
+  e.preventDefault(); e.stopPropagation();
+  const box = btn.nextElementSibling, open = box.classList.toggle('d-none') === false;
+  btn.setAttribute('aria-expanded', String(open));
+  btn.innerHTML = `<i class="bx bx-chevron-${open ? 'up' : 'down'}"></i> ${open ? 'Hide details' : 'Details'}`;
 }
 
 // Update counter and badges
@@ -2131,6 +2206,7 @@ function libClearFilters() {
   document.getElementById('libSubject').value = '';
   document.getElementById('libGrade').value = '';
   document.getElementById('libDifficulty').value = '';
+  for (const id of ['libPaper', 'libYear', 'libTopic']) document.getElementById(id).value = '';
   libLoadQuestions();
 }
 

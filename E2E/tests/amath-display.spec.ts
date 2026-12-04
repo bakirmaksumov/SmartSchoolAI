@@ -64,8 +64,9 @@ test("setup and sign-in: the student finds A* Math in the menu and starts Quadra
   student = await newStudentPage();
   await register(student, `Lola ${stamp.slice(-4)}`, studentEmail, invite);
 
-  await student.locator('[data-menu="amath"] a').click();
-  await expect(student).toHaveURL(/\/AMath$/);
+  await student.locator('[data-menu="amath"] > a').click();                   // opens the Math materials group
+  await student.locator('[data-menu="amath-pm1"] a').click();
+  await expect(student).toHaveURL(/\/AMath\?book=pm1$/);
   const card = student.locator('[data-chapter-card="pm1-quadratics"]');
   await expect(card).toContainText("Quadratics");
   await expect(card).toContainText("0 of");
@@ -74,7 +75,7 @@ test("setup and sign-in: the student finds A* Math in the menu and starts Quadra
   await expect(student).toHaveURL(/\/AMath\/Quadratics#s-1$/);
   await expect(position(student)).toHaveText("Slide 1 of 51");
   await expect(title(student)).toHaveText("Quadratics");
-  await expect(student.locator(".am-crumbs")).toContainText("A* Math / Pure Mathematics 1 / Quadratics");
+  await expect(student.locator(".am-crumbs")).toContainText("Cambridge Mathematics 9709 / Pure Mathematics 1 / Quadratics");
 });
 
 test("all 51 slides in the original order, with their addresses; the formulas are maths", async () => {
@@ -89,9 +90,9 @@ test("all 51 slides in the original order, with their addresses; the formulas ar
   expect(seen[3]).toMatch(/^#s-4 /);
   expect(seen[5]).toBe("#case-garden Can you fence a 24 m² garden?");
   expect(seen[49]).toMatch(/^#case-fountain /);
-  expect(seen[50]).toBe("#s-51 Apply the nine methods");
+  expect(seen[50]).toBe("#s-51 Exit test · Quadratics");
   expect(new Set(seen).size).toBe(51);
-  await expect(student.locator("#case")).toContainText("First-attempt score 0 / 9");
+  await expect(student.locator("#exit-submit")).toHaveText("Hand in the exit test");
   await expect(student.locator("#next")).toContainText("Chapter overview");
   // Formulas are MathML (rendered by the browser), not raw TeX.
   expect(await student.locator("#case math").count()).toBeGreaterThan(5);
@@ -118,7 +119,7 @@ test("addresses: #s-51 and #case-garden open their slides; Back and Forward; a w
   await expect(position(student)).toHaveText("Slide 9 of 51");
 
   await student.goto("/AMath/Quadratics#s-51");
-  await expect(title(student)).toHaveText("Apply the nine methods");
+  await expect(title(student)).toHaveText("Exit test · Quadratics");
   // Not a slide of this chapter, typed while it is open: the slide shown stays and the address is corrected.
   await student.goto("/AMath/Quadratics#s-999");
   await expect(position(student)).toHaveText("Slide 51 of 51");
@@ -164,21 +165,36 @@ test("the garden: the slider moves the plan, the readings and the graph together
   await shot(student, "amath-garden-desktop");
 });
 
-test("the exit test keeps the first submitted answer; a retry can be right but the score stays", async () => {
+test("a record from before the update keeps the first exit test; the new exit test is drafted, restored and handed in", async () => {
+  // Progress as saved before the exit test changed: answers to the first version (exam-0 wrong first, exam-1 right).
   await student.goto("/AMath/Quadratics#s-51");
-  const q = student.locator('[data-study-question="exam-0"]');
-  await q.locator("input").nth(0).fill("1");
-  await q.locator("input").nth(1).fill("1");
-  await q.locator('button[type="submit"]').click();
-  await expect(q.locator(".feedback")).toContainText("Try again");
-  await expect(student.locator("#quiz-count")).toHaveText("First-attempt score 0 / 9 · 1 of 9 answered");
-  const q2 = student.locator('[data-study-question="exam-0"]');
-  await q2.locator("input").nth(0).fill("3/2");
-  await q2.locator("input").nth(1).fill("-2");
-  await q2.locator('button[type="submit"]').click();
-  await expect(student.locator('[data-study-question="exam-0"] .feedback')).toContainText("Correct");
-  await expect(student.locator("#quiz-count")).toHaveText("First-attempt score 0 / 9 · 1 of 9 answered");
-  await expect(saveState(student)).toHaveAttribute("data-state", "saved");
+  const token = await student.locator('#amath-token input[name="__RequestVerificationToken"]').inputValue();
+  const userId = await student.evaluate(() => JSON.parse(document.getElementById("amath-config")!.textContent!).userId);
+  const old = await student.request.post("/AMath/Quadratics/Progress", {
+    headers: { "X-CSRF-TOKEN": token, "Content-Type": "application/json" },
+    data: { userId, sessionId: crypto.randomUUID(), sequence: 1, slide: "exit-test",
+      state: { answers: { "exam-0": { inputs: ["1", "1"], pick: -1, status: "wrong", first: false, show: false },
+                          "exam-1": { inputs: ["-2", "-1"], pick: -1, status: "ok", first: true, show: false } } } }
+  });
+  expect(old.ok()).toBe(true);
+  await student.reload();
+  await expect(student.locator("#exit-v1")).toContainText("first-attempt score 1 / 9 · 2 of 9 answered");
+
+  // The new exit test: an answer is saved as a draft and comes back after a reload.
+  const x = student.locator('[data-input="q1:x"]'), y = student.locator('[data-input="q1:y"]');
+  await x.fill("1/2");
+  await y.fill("0");
+  await expect(student.locator("#exit-save")).toHaveAttribute("data-state", "saved");
+  await student.reload();
+  await expect(student.locator('[data-input="q1:x"]')).toHaveValue("1/2");
+  await student.locator('[data-input="q3:roots"]').fill("2, -2, 3/2, -3/2");
+  student.once("dialog", d => void d.accept());
+  await student.locator("#exit-submit").click();
+  await expect(student.locator("#exit-attempts")).toContainText("Attempt 1");
+  await expect(student.locator('[data-attempt="1"]')).toHaveAttribute("data-status", "Marked");
+  await expect(student.locator('[data-part="q1"] [data-result]')).toHaveAttribute("data-result", "correct");
+  await expect(student.locator('[data-part="q3"] [data-result]')).toHaveAttribute("data-result", "correct");
+  await expect(student.locator("#exit-v1")).toBeVisible();                                  // the first version is still there
   await shot(student, "amath-exit-test");
 });
 
@@ -187,10 +203,10 @@ test("another browser continues where the student left off; a second student see
   await signIn(other, studentEmail, password);
   await other.goto("/AMath");
   await expect(other.locator('[data-chapter-card="pm1-quadratics"] [data-start]')).toContainText("Continue lesson");
-  await expect(other.locator("[data-last-slide]")).toContainText("slide 51 of 51");
-  await other.locator("[data-start]").click();
+  await expect(other.locator('[data-chapter-card="pm1-quadratics"] [data-last-slide]')).toContainText("slide 51 of 51");
+  await other.locator('[data-chapter-card="pm1-quadratics"] [data-start]').click();
   await expect(position(other)).toHaveText("Slide 51 of 51");                 // the saved slide (no address)
-  await expect(other.locator("#quiz-count")).toHaveText("First-attempt score 0 / 9 · 1 of 9 answered");
+  await expect(other.locator("#exit-attempts")).toContainText("Attempt 1");
   await other.goto("/AMath/Quadratics#case-garden");
   await expect(other.locator("#v-w")).toHaveValue("4");
   await expect(other.locator("#model-earned")).toHaveText("Experiment complete");
@@ -243,7 +259,7 @@ test("two tabs: the later move wins the position; neither undoes what the other 
   await expect(position(check)).toHaveText("Slide 4 of 51");                  // tab A's move, the later one
   await check.goto("/AMath/Quadratics#s-3");
   await expect(check.locator('[data-study-question="warm-0"] .feedback')).toContainText("Correct");
-  await expect(check.locator("#done-count")).toContainText("3 of");          // garden, exam-0, warm-0
+  await expect(check.locator("#done-count")).toContainText("3 of");          // garden, warm-0, the exit test
   await check.context().close();
 });
 
@@ -255,7 +271,7 @@ test("signing in from a link to a slide opens that slide", async () => {
   await fresh.getByLabel("Password").fill(password);
   await fresh.getByRole("button", { name: "Sign in" }).click();
   await expect(fresh).toHaveURL(/\/AMath\/Quadratics#s-51$/);
-  await expect(title(fresh)).toHaveText("Apply the nine methods");
+  await expect(title(fresh)).toHaveText("Exit test · Quadratics");
   await fresh.context().close();
 });
 
@@ -263,7 +279,7 @@ test("a teacher previews the chapter: it works, nothing is saved, and saving is 
   const posts: string[] = [];
   teacher.on("request", r => { if (r.method() === "POST" && r.url().includes("/Progress")) posts.push(r.url()); });
   await teacher.goto("/AMath");
-  await expect(teacher.locator("[data-start]")).toContainText("Preview lesson");
+  await expect(teacher.locator('[data-chapter-card="pm1-quadratics"] [data-start]')).toContainText("Preview lesson");
   await teacher.goto("/AMath/Quadratics#case-garden");
   await expect(teacher.locator("#preview-note")).toBeVisible();
   await expect(saveState(teacher)).toHaveAttribute("data-state", "preview");

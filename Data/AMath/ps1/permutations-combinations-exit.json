@@ -1,0 +1,1157 @@
+{
+ "chapter": "ps1-permutations-combinations",
+ "version": 2,
+ "title": "Exit test · Permutations and combinations",
+ "intro": "The End-of-chapter review exercise of the coursebook. Answers are marked when you hand in. Type numbers in full or in index form (e.g. 9^3*10^6); probabilities as exact fractions or to 3 significant figures.",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 5,
+  "exercise": "End-of-chapter review exercise 5",
+  "printed": [
+   143,
+   145
+  ],
+  "pdf": [
+   155,
+   157
+  ],
+  "answers": {
+   "printed": [
+    236,
+    236
+   ],
+   "pdf": [
+    248,
+    248
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Version 2: the review exercise as printed in the coursebook (used with the school's permission), keys from the book's Answers, each recomputed (counts by enumeration). Question 7: the book's answers mix labelled and unlabelled groups; both consistent readings and the book's values are accepted. The dice picture of question 16 is not redrawn; the text describes it.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "stem": "The word MARMALADE contains four vowels and five consonants. Find the number of possible arrangements of its nine letters if:",
+   "source": {
+    "question": "1",
+    "printed": 143,
+    "pdf": 155
+   },
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "there are no restrictions on the order",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "30240"
+      }
+     },
+     "source": {
+      "item": "1a"
+     },
+     "solution": "$\\tfrac{9!}{2!\\,3!} = 30240$."
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "the arrangement must begin with the four vowels.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "240"
+      }
+     },
+     "source": {
+      "item": "1b"
+     },
+     "solution": "$\\tfrac{4!}{3!} \\times \\tfrac{5!}{2!} = 4 \\times 60 = 240$."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "stem": "Five men, four children and two women are asked to stand in a queue at the post office. Find how many ways they can do this if:",
+   "source": {
+    "question": "2",
+    "printed": 143,
+    "pdf": 155
+   },
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "the women must be separated",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "32659200"
+      }
+     },
+     "source": {
+      "item": "2a"
+     },
+     "solution": "$11! - 2 \\times 10! = 32659200$."
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "all of the children must be separated from each other.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "8467200"
+      }
+     },
+     "source": {
+      "item": "2b"
+     },
+     "solution": "$7! \\times {}^8P_4 = 5040 \\times 1680 = 8467200$."
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "stem": "",
+   "source": {
+    "question": "3",
+    "printed": 143,
+    "pdf": 155
+   },
+   "parts": [
+    {
+     "id": "q3",
+     "label": "",
+     "prompt": "Find the probability that a randomly selected arrangement of all the letters in the word PALLETTE begins and ends with the same letter.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact fraction or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "3/28",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "3"
+     },
+     "solution": "$\\tfrac{3 \\times 180}{5040} = \\tfrac{3}{28}$."
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "stem": "Eight-digit mobile phone numbers issued by the Lemon Network all begin with 79.",
+   "source": {
+    "question": "4",
+    "printed": 143,
+    "pdf": 155
+   },
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "How many different phone numbers can the network issue?",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "1000000"
+      }
+     },
+     "source": {
+      "item": "4a"
+     },
+     "solution": "$10^6$."
+    },
+    {
+     "id": "q4bi",
+     "label": "b i",
+     "prompt": "Find the probability that a randomly selected number issued by this network ends with the digits 97",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.01"
+      }
+     },
+     "source": {
+      "item": "4bi"
+     },
+     "solution": "$\\tfrac{1}{100}$."
+    },
+    {
+     "id": "q4bii",
+     "label": "b ii",
+     "prompt": "reads the same left to right as right to left.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.0001"
+      }
+     },
+     "source": {
+      "item": "4bii"
+     },
+     "solution": "The number must be $79abba97$: $\\tfrac{100}{10^6}$."
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "stem": "",
+   "source": {
+    "question": "5",
+    "printed": 143,
+    "pdf": 155
+   },
+   "parts": [
+    {
+     "id": "q5",
+     "label": "",
+     "prompt": "There are 12 books on a shelf. Five books are 15 cm tall; four are 20 cm tall and three are 25 cm tall. Find the number of ways that the books can be arranged on the shelf so that none of them is shorter than the book directly to its right.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "17280"
+      }
+     },
+     "source": {
+      "item": "5"
+     },
+     "solution": "$5!\\,4!\\,3! = 17280$."
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "stem": "The 11 letters of the word REMEMBRANCE are arranged in a line.",
+   "source": {
+    "question": "6",
+    "printed": 143,
+    "pdf": 155
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 62 Q6 November 2013",
+   "parts": [
+    {
+     "id": "q6i",
+     "label": "i",
+     "prompt": "Find the number of different arrangements if there are no restrictions.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "1663200"
+      }
+     },
+     "source": {
+      "item": "6i"
+     },
+     "solution": "$\\tfrac{11!}{2!\\,3!\\,2!} = 1663200$."
+    },
+    {
+     "id": "q6ii",
+     "label": "ii",
+     "prompt": "Find the number of different arrangements which start and finish with the letter M.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "30240"
+      }
+     },
+     "source": {
+      "item": "6ii"
+     },
+     "solution": "$\\tfrac{9!}{2!\\,3!} = 30240$."
+    },
+    {
+     "id": "q6iii",
+     "label": "iii",
+     "prompt": "Find the number of different arrangements which do not have all 4 vowels (E, E, A, E) next to each other.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "1622880"
+      }
+     },
+     "source": {
+      "item": "6iii"
+     },
+     "solution": "$1663200 - \\tfrac{8!}{2!\\,2!} \\times 4 = 1622880$."
+    },
+    {
+     "id": "q6iv",
+     "label": "iv",
+     "prompt": "4 letters from the letters of the word REMEMBRANCE are chosen. Find the number of different selections which contain no Ms and no Rs and at least 2 Es.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "10"
+      }
+     },
+     "source": {
+      "item": "6iv"
+     },
+     "solution": "From E, E, E, B, A, N, C: two Es and two others $\\binom42 = 6$, three Es and one other 4: 10."
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "stem": "Find how many ways 15 children can be divided into three groups of five if:",
+   "source": {
+    "question": "7",
+    "printed": 143,
+    "pdf": 155
+   },
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "there are no restrictions",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "values": [
+        "756756",
+        "126126"
+       ]
+      }
+     },
+     "source": {
+      "item": "7a"
+     },
+     "solution": "$\\binom{15}{5}\\binom{10}{5} = 756756$ (groups labelled; 126 126 if the groups are not distinguished)."
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "two of the children are brothers who must be in the same group.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "values": [
+        "72072",
+        "216216",
+        "36036"
+       ]
+      }
+     },
+     "source": {
+      "item": "7b"
+     },
+     "solution": "The book gives $\\binom{13}{3}\\binom{10}{5} = 72072$; with all groups labelled it is 216 216, unlabelled 36 036."
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "stem": "An entertainer has been asked to give a performance consisting of four items. They know three songs, five jokes, two juggling tricks and can play one tune on the mandolin. Find how many different ways there are for them to choose the four items if:",
+   "source": {
+    "question": "8",
+    "printed": 143,
+    "pdf": 155
+   },
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "there are no restrictions on their performance",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "330"
+      }
+     },
+     "source": {
+      "item": "8a"
+     },
+     "solution": "$\\binom{11}{4} = 330$."
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "they decide not to sing any songs",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "70"
+      }
+     },
+     "source": {
+      "item": "8b"
+     },
+     "solution": "$\\binom84 = 70$."
+    },
+    {
+     "id": "q8c",
+     "label": "c",
+     "prompt": "they are not allowed to tell more than two jokes.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "265"
+      }
+     },
+     "source": {
+      "item": "8c"
+     },
+     "solution": "$330 - \\binom53\\binom61 - \\binom54 = 265$."
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "stem": "",
+   "source": {
+    "question": "9",
+    "printed": 143,
+    "pdf": 155
+   },
+   "parts": [
+    {
+     "id": "q9",
+     "label": "",
+     "prompt": "From a group of nine people, five are to be chosen at random to serve on a committee. In how many ways can this be done if two particular people refuse to serve on the committee together?",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "91"
+      }
+     },
+     "source": {
+      "item": "9"
+     },
+     "solution": "$\\binom95 - \\binom73 = 91$."
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "stem": "",
+   "source": {
+    "question": "10",
+    "printed": 144,
+    "pdf": 156
+   },
+   "parts": [
+    {
+     "id": "q10",
+     "label": "",
+     "prompt": "Twenty teams have entered a tournament. In order to reduce the number of teams to eight, they are put into groups of five and the teams in each group play each other twice. The top two teams in each group progress to the next round. From this point on, teams are paired up, playing each other once with the losing team being eliminated. How many games are played during the whole tournament?",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "games ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "87"
+      }
+     },
+     "source": {
+      "item": "10"
+     },
+     "solution": "$4 \\times 2\\binom52 + 4 + 2 + 1 = 87$."
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "stem": "A bank provides each account holder with a nine-digit card number that is arranged in three blocks, as shown in the example opposite. Find, in index form, the number of card numbers available if:",
+   "source": {
+    "question": "11",
+    "printed": 144,
+    "pdf": 156
+   },
+   "table": {
+    "rows": [
+     [
+      "4 4 7",
+      "7 0",
+      "3 5 3 6"
+     ]
+    ],
+    "caption": "Example card number: three blocks of 3, 2 and 4 digits"
+   },
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "there are no restrictions on the digits used",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number =",
+       "hint": "index form, e.g. 9^3×10^6"
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "10^9"
+      }
+     },
+     "source": {
+      "item": "11a"
+     },
+     "solution": "$10^9$."
+    },
+    {
+     "id": "q11b",
+     "label": "b",
+     "prompt": "none of the three blocks can begin with 0",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "9^3*10^6"
+      }
+     },
+     "source": {
+      "item": "11b"
+     },
+     "solution": "$9^3 \\times 10^6$."
+    },
+    {
+     "id": "q11c",
+     "label": "c",
+     "prompt": "the two digits in the second block must not be the same",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "9*10^8"
+      }
+     },
+     "source": {
+      "item": "11c"
+     },
+     "solution": "$10^3 \\times 90 \\times 10^4 = 9 \\times 10^8$."
+    },
+    {
+     "id": "q11d",
+     "label": "d",
+     "prompt": "the three-, two- and four-digit numbers on the card are even, odd and even, respectively.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "5^3*10^6"
+      }
+     },
+     "source": {
+      "item": "11d"
+     },
+     "solution": "$(10^2 \\cdot 5)(10 \\cdot 5)(10^3 \\cdot 5) = 5^3 \\times 10^6$."
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "stem": "",
+   "source": {
+    "question": "12",
+    "printed": 144,
+    "pdf": 156
+   },
+   "parts": [
+    {
+     "id": "q12",
+     "label": "",
+     "prompt": "A basket holds nine flowers: two are pink, three are yellow and four are red. Four of these flowers are chosen at random. Find the probability that at least two of them are red.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact fraction or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "9/14",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "12"
+     },
+     "solution": "$1 - \\tfrac{\\binom54 + 4\\binom53}{\\binom94} = 1 - \\tfrac{45}{126} = \\tfrac{9}{14}$."
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "stem": "",
+   "source": {
+    "question": "13",
+    "printed": 144,
+    "pdf": 156
+   },
+   "parts": [
+    {
+     "id": "q13",
+     "label": "",
+     "prompt": "Find the number of ways in which 11 different pieces of fruit can be shared between three boys so that each boy receives an odd number of pieces of fruit.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "44286"
+      }
+     },
+     "source": {
+      "item": "13"
+     },
+     "solution": "Sum of $\\tfrac{11!}{a!\\,b!\\,c!}$ over odd $a + b + c = 11$: 44 286."
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "stem": "A bakery wishes to display seven of its 14 types of cake in a row in its shop window. There are six types of sponge cake, five types of cheesecake and three types of fruitcake. Find the number of possible displays that can be made if the bakery places:",
+   "source": {
+    "question": "14",
+    "printed": 144,
+    "pdf": 156
+   },
+   "parts": [
+    {
+     "id": "q14a",
+     "label": "a",
+     "prompt": "a sponge cake at each end of the row and includes no fruitcakes in the display",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "453600"
+      }
+     },
+     "source": {
+      "item": "14a"
+     },
+     "solution": "${}^6P_2 \\times {}^9P_5 = 30 \\times 15120 = 453600$."
+    },
+    {
+     "id": "q14b",
+     "label": "b",
+     "prompt": "a fruitcake at one end of the row with sponge cakes and cheesecakes placed alternately in the remainder of the row.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "86400"
+      }
+     },
+     "source": {
+      "item": "14b"
+     },
+     "solution": "$2 \\times 3 \\times 2 \\times {}^6P_3 \\times {}^5P_3 = 86400$."
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "stem": "",
+   "source": {
+    "question": "15",
+    "printed": 144,
+    "pdf": 156
+   },
+   "parts": [
+    {
+     "id": "q15",
+     "label": "",
+     "prompt": "Five cards, each marked with a different single-digit number from 3 to 7, are randomly placed in a row. Find the probability that the first card in the row is odd and that the three cards in the middle of the row have a sum of 15.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact fraction or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "1/10",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "15"
+     },
+     "solution": "12 of the 120 arrangements: $\\tfrac{1}{10}$."
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "stem": "Two ordinary fair dice are rolled and the two faces on which they come to rest are hidden by holding the dice together, as shown, and lifted off the table. The sum of the numbers on the 10 visible faces of the dice is denoted by $T$.",
+   "source": {
+    "question": "16",
+    "printed": 144,
+    "pdf": 156
+   },
+   "parts": [
+    {
+     "id": "q16a",
+     "label": "a",
+     "prompt": "Find the number of possible values of $T$, and find the most likely value of $T$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "number of values ="
+      },
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "most likely T ="
+      }
+     ],
+     "key": {
+      "v": {
+       "value": "11"
+      },
+      "m": {
+       "value": "35"
+      }
+     },
+     "source": {
+      "item": "16a"
+     },
+     "solution": "$T = 42 - (\\text{sum of the hidden faces})$: 30 to 40, 11 values; most likely $42 - 7 = 35$."
+    },
+    {
+     "id": "q16b",
+     "label": "b",
+     "prompt": "Calculate the probability that $T \\le 38$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact fraction or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "11/12",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "16b"
+     },
+     "solution": "Hidden sum ≥ 4: $1 - \\tfrac{3}{36} = \\tfrac{11}{12}$."
+    }
+   ]
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "stem": "",
+   "source": {
+    "question": "17",
+    "printed": 144,
+    "pdf": 156
+   },
+   "parts": [
+    {
+     "id": "q17",
+     "label": "",
+     "prompt": "Three ordinary fair dice are rolled. Find the number of ways in which the number rolled with the first die can exceed the sum of the numbers rolled with the second and third dice. Hence, find the probability that this event does not occur in two successive rolls of the three dice.",
+     "marks": 6,
+     "inputs": [
+      {
+       "id": "w",
+       "kind": "number",
+       "label": "number of ways ="
+      },
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact fraction or 3 s.f."
+      }
+     ],
+     "key": {
+      "w": {
+       "value": "20"
+      },
+      "p": {
+       "value": "2401/2916",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "17"
+     },
+     "solution": "20 ways; $\\left(\\tfrac{196}{216}\\right)^2 = \\tfrac{2401}{2916}$."
+    }
+   ]
+  },
+  {
+   "id": "q18",
+   "number": 18,
+   "stem": "",
+   "source": {
+    "question": "18",
+    "printed": 145,
+    "pdf": 157
+   },
+   "parts": [
+    {
+     "id": "q18",
+     "label": "",
+     "prompt": "How many even four-digit numbers can be made from the digits 0, 2, 3, 4, 5 and 7, each used at most once, when the first digit cannot be zero?",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "156"
+      }
+     },
+     "source": {
+      "item": "18"
+     },
+     "solution": "Ending in 0: $5 \\times 4 \\times 3 = 60$; ending in 2 or 4: $2 \\times 4 \\times 4 \\times 3 = 96$: 156."
+    }
+   ]
+  },
+  {
+   "id": "q19",
+   "number": 19,
+   "stem": "",
+   "source": {
+    "question": "19",
+    "printed": 145,
+    "pdf": 157
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 61 Q6 June 2016",
+   "parts": [
+    {
+     "id": "q19ai",
+     "label": "a i",
+     "prompt": "Find how many numbers there are between 100 and 999 in which all three digits are different.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "648"
+      }
+     },
+     "source": {
+      "item": "19ai"
+     },
+     "solution": "$9 \\times 9 \\times 8 = 648$."
+    },
+    {
+     "id": "q19aii",
+     "label": "a ii",
+     "prompt": "Find how many of the numbers in part i are odd numbers greater than 700.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "104"
+      }
+     },
+     "source": {
+      "item": "19aii"
+     },
+     "solution": "First digit 7 or 9: $2 \\times 4 \\times 8$; first digit 8: $5 \\times 8$: 104."
+    },
+    {
+     "id": "q19b",
+     "label": "b",
+     "prompt": "A bunch of flowers consists of a mixture of roses, tulips and daffodils. Tom orders a bunch of 7 flowers from a shop to give to a friend. There must be at least 2 of each type of flower. The shop has 6 roses, 5 tulips and 4 daffodils, all different from each other. Find the number of different bunches of flowers that are possible.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "2700"
+      }
+     },
+     "source": {
+      "item": "19b"
+     },
+     "solution": "$\\binom62\\binom52\\binom43 + \\binom62\\binom53\\binom42 + \\binom63\\binom52\\binom42 = 2700$."
+    }
+   ]
+  },
+  {
+   "id": "q20",
+   "number": 20,
+   "stem": "Three identical cans of cola, 2 identical cans of green tea and 2 identical cans of orange juice are arranged in a row. Calculate the number of arrangements if",
+   "source": {
+    "question": "20",
+    "printed": 145,
+    "pdf": 157
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 63 Q4 June 2010",
+   "parts": [
+    {
+     "id": "q20i",
+     "label": "i",
+     "prompt": "the first and last cans in the row are the same type of drink,",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "50"
+      }
+     },
+     "source": {
+      "item": "20i"
+     },
+     "solution": "Cola at both ends: $\\tfrac{5!}{2!\\,2!} = 30$; tea: 10; juice: 10: 50."
+    },
+    {
+     "id": "q20ii",
+     "label": "ii",
+     "prompt": "the 3 cans of cola are all next to each other and the 2 cans of green tea are not next to each other.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "18"
+      }
+     },
+     "source": {
+      "item": "20ii"
+     },
+     "solution": "Cola block: $\\tfrac{5!}{2!\\,2!} = 30$, minus tea together $\\tfrac{4!}{2!} = 12$: 18."
+    }
+   ]
+  }
+ ]
+}
