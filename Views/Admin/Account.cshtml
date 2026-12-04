@@ -209,7 +209,17 @@ else if (Model.Tab == "activity" && Model.Activity is { } feed)
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
         <div class="modal-body">
           <label class="form-label" for="resetPasswordInput">New temporary password</label>
-          <input type="text" class="form-control" id="resetPasswordInput" name="newPassword" minlength="8" required autocomplete="off" />
+          <div class="input-group input-group-merge">
+            <input type="password" class="form-control" id="resetPasswordInput" name="newPassword" minlength="8" required autocomplete="new-password" />
+            <button type="button" class="input-group-text cursor-pointer" id="resetPasswordToggle"
+                    aria-label="Show password" aria-pressed="false"
+                    onclick="(function (b) { var i = document.getElementById('resetPasswordInput'), show = i.type === 'password';
+                      i.type = show ? 'text' : 'password'; b.setAttribute('aria-pressed', String(show));
+                      b.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+                      b.firstElementChild.className = 'bx ' + (show ? 'bx-show' : 'bx-hide'); })(this)">
+              <i class="bx bx-hide"></i>
+            </button>
+          </div>
           <div class="form-text">At least 8 characters. It is shown once after saving; @u.FullName must choose a new one at the next sign-in.</div>
         </div>
         <div class="modal-footer">
