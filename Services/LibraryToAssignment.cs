@@ -6,8 +6,10 @@ namespace SmartSchoolAI.Services;
 /// <summary>
 /// Adds Content Library questions to an assignment's question list — the one place both "Add to assignment" in the
 /// library and "Add from library" in the assignment editor go through, so a question arrives the same way.
-/// An exam-paper part (one with a shared stem or figure) is placed under a shared question that carries the stem and
-/// the figure; further parts of the same source question join that shared question instead of repeating it.
+/// An exam-paper part (one with a shared stem or figure, or a lettered part such as "5(a)") is placed under a shared
+/// question that carries the stem and the figure; further parts of the same source question join that shared question
+/// instead of repeating it. Parts of a paper arrive in the paper's order (1, 2(a), 2(b), … 11(c)), whatever order they
+/// were picked in, so the student's numbering follows the paper; other questions keep their place.
 /// </summary>
 public static class LibraryToAssignment
 {
@@ -16,12 +18,12 @@ public static class LibraryToAssignment
     {
         var existing = list.Select(e => e.TryGetProperty("id", out var p) ? p.ToString() : null).Where(x => x is not null).ToHashSet();
         var added = 0;
-        foreach (var q in questions)
+        foreach (var q in InPaperOrder(questions))
         {
             if (!existing.Add(q.Id.ToString())) continue;
 
             string? groupId = null;
-            if (!string.IsNullOrWhiteSpace(q.Stem) || q.ImagePath is not null)
+            if (!string.IsNullOrWhiteSpace(q.Stem) || q.ImagePath is not null || IsLetteredPart(q))
             {
                 var groupKey = q.SourceGroupKey ?? "library:" + q.Id;
                 groupId = FindGroup(list, groupKey);
@@ -62,6 +64,22 @@ public static class LibraryToAssignment
         }
         return added;
     }
+
+    /// <summary>The questions with the paper parts among them put in paper order; the others stay where they were.</summary>
+    public static List<Question> InPaperOrder(IEnumerable<Question> questions)
+    {
+        var all = questions.ToList();
+        var parts = new Queue<Question>(all.Where(q => q.SourceKey is not null).OrderBy(q => NaturalKey(q.SourceKey!), StringComparer.Ordinal));
+        return all.Select(q => q.SourceKey is not null ? parts.Dequeue() : q).ToList();
+    }
+
+    /// <summary>Numbers padded, so "…#2:2(a)" sorts before "…#10:10(a)".</summary>
+    private static string NaturalKey(string key) =>
+        System.Text.RegularExpressions.Regex.Replace(key, @"\d+", m => m.Value.PadLeft(8, '0'));
+
+    /// <summary>A part of a source question ("5(a)", "10(b)(ii)"): it goes under its question even with no shared text.</summary>
+    private static bool IsLetteredPart(Question q) =>
+        q.SourceGroupKey is not null && q.SourceKey is { } key && System.Text.RegularExpressions.Regex.IsMatch(key, @":\d+\(\w+\)");
 
     private static string? FindGroup(List<JsonElement> list, string key) =>
         list.Where(e => e.TryGetProperty("sourceGroup", out var s) && s.ValueKind == JsonValueKind.String && s.GetString() == key)

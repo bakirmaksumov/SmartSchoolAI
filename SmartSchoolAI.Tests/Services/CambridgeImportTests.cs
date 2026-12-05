@@ -459,6 +459,35 @@ public class CambridgeImportTests : IDisposable
         Assert.True(b.RequireWork);
     }
 
+    [Fact]
+    public async Task A_whole_paper_picked_newest_first_arrives_in_paper_order_with_lettered_parts_grouped()
+    {
+        // The library picker lists the newest questions first, so a whole paper is picked in reverse. The assignment
+        // must still read 1, 2(a), 5(a), 5(b): before, the student saw the paper backwards, and 5(a) and 5(b) — a
+        // question with no shared text — became two unrelated questions.
+        const string paper = "9709/12/February-March/2026/abc";
+        Question Part(string number, string? stem = null) => new()
+        {
+            Title = $"Part {number}", Stem = stem, AnswerKey = "k", CreatedByEmail = "t@example.test",
+            SourceKey = $"{paper}#{number.Split('(')[0]}:{number}", SourceGroupKey = $"{paper}#{number.Split('(')[0]}",
+        };
+        var q1 = Part("1"); var q2a = Part("2(a)", "The diagram shows a triangle."); var q5a = Part("5(a)"); var q5b = Part("5(b)");
+        var q10a = Part("10(a)", "An arithmetic progression.");
+        var own = new Question { Title = "The teacher's own question", AnswerKey = "4", CreatedByEmail = "t@example.test" };
+
+        var list = new List<JsonElement>();
+        Assert.Equal(6, await LibraryToAssignment.AddAsync(_env, Guid.NewGuid(), list, new[] { q10a, q5b, q5a, q2a, q1, own }));
+
+        var dtos = JsonSerializer.Deserialize<List<SmartSchoolAI.Models.Dtos.QuestionDto>>(JsonSerializer.Serialize(list))!;
+        Assert.Equal(new[] { "Part 1", "The diagram shows a triangle.", "Part 2(a)", "", "Part 5(a)", "Part 5(b)",
+                             "An arithmetic progression.", "Part 10(a)", "The teacher's own question" }, dtos.Select(d => d.Title));
+        Assert.Null(dtos[0].GroupId);                                     // a single-part question stands alone
+        Assert.Equal(dtos[3].Id, dtos[4].GroupId);                        // 5(a) and 5(b) under one question
+        Assert.Equal(dtos[3].Id, dtos[5].GroupId);
+        Assert.Equal(new[] { "1", "2", "2a", "3", "3a", "3b", "4", "4a", "5" },
+                     QuestionLayout.Compute(dtos).Labels);
+    }
+
     // ── Answer keys with more than one required result ───────────────────────────────────────────────────────────
     // Shaped like question 1(a) of the 2027 specimen Paper 1 mark scheme, where the real reading kept only the second
     // of two required results as the key: two independent B1 rows, only one of them marked final.
