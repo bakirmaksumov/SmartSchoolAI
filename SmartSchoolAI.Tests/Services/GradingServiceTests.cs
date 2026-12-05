@@ -516,6 +516,41 @@ public class GradingServiceTests : IDisposable
         Assert.True(result.StudentAnswers.First().IsCorrect == true);
     }
 
+    [Fact]
+    public async Task GradeUngradedAnswersAsync_WrittenWorkingWithoutAFinalAnswer_GoesToTheTeacher()
+    {
+        // A proof ("Show that …", "Prove the identity …") is answered by its working alone. Before, it was skipped as
+        // "no answer given": no marks and nothing in the review queue, so the hand-in read "AI marked" with 0 for it.
+        var questions = new List<QuestionDto> { new() { Id = "q1", Title = "Prove the identity …", AnswerKey = "2/cos²θ" } };
+        var result = new StudentResult
+        {
+            StudentAnswers =
+            {
+                // As the hand-in stores it: no final answer, so 0 and not correct.
+                new StudentAnswer { QuestionIndex = 0, AnswerValue = "", IsCorrect = false, PointsAwarded = 0m,
+                                    WorkText = "1/(1 − sin θ) + 1/(1 + sin θ) = 2/cos²θ" }
+            }
+        };
+
+        await _sut.GradeUngradedAnswersAsync(result, questions);     // no AI call: the teacher marks a proof
+
+        var answer = result.StudentAnswers.First();
+        Assert.True(answer.NeedsReview);
+        Assert.Contains("written working", answer.ReviewNote);
+        Assert.Null(answer.PointsAwarded);
+    }
+
+    [Fact]
+    public async Task GradeUngradedAnswersAsync_NothingWritten_StaysUnanswered()
+    {
+        var questions = new List<QuestionDto> { new() { Id = "q1", Title = "Find N.", AnswerKey = "64" } };
+        var result = new StudentResult { StudentAnswers = { new StudentAnswer { QuestionIndex = 0, AnswerValue = "" } } };
+
+        await _sut.GradeUngradedAnswersAsync(result, questions);
+
+        Assert.False(result.StudentAnswers.First().NeedsReview);    // an empty part is simply not answered
+    }
+
     // ── Helpers ──────────────────────────────────────────────────────────────────
 
     private static QuestionDto ChoiceQuestion(string answerKey, string[] options) => new()

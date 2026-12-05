@@ -109,6 +109,15 @@ public class SubmissionService
 
             var work = form.TryGetValue($"work_{i}", out var w) ? w?.Trim() : null;
             if (!string.IsNullOrWhiteSpace(work)) existing.WorkText = work;
+            // Written working with no final answer (a proof): the teacher marks it — also when nothing else in the
+            // attempt waits for the AI, so it is never a silent 0.
+            if (!existing.TeacherOverridden && string.IsNullOrWhiteSpace(answerValue) && !string.IsNullOrWhiteSpace(existing.WorkText))
+            {
+                existing.NeedsReview   = true;
+                existing.ReviewNote    = "Answered with written working only. Please mark it yourself.";
+                existing.IsCorrect     = null;
+                existing.PointsAwarded = null;
+            }
             existing.UpdatedAt = now;
         }
 

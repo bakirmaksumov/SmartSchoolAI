@@ -85,6 +85,25 @@ public class SubmissionAndProgressTests : IDisposable
     }
 
     [Fact]
+    public async Task Submit_AProofAnsweredByWorkingOnly_WaitsForTheTeacher_EvenWithNothingForTheAi()
+    {
+        // A "show that" answered in the working box alone. Before, it was stored as 0 / not correct and — with no other
+        // answer needing the AI — the hand-in read as marked with 0 for it, never reaching the review queue.
+        var (_, _, a, s) = await SetupAsync();
+        await using (var db = _db.NewContext())
+        {
+            var outcome = await Submissions(db).SubmitAsync(s[0].Id, a.Id, Guid.NewGuid(),
+                new Dictionary<string, string> { ["q_0"] = "", ["work_0"] = "2 + 2: two and two more make four" });
+            Assert.False(outcome.GradingPending);                           // nothing for the AI
+        }
+        var saved = Assert.Single(await AttemptsAsync(s[0].Id, a.Id));
+        var answer = Assert.Single(saved.StudentAnswers);
+        Assert.True(answer.NeedsReview);
+        Assert.Null(answer.PointsAwarded);                                  // not marked yet, not 0
+        Assert.True(ReviewRules.Needs(saved));
+    }
+
+    [Fact]
     public async Task Submit_WithTheKeysAnswer_NeedsNoAi()
     {
         var (_, _, a, s) = await SetupAsync();

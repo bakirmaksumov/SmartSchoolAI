@@ -428,7 +428,20 @@ public class GradingService
             if (answer is null || answer.TeacherOverridden)        continue;
             if (!string.IsNullOrEmpty(answer.ImagePath))           continue; // photo — already AI-graded
             if (!string.IsNullOrEmpty(answer.SketchPath))          continue; // drawing — graded from the picture
-            if (string.IsNullOrWhiteSpace(answer.AnswerValue))     continue; // no answer given
+            if (string.IsNullOrWhiteSpace(answer.AnswerValue))
+            {
+                // Written working with no final answer — a proof, "Show that …": the answer check has nothing to mark,
+                // so the teacher marks it. Never a silent 0 under "AI marked".
+                // (The hand-in stored it as 0 and not correct; it is "not marked yet" until the teacher marks it.)
+                if (!string.IsNullOrWhiteSpace(answer.WorkText) && answer.IsCorrect != true)
+                {
+                    answer.NeedsReview   = true;
+                    answer.ReviewNote    = "Answered with written working only. Please mark it yourself.";
+                    answer.IsCorrect     = null;
+                    answer.PointsAwarded = null;
+                }
+                continue;                                                    // nothing written: not answered
+            }
             if (answer.IsCorrect == true)                          continue; // already matched the key
 
             // Choice questions compare by letters — no AI needed.
