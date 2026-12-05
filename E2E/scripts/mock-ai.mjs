@@ -33,6 +33,7 @@ const defaults = () => ({
   evalReply: null,    // { steps: [{ number, text?, status, explanation }], overall, expectedAnswer, summary }
   verifyReply: null,  // { overall, agrees, confidence, notes, steps?: [{ number, status, explanation }] }
   answerReply: null,  // { correct, feedback } — or an array, one entry per call (the last repeats)
+  answerRules: null,  // [{ match, correct, marks, feedback }]: marks each item of a batch by the student's answer
   answerDelayMs: 0, // hold a typed-answer check back, to see a hand-in that is saved while its marking runs
   answerStatus: null, // an HTTP error status for typed-answer grading (e.g. 500): the AI "fails"
   evalStatus: null,   // the same for marking steps / a photographed solution (e.g. 503)
@@ -141,6 +142,19 @@ async function chatCompletions(req, res) {
   if (seen.kind === "answer") {
     await sleep(script.answerDelayMs);
     if (script.answerStatus) return json(res, script.answerStatus, { error: { message: "mock AI failure" } });
+    // answerRules: mark every item of the batch by what the student wrote — the first rule whose `match` (a regular
+    // expression, case-insensitive) finds the student's answer gives { correct, marks, feedback }; no rule: 0 marks.
+    if (Array.isArray(script.answerRules)) {
+      // The app writes its prompt with the server's line endings (CRLF on Windows).
+      const items = [...seen.user.replace(/\r\n/g, "\n").matchAll(/^Item (\d+):\n([\s\S]*?)(?=^Item \d+:|$(?![\s\S]))/gm)].map(m => {
+        // As typed in the math field (LaTeX), without \left \right, thin spaces and spaces: "(0,9)", "4(x-1)^{2}+2".
+        const answer = (/^Student's answer: ([\s\S]*?)\s*$/m.exec(m[2])?.[1] ?? "").replace(/\\left|\\right|\\[,;:! ]|\s/g, "");
+        const rule = script.answerRules.find(r => new RegExp(r.match, "i").test(answer));
+        return { index: Number(m[1]), correct: rule?.correct ?? false, marks: rule?.marks ?? 0,
+                 feedback: rule?.feedback ?? "This is not the expected answer." };
+      });
+      return json(res, 200, completion(JSON.stringify(items)));
+    }
     // "Item 2:" -> the question index the app is asking about.
     const index = Number(/Item (\d+):/.exec(seen.user)?.[1] ?? 0);
     const replies = Array.isArray(script.answerReply) ? script.answerReply : [script.answerReply ?? { correct: true, feedback: "That is right." }];

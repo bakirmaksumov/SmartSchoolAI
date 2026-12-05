@@ -159,6 +159,9 @@ builder.Services.AddRateLimiter(options =>
 
 // ── Pipeline ──────────────────────────────────────────────────────────────────
 
+// Google's reCAPTCHA test keys pass every visitor: allowed for the browser tests, refused in Production.
+SmartSchoolAI.Services.ReCaptchaGuard.EnsureProductionKeys(builder.Configuration, builder.Environment);
+
 var app = builder.Build();
 
 // The site runs behind a reverse proxy that terminates TLS and forwards plain

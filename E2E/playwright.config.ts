@@ -19,6 +19,15 @@ const mockAiPort = Number(process.env.E2E_MOCK_AI_PORT ?? 5199);
 const mockAiHost = process.env.E2E_MOCK_AI_HOST ?? "127.0.0.1";
 const mockAiUrl = `http://127.0.0.1:${mockAiPort}`;
 const displayBaseURL = externalBaseUrl ?? "http://127.0.0.1:5198";
+// The student journeys (*.journey.spec.ts) sign in through the ordinary login form WITH its reCAPTCHA widget, so they
+// get an instance of their own configured with Google's published test keys (always "not a robot"; Production refuses
+// them, see ReCaptchaGuard) and the mock AI. E2E_JOURNEY_BASE_URL points them at a container configured the same way
+// (compose.e2e-journey.yml).
+const journeyBaseURL = process.env.E2E_JOURNEY_BASE_URL ?? "http://127.0.0.1:5196";
+const recaptchaTestKeys = {
+  ReCaptcha__SiteKey: "6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI",
+  ReCaptcha__SecretKey: "6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe"
+};
 
 const repositoryDirectory = resolve(process.cwd(), "..");
 const applicationAssembly = buildDirectory
@@ -84,13 +93,15 @@ export default defineConfig({
   },
   projects: [
     // Everything except the display tests runs against the normal instance (real AI when a key is present).
-    { name: "default", testIgnore: /(display\.spec\.ts|system-[\w-]+\.spec\.ts)$/ },
+    { name: "default", testIgnore: /(display\.spec\.ts|system-[\w-]+\.spec\.ts|\.journey\.spec\.ts)$/ },
     // The whole-system checks (access matrix, page crawl, cross-role journey) use the seeded accounts and never call
     // the AI. They run on the normal instance, or on the container when E2E_BASE_URL is set.
     { name: "system", testMatch: /system-[\w-]+\.spec\.ts$/, use: { baseURL: externalBaseUrl ?? baseURL } },
     // The tutor/OCR display tests run against an instance whose AI provider is the deterministic mock,
     // whatever E2E_AI is, so they never depend on a live provider.
-    { name: "display", testMatch: /display\.spec\.ts$/, use: { baseURL: displayBaseURL } }
+    { name: "display", testMatch: /display\.spec\.ts$/, use: { baseURL: displayBaseURL } },
+    // Whole student journeys through the real login form (reCAPTCHA test keys) with the mock AI.
+    { name: "journey", testMatch: /\.journey\.spec\.ts$/, use: { baseURL: journeyBaseURL } }
   ],
   webServer: externalBaseUrl
     ? [mockAi]
@@ -99,6 +110,11 @@ export default defineConfig({
         appServer(displayBaseURL, {
           OpenRouter__ApiKey: "e2e-mock-key",
           OpenRouter__BaseUrl: mockAiUrl
+        }),
+        appServer(journeyBaseURL, {
+          OpenRouter__ApiKey: "e2e-mock-key",
+          OpenRouter__BaseUrl: mockAiUrl,
+          ...recaptchaTestKeys
         }),
         mockAi
       ]
