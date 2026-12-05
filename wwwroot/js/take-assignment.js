@@ -939,16 +939,7 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
 
-      // Count unanswered from the hidden inputs — those are exactly what gets
-      // submitted (the browser may have restored them after a reload).
-      var unanswered = 0;
-      for (var i = 0; i < totalQuestions; i++) {
-        var h = document.getElementById('hidden_q_' + i);
-        if (h && h.dataset.header === 'true') continue;   // a shared stem has nothing to answer
-        var sketch = document.getElementById('sketchpng_' + i);
-        if (sketch && sketch.value) continue;             // answered by drawing
-        if (!h || (h.value || '').trim() === '') unanswered++;
-      }
+      // The confirmation lists what is still empty or missing its working (describeSubmission).
       var warnEl = document.getElementById('submitWarnText');
       if (warnEl) warnEl.textContent = '';
       describeSubmission();
@@ -990,13 +981,16 @@
       var sketch = document.getElementById('sketchpng_' + i);
       var photo = window.PhotoStatus && PhotoStatus.hasSaved(i);
       var has = (h && (h.value || '').trim() !== '') || (sketch && sketch.value) || photo;
-      if (has) answered++;
-      var block = document.querySelector('.question-panel[data-qindex="' + i + '"] .work-toggle[data-required="true"]');
       var work = document.getElementById('hidden_work_' + i);
-      if (block && !photo && !(work && (work.value || '').trim())) {
-        var label = document.querySelector('.photo-status[data-qindex="' + i + '"]');
-        missing.push('Question ' + (label ? label.dataset.label : i + 1) + ' needs your working (typed or a photo).');
-      }
+      var hasWork = !!(work && (work.value || '').trim());
+      var panelEl = document.querySelector('.question-panel[data-qindex="' + i + '"]');
+      var name = 'Question ' + (panelEl && panelEl.dataset.label ? panelEl.dataset.label : i + 1);
+      // Answered as the navigation buttons count it: an answer, a drawing, a photo or written working (a proof).
+      if (has || hasWork) answered++;
+      // A part left empty is named, so the student can go back to it ("20 of 21 answered" alone does not say which).
+      else missing.push(name + ' has no answer yet.');
+      var block = document.querySelector('.question-panel[data-qindex="' + i + '"] .work-toggle[data-required="true"]');
+      if (block && !photo && !hasWork) missing.push(name + ' needs your working (typed or a photo).');
     }
     var photos = window.PhotoStatus ? PhotoStatus.savedCount() : 0;
     summary.textContent = answered + ' of ' + total + ' question' + (total === 1 ? '' : 's') + ' answered' +
