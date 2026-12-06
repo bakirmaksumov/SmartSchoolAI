@@ -241,6 +241,9 @@ namespace SmartSchoolAI.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("AllowAiTutor")
+                        .HasColumnType("INTEGER");
+
                     b.Property<bool>("AllowInstantFeedback")
                         .HasColumnType("INTEGER");
 

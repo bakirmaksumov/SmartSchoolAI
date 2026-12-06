@@ -175,9 +175,16 @@
     <span class="badge bg-label-info">Classroom Practice</span>
   }
   <div class="ms-auto">
-    <button type="button" class="btn btn-sm btn-outline-primary" onclick="openTutorial()">
-      <i class="bx bx-help-circle me-1"></i>Tutorial
-    </button>
+    @if (assignment?.AllowAiTutor != false)
+    {
+      <button type="button" class="btn btn-sm btn-outline-primary" onclick="openTutorial()">
+        <i class="bx bx-help-circle me-1"></i>Tutorial
+      </button>
+    }
+    else
+    {
+      <span class="badge bg-label-secondary" id="aiTutorOff"><i class="bx bx-block me-1"></i>AI Tutor is off for this work</span>
+    }
   </div>
 </div>
 
@@ -803,7 +810,7 @@
 
                 <!-- Shown after two wrong checks in a row on this question — a nudge
                      toward the AI tutor, not a forced interruption. -->
-                <div class="check-tutor-nudge alert alert-info d-none mt-2 mb-0 py-2 px-3 d-flex align-items-center justify-content-between gap-2" role="status">
+                <div class="check-tutor-nudge alert alert-info d-none mt-2 mb-0 py-2 px-3 d-flex align-items-center justify-content-between gap-2" role="status" @(assignment?.AllowAiTutor == false ? "data-tutor-off" : null)>
                   <span><i class="bx bx-bulb me-1"></i>Stuck? The AI Tutor can walk you through it.</span>
                   <button type="button" class="btn btn-sm btn-info flex-shrink-0" onclick="openTutorial()">
                     Ask the Tutor

@@ -160,7 +160,7 @@ public class AssignmentsController : Controller
         Guid classId, AssignmentType type, DateTime? deadline,
         bool allowLateSubmission, bool allowSolutionReveal, bool allowInstantFeedback,
         GradingType gradingType, int passThreshold, int maxAttempts, bool antiCopyPaste,
-        DateTime? availableFrom = null)
+        DateTime? availableFrom = null, bool allowAiTutor = false, string? aiTutorField = null)
     {
         var assignment = await FindOwnedAssignmentAsync(id);
         if (assignment is null) return NotFound();
@@ -201,6 +201,8 @@ public class AssignmentsController : Controller
         assignment.AvailableFrom        = SchoolTime.ToUtc(availableFrom);
         assignment.AllowLateSubmission  = allowLateSubmission;
         assignment.AllowSolutionReveal  = allowSolutionReveal;
+        // Only a form that shows the AI Tutor switch changes it (an unchecked box sends nothing).
+        if (aiTutorField == "1") assignment.AllowAiTutor = allowAiTutor;
         assignment.AllowInstantFeedback = allowInstantFeedback;
         assignment.AntiCopyPaste        = antiCopyPaste;
         assignment.GradingType          = gradingType;

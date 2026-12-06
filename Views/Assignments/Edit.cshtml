@@ -554,6 +554,22 @@
 
                         <div class="row">
                             <div class="col-12 mb-3">
+                                <input type="hidden" name="aiTutorField" value="1" />
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" name="allowAiTutor" value="true"
+                                           id="settingsAiTutorCheck" @(a.AllowAiTutor ? "checked" : "") />
+                                    <label class="form-check-label" for="settingsAiTutorCheck">
+                                        Students can use the AI Tutor
+                                        <span class="text-muted small d-block">
+                                            Hint, Explain and Solution while working and on the result page. Switch off for a test.
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-12 mb-3">
                                 <div class="form-check">
                                     <input class="form-check-input" type="checkbox" name="allowSolutionReveal"
                                            value="true"

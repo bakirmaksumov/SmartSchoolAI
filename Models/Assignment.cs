@@ -102,6 +102,11 @@ public class Assignment : BaseEntity
 
     /// <summary>When false, the AI tutor guides but never reveals the final answer.</summary>
     public bool             AllowSolutionReveal { get; set; } = false;
+    /// <summary>
+    /// When false the AI Tutor (Hint, Explain, Solution — while working and on the result page) is not offered for
+    /// this assignment, e.g. for a test; the server refuses tutor requests for it as well. On by default.
+    /// </summary>
+    public bool             AllowAiTutor { get; set; } = true;
 
     /// <summary>
     /// Lets students check a single answer while solving and see whether it is

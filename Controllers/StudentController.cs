@@ -839,6 +839,11 @@ public class StudentController : Controller
             .FirstOrDefaultAsync(r => r.Id == resultId && r.StudentId == studentId);
 
         if (result is null) return NotFound();
+        if (!result.Assignment.AllowAiTutor)
+        {
+            TempData["Error"] = "The AI Tutor is switched off for this assignment.";
+            return RedirectToAction(nameof(AssignmentResult), new { assignmentId = result.AssignmentId, resultId });
+        }
 
         var session = result.ChatSessions
             .FirstOrDefault(c => c.Mode == mode);
@@ -876,6 +881,8 @@ public class StudentController : Controller
             .FirstOrDefaultAsync(c => c.Id == sessionId && c.StudentResult.StudentId == studentId);
 
         if (session is null) return NotFound();
+        if (!session.StudentResult.Assignment.AllowAiTutor)
+            return StatusCode(StatusCodes.Status403Forbidden, new { error = "The AI Tutor is switched off for this assignment." });
 
         var messages = JsonSerializer.Deserialize<List<ChatMessageDto>>(session.Messages)
                        ?? new List<ChatMessageDto>();
@@ -1231,6 +1238,14 @@ public class StudentController : Controller
 
             if (isAuthorized)
                 assignment = await _db.Assignments.FindAsync(aId);
+        }
+
+        // The teacher switched the AI Tutor off for this assignment: no tutor, even when asked for directly.
+        if (assignment is { AllowAiTutor: false })
+        {
+            Response.StatusCode = StatusCodes.Status403Forbidden;
+            await WriteSseAsync("The AI Tutor is switched off for this assignment.");
+            return;
         }
 
         var priorAssistantTurns = request.History?.Count(h => h.Role == "assistant") ?? 0;

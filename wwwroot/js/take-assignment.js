@@ -322,7 +322,7 @@
   // interrupts them.
   function toggleTutorNudge(btn, show) {
     var nudge = btn.closest('.question-panel').querySelector('.check-tutor-nudge');
-    if (nudge) nudge.classList.toggle('d-none', !show);
+    if (nudge) nudge.classList.toggle('d-none', !show || nudge.hasAttribute('data-tutor-off'));   // tutor off: never
   }
 
   // Colour the nav pill by the latest verdict for that question.

@@ -180,14 +180,17 @@
               <i class="bx bx-edit me-1"></i> Continue Quiz
             </a>
           }
-          <a asp-action="Chat" asp-route-resultId="@Model.Id" asp-route-mode="hint"
-             class="btn btn-sm btn-outline-primary">
-            <i class="bx bx-bulb me-1"></i> Get AI Hint
-          </a>
-          <a asp-action="Chat" asp-route-resultId="@Model.Id" asp-route-mode="explain"
-             class="btn btn-sm btn-outline-info">
-            <i class="bx bx-book-reader me-1"></i> Explain Steps
-          </a>
+          @if (Model.Assignment.AllowAiTutor)
+          {
+            <a asp-action="Chat" asp-route-resultId="@Model.Id" asp-route-mode="hint"
+               class="btn btn-sm btn-outline-primary">
+              <i class="bx bx-bulb me-1"></i> Get AI Hint
+            </a>
+            <a asp-action="Chat" asp-route-resultId="@Model.Id" asp-route-mode="explain"
+               class="btn btn-sm btn-outline-info">
+              <i class="bx bx-book-reader me-1"></i> Explain Steps
+            </a>
+          }
           @if (Model.Assignment.MaxAttempts > Model.AttemptNumber)
           {
             <a asp-action="TakeAssignment" asp-route-assignmentId="@Model.AssignmentId"

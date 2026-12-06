@@ -512,6 +512,9 @@ test("teacher: a drawing question, practice with two attempts, assigned to the c
   sketchAssignment = await createDraftAssignment(teacher, sketchTitle, className);
   await teacher.goto(`/Assignments/Edit/${sketchAssignment}?tab=settings`);
   await teacher.locator('#settingsForm input[name="maxAttempts"]').fill("2");
+  // A practice without the AI Tutor (the setting a teacher uses for a test).
+  await expect(teacher.locator("#settingsAiTutorCheck")).toBeChecked();             // on by default
+  await teacher.locator("#settingsAiTutorCheck").uncheck();
   await teacher.locator('#settingsForm button[type="submit"]').click();
   await expect(teacher).toHaveURL(/\/Assignments\/?(\?.*)?$/);
   await teacher.goto(`/Assignments/Edit/${sketchAssignment}`);
@@ -553,6 +556,17 @@ test("student on a phone: signs in, opens the work, draws the graph and hands it
   await expect(phone).toHaveURL(/TakeAssignment/i);
   const pad = phone.locator(".question-panel:visible .sketch-widget");
   await expect(pad).toHaveCount(1);
+  // The AI Tutor is off for this work: no button, and a direct request is refused without reaching the AI.
+  await expect(phone.locator("#aiTutorOff")).toBeVisible();
+  await expect(phone.locator('button[onclick="openTutorial()"]:visible')).toHaveCount(0);
+  const asked = (await mockRequests("tutor")).length;
+  const token = await phone.locator('input[name="__RequestVerificationToken"]').first().inputValue();
+  const direct = await phone.request.post("/Student/ChatStream", {
+    headers: { "X-CSRF-TOKEN": token, "Content-Type": "application/json" },
+    data: { mode: "solution", message: "Give me the answer", assignmentId: sketchAssignment, history: [] }
+  });
+  expect(direct.status(), "tutor refused").toBe(403);
+  expect((await mockRequests("tutor")).length, "no AI call").toBe(asked);
   expect(await phone.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
   await draw(phone, [0.1, 0.2], [0.9, 0.2]);
   await expect(phone.locator('input[id^="sketchpng_"]')).toHaveValue(/^data:image\/png;base64,/);
