@@ -105,6 +105,14 @@ public class SubmissionService
                 existing.AnswerValue   = answerValue;
                 existing.IsCorrect     = isCorrect;
                 existing.PointsAwarded = isCorrect == true ? q.MaxPoints : 0m;
+                // A written answer the key did not settle waits for the AI: "not marked yet", not a 0. Shown as 0 it
+                // looked marked, and a teacher saving the grades while the AI was still marking turned it into a
+                // teacher's 0 that the AI's mark could no longer replace.
+                if (isCorrect != true && !string.IsNullOrWhiteSpace(answerValue) && !GradingService.IsChoiceQuestion(q))
+                {
+                    existing.IsCorrect     = null;
+                    existing.PointsAwarded = null;
+                }
             }
 
             var work = form.TryGetValue($"work_{i}", out var w) ? w?.Trim() : null;

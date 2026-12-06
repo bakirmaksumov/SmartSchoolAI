@@ -134,6 +134,13 @@ else
 }
 
 <!-- Per-question breakdown + teacher grading -->
+@if (result.GradingPending)
+{
+  <div class="alert alert-info py-2 small" role="status" id="aiStillMarking">
+    <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>The AI is still marking this work.
+    Answers shown as "not marked" get their marks when it finishes; saving now does not change them.
+  </div>
+}
 <form method="post" asp-action="GradeSubmission" id="gradeForm">
   @Html.AntiForgeryToken()
   <input type="hidden" name="resultId" value="@result.Id" />

@@ -85,6 +85,19 @@ public class SubmissionAndProgressTests : IDisposable
     }
 
     [Fact]
+    public async Task Submit_AnAnswerWaitingForTheAi_IsNotMarkedYet_NotZero()
+    {
+        // Shown as 0 while the AI was marking, the answer looked marked: a teacher who saved the grades in that window
+        // fixed it as a teacher's 0 that the AI's mark could no longer replace (a real-AI run lost 46 marks this way).
+        var (_, _, a, s) = await SetupAsync();
+        var outcome = await SubmitAsync(s[0].Id, a.Id, Guid.NewGuid(), "2 + 2 = four");   // not the key: for the AI
+        Assert.True(outcome.GradingPending);
+        var answer = Assert.Single(Assert.Single(await AttemptsAsync(s[0].Id, a.Id)).StudentAnswers);
+        Assert.Null(answer.PointsAwarded);
+        Assert.Null(answer.IsCorrect);
+    }
+
+    [Fact]
     public async Task Submit_AProofAnsweredByWorkingOnly_WaitsForTheTeacher_EvenWithNothingForTheAi()
     {
         // A "show that" answered in the working box alone. Before, it was stored as 0 / not correct and — with no other
