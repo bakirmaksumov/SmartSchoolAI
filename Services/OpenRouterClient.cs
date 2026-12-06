@@ -172,7 +172,24 @@ public class OpenRouterClient
         raw = raw.Trim();
         if (raw.StartsWith("```")) raw = raw[(raw.IndexOf('\n') + 1)..];
         if (raw.EndsWith("```"))   raw = raw[..raw.LastIndexOf("```")];
-        return JsonSanitizer.FixInvalidBackslashes(raw.Trim());
+        raw = raw.Trim();
+        // A sentence before or after the JSON ("Here is the reading: …", a fence after an introduction): keep the
+        // outermost object or array. A real-AI Cambridge import once failed with "The AI reply could not be used".
+        if (raw.Length > 0 && raw[0] != '{' && raw[0] != '[')
+        {
+            var start = raw.IndexOfAny(new[] { '{', '[' });
+            if (start >= 0)
+            {
+                var end = raw.LastIndexOf(raw[start] == '{' ? '}' : ']');
+                if (end > start) raw = raw[start..(end + 1)];
+            }
+        }
+        else if (raw.Length > 0)
+        {
+            var end = raw.LastIndexOf(raw[0] == '{' ? '}' : ']');
+            if (end > 0 && end < raw.Length - 1) raw = raw[..(end + 1)];
+        }
+        return JsonSanitizer.FixInvalidBackslashes(raw);
     }
 }
 
