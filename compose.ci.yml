@@ -11,5 +11,8 @@ services:
       RateLimit__AiPermitLimit: "1000"
       # The browser tests start from an empty syllabus library (see SyllabusSeed).
       Syllabus__SeedOnStart: "false"
+      # The browser reaches the container over plain HTTP (no TLS proxy in CI): without this the app builds https://
+      # links (the sign-in redirect of a page asked for before signing in) and the browser fails with an SSL error.
+      Proxy__ForceHttpsScheme: "false"
     extra_hosts:
       - "host.docker.internal:host-gateway"

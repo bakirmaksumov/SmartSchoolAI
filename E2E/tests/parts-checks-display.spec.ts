@@ -70,7 +70,11 @@ const gameModal = () => student.locator("#waitingGameModal");
 const openAssignment = () => student.goto(`/Student/TakeAssignment?assignmentId=${assignmentId}`);
 
 async function setAnswer(i: number, value: string): Promise<void> {
-  await panel(i).locator(".answer-textarea").first().fill(value);
+  // Replaces what is there: the attempt's saved draft comes back on opening (an earlier test typed "5" into (a)),
+  // and fill() on the math field adds to its content rather than replacing it.
+  const field = panel(i).locator(".answer-textarea").first();
+  await field.evaluate(el => { (el as unknown as { value: string }).value = ""; });
+  await field.fill(value);
 }
 
 async function check(i: number): Promise<void> {
@@ -419,6 +423,11 @@ test("results and the teacher's review show each part with its own label, answer
   await setAnswer(B, "-4x+7");
   await submitAssignment(student);
   await expect(student).toHaveURL(/\/Student\/AssignmentResult/i);
+  // Right after Submit the student sees "Work submitted"; the result itself opens once it is available.
+  await expect(student.locator("h4")).toContainText("Work submitted");
+  const url = new URL(student.url());
+  url.searchParams.delete("submitted");
+  await student.goto(url.toString());
 
   const body = student.locator("body");
   await expect(body).toContainText("Question 1a");
