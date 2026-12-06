@@ -111,11 +111,10 @@ export default defineConfig({
           OpenRouter__ApiKey: "e2e-mock-key",
           OpenRouter__BaseUrl: mockAiUrl
         }),
-        appServer(journeyBaseURL, {
-          OpenRouter__ApiKey: "e2e-mock-key",
-          OpenRouter__BaseUrl: mockAiUrl,
-          ...recaptchaTestKeys
-        }),
+        // E2E_JOURNEY_REAL_AI=1: the journey instance talks to the real AI with E2E_OPENROUTER_API_KEY (paid).
+        appServer(journeyBaseURL, process.env.E2E_JOURNEY_REAL_AI
+          ? { OpenRouter__ApiKey: process.env.E2E_OPENROUTER_API_KEY ?? "", ...recaptchaTestKeys }
+          : { OpenRouter__ApiKey: "e2e-mock-key", OpenRouter__BaseUrl: mockAiUrl, ...recaptchaTestKeys }),
         mockAi
       ]
 });

@@ -1,5 +1,5 @@
 import { expect, test, type Browser, type BrowserContext, type Locator, type Page } from "@playwright/test";
-import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { accounts, assignTo, createClass, createDraftAssignment, joinClass, unique } from "./helpers";
 import { answerRules, expectedTotal, mainStudent, paper, paperReply, parts, schemeReply, secrets, sketchPaper, sketchPaperReply, sketchSchemeReply } from "./data/past-paper-9709-12-fm26";
@@ -13,6 +13,15 @@ import { answerRules, expectedTotal, mainStudent, paper, paperReply, parts, sche
 // reading and the marking of typed answers are scripted; which marks each answer gets is in the test data.
 // Real Cambridge PDFs: set E2E_PAST_PAPER_DIR to a folder with qp.pdf and ms.pdf; otherwise generated stand-ins.
 test.describe.configure({ mode: "serial" });
+
+// E2E_JOURNEY_REAL_AI=1: the same journey with the REAL AI (OpenRouter, paid; the journey instance gets
+// E2E_OPENROUTER_API_KEY). Nothing is scripted: what the AI read and how it marked is recorded in
+// E2E_SHOT_DIR/real-ai-summary.json, and the checks that depend on the AI's wording or marks are soft (reported, not
+// stopping the run). The synthetic drawing question needs a scripted reading, so that part is skipped.
+const real = Boolean(process.env.E2E_JOURNEY_REAL_AI);
+const strict = real ? expect.soft : expect;
+const record: Record<string, unknown> = {};
+let seenLabels: string[] = [];
 
 const mockAi = process.env.E2E_MOCK_AI_URL ?? `http://127.0.0.1:${process.env.E2E_MOCK_AI_PORT ?? 5199}`;
 const shots = process.env.E2E_SHOT_DIR ?? resolve(__dirname, "..", "test-results", "past-paper-journey");
@@ -32,10 +41,12 @@ let resultUrl = "";
 
 // ── Helpers ────────────────────────────────────────────────────────────────────────────────────────────────────
 async function mock(path: string, body?: unknown): Promise<void> {
+  if (real) return;
   const r = await fetch(`${mockAi}${path}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body ?? {}) });
   expect(r.ok, `mock AI ${path}`).toBe(true);
 }
 async function mockRequests(kind: string): Promise<{ system: string; user: string }[]> {
+  if (real) return [];
   return (await fetch(`${mockAi}/__requests?kind=${kind}`)).json();
 }
 async function shot(page: Page, name: string, fullPage = true): Promise<void> {
@@ -84,7 +95,7 @@ function pdf(pages: string[]): Buffer {
   return Buffer.from(out, "latin1");
 }
 const cover = `Cambridge International AS & A Level\nMATHEMATICS ${paper.code}\nPaper 1 Pure Mathematics 1 ${paper.session} ${paper.year}`;
-function document(kind: "qp" | "ms") {
+function paperFile(kind: "qp" | "ms") {
   if (realDir && existsSync(resolve(realDir, `${kind}.pdf`))) return resolve(realDir, `${kind}.pdf`);
   const pages = kind === "qp"
     ? [`TEST DATA - stand-in for the Cambridge question paper\n${cover}\n1 hour 50 minutes`, ...Array.from({ length: 15 }, (_, i) => `page ${i + 2}`)]
@@ -131,11 +142,28 @@ async function writeWork(page: Page, p: Locator, lines: string[]): Promise<void>
   }
 }
 
+/** Waits for a reading; when the AI's reply could not be used the teacher presses "Try again" (twice at most). */
+async function awaitReading(ready: Locator, timeout: number): Promise<void> {
+  const retry = teacher.getByRole("button", { name: "Try again" });
+  for (let n = 0; ; n++) {
+    await expect(ready.or(retry)).toBeVisible({ timeout });
+    if (!(await retry.isVisible())) return;
+    expect(real, "only the real AI can send an unusable reply").toBe(true);
+    record.readingRetries = n + 1;
+    if (n >= 2) throw new Error("the AI reading failed three times");
+    await retry.click();
+  }
+}
+
 test.beforeAll(async ({ browser }) => {
   browserRef = browser;
   teacher = await newPage();
 });
-test.afterAll(async () => { await teacher?.context().close(); await mock("/__reset"); });
+test.afterAll(async () => {
+  await teacher?.context().close();
+  await mock("/__reset");
+  if (real) { mkdirSync(shots, { recursive: true }); writeFileSync(resolve(shots, "real-ai-summary.json"), JSON.stringify(record, null, 2)); }
+});
 
 // ── 1. Sign-in ─────────────────────────────────────────────────────────────────────────────────────────────────
 test("the login form keeps its reCAPTCHA: without ticking it the sign-in is refused; with it the teacher is in", async () => {
@@ -161,40 +189,69 @@ test("the login form keeps its reCAPTCHA: without ticking it the sign-in is refu
 
 // ── 2. The teacher prepares the work ───────────────────────────────────────────────────────────────────────────
 test("teacher: imports the question paper and mark scheme, saves the 21 subparts, sets and assigns the homework", async () => {
-  test.setTimeout(300_000);
+  test.setTimeout(real ? 1_800_000 : 300_000);
+  const wait = real ? 900_000 : 60_000;
   await mock("/__reset");
   await mock("/__script", { cambridgePaperReply: paperReply, cambridgeSchemeReply: schemeReply, answerRules });
 
   invite = await createClass(teacher, className);
 
   await teacher.goto("/CambridgeImport");
-  await teacher.locator('#paperUploadForm input[type="file"]').setInputFiles(document("qp"));
+  await teacher.locator('#paperUploadForm input[type="file"]').setInputFiles(paperFile("qp"));
   await teacher.locator('#paperUploadForm button[type="submit"]').click();
   await teacher.waitForURL(/CambridgeImport\/[0-9a-f-]+\/Paper/);
   importId = teacher.url().match(/CambridgeImport\/([0-9a-f-]+)/)![1];
   const result = teacher.locator("#importGameModal [data-game-result]");
-  await expect(teacher.locator("[data-part]").first().or(result)).toBeVisible({ timeout: 60_000 });
+  await awaitReading(teacher.locator("[data-part]").first().or(result), wait);
   if (await result.isVisible()) await result.click();
-  await expect(teacher.locator("[data-part]")).toHaveCount(parts.length, { timeout: 60_000 });
+  if (real) {
+    await expect.poll(() => teacher.locator("[data-part]").count(), { timeout: wait }).toBeGreaterThan(10);
+    record.partsRead = await teacher.locator("[data-part]").evaluateAll(l => l.map(e => e.getAttribute("data-part")));
+    strict(record.partsRead, "subparts read by the AI").toEqual(parts.map(p => p.number));
+  } else await expect(teacher.locator("[data-part]")).toHaveCount(parts.length, { timeout: wait });
   // The figures of questions 2 and 11 are cut out of the paper in the teacher's browser and uploaded.
-  for (const key of ["q2", "q11"])
-    await expect.poll(async () => (await teacher.request.get(`/CambridgeImport/${importId}/Figure/${key}`)).status(), { timeout: 30_000 }).toBe(200);
+  for (const key of ["q2", "q11"]) {
+    const figure = () => teacher.request.get(`/CambridgeImport/${importId}/Figure/${key}`).then(r => r.status());
+    if (real) { await expect.poll(figure, { timeout: 30_000 }).toBe(200).catch(() => undefined); record[`figure ${key}`] = await figure(); }
+    else await expect.poll(figure, { timeout: 30_000 }).toBe(200);
+  }
 
   await teacher.locator("#continueToMarkScheme").click();
-  await teacher.locator('#schemeUploadForm input[type="file"]').setInputFiles(document("ms"));
+  await teacher.locator('#schemeUploadForm input[type="file"]').setInputFiles(paperFile("ms"));
   await teacher.locator("#uploadScheme").click();
   const schemeResult = teacher.locator("#importGameModal [data-game-result]");
-  await expect(teacher.locator("#schemeSummary").or(schemeResult)).toBeVisible({ timeout: 60_000 });
+  await awaitReading(teacher.locator("#schemeSummary").or(schemeResult), wait);
   if (await schemeResult.isVisible()) await schemeResult.click();
-  await expect(teacher.locator("#schemeSummary")).toBeVisible({ timeout: 60_000 });
-  await expect(teacher.locator("#schemeSummary [data-matched]")).toHaveText(String(parts.length));
+  await expect(teacher.locator("#schemeSummary")).toBeVisible({ timeout: wait });
+  if (real) record.schemeMatched = await teacher.locator("#schemeSummary [data-matched]").innerText();
+  else await expect(teacher.locator("#schemeSummary [data-matched]")).toHaveText(String(parts.length));
 
   await teacher.locator("#continueToReview").click();
-  await teacher.locator("#selectAllMatched").check();
-  await expect(teacher.locator("#confirmSelected")).toContainText(`Confirm ${parts.length} selected`);
-  await teacher.locator("#confirmSelected").click();
-  await teacher.locator("#saveConfirmed").click();
-  await expect(teacher.locator("#finishCounts")).toHaveText(`${parts.length} parts saved · 0 waiting for review`);
+  if (real) {
+    // What the AI could not settle is looked at part by part, as a teacher does, and confirmed.
+    if (await teacher.locator("#selectAllMatched").count()) {
+      await teacher.locator("#selectAllMatched").check();
+      await teacher.locator("#confirmSelected").click();
+    }
+    const reasons: Record<string, string> = {};
+    for (const number of await teacher.locator("#partList tr[data-row]").evaluateAll(l => l.map(e => e.getAttribute("data-row")!))) {
+      const row = teacher.locator(`#partList tr[data-row="${number}"]`);
+      if ((await row.getAttribute("data-status")) === "Confirmed") continue;
+      await row.locator("a").click();
+      reasons[number] = (await teacher.locator("#reviewReason").innerText().catch(() => "")).trim();
+      if (await teacher.locator("#formatQuestion").count()) await teacher.locator("#saveFormat").click();
+      if (await teacher.locator("#confirmPart").isEnabled()) await teacher.locator("#confirmPart").click();
+    }
+    record.needsReview = reasons;
+    await teacher.locator("#saveConfirmed").click();
+    record.saved = await teacher.locator("#finishCounts").innerText();
+  } else {
+    await teacher.locator("#selectAllMatched").check();
+    await expect(teacher.locator("#confirmSelected")).toContainText(`Confirm ${parts.length} selected`);
+    await teacher.locator("#confirmSelected").click();
+    await teacher.locator("#saveConfirmed").click();
+    await expect(teacher.locator("#finishCounts")).toHaveText(`${parts.length} parts saved · 0 waiting for review`);
+  }
 
   // Homework, one attempt; the AI tutor may help but never give the final answer (the default).
   assignmentId = await createDraftAssignment(teacher, title, className);
@@ -215,7 +272,8 @@ test("teacher: imports the question paper and mark scheme, saves the 21 subparts
   await expect(teacher.locator("#libraryModal .lib-question-item").first()).toBeVisible();
   await teacher.locator("#libPaper").selectOption(paper.code);
   await teacher.locator("#libYear").selectOption(String(paper.year));
-  await expect(teacher.locator("#libCounter")).toHaveText(`${parts.length} questions`);
+  if (real) await expect(teacher.locator("#libCounter")).not.toHaveText("0 questions");
+  else await expect(teacher.locator("#libCounter")).toHaveText(`${parts.length} questions`);
   await teacher.locator("#libSelectAll").check();
   await teacher.locator("#libAddBtn").click();
   await expect(teacher).toHaveURL(new RegExp(`/Assignments/Edit/${assignmentId}`, "i"));
@@ -258,9 +316,11 @@ test("student: opens the work from the assigned list; formulas, numbering, marks
 
   // Every subpart is there with its Cambridge label and its marks, in paper order.
   const labels = await student.locator('.question-panel[data-header="false"]').evaluateAll(list => list.map(el => el.getAttribute("data-label")));
-  expect(labels).toEqual(parts.map(p => label(p.number)));
+  seenLabels = labels.map(String);
+  strict(labels, "numbering on the student's page").toEqual(parts.map(p => label(p.number)));
   for (const p of parts) {
-    await expect(panel(student, p.number).locator(".question-header")).toContainText(`[${p.marks} mark${p.marks === 1 ? "" : "s"}]`);
+    if (real && !(await panel(student, p.number).count())) continue;
+    await strict(panel(student, p.number).locator(".question-header")).toContainText(`[${p.marks} mark${p.marks === 1 ? "" : "s"}]`);
   }
   // Formulas are typeset (no $…$ or LaTeX left), the shared text and figure of question 2 come with it.
   for (const lead of await student.locator(".question-nav .nav-btn[data-idx]").evaluateAll(list => list.map(el => el.getAttribute("data-idx")))) {
@@ -276,7 +336,8 @@ test("student: opens the work from the assigned list; formulas, numbering, marks
   await expect(student.locator(".katex:visible").first()).toBeVisible();
   // Nothing of the answer key or the mark scheme is in the page before hand-in.
   const html = await student.content();
-  for (const s of secrets) expect(html, `answer key text "${s}"`).not.toContain(s);
+  if (!real) for (const s of secrets) expect(html, `answer key text "${s}"`).not.toContain(s);
+  else for (const s of ["Expected answer", "markScheme", "answerKey"]) expect(html, `"${s}" in the page`).not.toContain(s);
   await shot(student, "02-student-workspace");
 });
 
@@ -284,18 +345,21 @@ test("student: answers every subpart — typed maths, written working, a photo o
   test.setTimeout(300_000);
   await mock("/__script", { ocr: { detectedProblem: "", steps: [{ number: 1, text: "$3x^{2} - 6x = 0$" }, { number: 2, text: "$x = 0$ or $x = 2$" }] } });
   for (const a of mainStudent) {
+    if (real && !(await panel(student, a.part).count())) { (record.notFound ??= [] as string[]) && (record.notFound as string[]).push(a.part); continue; }
     const p = await goTo(student, a.part);
     if (a.keys) await typeAnswer(student, p, a.keys);
     if (a.work) await writeWork(student, p, a.work);
   }
   // What was typed is in each box before anything else happens.
-  for (const a of mainStudent.filter(x => x.keys))
+  for (const a of mainStudent.filter(x => x.keys)) {
+    if (real && !(await panel(student, a.part).count())) continue;
     expect((await answerOf(panel(student, a.part))).length, `${a.part} typed`).toBeGreaterThan(0);
+  }
   // Change of mind on 2(b): first a slip, then the right value.
   const b = await goTo(student, "2(b)");
   await typeAnswer(student, b, ["6.43"], true);
   await typeAnswer(student, b, ["6.34"], true);
-  // A photo of the working for question 1 (a synthetic picture of handwriting).
+  // A photo of the working for question 1 (a synthetic picture of the working, E2E/fixtures/solution-9709-12-q1.png).
   const one = await goTo(student, "1");
   const i = await one.getAttribute("data-qindex");
   const toggle = one.locator(`#workToggle_${i}`);
@@ -308,14 +372,17 @@ test("student: answers every subpart — typed maths, written working, a photo o
   });
   await one.locator(`[data-hw-open][data-qindex="${i}"]`).click();
   await student.waitForFunction(() => (window as unknown as { __hw: boolean }).__hw);
-  await student.locator("#hwFileInput").setInputFiles(resolve(fixtures, "solution-correct.jpg"));
+  await student.locator("#hwFileInput").setInputFiles(resolve(fixtures, "solution-9709-12-q1.png"));
   await student.locator("#hwCropUseFullBtn").click();
   await student.locator("#hwAnalyzeBtn").click();
   await expect(student.locator("#hwStage-edit")).toBeVisible({ timeout: 30_000 });
   // The photo is read into steps the student can check and correct before they are marked.
   const read = student.locator("#hwStepsList .hw-step-input");
-  await expect(read).toHaveCount(2);
-  expect(await read.evaluateAll(list => list.map(el => (el as HTMLInputElement).value))).toEqual(["3x² − 6x = 0", "x = 0 or x = 2"]);
+  if (!real) await expect(read).toHaveCount(2);
+  if (real) {
+    await expect.poll(() => read.count()).toBeGreaterThan(0);
+    record.photoReadAs = await read.evaluateAll(list => list.map(el => (el as HTMLInputElement).value));
+  } else expect(await read.evaluateAll(list => list.map(el => (el as HTMLInputElement).value))).toEqual(["3x² − 6x = 0", "x = 0 or x = 2"]);
   await student.locator("#hwSubmitBtn").click();
   await expect(student.locator("#hwStage-results")).toBeVisible({ timeout: 60_000 });
   await student.locator("#hwModal .btn-close").click();
@@ -328,6 +395,7 @@ test("student: after a reload every answer, the working and the photo come back 
   await student.reload();
   await expect(student.locator("#assignmentForm")).toBeVisible();
   for (const a of mainStudent.filter(x => x.keys)) {
+    if (real && !(await panel(student, a.part).count())) continue;
     const p = panel(student, a.part);
     const value = (await answerOf(p)).replace(/\\left|\\right|\s/g, "");
     expect(value.length, `${a.part} restored`).toBeGreaterThan(0);
@@ -343,10 +411,21 @@ test("student: the AI tutor gives a hint and the work carries on; it is told nev
   await goTo(student, "8(a)");
   await student.locator('button[onclick="openTutorial()"]').first().click();
   await student.locator('#tutorialPanel .mode-btn[data-mode="hint"]').click();
-  await expect(student.locator("#tutorialMessages")).toContainText("set the derivative to zero.", { timeout: 20_000 });
-  const asked = await mockRequests("tutor");
-  expect(asked.length).toBeGreaterThan(0);
-  expect(asked.at(-1)!.system).toContain("Do NOT reveal the answer");
+  if (real) {
+    // A real hint arrives (streamed) and is not the "couldn't reach the tutor" fallback.
+    await expect.poll(() => student.locator("#tutorialMessages").innerText(), { timeout: 90_000 }).toMatch(/\w{4,}[\s\S]{40,}/);
+    await student.waitForTimeout(4000);
+    record.hint = await student.locator("#tutorialMessages").innerText();
+    expect(String(record.hint)).not.toContain("couldn't reach the tutor");
+  } else {
+    await expect(student.locator("#tutorialMessages")).toContainText("set the derivative to zero.", { timeout: 20_000 });
+    const asked = await mockRequests("tutor");
+    expect(asked.length).toBeGreaterThan(0);
+    expect(asked.at(-1)!.system).toContain("Do NOT reveal the answer");
+    // The tutor is told the question by the number the student sees, with its shared text — not "Q22".
+    expect(asked.at(-1)!.system).toContain("The student is working on question 8a:");
+    expect(asked.at(-1)!.system).not.toMatch(/Q(1[2-9]|2\d)/);
+  }
   await student.locator("#tutorialPanel .close-btn").click();
   // Back to the paper: an answer can still be typed after the hint.
   const p = await goTo(student, "8(b)");
@@ -387,7 +466,8 @@ test("student: Submit warns about the empty 10(b); a double click and a reload s
   await expect(student.locator("#submitConfirmModal")).toBeVisible();
   // The empty part is named; 20 of the 21 are answered (written proofs by their working, 1 also by a photo).
   await expect(student.locator("#submitMissing li").filter({ hasText: "has no answer" })).toHaveText(["Question 10b has no answer yet."]);
-  await expect(student.locator("#submitSummary")).toContainText(`${parts.length - 1} of ${parts.length} questions answered`);
+  const total = real ? seenLabels.length : parts.length;
+  await strict(student.locator("#submitSummary")).toContainText(`${total - 1} of ${total} questions answered`);
   await shot(student, "05-student-submit-confirm", false);
   await student.locator("#confirmSubmitBtn").dblclick();
   await expect(student).toHaveURL(/AssignmentResult|WorkSubmitted/i, { timeout: 30_000 });
@@ -440,9 +520,20 @@ test("teacher: the hand-in shows its time, answers, working, photo, the tutor us
   await expect(teacher.locator('img[src*="/"]').filter({ hasNot: teacher.locator("[alt='Diagram']") }).first()).toBeVisible();
   // The marking before the teacher: every typed answer as the plan says, the proofs not marked yet.
   const marks = teacher.locator(".grade-points");
-  await expect(marks).toHaveCount(parts.length);
+  if (real) {
+    // The AI marks in the background after the hand-in: the page says so until it has finished.
+    test.setTimeout(900_000);
+    for (let i = 0; i < 60 && await teacher.locator("#aiStillMarking").count(); i++) {
+      await teacher.waitForTimeout(10_000);
+      await teacher.reload();
+    }
+    await expect(teacher.locator("#aiStillMarking")).toHaveCount(0);
+  }
+  await strict(marks).toHaveCount(parts.length);
   const auto = await marks.evaluateAll(list => list.map(e => Number((e as HTMLInputElement).value || 0)));
-  expect(auto, "marks per subpart, in paper order").toEqual(mainStudent.map(a => a.kind === "teacher" ? 0 : a.marks));
+  if (real) record.aiMarks = Object.fromEntries(mainStudent.map((a, i) => [a.part, { planned: a.kind === "teacher" ? "teacher" : a.marks, ai: auto[i], kind: a.kind }]));
+  // With the real AI the marks are recorded and compared in the summary, not asserted (its judgement can differ).
+  if (!real) expect(auto, "marks per subpart, in paper order").toEqual(mainStudent.map(a => a.kind === "teacher" ? 0 : a.marks));
   await shot(teacher, "08-teacher-submission-before-marking");
   // The Activity tab: the tutor was opened and the one hint asked for is there, with the hand-in.
   await teacher.locator('#submissionTabs [data-tab="activity"]').click();
@@ -462,14 +553,17 @@ test("teacher: the hand-in shows its time, answers, working, photo, the tutor us
     await input.fill(String(a.marks));
   }
   await teacher.locator('#gradeForm button[type="submit"]').first().click();
-  await expect(teacher.locator("body")).toContainText(`${expectedTotal}`, { timeout: 20_000 });
-  expect(await teacher.locator(".grade-points").evaluateAll(l => l.reduce((s, e) => s + Number((e as HTMLInputElement).value || 0), 0))).toBe(expectedTotal);
+  const finalTotal = await teacher.locator(".grade-points").evaluateAll(l => l.reduce((s, e) => s + Number((e as HTMLInputElement).value || 0), 0));
+  if (real) record.finalTotal = finalTotal;
+  if (!real) expect(finalTotal).toBe(expectedTotal);
   await shot(teacher, "09-teacher-submission-marked");
 });
 
 test("student: sees the result once the teacher has marked it", async () => {
   await student.goto(resultUrl);
-  await expect(student.locator("body")).toContainText(`Your result is ready: ${Math.round(100 * expectedTotal / paper.totalMarks)}%`);
+  if (real) record.studentResult = (await student.locator("body").innerText()).match(/Your result is ready: \d+%/)?.[0] ?? "not shown";
+  if (real) await expect(student.locator("body")).toContainText("Your result is ready");
+  else await expect(student.locator("body")).toContainText(`Your result is ready: ${Math.round(100 * expectedTotal / paper.totalMarks)}%`);
   await shot(student, "10-student-result");
 });
 
@@ -484,6 +578,7 @@ const standIn = (kind: "qp" | "ms") => ({
 });
 
 test("teacher: a drawing question, practice with two attempts, assigned to the class", async () => {
+  test.skip(real, "the synthetic drawing question needs a scripted reading");
   test.setTimeout(180_000);
   await mock("/__script", { cambridgePaperReply: sketchPaperReply, cambridgeSchemeReply: sketchSchemeReply,
                             sketchReply: { correct: true, marks: 3, confidence: 0.9, feedback: "Parabola with its vertex at (1, 2)." } });
@@ -549,6 +644,7 @@ async function draw(page: Page, from: [number, number], to: [number, number]): P
 }
 
 test("student on a phone: signs in, opens the work, draws the graph and hands it in; nothing is wider than the screen", async () => {
+  test.skip(real, "the synthetic drawing question needs a scripted reading");
   phone = await newPage(390, 844);
   await signInWithCaptcha(phone, accounts.student.email, accounts.student.password);
   await phone.goto("/Student/Assignments");
@@ -582,6 +678,7 @@ test("student on a phone: signs in, opens the work, draws the graph and hands it
 });
 
 test("a second attempt: while it is in progress the hand-in still counts as submitted; then 1 student, 2 attempts", async () => {
+  test.skip(real, "the synthetic drawing question needs a scripted reading");
   // My work: the handed-in practice offers its second attempt.
   const item = phone.locator(`[data-work-item][data-assignment="${sketchAssignment}"]`).first();
   for (const section of ["todo", "feedback", "submitted"]) {
