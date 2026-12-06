@@ -269,7 +269,7 @@ jobs:
         run: |
           image="$(docker compose images -q web | head -n 1)"
           set +e
-          out="$(docker run --rm -e ASPNETCORE_ENVIRONMENT=Production \
+          out="$(timeout 90 docker run --rm -e ASPNETCORE_ENVIRONMENT=Production \
             -e ReCaptcha__SiteKey=6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI \
             -e ReCaptcha__SecretKey=6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe "$image" 2>&1)"
           code=$?
