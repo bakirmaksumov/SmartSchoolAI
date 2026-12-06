@@ -14,6 +14,9 @@ import { accounts, assignTo, createClass, createDraftAssignment, signIn, signInA
 //    teacher's journal of the attempt; filters and pages; an empty class; phone width;
 //  * deactivating the student ends their open session; restoring lets them back in; both are in the audit list.
 test.describe.configure({ mode: "serial" });
+// The admin workspace needs the seeded admin; the container run registers its accounts through the UI and has none
+// (the "system" job runs on a seeded database instead).
+test.skip(!process.env.E2E_ADMIN_PASSWORD, "Needs the seeded admin account (E2E_ADMIN_PASSWORD).");
 
 const mockAi = process.env.E2E_MOCK_AI_URL ?? `http://127.0.0.1:${process.env.E2E_MOCK_AI_PORT ?? 5199}`;
 const shots = process.env.E2E_SHOT_DIR;
