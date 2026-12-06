@@ -1027,7 +1027,13 @@ public class StudentController : Controller
 
         var q = questions[index];
         var sb = new StringBuilder();
-        sb.AppendLine($"The student is working on Q{index + 1}: {q.Title}");
+        // The numbers the student sees ("8b"), not the position in the list, where shared texts take places too
+        // (the tutor used to say "move on to Q22" for 8(b)). A part comes with its question's shared text.
+        var layout = QuestionLayout.Compute(questions);
+        var parent = layout.ParentOf[index];
+        if (parent >= 0 && !string.IsNullOrWhiteSpace(questions[parent].Title))
+            sb.AppendLine($"Question {layout.Labels[parent]} (shared text): {questions[parent].Title}");
+        sb.AppendLine($"The student is working on question {layout.Labels[index]}: {q.Title}");
 
         if (!string.IsNullOrWhiteSpace(q.Options))
         {
@@ -1077,8 +1083,11 @@ public class StudentController : Controller
         var context = $"Assignment: {assignment.Title}. ";
         var questions = JsonSerializer.Deserialize<List<QuestionDto>>(assignment.Questions) ?? new();
         if (questions.Count > 0)
+        {
+            var labels = QuestionLayout.Compute(questions).Labels;   // as the student sees them
             context += "Questions available: " +
-                string.Join("; ", questions.Select((q, i) => $"Q{i + 1}: {q.Title}"));
+                string.Join("; ", questions.Select((q, i) => $"Q{labels[i]}: {q.Title}"));
+        }
         return context;
     }
 
@@ -1099,6 +1108,7 @@ public class StudentController : Controller
     private static string BuildMistakeContext(StudentResult result, Assignment assignment)
     {
         var questions = JsonSerializer.Deserialize<List<QuestionDto>>(assignment.Questions) ?? new();
+        var labels = QuestionLayout.Compute(questions).Labels;   // as the student sees them
 
         var wrongAnswers = result.StudentAnswers
             .Where(a => a.IsCorrect == false && a.QuestionIndex >= 0 && a.QuestionIndex < questions.Count)
@@ -1110,7 +1120,7 @@ public class StudentController : Controller
             .Select(a =>
             {
                 var q = questions[a.QuestionIndex];
-                var line = $"Q{a.QuestionIndex + 1}: \"{q.Title}\". Student answered: \"{a.AnswerValue}\".";
+                var line = $"Q{labels[a.QuestionIndex]}: \"{q.Title}\". Student answered: \"{a.AnswerValue}\".";
                 var correctText = ResolveAnswerKeyText(q);
                 if (!string.IsNullOrWhiteSpace(correctText))
                     line += $" Correct answer: \"{correctText}\".";
