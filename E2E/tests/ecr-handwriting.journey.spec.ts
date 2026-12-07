@@ -79,13 +79,18 @@ test.beforeAll(async ({ browser }) => {
   teacher = await newPage();
   await signIn(teacher, accounts.teacher.email, accounts.teacher.password);
 });
-test.afterAll(async () => {
-  await teacher?.context().close();
+/** Saves the summary and a copy of the test database (removed after the run): the AI's own marks, before any
+ *  teacher, stay for the report even when a later step fails or times out. */
+function keep(): void {
   mkdirSync(shots, { recursive: true });
   writeFileSync(resolve(shots, "ecr-summary.json"), JSON.stringify(summary, null, 2));
-  // The test database is removed after the run: a copy keeps the AI's own marks (before any teacher) for the report.
   const db = process.env.E2E_DB_PATH;
   if (db) for (const ext of ["", "-wal", "-shm"]) if (existsSync(db + ext)) copyFileSync(db + ext, resolve(shots, "ecr-db.sqlite" + ext));
+}
+
+test.afterAll(async () => {
+  keep();
+  await teacher?.context().close();
 });
 
 test("teacher: imports 9709/12 and 9709/22 (November 2020) and sets each paper as homework for the class", async () => {
@@ -214,26 +219,34 @@ for (const l of levels) {
 
 test("teacher: the AI's marks for every answer page, beside the examiner's", async () => {
   test.setTimeout(3_000_000);
+  keep();                                                          // everything handed in: keep it before waiting
   for (const p of papers) {
     for (const l of levels) {
       await teacher.goto(`/Assignments/Details/${assignments[p.key]}?tab=students`);
       await teacher.locator("#recipientTable tbody.recipient", { hasText: students[l].email }).getByRole("link", { name: "Review work" }).click();
       await expect(teacher).toHaveURL(/SubmissionDetail/i);
-      for (let n = 0; n < 18 && await teacher.locator("#aiStillMarking").count(); n++) {
+      // The AI may still be marking (a photo whose marking did not finish is marked again after the hand-in).
+      const marking = teacher.locator("#aiStillMarking, #aiMarkingSlow");
+      const started = Date.now();
+      for (let n = 0; n < 36 && await marking.count(); n++) {
         await teacher.waitForTimeout(10_000);
         await teacher.reload();
       }
-      summary[`${p.code} ${l} still marking after 3 min`] = (await teacher.locator("#aiStillMarking").count()) > 0;
+      summary[`${p.code} ${l} marking wait (s)`] = Math.round((Date.now() - started) / 1000);
+      summary[`${p.code} ${l} still marking after 6 min`] = (await marking.count()) > 0;
       for (const item of p.items) {
         const key = `${p.code} Q${item.question} ${l}`;
         const idx = (summary[key] as { qindex: string }).qindex;
         const input = teacher.locator(`.grade-points[data-idx="${idx}"]`);
         const ai = await input.inputValue().catch(() => "?");
-        const note = await input.evaluate(el => {
-          const box = el.closest(".card, .list-group-item, tr, .border") ?? el.parentElement;
-          return (box?.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 700);
-        }).catch(() => "");
-        Object.assign(summary[key] as object, { ai: ai === "" ? "not marked (teacher)" : `${ai}/${item.outOf}`, teacherView: note });
+        // This question's own block only (the card holds every question of the paper).
+        const block = teacher.locator(`#q${idx}`);
+        const review = (await block.locator("[data-needs-review]").count()) > 0;
+        const answer = (await block.locator("[data-student-answer]").innerText().catch(() => "")).trim();
+        const note = (await block.innerText().catch(() => "")).replace(/\s+/g, " ").trim().slice(0, 700);
+        Object.assign(summary[key] as object, { ai: ai === "" ? "not marked (teacher)" : `${ai}/${item.outOf}`,
+                                                needsReview: review, studentAnswer: answer, teacherView: note });
+        keep();
       }
     }
   }

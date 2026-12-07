@@ -100,6 +100,38 @@
     ['upload', 'crop', 'loading', 'edit', 'results'].forEach(function (s) {
       $('hwStage-' + s).classList.toggle('d-none', s !== stage);
     });
+    if (stage === 'edit') {
+      const inputs = document.querySelectorAll('#hwStepsList .hw-step-input');
+      const holder = $('hwInsertEdit');
+      if (holder) holder.replaceChildren(insertOffer(inputs.length ? inputs[inputs.length - 1].value : ''));
+    }
+  }
+
+  /**
+   * The reading never replaces what the student typed. When the answer box of this question is still empty, the
+   * last line of the working is offered with "Insert into answer": the student decides whether it goes in.
+   * Returns an empty fragment when there is nothing to offer.
+   */
+  function insertOffer(lastLine) {
+    const box = document.querySelector('math-field[data-qkey="q_' + questionIndex + '"]');
+    const line = String(lastLine || '').trim();
+    const el = document.createDocumentFragment();
+    if (!box || !line || String(box.value || '').trim()) return el;
+    const div = document.createElement('div');
+    div.className = 'hw-insert-offer border rounded p-2 mt-2 mb-2 small';
+    div.innerHTML =
+      '<div class="text-muted mb-1">Your answer box is empty. The last line of your working reads:</div>' +
+      '<div class="mb-2" data-hw-insert-text>' + escapeHtml(readable(line).text) + '</div>' +
+      '<button type="button" class="btn btn-sm btn-outline-primary" data-hw-insert>' +
+        '<i class="bx bx-down-arrow-alt me-1"></i>Insert into answer</button>';
+    div.querySelector('[data-hw-insert]').addEventListener('click', function () {
+      if (String(box.value || '').trim()) { div.remove(); return; }   // typed meanwhile: what the student typed stays
+      box.value = line.replace(/^[$]+|[$]+$/g, '').trim();
+      box.dispatchEvent(new Event('input', { bubbles: true }));
+      div.innerHTML = '<span class="text-success"><i class="bx bx-check me-1"></i>Inserted into your answer.</span>';
+    });
+    el.appendChild(div);
+    return el;
   }
 
   // ── Estimated progress ───────────────────────────────────────────────────
@@ -640,20 +672,6 @@
         '</div>';
     });
 
-    // The reading never replaces what the student typed. When the answer box is still empty, its last line is
-    // offered: the student decides whether it goes in.
-    const answerBox = document.querySelector('math-field[data-qkey="q_' + questionIndex + '"]');
-    const lastLine = ((data.steps || []).slice(-1)[0] || {}).text || '';
-    const offer = answerBox && !String(answerBox.value || '').trim() && lastLine.trim() ? lastLine : '';
-    if (offer) {
-      html += '<div class="hw-insert-offer border rounded p-2 mt-2 small">' +
-                '<div class="text-muted mb-1">Your answer box is empty. The last line of your working reads:</div>' +
-                '<div class="mb-2" data-hw-insert-text>' + escapeHtml(readable(offer).text) + '</div>' +
-                '<button type="button" class="btn btn-sm btn-outline-primary" data-hw-insert>' +
-                  '<i class="bx bx-down-arrow-alt me-1"></i>Insert into answer</button>' +
-              '</div>';
-    }
-
     html += '<div class="d-flex gap-2 mt-2">' +
               '<button type="button" class="btn btn-sm btn-primary" data-bs-dismiss="modal">' +
                 '<i class="bx bx-edit me-1"></i>Continue quiz</button>' +
@@ -663,14 +681,7 @@
             '</div>';
 
     wrap.innerHTML = html;
-
-    const insert = wrap.querySelector('[data-hw-insert]');
-    if (insert) insert.addEventListener('click', function () {
-      if (String(answerBox.value || '').trim()) return;          // typed meanwhile: what the student typed stays
-      answerBox.value = offer.trim().replace(/^[$]+|[$]+$/g, '').trim();
-      answerBox.dispatchEvent(new Event('input', { bubbles: true }));
-      insert.closest('.hw-insert-offer').innerHTML = '<span class="text-success"><i class="bx bx-check me-1"></i>Inserted into your answer.</span>';
-    });
+    wrap.querySelector('.d-flex.gap-2.mt-2').before(insertOffer(((data.steps || []).slice(-1)[0] || {}).text));
 
     // Steps come back as LaTeX ($…$) — render them so they read like maths.
     if (typeof renderMathInElement === 'function') {

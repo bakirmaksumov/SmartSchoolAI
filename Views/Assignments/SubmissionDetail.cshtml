@@ -134,7 +134,15 @@ else
 }
 
 <!-- Per-question breakdown + teacher grading -->
-@if (result.GradingPending)
+@if (result.GradingPending && result.SubmittedAt < DateTime.UtcNow - SmartSchoolAI.Services.AdminInsights.StuckAfter)
+{
+  @* Marking that hangs is not shown as "still marking" for ever: it is run again by itself (PendingMarkingSweep). *@
+  <div class="alert alert-warning py-2 small" role="status" id="aiMarkingSlow">
+    <i class="bx bx-time-five me-1"></i>The AI's marking of this work is taking much longer than usual. It is run again
+    automatically within a few minutes. You can also mark the answers shown as "not marked" yourself.
+  </div>
+}
+else if (result.GradingPending)
 {
   <div class="alert alert-info py-2 small" role="status" id="aiStillMarking">
     <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>The AI is still marking this work.
@@ -206,7 +214,7 @@ else
                 </span>
                 @if (answer?.NeedsReview == true)
                 {
-                  <span class="badge bg-warning ms-1" data-bs-toggle="tooltip"
+                  <span class="badge bg-warning ms-1" data-needs-review data-bs-toggle="tooltip"
                         title="The AI could not confirm this grade — please check it yourself">
                     <i class="bx bx-error me-1"></i>Needs your review
                   </span>

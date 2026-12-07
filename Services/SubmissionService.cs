@@ -181,7 +181,19 @@ public class SubmissionService
             result.GradingPending = false;
             _grader.RecomputeResultScore(result, questions, result.Assignment.PassThreshold);
             result.UpdatedAt = DateTime.UtcNow;
-            await _db.SaveChangesAsync();
+            try
+            {
+                await _db.SaveChangesAsync();
+            }
+            catch (Exception ex)
+            {
+                // The marks could not be saved, but the work must not show "the AI is still marking" for ever: the flag
+                // is cleared on its own, and the answers stay as they were stored (unmarked ones wait for the teacher).
+                _logger.LogWarning(ex, "Could not save the marking of result {ResultId}; clearing its pending flag", resultId);
+                _db.ChangeTracker.Clear();
+                await _db.StudentResults.Where(r => r.Id == resultId)
+                    .ExecuteUpdateAsync(s => s.SetProperty(r => r.GradingPending, false).SetProperty(r => r.UpdatedAt, DateTime.UtcNow));
+            }
         }
     }
 

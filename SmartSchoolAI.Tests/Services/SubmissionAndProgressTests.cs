@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging.Abstractions;
 using SmartSchoolAI.Controllers;
 using SmartSchoolAI.Data;
@@ -195,6 +196,34 @@ public class SubmissionAndProgressTests : IDisposable
         Assert.Equal("25.2", answer.AnswerValue);
         Assert.Equal((1m, true), (answer.PointsAwarded!.Value, answer.IsCorrect!.Value));   // the photo's marks
         Assert.Equal("/uploads/submissions/p.jpg", answer.ImagePath);
+    }
+
+    [Fact]
+    public async Task Marking_that_hangs_is_finished_by_the_sweep_and_never_shows_still_marking_for_ever()
+    {
+        // A real-AI run: 9709/22 showed "The AI is still marking this work" for over 3 minutes per pupil. Marking that
+        // hangs is now run again every few minutes (not only after a restart), and finishing always clears the flag.
+        var (_, _, a, s) = await SetupAsync();
+        Guid stuck, recent;
+        await using (var db = _db.NewContext())
+        {
+            var old = new StudentResult { AssignmentId = a.Id, StudentId = s[0].Id, AttemptNumber = 1, IsSubmitted = true,
+                                          GradingPending = true, SubmittedAt = DateTime.UtcNow.AddMinutes(-20) };
+            var now = new StudentResult { AssignmentId = a.Id, StudentId = s[0].Id, AttemptNumber = 2, IsSubmitted = true,
+                                          GradingPending = true, SubmittedAt = DateTime.UtcNow.AddMinutes(-1) };
+            db.StudentResults.AddRange(old, now);
+            await db.SaveChangesAsync();
+            (stuck, recent) = (old.Id, now.Id);
+        }
+        var services = new ServiceCollection();
+        services.AddScoped(_ => _db.NewContext());
+        services.AddScoped(sp => Submissions(sp.GetRequiredService<AppDbContext>()));
+        var sweep = new PendingMarkingSweep(services.BuildServiceProvider().GetRequiredService<IServiceScopeFactory>(), NullLogger<PendingMarkingSweep>.Instance);
+        Assert.Equal(1, await sweep.SweepAsync(DateTime.UtcNow - AdminInsights.StuckAfter));
+
+        await using var check = _db.NewContext();
+        Assert.False((await check.StudentResults.FirstAsync(r => r.Id == stuck)).GradingPending);
+        Assert.True((await check.StudentResults.FirstAsync(r => r.Id == recent)).GradingPending);   // still being marked
     }
 
     [Fact]

@@ -114,7 +114,7 @@ test.beforeAll(async ({ browser }) => {
 
 test.afterAll(async () => { await teacher.context().close(); });
 
-test("setup: 9709/12 Q2 as homework for three students", async () => {
+test("setup: 9709/12 Q2 as homework for four students", async () => {
   test.setTimeout(180_000);
   await mock("/__reset");
   const email = `${stamp}.teacher@example.test`;
@@ -126,7 +126,7 @@ test("setup: 9709/12 Q2 as homework for three students", async () => {
   await teacher.locator('button[type="submit"]').click();
   await signIn(teacher, email, password);
   inviteCode = await createClass(teacher, className);
-  for (const k of ["a", "b", "c"]) pupils[k] = await student(k);
+  for (const k of ["a", "b", "c", "d"]) pupils[k] = await student(k);
 
   assignmentId = await createDraftAssignment(teacher, `Geometric progression ${stamp}`, className);
   const token = await teacher.locator('input[name="__RequestVerificationToken"]').first().inputValue();
@@ -138,7 +138,7 @@ test("setup: 9709/12 Q2 as homework for three students", async () => {
     }
   });
   expect(r.ok()).toBe(true);
-  expect(await assignTo(teacher, assignmentId)).toContain("Assigned to 3 students");
+  expect(await assignTo(teacher, assignmentId)).toContain("Assigned to 4 students");
 });
 
 test("Q2: 25.2 typed, the photo reads “r = −2/3”: the teacher sees 25.2 as the answer, and the photo and the reading apart", async () => {
@@ -190,12 +190,36 @@ test("an empty answer box: the last line of the reading is offered with “Inser
   await sendPhoto(c);
   await checkWork(c);
   expect(await answerIn(c)).toBe("");                                         // nothing goes in by itself
-  await expect(c.locator("[data-hw-insert-text]")).toHaveText("r = −2/3");
-  await c.locator("[data-hw-insert]").click();
-  await expect(c.locator(".hw-insert-offer")).toContainText("Inserted into your answer");
+  const offer = c.locator("#hwStage-results .hw-insert-offer");
+  await expect(offer.locator("[data-hw-insert-text]")).toHaveText("r = −2/3");
+  await offer.locator("[data-hw-insert]").click();
+  await expect(offer).toContainText("Inserted into your answer");
   expect(await answerIn(c)).toContain("2/3");
   await handIn("c", c);
 
   await teacher.goto(`/Assignments/SubmissionDetail?resultId=${results.c}`);
   await expect(teacher.locator("#q0 [data-student-answer]")).toContainText("2/3");
+});
+
+test("the marking does not finish: the steps stay, and an empty answer box is still offered the last line", async () => {
+  test.setTimeout(180_000);
+  await mock("/__reset");
+  await mock("/__script", { ocr: reading, evalStatus: 503 });
+
+  const d = await open("d");
+  await sendPhoto(d);
+  await expect(d.locator("#hwStage-edit")).toBeVisible({ timeout: 60_000 });
+  const offer = d.locator("#hwStage-edit .hw-insert-offer");
+  await expect(offer.locator("[data-hw-insert-text]")).toHaveText("r = −2/3");     // offered before the marking too
+  await d.locator("#hwSubmitBtn").click();
+  await expect(d.locator("#hwStage-edit")).toBeVisible({ timeout: 60_000 });        // "Marking did not finish": back to the steps
+  await expect(offer).toBeVisible();
+  await offer.locator("[data-hw-insert]").click();
+  await expect(offer).toContainText("Inserted into your answer");
+  expect(await answerIn(d)).toContain("2/3");
+  await handIn("d", d);
+
+  await teacher.goto(`/Assignments/SubmissionDetail?resultId=${results.d}`);
+  await expect(teacher.locator("#q0 [data-student-answer]")).toContainText("2/3");
+  await expect(teacher.locator('#q0 img[alt="Solution photo"]')).toBeVisible();
 });
