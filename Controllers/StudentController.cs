@@ -246,9 +246,8 @@ public class StudentController : Controller
             foreach (var a in draft.StudentAnswers)
             {
                 if (!string.IsNullOrEmpty(a.ImagePath)) photos[a.QuestionIndex] = SubmissionMedia.Paths(a.ImagePath);
-                else if (!string.IsNullOrEmpty(a.AnswerValue)) serverDraft[$"q_{a.QuestionIndex}"] = a.AnswerValue;
-                if (GradingService.IsChoiceQuestion(questions.ElementAtOrDefault(a.QuestionIndex) ?? new QuestionDto())
-                    && !string.IsNullOrEmpty(a.AnswerValue)) serverDraft[$"q_{a.QuestionIndex}"] = a.AnswerValue;
+                // The typed answer, also beside a photo (the photo's reading is kept apart, never in AnswerValue).
+                if (!string.IsNullOrEmpty(a.AnswerValue)) serverDraft[$"q_{a.QuestionIndex}"] = a.AnswerValue;
                 if (!string.IsNullOrEmpty(a.WorkText) && string.IsNullOrEmpty(a.ImagePath)) serverDraft[$"work_{a.QuestionIndex}"] = a.WorkText;
             }
             var savedAt = draft.StudentAnswers.Select(a => a.UpdatedAt ?? a.CreatedAt).DefaultIfEmpty(draft.UpdatedAt ?? draft.CreatedAt).Max();
@@ -296,7 +295,11 @@ public class StudentController : Controller
 
             var existing = result.StudentAnswers.FirstOrDefault(a => a.QuestionIndex == i);
             if (existing is not null && !string.IsNullOrEmpty(existing.ImagePath) && !GradingService.IsChoiceQuestion(questions[i]))
-                continue;                                    // a photographed solution: kept as marked
+            {
+                // A photographed solution keeps the marks of the photo; the typed answer beside it is still the student's.
+                if (hasAnswer && existing.AnswerValue != (value ?? "")) { existing.AnswerValue = value ?? ""; existing.UpdatedAt = now; }
+                continue;
+            }
             if (existing is null)
             {
                 if (string.IsNullOrWhiteSpace(value) && string.IsNullOrWhiteSpace(work)) continue;

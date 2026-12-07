@@ -177,6 +177,27 @@ public class SubmissionAndProgressTests : IDisposable
     }
 
     [Fact]
+    public async Task Submit_StoresTheAnswerTypedBesideAPhoto_AndKeepsThePhotosMarks()
+    {
+        // The photo's reading once stood in the answer ("r = −2/3"); handing in with 25.2 typed must store 25.2.
+        var (_, _, a, s) = await SetupAsync();
+        await using (var db = _db.NewContext())
+        {
+            var draft = new StudentResult { AssignmentId = a.Id, StudentId = s[0].Id, AttemptNumber = 1, IsSubmitted = false };
+            draft.StudentAnswers.Add(new StudentAnswer { QuestionIndex = 0, QuestionId = "q1", AnswerValue = "r = −2/3", ImagePath = "/uploads/submissions/p.jpg", IsCorrect = true, PointsAwarded = 1 });
+            db.StudentResults.Add(draft);
+            await db.SaveChangesAsync();
+        }
+
+        await SubmitAsync(s[0].Id, a.Id, Guid.NewGuid(), "25.2");
+
+        var answer = Assert.Single(Assert.Single(await AttemptsAsync(s[0].Id, a.Id)).StudentAnswers);
+        Assert.Equal("25.2", answer.AnswerValue);
+        Assert.Equal((1m, true), (answer.PointsAwarded!.Value, answer.IsCorrect!.Value));   // the photo's marks
+        Assert.Equal("/uploads/submissions/p.jpg", answer.ImagePath);
+    }
+
+    [Fact]
     public async Task Submit_NotGivenOrClosed_IsRefusedWithAReason_AndSavesNothing()
     {
         var (t, cls, a, s) = await SetupAsync();

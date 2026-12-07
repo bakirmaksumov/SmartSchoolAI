@@ -715,7 +715,8 @@ public class GradingService
             return;
         }
 
-        answer.AnswerValue = verdict.Steps.LastOrDefault()?.Text ?? string.Empty;
+        // The answer the student typed stays theirs: the reading of the photo is kept apart (GradingJson) and shown to
+        // the teacher beside the photo. Its last line once replaced the typed answer — 25.2 became "r = −2/3".
 
         // Don't clobber a teacher's manual grade when a student resubmits.
         if (!answer.TeacherOverridden)
@@ -744,7 +745,6 @@ public class GradingService
             studentSteps = steps.Select(s => new { number = s.Number, text = s.Text })
         });
         if (IsChoiceQuestion(question)) answer.WorkText = string.Join("\n", steps.Select(s => s.Text));
-        else                            answer.AnswerValue = steps.LastOrDefault()?.Text ?? string.Empty;
 
         if (answer.TeacherOverridden) return;
         if (!IsChoiceQuestion(question))

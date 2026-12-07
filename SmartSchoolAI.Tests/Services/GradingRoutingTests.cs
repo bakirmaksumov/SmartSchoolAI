@@ -432,6 +432,67 @@ public class GradingRoutingTests : IDisposable
         Assert.Equal(3m, (await AnswerAsync(s, a.Id)).PointsAwarded);
     }
 
+    // ── The typed answer beside a photo ──────────────────────────────────────
+
+    private async Task TypeAnswerAsync(Guid student, Guid assignment, string value)
+    {
+        await using var db = _db.NewContext();
+        var r = await AiTestServices.Grading(db, _db.NewContext, _config, _ai, _env).GetOrCreateSavedResultAsync(assignment, student);
+        var row = await db.StudentAnswers.FirstOrDefaultAsync(x => x.StudentResultId == r.Id && x.QuestionIndex == 0);
+        if (row is null) db.StudentAnswers.Add(new StudentAnswer { StudentResultId = r.Id, QuestionIndex = 0, QuestionId = "q0", AnswerValue = value });
+        else row.AnswerValue = value;
+        await db.SaveChangesAsync();
+    }
+
+    [Fact]
+    public async Task The_answer_the_student_typed_stays_theirs_the_reading_of_the_photo_is_kept_apart()
+    {
+        // 9709/12 Q2 in a real-AI run: the student typed 25.2, the photo's last line read "r = −2/3", and the
+        // teacher saw "r = −2/3" as the student's answer.
+        var (s, a) = await SetupAsync();
+        await TypeAnswerAsync(s, a.Id, "25.2");
+        var photo = await PhotoAsync(s, "PHOTO: Q2");
+
+        var outcome = await EvaluateAsync(s, a.Id, StepsJson("ar^2 = 3.2", "r = −2/3"), photo);
+
+        Assert.True(outcome.Success, outcome.Error);
+        var answer = await AnswerAsync(s, a.Id);
+        Assert.Equal("25.2", answer.AnswerValue);
+        Assert.Equal(photo, answer.ImagePath);
+        Assert.Equal("r = −2/3", AiCostReport.Verdict(answer)!.Steps.Last().Text);   // the reading, kept apart
+    }
+
+    [Fact]
+    public async Task An_answer_changed_while_the_photo_is_being_marked_is_not_replaced_by_the_late_result()
+    {
+        var (s, a) = await SetupAsync();
+        await TypeAnswerAsync(s, a.Id, "25.2");
+        var photo = await PhotoAsync(s, "PHOTO: Q2 late");
+        _ai.Delay = TimeSpan.FromMilliseconds(400);
+
+        var marking = EvaluateAsync(s, a.Id, StepsJson("ar^2 = 3.2", "r = −2/3"), photo);
+        await Task.Delay(100);
+        await TypeAnswerAsync(s, a.Id, "10.8");                          // the student changes the answer meanwhile
+        Assert.True((await marking).Success);
+
+        Assert.Equal("10.8", (await AnswerAsync(s, a.Id)).AnswerValue);
+    }
+
+    [Fact]
+    public async Task An_unfinished_marking_keeps_the_typed_answer()
+    {
+        var (s, a) = await SetupAsync();
+        await TypeAnswerAsync(s, a.Id, "25.2");
+        var photo = await PhotoAsync(s, "PHOTO: Q2 failing");
+        _ai.Fail = r => r.Kind == "grading" ? HttpStatusCode.ServiceUnavailable : null;
+
+        Assert.False((await EvaluateAsync(s, a.Id, StepsJson("r = −2/3"), photo)).Success);
+
+        var kept = await AnswerAsync(s, a.Id);
+        Assert.Equal("25.2", kept.AnswerValue);
+        Assert.True(GradingService.IsUnfinished(kept));
+    }
+
     // ── Older work ───────────────────────────────────────────────────────────
 
     [Fact]

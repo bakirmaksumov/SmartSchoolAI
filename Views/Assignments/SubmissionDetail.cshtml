@@ -219,7 +219,8 @@ else
                 <div class="bg-lighter rounded p-2 mb-2">
                   <small class="text-muted d-block mb-1"><i class="bx bx-user me-1"></i>Student's Answer:</small>
                   <span class="math-text @(isCorrect == false ? "text-danger" : "")" data-student-answer>
-                    @(string.IsNullOrEmpty(answer?.AnswerValue) ? "— No answer —" : answer.AnswerValue)
+                    @(!string.IsNullOrEmpty(answer?.AnswerValue) ? answer.AnswerValue
+                      : !string.IsNullOrEmpty(answer?.ImagePath) ? "— No typed answer: see the photo —" : "— No answer —")
                   </span>
                 </div>
               </div>

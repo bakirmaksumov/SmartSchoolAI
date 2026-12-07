@@ -86,10 +86,15 @@ public class SubmissionService
             if (_grader.IsGroupHeader(questions, q)) continue;   // a shared stem has nothing to answer
 
             var existing = result.StudentAnswers.FirstOrDefault(a => a.QuestionIndex == i);
-            if (existing != null && !string.IsNullOrEmpty(existing.ImagePath))
-                continue;                                            // a photographed solution, already marked
-
             var answerValue = form.TryGetValue($"q_{i}", out var v) ? (v ?? string.Empty) : string.Empty;
+            if (existing != null && !string.IsNullOrEmpty(existing.ImagePath))
+            {
+                // A photographed solution keeps the photo's marks; the answer the student typed beside it is stored
+                // as theirs (the photo's reading is kept apart, in GradingJson).
+                if (!GradingService.IsChoiceQuestion(q) && form.ContainsKey($"q_{i}")) existing.AnswerValue = answerValue;
+                continue;
+            }
+
             var isCorrect   = _grader.EvaluateTypedAnswer(q, answerValue);
 
             if (existing is null)
