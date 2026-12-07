@@ -223,7 +223,7 @@ test("teacher: the AI's marks for every answer page, beside the examiner's", asy
   for (const p of papers) {
     for (const l of levels) {
       await teacher.goto(`/Assignments/Details/${assignments[p.key]}?tab=students`);
-      await teacher.locator("#recipientTable tbody.recipient", { hasText: students[l].email }).getByRole("link", { name: "Review work" }).click();
+      await teacher.locator("#recipientTable tbody.recipient", { hasText: students[l].email }).getByRole("link", { name: /^(Review|Open) work$/ }).click();   // "Open work" when nothing waits for review
       await expect(teacher).toHaveURL(/SubmissionDetail/i);
       // The AI may still be marking (a photo whose marking did not finish is marked again after the hand-in).
       const marking = teacher.locator("#aiStillMarking, #aiMarkingSlow");
