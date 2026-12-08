@@ -383,6 +383,24 @@ public class AMathCourseTests : IDisposable
         var image = questions.Select(q => (string?)q!["imagePath"]).Single(p => p is not null)!;
         Assert.StartsWith($"{SmartSchoolAI.Services.QuestionAttachmentStorage.WebPrefix}/{assignmentId}/", image);
         Assert.NotNull(SmartSchoolAI.Services.QuestionAttachmentStorage.ResolveFromWebPath(env, image));
+        Assert.DoesNotContain(answerable, q => (bool)q!["requireDrawing"]!);
+    }
+
+    [Fact]
+    public async Task A_part_that_asks_for_a_drawing_is_answered_on_the_sketch_pad()
+    {
+        using var env = new FakeWebHostEnvironment();
+        var exercise = Catalog.ByKey("ps1-probability")!.Exercise("4B")!;
+        var questions = JsonNode.Parse(ExerciseToAssignment.Serialize(await ExerciseToAssignment.BuildAsync(env, exercise, Guid.NewGuid())))!.AsArray();
+
+        var drawn = questions.Where(q => (bool?)q!["requireDrawing"] == true).Select(q => (string)q!["title"]!).ToList();
+        Assert.Equal(2, drawn.Count);
+        Assert.All(drawn, t => Assert.StartsWith("Draw", t));
+        Assert.False(ExerciseToAssignment.AsksToDraw("Using a Venn diagram, or otherwise, find P(X ∪ Y)."));
+        Assert.False(ExerciseToAssignment.AsksToDraw("Complete the table."));
+        foreach (var t in new[] { "Sketch the graph of y = f(x).", "Copy and complete the tree diagram.", "Complete the Venn diagram.",
+                                  "Shade the region R.", "On the diagram, mark the point P.", "Stem text\n\nDraw a tree diagram." })
+            Assert.True(ExerciseToAssignment.AsksToDraw(t), t);
     }
 
     [Fact]

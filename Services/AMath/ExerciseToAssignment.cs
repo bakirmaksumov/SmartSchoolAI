@@ -74,9 +74,20 @@ public static class ExerciseToAssignment
             answerKey = note.Length > 0 ? $"{answer} ({note})" : answer,
             options = Array.Empty<string>(),
             imagePath,
-            marks = 1
+            marks = 1,
+            // "Draw a Venn diagram …", "Sketch …": answered on the sketch pad (over the question's figure, if any).
+            requireDrawing = boxes == 0 && AsksToDraw(title)
         };
     }
+
+    /// <summary>
+    /// The part asks the student to draw — "Draw …", "Sketch …", "Copy and complete the diagram …", "Complete the tree
+    /// diagram …", "Shade …", "Illustrate …", "Plot …", "On the diagram, …" — so every exercise added later gets the
+    /// sketch pad for such parts too.
+    /// </summary>
+    public static bool AsksToDraw(string text) =>
+        System.Text.RegularExpressions.Regex.IsMatch(text,
+            @"(^|\n)\s*(Draw|Sketch|Shade|Illustrate|Plot|Construct|On (the|this|a copy of the) (diagram|grid|graph)|Copy and complete|Complete the [\w\s-]*(diagram|graph|grid))\b");
 
     private static string Text(JsonNode? n) => n is JsonValue v && v.TryGetValue<string>(out var s) ? s.Trim() : "";
 
