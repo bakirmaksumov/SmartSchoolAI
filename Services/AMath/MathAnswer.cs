@@ -287,4 +287,34 @@ public static class MathAnswer
         }
         return compared >= 4;
     }
+
+    /// <summary>
+    /// Two equations in x and y are the same curve: left − right of one is a constant non-zero multiple of the other's at
+    /// the sample points, so "(x − 5)² + y² = 8", "x² + y² − 10x + 17 = 0" and "2x² + 2y² = 20x − 34" are one answer.
+    /// The answer must be an equation (have one "=").
+    /// </summary>
+    public static bool SameEquation(string? given, string key)
+    {
+        static Expr? Side(string? text)
+        {
+            var sides = (text ?? "").Split('=');
+            if (sides.Length != 2) return null;
+            return Parse($"({sides[0]}) - ({sides[1]})");
+        }
+        var g = Side(given); var k = Side(key);
+        if (g is null || k is null || g.Variables.Except(k.Variables).Any()) return false;
+        var vars = k.Variables.ToList();
+        double? ratio = null; var compared = 0;
+        for (var i = 0; i < Samples.Length; i++)
+        {
+            var values = vars.Select((v, j) => (v, Samples[(i + 5 * j) % Samples.Length])).ToDictionary(t => t.v, t => t.Item2);
+            var a = g.At(values); var b = k.At(values);
+            if (!double.IsFinite(a) || !double.IsFinite(b)) return false;
+            if (Math.Abs(b) < 1e-9) { if (Math.Abs(a) > 1e-7) return false; continue; }
+            ratio ??= a / b;
+            if (Math.Abs(ratio.Value) < 1e-9 || Math.Abs(a / b - ratio.Value) > 1e-7 * Math.Max(1, Math.Abs(ratio.Value))) return false;
+            compared++;
+        }
+        return compared >= 4;
+    }
 }

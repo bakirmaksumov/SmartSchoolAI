@@ -73,6 +73,40 @@ public class AMathController : Controller
         return await ChapterView(chapter);
     }
 
+    // ── Coursebook exercises (practice) ────────────────────────────────────
+
+    // GET /AMath/{book}/{chapter}/Exercise/{id} — one exercise of the coursebook ("3A"), every question as printed. The
+    // student checks a part and may open the book's answer. Practice only: nothing is saved, for students or teachers.
+    [HttpGet("/AMath/{book}/{slug}/Exercise/{id}")]
+    public IActionResult Exercise(string book, string slug, string id)
+    {
+        var chapter = _catalog.ByBookAndSlug(book, slug);
+        if (chapter?.Exercise(id) is not { } exercise) return NotFound();
+        return View("Exercise", new AMathExerciseViewModel { Chapter = chapter, Exercise = exercise, Preview = !IsStudent });
+    }
+
+    public sealed record ExerciseCheckBody(string? Part, JsonObject? Answers, bool Reveal);
+
+    // POST /AMath/{book}/{chapter}/Exercise/{id}/Check — one part: which boxes are right; with reveal, the book's answer
+    // (also for "show that" parts, which have no boxes). The keys never leave the server.
+    [HttpPost("/AMath/{book}/{slug}/Exercise/{id}/Check")]
+    [ValidateAntiForgeryToken]
+    [RequestSizeLimit(16 * 1024)]
+    public IActionResult CheckExercise(string book, string slug, string id, [FromBody] ExerciseCheckBody? body)
+    {
+        if (_catalog.ByBookAndSlug(book, slug)?.Exercise(id) is not { } exercise) return NotFound();
+        if (body?.Part is null || exercise.Test.Part(body.Part) is not { } part) return BadRequest(new { ok = false, error = "No such part." });
+        var given = body.Answers ?? new JsonObject();
+        var results = part.Inputs.Count == 0 ? new Dictionary<string, bool>() : ExitTest.Check(part, given);
+        var source = exercise.Test.Definition["questions"]!.AsArray().SelectMany(q => q!["parts"]!.AsArray()).First(p => (string?)p!["id"] == part.Id)!;
+        return Ok(new
+        {
+            ok = true, results, correct = results.Count > 0 && results.Values.All(v => v),
+            answer = body.Reveal ? (string?)source["answer"] ?? "" : null,
+            note = body.Reveal ? (string?)source["note"] : null
+        });
+    }
+
     private async Task<IActionResult> ChapterView(AMathChapter chapter)
     {
         var snapshot = IsStudent ? await _progress.GetAsync(CurrentUserId, chapter) : new AMathProgressService.Snapshot(null, Array.Empty<string>(), "{}");

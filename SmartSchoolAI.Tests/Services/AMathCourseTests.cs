@@ -315,4 +315,66 @@ public class AMathCourseTests : IDisposable
         Assert.Equal(new[] { mine.Id }, list);
         Assert.Equal(2, await new ExitTestService(_db.NewContext()).ReviewableBy(teacher.Id, admin: true).CountAsync());
     }
+
+    // ── Coursebook exercises (practice) ────────────────────────────────────
+
+    [Fact]
+    public void Coordinate_geometry_has_the_books_exercises_3A_to_3E_each_answered_by_its_own_key()
+    {
+        var chapter = Catalog.ByKey("pm1-coordinate-geometry")!;
+        Assert.Equal(new[] { "3A", "3B", "3C", "3D", "3E" }, chapter.Exercises.Select(e => e.Id));
+        Assert.Equal("/AMath/pm1/CoordinateGeometry/Exercise/3D", chapter.Exercise("3d")!.Path);
+        Assert.StartsWith("3.4 ", chapter.Exercise("3D")!.Section);
+
+        foreach (var ex in Catalog.Chapters.SelectMany(c => c.Exercises))
+        {
+            // The page never receives keys, the book's answers or the notes on them.
+            var pub = JsonNode.Parse(ex.Test.PublicJson)!.ToJsonString();
+            foreach (var hidden in new[] { "\"key\"", "\"answer\"", "\"note\"", "\"notes\"" }) Assert.DoesNotContain(hidden, pub);
+
+            foreach (var part in ex.Test.Parts.Where(p => p.Inputs.Count > 0))
+            {
+                // Every key read by the marking, and the key itself typed in is right.
+                var given = new JsonObject();
+                foreach (var i in part.Inputs)
+                {
+                    var k = part.Key[i.Id]!;
+                    given[i.Id] = i.Kind switch
+                    {
+                        "numbers" => string.Join(", ", k["values"]!.AsArray().Select(v => (string)v!)),
+                        "choice" => (int)k["value"]!,
+                        _ => (string?)k["value"] ?? (string)k["values"]![0]!
+                    };
+                }
+                Assert.True(ExitTest.Check(part, given).Values.All(v => v), $"{ex.Id} {part.Id}: its own key is not accepted.");
+            }
+        }
+    }
+
+    [Fact]
+    public void Equation_answers_are_the_same_curve_in_any_form()
+    {
+        Assert.True(MathAnswer.SameEquation("(x-5)^2+y^2=8", "(x-5)^2+y^2-8 = 0"));
+        Assert.True(MathAnswer.SameEquation("x² + y² − 10x + 17 = 0", "(x-5)^2+y^2=8"));
+        Assert.True(MathAnswer.SameEquation("2x^2+2y^2=20x-34", "(x-5)^2+y^2=8"));
+        Assert.False(MathAnswer.SameEquation("(x-5)^2+y^2=9", "(x-5)^2+y^2=8"));
+        Assert.False(MathAnswer.SameEquation("(x+5)^2+y^2=8", "(x-5)^2+y^2=8"));
+        Assert.False(MathAnswer.SameEquation("(x-5)^2+y^2-8", "(x-5)^2+y^2=8"));       // not an equation
+        Assert.False(MathAnswer.SameEquation("0=0", "(x-5)^2+y^2=8"));
+    }
+
+    [Fact]
+    public void Two_points_or_two_circles_may_be_given_in_either_order()
+    {
+        var ex = Catalog.ByKey("pm1-coordinate-geometry")!.Exercise("3E")!.Test;
+        var points = ex.Part("q5a")!;                                                     // A(0, 6), B(8, 10)
+        var swapped = new JsonObject { ["xA"] = "8", ["yA"] = "10", ["xB"] = "0", ["yB"] = "6" };
+        Assert.True(ExitTest.Check(points, swapped).Values.All(v => v));
+        var mixed = new JsonObject { ["xA"] = "8", ["yA"] = "6", ["xB"] = "0", ["yB"] = "10" };   // x of one, y of the other
+        Assert.False(ExitTest.Check(points, mixed).Values.All(v => v));
+
+        var circles = Catalog.ByKey("pm1-coordinate-geometry")!.Exercise("3D")!.Test.Part("q8")!;
+        var r = ExitTest.Check(circles, new JsonObject { ["eq1"] = "(x-5)^2+(y-4)^2=8", ["eq2"] = "(x-5)^2+(y-1)^2=8" });
+        Assert.Equal(1, r.Values.Count(v => v));                                         // the right one is marked right
+    }
 }

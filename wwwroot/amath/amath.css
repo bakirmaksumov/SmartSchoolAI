@@ -301,3 +301,18 @@ html.dark-style .amath {
 .amath .am-keypoint-body ul { margin: .25rem 0; padding-left: 1.25rem; }
 html.dark-style .amath .am-keypoint { background: #43392a; border-color: #f15a29; }
 html.dark-style .amath .am-keypoint-body { color: var(--am-ink); }
+
+/* Coursebook exercises (exercise.js): tabs 3A 3B …, Check / Show answer under each part, ✓ / ✗ beside each box. */
+.amath .am-ex-tabs { display: flex; flex-wrap: wrap; gap: .4rem; }
+.amath .am-ex-tab { padding: .3rem .8rem; border: 1px solid var(--am-border); border-radius: 999px; color: var(--am-ink); text-decoration: none; font-weight: 600; }
+.amath .am-ex-tab.active { background: var(--am-accent); border-color: var(--am-accent); color: #fff; }
+.amath .am-ex-actions { display: flex; gap: .5rem; margin-top: .6rem; }
+.amath .am-btn-sm { padding: .3rem .8rem; font-size: .85rem; }
+.amath .am-in-wide input[type=text] { min-width: 18rem; }
+.amath .am-mark { display: inline-flex; width: 1.4rem; font-size: 1.3rem; }
+.amath .am-mark-good { color: var(--am-green); }
+.amath .am-mark-bad { color: #c2410c; }
+.amath .am-ex-result:empty { display: none; }
+.amath .am-exercises { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.amath .am-ex-figs { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-end; }
+.amath .am-ex-figs img { max-width: 100%; max-height: 240px; width: auto; }

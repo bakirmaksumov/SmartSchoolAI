@@ -1,0 +1,403 @@
+{
+ "chapter": "pm1-coordinate-geometry",
+ "exercise": "3E",
+ "section": "3.5",
+ "version": 1,
+ "title": "Exercise 3E",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 3,
+  "exercise": "Exercise 3E",
+  "printed": [
+   90,
+   91
+  ],
+  "pdf": [
+   102,
+   103
+  ],
+  "answers": {
+   "printed": [
+    296,
+    297
+   ],
+   "pdf": [
+    308,
+    309
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Find the points of intersection of the line $y=x-3$ and the circle $(x-3)^2+(y+2)^2=20$.",
+   "parts": [
+    {
+     "id": "q1",
+     "label": "",
+     "prompt": "",
+     "answer": "$(-1, -4)$, $(5, 2)$",
+     "inputs": [
+      {
+       "id": "x1",
+       "kind": "number",
+       "label": "1st point: x ="
+      },
+      {
+       "id": "y1",
+       "kind": "number",
+       "label": "y ="
+      },
+      {
+       "id": "x2",
+       "kind": "number",
+       "label": "2nd point: x ="
+      },
+      {
+       "id": "y2",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x1": {
+       "value": "-1"
+      },
+      "y1": {
+       "value": "-4"
+      },
+      "x2": {
+       "value": "5"
+      },
+      "y2": {
+       "value": "2"
+      }
+     },
+     "anyOrder": [
+      [
+       "x1",
+       "y1"
+      ],
+      [
+       "x2",
+       "y2"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "The line $2x-y+3=0$ intersects the circle $x^2+y^2-4x+6y-12=0$ at two points, $D$ and $E$.\nFind the length of $DE$.",
+   "parts": [
+    {
+     "id": "q2",
+     "label": "",
+     "prompt": "",
+     "answer": "$2\\sqrt{5}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "DE ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2sqrt(5)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Show that the line $3x+y=6$ is a tangent to the circle $x^2+y^2+4x+16y+28=0$.",
+   "parts": [
+    {
+     "id": "q3",
+     "label": "",
+     "prompt": "",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "Find the set of values of $m$ for which the line $y=mx+1$ intersects the circle $(x-7)^2+(y-5)^2=20$ at two distinct points.",
+   "parts": [
+    {
+     "id": "q4",
+     "label": "",
+     "prompt": "",
+     "answer": "$-\\dfrac{2}{29}<m<2$",
+     "inputs": [
+      {
+       "id": "lo",
+       "kind": "number",
+       "label": ""
+      },
+      {
+       "id": "hi",
+       "kind": "number",
+       "label": "< m <"
+      }
+     ],
+     "key": {
+      "lo": {
+       "value": "-2/29"
+      },
+      "hi": {
+       "value": "2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "The line $2y-x=12$ intersects the circle $x^2+y^2-10x-12y+36=0$ at the points $A$ and $B$.",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "Find the coordinates of the points $A$ and $B$.",
+     "answer": "$(0, 6)$, $(8, 10)$",
+     "inputs": [
+      {
+       "id": "xA",
+       "kind": "number",
+       "label": "1st point: x ="
+      },
+      {
+       "id": "yA",
+       "kind": "number",
+       "label": "y ="
+      },
+      {
+       "id": "xB",
+       "kind": "number",
+       "label": "2nd point: x ="
+      },
+      {
+       "id": "yB",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "xA": {
+       "value": "0"
+      },
+      "yA": {
+       "value": "6"
+      },
+      "xB": {
+       "value": "8"
+      },
+      "yB": {
+       "value": "10"
+      }
+     },
+     "anyOrder": [
+      [
+       "xA",
+       "yA"
+      ],
+      [
+       "xB",
+       "yB"
+      ]
+     ]
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "Find the equation of the perpendicular bisector of $AB$.",
+     "answer": "$y=-2x+16$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "-2x+16"
+      }
+     }
+    },
+    {
+     "id": "q5c",
+     "label": "c",
+     "prompt": "The perpendicular bisector of $AB$ intersects the circle at the points $P$ and $Q$.\nFind the exact coordinates of $P$ and $Q$.",
+     "answer": "$(5-\\sqrt{5}, 6+2\\sqrt{5})$, $(5+\\sqrt{5}, 6-2\\sqrt{5})$",
+     "inputs": [
+      {
+       "id": "xP",
+       "kind": "number",
+       "label": "1st point: x ="
+      },
+      {
+       "id": "yP",
+       "kind": "number",
+       "label": "y ="
+      },
+      {
+       "id": "xQ",
+       "kind": "number",
+       "label": "2nd point: x ="
+      },
+      {
+       "id": "yQ",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "xP": {
+       "value": "5-sqrt(5)"
+      },
+      "yP": {
+       "value": "6+2sqrt(5)"
+      },
+      "xQ": {
+       "value": "5+sqrt(5)"
+      },
+      "yQ": {
+       "value": "6-2sqrt(5)"
+      }
+     },
+     "anyOrder": [
+      [
+       "xP",
+       "yP"
+      ],
+      [
+       "xQ",
+       "yQ"
+      ]
+     ]
+    },
+    {
+     "id": "q5d",
+     "label": "d",
+     "prompt": "Find the exact area of quadrilateral $APBQ$.",
+     "answer": "$20\\sqrt{5}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "20sqrt(5)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": "PS",
+   "stem": "Show that the circles $x^2+y^2=25$ and $x^2+y^2-24x-18y+125=0$ touch each other.\nFind the coordinates of the point where they touch.\n[This question is taken from Can we show that these two circles touch? on the Underground\nMathematics website.]",
+   "parts": [
+    {
+     "id": "q6",
+     "label": "",
+     "prompt": "",
+     "answer": "$(4, 3)$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "4"
+      },
+      "y": {
+       "value": "3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": "PS",
+   "stem": "Two circles have the following properties:\n• the $x$-axis is a common tangent to the circles\n• the point $(8, 2)$ lies on both circles\n• the centre of each circle lies on the line $x+2y=22$.",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "Find the equation of each circle.",
+     "answer": "$(x-12)^2+(y-5)^2=25$ and\n$(x-2)^2+(y-10)^2=100$",
+     "inputs": [
+      {
+       "id": "eq1",
+       "kind": "equation",
+       "label": "1st circle: "
+      },
+      {
+       "id": "eq2",
+       "kind": "equation",
+       "label": "2nd circle: "
+      }
+     ],
+     "key": {
+      "eq1": {
+       "value": "(x-12)^2+(y-5)^2=25"
+      },
+      "eq2": {
+       "value": "(x-2)^2+(y-10)^2=100"
+      }
+     },
+     "anyOrder": [
+      [
+       "eq1"
+      ],
+      [
+       "eq2"
+      ]
+     ]
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "Prove that the line $4x+3y=88$ is a common tangent to these circles.\n[Inspired by Can we find the two circles that satisfy these three conditions? on the Underground\nMathematics website.]",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  }
+ ]
+}

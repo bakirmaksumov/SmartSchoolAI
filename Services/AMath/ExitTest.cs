@@ -8,7 +8,10 @@ namespace SmartSchoolAI.Services.AMath;
 public sealed record ExitInput(string Id, string Kind, int Options);
 
 /// <summary>One part of an exit test question: what it is worth, its boxes, and its key (kept on the server).</summary>
-public sealed record ExitPart(string QuestionId, string Id, string Label, decimal Marks, IReadOnlyList<ExitInput> Inputs, JsonObject Key)
+/// <param name="AnyOrder">Groups of boxes that may be given in any order as wholes: [["eq1"],["eq2"]] for two circles,
+/// [["xP","yP"],["xQ","yQ"]] for two points the question does not tell apart.</param>
+public sealed record ExitPart(string QuestionId, string Id, string Label, decimal Marks, IReadOnlyList<ExitInput> Inputs, JsonObject Key,
+    IReadOnlyList<IReadOnlyList<string>>? AnyOrder = null)
 {
     public bool Manual => Inputs.Any(i => i.Kind is "text" or "drawing");
 }
@@ -46,17 +49,23 @@ public sealed class ExitTest
                 var key = p["key"] as JsonObject ?? new JsonObject();
                 foreach (var input in inputs.Where(i => i.Kind is not ("text" or "drawing")))
                     if (key[input.Id] is null) throw new InvalidDataException($"{path}: part {pid} has no key for {input.Id}.");
-                parts.Add(new ExitPart(qid, pid, (string?)p["label"] ?? "", (decimal)(double)p["marks"]!, inputs, key));
+                // A coursebook exercise gives no marks: each part counts 1.
+                var anyOrder = p["anyOrder"]?.AsArray().Select(g => (IReadOnlyList<string>)g!.AsArray().Select(x => (string)x!).ToList()).ToList();
+                if (anyOrder is not null && (anyOrder.Select(g => g.Count).Distinct().Count() != 1
+                        || anyOrder.SelectMany(g => g).Any(id => inputs.All(i => i.Id != id))))
+                    throw new InvalidDataException($"{path}: part {pid} has a wrong anyOrder.");
+                parts.Add(new ExitPart(qid, pid, (string?)p["label"] ?? "", (decimal)((double?)p["marks"] ?? 1), inputs, key, anyOrder));
             }
         }
 
-        // What the page receives: everything but the keys, the solutions and the internal notes.
+        // What the page receives: everything but the keys, the solutions, the book's answers (an exercise shows them
+        // on request) and the internal notes.
         var pub = (JsonObject)def.DeepClone();
         foreach (var q in pub["questions"]!.AsArray())
             foreach (var p in q!["parts"]!.AsArray())
             {
                 var part = p!.AsObject();
-                part.Remove("key"); part.Remove("solution"); part.Remove("criteria");
+                part.Remove("key"); part.Remove("solution"); part.Remove("criteria"); part.Remove("answer"); part.Remove("note");
             }
         pub.Remove("notes");
         return new ExitTest
@@ -87,10 +96,43 @@ public sealed class ExitTest
                 continue;
             }
             if (blank) { results[part.Id] = new PartResult("blank", 0, part.Marks); continue; }
-            var right = part.Inputs.All(i => Correct(i, given[i.Id], part.Key[i.Id]!));
+            var right = Check(part, given).Values.All(v => v);
             results[part.Id] = new PartResult(right ? "correct" : "incorrect", right ? part.Marks : 0, part.Marks);
         }
         return results;
+    }
+
+    /// <summary>
+    /// Each box of a part: right or not. Boxes in an anyOrder group are matched to the keys in the order that gets the
+    /// most of them right (the two points, or the two circles, in either order).
+    /// </summary>
+    public static Dictionary<string, bool> Check(ExitPart part, JsonObject given)
+    {
+        var byId = part.Inputs.ToDictionary(i => i.Id);
+        var result = part.Inputs.ToDictionary(i => i.Id, i => Correct(i, given[i.Id], part.Key[i.Id] ?? new JsonObject()));
+        if (part.AnyOrder is not { Count: > 1 } groups) return result;
+        Dictionary<string, bool>? best = null;
+        foreach (var order in Permutations(Enumerable.Range(0, groups.Count).ToList()))
+        {
+            var trial = new Dictionary<string, bool>();
+            for (var g = 0; g < groups.Count; g++)
+                for (var j = 0; j < groups[g].Count; j++)
+                {
+                    var id = groups[g][j]; var keyId = groups[order[g]][j];
+                    trial[id] = Correct(byId[id], given[id], part.Key[keyId]!);
+                }
+            if (best is null || trial.Values.Count(v => v) > best.Values.Count(v => v)) best = trial;
+        }
+        foreach (var (id, ok) in best!) result[id] = ok;
+        return result;
+    }
+
+    private static IEnumerable<List<int>> Permutations(List<int> items)
+    {
+        if (items.Count <= 1) { yield return items; yield break; }
+        foreach (var first in items)
+            foreach (var rest in Permutations(items.Where(i => i != first).ToList()))
+                yield return new List<int> { first }.Concat(rest).ToList();
     }
 
     private static bool IsBlank(JsonNode? n) => n switch
@@ -147,6 +189,12 @@ public sealed class ExitTest
                 // factors, so typing the polynomial back unfactorised is not accepted.
                 if ((int?)key["factors"] is { } n && BracketedFactors(text) < n) return false;
                 return accepted.Any(a => MathAnswer.SameExpression(text, a, plusC));
+            }
+            case "equation":
+            {
+                var text = Text(given);
+                var accepted = key["values"] is JsonArray alts ? alts.Select(a => (string)a!).ToList() : new List<string> { (string)key["value"]! };
+                return accepted.Any(a => MathAnswer.SameEquation(text, a));
             }
             case "choice":
                 return given is JsonValue v && v.TryGetValue<int>(out var pick) && pick == (int)key["value"]!;

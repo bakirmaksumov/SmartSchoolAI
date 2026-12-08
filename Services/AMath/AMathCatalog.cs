@@ -16,6 +16,16 @@ public sealed record AMathLabShape(Dictionary<string, int[]> Params, int[] Found
 /// <summary>Where a printed item is: the page in the book and the page of the PDF.</summary>
 public sealed record AMathPage(int Printed, int Pdf);
 
+/// <summary>
+/// One exercise of the coursebook ("3A"), every question and part as printed, for practice: the student checks each
+/// part and may open the book's answer. Same file format and marking as the exit test (Data/AMath/{book}/exercises).
+/// </summary>
+/// <param name="Section">The chapter section it follows ("3.1 Length of a line segment and midpoint"), when known.</param>
+public sealed record AMathExercise(string Id, string Section, string Path, ExitTest Test)
+{
+    public int QuestionCount => Test.Definition["questions"]!.AsArray().Count;
+}
+
 public sealed class AMathBook
 {
     public string Key { get; init; } = "";
@@ -62,6 +72,11 @@ public sealed class AMathChapter
     public string LessonJson { get; init; } = "{}";
 
     public ExitTest? Exit { get; init; }
+
+    /// <summary>The coursebook's exercises of this chapter (3A, 3B, …), in the book's order. Shown even while the
+    /// chapter's lesson is in preparation.</summary>
+    public IReadOnlyList<AMathExercise> Exercises { get; set; } = Array.Empty<AMathExercise>();
+    public AMathExercise? Exercise(string id) => Exercises.FirstOrDefault(e => string.Equals(e.Id, id, StringComparison.OrdinalIgnoreCase));
 
     public IReadOnlyList<AMathSlide> Slides { get; init; } = Array.Empty<AMathSlide>();
     public IReadOnlyDictionary<string, AMathQuestionShape> Questions { get; init; } = new Dictionary<string, AMathQuestionShape>();
@@ -147,12 +162,30 @@ public sealed class AMathCatalog
             Engine = engine, Path = common.Path, Sections = common.Sections, SyllabusTopics = common.Syllabus, EndOfChapter = common.Eoc,
             Papers = common.Papers, Exit = exit, Summary = summary
         };
-        return engine switch
+        var chapter = engine switch
         {
             "quadratics" => LoadQuadratics(dir, book, common.Key, common.Slug, common.Number, common.Path, common.Sections, common.Syllabus, common.Eoc, exit),
             "lesson" => LoadLesson(dir, book, (string)c["content"]!, common.Key, common.Slug, common.Number, common.Title, common.Path, common.Sections, common.Syllabus, common.Eoc, common.Papers, exit),
             _ => Plain("")
         };
+        chapter.Exercises = LoadExercises(dir, book, c, chapter);
+        return chapter;
+    }
+
+    /// <summary>The chapter's exercises listed in course.json ("exercises": ["3A", …]), from {book}/exercises/{id}.json.</summary>
+    private static List<AMathExercise> LoadExercises(string dir, AMathBook book, JsonObject c, AMathChapter chapter)
+    {
+        var list = new List<AMathExercise>();
+        foreach (var id in c["exercises"]?.AsArray().Select(e => (string)e!) ?? Enumerable.Empty<string>())
+        {
+            var test = ExitTest.Load(System.IO.Path.Combine(dir, book.Key, "exercises", id + ".json"), chapter.Key);
+            if (!string.Equals((string?)test.Definition["exercise"], id, StringComparison.Ordinal))
+                throw new InvalidDataException($"{book.Key}/exercises/{id}.json: exercise is not {id}.");
+            var sectionId = (string?)test.Definition["section"];
+            var section = sectionId is null ? "" : chapter.Sections.FirstOrDefault(s => s.StartsWith(sectionId + " ")) ?? sectionId;
+            list.Add(new AMathExercise(id, section, $"/AMath/{book.Key}/{chapter.Slug}/Exercise/{id}", test));
+        }
+        return list;
     }
 
     // ── Quadratics: the client's chapter, slide for slide ──────────────────

@@ -33,6 +33,14 @@ public class AMathChapterViewModel
     public JsonObject? Exit { get; init; }
 }
 
+/// <summary>A coursebook exercise for practice (no keys in it), with the chapter's other exercises for the tabs.</summary>
+public class AMathExerciseViewModel
+{
+    public AMathChapter Chapter { get; init; } = null!;
+    public AMathExercise Exercise { get; init; } = null!;
+    public bool Preview { get; init; }
+}
+
 public sealed record AMathReviewRow(Guid Id, string Chapter, string Book, int Number, bool NeedsReview, AMathAttemptStatus Status,
     decimal Score, decimal MaxScore, DateTime? SubmittedAt, string Student, string Email);
 

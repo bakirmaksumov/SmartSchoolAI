@@ -1,0 +1,86 @@
+import { expect, test } from "@playwright/test";
+import { signInAs } from "./helpers";
+
+// Coursebook exercises for practice (PM1 chapter 3, Exercises 3A–3E): reached from the course page and the chapter,
+// every question as printed with its diagram, a part checked on the server (✓ / ✗ per box), the book's answer on
+// request, "show that" parts with the answer only. The page never has the keys; nothing is saved.
+const base = "/AMath/pm1/CoordinateGeometry/Exercise";
+
+test("a student practises Exercise 3D: checks answers, opens the book's answer", async ({ page }) => {
+  await signInAs(page, "student");
+  await page.goto("/AMath?book=pm1");
+  const links = page.locator('[data-exercises="pm1-coordinate-geometry"] a');
+  await expect(links).toHaveText(["3A", "3B", "3C", "3D", "3E"]);
+  await links.filter({ hasText: "3D" }).click();
+  await expect(page).toHaveURL(`${base}/3D`);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Exercise 3D");
+  await expect(page.locator("#exercise-section")).toContainText("3.4 The equation of a circle");
+  await expect(page.locator("[data-question]")).toHaveCount(17);
+  await expect(page.locator(".katex").first()).toBeVisible();
+
+  // No key and no book answer in what the page received.
+  const html = await page.content();
+  expect(html).not.toContain('"key"');
+  expect(html).not.toContain('"answer"');
+
+  // Q2a: centre (0, 0), radius 8 — an equation, accepted in any form.
+  const q2a = page.locator('[data-part="q2a"]');
+  await q2a.locator("input").fill("(x-1)^2+y^2=64");
+  await q2a.getByRole("button", { name: "Check" }).click();
+  await expect(q2a.locator("[data-result]")).toHaveAttribute("data-state", "incorrect");
+  await expect(q2a.locator(".am-mark-bad")).toHaveCount(1);
+  await q2a.locator("input").fill("x^2 + y^2 - 64 = 0");
+  await q2a.locator("input").press("Enter");
+  await expect(q2a.locator("[data-result]")).toHaveAttribute("data-state", "correct");
+  await expect(q2a.locator(".am-mark-good")).toHaveCount(1);
+
+  // Q8: the two circles in either order.
+  const q8 = page.locator('[data-part="q8"]');
+  await q8.locator("input").nth(0).fill("(x-5)^2+(y-4)^2=8");
+  await q8.locator("input").nth(1).fill("(x-5)^2+y^2=8");
+  await q8.getByRole("button", { name: "Check" }).click();
+  await expect(q8.locator("[data-result]")).toHaveAttribute("data-state", "correct");
+
+  // Show answer: the book's answer, typeset.
+  await q8.getByRole("button", { name: "Show answer" }).click();
+  await expect(q8.locator("[data-result]")).toHaveAttribute("data-state", "answer");
+  await expect(q8.locator("[data-result] .katex").first()).toBeVisible();
+
+  // A "show that" part: no boxes, the answer only.
+  const q17 = page.locator('[data-question="q17"]');
+  await expect(q17.locator("figure img")).toHaveCount(2);
+  expect(await q17.locator("figure img").first().evaluate(i => (i as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+
+  await page.getByRole("link", { name: /Exercise 3E/ }).click();
+  await expect(page).toHaveURL(`${base}/3E`);
+  const q3 = page.locator('[data-part="q3"]');
+  await expect(q3.locator("input")).toHaveCount(0);
+  await expect(q3.getByRole("button", { name: "Check" })).toHaveCount(0);
+  await q3.getByRole("button", { name: "Show answer" }).click();
+  await expect(q3.locator("[data-result]")).toContainText("Proof");
+
+  // An inequality as its two ends: −2/29 < m < 2 (the book's answer).
+  const q4 = page.locator('[data-part="q4"]');
+  await q4.locator("input").nth(0).fill("-2/29");
+  await q4.locator("input").nth(1).fill("2");
+  await q4.getByRole("button", { name: "Check" }).click();
+  await expect(q4.locator("[data-result]")).toHaveAttribute("data-state", "correct");
+});
+
+test("the chapter links its exercises; a teacher can practise too; an unknown exercise is not found", async ({ page }) => {
+  await signInAs(page, "teacher");
+  await page.goto("/AMath/pm1/CoordinateGeometry");
+  await page.locator("#chapter-exercises").getByRole("link", { name: "Exercise 3C" }).click();
+  await expect(page).toHaveURL(`${base}/3C`);
+  const q10 = page.locator('[data-question="q10"]');
+  await expect(q10.locator("figure img")).toHaveCount(1);
+  const part = page.locator('[data-part="q10a"]');
+  for (const [i, v] of ["4", "6", "10", "3"].entries()) await part.locator("input").nth(i).fill(v);
+  await part.getByRole("button", { name: "Check" }).click();
+  await expect(part.locator("[data-result]")).toHaveAttribute("data-state", "correct");
+
+  // Checking without the page's token is refused.
+  const refused = await page.request.post(`${base}/3C/Check`, { data: { part: "q10a", answers: {}, reveal: true } });
+  expect(refused.status()).toBe(400);
+  expect((await page.request.get(`${base}/3Z`)).status()).toBe(404);
+});

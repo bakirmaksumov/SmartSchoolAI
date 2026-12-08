@@ -1,0 +1,67 @@
+@model SmartSchoolAI.ViewModels.AMathExerciseViewModel
+@using System.Text.Json
+@*
+  One exercise of the coursebook (3A, 3B, …) for practice: every question and part as printed. A part is checked on the
+  server (the keys never reach the page) and the book's answer can be opened at any time. Nothing is saved.
+*@
+@{
+    var c = Model.Chapter;
+    var ex = Model.Exercise;
+    var index = c.Exercises.ToList().IndexOf(ex);
+    var previous = index > 0 ? c.Exercises[index - 1] : null;
+    var next = index < c.Exercises.Count - 1 ? c.Exercises[index + 1] : null;
+    ViewData["Title"] = $"Exercise {ex.Id} · {c.Title}";
+    // Serialised with the default encoder (<, > and & as \u escapes): safe inside a <script> element.
+    var config = JsonSerializer.Serialize(new { checkUrl = ex.Path + "/Check" });
+}
+@section Styles {
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+  <link rel="stylesheet" href="~/amath/amath.css" asp-append-version="true" />
+}
+
+<div class="amath" id="amath-exercise" data-exercise="@ex.Id">
+  <nav aria-label="Breadcrumb" class="am-crumbs">
+    <a href="/AMath">Cambridge Mathematics 9709</a> <span aria-hidden="true">/</span> <a href="/AMath?book=@c.BookKey">@c.Course</a> <span aria-hidden="true">/</span>
+    @if (c.Available) { <a href="@c.Path">@c.Title</a> } else { <span>@c.Title</span> } <span aria-hidden="true">/</span>
+    <span aria-current="page">Exercise @ex.Id</span>
+  </nav>
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+    <h1 class="am-title mb-0 me-auto">Exercise @ex.Id</h1>
+    <span class="am-chip am-chip-muted">Chapter @c.Number · @c.Title</span>
+  </div>
+  @if (ex.Section.Length > 0) { <p class="text-muted mb-2" id="exercise-section">Section @ex.Section</p> }
+
+  <nav class="am-ex-tabs mb-3" aria-label="Exercises of this chapter">
+    @foreach (var e in c.Exercises)
+    {
+      <a class="am-ex-tab @(e == ex ? "active" : "")" href="@e.Path" @(e == ex ? "aria-current=page" : "")>@e.Id</a>
+    }
+  </nav>
+
+  <div class="am-note am-note-info" role="note">
+    <i class="bx bx-edit-alt me-1" aria-hidden="true"></i>Practice: type your answer and press <strong>Check</strong>, or open the book's answer with <strong>Show answer</strong>.
+    Exact values as <code>3√2</code> or <code>sqrt(5)/2</code>, fractions as <code>-2/29</code>; an equation in full, e.g. <code>(x-5)^2+y^2=8</code>. Nothing is saved.
+  </div>
+
+  <section class="am-card am-stage" aria-label="Questions">
+    <article id="exercise" class="amath-lesson"></article>
+  </section>
+
+  <div class="am-bar">
+    <span class="am-spacer"></span>
+    @if (previous is not null) { <a class="am-btn am-btn-outline" href="@previous.Path" id="previous-exercise"><i class="bx bx-chevron-left" aria-hidden="true"></i>Exercise @previous.Id</a> }
+    @if (next is not null) { <a class="am-btn am-btn-primary" href="@next.Path" id="next-exercise">Exercise @next.Id <i class="bx bx-chevron-right" aria-hidden="true"></i></a> }
+  </div>
+  <p class="text-muted small mt-3 mb-0">From the @c.Course, used with the school's permission. Answers are the book's.</p>
+</div>
+
+<div id="amath-token" hidden>@Html.AntiForgeryToken()</div>
+
+@section Scripts {
+  <script type="application/json" id="exercise-data">@Html.Raw(ex.Test.PublicJson)</script>
+  <script type="application/json" id="exercise-config">@Html.Raw(config)</script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
+  <script src="~/amath/math.js" asp-append-version="true"></script>
+  <script src="~/amath/exercise.js" asp-append-version="true"></script>
+}

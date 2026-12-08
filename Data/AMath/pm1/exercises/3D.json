@@ -1,0 +1,865 @@
+{
+ "chapter": "pm1-coordinate-geometry",
+ "exercise": "3D",
+ "section": "3.4",
+ "version": 1,
+ "title": "Exercise 3D",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 3,
+  "exercise": "Exercise 3D",
+  "printed": [
+   87,
+   89
+  ],
+  "pdf": [
+   99,
+   101
+  ],
+  "answers": {
+   "printed": [
+    296,
+    297
+   ],
+   "pdf": [
+    308,
+    309
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Find the centre and the radius of each of the following circles.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$x^2+y^2=16$",
+     "answer": "$(0, 0), 4$",
+     "inputs": [
+      {
+       "id": "cx",
+       "kind": "number",
+       "label": "centre x="
+      },
+      {
+       "id": "cy",
+       "kind": "number",
+       "label": "y="
+      },
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "radius ="
+      }
+     ],
+     "key": {
+      "cx": {
+       "value": "0"
+      },
+      "cy": {
+       "value": "0"
+      },
+      "r": {
+       "value": "4"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$2x^2+2y^2=9$",
+     "answer": "$(0, 0), \\dfrac{3\\sqrt{2}}{2}$",
+     "inputs": [
+      {
+       "id": "cx",
+       "kind": "number",
+       "label": "centre x="
+      },
+      {
+       "id": "cy",
+       "kind": "number",
+       "label": "y="
+      },
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "radius ="
+      }
+     ],
+     "key": {
+      "cx": {
+       "value": "0"
+      },
+      "cy": {
+       "value": "0"
+      },
+      "r": {
+       "value": "3sqrt(2)/2"
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$x^2+(y-2)^2=25$",
+     "answer": "$(0, 2), 5$",
+     "inputs": [
+      {
+       "id": "cx",
+       "kind": "number",
+       "label": "centre x="
+      },
+      {
+       "id": "cy",
+       "kind": "number",
+       "label": "y="
+      },
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "radius ="
+      }
+     ],
+     "key": {
+      "cx": {
+       "value": "0"
+      },
+      "cy": {
+       "value": "2"
+      },
+      "r": {
+       "value": "5"
+      }
+     }
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "$(x-5)^2+(y+3)^2=4$",
+     "answer": "$(5, -3), 2$",
+     "inputs": [
+      {
+       "id": "cx",
+       "kind": "number",
+       "label": "centre x="
+      },
+      {
+       "id": "cy",
+       "kind": "number",
+       "label": "y="
+      },
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "radius ="
+      }
+     ],
+     "key": {
+      "cx": {
+       "value": "5"
+      },
+      "cy": {
+       "value": "-3"
+      },
+      "r": {
+       "value": "2"
+      }
+     }
+    },
+    {
+     "id": "q1e",
+     "label": "e",
+     "prompt": "$(x+7)^2+y^2=18$",
+     "answer": "$(-7, 0), 3\\sqrt{2}$",
+     "inputs": [
+      {
+       "id": "cx",
+       "kind": "number",
+       "label": "centre x="
+      },
+      {
+       "id": "cy",
+       "kind": "number",
+       "label": "y="
+      },
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "radius ="
+      }
+     ],
+     "key": {
+      "cx": {
+       "value": "-7"
+      },
+      "cy": {
+       "value": "0"
+      },
+      "r": {
+       "value": "3sqrt(2)"
+      }
+     }
+    },
+    {
+     "id": "q1f",
+     "label": "f",
+     "prompt": "$2(x-3)^2+2(y+4)^2=45$",
+     "answer": "$(3, -4), \\dfrac{3\\sqrt{10}}{2}$",
+     "inputs": [
+      {
+       "id": "cx",
+       "kind": "number",
+       "label": "centre x="
+      },
+      {
+       "id": "cy",
+       "kind": "number",
+       "label": "y="
+      },
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "radius ="
+      }
+     ],
+     "key": {
+      "cx": {
+       "value": "3"
+      },
+      "cy": {
+       "value": "-4"
+      },
+      "r": {
+       "value": "3sqrt(10)/2"
+      }
+     }
+    },
+    {
+     "id": "q1g",
+     "label": "g",
+     "prompt": "$x^2+y^2-8x+20y+110=0$",
+     "answer": "$(4, -10), \\sqrt{6}$",
+     "inputs": [
+      {
+       "id": "cx",
+       "kind": "number",
+       "label": "centre x="
+      },
+      {
+       "id": "cy",
+       "kind": "number",
+       "label": "y="
+      },
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "radius ="
+      }
+     ],
+     "key": {
+      "cx": {
+       "value": "4"
+      },
+      "cy": {
+       "value": "-10"
+      },
+      "r": {
+       "value": "sqrt(6)"
+      }
+     }
+    },
+    {
+     "id": "q1h",
+     "label": "h",
+     "prompt": "$2x^2+2y^2-14x-10y-163=0$",
+     "answer": "$(3\\frac{1}{2}, 2\\frac{1}{2}), 10$",
+     "inputs": [
+      {
+       "id": "cx",
+       "kind": "number",
+       "label": "centre x="
+      },
+      {
+       "id": "cy",
+       "kind": "number",
+       "label": "y="
+      },
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "radius ="
+      }
+     ],
+     "key": {
+      "cx": {
+       "value": "3.5"
+      },
+      "cy": {
+       "value": "2.5"
+      },
+      "r": {
+       "value": "10"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Find the equation of each of the following circles.",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "centre $(0, 0)$, radius $8$",
+     "answer": "$x^2+y^2=64$",
+     "inputs": [
+      {
+       "id": "eq",
+       "kind": "equation",
+       "label": "Equation:"
+      }
+     ],
+     "key": {
+      "eq": {
+       "value": "x^2+y^2-64 = 0"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "centre $(5, -2)$, radius $4$",
+     "answer": "$(x-5)^2+(y+2)^2=16$",
+     "inputs": [
+      {
+       "id": "eq",
+       "kind": "equation",
+       "label": "Equation:"
+      }
+     ],
+     "key": {
+      "eq": {
+       "value": "(x-5)^2+(y+2)^2-16 = 0"
+      }
+     }
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "centre $(-1, 3)$, radius $\\sqrt{7}$",
+     "answer": "$(x+1)^2+(y-3)^2=7$",
+     "inputs": [
+      {
+       "id": "eq",
+       "kind": "equation",
+       "label": "Equation:"
+      }
+     ],
+     "key": {
+      "eq": {
+       "value": "(x+1)^2+(y-3)^2-7 = 0"
+      }
+     }
+    },
+    {
+     "id": "q2d",
+     "label": "d",
+     "prompt": "centre $\\left(\\frac{1}{2}, -\\frac{3}{2}\\right)$, radius $\\frac{5}{2}$",
+     "answer": "$\\left(x-\\frac{1}{2}\\right)^2+\\left(y+\\frac{3}{2}\\right)^2=\\frac{25}{4}$",
+     "inputs": [
+      {
+       "id": "eq",
+       "kind": "equation",
+       "label": "Equation:"
+      }
+     ],
+     "key": {
+      "eq": {
+       "value": "(x-1/2)^2+(y+3/2)^2-25/4 = 0"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Find the equation of the circle with centre $(2, 5)$ passing through the point $(6, 8)$.",
+   "parts": [
+    {
+     "id": "q3",
+     "label": "",
+     "prompt": "",
+     "answer": "$(x-2)^2+(y-5)^2=25$",
+     "inputs": [
+      {
+       "id": "eq",
+       "kind": "equation",
+       "label": "Equation:"
+      }
+     ],
+     "key": {
+      "eq": {
+       "value": "(x-2)^2+(y-5)^2-25 = 0"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "A diameter of a circle has its end points at $A(-6, 8)$ and $B(2, -4)$.\nFind the equation of the circle.",
+   "parts": [
+    {
+     "id": "q4",
+     "label": "",
+     "prompt": "",
+     "answer": "$(x+2)^2+(y-2)^2=52$",
+     "inputs": [
+      {
+       "id": "eq",
+       "kind": "equation",
+       "label": "Equation:"
+      }
+     ],
+     "key": {
+      "eq": {
+       "value": "(x+2)^2+(y-2)^2-52 = 0"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "Sketch the circle $(x-3)^2+(y+2)^2=9$.",
+   "parts": [
+    {
+     "id": "q5",
+     "label": "",
+     "prompt": "",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "Find the equation of the circle that touches the $x$-axis and whose centre is $(6, -5)$.",
+   "parts": [
+    {
+     "id": "q6",
+     "label": "",
+     "prompt": "",
+     "answer": "$(x-6)^2+(y+5)^2=25$",
+     "inputs": [
+      {
+       "id": "eq",
+       "kind": "equation",
+       "label": "Equation:"
+      }
+     ],
+     "key": {
+      "eq": {
+       "value": "(x-6)^2+(y+5)^2-25 = 0"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "The points $P(1, -2)$ and $Q(7, 1)$ lie on the circumference of a circle.\nShow that the centre of the circle lies on the line $4x+2y=15$.",
+   "parts": [
+    {
+     "id": "q7",
+     "label": "",
+     "prompt": "",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "A circle passes through the points $(3, 2)$ and $(7, 2)$ and has radius $2\\sqrt{2}$.\nFind the two possible equations for this circle.",
+   "parts": [
+    {
+     "id": "q8",
+     "label": "",
+     "prompt": "",
+     "answer": "$(x-5)^2+y^2=8$ and $(x-5)^2+(y-4)^2=8$",
+     "inputs": [
+      {
+       "id": "eq1",
+       "kind": "equation",
+       "label": "1st circle: "
+      },
+      {
+       "id": "eq2",
+       "kind": "equation",
+       "label": "2nd circle: "
+      }
+     ],
+     "key": {
+      "eq1": {
+       "value": "(x-5)^2+y^2-8 = 0"
+      },
+      "eq2": {
+       "value": "(x-5)^2+(y-4)^2-8 = 0"
+      }
+     },
+     "anyOrder": [
+      [
+       "eq1"
+      ],
+      [
+       "eq2"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "A circle passes through the points $O(0, 0)$, $A(8, 4)$ and $B(6, 6)$.\nShow that $OA$ is a diameter of the circle and find the equation of this circle.",
+   "parts": [
+    {
+     "id": "q9",
+     "label": "",
+     "prompt": "",
+     "answer": "$(x-4)^2+(y-2)^2=20$",
+     "inputs": [
+      {
+       "id": "eq",
+       "kind": "equation",
+       "label": "Equation:"
+      }
+     ],
+     "key": {
+      "eq": {
+       "value": "(x-4)^2+(y-2)^2-20 = 0"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "Show that $x^2+y^2-6x+2y=6$ can be written in the form $(x-a)^2+(y-b)^2=r^2$, where $a$, $b$ and $r$ are constants to be found. Hence, write down the coordinates of the centre of the circle and also the radius of the circle.",
+   "parts": [
+    {
+     "id": "q10",
+     "label": "",
+     "prompt": "",
+     "answer": "$(x-3)^2+(y+1)^2=16, (3, -1), 4$",
+     "inputs": [
+      {
+       "id": "cx",
+       "kind": "number",
+       "label": "centre x="
+      },
+      {
+       "id": "cy",
+       "kind": "number",
+       "label": "y="
+      },
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "radius ="
+      }
+     ],
+     "key": {
+      "cx": {
+       "value": "3"
+      },
+      "cy": {
+       "value": "-1"
+      },
+      "r": {
+       "value": "4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "The equation of a circle is $(x-3)^2+(y+2)^2=25$. Show that the point $A(6, -6)$ lies on the circle and find the equation of the tangent to the circle at the point $A$.",
+   "parts": [
+    {
+     "id": "q11",
+     "label": "",
+     "prompt": "",
+     "answer": "$y=\\frac{3}{4}x-\\frac{21}{2}$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "3/4*x-21/2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": null,
+   "stem": "The line $2x+5y=20$ cuts the $x$-axis at $A$ and the $y$-axis at $B$. The point $C$ is the midpoint of the line $AB$. Find the equation of the circle that has centre $C$ and that passes through the points $A$ and $B$. Show that this circle also passes through the point $O(0, 0)$.",
+   "parts": [
+    {
+     "id": "q12",
+     "label": "",
+     "prompt": "",
+     "answer": "$(x-5)^2+(y-2)^2=29$",
+     "inputs": [
+      {
+       "id": "eq",
+       "kind": "equation",
+       "label": "Equation:"
+      }
+     ],
+     "key": {
+      "eq": {
+       "value": "(x-5)^2+(y-2)^2-29 = 0"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": null,
+   "stem": "The points $P(-5, 6)$, $Q(-3, 8)$ and $R(3, 2)$ are joined to form a triangle.",
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "a",
+     "prompt": "Show that angle $PQR$ is a right angle.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q13b",
+     "label": "b",
+     "prompt": "Find the equation of the circle that passes through the points $P$, $Q$ and $R$.",
+     "answer": "$(x+1)^2+(y-4)^2=20$",
+     "inputs": [
+      {
+       "id": "eq",
+       "kind": "equation",
+       "label": "Equation:"
+      }
+     ],
+     "key": {
+      "eq": {
+       "value": "(x+1)^2+(y-4)^2-20 = 0"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "tag": null,
+   "stem": "Find the equation of the circle that passes through the points $(7, 3)$ and $(11, -1)$ and has its centre lying on the line $2x+y=7$.",
+   "parts": [
+    {
+     "id": "q14",
+     "label": "",
+     "prompt": "",
+     "answer": "$(x-5)^2+(y+3)^2=40$",
+     "inputs": [
+      {
+       "id": "eq",
+       "kind": "equation",
+       "label": "Equation:"
+      }
+     ],
+     "key": {
+      "eq": {
+       "value": "(x-5)^2+(y+3)^2-40 = 0"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "tag": null,
+   "stem": "A circle passes through the points $O(0, 0)$, $P(3, 9)$ and $Q(11, 11)$.\nFind the equation of the circle.",
+   "parts": [
+    {
+     "id": "q15",
+     "label": "",
+     "prompt": "",
+     "answer": "$(x-9)^2+(y-2)^2=85$",
+     "inputs": [
+      {
+       "id": "eq",
+       "kind": "equation",
+       "label": "Equation:"
+      }
+     ],
+     "key": {
+      "eq": {
+       "value": "(x-9)^2+(y-2)^2-85 = 0"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "tag": null,
+   "stem": "A circle has radius $10$ units and passes through the point $(5, -16)$. The $x$-axis is a tangent to the circle. Find the possible equations of the circle.",
+   "parts": [
+    {
+     "id": "q16",
+     "label": "",
+     "prompt": "",
+     "answer": "$(x+3)^2+(y+10)^2=100$,\n$(x-13)^2+(y+10)^2=100$",
+     "inputs": [
+      {
+       "id": "eq1",
+       "kind": "equation",
+       "label": "1st circle: "
+      },
+      {
+       "id": "eq2",
+       "kind": "equation",
+       "label": "2nd circle: "
+      }
+     ],
+     "key": {
+      "eq1": {
+       "value": "(x+3)^2+(y+10)^2-100 = 0"
+      },
+      "eq2": {
+       "value": "(x-13)^2+(y+10)^2-100 = 0"
+      }
+     },
+     "anyOrder": [
+      [
+       "eq1"
+      ],
+      [
+       "eq2"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "tag": "PS",
+   "stem": "",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/3D-q17a.png",
+     "alt": "A design made from four green circles arranged in a square shape, with one orange circle circumscribing them."
+    },
+    {
+     "src": "/amath/figures/pm1/3D-q17b.png",
+     "alt": "The extended design: four copies of the design in part a, each an orange circle round four green circles, touching each other inside one blue circle."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q17ai",
+     "label": "a i",
+     "prompt": "The design shown is made from four green circles and one orange circle.\nThe radius of each green circle is $1$ unit.\nFind the radius of the orange circle.",
+     "answer": "$1+\\sqrt{2}$",
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "radius ="
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "1+sqrt(2)"
+      }
+     }
+    },
+    {
+     "id": "q17aii",
+     "label": "a ii",
+     "prompt": "Use graphing software to draw the design.",
+     "answer": "Student's own answer",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q17bi",
+     "label": "b i",
+     "prompt": "The design in part a is extended, as shown.\nThe radius of each green circle is $1$ unit.\nFind the radius of the blue circle.",
+     "answer": "$3+2\\sqrt{2}$",
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "radius ="
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "3+2sqrt(2)"
+      }
+     }
+    },
+    {
+     "id": "q17bii",
+     "label": "b ii",
+     "prompt": "Use graphing software to draw this extended design.",
+     "answer": "Student's own answer",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  }
+ ]
+}

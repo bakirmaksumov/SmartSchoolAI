@@ -47,6 +47,13 @@
                     @if (ch.Papers is { } papers) { <span class="small text-muted">@papers</span> }
                   </div>
                   <div class="small text-muted">@ch.Sections.Count sections@(ch.Exit is not null ? " · exit test" : "")</div>
+                  @if (ch.Exercises.Count > 0)
+                  {
+                    <div class="am-exercises small mt-1" data-exercises="@ch.Key">
+                      <span class="text-muted">Coursebook exercises:</span>
+                      @foreach (var e in ch.Exercises) { <a class="am-ex-tab" href="@e.Path" title="@e.QuestionCount questions">@e.Id</a> }
+                    </div>
+                  }
                   @if (ch.Available && !Model.Preview)
                   {
                     <div class="d-flex align-items-center gap-2 small mt-1">
