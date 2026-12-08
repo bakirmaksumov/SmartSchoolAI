@@ -1,13 +1,14 @@
 # Test-only override for the student journeys (E2E/tests/*.journey.spec.ts) on the container:
 #   COMPOSE_FILE=compose.yml:compose.ci.yml:compose.e2e-journey.yml docker compose up -d --build
 #   E2E_BASE_URL=http://127.0.0.1:8080 E2E_JOURNEY_BASE_URL=http://127.0.0.1:8080 npx playwright test --project journey
-# The login form keeps its reCAPTCHA widget, configured with Google's published test keys (every visitor passes).
-# The application refuses to start with these keys in Production (Services/ReCaptchaGuard.cs), so this override runs
+# The login form keeps its reCAPTCHA v3; tokens are verified by the mock's stand-in for Google's siteverify (every
+# test sign-in passes). The application refuses to start with such a VerifyUrl in Production (Services/ReCaptchaGuard.cs), so this override runs
 # the container as the "E2E" environment. Never use it for a real deployment.
 services:
   web:
     environment:
       ASPNETCORE_ENVIRONMENT: E2E
       DOTNET_ENVIRONMENT: E2E
-      ReCaptcha__SiteKey: 6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI
-      ReCaptcha__SecretKey: 6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe
+      ReCaptcha__SiteKey: e2e-recaptcha-site-key
+      ReCaptcha__SecretKey: e2e-recaptcha-secret
+      ReCaptcha__VerifyUrl: http://host.docker.internal:5199/recaptcha/siteverify

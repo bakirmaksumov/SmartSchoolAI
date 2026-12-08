@@ -1,17 +1,17 @@
 namespace SmartSchoolAI.Services;
 
 /// <summary>
-/// Google's published reCAPTCHA v2 test keys pass every check, so the browser tests can sign in through the ordinary
-/// login form (the widget, the token and the server's siteverify call all run). They must never reach a real site:
-/// in Production the application refuses to start with them.
+/// The browser tests sign in through the ordinary login form with a stand-in for Google's siteverify
+/// (ReCaptcha:VerifyUrl), and older test set-ups used Google's published v2 test keys. Both accept every visitor, so
+/// they must never reach a real site: in Production the application refuses to start with them.
 /// </summary>
 public static class ReCaptchaGuard
 {
-    /// <summary>Google's documented test keys ("I'm not a robot" always passes; the widget says it is for testing).</summary>
+    /// <summary>Google's documented v2 test keys (every check passes).</summary>
     public const string TestSiteKey   = "6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI";
     public const string TestSecretKey = "6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe";
 
-    /// <summary>Throws when a Production configuration carries a test key.</summary>
+    /// <summary>Throws when a Production configuration carries a test key or verifies tokens anywhere but at Google.</summary>
     public static void EnsureProductionKeys(IConfiguration config, IHostEnvironment env)
     {
         if (!env.IsProduction()) return;
@@ -21,5 +21,9 @@ public static class ReCaptchaGuard
             throw new InvalidOperationException(
                 "ReCaptcha is configured with Google's test keys, which accept every visitor. They are for automated tests only; " +
                 "set the site's own ReCaptcha:SiteKey and ReCaptcha:SecretKey for Production.");
+        var verify = config["ReCaptcha:VerifyUrl"]?.Trim();
+        if (!string.IsNullOrEmpty(verify) && verify != ReCaptchaService.GoogleVerifyUrl)
+            throw new InvalidOperationException(
+                "ReCaptcha:VerifyUrl points away from Google's siteverify. It is for automated tests only; remove it for Production.");
     }
 }

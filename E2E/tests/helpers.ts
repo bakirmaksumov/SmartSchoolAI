@@ -207,3 +207,17 @@ export async function submitAssignment(page: Page): Promise<void> {
   await page.getByRole("button", { name: "Submit Assignment" }).click();
   await page.locator("#confirmSubmitBtn").click();
 }
+
+/**
+ * reCAPTCHA v3 in the browser tests: Google's api.js is replaced by a stub whose grecaptcha.execute gives the token the
+ * mock's siteverify accepts ("e2e-recaptcha-token"; Google has no v3 test keys). The login form, its script, the
+ * server's siteverify call and the score threshold all run as on the site.
+ */
+export async function stubRecaptchaV3(page: Page): Promise<void> {
+  await page.route(/^https:\/\/www\.google\.com\/recaptcha\/api\.js/, route => route.fulfill({
+    contentType: "text/javascript",
+    body: "window.grecaptcha = { ready: function (f) { f(); }, execute: function (key, o) { " +
+      "window.__recaptchaCalls = (window.__recaptchaCalls || []).concat([{ key: key, action: o && o.action }]); " +
+      "return Promise.resolve('e2e-recaptcha-token'); } };"
+  }));
+}

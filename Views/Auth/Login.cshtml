@@ -31,7 +31,7 @@
             </div>
           }
 
-          <form method="post" asp-action="Login" asp-controller="Auth">
+          <form method="post" asp-action="Login" asp-controller="Auth" id="loginForm">
             @Html.AntiForgeryToken()
             @if (ViewBag.ReturnUrl is string back)
             {
@@ -75,12 +75,11 @@
 
             @if (!string.IsNullOrEmpty(ViewBag.ReCaptchaSiteKey))
             {
-              <div class="mb-3">
-                <div class="g-recaptcha" data-sitekey="@ViewBag.ReCaptchaSiteKey"></div>
-              </div>
+              @* reCAPTCHA v3: nothing to tick; the token is asked for when "Sign in" is pressed. *@
+              <input type="hidden" name="g-recaptcha-response" id="recaptchaToken" />
             }
 
-            <button class="btn btn-primary d-grid w-100 py-2 fw-semibold shadow-sm" type="submit">
+            <button class="btn btn-primary d-grid w-100 py-2 fw-semibold shadow-sm" type="submit" id="signInButton">
               <span class="d-flex align-items-center justify-content-center">
                 <i class="bx bx-log-in-circle me-2 fs-5"></i> Sign in
               </span>
@@ -105,6 +104,26 @@
 @section Scripts {
   @if (!string.IsNullOrEmpty(ViewBag.ReCaptchaSiteKey))
   {
-    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <script src="https://www.google.com/recaptcha/api.js?render=@Uri.EscapeDataString((string)ViewBag.ReCaptchaSiteKey)"></script>
+    <script>
+      // reCAPTCHA v3: a fresh token (valid for two minutes) for each press of "Sign in", made for the "login" action.
+      (function () {
+        var form = document.getElementById('loginForm');
+        var token = document.getElementById('recaptchaToken');
+        var button = document.getElementById('signInButton');
+        var siteKey = '@Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode((string)ViewBag.ReCaptchaSiteKey))';
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (button.disabled) return;               // already asking Google
+          button.disabled = true;
+          // form.submit() sends the form without another submit event (the fields were checked by this one).
+          var go = function (value) { token.value = value || ''; HTMLFormElement.prototype.submit.call(form); };
+          if (!window.grecaptcha) { go(''); return; }  // Google unreachable: the server refuses and says so
+          grecaptcha.ready(function () {
+            grecaptcha.execute(siteKey, { action: 'login' }).then(go, function () { go(''); });
+          });
+        });
+      })();
+    </script>
   }
 }

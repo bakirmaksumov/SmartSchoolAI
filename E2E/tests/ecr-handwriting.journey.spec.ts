@@ -1,7 +1,7 @@
 import { expect, test, type Browser, type Locator, type Page } from "@playwright/test";
 import { copyFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { accounts, assignTo, createClass, createDraftAssignment, unique } from "./helpers";
+import { accounts, assignTo, createClass, createDraftAssignment, stubRecaptchaV3, unique } from "./helpers";
 
 // Real handwriting against a real examiner: Cambridge's "Example Candidate Responses" for 9709 (November 2020, papers 12
 // and 22) are scans of real candidates' answer pages with the examiner's marks. With the real AI only
@@ -44,24 +44,14 @@ async function newPage(): Promise<Page> {
   page.on("dialog", d => void d.accept());
   return page;
 }
-/** Signs in through the reCAPTCHA; when Google's widget does not load or tick, the page is loaded again (5 tries). */
+/** Signs in through the login form with its reCAPTCHA v3 (the token is given on "Sign in"; see stubRecaptchaV3). */
 async function signIn(page: Page, email: string, password: string): Promise<void> {
-  for (let n = 1; ; n++) {
-    try {
-      await page.goto("/Auth/Login");
-      await page.getByLabel("Email").fill(email);
-      await page.getByLabel("Password").fill(password);
-      const box = page.frameLocator('iframe[title="reCAPTCHA"]').locator("#recaptcha-anchor");
-      await box.click({ timeout: 30_000 });
-      await expect(box).toHaveAttribute("aria-checked", "true", { timeout: 20_000 });
-      await page.getByRole("button", { name: "Sign in" }).click();
-      await expect(page).not.toHaveURL(/\/Auth\/Login/i);
-      return;
-    } catch (error) {
-      if (n >= 5) throw error;
-      await page.waitForTimeout(15_000);
-    }
-  }
+  await stubRecaptchaV3(page);
+  await page.goto("/Auth/Login");
+  await page.getByLabel("Email").fill(email);
+  await page.getByLabel("Password").fill(password);
+  await page.getByRole("button", { name: "Sign in" }).click();
+  await expect(page).not.toHaveURL(/\/Auth\/Login/i);
 }
 /** Waits for an AI reading; "Try again" when the reply could not be used (twice at most). */
 async function awaitReading(ready: Locator): Promise<void> {

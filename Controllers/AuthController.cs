@@ -79,7 +79,7 @@ public class AuthController : Controller
 
         if (!await _reCaptchaService.VerifyAsync(reCaptchaToken, HttpContext.Connection.RemoteIpAddress?.ToString()))
         {
-            ViewBag.Error = "Please confirm you're not a robot.";
+            ViewBag.Error = "We couldn't confirm the sign-in was made by a person. Please try again.";
             return View();
         }
 

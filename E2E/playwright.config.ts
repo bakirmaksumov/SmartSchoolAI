@@ -19,14 +19,15 @@ const mockAiPort = Number(process.env.E2E_MOCK_AI_PORT ?? 5199);
 const mockAiHost = process.env.E2E_MOCK_AI_HOST ?? "127.0.0.1";
 const mockAiUrl = `http://127.0.0.1:${mockAiPort}`;
 const displayBaseURL = externalBaseUrl ?? "http://127.0.0.1:5198";
-// The student journeys (*.journey.spec.ts) sign in through the ordinary login form WITH its reCAPTCHA widget, so they
-// get an instance of their own configured with Google's published test keys (always "not a robot"; Production refuses
-// them, see ReCaptchaGuard) and the mock AI. E2E_JOURNEY_BASE_URL points them at a container configured the same way
+// The student journeys (*.journey.spec.ts) sign in through the ordinary login form WITH its reCAPTCHA v3, so they get
+// an instance of their own whose siteverify is the mock's stand-in (Google has no v3 test keys; Production refuses a
+// VerifyUrl other than Google's, see ReCaptchaGuard), the browser's grecaptcha a stub (helpers.ts), and the mock AI. E2E_JOURNEY_BASE_URL points them at a container configured the same way
 // (compose.e2e-journey.yml).
 const journeyBaseURL = process.env.E2E_JOURNEY_BASE_URL ?? "http://127.0.0.1:5196";
 const recaptchaTestKeys = {
-  ReCaptcha__SiteKey: "6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI",
-  ReCaptcha__SecretKey: "6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe"
+  ReCaptcha__SiteKey: "e2e-recaptcha-site-key",
+  ReCaptcha__SecretKey: "e2e-recaptcha-secret",
+  ReCaptcha__VerifyUrl: `${mockAiUrl}/recaptcha/siteverify`
 };
 
 const repositoryDirectory = resolve(process.cwd(), "..");
@@ -100,7 +101,7 @@ export default defineConfig({
     // The tutor/OCR display tests run against an instance whose AI provider is the deterministic mock,
     // whatever E2E_AI is, so they never depend on a live provider.
     { name: "display", testMatch: /display\.spec\.ts$/, use: { baseURL: displayBaseURL } },
-    // Whole student journeys through the real login form (reCAPTCHA test keys) with the mock AI.
+    // Whole student journeys through the real login form (reCAPTCHA v3 against the mock's siteverify) with the mock AI.
     { name: "journey", testMatch: /\.journey\.spec\.ts$/, use: { baseURL: journeyBaseURL } }
   ],
   webServer: externalBaseUrl

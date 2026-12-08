@@ -9,6 +9,8 @@
 //   POST /__reset            clear scripted replies and recorded requests
 //   GET  /__requests?kind=   what the app sent: [{ kind, system, user, stream }]
 //   GET  /health             readiness probe
+//   POST /recaptcha/siteverify  a stand-in for Google's reCAPTCHA v3 siteverify (ReCaptcha__VerifyUrl): the token
+//                            "e2e-recaptcha-token" passes with score recaptchaScore and action "login"; any other fails
 //
 // Request kinds: tutor (streamed), ocr, eval (step grading), verify (second opinion),
 // answer (typed-answer / choice grading), sketch (marking a drawn answer), import (question import),
@@ -25,6 +27,7 @@ const host = process.env.E2E_MOCK_AI_HOST ?? "127.0.0.1";
 const defaults = () => ({
   tutorChunks: ["Here is a hint."],
   tutorDelayMs: 15,
+  recaptchaScore: 0.9, // what the reCAPTCHA v3 stand-in scores a sign-in (below 0.5 is refused)
   ocrDelayMs: 0,    // hold the OCR answer back, to leave time to look at the waiting screen
   evalDelayMs: 0,   // the same for the step-grading answer
   cambridgeDelayMs: 0, // hold a Cambridge paper / mark scheme reading back, to see the progress and the game
@@ -188,6 +191,13 @@ createServer(async (req, res) => {
     const url = new URL(req.url ?? "/", "http://localhost");
     if (req.method === "GET" && url.pathname === "/health") return json(res, 200, { status: "ok" });
     if (req.method === "POST" && url.pathname === "/chat/completions") return await chatCompletions(req, res);
+    if (req.method === "POST" && url.pathname === "/recaptcha/siteverify") {
+      const form = new URLSearchParams(await readBody(req));
+      const ok = form.get("secret") === "e2e-recaptcha-secret" && form.get("response") === "e2e-recaptcha-token";
+      return json(res, 200, ok
+        ? { success: true, score: script.recaptchaScore, action: "login", hostname: "127.0.0.1", challenge_ts: new Date().toISOString() }
+        : { success: false, "error-codes": ["invalid-input-response"] });
+    }
 
     if (req.method === "POST" && url.pathname === "/__reset") {
       script = defaults();

@@ -28,6 +28,18 @@ public class ReCaptchaGuardTests
         Assert.Throws<InvalidOperationException>(() => ReCaptchaGuard.EnsureProductionKeys(Config(site, secret), new Env("Production")));
 
     [Fact]
+    public void Production_refuses_a_siteverify_other_than_googles()
+    {
+        var config = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            ["ReCaptcha:SiteKey"] = "the-site-key", ["ReCaptcha:SecretKey"] = "the-site-secret",
+            ["ReCaptcha:VerifyUrl"] = "http://127.0.0.1:5199/recaptcha/siteverify"
+        }).Build();
+        Assert.Throws<InvalidOperationException>(() => ReCaptchaGuard.EnsureProductionKeys(config, new Env("Production")));
+        ReCaptchaGuard.EnsureProductionKeys(config, new Env("E2E"));
+    }
+
+    [Fact]
     public void Production_keeps_its_own_keys() =>
         ReCaptchaGuard.EnsureProductionKeys(Config("the-site-key", "the-site-secret"), new Env("Production"));
 

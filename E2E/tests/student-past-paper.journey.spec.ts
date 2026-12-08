@@ -1,12 +1,12 @@
 import { expect, test, type Browser, type BrowserContext, type Locator, type Page } from "@playwright/test";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { accounts, assignTo, createClass, createDraftAssignment, joinClass, unique } from "./helpers";
+import { accounts, assignTo, createClass, createDraftAssignment, joinClass, stubRecaptchaV3, unique } from "./helpers";
 import { answerRules, expectedTotal, mainStudent, paper, paperReply, parts, schemeReply, secrets, sketchPaper, sketchPaperReply, sketchSchemeReply } from "./data/past-paper-9709-12-fm26";
 
 // A student solves and hands in a Cambridge past paper — 9709/12 February/March 2026 (Paper 1), all 21 subparts —
 // and the teacher sees the hand-in. Everything a person does goes through the browser: the login form with its
-// reCAPTCHA widget (Google's published test keys on this instance, see playwright.config.ts), the import of the
+// reCAPTCHA v3 (siteverify is the mock's stand-in on this instance, see playwright.config.ts), the import of the
 // question paper and mark scheme, the assignment, the student's answers (typed maths, written working, a photo of
 // working, a drawing), the AI tutor, losing the connection, Submit, and the teacher's counters, review and marks.
 // The AI is the deterministic mock (E2E/scripts/mock-ai.mjs): the paper readings, the tutor's replies, the photo
@@ -60,14 +60,12 @@ async function newPage(width = 1360, height = 900): Promise<Page> {
   return page;
 }
 
-/** The ordinary login form: email, password, the "I'm not a robot" box (Google's test keys: it ticks at once). */
+/** The ordinary login form: email, password, Sign in — reCAPTCHA v3 gives its token on the press (nothing to tick). */
 async function signInWithCaptcha(page: Page, email: string, password: string): Promise<void> {
+  await stubRecaptchaV3(page);
   await page.goto("/Auth/Login");
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password").fill(password);
-  const box = page.frameLocator('iframe[title="reCAPTCHA"]').locator("#recaptcha-anchor");
-  await box.click();
-  await expect(box).toHaveAttribute("aria-checked", "true", { timeout: 20_000 });
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page).not.toHaveURL(/\/Auth\/Login/i);
 }
@@ -166,20 +164,27 @@ test.afterAll(async () => {
 });
 
 // ── 1. Sign-in ─────────────────────────────────────────────────────────────────────────────────────────────────
-test("the login form keeps its reCAPTCHA: without ticking it the sign-in is refused; with it the teacher is in", async () => {
+test("the login form keeps its reCAPTCHA v3: a low score is refused; a wrong password is still wrong; then the teacher is in", async () => {
+  // The mock's siteverify scores the sign-in (set directly: also when the AI is real).
+  const score = async (s: number) => expect((await fetch(`${mockAi}/__script`, { method: "POST",
+    headers: { "Content-Type": "application/json" }, body: JSON.stringify({ recaptchaScore: s }) })).ok).toBe(true);
+  await stubRecaptchaV3(teacher);
   await teacher.goto("/Auth/Login");
-  await expect(teacher.locator(".g-recaptcha")).toBeVisible();
+  await expect(teacher.locator(".g-recaptcha, iframe[title='reCAPTCHA']")).toHaveCount(0);   // nothing to tick
+  await expect(teacher.locator("#recaptchaToken")).toHaveCount(1);
+
+  // Google scores this sign-in as a bot: refused, even with the right password.
+  await score(0.1);
   await teacher.getByLabel("Email").fill(accounts.teacher.email);
   await teacher.getByLabel("Password").fill(accounts.teacher.password);
   await teacher.getByRole("button", { name: "Sign in" }).click();
-  await expect(teacher.getByText("Please confirm you're not a robot.")).toBeVisible();
+  await expect(teacher.getByText("We couldn't confirm the sign-in was made by a person. Please try again.")).toBeVisible();
   await expect(teacher).toHaveURL(/\/Auth\/Login/i);
-  // A wrong password with the box ticked is still a wrong password.
-  await teacher.getByLabel("Password").fill("not-the-password");
-  const box = teacher.frameLocator('iframe[title="reCAPTCHA"]').locator("#recaptcha-anchor");
-  await box.click();
-  await expect(box).toHaveAttribute("aria-checked", "true", { timeout: 20_000 });
+  await score(0.9);
+
+  // A person with a wrong password is still told the password is wrong.
   await teacher.getByLabel("Email").fill(accounts.teacher.email);
+  await teacher.getByLabel("Password").fill("not-the-password");
   await teacher.getByRole("button", { name: "Sign in" }).click();
   await expect(teacher.getByText("Invalid email or password.")).toBeVisible();
 
@@ -553,6 +558,7 @@ test("teacher: the hand-in shows its time, answers, working, photo, the tutor us
     await input.fill(String(a.marks));
   }
   await teacher.locator('#gradeForm button[type="submit"]').first().click();
+  await expect(teacher.getByText("Grades saved.")).toBeVisible();          // the page has come back with the marks
   const finalTotal = await teacher.locator(".grade-points").evaluateAll(l => l.reduce((s, e) => s + Number((e as HTMLInputElement).value || 0), 0));
   if (real) record.finalTotal = finalTotal;
   if (!real) expect(finalTotal).toBe(expectedTotal);
