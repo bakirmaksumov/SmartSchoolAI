@@ -230,9 +230,11 @@ if (!app.Environment.IsDevelopment())
 // via fetch() to build its crop canvas. img-src already allows blob: — that
 // only covers the <img> tag showing the photo, not Cropper's own internal
 // fetch of that same URL, which connect-src governs.
+// https://www.google.com/recaptcha/: reCAPTCHA v3 on the login page sends its own requests (api2/clr) from the page;
+// blocked, Google sees less of the visit and the score is less reliable.
 var connectSrc = app.Environment.IsDevelopment()
-    ? "connect-src 'self' ws://localhost:* wss://localhost:* http://localhost:* https://cdn.jsdelivr.net blob:; "
-    : "connect-src 'self' https://cdn.jsdelivr.net blob:; ";
+    ? "connect-src 'self' ws://localhost:* wss://localhost:* http://localhost:* https://cdn.jsdelivr.net https://www.google.com/recaptcha/ blob:; "
+    : "connect-src 'self' https://cdn.jsdelivr.net https://www.google.com/recaptcha/ blob:; ";
 
 var cspHeaderValue =
     "default-src 'self'; " +
