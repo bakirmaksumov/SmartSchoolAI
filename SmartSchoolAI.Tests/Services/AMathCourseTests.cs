@@ -352,6 +352,40 @@ public class AMathCourseTests : IDisposable
     }
 
     [Fact]
+    public void Chapter_4_of_Pure_1_and_Probability_and_Statistics_1_have_the_books_exercises()
+    {
+        Assert.Equal(new[] { "4A", "4B", "4C" }, Catalog.ByKey("pm1-circular-measure")!.Exercises.Select(e => e.Id));
+        Assert.Equal(new[] { "4A", "4B", "4C", "4D", "4E", "4F" }, Catalog.ByKey("ps1-probability")!.Exercises.Select(e => e.Id));
+    }
+
+    [Fact]
+    public async Task An_exercise_becomes_homework_questions_with_the_books_answers_and_figures()
+    {
+        using var env = new FakeWebHostEnvironment();
+        var figures = Path.Combine(env.WebRootPath, "amath", "figures", "pm1");
+        Directory.CreateDirectory(figures);
+        File.Copy(Path.Combine(Root(), "wwwroot", "amath", "figures", "pm1", "3B-q11.png"), Path.Combine(figures, "3B-q11.png"));
+        var exercise = Catalog.ByKey("pm1-coordinate-geometry")!.Exercise("3B")!;
+        var assignmentId = Guid.NewGuid();
+
+        var questions = JsonNode.Parse(ExerciseToAssignment.Serialize(await ExerciseToAssignment.BuildAsync(env, exercise, assignmentId)))!.AsArray();
+
+        // Every part of the book is one answerable question; questions with lettered parts get a shared stem.
+        var answerable = questions.Where(q => !questions.Any(x => (string?)x!["groupId"] == (string?)q!["id"])).ToList();
+        Assert.Equal(exercise.Test.Parts.Count, answerable.Count);
+        Assert.All(answerable, q => Assert.Equal(1, (int)q!["marks"]!));
+        var answers = exercise.Test.Definition["questions"]!.AsArray().SelectMany(q => q!["parts"]!.AsArray()).Select(p => (string)p!["answer"]!).ToList();
+        Assert.Equal(answers.Where(a => a.Length > 0), answerable.Select(q => ((string)q!["answerKey"]!).Split(" (")[0]).Where(a => a.Length > 0));
+        // "Show that" parts (no boxes on the practice page) are open answers.
+        Assert.Equal(exercise.Test.Parts.Count(p => p.Inputs.Count == 0), answerable.Count(q => (int)q!["type"]! == (int)QuestionType.OpenText));
+
+        // The figure is copied to the assignment's own files.
+        var image = questions.Select(q => (string?)q!["imagePath"]).Single(p => p is not null)!;
+        Assert.StartsWith($"{SmartSchoolAI.Services.QuestionAttachmentStorage.WebPrefix}/{assignmentId}/", image);
+        Assert.NotNull(SmartSchoolAI.Services.QuestionAttachmentStorage.ResolveFromWebPath(env, image));
+    }
+
+    [Fact]
     public void Equation_answers_are_the_same_curve_in_any_form()
     {
         Assert.True(MathAnswer.SameEquation("(x-5)^2+y^2=8", "(x-5)^2+y^2-8 = 0"));

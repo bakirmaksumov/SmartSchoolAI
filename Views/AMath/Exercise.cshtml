@@ -38,6 +38,28 @@
     }
   </nav>
 
+  @if (User.IsInRole(SmartSchoolAI.Models.Role.Teacher))
+  {
+    <form method="post" action="@(ex.Path)/Assign" class="am-card d-flex flex-wrap align-items-center gap-2 p-3 mb-3" id="assign-exercise">
+      @Html.AntiForgeryToken()
+      <i class="bx bx-task" aria-hidden="true"></i>
+      <strong class="me-1">Set as homework</strong>
+      @if (Model.Classes.Count == 0)
+      {
+        <span class="text-muted">You have no classes yet. <a href="/Classes">Create a class</a> first.</span>
+      }
+      else
+      {
+        <label class="visually-hidden" for="assign-class">Class</label>
+        <select class="form-select form-select-sm w-auto" name="classId" id="assign-class" required>
+          @foreach (var cl in Model.Classes) { <option value="@cl.Id">@cl.Name</option> }
+        </select>
+        <button type="submit" class="am-btn am-btn-primary" id="assign-button">Create homework</button>
+        <span class="text-muted small w-100">Every question of Exercise @ex.Id goes into a draft homework, marked against the book's answers. Then set the deadline and the students and publish it.</span>
+      }
+    </form>
+  }
+
   <div class="am-note am-note-info" role="note">
     <i class="bx bx-edit-alt me-1" aria-hidden="true"></i>Practice: type your answer and press <strong>Check</strong>, or open the book's answer with <strong>Show answer</strong>.
     Exact values as <code>3√2</code> or <code>sqrt(5)/2</code>, fractions as <code>-2/29</code>; an equation in full, e.g. <code>(x-5)^2+y^2=8</code>. Nothing is saved.

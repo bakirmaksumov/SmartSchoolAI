@@ -1,0 +1,329 @@
+{
+ "chapter": "ps1-probability",
+ "exercise": "4A",
+ "section": "4.1",
+ "version": 1,
+ "title": "Exercise 4A",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 4,
+  "exercise": "Exercise 4A",
+  "printed": [
+   93,
+   98
+  ],
+  "pdf": [
+   105,
+   110
+  ],
+  "answers": {
+   "printed": [
+    231,
+    232,
+    233,
+    234
+   ],
+   "pdf": [
+    243,
+    244,
+    245,
+    246
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "A teacher randomly selects one student from a group of 12 boys and 24 girls.\nFind the probability that the teacher selects:",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "a particular boy",
+     "answer": "$\\frac{1}{36}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/36"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "a girl.",
+     "answer": "$\\frac{2}{3}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2/3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "United's manager estimates that the team has a 65% chance of winning any particular game and an 85% chance of not drawing any particular game.",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "What are the manager's estimates most likely to be based on?",
+     "answer": "The team's previous results.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "If the team plays 40 games this season, find the manager's expectation of the number of games the team will lose.",
+     "answer": "$8$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "8"
+      }
+     }
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "If the team loses one game more than the manager expects this season, explain why this does not necessarily mean that they performed below expectation.",
+     "answer": "They may win some of the games that they are expected to draw.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Katya randomly picks one of the $10$ cards shown.\n\nIf she repeats this $40$ times, how many times is Katya expected to pick a card that is not blue and does not have a letter B on it?",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/4A-q3.png",
+     "alt": "10 cards colored blue or red, bearing letters A, B, or C."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "",
+     "prompt": "",
+     "answer": "$12$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "12"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "A numbered wheel is divided into eight sectors of equal size, as shown. The wheel is spun until it stops with the arrow pointing at one of the numbers.\nAxel decides to spin the wheel $400$ times.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/4A-q4.png",
+     "alt": "A spinner divided into eight sectors, labelled with numbers 1, 3, 4, 3, 2, 3, 5, 4."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "Find the number of times the arrow is not expected to point at a $4$.",
+     "answer": "$300$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "300"
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "How many more times must Axel spin the wheel so that the expected number of times that the arrow points at a $4$ is at least $160$?",
+     "answer": "At least $240$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "240"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "A bag contains black and white counters, and the probability of selecting a black counter is $\\frac{1}{6}$.",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "What is the smallest possible number of white counters in the bag?",
+     "answer": "$5$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "5"
+      }
+     }
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "Without replacement, three counters are taken from the bag and they are all black. What is the smallest possible number of white counters in the bag?",
+     "answer": "$15$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "15"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "When a coin is randomly selected from a savings box, each coin has a $98\\%$ chance of not being selected. How many coins are in the savings box?",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "",
+     "prompt": "",
+     "answer": "$50$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "50"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": "PS",
+   "stem": "A set of data values is $8, 13, 17, 18, 24, 32, 34$ and $38$. Find the probability that a randomly selected value is more than one standard deviation from the mean.",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\frac{3}{8}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "3/8"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": "PS",
+   "stem": "One student is randomly selected from a school that has $837$ boys.\nThe probability that a girl is selected is $\\frac{4}{7}$. Find the probability that a particular boy is selected.",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\frac{1}{1953}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/1953"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -78,11 +78,51 @@ public class AMathController : Controller
     // GET /AMath/{book}/{chapter}/Exercise/{id} — one exercise of the coursebook ("3A"), every question as printed. The
     // student checks a part and may open the book's answer. Practice only: nothing is saved, for students or teachers.
     [HttpGet("/AMath/{book}/{slug}/Exercise/{id}")]
-    public IActionResult Exercise(string book, string slug, string id)
+    public async Task<IActionResult> Exercise(string book, string slug, string id)
     {
         var chapter = _catalog.ByBookAndSlug(book, slug);
         if (chapter?.Exercise(id) is not { } exercise) return NotFound();
-        return View("Exercise", new AMathExerciseViewModel { Chapter = chapter, Exercise = exercise, Preview = !IsStudent });
+        var classes = User.IsInRole(Role.Teacher)
+            ? await _db.Classes.AccessibleBy(CurrentUserId).OrderBy(c => c.Name).Select(c => new AMathClassOption(c.Id, c.Name)).ToListAsync()
+            : new List<AMathClassOption>();
+        return View("Exercise", new AMathExerciseViewModel { Chapter = chapter, Exercise = exercise, Preview = !IsStudent, Classes = classes });
+    }
+
+    // POST /AMath/{book}/{chapter}/Exercise/{id}/Assign — a teacher sets the exercise as homework for one of their classes:
+    // a draft Homework assignment with every question of the exercise, opened in the assignment editor, where the
+    // teacher picks the deadline and the students and publishes it as with any other assignment.
+    [HttpPost("/AMath/{book}/{slug}/Exercise/{id}/Assign")]
+    [Authorize(Roles = Role.Teacher)]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> AssignExercise(string book, string slug, string id, Guid classId,
+        [FromServices] IWebHostEnvironment env)
+    {
+        var chapter = _catalog.ByBookAndSlug(book, slug);
+        if (chapter?.Exercise(id) is not { } exercise) return NotFound();
+        if (!await _db.Classes.AccessibleBy(CurrentUserId).AnyAsync(c => c.Id == classId))
+        {
+            TempData["Error"] = "Choose one of your classes.";
+            return Redirect(exercise.Path);
+        }
+
+        var assignment = new Assignment
+        {
+            Title       = ExerciseToAssignment.Title(chapter, exercise),
+            Description = ExerciseToAssignment.Description(chapter, exercise),
+            ClassId     = classId,
+            TeacherId   = CurrentUserId,
+            Type        = AssignmentType.Homework,
+            Status      = AssignmentStatus.Draft,
+            Questions   = "[]"
+        };
+        assignment.Questions = ExerciseToAssignment.Serialize(await ExerciseToAssignment.BuildAsync(env, exercise, assignment.Id));
+        _db.Assignments.Add(assignment);
+        await _db.SaveChangesAsync();
+        Services.ActivityLog.Record(env, "AssignmentCreated", "Teacher", CurrentUserId,
+            $"assignment={assignment.Id} class={classId} exercise={chapter.BookKey}/{exercise.Id}");
+
+        TempData["Success"] = $"Exercise {exercise.Id} is ready as a draft homework. Set the deadline and the students, then publish it.";
+        return Redirect($"/Assignments/Edit/{assignment.Id}");
     }
 
     public sealed record ExerciseCheckBody(string? Part, JsonObject? Answers, bool Reveal);

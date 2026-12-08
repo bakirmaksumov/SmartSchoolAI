@@ -1,0 +1,607 @@
+{
+ "chapter": "ps1-probability",
+ "exercise": "4E",
+ "section": "4.4",
+ "version": 1,
+ "title": "Exercise 4E",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 4,
+  "exercise": "Exercise 4E",
+  "printed": [
+   110,
+   115
+  ],
+  "pdf": [
+   122,
+   127
+  ],
+  "answers": {
+   "printed": [
+    231,
+    232,
+    233,
+    234
+   ],
+   "pdf": [
+    243,
+    244,
+    245,
+    246
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "One letter is randomly selected from the six letters in the word BANANA. Find the probability that:",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "an N is selected, given that an A is not selected",
+     "answer": "$\\frac{2}{3}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2/3"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "an A is selected, given that an N is not selected.",
+     "answer": "$\\frac{3}{4}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "3/4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "One hundred children were each asked whether they have brothers ($B$) and whether they have sisters ($S$). Their responses are given in the Venn diagram opposite.\nFind the probability that a randomly selected child has:",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/4E-q2.png",
+     "alt": "Venn diagram with sets B and S. Outside: 12. B only: 16. S only: 24. Intersection: 48. Total: 100."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "sisters, given that they have brothers",
+     "answer": "$\\frac{3}{4}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "3/4"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "brothers, given that they do not have sisters",
+     "answer": "$\\frac{4}{7}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "4/7"
+      }
+     }
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "sisters or brothers, given that they do not have both.",
+     "answer": "$\\frac{10}{13}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "10/13"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Two photographs are randomly selected from a pack of $12$ colour and eight black and white photographs. Find the probability that the second photograph selected is colour, given that the first is:",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "colour",
+     "answer": "$\\frac{11}{19}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "11/19"
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "black and white.",
+     "answer": "$\\frac{12}{19}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "12/19"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "The Venn diagram opposite shows the responses of $40$ girls who were asked if they have an interest in a career in nursing ($N$), dentistry ($D$) or human rights ($H$).",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/4E-q4.png",
+     "alt": "Venn diagram of N, D, H. Universe=40. N only=8, D only=11, H only=5. N and D only=3, D and H only=2, N and H only=4. All three=1. Outside=6."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q4a_i",
+     "label": "a i",
+     "prompt": "Find the probability that a randomly selected girl has an interest in: human rights, given that she has an interest in nursing",
+     "answer": "$\\frac{5}{16}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "5/16"
+      }
+     }
+    },
+    {
+     "id": "q4a_ii",
+     "label": "a ii",
+     "prompt": "Find the probability that a randomly selected girl has an interest in: nursing, given that she has no interest in dentistry.",
+     "answer": "$\\frac{12}{23}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "12/23"
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "Describe any group of girls for whom dentistry is the least popular career of interest.",
+     "answer": "Those who expressed an interest in exactly two (or more than one) career, or any other appropriate description.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "The quiz marks of $40$ students are represented in the following bar chart.\n\nTwo students are selected at random from the group. Find the probability that the second student:",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/4E-q5.png",
+     "alt": "Bar chart. x-axis: Marks 0 to 10. y-axis: No. students. Marks and counts: 0:1, 1:1, 2:2, 3:4, 4:4, 5:8, 6:6, 7:5, 8:5, 9:3, 10:1."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "scored more than $5$, given that the first student did not score more than $5$",
+     "answer": "$\\frac{20}{39}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "20/39"
+      }
+     }
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "scored more than $7$, given that the first student scored more than $7$.",
+     "answer": "$\\frac{8}{39}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "8/39"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "The histogram shown represents the times taken, in minutes, for $115$ men to complete a task.\n\nTwo men are selected at random from the group. Find the probability that the:",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/4E-q6.png",
+     "alt": "Histogram of Time taken (min). y-axis: Frequency density. Rectangles: 0-3 at fd 20; 3-6 at fd 10; 6-10 at fd 5."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "first man took less than $1\\text{ minute}$, given that he took less than $3\\text{ minutes}$",
+     "answer": "$\\frac{1}{5}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/5"
+      }
+     }
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "second man took less than $6\\text{ minutes}$, given that the first man took less than $1\\text{ minute}$.",
+     "answer": "$\\frac{47}{57}\\text{ or }0.825$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "47/57"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "At an insurance company, $60\\%$ of the staff are male ($M$) and $70\\%$ work full-time ($FT$). The following Venn diagram shows this and one other piece of information.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/4E-q7.png",
+     "alt": "Venn diagram with sets M and FT. Left circle M has total 0.60. Right circle FT has total 0.70. Universe is 1. Outside M and FT is 0.10. Regions: M only is a, FT only is c, intersection is b."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "What information is given by the value $0.10$ in the Venn diagram?",
+     "answer": "$10\\%$ of the staff are part-time females.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "Find the value of $a$, of $b$ and of $c$.",
+     "answer": "$a = 0.2, b = 0.4, c = 0.3$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      },
+      {
+       "id": "c",
+       "kind": "number",
+       "label": "c ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "0.2"
+      },
+      "b": {
+       "value": "0.4"
+      },
+      "c": {
+       "value": "0.3"
+      }
+     }
+    },
+    {
+     "id": "q7c_i",
+     "label": "c i",
+     "prompt": "An employee is randomly selected. Find: $\\mathrm{P}(M \\mid FT)$",
+     "answer": "$\\frac{4}{7}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "4/7"
+      }
+     }
+    },
+    {
+     "id": "q7c_ii",
+     "label": "c ii",
+     "prompt": "An employee is randomly selected. Find: $\\mathrm{P}(FT \\mid M')$",
+     "answer": "$\\frac{3}{4}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "3/4"
+      }
+     }
+    },
+    {
+     "id": "q7c_iii",
+     "label": "c iii",
+     "prompt": "An employee is randomly selected. Find: $\\mathrm{P}[(M \\cap FT) \\mid (M \\cup FT)]$",
+     "answer": "$\\frac{4}{9}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "4/9"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "Two fair triangular spinners, both with sides marked $1$, $2$ and $3$, are spun. Given that the sum of the two numbers spun is even, find the probability that the two numbers are the same.",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\frac{3}{5}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "3/5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "Two ordinary fair dice are rolled and the two numbers rolled are added together to give the score. Given that a player's score is greater than $6$, find the probability that it is not greater than $8$.",
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\frac{11}{21}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "11/21"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "The circular archery target shown, on which $1, 2, 3$ or $5$ points can be scored, is divided into four parts of unequal area by concentric circles. The radii of the circles are $3\\text{ cm}, 9\\text{ cm}, 15\\text{ cm}\\text{ and }30\\text{ cm}$.\n\nYou may assume that a randomly fired arrow pierces just one of the four areas and is equally likely to pierce any part of the target.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/4E-q10.png",
+     "alt": "Concentric circles for an archery target. Innermost scores 5, next 3, next 2, outermost 1."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "Show that the probability of scoring $5$ points is $0.01$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "Find the probability of scoring $3$ points, $2$ points and $1$ point with an arrow.",
+     "answer": "$\\mathrm{P}(3) = 0.08, \\mathrm{P}(2) = 0.16, \\mathrm{P}(1) = 0.75$",
+     "inputs": [
+      {
+       "id": "p3",
+       "kind": "number",
+       "label": "P(3) ="
+      },
+      {
+       "id": "p2",
+       "kind": "number",
+       "label": "P(2) ="
+      },
+      {
+       "id": "p1",
+       "kind": "number",
+       "label": "P(1) ="
+      }
+     ],
+     "key": {
+      "p3": {
+       "value": "0.08"
+      },
+      "p2": {
+       "value": "0.16"
+      },
+      "p1": {
+       "value": "0.75"
+      }
+     }
+    },
+    {
+     "id": "q10c",
+     "label": "c",
+     "prompt": "Given that an arrow does not score $5$ points, find the probability that it scores $1$ point.",
+     "answer": "$\\frac{25}{33}\\text{ or }0.758$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "25/33"
+      }
+     }
+    },
+    {
+     "id": "q10d",
+     "label": "d",
+     "prompt": "Given that a total score of $6$ points is obtained with two randomly fired arrows, find the probability that neither arrow scores $1$ point.",
+     "answer": "$\\frac{32}{107}\\text{ or }0.299$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "32/107"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

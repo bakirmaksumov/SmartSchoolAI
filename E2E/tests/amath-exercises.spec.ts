@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { signInAs } from "./helpers";
+import { assignTo, createClass, joinClass, signInAs, unique } from "./helpers";
 
 // Coursebook exercises for practice (PM1 chapter 3, Exercises 3A–3E): reached from the course page and the chapter,
 // every question as printed with its diagram, a part checked on the server (✓ / ✗ per box), the book's answer on
@@ -83,4 +83,46 @@ test("the chapter links its exercises; a teacher can practise too; an unknown ex
   const refused = await page.request.post(`${base}/3C/Check`, { data: { part: "q10a", answers: {}, reveal: true } });
   expect(refused.status()).toBe(400);
   expect((await page.request.get(`${base}/3Z`)).status()).toBe(404);
+});
+
+test("a teacher sets Exercise 4B as homework; the student gets every question with its figure", async ({ browser }) => {
+  const teacher = await browser.newPage();
+  const student = await browser.newPage();
+  const className = unique("E2E Exercise Class");
+  try {
+    await signInAs(teacher, "teacher");
+    const code = await createClass(teacher, className);
+    await signInAs(student, "student");
+    await joinClass(student, code, className);
+
+    // Students practise; only a teacher is offered "Set as homework".
+    await student.goto("/AMath/pm1/CircularMeasure/Exercise/4B");
+    await expect(student.locator("#assign-exercise")).toHaveCount(0);
+
+    await teacher.goto("/AMath/pm1/CircularMeasure");
+    await teacher.locator("#chapter-exercises").getByRole("link", { name: "Exercise 4B" }).click();
+    await expect(teacher).toHaveURL("/AMath/pm1/CircularMeasure/Exercise/4B");
+    await teacher.locator("#assign-class").selectOption({ label: className });
+    await teacher.locator("#assign-button").click();
+
+    // A draft homework in the usual editor, every question of the exercise in it.
+    await expect(teacher).toHaveURL(/\/Assignments\/Edit\/[0-9a-f-]+/i);
+    const assignmentId = teacher.url().match(/\/Assignments\/Edit\/([0-9a-f-]+)/i)![1];
+    await expect(teacher.locator(".alert-success").first()).toContainText("Exercise 4B is ready as a draft homework");
+    await expect(teacher.locator('input[name="title"]').first()).toHaveValue("Exercise 4B · Circular measure (Pure Mathematics 1)");
+    await expect(teacher.locator("#questionsList")).toContainText("Find the perimeter of each of these sectors.");
+
+    // Homework needs a deadline, set in the usual "Assign" dialog.
+    await assignTo(teacher, assignmentId, { lateJoin: "approval", due: "2099-01-01T10:00" });
+
+    await student.goto(`/Student/TakeAssignment?assignmentId=${assignmentId}`);
+    await expect(student.locator(".katex").first()).toBeVisible();
+    const figure = student.locator('img[src*="/uploads/question-files/"]').first();
+    await expect(figure).toBeAttached();
+    const src = (await figure.getAttribute("src"))!;
+    expect((await student.request.get(new URL(src, student.url()).toString())).status()).toBe(200);
+  } finally {
+    await teacher.close();
+    await student.close();
+  }
 });

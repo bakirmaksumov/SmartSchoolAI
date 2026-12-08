@@ -39,7 +39,11 @@ public class AMathExerciseViewModel
     public AMathChapter Chapter { get; init; } = null!;
     public AMathExercise Exercise { get; init; } = null!;
     public bool Preview { get; init; }
+    /// <summary>The teacher's classes, for "Set as homework"; empty for students and administrators.</summary>
+    public IReadOnlyList<AMathClassOption> Classes { get; init; } = Array.Empty<AMathClassOption>();
 }
+
+public sealed record AMathClassOption(Guid Id, string Name);
 
 public sealed record AMathReviewRow(Guid Id, string Chapter, string Book, int Number, bool NeedsReview, AMathAttemptStatus Status,
     decimal Score, decimal MaxScore, DateTime? SubmittedAt, string Student, string Email);
