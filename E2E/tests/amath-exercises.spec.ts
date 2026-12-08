@@ -126,3 +126,61 @@ test("a teacher sets Exercise 4B as homework; the student gets every question wi
     await student.close();
   }
 });
+
+test("a student's practice is saved and shown to them and to their teacher on Class progress", async ({ browser }) => {
+  const teacher = await browser.newPage();
+  const student = await browser.newPage();
+  const className = unique("E2E Practice Class");
+  try {
+    await signInAs(teacher, "teacher");
+    const code = await createClass(teacher, className);
+    await signInAs(student, "student");
+    await joinClass(student, code, className);
+
+    // 4A Q1a right, Q1b wrong: one part solved of the 50 with answer boxes.
+    await student.goto("/AMath/pm1/CircularMeasure/Exercise/4A");
+    await expect(student.locator("#practice-saved")).toBeVisible();
+    const tab = student.locator('[data-exercise-tab="4A"] .am-ex-count');
+    const before = Number(await tab.getAttribute("data-solved"));
+    const q1b = student.locator('[data-part="q1b"]');
+    await q1b.locator("input").fill("1");
+    await q1b.getByRole("button", { name: "Check" }).click();
+    await expect(q1b.locator("[data-result]")).toHaveAttribute("data-state", "incorrect");
+    const q1a = student.locator('[data-part="q1a"]');
+    await q1a.locator("input").fill("π/9");
+    await q1a.getByRole("button", { name: "Check" }).click();
+    await expect(q1a.locator("[data-result]")).toHaveAttribute("data-state", "correct");
+    await expect(tab).toHaveText(` · ${before + 1}/50`);
+    // "Show answer" is not practice: nothing more is recorded.
+    await student.locator('[data-part="q1c"]').getByRole("button", { name: "Show answer" }).click();
+    await expect(student.locator('[data-part="q1c"] [data-result]')).toHaveAttribute("data-state", "answer");
+
+    await student.reload();
+    await expect(q1a.locator("[data-solved-chip]")).toBeVisible();
+    await expect(q1b.locator("[data-solved-chip]")).toHaveCount(0);
+    await expect(tab).toHaveText(` · ${before + 1}/50`);
+
+    // The teacher: the class's row for this student, and which parts are solved / tried / not tried.
+    await teacher.goto("/AMath");
+    await teacher.locator('[data-menu="amath-progress"] a').click();
+    await expect(teacher).toHaveURL(/\/AMath\/Progress/);
+    await teacher.locator("#progress-class").selectOption({ label: className });
+    await expect(teacher).toHaveURL(/classId=/);
+    await teacher.locator('#progress-filter [data-book="pm1"]').click();
+    const row = teacher.locator("#progress-table tbody").first();
+    await expect(row.locator('[data-exercise="pm1-4A"]')).toHaveText(`${before + 1}/50`);
+    await expect(row.locator('[data-exercise="pm1-4B"]')).toHaveText("–");
+    await row.getByRole("button").first().click();
+    const detail = row.locator('[data-detail="4A"]');
+    await expect(detail).toBeVisible();
+    await expect(detail.locator(".am-part-solved", { hasText: /^1a$/ })).toHaveCount(1);
+    await expect(detail.locator(".am-part-wrong", { hasText: /^1b$/ })).toHaveCount(1);
+    await expect(detail.locator(".am-part-untried", { hasText: /^1c$/ })).toHaveCount(1);
+
+    // Students have no class progress page.
+    expect((await student.request.get("/AMath/Progress", { maxRedirects: 0 })).status()).not.toBe(200);
+  } finally {
+    await teacher.close();
+    await student.close();
+  }
+});

@@ -1,0 +1,120 @@
+@model SmartSchoolAI.ViewModels.AMathClassProgressViewModel
+@using SmartSchoolAI.Services.AMath
+@*
+  The teacher's view of a class's practice on the coursebook exercises of one book: one row per student, one column per
+  exercise, the parts solved out of those that can be checked. A student's row opens to show which parts are solved,
+  tried but not yet right, or not tried. Practice, not a grade.
+*@
+@{
+    ViewData["Title"] = "Class progress";
+    var chapters = Model.Book?.Chapters.Where(c => c.Exercises.Count > 0).ToList() ?? new();
+    static string PartName(string id) => id.StartsWith('q') ? id[1..] : id;
+}
+@section Styles { <link rel="stylesheet" href="~/amath/amath.css" asp-append-version="true" /> }
+
+<div class="amath" id="amath-progress">
+  <nav aria-label="Breadcrumb" class="am-crumbs"><a href="/AMath">Math materials</a> <span aria-hidden="true">/</span> <span aria-current="page">Class progress</span></nav>
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+    <h1 class="am-title mb-0 me-auto">Class progress</h1>
+  </div>
+  <p class="text-muted small">Practice on the coursebook exercises: for each student, the parts answered right out of the parts with answer boxes ("show that" parts are not counted). Saved when a student presses Check. This is practice, not a grade.</p>
+
+  @if (Model.Class is null)
+  {
+    <div class="am-card p-4 text-muted" data-empty>You have no classes yet. <a href="/Classes">Create a class</a> first.</div>
+  }
+  else
+  {
+    <form method="get" action="/AMath/Progress" class="d-flex flex-wrap align-items-center gap-2 mb-3" id="progress-filter">
+      <label class="visually-hidden" for="progress-class">Class</label>
+      <select class="form-select form-select-sm w-auto" name="classId" id="progress-class" onchange="this.form.submit()">
+        @foreach (var c in Model.Classes) { <option value="@c.Id" selected="@(c.Id == Model.Class.Id)">@c.Name</option> }
+      </select>
+      <div class="btn-group btn-group-sm" role="group" aria-label="Book">
+        @foreach (var b in Model.Books)
+        {
+          <a class="btn @(b == Model.Book ? "btn-primary" : "btn-outline-primary")" href="/AMath/Progress?classId=@Model.Class.Id&book=@b.Key" data-book="@b.Key">@b.Title</a>
+        }
+      </div>
+      <noscript><button class="btn btn-sm btn-outline-primary">Show</button></noscript>
+    </form>
+
+    <div class="am-card">
+      @if (Model.Students.Count == 0)
+      {
+        <p class="p-4 mb-0 text-muted" data-empty>No students in this class yet.</p>
+      }
+      else
+      {
+        <div class="table-responsive">
+          <table class="table table-sm mb-0 am-progress-table" id="progress-table">
+            <thead>
+              <tr>
+                <th rowspan="2">Student</th>
+                @foreach (var ch in chapters) { <th colspan="@ch.Exercises.Count" class="small">@ch.Number. @ch.Title</th> }
+                <th rowspan="2">Last practice</th>
+              </tr>
+              <tr>
+                @foreach (var ch in chapters) { foreach (var e in ch.Exercises) { <th><a href="@e.Path">@e.Id</a></th> } }
+              </tr>
+            </thead>
+            @foreach (var s in Model.Students)
+            {
+              var last = chapters.SelectMany(ch => ch.Exercises.Select(e => Model.Of(s.Id, ch, e).UpdatedAt)).DefaultIfEmpty(DateTime.MinValue).Max();
+              var rowId = "student-" + s.Id.ToString("N");
+              <tbody data-student="@s.Email">
+                <tr>
+                  <td>
+                    <button type="button" class="btn btn-link p-0 text-start" data-bs-toggle="collapse" data-bs-target="#@rowId" aria-expanded="false" aria-controls="@rowId">@s.Name</button>
+                    <div class="small text-muted">@s.Email</div>
+                  </td>
+                  @foreach (var ch in chapters)
+                  {
+                    foreach (var e in ch.Exercises)
+                    {
+                      var p = Model.Of(s.Id, ch, e);
+                      var total = ExerciseProgressService.Checkable(e);
+                      var done = p.Solved.Count;
+                      var state = p.Tried.Count == 0 ? "none" : done >= total ? "done" : "started";
+                      <td data-exercise="@ch.BookKey-@e.Id"><span class="am-cell am-cell-@state" title="@(p.Tried.Count == 0 ? "Not started" : $"{done} of {total} solved, {p.Tried.Count} tried")">@(p.Tried.Count == 0 ? "–" : $"{done}/{total}")</span></td>
+                    }
+                  }
+                  <td class="small text-muted">@(last == DateTime.MinValue ? "never" : SmartSchoolAI.Services.SchoolTime.Show(last, "dd MMM, HH:mm"))</td>
+                </tr>
+                <tr class="collapse" id="@rowId">
+                  <td colspan="@(chapters.Sum(c => c.Exercises.Count) + 2)" class="text-start am-progress-detail">
+                    @{ var any = false; }
+                    @foreach (var ch in chapters)
+                    {
+                      foreach (var e in ch.Exercises)
+                      {
+                        var p = Model.Of(s.Id, ch, e);
+                        if (p.Tried.Count == 0) { continue; }
+                        any = true;
+                        <div class="mb-2" data-detail="@e.Id">
+                          <strong class="me-2">Exercise @e.Id</strong>
+                          @foreach (var part in e.Test.Parts.Where(x => x.Inputs.Count > 0))
+                          {
+                            var cls = p.Solved.Contains(part.Id) ? "am-part-solved" : p.Tried.Contains(part.Id) ? "am-part-wrong" : "am-part-untried";
+                            <span class="am-part-chip @cls" title="@(cls == "am-part-solved" ? "Solved" : cls == "am-part-wrong" ? "Tried, not yet right" : "Not tried")">@PartName(part.Id)</span>
+                          }
+                        </div>
+                      }
+                    }
+                    @if (!any) { <span class="text-muted">No practice yet.</span> }
+                    else
+                    {
+                      <div class="small text-muted">
+                        <span class="am-part-chip am-part-solved">solved</span> <span class="am-part-chip am-part-wrong">tried, not yet right</span> <span class="am-part-chip am-part-untried">not tried</span>
+                      </div>
+                    }
+                  </td>
+                </tr>
+              </tbody>
+            }
+          </table>
+        </div>
+      }
+    </div>
+  }
+</div>

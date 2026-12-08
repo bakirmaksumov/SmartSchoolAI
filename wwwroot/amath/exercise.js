@@ -45,6 +45,16 @@
     </section>`).join('');
   m.tex(root);
 
+  // Parts this student solved before (saved practice): a "Solved" chip on each.
+  function markSolved(partId) {
+    const el = root.querySelector(`[data-part="${partId}"]`);
+    if (!el || el.querySelector('[data-solved-chip]')) return;
+    const chip = document.createElement('span');
+    chip.className = 'am-chip am-chip-good ms-2'; chip.dataset.solvedChip = ''; chip.textContent = '✓ Solved';
+    (el.querySelector('.am-part-prompt') || el).prepend(chip);
+  }
+  (config.solved || []).forEach(markSolved);
+
   function answersOf(partEl) {
     const answers = {};
     partEl.querySelectorAll('input[type=text][data-input]').forEach(i => { answers[i.dataset.input] = i.value; });
@@ -77,6 +87,15 @@
         s.className = 'am-mark ' + (ok ? 'am-mark-good' : 'am-mark-bad');
         s.innerHTML = ok ? '<i class="bx bx-check"></i>' : '<i class="bx bx-x"></i>';
       });
+      if (data.correct && typeof data.solved === 'number') {
+        markSolved(partEl.dataset.part);
+        const tab = document.querySelector(`[data-exercise-tab="${document.getElementById('amath-exercise').dataset.exercise}"]`);
+        const count = tab?.querySelector('.am-ex-count');
+        if (count) {
+          count.dataset.solved = data.solved; count.textContent = ` · ${data.solved}/${data.total}`;
+          tab.classList.toggle('am-ex-done', data.solved >= data.total); tab.classList.toggle('am-ex-started', data.solved < data.total);
+        }
+      }
       html = data.correct ? '<strong>Correct.</strong>' : '<strong>Not yet.</strong> Look again at the boxes marked ✗, or open the answer.';
     } else {
       html = `<strong>Book answer:</strong> ${data.answer ? text(data.answer) : '<em>not printed in the book</em>'}`

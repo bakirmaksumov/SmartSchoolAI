@@ -43,6 +43,7 @@ public class AppDbContext : DbContext
     public DbSet<CambridgeImportPart> CambridgeImportParts { get; set; }
     public DbSet<AMathProgress>       AMathProgress        { get; set; }
     public DbSet<AMathExitAttempt>    AMathExitAttempts    { get; set; }
+    public DbSet<AMathExerciseProgress> AMathExerciseProgress { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -67,6 +68,16 @@ public class AppDbContext : DbContext
             e.HasIndex(x => new { x.StudentId, x.ChapterKey }).IsUnique();
             e.Property(x => x.ChapterKey).HasMaxLength(64);
             e.Property(x => x.LastSlide).HasMaxLength(32);
+            e.HasOne(x => x.Student).WithMany().HasForeignKey(x => x.StudentId).OnDelete(DeleteBehavior.Cascade);
+            e.HasQueryFilter(x => x.Student.DeletedAt == null);
+        });
+
+        // A* Math: one practice row per student, chapter and coursebook exercise; removing the student removes it.
+        modelBuilder.Entity<AMathExerciseProgress>(e =>
+        {
+            e.HasIndex(x => new { x.StudentId, x.ChapterKey, x.ExerciseId }).IsUnique();
+            e.Property(x => x.ChapterKey).HasMaxLength(64);
+            e.Property(x => x.ExerciseId).HasMaxLength(8);
             e.HasOne(x => x.Student).WithMany().HasForeignKey(x => x.StudentId).OnDelete(DeleteBehavior.Cascade);
             e.HasQueryFilter(x => x.Student.DeletedAt == null);
         });

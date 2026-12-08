@@ -25,10 +25,13 @@ public class AMathController : Controller
     private readonly AMathCatalog _catalog;
     private readonly AMathProgressService _progress;
     private readonly ExitTestService _exits;
+    private readonly ExerciseProgressService _practice;
 
-    public AMathController(AppDbContext db, AMathCatalog catalog, AMathProgressService progress, ExitTestService exits)
+    public AMathController(AppDbContext db, AMathCatalog catalog, AMathProgressService progress, ExitTestService exits,
+        ExerciseProgressService practice)
     {
         _db = db;
+        _practice = practice;
         _catalog = catalog;
         _progress = progress;
         _exits = exits;
@@ -85,7 +88,12 @@ public class AMathController : Controller
         var classes = User.IsInRole(Role.Teacher)
             ? await _db.Classes.AccessibleBy(CurrentUserId).OrderBy(c => c.Name).Select(c => new AMathClassOption(c.Id, c.Name)).ToListAsync()
             : new List<AMathClassOption>();
-        return View("Exercise", new AMathExerciseViewModel { Chapter = chapter, Exercise = exercise, Preview = !IsStudent, Classes = classes });
+        var practice = IsStudent ? await _practice.ForStudentAsync(CurrentUserId, new[] { chapter.Key }) : new();
+        return View("Exercise", new AMathExerciseViewModel
+        {
+            Chapter = chapter, Exercise = exercise, Preview = !IsStudent, Classes = classes,
+            Practice = chapter.Exercises.ToDictionary(e => e.Id, e => practice.GetValueOrDefault($"{chapter.Key}/{e.Id}") ?? ExercisePractice.None)
+        });
     }
 
     // POST /AMath/{book}/{chapter}/Exercise/{id}/Assign — a teacher sets the exercise as homework for one of their classes:
@@ -132,16 +140,26 @@ public class AMathController : Controller
     [HttpPost("/AMath/{book}/{slug}/Exercise/{id}/Check")]
     [ValidateAntiForgeryToken]
     [RequestSizeLimit(16 * 1024)]
-    public IActionResult CheckExercise(string book, string slug, string id, [FromBody] ExerciseCheckBody? body)
+    public async Task<IActionResult> CheckExercise(string book, string slug, string id, [FromBody] ExerciseCheckBody? body)
     {
-        if (_catalog.ByBookAndSlug(book, slug)?.Exercise(id) is not { } exercise) return NotFound();
+        var chapter = _catalog.ByBookAndSlug(book, slug);
+        if (chapter?.Exercise(id) is not { } exercise) return NotFound();
         if (body?.Part is null || exercise.Test.Part(body.Part) is not { } part) return BadRequest(new { ok = false, error = "No such part." });
         var given = body.Answers ?? new JsonObject();
         var results = part.Inputs.Count == 0 ? new Dictionary<string, bool>() : ExitTest.Check(part, given);
+        var correct = results.Count > 0 && results.Values.All(v => v);
+        // A student's Check is their practice: recorded for them and their teachers (not "Show answer", not a blank part).
+        int? solved = null;
+        if (IsStudent && !body.Reveal && part.Inputs.Count > 0 && given.Any(a => a.Value is not null && a.Value.ToString().Trim() is not ("" or "-1")))
+        {
+            await _practice.RecordAsync(CurrentUserId, chapter, exercise, part.Id, correct);
+            solved = (await _practice.ForStudentAsync(CurrentUserId, new[] { chapter.Key }))
+                .GetValueOrDefault($"{chapter.Key}/{exercise.Id}")?.Solved.Count;
+        }
         var source = exercise.Test.Definition["questions"]!.AsArray().SelectMany(q => q!["parts"]!.AsArray()).First(p => (string?)p!["id"] == part.Id)!;
         return Ok(new
         {
-            ok = true, results, correct = results.Count > 0 && results.Values.All(v => v),
+            ok = true, results, correct, solved, total = ExerciseProgressService.Checkable(exercise),
             answer = body.Reveal ? (string?)source["answer"] ?? "" : null,
             note = body.Reveal ? (string?)source["note"] : null
         });
@@ -241,6 +259,33 @@ public class AMathController : Controller
     }
 
     // ── The teacher's review ───────────────────────────────────────────────
+
+    // GET /AMath/Progress?classId=…&book=… — the class's practice on the coursebook exercises of one book: per student
+    // and exercise, the parts solved out of those that can be checked, and when the student last practised.
+    [HttpGet("/AMath/Progress")]
+    [Authorize(Roles = Role.Teacher)]
+    public async Task<IActionResult> Progress(Guid? classId, string? book)
+    {
+        var classes = await _db.Classes.AccessibleBy(CurrentUserId).OrderBy(c => c.Name)
+            .Select(c => new AMathClassOption(c.Id, c.Name)).ToListAsync();
+        var cls = classes.FirstOrDefault(c => c.Id == classId) ?? classes.FirstOrDefault();
+        var books = _catalog.Books.Where(b => b.Chapters.Any(c => c.Exercises.Count > 0)).ToList();
+        var selected = books.FirstOrDefault(b => b.Key == book) ?? books.FirstOrDefault();
+
+        var students = new List<AMathProgressStudent>();
+        var practice = new Dictionary<Guid, Dictionary<string, ExercisePractice>>();
+        if (cls is not null && selected is not null)
+        {
+            students = await _db.ClassStudents.Where(cs => cs.ClassId == cls.Id && cs.Student.DeletedAt == null)
+                .OrderBy(cs => cs.Student.FullName)
+                .Select(cs => new AMathProgressStudent(cs.StudentId, cs.Student.FullName, cs.Student.Email)).ToListAsync();
+            practice = await _practice.ForStudentsAsync(students.Select(s => s.Id), selected.Chapters.Select(c => c.Key));
+        }
+        return View("Progress", new AMathClassProgressViewModel
+        {
+            Classes = classes, Class = cls, Books = books, Book = selected, Students = students, Practice = practice
+        });
+    }
 
     // GET /AMath/Review — exit test attempts of the teacher's students: those waiting for review first.
     [HttpGet("/AMath/Review")]

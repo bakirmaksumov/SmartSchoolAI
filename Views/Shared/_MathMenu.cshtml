@@ -1,11 +1,12 @@
 @* Cambridge Mathematics 9709 (A* Math) in the side menu: one "Math materials" group with a sub-item per book
-   (each opens /AMath?book=…), and for teachers the exit tests waiting to be marked. The group is open on any A* Math
+   (each opens /AMath?book=…), and for teachers the exit tests waiting to be marked and their classes' practice on the exercises. The group is open on any A* Math
    page, and the book of the page (its ?book=, or the book in a chapter's address) is highlighted. *@
 @model bool
 @{
     var includeReview = Model;
     var onMath = ViewContext.RouteData.Values["controller"]?.ToString() == "AMath";
     var onReview = onMath && ViewContext.RouteData.Values["action"]?.ToString()?.StartsWith("Review") == true;
+    var onProgress = onMath && ViewContext.RouteData.Values["action"]?.ToString() == "Progress";
     var segments = Context.Request.Path.Value?.Trim('/').Split('/') ?? Array.Empty<string>();
     string? book = Context.Request.Query["book"];
     if (string.IsNullOrEmpty(book) && segments.Length > 1 && segments[0].Equals("AMath", StringComparison.OrdinalIgnoreCase))
@@ -20,7 +21,7 @@
   <ul class="menu-sub">
     @foreach (var (key, title) in books)
     {
-      <li class="menu-item @(onMath && !onReview && book == key ? "active" : "")" data-menu="amath-@key">
+      <li class="menu-item @(onMath && !onReview && !onProgress && book == key ? "active" : "")" data-menu="amath-@key">
         <a href="/AMath?book=@key" class="menu-link"><div>@title</div></a>
       </li>
     }
@@ -28,6 +29,9 @@
     {
       <li class="menu-item @(onReview ? "active" : "")" data-menu="amath-review">
         <a href="/AMath/Review" class="menu-link"><div>Tests to mark</div></a>
+      </li>
+      <li class="menu-item @(onProgress ? "active" : "")" data-menu="amath-progress">
+        <a href="/AMath/Progress" class="menu-link"><div>Class progress</div></a>
       </li>
     }
   </ul>

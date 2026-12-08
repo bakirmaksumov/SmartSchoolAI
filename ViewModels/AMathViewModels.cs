@@ -41,6 +41,8 @@ public class AMathExerciseViewModel
     public bool Preview { get; init; }
     /// <summary>The teacher's classes, for "Set as homework"; empty for students and administrators.</summary>
     public IReadOnlyList<AMathClassOption> Classes { get; init; } = Array.Empty<AMathClassOption>();
+    /// <summary>The student's practice on each exercise of the chapter, by exercise id; empty for teachers.</summary>
+    public IReadOnlyDictionary<string, ExercisePractice> Practice { get; init; } = new Dictionary<string, ExercisePractice>();
 }
 
 public sealed record AMathClassOption(Guid Id, string Name);
@@ -62,4 +64,21 @@ public class AMathReviewViewModel
     public string TestJson { get; init; } = "{}";
     public string ResultsJson { get; init; } = "{}";
     public string AnswersJson { get; init; } = "{}";
+}
+
+public sealed record AMathProgressStudent(Guid Id, string Name, string Email);
+
+/// <summary>The teacher's class progress page: the class's practice on the coursebook exercises of one book.</summary>
+public class AMathClassProgressViewModel
+{
+    public IReadOnlyList<AMathClassOption> Classes { get; init; } = Array.Empty<AMathClassOption>();
+    public AMathClassOption? Class { get; init; }
+    public IReadOnlyList<AMathBook> Books { get; init; } = Array.Empty<AMathBook>();
+    public AMathBook? Book { get; init; }
+    public IReadOnlyList<AMathProgressStudent> Students { get; init; } = Array.Empty<AMathProgressStudent>();
+    /// <summary>Student → "chapterKey/exerciseId" → practice.</summary>
+    public IReadOnlyDictionary<Guid, Dictionary<string, ExercisePractice>> Practice { get; init; } = new Dictionary<Guid, Dictionary<string, ExercisePractice>>();
+
+    public ExercisePractice Of(Guid student, AMathChapter chapter, AMathExercise exercise) =>
+        Practice.GetValueOrDefault(student)?.GetValueOrDefault($"{chapter.Key}/{exercise.Id}") ?? ExercisePractice.None;
 }

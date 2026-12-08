@@ -182,7 +182,7 @@ public class AMathTests : IDisposable
     public async Task Controller_RefusesASaveForAnotherAccount_AndOnlyStudentsMaySave()
     {
         var (svc, s) = await StudentAsync();
-        var controller = new AMathController(_db.NewContext(), Catalog, svc, new ExitTestService(_db.NewContext()));
+        var controller = new AMathController(_db.NewContext(), Catalog, svc, new ExitTestService(_db.NewContext()), new ExerciseProgressService(_db.NewContext()));
         ControllerTestContext.SignIn(controller, s.Id, "s@example.test", "Student");
         var body = new AMathController.SaveProgressBody(Guid.NewGuid(), Guid.NewGuid(), 1, "intro", Json("{}"));   // opened for someone else
         Assert.IsType<ConflictObjectResult>(await controller.SaveProgress("Quadratics", body));
@@ -193,5 +193,31 @@ public class AMathTests : IDisposable
         Assert.Equal(Role.Student, save.GetCustomAttribute<AuthorizeAttribute>()!.Roles);
         Assert.NotNull(save.GetCustomAttribute<ValidateAntiForgeryTokenAttribute>());
         Assert.Equal("Student,Teacher,Admin", typeof(AMathController).GetCustomAttribute<AuthorizeAttribute>()!.Roles);
+    }
+
+    // ── Practice on the coursebook exercises ──────────────────────────────────
+
+    [Fact]
+    public async Task Exercise_practice_keeps_the_parts_tried_and_solved_per_student()
+    {
+        var chapter = Catalog.ByKey("pm1-coordinate-geometry")!;
+        var exercise = chapter.Exercise("3A")!;
+        var student = await _db.UserAsync(Role.Student, "Learner");
+        var other = await _db.UserAsync(Role.Student, "Other");
+
+        await new ExerciseProgressService(_db.NewContext()).RecordAsync(student.Id, chapter, exercise, "q1a", correct: false);
+        await new ExerciseProgressService(_db.NewContext()).RecordAsync(student.Id, chapter, exercise, "q1a", correct: true);
+        await new ExerciseProgressService(_db.NewContext()).RecordAsync(student.Id, chapter, exercise, "q1b", correct: false);
+        // A wrong check later does not take a solved part away.
+        await new ExerciseProgressService(_db.NewContext()).RecordAsync(student.Id, chapter, exercise, "q1a", correct: false);
+        await new ExerciseProgressService(_db.NewContext()).RecordAsync(other.Id, chapter, exercise, "q2a", correct: true);
+
+        var all = await new ExerciseProgressService(_db.NewContext()).ForStudentsAsync(new[] { student.Id, other.Id }, new[] { chapter.Key });
+        var mine = all[student.Id]["pm1-coordinate-geometry/3A"];
+        Assert.Equal(new[] { "q1a" }, mine.Solved.Order());
+        Assert.Equal(new[] { "q1a", "q1b" }, mine.Tried.Order());
+        Assert.Equal(new[] { "q2a" }, all[other.Id]["pm1-coordinate-geometry/3A"].Solved);
+        Assert.Single(_db.NewContext().AMathExerciseProgress.Where(p => p.StudentId == student.Id));
+        Assert.True(ExerciseProgressService.Checkable(exercise) < exercise.Test.Parts.Count + 1);
     }
 }

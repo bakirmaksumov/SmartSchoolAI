@@ -316,3 +316,22 @@ html.dark-style .amath .am-keypoint-body { color: var(--am-ink); }
 .amath .am-exercises { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
 .amath .am-ex-figs { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-end; }
 .amath .am-ex-figs img { max-width: 100%; max-height: 240px; width: auto; }
+
+/* Saved practice on the coursebook exercises: parts solved per exercise, and the class progress table. */
+.amath .am-ex-count { font-weight: 500; opacity: .85; }
+.amath .am-ex-tab.am-ex-started:not(.active) { border-color: var(--am-gold); background: var(--am-sand); }
+.amath .am-ex-tab.am-ex-done:not(.active) { border-color: var(--am-green); background: var(--am-mint); }
+.amath .am-chip-good { background: var(--am-mint); color: var(--am-green); }
+.amath .am-progress-table th, .amath .am-progress-table td { white-space: nowrap; text-align: center; vertical-align: middle; color: var(--am-ink); }
+.amath .am-progress-table th:first-child, .amath .am-progress-table td:first-child { text-align: left; position: sticky; left: 0; background: var(--am-sheet); }
+.amath .am-cell { display: inline-block; min-width: 3.6rem; padding: .15rem .4rem; border-radius: .4rem; font-weight: 600; }
+.amath .am-cell-none { color: var(--am-muted); }
+.amath .am-cell-started { background: var(--am-sand); color: var(--am-gold); }
+.amath .am-cell-done { background: var(--am-mint); color: var(--am-green); }
+.amath .am-part-chip { display: inline-block; margin: .1rem; padding: .05rem .45rem; border-radius: .35rem; font-size: .8rem; }
+.amath .am-part-solved { background: var(--am-mint); color: var(--am-green); }
+.amath .am-part-wrong { background: #fdecea; color: #b3261e; }
+html.dark-style .amath .am-part-wrong { background: #4a2626; color: #ffb4ab; }
+.amath .am-part-untried { background: var(--am-soft); color: var(--am-muted); }
+.amath .am-progress-table td.am-progress-detail { white-space: normal; position: static; }
+.amath .am-progress-table td.am-progress-detail > div { max-width: 60rem; }

@@ -2,7 +2,8 @@
 @using System.Text.Json
 @*
   One exercise of the coursebook (3A, 3B, …) for practice: every question and part as printed. A part is checked on the
-  server (the keys never reach the page) and the book's answer can be opened at any time. Nothing is saved.
+  server (the keys never reach the page) and the book's answer can be opened at any time. A student's checks are saved
+  (parts tried and solved, shown on the exercise tabs and to their teachers); a teacher's preview saves nothing.
 *@
 @{
     var c = Model.Chapter;
@@ -12,7 +13,8 @@
     var next = index < c.Exercises.Count - 1 ? c.Exercises[index + 1] : null;
     ViewData["Title"] = $"Exercise {ex.Id} · {c.Title}";
     // Serialised with the default encoder (<, > and & as \u escapes): safe inside a <script> element.
-    var config = JsonSerializer.Serialize(new { checkUrl = ex.Path + "/Check" });
+    var mine = Model.Practice.GetValueOrDefault(ex.Id);
+    var config = JsonSerializer.Serialize(new { checkUrl = ex.Path + "/Check", solved = mine?.Solved.Order().ToArray() ?? Array.Empty<string>() });
 }
 @section Styles {
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
@@ -34,7 +36,10 @@
   <nav class="am-ex-tabs mb-3" aria-label="Exercises of this chapter">
     @foreach (var e in c.Exercises)
     {
-      <a class="am-ex-tab @(e == ex ? "active" : "")" href="@e.Path" @(e == ex ? "aria-current=page" : "")>@e.Id</a>
+      var done = Model.Practice.GetValueOrDefault(e.Id)?.Solved.Count ?? 0;
+      var total = SmartSchoolAI.Services.AMath.ExerciseProgressService.Checkable(e);
+      <a class="am-ex-tab @(e == ex ? "active" : "") @(Model.Preview || total == 0 ? "" : done >= total ? "am-ex-done" : done > 0 ? "am-ex-started" : "")"
+         href="@e.Path" @(e == ex ? "aria-current=page" : "") data-exercise-tab="@e.Id">@e.Id@if (!Model.Preview && total > 0) {<span class="am-ex-count" data-solved="@done" data-total="@total"> · @done/@total</span>}</a>
     }
   </nav>
 
@@ -62,7 +67,9 @@
 
   <div class="am-note am-note-info" role="note">
     <i class="bx bx-edit-alt me-1" aria-hidden="true"></i>Practice: type your answer and press <strong>Check</strong>, or open the book's answer with <strong>Show answer</strong>.
-    Exact values as <code>3√2</code> or <code>sqrt(5)/2</code>, fractions as <code>-2/29</code>; an equation in full, e.g. <code>(x-5)^2+y^2=8</code>. Nothing is saved.
+    Exact values as <code>3√2</code> or <code>sqrt(5)/2</code>, fractions as <code>-2/29</code>; an equation in full, e.g. <code>(x-5)^2+y^2=8</code>.
+    @if (Model.Preview) { <span>Nothing is saved (preview).</span> }
+    else { <span id="practice-saved">Your right answers are saved: each exercise shows how many parts you have solved, and your teacher sees it too.</span> }
   </div>
 
   <section class="am-card am-stage" aria-label="Questions">
