@@ -14,6 +14,7 @@ SchoolTime.Configure(builder.Configuration["School:TimeZone"]);
 // ── Services ──────────────────────────────────────────────────────────────────
 
 builder.Services.AddControllersWithViews();
+builder.Services.AddSingleton<StudentSimulatorMode>();
 
 // Database — SQLite (swap UseSqlite for UseNpgsql to migrate to PostgreSQL later)
 builder.Services.AddDbContext<AppDbContext>(options =>
@@ -279,6 +280,7 @@ app.UseAuthentication();   // must come before UseAuthorization and the rate lim
 // Pages for a signed-in user are never kept by the browser, so Back after logout or after another person
 // signs in on the same computer does not show the previous user's page from memory.
 app.UseMiddleware<SmartSchoolAI.Middleware.NoStoreForSignedInMiddleware>();
+app.UseMiddleware<SmartSchoolAI.Middleware.StudentSimulatorGuardMiddleware>();
 // After authentication so the "ai" policy sees the signed-in user and limits each person
 // separately; before it, every request looked anonymous and the whole school shared one IP bucket.
 app.UseRateLimiter();

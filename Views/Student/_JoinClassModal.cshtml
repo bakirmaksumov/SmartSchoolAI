@@ -1,0 +1,26 @@
+@* The Join a class dialog of My work and My Classes (one copy, also shown by the "Show me how" demo). *@
+<div class="modal fade" id="joinClassModal" tabindex="-1" aria-labelledby="joinClassTitle">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <form method="post" asp-controller="Student" asp-action="JoinClass">
+        @Html.AntiForgeryToken()
+        <div class="modal-header">
+          <h5 class="modal-title" id="joinClassTitle">Join a Class</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <label class="form-label" for="inviteCode">Invite Code</label>
+          <input type="text" id="inviteCode" name="inviteCode" class="form-control text-uppercase"
+                 placeholder="e.g. AB3XY7" maxlength="6" required />
+          <div class="form-text">Enter the 6-character code from your teacher</div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="joinClassSubmit">
+            <i class="bx bx-log-in me-1"></i> Join Class
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

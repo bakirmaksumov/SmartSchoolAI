@@ -1,18 +1,23 @@
 @model List<SmartSchoolAI.Models.Class>
 @{
     ViewData["Title"] = "My Classes";
+    var isSimulator = ViewBag.IsSimulator is true;
     var submittedResults = ViewBag.SubmittedResults as Dictionary<System.Guid, SmartSchoolAI.Models.StudentResult> ?? new();
 }
 
 <!-- Hero Banner for My Classes -->
-<div class="wiut-hero-card mb-4">
+<div class="wiut-hero-card mb-4" id="studentClassesHeader">
   <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
     <div>
       <h3 class="fw-bold text-white mb-1"><i class="bx bx-book-open me-2"></i>My Enrolled Classes</h3>
       <p class="text-white-50 mb-0">Select a course to view all its assignments and learning modules</p>
     </div>
-    <div>
-      <button class="btn btn-danger shadow-sm" data-bs-toggle="modal" data-bs-target="#joinClassModal">
+    <div class="d-flex flex-wrap gap-2">
+      @if (!isSimulator)
+      {
+        <partial name="_StudentSimulatorLaunchButton" model="@("classes")" />
+      }
+      <button class="btn btn-danger shadow-sm" data-bs-toggle="modal" data-bs-target="#joinClassModal" id="joinClassButton">
         <i class="bx bx-plus me-1"></i> Join a Class
       </button>
     </div>
@@ -21,7 +26,7 @@
 
 @if (!Model.Any())
 {
-  <div class="card card-hover">
+  <div class="card card-hover" id="noClasses">
     <div class="card-body text-center py-5">
       <i class="bx bx-book-open text-primary" style="font-size:3.5rem;"></i>
       <h5 class="mt-3 text-primary fw-bold">No classes enrolled yet</h5>
@@ -41,7 +46,7 @@ else
       var completedInClass = cls.Assignments.Count(a => submittedResults.ContainsKey(a.Id));
       var progressPercent = totalAssigned > 0 ? (completedInClass * 100 / totalAssigned) : 0;
 
-      <div class="col-md-6 col-xl-4 mb-4">
+      <div class="col-md-6 col-xl-4 mb-4" id="classCard_@cls.Id" data-class-card>
         <div class="card card-hover h-100">
           <div class="card-body d-flex flex-column justify-content-between">
             <div>
@@ -64,7 +69,7 @@ else
                 <div class="progress-bar bg-success" role="progressbar" style="width: @progressPercent%;" aria-valuenow="@progressPercent" aria-valuemin="0" aria-valuemax="100"></div>
               </div>
 
-              <a asp-action="Assignments" asp-route-classId="@cls.Id" class="btn btn-primary btn-sm w-100">
+              <a asp-action="Assignments" asp-route-classId="@cls.Id" class="btn btn-primary btn-sm w-100" data-open-class>
                 <i class="bx bx-folder-open me-1"></i> Open Course Assignments
               </a>
             </div>
@@ -75,29 +80,11 @@ else
   </div>
 }
 
-<!-- Join Class Modal -->
-<div class="modal fade" id="joinClassModal" tabindex="-1">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content">
-      <form method="post" asp-action="JoinClass">
-        @Html.AntiForgeryToken()
-        <div class="modal-header">
-          <h5 class="modal-title">Join a Class</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body">
-          <label class="form-label">Invite Code</label>
-          <input type="text" name="inviteCode" class="form-control text-uppercase"
-                 placeholder="e.g. AB3XY7" maxlength="6" required />
-          <div class="form-text">Enter the 6-character code from your teacher</div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
-          <button type="submit" class="btn btn-primary">
-            <i class="bx bx-log-in me-1"></i> Join Class
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-</div>
+<partial name="_JoinClassModal" />
+
+@section Scripts {
+  @if (isSimulator)
+  {
+    <partial name="_StudentSimulatorPlayer" model="@(SmartSchoolAI.Services.StudentSimulatorScripts.For("classes"))" />
+  }
+}

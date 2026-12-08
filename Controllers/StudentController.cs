@@ -29,6 +29,7 @@ public class StudentController : Controller
     private readonly ILogger<StudentController> _logger;
     private readonly TranslationService         _translator;
     private readonly SubmissionService          _submissions;
+    private readonly StudentSimulatorMode       _simulatorMode;
 
     public StudentController(
         AppDbContext               db,
@@ -42,9 +43,11 @@ public class StudentController : Controller
         IWebHostEnvironment        env,
         ILogger<StudentController> logger,
         TranslationService         translator,
-        SubmissionService          submissions)
+        SubmissionService          submissions,
+        StudentSimulatorMode       simulatorMode)
     {
         _submissions  = submissions;
+        _simulatorMode = simulatorMode;
         _db           = db;
         _authService  = authService;
         _config       = config;
@@ -89,6 +92,82 @@ public class StudentController : Controller
             ShowAll  = all,
             Work     = await StudentWork.LoadAsync(_db, studentId, now, classId)
         });
+    }
+
+    [HttpGet]
+    public IActionResult Simulator(string? page, string? returnUrl)
+    {
+        var now = DateTime.UtcNow;
+        string viewName;
+        object model;
+        switch (page ?? "my-work")
+        {
+            case "my-work":
+                viewName = "Index";
+                model = StudentSimulatorSamples.CreateMyWork(now);
+                break;
+            case "classes":
+                var classes = StudentSimulatorSamples.CreateClasses(now);
+                ViewBag.SubmittedResults = classes.SubmittedResults;
+                viewName = "Classes";
+                model = classes.Classes;
+                break;
+            case "class-assignments":
+                var assignments = StudentSimulatorSamples.CreateClassAssignments(now);
+                ViewBag.Class = assignments.Class;
+                viewName = "Assignments";
+                model = assignments.Work;
+                break;
+            case "take-assignment":
+                var take = StudentSimulatorSamples.CreateTakeAssignment(now);
+                ViewBag.Assignment    = take.Assignment;
+                ViewBag.AttemptNumber = 1;
+                ViewBag.MyDue         = take.Assignment.Deadline;
+                ViewBag.PersonalDue   = false;
+                ViewBag.ServerDraft   = new Dictionary<string, string>();
+                ViewBag.SavedPhotos   = new Dictionary<int, List<string>>();
+                viewName = "TakeAssignment";
+                model = take.Questions;
+                break;
+            default:
+                return NotFound();
+        }
+
+        _simulatorMode.Start(HttpContext);
+        ViewBag.IsSimulator = true;
+        ViewBag.SimulatorPage = page ?? "my-work";
+        ViewBag.SimulatorReturnUrl = SafeSimulatorReturnUrl(returnUrl);
+        // On top of the app's own CSP: the page may load its libraries and fonts (the same files the real page
+        // loads), but send nothing — no fetch, no form post, no frame.
+        Response.Headers.Append(
+            "Content-Security-Policy",
+            "default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; " +
+            "connect-src 'none'; frame-src 'none'; img-src 'self' data: blob:; " +
+            "font-src 'self' data: https://cdn.jsdelivr.net https://fonts.gstatic.com; " +
+            "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; " +
+            "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net; " +
+            "worker-src 'self' blob:; media-src 'none'");
+
+        return View(viewName, model);
+    }
+
+    [HttpGet]
+    public IActionResult ExitSimulator(string? returnUrl)
+    {
+        _simulatorMode.Stop(HttpContext);
+        return LocalRedirect(SafeSimulatorReturnUrl(returnUrl));
+    }
+
+    private string SafeSimulatorReturnUrl(string? returnUrl)
+    {
+        if (!Url.IsLocalUrl(returnUrl))
+            return "/Student?reset=1";
+
+        var path = returnUrl!.Split('?', '#')[0].TrimEnd('/');
+        return new[] { "/Student", "/Student/Classes", "/Student/Assignments", "/Student/TakeAssignment" }
+            .Any(allowedPath => path.Equals(allowedPath, StringComparison.OrdinalIgnoreCase))
+            ? returnUrl
+            : "/Student?reset=1";
     }
 
     /// <summary>Dedicated page for student's enrolled classes overview.</summary>

@@ -17,7 +17,7 @@
     };
     var score = Model.LatestFeedback is { } fb ? fb.Assignment?.FormatGrade(fb.Score) ?? $"{fb.Score}%" : null;
 }
-<div class="work-item" data-work-item data-state="@Model.State.ToString().ToLowerInvariant()" data-assignment="@Model.Assignment.Id">
+<div class="work-item" id="workItem_@Model.Assignment.Id" data-work-item data-state="@Model.State.ToString().ToLowerInvariant()" data-assignment="@Model.Assignment.Id">
   <div class="work-item-main">
     <div class="work-item-title">@Model.Assignment.Title</div>
     <div class="work-item-meta">

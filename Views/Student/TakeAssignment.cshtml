@@ -6,6 +6,7 @@
     var assignment = ViewBag.Assignment as SmartSchoolAI.Models.Assignment;
     var attemptNum = (int)ViewBag.AttemptNumber;
     var isPreview  = ViewBag.IsPreview as bool? ?? false;
+    var isSimulator = ViewBag.IsSimulator is true;
     var instantFeedback = assignment?.ShowsInstantFeedback == true;
 
     var voiceEnabled       = assignment?.Class?.VoiceEnabled == true;
@@ -174,10 +175,14 @@
   {
     <span class="badge bg-label-info">Classroom Practice</span>
   }
-  <div class="ms-auto">
+  <div class="ms-auto d-flex flex-wrap gap-2">
+    @if (!isPreview && !isSimulator)
+    {
+      <partial name="_StudentSimulatorLaunchButton" model="@("take-assignment")" />
+    }
     @if (assignment?.AllowAiTutor != false)
     {
-      <button type="button" class="btn btn-sm btn-outline-primary" onclick="openTutorial()">
+      <button type="button" class="btn btn-sm btn-outline-primary" onclick="openTutorial()" id="openTutorialBtn">
         <i class="bx bx-help-circle me-1"></i>Tutorial
       </button>
     }
@@ -1258,6 +1263,10 @@
   <script src="~/js/accessibility-widget.js" asp-append-version="true"></script>
   <script src="~/js/handwriting.js" asp-append-version="true"></script>
   <script src="~/js/type-steps.js" asp-append-version="true"></script>
+  @if (isSimulator)
+  {
+    <partial name="_StudentSimulatorPlayer" model="@(SmartSchoolAI.Services.StudentSimulatorScripts.For("take-assignment"))" />
+  }
   @if (isPreview)
   {
     <text>

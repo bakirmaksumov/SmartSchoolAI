@@ -1,0 +1,9 @@
+@model string
+@{
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+}
+
+<a class="btn btn-outline-primary btn-sm student-simulator-launch"
+   href="@Url.Action("Simulator", "Student", new { page = Model, returnUrl })">
+  <i class="bx bx-play-circle me-1" aria-hidden="true"></i>Show me how
+</a>

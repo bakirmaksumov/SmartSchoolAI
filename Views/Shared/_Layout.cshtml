@@ -9,6 +9,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
     <title>@ViewData["Title"] - EduSchool AI Platform</title>
+    @if (ViewBag.IsSimulator is true)
+    {
+      @* "Show me how": the page's own scripts run in a sandbox (nothing kept, nothing sent). Must load first. *@
+      <script src="~/js/student-simulator-sandbox.js" asp-append-version="true"></script>
+    }
 
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="~/sneat/img/favicon/favicon.ico" />
@@ -274,10 +279,24 @@
               </li>
 
               <!-- Notifications bell (recent events for this user) -->
-              @await Component.InvokeAsync("Notifications")
-
-              <!-- User dropdown (avatar loaded from DB via ViewComponent) -->
-              @await Component.InvokeAsync("UserAvatar")
+              @if (ViewBag.IsSimulator is true)
+              {
+                <li class="nav-item d-flex align-items-center gap-2 ms-2" aria-label="Fictional demo student">
+                  <span class="avatar avatar-online">
+                    <span class="avatar-initial rounded-circle bg-label-primary">S</span>
+                  </span>
+                  <span class="d-none d-md-block">
+                    <span class="d-block fw-semibold">Sample Student</span>
+                    <small class="text-muted">Demo account</small>
+                  </span>
+                </li>
+              }
+              else
+              {
+                @await Component.InvokeAsync("Notifications")
+                <!-- User dropdown (avatar loaded from DB via ViewComponent) -->
+                @await Component.InvokeAsync("UserAvatar")
+              }
             </ul>
           </div>
         </nav>
@@ -501,7 +520,10 @@
   </script>
 
   <!-- ApexCharts (load on analytics pages only) -->
-  <script src="~/js/notifications.js" asp-append-version="true"></script>
+  @if (ViewBag.IsSimulator is not true)
+  {
+    <script src="~/js/notifications.js" asp-append-version="true"></script>
+  }
   @RenderSection("Scripts", required: false)
 </body>
 </html>

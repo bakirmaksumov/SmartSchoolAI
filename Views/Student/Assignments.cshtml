@@ -1,16 +1,21 @@
 @model List<SmartSchoolAI.Services.StudentWorkItem>
 @{
     ViewData["Title"] = "Assignments";
+    var isSimulator = ViewBag.IsSimulator is true;
     var cls = ViewBag.Class as SmartSchoolAI.Models.Class;
 }
 
 <div class="my-work">
 <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
   <div class="me-auto">
-    <h4 class="fw-bold mb-0">@cls?.Name</h4>
+    <h4 class="fw-bold mb-0" id="classAssignmentsHeader">@cls?.Name</h4>
     <div class="text-muted small">@cls?.Subject · Grade @cls?.GradeLevel · Instructor: @cls?.Teacher.FullName</div>
   </div>
-  <a href="/Student?section=todo&classId=@cls?.Id" class="btn btn-outline-secondary btn-sm">
+  @if (!isSimulator)
+  {
+    <partial name="_StudentSimulatorLaunchButton" model="@("class-assignments")" />
+  }
+  <a href="/Student?section=todo&classId=@cls?.Id" class="btn btn-outline-secondary btn-sm" id="backToMyWork">
     <i class="bx bx-arrow-back me-1" aria-hidden="true"></i>My work in this class
   </a>
 </div>
@@ -34,4 +39,8 @@
 
 @section Scripts {
   <link rel="stylesheet" href="~/css/my-work.css" asp-append-version="true" />
+  @if (isSimulator)
+  {
+    <partial name="_StudentSimulatorPlayer" model="@(SmartSchoolAI.Services.StudentSimulatorScripts.For("class-assignments"))" />
+  }
 }
