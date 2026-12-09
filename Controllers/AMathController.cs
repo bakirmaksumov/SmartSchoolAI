@@ -258,6 +258,20 @@ public class AMathController : Controller
         return Ok(new { ok = true, attempt = ExitTestService.View(attempt, test) });
     }
 
+    // POST /AMath/exit/{chapterKey}/check — a teacher's preview: the answers marked and the solutions shown; nothing is saved.
+    [HttpPost("/AMath/exit/{chapterKey}/check")]
+    [Authorize(Roles = "Teacher,Admin")]
+    [ValidateAntiForgeryToken]
+    [RequestSizeLimit(ExitTestService.MaxAnswersBytes + 8 * 1024)]
+    public IActionResult CheckExitPreview(string chapterKey, [FromBody] ExitBody? body)
+    {
+        if (_catalog.ByKey(chapterKey)?.Exit is not { } test) return NotFound();
+        if (body?.Answers is not { } raw) return BadRequest(new { ok = false, error = "No answers were sent." });
+        var answers = ExitTestService.Normalise(test, raw, out var error);
+        if (answers is null) return BadRequest(new { ok = false, error });
+        return Ok(new { ok = true, attempt = ExitTestService.PreviewCheck(test, answers) });
+    }
+
     // ── The teacher's review ───────────────────────────────────────────────
 
     // GET /AMath/Progress?classId=…&book=… — the class's practice on the coursebook exercises of one book: per student

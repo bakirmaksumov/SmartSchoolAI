@@ -217,12 +217,12 @@ test("the teacher marks the sketch, seeing the figure and the drawing together; 
   await expect(student.locator('[data-part="q1"] .am-solution')).toBeVisible();
 });
 
-test("the teacher's preview: the drawing tool works, nothing is saved or handed in", async () => {
+test("the teacher's preview: the drawing tool works, answers are checked with the solutions, nothing is saved or handed in", async () => {
   const posts: string[] = [];
   teacher.on("request", r => { if (r.method() === "POST" && r.url().includes("/AMath/")) posts.push(r.url()); });
   await teacher.goto(`/AMath/pm1/Functions#s-${exitSlide}`);
   await expect(teacher.locator("[data-exit-preview]")).toBeVisible();
-  await expect(teacher.locator("#exit-submit")).toBeDisabled();
+  await expect(teacher.locator("#exit-submit")).toHaveText("Check answers");
   await editor(teacher).locator('[data-tool="point"]').click();
   const box = (await editor(teacher).locator("svg").boundingBox())!;
   await teacher.mouse.click(box.x + box.width * 0.5, box.y + box.height * 0.5);
@@ -230,6 +230,17 @@ test("the teacher's preview: the drawing tool works, nothing is saved or handed 
   await teacher.locator('[data-input="q1:a"]').fill("1");
   await teacher.waitForTimeout(2000);
   expect(posts).toEqual([]);
+  // "Check answers": marked on the server, with the solutions; no draft and no attempt.
+  await teacher.locator("#exit-submit").click();
+  await expect(teacher.locator("#exit-checked")).toContainText("Checked:");
+  await expect(teacher.locator('[data-part="q1"] [data-result]')).toHaveAttribute("data-result", "incorrect");
+  await expect(teacher.locator('[data-part="q1"] .am-solution')).toBeVisible();
+  await expect(teacher.locator('[data-part="q2a"] [data-result]')).toHaveAttribute("data-result", "review");
+  expect(posts.map(u => new URL(u).pathname)).toEqual(["/AMath/exit/pm1-functions/check"]);
+  // A student may not use it.
+  const token = await student.locator('#amath-token input[name="__RequestVerificationToken"]').inputValue().catch(() => "");
+  const r = await student.request.post("/AMath/exit/pm1-functions/check", { headers: { "X-CSRF-TOKEN": token, "Content-Type": "application/json" }, data: { userId: "x", answers: {} }, maxRedirects: 0 });
+  expect([302, 400, 403]).toContain(r.status());
 });
 
 test("every ready chapter on the lesson engine: all its slides open, graphs drawn, no errors", async () => {

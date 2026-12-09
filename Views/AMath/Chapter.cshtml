@@ -20,7 +20,7 @@
         questions = c.Questions.Keys, activities = c.Activities,
         progress = new { lastSlide = Model.Progress.LastSlide, completed = Model.Progress.Completed, state },
         exit = Model.Exit,
-        exitUrls = new { draft = $"/AMath/exit/{c.Key}/draft", submit = $"/AMath/exit/{c.Key}/submit" }
+        exitUrls = new { draft = $"/AMath/exit/{c.Key}/draft", submit = $"/AMath/exit/{c.Key}/submit", check = $"/AMath/exit/{c.Key}/check" }
     });
 }
 @section Styles {
@@ -47,7 +47,7 @@
   @if (Model.Preview)
   {
     <div class="alert alert-info py-2 am-preview" id="preview-note" role="note">
-      <i class="bx bx-show me-1" aria-hidden="true"></i>Preview — you can use every slide and try the drawing tool; nothing is saved, no attempt is made and no student's progress is read.
+      <i class="bx bx-show me-1" aria-hidden="true"></i>Teacher preview — you can use every slide and the drawing tool, and check the exit test's answers. Nothing is saved; students' answers are saved automatically and handed in with &ldquo;Hand in&rdquo;.
     </div>
   }
 

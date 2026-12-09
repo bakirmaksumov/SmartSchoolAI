@@ -110,15 +110,33 @@ public class ExitTestService
         if (!Visible(a)) return view;
         view["score"] = a.Score; view["max"] = a.MaxScore;
         view["results"] = JsonNode.Parse(a.Results);
-        if (test is not null && test.Version == a.TestVersion)
-        {
-            var keys = new JsonObject();
-            foreach (var q in test.Definition["questions"]!.AsArray())
-                foreach (var p in q!["parts"]!.AsArray())
-                    keys[(string)p!["id"]!] = new JsonObject { ["key"] = p["key"]?.DeepClone(), ["solution"] = p["solution"]?.DeepClone() };
-            view["keys"] = keys;
-        }
+        if (test is not null && test.Version == a.TestVersion) view["keys"] = Keys(test);
         return view;
+    }
+
+    private static JsonObject Keys(ExitTest test)
+    {
+        var keys = new JsonObject();
+        foreach (var q in test.Definition["questions"]!.AsArray())
+            foreach (var p in q!["parts"]!.AsArray())
+                keys[(string)p!["id"]!] = new JsonObject { ["key"] = p["key"]?.DeepClone(), ["solution"] = p["solution"]?.DeepClone() };
+        return keys;
+    }
+
+    /// <summary>
+    /// A teacher's check in preview: the answers marked as a student's would be, with the solutions — nothing saved.
+    /// Drawings and explanations show as "review" (a teacher marks them).
+    /// </summary>
+    public static JsonObject PreviewCheck(ExitTest test, JsonObject answers)
+    {
+        var results = test.Mark(answers);
+        var marked = new JsonObject();
+        foreach (var (id, r) in results) marked[id] = new JsonObject { ["status"] = r.Status, ["marks"] = r.Marks, ["max"] = r.Max };
+        return new JsonObject
+        {
+            ["preview"] = true, ["version"] = test.Version, ["score"] = results.Values.Sum(r => r.Marks), ["max"] = test.MaxScore,
+            ["results"] = marked, ["keys"] = Keys(test)
+        };
     }
 
     // ── The teacher's review ───────────────────────────────────────────────

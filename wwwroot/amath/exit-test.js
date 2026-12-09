@@ -4,7 +4,7 @@
 // server as a draft while they work ("Saving…", "Saved", "Couldn't save · Retry") and come back after a reload. Handing
 // in marks what can be marked at once; a drawing or an explanation waits for the teacher ("Submitted · Needs review").
 // The marks, right answers and solutions appear once nothing waits. In preview (teachers) every box and the drawing
-// tool work, but nothing is saved or handed in.
+// tool work and "Check answers" marks them (with the solutions) on the server, but nothing is saved or handed in.
 (function () {
   'use strict';
   const M = () => window.AMathMath;
@@ -13,7 +13,7 @@
     const m = M(), esc = m.esc, state = o.state, test = state.test;
     let answers = JSON.parse(JSON.stringify(state.draft || {}));
     let attempts = state.attempts || [];
-    let timer = 0, saving = false, dirty = false;
+    let timer = 0, saving = false, dirty = false, checked = null;
     const parts = test.questions.flatMap(q => q.parts.map(p => ({ q, p })));
 
     function src() {
@@ -43,8 +43,8 @@
     function resultFor(attempt, p) {
       const r = attempt?.results?.[p.id];
       if (!r) return '';
-      const label = { correct: 'Correct', incorrect: 'Not correct', blank: 'Not answered', reviewed: `Marked by your teacher` }[r.status] || r.status;
-      const tone = r.status === 'correct' ? 'good' : r.status === 'reviewed' ? 'info' : 'bad';
+      const label = { correct: 'Correct', incorrect: 'Not correct', blank: 'Not answered', reviewed: `Marked by your teacher`, review: 'Marked by the teacher' }[r.status] || r.status;
+      const tone = r.status === 'correct' ? 'good' : r.status === 'reviewed' || r.status === 'review' ? 'info' : 'bad';
       const k = attempt.keys?.[p.id];
       return `<div class="am-result am-${tone}" data-result="${r.status}"><strong>${label}</strong> · ${r.marks} / ${r.max} mark${r.max == 1 ? '' : 's'}
         ${k?.solution ? `<details class="am-solution"><summary>Solution</summary><div>${k.solution}</div></details>` : ''}</div>`;
@@ -53,12 +53,12 @@
     const latestVisible = () => [...attempts].reverse().find(a => !a.needsReview && a.results);
 
     function render() {
-      const last = attempts[attempts.length - 1], shown = latestVisible();
+      const last = attempts[attempts.length - 1], shown = o.preview ? checked : latestVisible();
       root.innerHTML = `
         <header><p class="kicker">${esc(o.kicker || 'Chapter exit test')}</p><h1 id="title" tabindex="-1">${esc(test.title)}</h1>
           <p class="brief">${test.intro || 'Answer every part, then hand in. Typed answers are marked at once; drawings and explanations are marked by your teacher.'}</p>
           <p class="minor-note">${src()}</p></header>
-        ${o.preview ? `<div class="am-note am-note-info" data-exit-preview>Preview: you can try every question and the drawing tool. Nothing is saved or handed in.</div>` : ''}
+        ${o.preview ? `<div class="am-note am-note-info" data-exit-preview>Preview: you can try every question and the drawing tool, then check your answers. Nothing is saved or handed in.</div>${checked ? `<p class="am-note am-note-info" id="exit-checked" tabindex="-1">Checked: <strong>${checked.score} / ${checked.max}</strong> for the typed answers. Drawings and explanations are marked by the teacher. Solutions are under each part.</p>` : ''}` : ''}
         ${attempts.length ? `<section class="reading-card am-attempts" id="exit-attempts"><h2>Your attempts</h2><ul>${attempts.map(a =>
           `<li data-attempt="${a.number}" data-status="${esc(a.status)}">Attempt ${a.number}${a.version !== test.version ? ` (version ${a.version})` : ''} · ${a.submittedAt ? new Date(a.submittedAt).toLocaleString() : ''} · <strong>${esc(a.status)}</strong>${a.score !== undefined ? ` · ${a.score} / ${a.max}` : ''}</li>`).join('')}</ul>
           ${last?.needsReview ? `<p class="am-note am-note-warn" id="exit-waiting">Submitted · Needs review. Your teacher will mark the drawings and explanations; your result appears here then.</p>` : ''}
@@ -78,7 +78,7 @@
           </section>`).join('')}
           <div class="am-exit-bar">
             <span class="am-save" id="exit-save" role="status" aria-live="polite"></span>
-            <button type="submit" class="primary" id="exit-submit" ${o.preview ? 'disabled' : ''}>Hand in the exit test</button>
+            <button type="submit" class="primary" id="exit-submit" ${o.preview && !o.urls?.check ? 'disabled' : ''}>${o.preview ? 'Check answers' : 'Hand in the exit test'}</button>
           </div>
         </form>`;
       m.tex(root);
@@ -146,7 +146,17 @@
     root.addEventListener('submit', async e => {
       if (e.target.id !== 'exit-form') return;
       e.preventDefault();
-      if (o.preview) return;
+      if (o.preview) {
+        if (!o.urls?.check) return;
+        const button = root.querySelector('#exit-submit'); button.disabled = true; button.textContent = 'Checking…';
+        let r = null;
+        try { r = await post(o.urls.check, { userId: o.userId, answers }); } catch (err) { r = null; }
+        if (!r || !r.ok) { button.disabled = false; button.textContent = 'Check answers'; return; }
+        checked = (await r.json()).attempt;
+        render();
+        root.querySelector('#exit-checked')?.focus();
+        return;
+      }
       const blank = parts.filter(({ p }) => p.inputs.every(i => { const v = answers[p.id]?.[i.id]; return v === undefined || v === '' || (v && v.objects && !v.objects.length); })).length;
       if (blank && !window.confirm(`${blank} part${blank === 1 ? ' is' : 's are'} not answered. Hand in anyway?`)) return;
       const button = root.querySelector('#exit-submit'); button.disabled = true; button.textContent = 'Handing in…';
