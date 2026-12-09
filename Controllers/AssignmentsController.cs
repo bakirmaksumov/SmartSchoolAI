@@ -1708,7 +1708,7 @@ public class AssignmentsController : Controller
         // whole batch before anything is saved, so the assignment never ends up half-imported. Missing and private
         // look the same, so the answer does not reveal that someone else's question exists.
         var questions = await _db.Questions
-            .UsableBy(User.LibraryOwnerKey())
+            .UsableBy(_db, User)
             .Where(q => ids.Contains(q.Id))
             .ToListAsync();
         if (questions.Count != ids.Count)

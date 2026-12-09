@@ -177,7 +177,7 @@ public class ContentLibraryController : Controller
         // share ("Make visible to other teachers" — IsPublic). Without this,
         // every teacher could browse every other teacher's private library,
         // answer keys included.
-        var query = _db.Questions.UsableBy(CurrentUserEmail);
+        var query = _db.Questions.UsableBy(_db, User);
 
         if (!string.IsNullOrWhiteSpace(subject))
             query = query.Where(q => q.Subject == subject);
@@ -217,6 +217,11 @@ public class ContentLibraryController : Controller
             .ToPageAsync(page);
         questions = GroupExamParts(questions);
         ViewBag.Page = pageInfo;
+        // Questions by someone else (a colleague's, or shared with everyone): the author's name, no Edit/Delete.
+        ViewBag.Me = CurrentUserEmail;
+        var others = questions.Select(q => q.CreatedByEmail).Where(e => e != CurrentUserEmail).Distinct().ToList();
+        ViewBag.Authors = others.Count == 0 ? new Dictionary<string, string>()
+            : await _db.Users.Where(u => others.Contains(u.Email)).ToDictionaryAsync(u => u.Email, u => u.FullName);
         ViewBag.SyllabusLabels = await Syllabus.LabelsAsync(questions.Where(q => q.SyllabusTopicId.HasValue).Select(q => q.SyllabusTopicId!.Value));
         ViewBag.SyllabusCatalog = await Syllabus.CatalogAsync();
         if (assignmentId is null)
@@ -228,7 +233,7 @@ public class ContentLibraryController : Controller
         ViewBag.CurrentSyllabusTopic     = syllabusTopic;
 
         ViewBag.Subjects = await _db.Questions
-            .UsableBy(CurrentUserEmail).Where(q => q.Subject != null)
+            .UsableBy(_db, User).Where(q => q.Subject != null)
             .Select(q => q.Subject!)
             .Distinct()
             .OrderBy(s => s)
@@ -440,7 +445,7 @@ public class ContentLibraryController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> AttachToAssignment(Guid questionId, Guid assignmentId)
     {
-        var question   = await FindOwnedQuestionAsync(questionId);
+        var question   = await _db.Questions.UsableBy(_db, User).FirstOrDefaultAsync(q => q.Id == questionId);
         var assignment = await _db.Assignments.AccessibleBy(CurrentUserId).FirstOrDefaultAsync(a => a.Id == assignmentId);
         if (question is null || assignment is null) return NotFound();
         // Same rule as the assignment editor: once work has been handed in (or the assignment is closed) its
@@ -485,7 +490,7 @@ public class ContentLibraryController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> AttachQuestionGroup(string groupKey, Guid assignmentId)
     {
-        var parts = await _db.Questions.UsableBy(CurrentUserEmail)
+        var parts = await _db.Questions.UsableBy(_db, User)
             .Where(q => q.SourceGroupKey == groupKey && q.CreatedByEmail == CurrentUserEmail).ToListAsync();
         var assignment = await _db.Assignments.AccessibleBy(CurrentUserId).FirstOrDefaultAsync(a => a.Id == assignmentId);
         if (parts.Count == 0 || assignment is null) return NotFound();
@@ -511,7 +516,7 @@ public class ContentLibraryController : Controller
     [HttpGet("/ContentLibrary/Figure/{id:guid}")]
     public async Task<IActionResult> Figure(Guid id)
     {
-        var path = await _db.Questions.UsableBy(CurrentUserEmail).Where(q => q.Id == id).Select(q => q.ImagePath).FirstOrDefaultAsync();
+        var path = await _db.Questions.UsableBy(_db, User).Where(q => q.Id == id).Select(q => q.ImagePath).FirstOrDefaultAsync();
         var bytes = SmartSchoolAI.Services.LibraryFileStorage.ReadLibraryFigure(_env, path);
         if (bytes is null) return NotFound();
         Response.Headers.CacheControl = "private, no-store";
@@ -527,7 +532,7 @@ public class ContentLibraryController : Controller
         // "import from library" picker in the assignment editor and must not
         // hand another teacher's private questions (answer keys included) to
         // whoever calls it.
-        var query = _db.Questions.UsableBy(CurrentUserEmail);
+        var query = _db.Questions.UsableBy(_db, User);
 
         if (!string.IsNullOrWhiteSpace(subject))
             query = query.Where(q => q.Subject == subject);
@@ -589,7 +594,7 @@ public class ContentLibraryController : Controller
     [HttpGet]
     public async Task<IActionResult> GetQuestionFilters()
     {
-        var rows = await _db.Questions.UsableBy(CurrentUserEmail)
+        var rows = await _db.Questions.UsableBy(_db, User)
             .Where(q => q.DeletedAt == null && (q.SourceLabel != null || q.SyllabusTopicId != null))
             .Select(q => new
             {

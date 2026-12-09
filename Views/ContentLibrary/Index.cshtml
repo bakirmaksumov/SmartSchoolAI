@@ -380,6 +380,8 @@ else
                       </button>
                     </form>
                   }
+                  @if (q.CreatedByEmail == (string?)ViewBag.Me)
+                  {
                   <a href="/ContentLibrary/Edit/@q.Id"
                      class="btn btn-sm btn-icon btn-outline-primary" title="Edit">
                     <i class="bx bx-edit"></i>
@@ -392,6 +394,14 @@ else
                       <i class="bx bx-trash"></i>
                     </button>
                   </form>
+                  }
+                  else
+                  {
+                    var authors = ViewBag.Authors as Dictionary<string, string> ?? new();
+                    <span class="badge bg-label-secondary text-wrap" data-author title="Only the author can change or delete it">
+                      <i class="bx bx-user me-1"></i>by @(authors.TryGetValue(q.CreatedByEmail, out var an) && !string.IsNullOrWhiteSpace(an) ? an : "another teacher")
+                    </span>
+                  }
                 </div>
               </td>
             </tr>
