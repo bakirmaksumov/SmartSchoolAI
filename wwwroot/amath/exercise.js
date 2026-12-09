@@ -25,9 +25,15 @@
       autocomplete="off" spellcheck="false" aria-label="${esc(input.label || 'Answer')}"><span class="am-mark" data-mark="${input.id}" aria-hidden="true"></span></span></span>`;
   }
 
+  // A short part (a few words or a short formula, at most two plain boxes) takes one cell of a grid, so a list like
+  // "a 20°  b 40°  c 25° …" fills the row instead of leaving most of the page empty.
+  const plain = s => (s || '').replace(/\$[^$]*\$/g, m => m.slice(1, -1).replace(/\\[a-z]+|[{}\\^_ ]/gi, '')).replace(/\s+/g, ' ').trim();
+  const compact = p => plain(p.prompt).length <= 60 && !/\n/.test(p.prompt || '') && p.inputs.length <= 2
+    && p.inputs.every(i => i.kind !== 'choice' && i.kind !== 'equation');
+
   function partHtml(p) {
     const boxes = p.inputs.length > 0;
-    return `<div class="am-part" data-part="${p.id}">
+    return `<div class="am-part${compact(p) ? ' am-part-compact' : ''}" data-part="${p.id}">
       ${p.label || p.prompt ? `<p class="am-part-prompt">${p.label ? `<span class="am-part-label">${esc(p.label)}</span> ` : ''}${text(p.prompt)}</p>` : ''}
       ${boxes ? `<div class="am-inputs">${p.inputs.map(i => inputHtml(p, i)).join('')}</div>` : '<p class="am-in-hint text-muted">Write this one in your notebook, then compare with the book.</p>'}
       <div class="am-ex-actions">
@@ -41,7 +47,7 @@
   root.innerHTML = test.questions.map(q => `<section class="study-question am-exit-q" data-question="${q.id}">
       <h3>${q.tag ? `<span class="am-chip am-chip-muted me-1" title="${q.tag === 'PS' ? 'Problem solving' : q.tag === 'P' ? 'Proof' : 'Modelling'}">${esc(q.tag)}</span>` : ''}${q.number}. ${text(q.stem)}</h3>
       ${q.figures?.length ? `<div class="am-ex-figs">${q.figures.map(f => `<figure class="am-figure"><img src="${esc(f.src)}" alt="${esc(f.alt)}" loading="lazy"></figure>`).join('')}</div>` : ''}
-      ${q.parts.map(partHtml).join('')}
+      <div class="am-parts">${q.parts.map(partHtml).join('')}</div>
     </section>`).join('');
   m.tex(root);
 

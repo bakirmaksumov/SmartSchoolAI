@@ -337,3 +337,8 @@ html.dark-style .amath .am-part-wrong { background: #4a2626; color: #ffb4ab; }
 .amath .am-progress-table td.am-progress-detail > div { max-width: 60rem; }
 /* Dark theme: the light accent needs dark text on it */
 html.dark-style .amath .am-btn-primary, html.dark-style .amath .am-btn-primary:hover, html.dark-style .amath .am-ex-tab.active, html.dark-style .amath .am-tool-finish, html.dark-style .amath-lesson .primary { color: #001f35; }
+/* Coursebook exercises: short parts side by side, long ones across the whole row */
+.amath .am-parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); column-gap: 1.5rem; }
+.amath .am-parts > .am-part { grid-column: 1 / -1; min-width: 0; }
+.amath .am-parts > .am-part-compact { grid-column: auto; }
+.amath .am-parts > .am-part-compact .am-in input[type=text] { min-width: 0; width: 100%; max-width: 14rem; }
