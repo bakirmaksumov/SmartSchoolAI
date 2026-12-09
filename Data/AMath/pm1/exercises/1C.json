@@ -1,0 +1,273 @@
+{
+ "chapter": "pm1-quadratics",
+ "exercise": "1C",
+ "section": "1.3",
+ "version": 1,
+ "title": "Exercise 1C",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 1,
+  "exercise": "Exercise 1C",
+  "printed": [
+   11,
+   13
+  ],
+  "pdf": [
+   23,
+   25
+  ],
+  "answers": {
+   "printed": [
+    286
+   ],
+   "pdf": [
+    298
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Solve using the quadratic formula. Give your answer correct to 2 decimal places.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$x^2 - 10x - 3 = 0$",
+     "answer": "$-0.29, 10.29$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "-0.29",
+        "10.29"
+       ],
+       "dp": 2
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$x^2 + 6x + 4 = 0$",
+     "answer": "$-5.24, -0.76$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "-5.24",
+        "-0.76"
+       ],
+       "dp": 2
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$x^2 + 3x - 5 = 0$",
+     "answer": "$-4.19, 1.19$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "-4.19",
+        "1.19"
+       ],
+       "dp": 2
+      }
+     }
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "$2x^2 + 5x - 6 = 0$",
+     "answer": "$-3.39, 0.89$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "-3.39",
+        "0.89"
+       ],
+       "dp": 2
+      }
+     }
+    },
+    {
+     "id": "q1e",
+     "label": "e",
+     "prompt": "$4x^2 + 7x + 2 = 0$",
+     "answer": "$-1.39, -0.36$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "-1.39",
+        "-0.36"
+       ],
+       "dp": 2
+      }
+     }
+    },
+    {
+     "id": "q1f",
+     "label": "f",
+     "prompt": "$5x^2 + 7x - 2 = 0$",
+     "answer": "$-1.64, 0.24$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "-1.64",
+        "0.24"
+       ],
+       "dp": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "A rectangle has sides of length $x$ cm and $(3x - 2)$ cm.\nThe area of the rectangle is $63\\text{ cm}^2$.\nFind the value of $x$, correct to 3 significant figures.",
+   "parts": [
+    {
+     "id": "q2",
+     "label": "",
+     "prompt": "",
+     "answer": "$4.93$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "4.93",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Rectangle A has sides of length $x$ cm and $(2x - 4)$ cm.\nRectangle B has sides of length $(x + 1)$ cm and $(5 - x)$ cm.\nRectangle A and rectangle B have the same area.\nFind the value of $x$, correct to 3 significant figures.",
+   "parts": [
+    {
+     "id": "q3",
+     "label": "",
+     "prompt": "",
+     "answer": "$3.19$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "3.19",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "Solve the equation $\\dfrac{5}{x - 3} + \\dfrac{2}{x + 1} = 1$.\nGive your answers correct to 3 significant figures.",
+   "parts": [
+    {
+     "id": "q4",
+     "label": "",
+     "prompt": "",
+     "answer": "$-0.217, 9.22$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "-0.217",
+        "9.22"
+       ],
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "Solve the quadratic equation $ax^2 - bx + c = 0$, giving your answers in terms of $a$, $b$ and $c$.\nHow do the solutions of this equation relate to the solutions of the equation $ax^2 + bx + c = 0$?",
+   "parts": [
+    {
+     "id": "q5",
+     "label": "",
+     "prompt": "",
+     "answer": "$x = \\dfrac{b \\pm \\sqrt{b^2 - 4ac}}{2a}$; the solutions each increase by $\\dfrac{b}{a}$.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  }
+ ]
+}

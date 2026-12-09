@@ -1,0 +1,533 @@
+{
+ "chapter": "pm1-functions",
+ "exercise": "2E",
+ "section": "2.5",
+ "version": 1,
+ "title": "Exercise 2E",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 2,
+  "exercise": "Exercise 2E",
+  "printed": [
+   54,
+   56
+  ],
+  "pdf": [
+   66,
+   68
+  ],
+  "answers": {
+   "printed": [
+    292
+   ],
+   "pdf": [
+    304
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Find the equation of each graph after the given transformation.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$y = 2x^2$ after translation by $\\begin{pmatrix}0\\\\4\\end{pmatrix}$",
+     "answer": "$y = 2x^2 + 4$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "2x^2 + 4"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$y = 5\\sqrt{x}$ after translation by $\\begin{pmatrix}0\\\\-2\\end{pmatrix}$",
+     "answer": "$y = 5\\sqrt{x} - 2$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "5sqrt(x) - 2"
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$y = 7x^2 - 2x$ after translation by $\\begin{pmatrix}0\\\\1\\end{pmatrix}$",
+     "answer": "$y = 7x^2 - 2x + 1$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "7x^2 - 2x + 1"
+      }
+     }
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "$y = x^2 - 1$ after translation by $\\begin{pmatrix}0\\\\2\\end{pmatrix}$",
+     "answer": "$y = x^2 + 1$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "x^2 + 1"
+      }
+     }
+    },
+    {
+     "id": "q1e",
+     "label": "e",
+     "prompt": "$y = \\dfrac{2}{x}$ after translation by $\\begin{pmatrix}-5\\\\0\\end{pmatrix}$",
+     "answer": "$y = \\dfrac{2}{x + 5}$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "2/(x + 5)"
+      }
+     }
+    },
+    {
+     "id": "q1f",
+     "label": "f",
+     "prompt": "$y = \\dfrac{x}{x + 1}$ after translation by $\\begin{pmatrix}3\\\\0\\end{pmatrix}$",
+     "answer": "$y = \\dfrac{x - 3}{x - 2}$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "(x - 3)/(x - 2)"
+      }
+     }
+    },
+    {
+     "id": "q1g",
+     "label": "g",
+     "prompt": "$y = x^2 + x$ after translation by $\\begin{pmatrix}-1\\\\0\\end{pmatrix}$",
+     "answer": "$y = (x + 1)^2 + x + 1$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "(x + 1)^2 + x + 1"
+      }
+     }
+    },
+    {
+     "id": "q1h",
+     "label": "h",
+     "prompt": "$y = 3x^2 - 2$ after translation by $\\begin{pmatrix}2\\\\3\\end{pmatrix}$",
+     "answer": "$y = 3(x - 2)^2 + 1$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "3(x - 2)^2 + 1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Find the translation that transforms the graph.",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "$y = x^2 + 5x - 2$ to the graph $y = x^2 + 5x + 2$",
+     "answer": "Translation $\\begin{pmatrix}0\\\\4\\end{pmatrix}$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "0"
+      },
+      "y": {
+       "value": "4"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "$y = x^3 + 2x^2 + 1$ to the graph $y = x^3 + 2x^2 - 4$",
+     "answer": "Translation $\\begin{pmatrix}0\\\\-5\\end{pmatrix}$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "0"
+      },
+      "y": {
+       "value": "-5"
+      }
+     }
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "$y = x^2 - 3x$ to the graph $y = (x + 1)^2 - 3(x + 1)$",
+     "answer": "Translation $\\begin{pmatrix}-1\\\\0\\end{pmatrix}$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "-1"
+      },
+      "y": {
+       "value": "0"
+      }
+     }
+    },
+    {
+     "id": "q2d",
+     "label": "d",
+     "prompt": "$y = x + \\dfrac{6}{x}$ to the graph $y = x - 2 + \\dfrac{6}{x - 2}$",
+     "answer": "Translation $\\begin{pmatrix}2\\\\0\\end{pmatrix}$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "2"
+      },
+      "y": {
+       "value": "0"
+      }
+     }
+    },
+    {
+     "id": "q2e",
+     "label": "e",
+     "prompt": "$y = \\sqrt{2x + 5}$ to the graph $y = \\sqrt{2x + 3}$",
+     "answer": "Translation $\\begin{pmatrix}1\\\\0\\end{pmatrix}$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "1"
+      },
+      "y": {
+       "value": "0"
+      }
+     }
+    },
+    {
+     "id": "q2f",
+     "label": "f",
+     "prompt": "$y = \\dfrac{5}{x^2} - 3x$ to the graph $y = \\dfrac{5}{(x - 2)^2} - 3x + 10$",
+     "answer": "Translation $\\begin{pmatrix}2\\\\4\\end{pmatrix}$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "2"
+      },
+      "y": {
+       "value": "4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "The diagram shows the graph of $y = \\text{f}(x)$.\nSketch the graphs of each of the following functions.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/2E-q3.png",
+     "alt": "Graph of y = f(x)"
+    }
+   ],
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "$y = \\text{f}(x) - 4$",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "$y = \\text{f}(x - 2)$",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3c",
+     "label": "c",
+     "prompt": "$y = \\text{f}(x + 1) - 5$",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "On the same diagram, sketch the graphs of $y = 2x$ and $y = 2x + 2$.",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "$y = 2x$ can be transformed to $y = 2x + 2$ by a translation of $\\begin{pmatrix}0\\\\a\\end{pmatrix}$.\nFind the value of $a$.",
+     "answer": "$a = 2$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "2"
+      }
+     }
+    },
+    {
+     "id": "q4c",
+     "label": "c",
+     "prompt": "$y = 2x$ can be transformed to $y = 2x + 2$ by a translation of $\\begin{pmatrix}b\\\\0\\end{pmatrix}$.\nFind the value of $b$.",
+     "answer": "$b = -1$",
+     "inputs": [
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "b": {
+       "value": "-1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "A cubic graph has equation $y = (x + 3)(x - 2)(x - 5)$.\nWrite, in a similar form, the equation of the graph after a translation of $\\begin{pmatrix}2\\\\0\\end{pmatrix}$.",
+   "parts": [
+    {
+     "id": "q5",
+     "label": "",
+     "prompt": "",
+     "answer": "$y = (x + 1)(x - 4)(x - 7)$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "(x + 1)(x - 4)(x - 7)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "The graph of $y = x^2 - 4x + 1$ is translated by the vector $\\begin{pmatrix}1\\\\2\\end{pmatrix}$.\nFind, in the form $y = ax^2 + bx + c$, the equation of the resulting graph.",
+   "parts": [
+    {
+     "id": "q6",
+     "label": "",
+     "prompt": "",
+     "answer": "$y = x^2 - 6x + 8$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "x^2 - 6x + 8"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": "PS",
+   "stem": "The graph of $y = ax^2 + bx + c$ is translated by the vector $\\begin{pmatrix}2\\\\-5\\end{pmatrix}$.\nThe resulting graph is $y = 2x^2 - 11x + 10$. Find the value of $a$, the value of $b$ and the value of $c$.",
+   "parts": [
+    {
+     "id": "q7",
+     "label": "",
+     "prompt": "",
+     "answer": "$a = 2$, $b = -3$, $c = 1$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      },
+      {
+       "id": "c",
+       "kind": "number",
+       "label": "c ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "2"
+      },
+      "b": {
+       "value": "-3"
+      },
+      "c": {
+       "value": "1"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

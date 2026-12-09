@@ -1,0 +1,348 @@
+{
+ "chapter": "pm1-integration",
+ "exercise": "9D",
+ "section": "9.4",
+ "version": 1,
+ "title": "Exercise 9D",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 9,
+  "exercise": "Exercise 9D",
+  "printed": [
+   249,
+   252
+  ],
+  "pdf": [
+   261,
+   264
+  ],
+  "answers": {
+   "printed": [
+    314
+   ],
+   "pdf": [
+    326
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "Differentiate $(x^2+2)^4$ with respect to $x$.",
+     "answer": "$8x(x^2+2)^3$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "8x(x^2+2)^3"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "Hence, find $\\int x(x^2+2)^3\\,dx$.",
+     "answer": "$\\frac{1}{8}(x^2+2)^4+c$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/8*(x^2+2)^4",
+       "plusC": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "Differentiate $(2x^2-1)^5$ with respect to $x$.",
+     "answer": "$20x(2x^2-1)^4$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "20x(2x^2-1)^4"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "Hence, find $\\int x(2x^2-1)^4\\,dx$.",
+     "answer": "$\\frac{1}{20}(2x^2-1)^5+c$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/20*(2x^2-1)^5",
+       "plusC": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "Given that $y = \\dfrac{1}{x^2-5}$, show that $\\dfrac{\\text{d}y}{\\text{d}x} = \\dfrac{kx}{(x^2-5)^2}$, and state the value of $k$.",
+     "answer": "$k=-2$",
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "-2"
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "Hence, find $\\int \\dfrac{4x}{(x^2-5)^2}\\,\\text{d}x$.",
+     "answer": "$-\\dfrac{2}{x^2-5}+c$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-2/(x^2-5)",
+       "plusC": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "Differentiate $\\dfrac{1}{4-3x^2}$ with respect to $x$.",
+     "answer": "$\\dfrac{6x}{(4-3x^2)^2}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "(6x)/(4-3x^2)^2"
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "Hence, find $\\int \\dfrac{3x}{(4-3x^2)^2}\\,\\text{d}x$.",
+     "answer": "$\\dfrac{1}{8-6x^2}+c$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/(8-6x^2)",
+       "plusC": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "Differentiate $(x^2-3x+5)^6$ with respect to $x$.",
+     "answer": "$6(2x-3)(x^2-3x+5)^5$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "6(2x-3)(x^2-3x+5)^5"
+      }
+     }
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "Hence, find $\\int 2(2x-3)(x^2-3x+5)^5\\,\\text{d}x$.",
+     "answer": "$\\dfrac{(x^2-3x+5)^6}{3}+c$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "(x^2-3x+5)^6/3",
+       "plusC": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "Differentiate $(\\sqrt{x}+3)^8$ with respect to $x$.",
+     "answer": "$\\dfrac{4(\\sqrt{x}+3)^7}{\\sqrt{x}}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "4(sqrt(x)+3)^7/sqrt(x)"
+      }
+     }
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "Hence, find $\\int \\dfrac{(\\sqrt{x}+3)^7}{\\sqrt{x}}\\,\\text{d}x$.",
+     "answer": "$\\dfrac{1}{4}(\\sqrt{x}+3)^8+c$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/4*(sqrt(x)+3)^8",
+       "plusC": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "Differentiate $(2x\\sqrt{x}-1)^5$ with respect to $x$.",
+     "answer": "$15\\sqrt{x}(2x\\sqrt{x}-1)^4$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "15sqrt(x)(2xsqrt(x)-1)^4"
+      }
+     }
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "Hence, find $\\int 3\\sqrt{x}(2x\\sqrt{x}-1)^4\\,\\text{d}x$.",
+     "answer": "$\\dfrac{1}{5}(2x\\sqrt{x}-1)^5+c$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/5*(2xsqrt(x)-1)^5",
+       "plusC": true
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "chapter": "pm1-functions",
+ "exercise": "2G",
+ "section": "2.7",
+ "version": 1,
+ "title": "Exercise 2G",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 2,
+  "exercise": "Exercise 2G",
+  "printed": [
+   59,
+   62
+  ],
+  "pdf": [
+   71,
+   74
+  ],
+  "answers": {
+   "printed": [
+    293
+   ],
+   "pdf": [
+    305
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "The diagram shows the graph of $y = \\text{f}(x)$.\nSketch the graphs of each of the following functions.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/2G-q1.png",
+     "alt": "Graph of y = f(x)."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$y = 3\\text{f}(x)$",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$y = \\text{f}(2x)$",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Find the equation of each graph after the given transformation.",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "$y = 3x^2$ after a stretch parallel to the $y$-axis with stretch factor 2.",
+     "answer": "$y = 6x^2$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "6x^2"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "$y = x^3 - 1$ after a stretch parallel to the $y$-axis with stretch factor 3.",
+     "answer": "$y = 3x^3 - 3$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "3x^3 - 3"
+      }
+     }
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "$y = 2^x + 4$ after a stretch parallel to the $y$-axis with stretch factor $\\dfrac{1}{2}$.",
+     "answer": "$y = 2^{x-1} + 2$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q2d",
+     "label": "d",
+     "prompt": "$y = 2x^2 - 8x + 10$ after a stretch parallel to the $x$-axis with stretch factor 2.",
+     "answer": "$y = \\dfrac{1}{2}x^2 - 4x + 10$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "1/2*x^2 - 4x + 10"
+      }
+     }
+    },
+    {
+     "id": "q2e",
+     "label": "e",
+     "prompt": "$y = 6x^3 - 36x$ after a stretch parallel to the $x$-axis with stretch factor $\\dfrac{1}{3}$.",
+     "answer": "$y = 162x^3 - 108x$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "162x^3 - 108x"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Describe the single transformation that maps the graph:",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "$y = x^2 + 2x - 5$ onto the graph $y = 4x^2 + 4x - 5$",
+     "answer": "Stretch parallel to the $x$-axis with stretch factor $\\dfrac{1}{2}$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "$y = x^2 - 3x + 2$ onto the graph $y = 3x^2 - 9x + 6$",
+     "answer": "Stretch parallel to the $y$-axis with stretch factor 3",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3c",
+     "label": "c",
+     "prompt": "$y = 2^x + 1$ onto the graph $y = 2^{x+1} + 2$",
+     "answer": "Stretch parallel to the $y$-axis with stretch factor 2",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3d",
+     "label": "d",
+     "prompt": "$y = \\sqrt{x - 6}$ onto the graph $y = \\sqrt{3x - 6}$",
+     "answer": "Stretch parallel to the $x$-axis with stretch factor $\\dfrac{1}{3}$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  }
+ ]
+}

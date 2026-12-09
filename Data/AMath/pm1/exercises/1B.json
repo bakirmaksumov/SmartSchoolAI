@@ -1,0 +1,906 @@
+{
+ "chapter": "pm1-quadratics",
+ "exercise": "1B",
+ "section": "1.2",
+ "version": 1,
+ "title": "Exercise 1B",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 1,
+  "exercise": "Exercise 1B",
+  "printed": [
+   9,
+   11
+  ],
+  "pdf": [
+   21,
+   23
+  ],
+  "answers": {
+   "printed": [
+    286
+   ],
+   "pdf": [
+    298
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Express each of the following in the form $(x + a)^2 + b$.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$x^2 - 6x$",
+     "answer": "$(x - 3)^2 - 9$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Answer:"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "(x - 3)^2 - 9"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$x^2 + 8x$",
+     "answer": "$(x + 4)^2 - 16$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Answer:"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "(x + 4)^2 - 16"
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$x^2 - 3x$",
+     "answer": "$\\left(x - \\dfrac{3}{2}\\right)^2 - \\dfrac{9}{4}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Answer:"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "(x - 3/2)^2 - 9/4"
+      }
+     }
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "$x^2 + 15x$",
+     "answer": "$\\left(x + \\dfrac{15}{2}\\right)^2 - \\dfrac{225}{4}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Answer:"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "(x + 15/2)^2 - 225/4"
+      }
+     }
+    },
+    {
+     "id": "q1e",
+     "label": "e",
+     "prompt": "$x^2 + 4x + 8$",
+     "answer": "$(x + 2)^2 + 4$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Answer:"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "(x + 2)^2 + 4"
+      }
+     }
+    },
+    {
+     "id": "q1f",
+     "label": "f",
+     "prompt": "$x^2 - 4x - 8$",
+     "answer": "$(x - 2)^2 - 12$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Answer:"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "(x - 2)^2 - 12"
+      }
+     }
+    },
+    {
+     "id": "q1g",
+     "label": "g",
+     "prompt": "$x^2 + 7x + 1$",
+     "answer": "$\\left(x + \\dfrac{7}{2}\\right)^2 - \\dfrac{45}{4}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Answer:"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "(x + 7/2)^2 - 45/4"
+      }
+     }
+    },
+    {
+     "id": "q1h",
+     "label": "h",
+     "prompt": "$x^2 - 3x + 4$",
+     "answer": "$\\left(x - \\dfrac{3}{2}\\right)^2 + \\dfrac{7}{4}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Answer:"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "(x - 3/2)^2 + 7/4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Express each of the following in the form $a(x + b)^2 + c$.",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "$2x^2 - 12x + 19$",
+     "answer": "$2(x - 3)^2 + 1$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Answer:"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2(x - 3)^2 + 1"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "$3x^2 - 12x - 1$",
+     "answer": "$3(x - 2)^2 - 13$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Answer:"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "3(x - 2)^2 - 13"
+      }
+     }
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "$2x^2 + 5x - 1$",
+     "answer": "$2\\left(x + \\dfrac{5}{4}\\right)^2 - \\dfrac{33}{8}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Answer:"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2(x + 5/4)^2 - 33/8"
+      }
+     }
+    },
+    {
+     "id": "q2d",
+     "label": "d",
+     "prompt": "$2x^2 + 7x + 5$",
+     "answer": "$2\\left(x + \\dfrac{7}{4}\\right)^2 - \\dfrac{9}{8}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Answer:"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2(x + 7/4)^2 - 9/8"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Express each of the following in the form $a - (x + b)^2$.",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "$4x - x^2$",
+     "answer": "$4 - (x - 2)^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Answer:"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "4 - (x - 2)^2"
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "$8x - x^2$",
+     "answer": "$16 - (x - 4)^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Answer:"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "16 - (x - 4)^2"
+      }
+     }
+    },
+    {
+     "id": "q3c",
+     "label": "c",
+     "prompt": "$4 - 3x - x^2$",
+     "answer": "$\\dfrac{25}{4} - \\left(x + \\dfrac{3}{2}\\right)^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Answer:"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "25/4 - (x + 3/2)^2"
+      }
+     }
+    },
+    {
+     "id": "q3d",
+     "label": "d",
+     "prompt": "$9 + 5x - x^2$",
+     "answer": "$\\dfrac{61}{4} - \\left(x - \\dfrac{5}{2}\\right)^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Answer:"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "61/4 - (x - 5/2)^2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "Express each of the following in the form $p - q(x + r)^2$.",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "$7 - 8x - 2x^2$",
+     "answer": "$15 - 2(x + 2)^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Answer:"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "15 - 2(x + 2)^2"
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "$3 - 12x - 2x^2$",
+     "answer": "$21 - 2(x + 3)^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Answer:"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "21 - 2(x + 3)^2"
+      }
+     }
+    },
+    {
+     "id": "q4c",
+     "label": "c",
+     "prompt": "$13 + 4x - 2x^2$",
+     "answer": "$15 - 2(x - 1)^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Answer:"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "15 - 2(x - 1)^2"
+      }
+     }
+    },
+    {
+     "id": "q4d",
+     "label": "d",
+     "prompt": "$2 + 5x - 3x^2$",
+     "answer": "$\\dfrac{49}{12} - 3\\left(x - \\dfrac{5}{6}\\right)^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Answer:"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "49/12 - 3(x - 5/6)^2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "Express each of the following in the form $(ax + b)^2 + c$.",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "$9x^2 - 6x - 3$",
+     "answer": "$(3x - 1)^2 - 4$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Answer:"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "(3x - 1)^2 - 4"
+      }
+     }
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "$4x^2 + 20x + 30$",
+     "answer": "$(2x + 5)^2 + 5$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Answer:"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "(2x + 5)^2 + 5"
+      }
+     }
+    },
+    {
+     "id": "q5c",
+     "label": "c",
+     "prompt": "$25x^2 + 40x - 4$",
+     "answer": "$(5x + 4)^2 - 20$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Answer:"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "(5x + 4)^2 - 20"
+      }
+     }
+    },
+    {
+     "id": "q5d",
+     "label": "d",
+     "prompt": "$9x^2 - 42x + 61$",
+     "answer": "$(3x - 7)^2 + 12$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Answer:"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "(3x - 7)^2 + 12"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "Solve by completing the square.",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "$x^2 + 8x - 9 = 0$",
+     "answer": "$-9, 1$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "values": [
+        "-9",
+        "1"
+       ]
+      }
+     }
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "$x^2 + 4x - 12 = 0$",
+     "answer": "$-6, 2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "values": [
+        "-6",
+        "2"
+       ]
+      }
+     }
+    },
+    {
+     "id": "q6c",
+     "label": "c",
+     "prompt": "$x^2 - 2x - 35 = 0$",
+     "answer": "$-5, 7$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "values": [
+        "-5",
+        "7"
+       ]
+      }
+     }
+    },
+    {
+     "id": "q6d",
+     "label": "d",
+     "prompt": "$x^2 - 9x + 14 = 0$",
+     "answer": "$2, 7$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "values": [
+        "2",
+        "7"
+       ]
+      }
+     }
+    },
+    {
+     "id": "q6e",
+     "label": "e",
+     "prompt": "$x^2 + 3x - 18 = 0$",
+     "answer": "$-6, 3$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "values": [
+        "-6",
+        "3"
+       ]
+      }
+     }
+    },
+    {
+     "id": "q6f",
+     "label": "f",
+     "prompt": "$x^2 + 9x - 10 = 0$",
+     "answer": "$-10, 1$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "values": [
+        "-10",
+        "1"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "Solve by completing the square. Leave your answers in surd form.",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "$x^2 + 4x - 7 = 0$",
+     "answer": "$-2 \\pm \\sqrt{11}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "values": [
+        "-2 + sqrt(11)",
+        "-2 - sqrt(11)"
+       ]
+      }
+     }
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "$x^2 - 10x + 2 = 0$",
+     "answer": "$5 \\pm \\sqrt{23}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "values": [
+        "5 + sqrt(23)",
+        "5 - sqrt(23)"
+       ]
+      }
+     }
+    },
+    {
+     "id": "q7c",
+     "label": "c",
+     "prompt": "$x^2 + 8x - 1 = 0$",
+     "answer": "$-4 \\pm \\sqrt{17}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "values": [
+        "-4 + sqrt(17)",
+        "-4 - sqrt(17)"
+       ]
+      }
+     }
+    },
+    {
+     "id": "q7d",
+     "label": "d",
+     "prompt": "$2x^2 - 4x - 5 = 0$",
+     "answer": "$1 \\pm \\sqrt{\\dfrac{7}{2}}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "values": [
+        "1 + sqrt(7/2)",
+        "1 - sqrt(7/2)"
+       ]
+      }
+     }
+    },
+    {
+     "id": "q7e",
+     "label": "e",
+     "prompt": "$2x^2 + 6x + 3 = 0$",
+     "answer": "$\\dfrac{-3 \\pm \\sqrt{3}}{2}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "values": [
+        "(-3 + sqrt(3))/2",
+        "(-3 - sqrt(3))/2"
+       ]
+      }
+     }
+    },
+    {
+     "id": "q7f",
+     "label": "f",
+     "prompt": "$2x^2 - 8x - 3 = 0$",
+     "answer": "$2 \\pm \\sqrt{\\dfrac{11}{2}}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "values": [
+        "2 + sqrt(11/2)",
+        "2 - sqrt(11/2)"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "Solve $\\dfrac{5}{x + 2} + \\dfrac{3}{x - 4} = 2$. Leave your answers in surd form.",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "",
+     "prompt": "",
+     "answer": "$3 \\pm \\sqrt{10}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "values": [
+        "3 + sqrt(10)",
+        "3 - sqrt(10)"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": "PS",
+   "stem": "The diagram shows a right-angled triangle with sides $x$ m, $(2x + 5)$ m and $10$ m.\n\nFind the value of $x$. Leave your answer in surd form.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/1B-q9.png",
+     "alt": "A right-angled triangle with vertical leg labelled x, horizontal leg labelled 2x+5, and hypotenuse labelled 10."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\sqrt{19} - 2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "sqrt(19) - 2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": "PS",
+   "stem": "Find the real solutions of the equation $(3x^2 + 5x - 7)^4 = 1$.",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "",
+     "prompt": "",
+     "answer": "$-\\dfrac{8}{3}, 1, \\dfrac{1}{6}(-5 - \\sqrt{97}), \\dfrac{1}{6}(\\sqrt{97} - 5)$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "values": [
+        "-8/3",
+        "1",
+        "(-5 - sqrt(97))/6",
+        "(sqrt(97) - 5)/6"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": "PS",
+   "stem": "The path of a projectile is given by the equation $y = (\\sqrt{3})x - \\dfrac{49x^2}{9000}$, where $x$ and $y$ are measured in metres.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/1B-q11.png",
+     "alt": "A parabola opening downwards representing the path of a projectile. The x-axis is horizontal and the y-axis is vertical, starting from the origin O. The highest point is labelled (x, y). The horizontal distance from the origin to where the path intersects the x-axis again is labelled Range."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "Find the range of this projectile.",
+     "answer": "$\\dfrac{9000\\sqrt{3}}{49} \\approx 318$ m",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Range ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "(9000sqrt(3))/49",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q11b",
+     "label": "b",
+     "prompt": "Find the maximum height reached by this projectile.",
+     "answer": "$\\dfrac{9000\\sqrt{3}}{98} \\approx 159$ m",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  }
+ ]
+}

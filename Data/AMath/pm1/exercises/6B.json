@@ -1,0 +1,853 @@
+{
+ "chapter": "pm1-series",
+ "exercise": "6B",
+ "section": "6.2",
+ "version": 1,
+ "title": "Exercise 6B",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 6,
+  "exercise": "Exercise 6B",
+  "printed": [
+   165,
+   168
+  ],
+  "pdf": [
+   177,
+   180
+  ],
+  "answers": {
+   "printed": [
+    306,
+    307
+   ],
+   "pdf": [
+    318,
+    319
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Without using a calculator, find the value of each of the following.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$\\begin{pmatrix} 7 \\\\ 3 \\end{pmatrix}$",
+     "answer": "$35$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "35"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$\\begin{pmatrix} 9 \\\\ 6 \\end{pmatrix}$",
+     "answer": "$84$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "84"
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$\\begin{pmatrix} 12 \\\\ 4 \\end{pmatrix}$",
+     "answer": "$495$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "495"
+      }
+     }
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "$\\begin{pmatrix} 15 \\\\ 6 \\end{pmatrix}$",
+     "answer": "$5005$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "5005"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Express each of the following in terms of $n$.",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "$\\begin{pmatrix} n \\\\ 2 \\end{pmatrix}$",
+     "answer": "$\\dfrac{n(n-1)}{2}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "n(n-1)/2"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "$\\begin{pmatrix} n \\\\ 1 \\end{pmatrix}$",
+     "answer": "$n$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "n"
+      }
+     }
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "$\\begin{pmatrix} n \\\\ 3 \\end{pmatrix}$",
+     "answer": "$\\dfrac{n(n-1)(n-2)}{6}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "n(n-1)(n-2)/6"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Use the formula $\\begin{pmatrix} n \\\\ r \\end{pmatrix} = \\dfrac{n!}{r!(n-r)!}$ to find the value of of each of the following.",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "$\\begin{pmatrix} 10 \\\\ 2 \\end{pmatrix}$",
+     "answer": "$45$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "45"
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "$\\begin{pmatrix} 8 \\\\ 5 \\end{pmatrix}$",
+     "answer": "$56$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "56"
+      }
+     }
+    },
+    {
+     "id": "q3c",
+     "label": "c",
+     "prompt": "$\\begin{pmatrix} 14 \\\\ 3 \\end{pmatrix}$",
+     "answer": "$364$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "364"
+      }
+     }
+    },
+    {
+     "id": "q3d",
+     "label": "d",
+     "prompt": "$\\begin{pmatrix} 12 \\\\ 7 \\end{pmatrix}$",
+     "answer": "$792$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "792"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "Find, in ascending powers of $x$, the first three terms in each of the following expansions.",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "$(1+2x)^8$",
+     "answer": "$1+16x+112x^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1+16x+112x^2"
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "$(1-3x)^{10}$",
+     "answer": "$1-30x+405x^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1-30x+405x^2"
+      }
+     }
+    },
+    {
+     "id": "q4c",
+     "label": "c",
+     "prompt": "$\\left(1+\\dfrac{x}{2}\\right)^7$",
+     "answer": "$1+\\dfrac{7}{2}x+\\dfrac{21}{4}x^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1+7/2*x+21/4*x^2"
+      }
+     }
+    },
+    {
+     "id": "q4d",
+     "label": "d",
+     "prompt": "$(1+x^2)^{12}$",
+     "answer": "$1+12x^2+66x^4$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1+12x^2+66x^4"
+      }
+     }
+    },
+    {
+     "id": "q4e",
+     "label": "e",
+     "prompt": "$\\left(3+\\dfrac{x}{2}\\right)^7$",
+     "answer": "$2187+\\dfrac{5103}{2}x+\\dfrac{5103}{4}x^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2187+5103/2*x+5103/4*x^2"
+      }
+     }
+    },
+    {
+     "id": "q4f",
+     "label": "f",
+     "prompt": "$(2-x)^{13}$",
+     "answer": "$8192-53248x+159744x^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "8192-53248x+159744x^2"
+      }
+     }
+    },
+    {
+     "id": "q4g",
+     "label": "g",
+     "prompt": "$(2+x^2)^8$",
+     "answer": "$256+1024x^2+1792x^4$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "256+1024x^2+1792x^4"
+      }
+     }
+    },
+    {
+     "id": "q4h",
+     "label": "h",
+     "prompt": "$\\left(2+\\dfrac{x^2}{2}\\right)^9$",
+     "answer": "$512+1152x^2+1152x^4$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "512+1152x^2+1152x^4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "Find the coefficient of $x^3$ in each of the following expansions.",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "$(1-x)^9$",
+     "answer": "$-84$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-84"
+      }
+     }
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "$(1+3x)^{12}$",
+     "answer": "$5940$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "5940"
+      }
+     }
+    },
+    {
+     "id": "q5c",
+     "label": "c",
+     "prompt": "$\\left(2+\\dfrac{x}{4}\\right)^7$",
+     "answer": "$\\dfrac{35}{4}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "35/4"
+      }
+     }
+    },
+    {
+     "id": "q5d",
+     "label": "d",
+     "prompt": "$\\left(3-\\dfrac{x}{3}\\right)^{10}$",
+     "answer": "$-9720$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-9720"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "Find the coefficient of $x^4$ in the expansion of $(2x+1)^{12}$.",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "",
+     "prompt": "",
+     "answer": "$7920$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "7920"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "Find the term in $x^5$ in the expansion of $(5-2x)^8$.",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "",
+     "prompt": "",
+     "answer": "$-224000$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-224000"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "Find the coefficient of $x^8 y^5$ in the expansion of $(x-2y)^{13}$.",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "",
+     "prompt": "",
+     "answer": "$-41184$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-41184"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "Find the term independent of $x$ in the expansion of $\\left(x-\\dfrac{3}{x^2}\\right)^{12}$.",
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "",
+     "prompt": "",
+     "answer": "$40095$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "40095"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "Find, in ascending powers of $x$, the first three terms of each of the following expansions.",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "$(1-x)(2+x)^7$",
+     "answer": "$128+320x+224x^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "128+320x+224x^2"
+      }
+     }
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "$(1+2x)(1-3x)^{10}$",
+     "answer": "$1-28x+345x^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1-28x+345x^2"
+      }
+     }
+    },
+    {
+     "id": "q10c",
+     "label": "c",
+     "prompt": "$(1+x)\\left(1-\\dfrac{x}{2}\\right)^8$",
+     "answer": "$1-3x+3x^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1-3x+3x^2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "Find, in ascending powers of $x$, the first three terms in the expansion of $(2+x)^{10}$.",
+     "answer": "$1024+5120x+11520x^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1024+5120x+11520x^2"
+      }
+     }
+    },
+    {
+     "id": "q11b",
+     "label": "b",
+     "prompt": "By replacing $x$ with $2y-3y^2$, find the first three terms in the expansion of $(2+2y-3y^2)^{10}$.",
+     "answer": "$1024+10240y+30720y^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1024+10240y+30720y^2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "a",
+     "prompt": "Find, in ascending powers of $x$, the first three terms in the expansion of $\\left(1-\\dfrac{x}{2}\\right)^8$.",
+     "answer": "$1-4x+7x^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1-4x+7x^2"
+      }
+     }
+    },
+    {
+     "id": "q12b",
+     "label": "b",
+     "prompt": "Hence, obtain the coefficient of $x^2$ in the expansion of $(2+3x-x^2)\\left(1-\\dfrac{x}{2}\\right)^8$.",
+     "answer": "$1$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": null,
+   "stem": "Find the first three terms, in ascending powers of $x$, in the expansion of $(2-3x)^4(1+2x)^{10}$.",
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "",
+     "prompt": "",
+     "answer": "$16+224x+1176x^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "16+224x+1176x^2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "tag": null,
+   "stem": "The first four terms, in ascending powers of $x$, in the expansion of $(1+ax+bx^2)^7$ are $1-14x+91x^2+px^3$.\nFind the values of $a$, $b$ and $p$.",
+   "parts": [
+    {
+     "id": "q14a",
+     "label": "",
+     "prompt": "",
+     "answer": "$a=-2$, $b=1$, $p=-364$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      },
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "p ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "-2"
+      },
+      "b": {
+       "value": "1"
+      },
+      "p": {
+       "value": "-364"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "tag": "PS",
+   "stem": "The first two terms, in ascending powers of $x$, in the expansion of $(1+x)\\left(2-\\dfrac{x}{4}\\right)^n$ are $p+qx^2$.\nFind the values of $n$, $p$ and $q$.",
+   "parts": [
+    {
+     "id": "q15a",
+     "label": "",
+     "prompt": "",
+     "answer": "$n=8$, $p=256$, $q=-144$",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "n ="
+      },
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "p ="
+      },
+      {
+       "id": "q",
+       "kind": "number",
+       "label": "q ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "8"
+      },
+      "p": {
+       "value": "256"
+      },
+      "q": {
+       "value": "-144"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

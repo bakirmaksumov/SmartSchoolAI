@@ -1,0 +1,433 @@
+{
+ "chapter": "pm1-trigonometry",
+ "exercise": "5E",
+ "section": "5.5",
+ "version": 1,
+ "title": "Exercise 5E",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 5,
+  "exercise": "Exercise 5E",
+  "printed": [
+   139,
+   142
+  ],
+  "pdf": [
+   151,
+   154
+  ],
+  "answers": {
+   "printed": [
+    304
+   ],
+   "pdf": [
+    316
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Without using a calculator, write down, in degrees, the value of:",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$\\cos^{-1}1$",
+     "answer": "$0^{\\circ}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "ans ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$\\sin^{-1}\\frac{1}{2}$",
+     "answer": "$30^{\\circ}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "ans ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "30"
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$\\tan^{-1}\\sqrt{3}$",
+     "answer": "$60^{\\circ}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "ans ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "60"
+      }
+     }
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "$\\sin^{-1}(-1)$",
+     "answer": "$-90^{\\circ}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "ans ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-90"
+      }
+     }
+    },
+    {
+     "id": "q1e",
+     "label": "e",
+     "prompt": "$\\tan^{-1}\\left(-\\sqrt{3}\\right)$",
+     "answer": "$-60^{\\circ}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "ans ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-60"
+      }
+     }
+    },
+    {
+     "id": "q1f",
+     "label": "f",
+     "prompt": "$\\cos^{-1}\\left(-\\frac{1}{\\sqrt{2}}\\right)$",
+     "answer": "$135^{\\circ}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "ans ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "135"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Without using a calculator, write down, in terms of $\\pi$, the value of:",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "$\\sin^{-1}0$",
+     "answer": "$0$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "ans ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "$\\tan^{-1}1$",
+     "answer": "$\\dfrac{\\pi}{4}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "ans ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "pi/4"
+      }
+     }
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "$\\cos^{-1}\\left(\\frac{1}{\\sqrt{2}}\\right)$",
+     "answer": "$\\dfrac{\\pi}{4}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "ans ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "pi/4"
+      }
+     }
+    },
+    {
+     "id": "q2d",
+     "label": "d",
+     "prompt": "$\\tan^{-1}\\left(-\\frac{1}{\\sqrt{3}}\\right)$",
+     "answer": "$-\\dfrac{\\pi}{6}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "ans ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-pi/6"
+      }
+     }
+    },
+    {
+     "id": "q2e",
+     "label": "e",
+     "prompt": "$\\cos^{-1}\\left(-\\frac{1}{2}\\right)$",
+     "answer": "$\\dfrac{2\\pi}{3}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "ans ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2pi/3"
+      }
+     }
+    },
+    {
+     "id": "q2f",
+     "label": "f",
+     "prompt": "$\\sin^{-1}\\left(-\\frac{\\sqrt{3}}{2}\\right)$",
+     "answer": "$-\\dfrac{\\pi}{3}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "ans ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-pi/3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Given that $\\theta = \\cos^{-1}\\left(\\frac{3}{5}\\right)$, find the exact value of:",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "$\\sin^{2}\\theta$",
+     "answer": "$\\dfrac{16}{25}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "ans ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "16/25"
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "$\\tan^{2}\\theta$",
+     "answer": "$\\dfrac{16}{9}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "ans ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "16/9"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "The function $\\text{f}(x) = 3\\sin x - 4$ is defined for the domain $-\\frac{\\pi}{2} \\leqslant x \\leqslant \\frac{\\pi}{2}$.",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "Find the range of $\\text{f}$.",
+     "answer": "$-7 \\leqslant \\text{f}(x) \\leqslant -1$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "Find $\\text{f}^{-1}(x)$.",
+     "answer": "$\\text{f}^{-1}(x) = \\sin^{-1}\\left(\\dfrac{x + 4}{3}\\right)$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "The function $\\text{f}(x) = 4 - 2\\cos x$ is defined for the domain $0 \\leqslant x \\leqslant \\pi$.",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "Find the range of $\\text{f}$ and sketch the graph of $y = \\text{f}(x)$.",
+     "answer": "$2 \\leqslant \\text{f}(x) \\leqslant 6$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "Explain why $\\text{f}$ has an inverse and find the equation of this inverse.",
+     "answer": "$\\text{f}$ is one-one, $\\text{f}^{-1}(x) = \\cos^{-1}\\left(\\dfrac{4 - x}{2}\\right)$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5c",
+     "label": "c",
+     "prompt": "Sketch the graph of $y = \\text{f}^{-1}(x)$ on your graph for part a.",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "The function $\\text{f}(x) = 5 - 2\\sin x$ is defined for the domain $\\frac{\\pi}{2} \\leqslant x \\leqslant p$.",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "Find the largest value of $p$ for which $\\text{f}$ has an inverse.",
+     "answer": "$\\dfrac{3\\pi}{2}$",
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "p ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "3pi/2"
+      }
+     }
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "For this value of $p$, find $\\text{f}^{-1}(x)$ and state the domain of $\\text{f}^{-1}$.",
+     "answer": "$\\text{f}^{-1}(x) = \\sin^{-1}\\left(\\dfrac{5 - x}{2}\\right), 3 \\leqslant x \\leqslant 7$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "The function $\\text{f}(x) = 4\\cos\\left(\\frac{x}{2}\\right) - 5$ is defined for the domain $0 \\leqslant x \\leqslant 2\\pi$.",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "Find the range of $\\text{f}$.",
+     "answer": "$-9 \\leqslant \\text{f}(x) \\leqslant -1$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "Find $\\text{f}^{-1}(x)$ and state its range.",
+     "answer": "$\\text{f}^{-1}(x) = 2\\cos^{-1}\\left(\\dfrac{x + 5}{4}\\right), 0 \\leqslant \\text{f}^{-1}(x) \\leqslant 2\\pi$",
+     "inputs": [
+      {
+       "id": "f_inv",
+       "kind": "expression",
+       "label": "f^-1(x) ="
+      }
+     ],
+     "key": {
+      "f_inv": {
+       "value": "2acos((x+5)/4)"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,880 @@
+{
+ "chapter": "pm1-series",
+ "exercise": "6A",
+ "section": "6.1",
+ "version": 1,
+ "title": "Exercise 6A",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 6,
+  "exercise": "Exercise 6A",
+  "printed": [
+   158,
+   161
+  ],
+  "pdf": [
+   170,
+   173
+  ],
+  "answers": {
+   "printed": [
+    306
+   ],
+   "pdf": [
+    318
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Use Pascal’s triangle to find the expansions of:",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$(x + 2)^3$",
+     "answer": "$x^3 + 6x^2 + 12x + 8$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Expansion ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "x^3 + 6x^2 + 12x + 8"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$(1 - x)^4$",
+     "answer": "$1 - 4x + 6x^2 - 4x^3 + x^4$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Expansion ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1 - 4x + 6x^2 - 4x^3 + x^4"
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$(x + y)^3$",
+     "answer": "$x^3 + 3x^2y + 3xy^2 + y^3$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Expansion ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "x^3 + 3x^2y + 3xy^2 + y^3"
+      }
+     }
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "$(2 - x)^3$",
+     "answer": "$8 - 12x + 6x^2 - x^3$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Expansion ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "8 - 12x + 6x^2 - x^3"
+      }
+     }
+    },
+    {
+     "id": "q1e",
+     "label": "e",
+     "prompt": "$(x - y)^4$",
+     "answer": "$x^4 - 4x^3y + 6x^2y^2 - 4xy^3 + y^4$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Expansion ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "x^4 - 4x^3y + 6x^2y^2 - 4xy^3 + y^4"
+      }
+     }
+    },
+    {
+     "id": "q1f",
+     "label": "f",
+     "prompt": "$(2x + 3y)^3$",
+     "answer": "$8x^3 + 36x^2y + 54xy^2 + 27y^3$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Expansion ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "8x^3 + 36x^2y + 54xy^2 + 27y^3"
+      }
+     }
+    },
+    {
+     "id": "q1g",
+     "label": "g",
+     "prompt": "$(2x - 3)^4$",
+     "answer": "$16x^4 - 96x^3 + 216x^2 - 216x + 81$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Expansion ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "16x^4 - 96x^3 + 216x^2 - 216x + 81"
+      }
+     }
+    },
+    {
+     "id": "q1h",
+     "label": "h",
+     "prompt": "$\\left(x^2 + \\dfrac{3}{2x^3}\\right)^3$",
+     "answer": "$x^6 + \\dfrac{9x}{2} + \\dfrac{27}{4x^4} + \\dfrac{27}{8x^9}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Expansion ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "x^6 + 9x/2 + 27/(4x^4) + 27/(8x^9)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Find the coefficient of $x^3$ in the expansions of:",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "$(x + 3)^4$",
+     "answer": "$12$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Coefficient ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "12"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "$(1 + x)^5$",
+     "answer": "$10$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Coefficient ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "10"
+      }
+     }
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "$(3 - x)^5$",
+     "answer": "$-90$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Coefficient ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-90"
+      }
+     }
+    },
+    {
+     "id": "q2d",
+     "label": "d",
+     "prompt": "$(4 + x)^4$",
+     "answer": "$16$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Coefficient ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "16"
+      }
+     }
+    },
+    {
+     "id": "q2e",
+     "label": "e",
+     "prompt": "$(x - 2)^5$",
+     "answer": "$40$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Coefficient ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "40"
+      }
+     }
+    },
+    {
+     "id": "q2f",
+     "label": "f",
+     "prompt": "$(2x - 1)^4$",
+     "answer": "$-32$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Coefficient ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-32"
+      }
+     }
+    },
+    {
+     "id": "q2g",
+     "label": "g",
+     "prompt": "$(4x + 3)^4$",
+     "answer": "$768$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Coefficient ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "768"
+      }
+     }
+    },
+    {
+     "id": "q2h",
+     "label": "h",
+     "prompt": "$\\left(5 - \\dfrac{x}{2}\\right)^4$",
+     "answer": "$-\\dfrac{5}{2}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Coefficient ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-5/2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "$(3 + x)^5 + (3 - x)^5 \\equiv A + Bx^2 + Cx^4$\nFind the value of $A$, the value of $B$ and the value of $C$.",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "",
+     "prompt": "",
+     "answer": "$A = 486, B = 540, C = 30$",
+     "inputs": [
+      {
+       "id": "A",
+       "kind": "number",
+       "label": "A ="
+      },
+      {
+       "id": "B",
+       "kind": "number",
+       "label": "B ="
+      },
+      {
+       "id": "C",
+       "kind": "number",
+       "label": "C ="
+      }
+     ],
+     "key": {
+      "A": {
+       "value": "486"
+      },
+      "B": {
+       "value": "540"
+      },
+      "C": {
+       "value": "30"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "The coefficient of $x^2$ in the expansion of $(3 + ax)^4$ is $216$.\nFind the possible values of the constant $a$.",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\pm 2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "numbers",
+       "label": "a ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "values": [
+        "2",
+        "-2"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "Expand $(2 + x)^4$.",
+     "answer": "$16 + 32x + 24x^2 + 8x^3 + x^4$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Expansion ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "16 + 32x + 24x^2 + 8x^3 + x^4"
+      }
+     }
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "Use your answer to part (a) to express $(2 + \\sqrt{3})^4$ in the form $a + b\\sqrt{3}$.",
+     "answer": "$97 + 56\\sqrt{3}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Value ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "97 + 56sqrt(3)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "Expand $(1 + x)^3$.",
+     "answer": "$1 + 3x + 3x^2 + x^3$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Expansion ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1 + 3x + 3x^2 + x^3"
+      }
+     }
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "Use your answer to part (a) to express:\n(i) $(1 + \\sqrt{5})^3$ in the form $a + b\\sqrt{5}$\n(ii) $(1 - \\sqrt{5})^3$ in the form $c + d\\sqrt{5}$.",
+     "answer": "(i) $16 + 8\\sqrt{5}$ (ii) $16 - 8\\sqrt{5}$",
+     "inputs": [
+      {
+       "id": "i",
+       "kind": "expression",
+       "label": "i ="
+      },
+      {
+       "id": "ii",
+       "kind": "expression",
+       "label": "ii ="
+      }
+     ],
+     "key": {
+      "i": {
+       "value": "16 + 8sqrt(5)"
+      },
+      "ii": {
+       "value": "16 - 8sqrt(5)"
+      }
+     }
+    },
+    {
+     "id": "q6c",
+     "label": "c",
+     "prompt": "Use your answers to part (b) to simplify $(1 + \\sqrt{5})^3 + (1 - \\sqrt{5})^3$.",
+     "answer": "$32$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Value ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "32"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "Expand $(1 + x)(2 + 3x)^4$.",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "",
+     "prompt": "",
+     "answer": "$16 + 112x + 312x^2 + 432x^3 + 297x^4 + 81x^5$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Expansion ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "16 + 112x + 312x^2 + 432x^3 + 297x^4 + 81x^5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "Expand $(x^2 - 1)^4$.",
+     "answer": "$x^8 - 4x^6 + 6x^4 - 4x^2 + 1$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Expansion ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "x^8 - 4x^6 + 6x^4 - 4x^2 + 1"
+      }
+     }
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "Find the coefficient of $x^6$ in the expansion of $(1 - 2x^2)(x^2 - 1)^4$.",
+     "answer": "$-16$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Coefficient ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-16"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "Find the coefficient of $x^2$ in the expansion of $\\left(3x - \\dfrac{2}{x}\\right)^4$.",
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "",
+     "prompt": "",
+     "answer": "$-216$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Coefficient ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-216"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "Find the term independent of $x$ in the expansion of $\\left(x^2 - \\dfrac{3}{x^2}\\right)^4$.",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "",
+     "prompt": "",
+     "answer": "$54$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Term ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "54"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "Find the first three terms, in ascending powers of $y$, in the expansion of $(1 + y)^4$.",
+     "answer": "$1 + 4y + 6y^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Terms ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1 + 4y + 6y^2"
+      }
+     }
+    },
+    {
+     "id": "q11b",
+     "label": "b",
+     "prompt": "By replacing $y$ with $5x - 2x^2$, find the coefficient of $x^2$ in the expansion of $(1 + 5x - 2x^2)^4$.",
+     "answer": "$142$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Coefficient ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "142"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": null,
+   "stem": "The coefficient of $x^2$ in the expansion of $(1 + ax)^4$ is $30$ times the coefficient of $x$ in the expansion of $\\left(1 + \\dfrac{ax}{3}\\right)^3$. Find the value of $a$.",
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "",
+     "prompt": "",
+     "answer": "$5$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "a ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": null,
+   "stem": "Find the power of $x$ that has the greatest coefficient in the expansion of $\\left(3x^4 + \\dfrac{1}{x}\\right)^4$.",
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "",
+     "prompt": "",
+     "answer": "$x^{11}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Power ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "x^11"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q14a",
+     "label": "a",
+     "prompt": "Write down the expansion of $(x + y)^5$.",
+     "answer": "$x^5 + 5x^4y + 10x^3y^2 + 10x^2y^3 + 5xy^4 + y^5$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Expansion ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "x^5 + 5x^4y + 10x^3y^2 + 10x^2y^3 + 5xy^4 + y^5"
+      }
+     }
+    },
+    {
+     "id": "q14b",
+     "label": "b",
+     "prompt": "Without using a calculator and using your result from part (a), find the value of $\\left(10\\dfrac{1}{4}\\right)^5$, correct to the nearest hundred.",
+     "answer": "$113\\,100$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Value ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "113100"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q15a",
+     "label": "a",
+     "prompt": "Given that $\\left(x^2 + \\dfrac{1}{x}\\right)^4 - \\left(x^2 - \\dfrac{1}{x}\\right)^4 = px^5 + \\dfrac{q}{x}$, find the value of $p$ and the value of $q$.",
+     "answer": "$p = 8, q = 8$",
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "p ="
+      },
+      {
+       "id": "q",
+       "kind": "number",
+       "label": "q ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "8"
+      },
+      "q": {
+       "value": "8"
+      }
+     }
+    },
+    {
+     "id": "q15b",
+     "label": "b",
+     "prompt": "Hence, without using a calculator, find the exact value of $\\left(2 + \\dfrac{1}{\\sqrt{2}}\\right)^4 - \\left(2 - \\dfrac{1}{\\sqrt{2}}\\right)^4$.",
+     "answer": "$36\\sqrt{2}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Value ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "36sqrt(2)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "tag": "PS",
+   "stem": "$y = x + \\dfrac{1}{x}$",
+   "parts": [
+    {
+     "id": "q16a",
+     "label": "a",
+     "prompt": "Express $x^3 + \\dfrac{1}{x^3}$ in terms of $y$.",
+     "answer": "$y^3 - 3y$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Expression ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "y^3 - 3y"
+      }
+     }
+    },
+    {
+     "id": "q16b",
+     "label": "b",
+     "prompt": "Express $x^5 + \\dfrac{1}{x^5}$ in terms of $y$.",
+     "answer": "$y^5 - 5y^3 + 5y$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Expression ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "y^5 - 5y^3 + 5y"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

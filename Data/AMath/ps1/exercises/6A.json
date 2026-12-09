@@ -1,0 +1,627 @@
+{
+ "chapter": "ps1-probability-distributions",
+ "exercise": "6A",
+ "section": "6.2",
+ "version": 1,
+ "title": "Exercise 6A",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 6,
+  "exercise": "Exercise 6A",
+  "printed": [
+   153,
+   156
+  ],
+  "pdf": [
+   165,
+   168
+  ],
+  "answers": {
+   "printed": [
+    237,
+    238
+   ],
+   "pdf": [
+    249,
+    250
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "The discrete random variable $V$ is such that $V \\in \\{1, 2, 3\\}$. Given that $\\text{P}(V=1) = \\text{P}(V=2) = 2 \\times \\text{P}(V=3)$, draw up the probability distribution table for $V$.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "",
+     "prompt": "",
+     "answer": "$$\\begin{array}{|l|c|c|c|}\\hline v & \\text{1} & \\text{2} & \\text{3} \\\\ \\hline \\text{P}(V=v) & \\text{0.4} & \\text{0.4} & \\text{0.2} \\\\ \\hline\\end{array}$$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "The probability distribution for the random variable $X$ is given in the following table.\n\n$$\\begin{array}{|l|c|c|c|c|}\\hline x & \\text{2} & \\text{3} & \\text{4} & \\text{5} \\\\ \\hline \\text{P}(X=x) & p & 2p & \\frac{1}{2}p & 3p \\\\ \\hline\\end{array}$$\n\nFind the value of $p$ and work out $\\text{P}(2 < X < 5)$.",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "",
+     "prompt": "",
+     "answer": "$p=\\dfrac{2}{13}$; $\\dfrac{5}{13}$",
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "p ="
+      },
+      {
+       "id": "prob",
+       "kind": "number",
+       "label": "P(2 < X < 5) ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "2/13"
+      },
+      "prob": {
+       "value": "5/13"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "The probability distribution for the random variable $W$ is given in the following table.\n\n$$\\begin{array}{|l|c|c|c|c|c|}\\hline w & \\text{3} & \\text{6} & \\text{9} & \\text{12} & \\text{15} \\\\ \\hline \\text{P}(W=w) & 2k & k^2 & \\frac{k}{2} & \\frac{4}{5}-3k & \\frac{13}{50} \\\\ \\hline\\end{array}$$",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "Form an equation using $k$, then solve it.",
+     "answer": "$50k^2 - 25k + 3 = 0$; $k=0.2$, $k=0.3$",
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "numbers",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "values": [
+        "0.2",
+        "0.3"
+       ]
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "Explain why only one of your solutions is valid.",
+     "answer": "$k=0.3$ gives $\\text{P}(W=12)=-0.1$.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3c",
+     "label": "c",
+     "prompt": "Find $\\text{P}(6 \\leqslant W < 10)$.",
+     "answer": "0.14",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(6 ≤ W < 10) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.14"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "The probability that a boy succeeds with each basketball shot is $\\frac{7}{9}$. He takes two shots and the discrete random variable $S$ represents the number of successful shots.\nShow that $\\text{P}(S=0) = \\frac{4}{81}$ and draw up the probability distribution table for $S$.",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "",
+     "prompt": "",
+     "answer": "$$\\begin{array}{|l|c|c|c|}\\hline s & \\text{0} & \\text{1} & \\text{2} \\\\ \\hline \\text{P}(S=s) & \\frac{4}{81} & \\frac{28}{81} & \\frac{49}{81} \\\\ \\hline\\end{array}$$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "At a garden centre, there is a display of roses: 25 are red, 20 are white, 15 are pink and 5 are orange. Three roses are chosen at random.",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "Show that the probability of selecting three red roses is approximately $0.0527$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "Draw up the probability distribution table for the number of red roses selected.",
+     "answer": "$$\\begin{array}{|l|c|c|c|c|}\\hline r & \\text{0} & \\text{1} & \\text{2} & \\text{3} \\\\ \\hline \\text{P}(R=r) & \\text{0.226} & \\text{0.446} & \\text{0.275} & \\text{0.0527} \\\\ \\hline\\end{array}$$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5c",
+     "label": "c",
+     "prompt": "Find the probability that at least one red rose is selected.",
+     "answer": "0.774",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.774",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "Three vehicles from a company's six trucks, five vans, three cars and one motorbike are randomly selected and tested for roadworthiness.",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "Show that the probability of selecting three vans is $\\frac{2}{91}$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "Draw up the probability distribution table for the number of vans selected.",
+     "answer": "$$\\begin{array}{|l|c|c|c|c|}\\hline v & \\text{0} & \\text{1} & \\text{2} & \\text{3} \\\\ \\hline \\text{P}(V=v) & \\frac{24}{91} & \\frac{45}{91} & \\frac{20}{91} & \\frac{2}{91} \\\\ \\hline\\end{array}$$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q6c",
+     "label": "c",
+     "prompt": "Find the probability that, at most, one van is selected.",
+     "answer": "$\\dfrac{69}{91}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "69/91"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "Five grapes are randomly selected without replacement from a bag containing one red grape and six green grapes.\nName and list the possible values of two discrete random variables in this situation.\nState the relationship between the values of your two variables.",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "",
+     "prompt": "",
+     "answer": "Number of red grapes selected ($R$); $R \\in \\{0, 1\\}$\nNumber of green grapes selected ($G$); $G \\in \\{4, 5\\}$\n$R + G = 5$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "A pack of five DVDs contains three movies and two documentaries. Three DVDs are selected and the following table shows the probability distribution for $M$, the number of movies selected.\n\n$$\\begin{array}{|l|c|c|c|}\\hline m & \\text{1} & \\text{2} & \\text{3} \\\\ \\hline \\text{P}(M=m) & \\text{0.3} & \\text{0.6} & \\text{0.1} \\\\ \\hline\\end{array}$$\n\nDraw up the probability distribution table for $D$, the number of documentaries selected.",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "",
+     "prompt": "",
+     "answer": "$$\\begin{array}{|l|c|c|c|}\\hline d & \\text{0} & \\text{1} & \\text{2} \\\\ \\hline \\text{P}(D=d) & \\text{0.1} & \\text{0.6} & \\text{0.3} \\\\ \\hline\\end{array}$$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "In a particular country, $90\\%$ of the population is right-handed and $40\\%$ of the population has red hair. Two people are randomly selected from the population. Draw up the probability distribution for $X$, the number of right-handed, red-haired people selected, and state what assumption must be made in order to do this.",
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "",
+     "prompt": "",
+     "answer": "$$\\begin{array}{|l|c|c|c|}\\hline x & \\text{0} & \\text{1} & \\text{2} \\\\ \\hline \\text{P}(X=x) & \\text{0.4096} & \\text{0.4608} & \\text{0.1296} \\\\ \\hline\\end{array}$$\n\nHair colour and handedness are independent.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "A fair 4-sided die, numbered 1, 2, 3 and 5, is rolled twice. The random variable $X$ is the sum of the two numbers on which the die comes to rest.",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "Show that $\\text{P}(X=8) = \\frac{1}{8}$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "Draw up the probability distribution table for $X$, and find $\\text{P}(X > 6)$.",
+     "answer": "$$\\begin{array}{|l|c|c|c|c|c|c|c|c|}\\hline x & \\text{2} & \\text{3} & \\text{4} & \\text{5} & \\text{6} & \\text{7} & \\text{8} & \\text{10} \\\\ \\hline \\text{P}(X=x) & \\frac{1}{16} & \\frac{2}{16} & \\frac{3}{16} & \\frac{2}{16} & \\frac{3}{16} & \\frac{2}{16} & \\frac{2}{16} & \\frac{1}{16} \\\\ \\hline\\end{array}$$\n\n$\\text{P}(X > 6) = \\dfrac{5}{16}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(X > 6) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "5/16"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "There are eight letters in a post box, and five of them are addressed to Mr Nut. Mr Nut removes four letters at random from the box.",
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "Find the probability that none of the selected letters are addressed to Mr Nut.",
+     "answer": "0",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0"
+      }
+     }
+    },
+    {
+     "id": "q11b",
+     "label": "b",
+     "prompt": "Draw up the probability distribution table for $N$, the number of selected letters that are addressed to Mr Nut.",
+     "answer": "$$\\begin{array}{|l|c|c|c|c|}\\hline n & \\text{1} & \\text{2} & \\text{3} & \\text{4} \\\\ \\hline \\text{P}(N=n) & \\frac{1}{14} & \\frac{6}{14} & \\frac{6}{14} & \\frac{1}{14} \\\\ \\hline\\end{array}$$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q11c",
+     "label": "c",
+     "prompt": "Describe one significant feature of a vertical line graph or bar chart that could be used to represent the probability distribution for $N$.",
+     "answer": "Symmetrical",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": null,
+   "stem": "A discrete random variable $Y$ is such that $Y \\in \\{8, 9, 10\\}$. Given that $\\text{P}(Y=y) = ky$, find the value of the constant $k$.",
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "",
+     "prompt": "",
+     "answer": "$k=\\dfrac{1}{27}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/27"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": null,
+   "stem": "$Q$ is a discrete random variable and $Q \\in \\{3, 4, 5, 6\\}$.",
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "a",
+     "prompt": "Given that $\\text{P}(Q=q) = cq^2$, find the value of the constant $c$.",
+     "answer": "$c=\\dfrac{1}{86}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "c ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/86"
+      }
+     }
+    },
+    {
+     "id": "q13b",
+     "label": "b",
+     "prompt": "Hence, find $\\text{P}(Q > 4)$.",
+     "answer": "$\\dfrac{61}{86}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(Q > 4) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "61/86"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "tag": null,
+   "stem": "Four books are randomly selected from a box containing 10 novels, 10 reference books and 5 dictionaries. The random variable $N$ represents the number of novels selected.",
+   "parts": [
+    {
+     "id": "q14a",
+     "label": "a",
+     "prompt": "Find the value of $\\text{P}(N=2)$, correct to 3 significant figures.",
+     "answer": "0.374",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(N=2) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.374",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q14b",
+     "label": "b",
+     "prompt": "Without further calculation, state which of $N=0$ or $N=4$ is more likely. Explain the reasons for your answer.",
+     "answer": "$N=0$ is more likely than $N=4$;\n$\\text{P}(N') > \\text{P}(N)$ each time a book is selected.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "tag": null,
+   "stem": "In a game, a fair 4-sided spinner with edges labelled 0, 1, 2 and 3 is spun. If a player spins 1, 2 or 3, then that is their score. If a player scores 0, then they spin a fair triangular spinner with edges labelled 0, 1 and 2, and the number they spin is their score. Let the variable $X$ represent a player's score.",
+   "parts": [
+    {
+     "id": "q15a",
+     "label": "a",
+     "prompt": "Show that $\\text{P}(X=0) = \\frac{1}{12}$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q15b",
+     "label": "b",
+     "prompt": "Draw up the probability distribution table for $X$, and find the probability that $X$ is a prime number.",
+     "answer": "$$\\begin{array}{|l|c|c|c|c|}\\hline x & \\text{0} & \\text{1} & \\text{2} & \\text{3} \\\\ \\hline \\text{P}(X=x) & \\frac{1}{12} & \\frac{4}{12} & \\frac{4}{12} & \\frac{3}{12} \\\\ \\hline\\end{array}$$\n\n$\\text{P}(X \\text{ is prime}) = \\dfrac{7}{12}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "7/12"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "tag": null,
+   "stem": "A biased coin is tossed three times. The probability distribution for $H$, the number of heads obtained, is shown in the following table.\n\n$$\\begin{array}{|l|c|c|c|c|}\\hline h & \\text{0} & \\text{1} & \\text{2} & \\text{3} \\\\ \\hline \\text{P}(H=h) & \\text{0.512} & \\text{0.384} & \\text{0.096} & a \\\\ \\hline\\end{array}$$",
+   "parts": [
+    {
+     "id": "q16a",
+     "label": "a",
+     "prompt": "Find the probability of obtaining a head each time the coin is tossed.",
+     "answer": "$\\text{P}(\\text{heads}) = 0.2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.2"
+      }
+     }
+    },
+    {
+     "id": "q16b",
+     "label": "b",
+     "prompt": "Give another discrete random variable that is related to these trials, and calculate the probability that its value is greater than the value of $H$.",
+     "answer": "The number of tails obtained, but many others are possible, such as $2H$ and $0.5H$.\n$\\text{P}(T > H) = 0.896$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.896",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "tag": null,
+   "stem": "Two ordinary fair dice are rolled. A score of 3 points is awarded if exactly one die shows an odd number and there is also a difference of 1 between the two numbers obtained. A player who rolls two even numbers is awarded a score of 2 points, otherwise a player scores 1 point.",
+   "parts": [
+    {
+     "id": "q17a",
+     "label": "a",
+     "prompt": "Draw up the probability distribution table for $S$, the number of points awarded.",
+     "answer": "$$\\begin{array}{|l|c|c|c|}\\hline s & \\text{1} & \\text{2} & \\text{3} \\\\ \\hline \\text{P}(S=s) & \\frac{17}{36} & \\frac{9}{36} & \\frac{10}{36} \\\\ \\hline\\end{array}$$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q17b",
+     "label": "b",
+     "prompt": "Find the probability that a player scores 3 points, given that the sum of the numbers on their two dice is greater than 9.",
+     "answer": "$\\dfrac{1}{3}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q18",
+   "number": 18,
+   "tag": null,
+   "stem": "The discrete random variable $R$ is such that $R \\in \\{1, 3, 5, 7\\}$.",
+   "parts": [
+    {
+     "id": "q18a",
+     "label": "a",
+     "prompt": "Given that $\\text{P}(R=r) = \\frac{k(r+1)}{r+2}$, find the value of the constant $k$.",
+     "answer": "$k=\\dfrac{315}{1012}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "315/1012"
+      }
+     }
+    },
+    {
+     "id": "q18b",
+     "label": "b",
+     "prompt": "Hence, find $\\text{P}(R \\leqslant 4)$.",
+     "answer": "$\\dfrac{21}{46}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(R ≤ 4) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "21/46"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

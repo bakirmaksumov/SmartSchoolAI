@@ -1,0 +1,702 @@
+{
+ "chapter": "pm1-differentiation",
+ "exercise": "7B",
+ "section": "7.2",
+ "version": 1,
+ "title": "Exercise 7B",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 7,
+  "exercise": "Exercise 7B",
+  "printed": [
+   201,
+   203
+  ],
+  "pdf": [
+   213,
+   215
+  ],
+  "answers": {
+   "printed": [
+    309,
+    310
+   ],
+   "pdf": [
+    321,
+    322
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Differentiate with respect to $x$:",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$(x + 4)^6$",
+     "answer": "$6(x+4)^5$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "6(x+4)^5"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$(2x + 3)^8$",
+     "answer": "$16(2x+3)^7$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "16(2x+3)^7"
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$(3 - 4x)^5$",
+     "answer": "$-20(3-4x)^4$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-20(3-4x)^4"
+      }
+     }
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "$\\left(\\frac{1}{2}x + 1\\right)^9$",
+     "answer": "$\\dfrac{9}{2}\\left(\\dfrac{1}{2}x+1\\right)^8$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "9/2(1/2x+1)^8"
+      }
+     }
+    },
+    {
+     "id": "q1e",
+     "label": "e",
+     "prompt": "$\\dfrac{(5x - 2)^8}{4}$",
+     "answer": "$10(5x-2)^7$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "10(5x-2)^7"
+      }
+     }
+    },
+    {
+     "id": "q1f",
+     "label": "f",
+     "prompt": "$5(2x - 1)^5$",
+     "answer": "$50(2x-1)^4$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "50(2x-1)^4"
+      }
+     }
+    },
+    {
+     "id": "q1g",
+     "label": "g",
+     "prompt": "$2(4 - 7x)^4$",
+     "answer": "$-56(4-7x)^3$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-56(4-7x)^3"
+      }
+     }
+    },
+    {
+     "id": "q1h",
+     "label": "h",
+     "prompt": "$\\dfrac{1}{5}(3x - 1)^7$",
+     "answer": "$\\dfrac{21}{5}(3x-1)^6$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "21/5(3x-1)^6"
+      }
+     }
+    },
+    {
+     "id": "q1i",
+     "label": "i",
+     "prompt": "$(x^2 + 3)^5$",
+     "answer": "$10x(x^2+3)^4$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "10x(x^2+3)^4"
+      }
+     }
+    },
+    {
+     "id": "q1j",
+     "label": "j",
+     "prompt": "$(2 - x^2)^8$",
+     "answer": "$-16x(2-x^2)^7$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-16x(2-x^2)^7"
+      }
+     }
+    },
+    {
+     "id": "q1k",
+     "label": "k",
+     "prompt": "$(x^2 + 4x)^3$",
+     "answer": "$6x^2(x+2)(x+4)^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "6x^2(x+2)(x+4)^2"
+      }
+     }
+    },
+    {
+     "id": "q1l",
+     "label": "l",
+     "prompt": "$\\left(x^2 - \\dfrac{5}{x}\\right)^5$",
+     "answer": "$\\dfrac{5(x^3-5)^4(2x^3+5)}{x^6}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "5(x^3-5)^4(2x^3+5)/x^6"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Differentiate with respect to $x$:",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "$\\dfrac{1}{x + 2}$",
+     "answer": "$-\\dfrac{1}{(x+2)^2}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-1/(x+2)^2"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "$\\dfrac{3}{x - 5}$",
+     "answer": "$-\\dfrac{3}{(x-5)^2}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-3/(x-5)^2"
+      }
+     }
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "$\\dfrac{8}{3 - 2x}$",
+     "answer": "$\\dfrac{16}{(3-2x)^2}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "16/(3-2x)^2"
+      }
+     }
+    },
+    {
+     "id": "q2d",
+     "label": "d",
+     "prompt": "$\\dfrac{16}{x^2 + 2}$",
+     "answer": "$-\\dfrac{32x}{(x^2+2)^2}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-32x/(x^2+2)^2"
+      }
+     }
+    },
+    {
+     "id": "q2e",
+     "label": "e",
+     "prompt": "$\\dfrac{4}{(3x + 1)^6}$",
+     "answer": "$-\\dfrac{72}{(3x+1)^7}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-72/(3x+1)^7"
+      }
+     }
+    },
+    {
+     "id": "q2f",
+     "label": "f",
+     "prompt": "$\\dfrac{3}{2(3x + 1)^5}$",
+     "answer": "$-\\dfrac{45}{2(3x+1)^6}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-45/(2(3x+1)^6)"
+      }
+     }
+    },
+    {
+     "id": "q2g",
+     "label": "g",
+     "prompt": "$\\dfrac{8}{x^2 + 2x}$",
+     "answer": "$-\\dfrac{16(x+1)}{x^2(x+2)^2}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-16(x+1)/(x^2(x+2)^2)"
+      }
+     }
+    },
+    {
+     "id": "q2h",
+     "label": "h",
+     "prompt": "$\\dfrac{7}{(2x^2 - 5x)^7}$",
+     "answer": "$-\\dfrac{49(4x-5)}{(2x-5)^8x^8}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-49(4x-5)/((2x-5)^8x^8)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Differentiate with respect to $x$:",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "$\\sqrt{x - 5}$",
+     "answer": "$\\dfrac{1}{2\\sqrt{x-5}}$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "$\\sqrt{2x + 3}$",
+     "answer": "$\\dfrac{1}{\\sqrt{2x+3}}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/sqrt(2x+3)"
+      }
+     }
+    },
+    {
+     "id": "q3c",
+     "label": "c",
+     "prompt": "$\\sqrt{2x^2 - 1}$",
+     "answer": "$\\dfrac{2x}{\\sqrt{2x^2-1}}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2x/sqrt(2x^2-1)"
+      }
+     }
+    },
+    {
+     "id": "q3d",
+     "label": "d",
+     "prompt": "$\\sqrt{x^3 - 5x}$",
+     "answer": "$\\dfrac{3x^2-5}{2\\sqrt{x^3-5x}}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "(3x^2-5)/(2sqrt(x^3-5x))"
+      }
+     }
+    },
+    {
+     "id": "q3e",
+     "label": "e",
+     "prompt": "$\\sqrt[3]{5 - 2x}$",
+     "answer": "$-\\dfrac{2}{3\\sqrt[3]{(5-2x)^2}}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-2/(3(5-2x)^(2/3))"
+      }
+     }
+    },
+    {
+     "id": "q3f",
+     "label": "f",
+     "prompt": "$2\\sqrt{3x + 1}$",
+     "answer": "$\\dfrac{3}{\\sqrt{3x+1}}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "3/sqrt(3x+1)"
+      }
+     }
+    },
+    {
+     "id": "q3g",
+     "label": "g",
+     "prompt": "$\\dfrac{1}{\\sqrt{2x - 5}}$",
+     "answer": "$-\\dfrac{1}{\\sqrt{(2x-5)^3}}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-1/(2x-5)^(3/2)"
+      }
+     }
+    },
+    {
+     "id": "q3h",
+     "label": "h",
+     "prompt": "$\\dfrac{6}{\\sqrt[3]{2 - 3x}}$",
+     "answer": "$\\dfrac{6}{\\sqrt[3]{(2-3x)^4}}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "6/(2-3x)^(4/3)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "Find the gradient of the curve $y = (2x - 3)^5$ at the point $(2, 1)$.",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "",
+     "prompt": "",
+     "answer": "$10$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "gradient ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "10"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "Find the gradient of the curve $y = \\dfrac{6}{(x - 1)^2}$ at the point where the curve crosses the $y$-axis.",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "",
+     "prompt": "",
+     "answer": "$12$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "gradient ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "12"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "Find the gradient of the curve $y = x - \\dfrac{3}{x + 2}$ at the points where the curve crosses the $x$-axis.",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "",
+     "prompt": "",
+     "answer": "$4, \\dfrac{4}{3}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "numbers",
+       "label": "gradients:"
+      }
+     ],
+     "key": {
+      "ans": {
+       "values": [
+        "4",
+        "4/3"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "Find the coordinates of the point on the curve $y = \\sqrt{(x^2 - 10x + 26)}$ where the gradient is $0$.",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "",
+     "prompt": "",
+     "answer": "$(5, 1)$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "5"
+      },
+      "y": {
+       "value": "1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "The curve $y = \\dfrac{a}{bx - 1}$ passes through the point $(2, 1)$ and has gradient $-\\dfrac{3}{5}$ at this point.\nFind the value of $a$ and the value of $b$.",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "",
+     "prompt": "",
+     "answer": "$a = 5, b = 3$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "5"
+      },
+      "b": {
+       "value": "3"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

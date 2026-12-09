@@ -1,0 +1,805 @@
+{
+ "chapter": "ps1-normal-distribution",
+ "exercise": "8E",
+ "section": "8.4",
+ "version": 1,
+ "title": "Exercise 8E",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 8,
+  "exercise": "Exercise 8E",
+  "printed": [
+   212,
+   215
+  ],
+  "pdf": [
+   224,
+   227
+  ],
+  "answers": {
+   "printed": [
+    243,
+    244
+   ],
+   "pdf": [
+    255,
+    256
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Decide whether or not each of the following binomial distributions can be well-approximated by a normal distribution.\n\nFor those that can, state the values of the parameters $\\mu$ and $\\sigma^2$.\n\nFor those that cannot, state the reason.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "B(20, 0.6)",
+     "answer": "Yes; $\\mu=12, \\sigma^2=4.8$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "B(30, 0.95)",
+     "answer": "No; $nq=1.5<5$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "B(40, 0.13)",
+     "answer": "Yes; $\\mu=5.2, \\sigma^2=4.524$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "B(50, 0.06)",
+     "answer": "No; $np=3<5$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Find the smallest possible value of $n$ for which the following binomial distributions can be well-approximated by a normal distribution.",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "B($n$, 0.024)",
+     "answer": "$n=209$",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "n ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "209"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "B($n$, 0.15)",
+     "answer": "$n=34$",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "n ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "34"
+      }
+     }
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "B($n$, 0.52)",
+     "answer": "$n=11$",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "n ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "11"
+      }
+     }
+    },
+    {
+     "id": "q2d",
+     "label": "d",
+     "prompt": "B($n$, 0.7)",
+     "answer": "$n=17$",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "n ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "17"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Describe the binomial distribution that can be approximated by the normal distribution N(14, 10.5).",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "",
+     "prompt": "",
+     "answer": "B(56, 0.25)",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "By first evaluating $np$ and $npq$, use a suitable approximation and continuity correction to find P($X < 75$) for the discrete random variable $X \\sim \\text{B}(100, 0.7)$.",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "",
+     "prompt": "",
+     "answer": "0.837",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(X < 75) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.837",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "The discrete random variable $Y \\sim \\text{B}(50, 0.6)$. Use a suitable approximation and continuity correction to find P($Y > 26$).",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "",
+     "prompt": "",
+     "answer": "0.844",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(Y > 26) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.844",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "A biased coin is tossed 160 times. The number of heads obtained, $H$, follows a binomial distribution where E($H$) = 100. Find:",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "the value of $p$ and the variance of $H$",
+     "answer": "$p=0.625; \\text{Var}(H)=37.5$",
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "p ="
+      },
+      {
+       "id": "var",
+       "kind": "number",
+       "label": "Var(H) ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.625",
+       "sf": 3,
+       "tol": 0.001
+      },
+      "var": {
+       "value": "37.5",
+       "sf": 3,
+       "tol": 0.1
+      }
+     }
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "the approximate probability of obtaining more than 110 heads.",
+     "answer": "0.0432",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.0432",
+       "sf": 3,
+       "tol": 0.0001
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "One card is selected at random from each of 40 packs. Each pack contains 52 cards and includes 13 clubs. Let $C$ be the number of clubs selected from the 40 packs.",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "Show that the variance of $C$ is 7.5.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "Obtain an approximation for the value of P($C \\leqslant 8$), and justify the use of this approximation.",
+     "answer": "0.292; $np=10>5$ and $nq=30>5$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(C ≤ 8) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.292",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "In a large survey, 55% of the people questioned are in full-time employment. In a random sample of 80 of these people, find:",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "the expected number in full-time employment",
+     "answer": "44",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Expected number ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "44"
+      }
+     }
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "the standard deviation of the number in full-time employment",
+     "answer": "4.45",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Standard deviation ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "4.45",
+       "sf": 3,
+       "tol": 0.01
+      }
+     }
+    },
+    {
+     "id": "q8c",
+     "label": "c",
+     "prompt": "the approximate probability that fewer than half of the sample are in full-time employment.",
+     "answer": "0.156",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.156",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "A company manufactures rubber and plastic washers in the ratio 4:1. The washers are randomly packed into boxes of 25.",
+   "parts": [
+    {
+     "id": "q9ai",
+     "label": "a i",
+     "prompt": "Find the probability that a randomly selected box contains exactly 21 rubber washers",
+     "answer": "0.187",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.187",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q9aii",
+     "label": "a ii",
+     "prompt": "Find the probability that a randomly selected box contains exactly 10 plastic washers.",
+     "answer": "0.0118",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.0118",
+       "sf": 3,
+       "tol": 0.0001
+      }
+     }
+    },
+    {
+     "id": "q9b",
+     "label": "b",
+     "prompt": "A retail pack contains 2000 washers. Find the expectation and variance of the number of rubber washers in a retail pack.",
+     "answer": "$\\text{E}(X)=1600; \\text{Var}(X)=320$",
+     "inputs": [
+      {
+       "id": "e",
+       "kind": "number",
+       "label": "E(X) ="
+      },
+      {
+       "id": "var",
+       "kind": "number",
+       "label": "Var(X) ="
+      }
+     ],
+     "key": {
+      "e": {
+       "value": "1600"
+      },
+      "var": {
+       "value": "320"
+      }
+     }
+    },
+    {
+     "id": "q9c",
+     "label": "c",
+     "prompt": "Using a suitable approximation, find the probability that a retail pack contains at most 1620 rubber washers.",
+     "answer": "0.874",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.874",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "In a certain town, 63% of homes have an internet connection.",
+   "parts": [
+    {
+     "id": "q10ai",
+     "label": "a i",
+     "prompt": "In a random sample of 20 homes in this town, find the probability that exactly 15 have an internet connection",
+     "answer": "0.105",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.105",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q10aii",
+     "label": "a ii",
+     "prompt": "In a random sample of 20 homes in this town, find the probability that exactly nine do not have an internet connection.",
+     "answer": "0.135",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.135",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "Use a suitable approximation to find the probability that more than 65% of a random sample of 600 homes in this town have an internet connection.",
+     "answer": "0.145",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.145",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "17% of the people interviewed in a survey said they watch more than two hours of TV per day. A random sample of 300 of those who were interviewed is taken. Find an approximate value for the probability that at least one-fifth of those in the sample watch more than two hours of TV per day.",
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "",
+     "prompt": "",
+     "answer": "0.0958",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.0958",
+       "sf": 3,
+       "tol": 0.0001
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": null,
+   "stem": "An opinion poll was taken before an election. The table shows the percentage of voters who said they would vote for parties A, B and C.\n\n$$\\begin{array}{|l|c|c|c|}\\hline \\text{Party} & \\text{A} & \\text{B} & \\text{C} \\\\ \\hline \\text{Votes (\\%)} & \\text{36} & \\text{41} & \\text{23} \\\\ \\hline\\end{array}$$\n\nFind an approximation for the probability that, in a random sample of 120 of these voters:",
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "a",
+     "prompt": "exactly 50 said they would vote for party B",
+     "answer": "0.0729",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.0729",
+       "sf": 3,
+       "tol": 0.0001
+      }
+     }
+    },
+    {
+     "id": "q12b",
+     "label": "b",
+     "prompt": "more than 70 but fewer than 90 said they would vote for party B or party C.",
+     "answer": "0.877",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.877",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": null,
+   "stem": "Boxes containing 24 floor tiles are loaded into vans for distribution. In a load of 80 boxes there are, on average, three damaged floor tiles. Find, approximately, the probability that:",
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "a",
+     "prompt": "there are more than 65 damaged tiles in a load of 1600 boxes",
+     "answer": "0.239",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.239",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q13b",
+     "label": "b",
+     "prompt": "in five loads, each containing 1600 boxes, exactly three loads contain more than 65 damaged tiles.",
+     "answer": "0.0787",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.0787",
+       "sf": 3,
+       "tol": 0.0001
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "tag": null,
+   "stem": "It is known that 2% of the cheapest memory sticks on the market are defective.",
+   "parts": [
+    {
+     "id": "q14a",
+     "label": "a",
+     "prompt": "In a random sample of 400 of these memory sticks, find approximately the probability that at least five but at most 11 are defective.",
+     "answer": "0.789",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.789",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q14b",
+     "label": "b",
+     "prompt": "Ten samples of 400 memory sticks are tested. Find an approximate value for the probability that there are fewer than 12 defective memory sticks in more than seven of the samples.",
+     "answer": "0.920",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.920",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "tag": "PS",
+   "stem": "Randomly selected members of the public were asked whether they approved of plans to build a new sports centre and 57% said they approved. Find approximately the probability that more than 75 out of 120 people said they approved, given that at least 60 said they approved.",
+   "parts": [
+    {
+     "id": "q15a",
+     "label": "",
+     "prompt": "",
+     "answer": "0.100",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.100",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "tag": "PS",
+   "stem": "A fair coin is tossed 400 times. Given that it shows a head on more than 205 occasions, find an approximate value for the probability that it shows a head on fewer than 215 occasions.",
+   "parts": [
+    {
+     "id": "q16a",
+     "label": "",
+     "prompt": "",
+     "answer": "0.748",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.748",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "tag": "PS",
+   "stem": "An ordinary fair die is rolled 450 times. Given that a 6 is rolled on fewer than 80 occasions, find approximately the probability that a 6 is rolled on at least 70 occasions.",
+   "parts": [
+    {
+     "id": "q17a",
+     "label": "",
+     "prompt": "",
+     "answer": "0.660",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.660",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

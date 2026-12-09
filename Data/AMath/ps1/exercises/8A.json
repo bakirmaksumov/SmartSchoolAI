@@ -1,0 +1,343 @@
+{
+ "chapter": "ps1-normal-distribution",
+ "exercise": "8A",
+ "section": "8.1",
+ "version": 1,
+ "title": "Exercise 8A",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 8,
+  "exercise": "Exercise 8A",
+  "printed": [
+   191,
+   194
+  ],
+  "pdf": [
+   203,
+   206
+  ],
+  "answers": {
+   "printed": [
+    241,
+    242
+   ],
+   "pdf": [
+    253,
+    254
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "The probability distributions for $A$ and $B$ are represented in the diagram.\nIndicate whether each of the following statements is true or false.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/8A-q1.png",
+     "alt": "A diagram showing two normal curves A and B, with B's curve to the right of A's curve."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$\\mu_A > \\mu_B$",
+     "answer": "False",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "choice",
+       "label": "",
+       "options": [
+        "True",
+        "False"
+       ]
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": 1
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$\\sigma_A < \\sigma_B$",
+     "answer": "True",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "choice",
+       "label": "",
+       "options": [
+        "True",
+        "False"
+       ]
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": 0
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$A$ and $B$ have the same range of values.",
+     "answer": "False",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "choice",
+       "label": "",
+       "options": [
+        "True",
+        "False"
+       ]
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": 1
+      }
+     }
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "$\\sigma_A^2 = \\sigma_B^2$",
+     "answer": "False",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "choice",
+       "label": "",
+       "options": [
+        "True",
+        "False"
+       ]
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": 1
+      }
+     }
+    },
+    {
+     "id": "q1e",
+     "label": "e",
+     "prompt": "At least half of the values in $B$ are greater than $\\mu_A$.",
+     "answer": "True",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "choice",
+       "label": "",
+       "options": [
+        "True",
+        "False"
+       ]
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": 0
+      }
+     }
+    },
+    {
+     "id": "q1f",
+     "label": "f",
+     "prompt": "At most half of the values in $A$ are less than $\\mu_B$.",
+     "answer": "False",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "choice",
+       "label": "",
+       "options": [
+        "True",
+        "False"
+       ]
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "The diagram shows normal curves for the probability distributions of $P$ and $Q$, that each contain $n$ values.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/8A-q2.png",
+     "alt": "Two intersecting normal curves, labelled P and Q, where P is wider and flatter than Q, and Q is positioned to the right of P."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q2a_i",
+     "label": "a i",
+     "prompt": "Write down a statement comparing: $\\sigma_P$ and $\\sigma_Q$",
+     "answer": "$\\sigma_P > \\sigma_Q$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q2a_ii",
+     "label": "a ii",
+     "prompt": "Write down a statement comparing: the median value for $P$ and the median value for $Q$",
+     "answer": "Median for $P <$ median for $Q$.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q2a_iii",
+     "label": "a iii",
+     "prompt": "Write down a statement comparing: the interquartile range for $P$ and the interquartile range for $Q$.",
+     "answer": "IQR for $P >$ IQR for $Q$.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q2b_i",
+     "label": "b i",
+     "prompt": "The datasets $P$ and $Q$ are merged to form a new dataset denoted by $W$. Describe the range of $W$.",
+     "answer": "Same as range of $P$.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q2b_ii",
+     "label": "b ii",
+     "prompt": "Is the probability distribution for $W$ a normal curve? Explain your answer.",
+     "answer": "No; High values of $W$ are more likely than low values or negatively skewed.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q2b_iii",
+     "label": "b iii",
+     "prompt": "Copy the diagram above and sketch onto it a curved graph representing the probability distribution for $W$. Mark the relative positions of $\\mu_P, \\mu_Q$ and $\\mu_W$ along the horizontal axis.",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "The distributions of the heights of 1000 women and of 1000 men both produce normal curves, as shown. The mean height of the women is $160\\text{ cm}$ and the mean height of the men is $180\\text{ cm}$.\nThe heights of these women and men are now combined to form a new set of data. Assuming that the combined heights also produce a normal curve, copy the graph opposite and sketch onto it the curve for the combined heights of the 2000 women and men.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/8A-q3.png",
+     "alt": "Two identical normal curves side by side, labelled 'women' with peak at 160 and 'men' with peak at 180."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "",
+     "prompt": "",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "Probability distributions for the quantity of apple juice in 500 apple juice tins and for the quantity of peach juice in 500 peach juice tins are both represented by normal curves.\nThe mean quantity of apple juice is $340\\text{ ml}$ with variance $4\\text{ ml}^2$, and the mean quantity of peach juice is $340\\text{ ml}$ with standard deviation $4\\text{ ml}$.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/8A-q4.png",
+     "alt": "A single normal curve labelled 'apple juice' with its peak at 340."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "Copy the diagram and sketch onto it the normal curve for the quantity of peach juice in the peach juice tins.",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "Describe the curves' differences and similarities.",
+     "answer": "Peach juice curve wider and shorter than apple juice curve; equal areas; both symmetrical; both centred on $340\\text{ ml}$.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "The masses of 444 newborn babies in the USA and 888 newborn babies in the UK both produce normal curves. For the USA babies, $\\mu = 3.4\\text{ kg}$ and $\\sigma = 200\\text{ g}$; for the UK babies, $\\mu = 3.3\\text{ kg}$ and $\\sigma^2 = 36100\\text{ g}^2$.",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "On a single diagram, sketch and label these two normal curves.",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "Describe the curves' differences and similarities.",
+     "answer": "USA curve wider, shorter and centred to the right of UK curve; equal areas; both symmetrical.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "The values in two datasets, whose probability distributions are both normal curves, are summarised by the following totals:\n$\\Sigma x^2 = 35\\,000, \\Sigma x = 12\\,000\\text{ and }n = 5000.$\n$\\Sigma y^2 = 72\\,000, \\Sigma y = 26\\,000\\text{ and }n = 10\\,000.$",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "Show that the centre of the curve for $y$ is located to the right of the curve for $x$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "On the same diagram, sketch a normal curve for each dataset.",
+     "answer": "$\\sigma_X = 1.11 > \\sigma_Y = 0.663$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  }
+ ]
+}

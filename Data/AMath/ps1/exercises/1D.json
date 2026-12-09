@@ -1,0 +1,275 @@
+{
+ "chapter": "ps1-representation-of-data",
+ "exercise": "1D",
+ "section": "1.5",
+ "version": 1,
+ "title": "Exercise 1D",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 1,
+  "exercise": "Exercise 1D",
+  "printed": [
+   21,
+   24
+  ],
+  "pdf": [
+   33,
+   36
+  ],
+  "answers": {
+   "printed": [
+    224,
+    225,
+    226
+   ],
+   "pdf": [
+    236,
+    237,
+    238
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Jamila noted each student's answer when her year group was asked to name their favourite colour.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "List the methods of representation that would be suitable for displaying Jamila's data.",
+     "answer": "Any suitable for qualitative data.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "Jamila wishes to emphasise that the favourite colour of exactly three-quarters of the students is blue. Which type of representation from your list do you think would be the most effective for Jamila to use? Explain why you have chosen this particular type of representation.",
+     "answer": "Pie chart, as $\\frac{3}{4}$ circle easily recognised, or a sectional percentage bar chart.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "A large number of chickens' eggs are individually weighed. The masses are grouped into nine classes, each of width 2 grams, from 48 to $66\\text{ g}$.\nName a type of representation in which the fact could be seen that the majority of the eggs have masses from 54 to $60\\text{ g}$. Explain how the representation would show this.",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "",
+     "prompt": "",
+     "answer": "Histogram; area of middle three columns > half total column area.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Boxes of floor tiles are to be offered for sale at a special price of $\\$75$. The boxes claim to contain at least 100 tiles each.",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "Why would it be preferable to use a stem-and-leaf diagram rather than a bar chart to represent the numbers of tiles, which are 112, 116, 107, 108, 121, 104, 111, 106, 105 and 110?",
+     "answer": "Numbers can be shown in compact form on three rows; bar chart requires 17 bars, all with frequencies 0 or 1.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "How may the seller benefit if the numbers 12, 16, 7, 8, 21, 4, 11, 6, 5 and 10 are used to draw the stem-and-leaf diagram instead of the actual numbers of tiles?",
+     "answer": "Sum = 100 shows that 11 boxes of 100 tiles could be offered for sale.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "A charity group's target is to raise a certain amount of money in a year. At the end of the first month the group raised 36% of the target amount, and at the end of each subsequent month they manage to raise exactly half of the amount outstanding.",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "How many months will it take the group to raise 99% of the money?",
+     "answer": "7 months",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Months ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "7"
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "Name a type of representation that will show that the group fails to reach its target by the end of the year. Explain how this fact would be shown in the representation.",
+     "answer": "Percentage $cf$ graph; passes below the point (12, 100).",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "University students measured the heights of the 54 trees in the grounds of a primary school. As part of a talk on conservation at a school assembly, the students have decided to present their data using one of the following diagrams.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/1D-q5.png",
+     "alt": "A histogram showing frequency density against heights of trees (m) from 0 to 8, and a pie chart showing proportion of short, medium, and tall trees with a key: 2 to 3 m is red, 3 to 5 m is grey, 5 to 8 m is blue."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "Give one disadvantage of using each of the representations shown.",
+     "answer": "Histogram: Frequency density may be mistaken for frequency.\nPie chart: does not show numbers of trees.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "Name and describe a different type of representation that would be appropriate for the audience, and that has none of the disadvantages given in part a.",
+     "answer": "Pictogram: short, medium, tall; two, three and four symbols, each for six trees, plus a key.\nShows 12, 18, 24 and a total of 54 trees.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "The percentage scores of 40 candidates who took a Health and Safety test are given:\n77 44 65 84 52 60 35 83 68 66 50 68 65 57 60 50 93 38 46 55\n45 69 61 64 40 66 91 59 61 74 70 75 42 65 85 63 73 84 68 30",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "Construct a frequency table by grouping the data into seven classes with equal-width intervals, where the first class is 30–39. Label this as Table 1.",
+     "answer": "Table with headers Score (%) [30-39, 40-49, 50-59, 60-69, 70-79, 80-89, 90-99] and Frequency [3, 5, 6, 15, 5, 4, 2].",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "It is proposed that each of the 40 candidates is awarded one of three grades, A, B or C. Construct a new frequency table that matches with this proposal. Label this as Table 2.",
+     "answer": "Table with headers Grade [C, B, A] and Frequency [8, 26, 6]. Any three valid, non-zero frequencies that sum to 40.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q6c",
+     "label": "c",
+     "prompt": "A student plans to display all three versions of the data (i.e. the raw data, the data in Table 1 and the data in Table 2) in separate stem-and-leaf diagrams.\nFor which version(s) of the data would this not be appropriate? Suggest an alternative type of representation in each case.",
+     "answer": "Raw: stem-and-leaf diagram is appropriate.\nTables 1 and 2 do not show raw marks, so these diagrams are not appropriate.\nTable 1: Any suitable for grouped discrete data; e.g. histogram.\nTable 2: Any suitable for qualitative data.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": "M",
+   "stem": "Last year Tom renovated an old building during which he worked for at least 9 hours each week. By plotting four points in a graph, he has represented the time he spent working.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/1D-q7.png",
+     "alt": "A line graph showing cumulative frequency (No. weeks) on the y-axis from 49 to 52, against Time spent working (hours) on the x-axis from 34 to 44. Points plotted at (34, 49), (39, 50), (42, 51), (44, 52)."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "What can you say about the time that Tom spent working on the basis of this graph?",
+     "answer": "E.g. He worked for less than 34 hours in 49 weeks, and for more than 34 hours in 3 weeks.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "Explain why Tom's graph might be considered to be misleading.",
+     "answer": "It may appear that Tom worked for more than 34 hours in a significant number of weeks.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q7c",
+     "label": "c",
+     "prompt": "Name the different types of representation that are suitable for displaying the amount of time that Tom worked each week throughout the year.\nConsider the benefits of each type of representation and then fully describe (but do not draw) the one you believe to be the most suitable.",
+     "answer": "Histogram: boundaries at 9, 34 and 44; densities $\\propto 98$ and $15$.\nPie chart: sector angles $\\approx 339.2^\\circ$ and $20.8^\\circ$.\nBar chart: frequencies 49 and 3.\nSectional percentage bar chart: $\\approx 94.2$ and $5.8\\%$.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": "PS",
+   "stem": "The following table shows the focal lengths, $l\\text{ mm}$, of the 84 zoom lenses sold by a shop. For example, there are 18 zoom lenses that can be set to any focal length between 24 and $50\\text{ mm}$.\n\n\n$$\\begin{array}{|l|c|c|c|c|c|}\\hline \\text{Focal length (}l\\text{ mm}\\text{)} & \\text{24–50} & \\text{50–108} & \\text{100–200} & \\text{150–300} & \\text{250–400} \\\\ \\hline \\text{No. lenses (}f\\text{)} & 18 & 30 & 18 & 12 & 6 \\\\ \\hline\\end{array}$$\n",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "What feature of the data does not allow them to be displayed in a histogram?",
+     "answer": "Some classes overlap (are not continuous).",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "What type of diagram could you use to illustrate the data? Explain clearly how you would do this.",
+     "answer": "Refer to focal lengths as, say, A to E in a key.\nPie chart: sector angles $77.1^\\circ, 128.6^\\circ, 77.1^\\circ, 51.4^\\circ, 25.7^\\circ$.\nBar chart or vertical line graph: heights 18, 30, 18, 12, 6.\nPictogram: symbol for 1, 3 or 6 lenses.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": "M",
+   "stem": "The following table shows estimates, in hundred thousands, of the number of people living in poverty and the populations, in millions, of the countries where they live. (Source: World Bank 2011/12)\n\n\n$$\\begin{array}{|l|c|c|c|c|c|}\\hline \\text{Country} & \\text{Chile} & \\text{Sri Lanka} & \\text{Malaysia} & \\text{Georgia} & \\text{Mongolia} \\\\ \\hline \\text{No. living in poverty (}\\times 10^5\\text{)} & 24.8 & 18.4 & 10.8 & 7.91 & 7.50 \\\\ \\hline \\text{Population (}\\times 10^6\\text{)} & 17.25 & 20.65 & 28.33 & 4.47 & 2.74 \\\\ \\hline\\end{array}$$\n\nRepresent, in a single diagram, the actual numbers and the relative poverty that exists in these countries.\nIn what way do the two sets of data in your representation give very different pictures of the poverty levels that exist? Which is the better representation to use and why?",
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "",
+     "prompt": "",
+     "answer": "Table showing % of population for C: 14.4, SL: 8.9, Ma: 3.8, G: 17.7, Mo: 27.4. Bar chart of both sets. Mongolia, for example, has the lowest number, but the highest percentage, of people living in poverty.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  }
+ ]
+}

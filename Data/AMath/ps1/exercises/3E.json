@@ -1,0 +1,404 @@
+{
+ "chapter": "ps1-variation",
+ "exercise": "3E",
+ "section": "3.3",
+ "version": 1,
+ "title": "Exercise 3E",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 3,
+  "exercise": "Exercise 3E",
+  "printed": [
+   80,
+   83
+  ],
+  "pdf": [
+   92,
+   95
+  ],
+  "answers": {
+   "printed": [
+    230,
+    231
+   ],
+   "pdf": [
+    242,
+    243
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "The range of prices of the newspapers sold at a kiosk is $\\$0.80$. After 6p.m. all prices are reduced by $20\\%$. Find the range of the prices after 6p.m.",
+   "parts": [
+    {
+     "id": "q1",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\$0.64$",
+     "inputs": [
+      {
+       "id": "range",
+       "kind": "number",
+       "label": "\\"
+      }
+     ],
+     "key": {
+      "range": {
+       "value": "0.64"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Find the standard deviation of $x$, given that $\\Sigma 4x^2 = 14600$, $\\Sigma 2x = 420$ and $n = 20$.",
+   "parts": [
+    {
+     "id": "q2",
+     "label": "",
+     "prompt": "",
+     "answer": "$8.5$",
+     "inputs": [
+      {
+       "id": "sd",
+       "kind": "number",
+       "label": "standard deviation ="
+      }
+     ],
+     "key": {
+      "sd": {
+       "value": "8.5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "The values of $x$ given in the table on the left have a standard deviation of $0.88$. Find the standard deviation of the values of $y$.\n\n$$\\begin{array}{|l|c|c|c|}\\hline x & 2 & 4 & 6 \\\\ \\hline f & a & b & c \\\\ \\hline\\end{array}$$\n$$\\begin{array}{|l|c|c|c|}\\hline y & 7 & 13 & 19 \\\\ \\hline f & a & b & c \\\\ \\hline\\end{array}$$",
+   "parts": [
+    {
+     "id": "q3",
+     "label": "",
+     "prompt": "",
+     "answer": "$2.64$",
+     "inputs": [
+      {
+       "id": "sd",
+       "kind": "number",
+       "label": "standard deviation ="
+      }
+     ],
+     "key": {
+      "sd": {
+       "value": "2.64",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "The temperatures, $T^\\circ$ Celsius, at seven locations in the Central Kalahari Game Reserve were recorded at 4p.m. one January afternoon. The values of $T$, correct to 1 decimal place, were:\n32.1, 31.7, 31.2, 31.5, 31.9, 32.2 and 32.7.",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "Evaluate $\\Sigma 10(T - 30)$ and $\\Sigma 100(T - 30)^2$.",
+     "answer": "$133$ and $2673$",
+     "inputs": [
+      {
+       "id": "sum1",
+       "kind": "number",
+       "label": "Σ 10(T - 30) ="
+      },
+      {
+       "id": "sum2",
+       "kind": "number",
+       "label": "Σ 100(T - 30)^2 ="
+      }
+     ],
+     "key": {
+      "sum1": {
+       "value": "133"
+      },
+      "sum2": {
+       "value": "2673"
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "Use your answers to part a to calculate the standard deviation of $T$.",
+     "answer": "$0.457^\\circ\\text{C}$, using $133$ and $2673$.",
+     "inputs": [
+      {
+       "id": "sd",
+       "kind": "number",
+       "label": "standard deviation ="
+      }
+     ],
+     "key": {
+      "sd": {
+       "value": "0.457",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q4c",
+     "label": "c",
+     "prompt": "By 5p.m. the temperature at each location had dropped by exactly $0.75^\\circ\\text{C}$. Find the variance of the temperatures at 5p.m.",
+     "answer": "$0.209\\,(^\\circ\\text{C})^2$",
+     "inputs": [
+      {
+       "id": "var",
+       "kind": "number",
+       "label": "variance ="
+      }
+     ],
+     "key": {
+      "var": {
+       "value": "0.209",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "Building plots are offered for sale at $\\$315$ per square metre. The seller has to pay a lawyer's fee of $\\$500$ from the money received. Salome's plot is 240 square metres larger than Nadia's plot. How much more did the seller receive from Salome than from Nadia after paying the lawyer's fees?",
+   "parts": [
+    {
+     "id": "q5",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\$75\\,600$",
+     "inputs": [
+      {
+       "id": "diff",
+       "kind": "number",
+       "label": "\\"
+      }
+     ],
+     "key": {
+      "diff": {
+       "value": "75600"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "Temperatures in degrees Celsius ($^\\circ\\text{C}$) can be converted to temperatures in degrees Fahrenheit ($^\\circ\\text{F}$) using the formula $\\text{F} = 1.8\\text{C} + 32$.",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "The temperatures yesterday had a range of $15^\\circ\\text{C}$. Express this range in degrees Fahrenheit.",
+     "answer": "$27^\\circ\\text{F}$",
+     "inputs": [
+      {
+       "id": "range",
+       "kind": "number",
+       "label": "range ="
+      }
+     ],
+     "key": {
+      "range": {
+       "value": "27"
+      }
+     }
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "Temperatures elsewhere were recorded at hourly intervals in degrees Fahrenheit and were found to have mean $54.5$ and variance $65.61$. Find the mean and standard deviation of these temperatures in degrees Celsius.",
+     "answer": "$\\text{Mean} = 12.5^\\circ\\text{C}$; $\\text{SD} = 4.5^\\circ\\text{C}$",
+     "inputs": [
+      {
+       "id": "mean",
+       "kind": "number",
+       "label": "Mean ="
+      },
+      {
+       "id": "sd",
+       "kind": "number",
+       "label": "SD ="
+      }
+     ],
+     "key": {
+      "mean": {
+       "value": "12.5",
+       "sf": 3
+      },
+      "sd": {
+       "value": "4.5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": "M",
+   "stem": "Ten items were selected from each of four sections at a supermarket. Details of the prices of those items, in dollars, on 1st April and on 1st June are shown in the following table.\nFor which section's items could each of the following statements be true? Briefly explain each of your answers.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/3E-q7.png",
+     "alt": "Table of Mean and SD for 1st April and 1st June for four sections: Bakery, Household, Tinned food, Fruit & veg."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "The total cost of the items did not change.",
+     "answer": "Fruit & veg; mean unchanged, so total unchanged.",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "choice",
+       "label": "Section:",
+       "options": [
+        "Bakery",
+        "Household",
+        "Tinned food",
+        "Fruit & veg"
+       ]
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": 3
+      }
+     }
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "The price of each item changed by the same amount.",
+     "answer": "Tinned food; mean increased but standard deviation unchanged.",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "choice",
+       "label": "Section:",
+       "options": [
+        "Bakery",
+        "Household",
+        "Tinned food",
+        "Fruit & veg"
+       ]
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": 2
+      }
+     }
+    },
+    {
+     "id": "q7c",
+     "label": "c",
+     "prompt": "The proportional change in the price of each item was the same.",
+     "answer": "Bakery; mean and standard deviation decreased by $10\\%$.",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "choice",
+       "label": "Section:",
+       "options": [
+        "Bakery",
+        "Household",
+        "Tinned food",
+        "Fruit & veg"
+       ]
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": "PS",
+   "stem": "The lengths of 45 ropes used at an outdoor recreational centre can be extended by $30\\%$ when stretched. The sum of the squares of their stretched lengths is $0.0507\\text{ km}^2$ and their natural lengths, $x$ metres, are summarised by $\\Sigma(x - 20)^2 = 1200$. Find the mean natural length of these 45 ropes.",
+   "parts": [
+    {
+     "id": "q8",
+     "label": "",
+     "prompt": "",
+     "answer": "$26\\text{ m}$",
+     "inputs": [
+      {
+       "id": "mean",
+       "kind": "number",
+       "label": "mean ="
+      }
+     ],
+     "key": {
+      "mean": {
+       "value": "26"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": "PS",
+   "stem": "Over a short period of time in 2016, the value of the pound sterling ($\\pounds$) fell by $15.25\\%$ against the euro ($\\text{€}$). Find the percentage change in the value of the euro against the pound over this same period.",
+   "parts": [
+    {
+     "id": "q9",
+     "label": "",
+     "prompt": "",
+     "answer": "$18.0\\%\\text{ increase}$",
+     "inputs": [
+      {
+       "id": "pct",
+       "kind": "number",
+       "label": "% change ="
+      }
+     ],
+     "key": {
+      "pct": {
+       "value": "18.0",
+       "dp": 1
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

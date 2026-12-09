@@ -1,0 +1,472 @@
+{
+ "chapter": "pm1-quadratics",
+ "exercise": "1H",
+ "section": "1.8",
+ "version": 1,
+ "title": "Exercise 1H",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 1,
+  "exercise": "Exercise 1H",
+  "printed": [
+   26,
+   29
+  ],
+  "pdf": [
+   38,
+   41
+  ],
+  "answers": {
+   "printed": [
+    288
+   ],
+   "pdf": [
+    300
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Find the discriminant for each equation and, hence, decide if the equation has two distinct roots, two equal roots or no real roots.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$x^2-12x+36=0$",
+     "answer": "Two equal roots",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$x^2+5x-36=0$",
+     "answer": "Two distinct roots",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$x^2+9x+2=0$",
+     "answer": "Two distinct roots",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "$4x^2-4x+1=0$",
+     "answer": "Two equal roots",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1e",
+     "label": "e",
+     "prompt": "$2x^2-7x+8=0$",
+     "answer": "No real roots",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1f",
+     "label": "f",
+     "prompt": "$3x^2+10x-2=0$",
+     "answer": "Two distinct roots",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Use the discriminant to determine the nature of the roots of $2-5x=\\dfrac{4}{x}$.",
+   "parts": [
+    {
+     "id": "q2",
+     "label": "",
+     "prompt": "",
+     "answer": "No real roots",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "The equation $x^2+bx+c=0$ has roots $-5$ and $7$.\nFind the value of $b$ and the value of $c$.",
+   "parts": [
+    {
+     "id": "q3",
+     "label": "",
+     "prompt": "",
+     "answer": "$b=-2, c=-35$",
+     "inputs": [
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      },
+      {
+       "id": "c",
+       "kind": "number",
+       "label": "c ="
+      }
+     ],
+     "key": {
+      "b": {
+       "value": "-2"
+      },
+      "c": {
+       "value": "-35"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "Find the values of $k$ for which the following equations have two equal roots.",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "$x^2+kx+4=0$",
+     "answer": "$k=\\pm 4$",
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "numbers",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "values": [
+        "4",
+        "-4"
+       ]
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "$4x^2+4(k-2)x+k=0$",
+     "answer": "$k=4$ or $k=1$",
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "numbers",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "values": [
+        "4",
+        "1"
+       ]
+      }
+     }
+    },
+    {
+     "id": "q4c",
+     "label": "c",
+     "prompt": "$(k+2)x^2+4k=(4k+2)x$",
+     "answer": "$k=\\dfrac{1}{4}$",
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "1/4"
+      }
+     }
+    },
+    {
+     "id": "q4d",
+     "label": "d",
+     "prompt": "$x^2-2x+1=2k(k-2)$",
+     "answer": "$k=0$ or $k=2$",
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "numbers",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "values": [
+        "0",
+        "2"
+       ]
+      }
+     }
+    },
+    {
+     "id": "q4e",
+     "label": "e",
+     "prompt": "$(k+1)x^2+kx-2k=0$",
+     "answer": "$k=0$ or $k=-\\dfrac{8}{9}$",
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "numbers",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "values": [
+        "0",
+        "-8/9"
+       ]
+      }
+     }
+    },
+    {
+     "id": "q4f",
+     "label": "f",
+     "prompt": "$4x^2-(k-2)x+9=0$",
+     "answer": "$k=-10$ or $k=14$",
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "numbers",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "values": [
+        "-10",
+        "14"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "Find the values of $k$ for which the following equations have two distinct roots.",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "$x^2+8x+3=k$",
+     "answer": "$k>-13$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "$2x^2-5x=4-k$",
+     "answer": "$k<\\dfrac{57}{8}$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5c",
+     "label": "c",
+     "prompt": "$kx^2-4x+2=0$",
+     "answer": "$k<2$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5d",
+     "label": "d",
+     "prompt": "$kx^2+2(k-1)x+k=0$",
+     "answer": "$k<\\dfrac{1}{2}$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5e",
+     "label": "e",
+     "prompt": "$2x^2=2(x-1)+k$",
+     "answer": "$k>\\dfrac{3}{2}$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5f",
+     "label": "f",
+     "prompt": "$kx^2+(2k-5)x=1-k$",
+     "answer": "$k<\\dfrac{25}{16}$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "Find the values of $k$ for which the following equations have no real roots.",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "$kx^2-4x+8=0$",
+     "answer": "$k>\\dfrac{1}{2}$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "$3x^2+5x+k+1=0$",
+     "answer": "$k>\\dfrac{13}{12}$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q6c",
+     "label": "c",
+     "prompt": "$2x^2+8x-5=kx^2$",
+     "answer": "$k>\\dfrac{26}{5}$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q6d",
+     "label": "d",
+     "prompt": "$2x^2+k=3(x-2)$",
+     "answer": "$k>-\\dfrac{39}{8}$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q6e",
+     "label": "e",
+     "prompt": "$kx^2+2kx=4x-6$",
+     "answer": "$5-\\sqrt{21}<k<5+\\sqrt{21}$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q6f",
+     "label": "f",
+     "prompt": "$kx^2+kx=3x-2$",
+     "answer": "$7-2\\sqrt{10}<k<7+2\\sqrt{10}$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "The equation $kx^2+px+5=0$ has repeated real roots.\nFind $k$ in terms of $p$.",
+   "parts": [
+    {
+     "id": "q7",
+     "label": "",
+     "prompt": "",
+     "answer": "$k=\\dfrac{p^2}{20}$",
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "expression",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "p^2/20"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "Find the range of values of $k$ for which the equation $kx^2-5x+2=0$ has real roots.",
+   "parts": [
+    {
+     "id": "q8",
+     "label": "",
+     "prompt": "",
+     "answer": "$k \\leqslant \\dfrac{25}{8}$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": "P",
+   "stem": "Prove that the roots of the equation $2kx^2+5x-k=0$ are real and distinct for all real values of $k$.",
+   "parts": [
+    {
+     "id": "q9",
+     "label": "",
+     "prompt": "",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": "P",
+   "stem": "Prove that the roots of the equation $x^2+(k-2)x-2k=0$ are real and distinct for all real values of $k$.",
+   "parts": [
+    {
+     "id": "q10",
+     "label": "",
+     "prompt": "",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": "P",
+   "stem": "Prove that $x^2+kx+2=0$ has real roots if $k \\geqslant 2\\sqrt{2}$.\nFor which other values of $k$ does the equation have real roots?",
+   "parts": [
+    {
+     "id": "q11",
+     "label": "",
+     "prompt": "",
+     "answer": "$k \\leqslant -2\\sqrt{2}$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  }
+ ]
+}

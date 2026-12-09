@@ -1,0 +1,822 @@
+{
+ "chapter": "pm1-functions",
+ "exercise": "2B",
+ "section": "2.2",
+ "version": 1,
+ "title": "Exercise 2B",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 2,
+  "exercise": "Exercise 2B",
+  "printed": [
+   41,
+   44
+  ],
+  "pdf": [
+   53,
+   56
+  ],
+  "answers": {
+   "printed": [
+    290
+   ],
+   "pdf": [
+    302
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "$\\text{f}(x) = x^2 + 6$ for $x \\in \\mathbb{R}$\n$\\text{g}(x) = \\sqrt{x + 3} - 2$ for $x \\in \\mathbb{R}, x \\geqslant -3$\nFind:",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$\\text{fg}(6)$",
+     "answer": "7",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "7"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$\\text{gf}(4)$",
+     "answer": "3",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "3"
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$\\text{ff}(-3)$",
+     "answer": "231",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "231"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "$\\text{h} : x \\mapsto x + 5$ for $x \\in \\mathbb{R}, x > 0$\n$\\text{k} : x \\mapsto \\sqrt{x}$ for $x \\in \\mathbb{R}, x > 0$\nExpress each of the following in terms of $\\text{h}$ and/or $\\text{k}$.",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "$x \\mapsto \\sqrt{x} + 5$",
+     "answer": "$\\text{hk}$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "$x \\mapsto \\sqrt{x + 5}$",
+     "answer": "$\\text{kh}$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "$x \\mapsto x + 10$",
+     "answer": "$\\text{hh}$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "$\\text{f}(x) = ax + b$ for $x \\in \\mathbb{R}$\nGiven that $\\text{f}(5) = 3$ and $\\text{f}(3) = -3$:",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "find the value of $a$ and the value of $b$",
+     "answer": "$a = 3, b = -12$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "3"
+      },
+      "b": {
+       "value": "-12"
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "solve the equation $\\text{ff}(x) = 4$.",
+     "answer": "$5\\frac{7}{9}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "52/9"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "$\\text{f} : x \\mapsto 2x + 3$ for $x \\in \\mathbb{R}$\n$\\text{g} : x \\mapsto \\dfrac{12}{1 - x}$ for $x \\in \\mathbb{R}, x \\neq 1$",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "Find $\\text{gf}(x)$.",
+     "answer": "$-\\dfrac{6}{x + 1}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "gf(x) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-6/(x+1)"
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "Solve the equation $\\text{gf}(x) = 2$.",
+     "answer": "$-4$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "$\\text{g}(x) = x^2 - 2$ for $x \\in \\mathbb{R}$\n$\\text{h}(x) = 2x + 5$ for $x \\in \\mathbb{R}$",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "Find $\\text{gh}(x)$.",
+     "answer": "$(2x + 5)^2 - 2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "gh(x) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "(2x+5)^2-2"
+      }
+     }
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "Solve the equation $\\text{gh}(x) = 14$.",
+     "answer": "$-4\\frac{1}{2} \\text{ or } -\\frac{1}{2}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "values": [
+        "-9/2",
+        "-1/2"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "$\\text{f}(x) = x^2 + 1$ for $x \\in \\mathbb{R}$\n$\\text{g}(x) = \\dfrac{3}{x - 2}$ for $x \\in \\mathbb{R}, x \\neq 2$\nSolve the equation $\\text{fg}(x) = 5$.",
+   "parts": [
+    {
+     "id": "q6",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\frac{1}{2} \\text{ or } 3\\frac{1}{2}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "values": [
+        "1/2",
+        "7/2"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "$\\text{g}(x) = \\dfrac{2}{x + 1}$ for $x \\in \\mathbb{R}, x \\neq -1$\n$\\text{h}(x) = (x + 2)^2 - 5$ for $x \\in \\mathbb{R}$\nSolve the equation $\\text{hg}(x) = 11$.",
+   "parts": [
+    {
+     "id": "q7",
+     "label": "",
+     "prompt": "",
+     "answer": "$-\\frac{4}{3} \\text{ or } 0$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "values": [
+        "-4/3",
+        "0"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "$\\text{f} : x \\mapsto \\dfrac{x + 1}{2}$ for $x \\in \\mathbb{R}$\n$\\text{g} : x \\mapsto \\dfrac{2x + 3}{x - 1}$ for $x \\in \\mathbb{R}, x \\neq 1$\nSolve the equation $\\text{gf}(x) = 1$.",
+   "parts": [
+    {
+     "id": "q8",
+     "label": "",
+     "prompt": "",
+     "answer": "$-9$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-9"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "$\\text{f}(x) = \\dfrac{x + 1}{2x + 5}$ for $x \\in \\mathbb{R}, x > 0$\nFind an expression for $\\text{ff}(x)$, giving your answer as a single fraction in its simplest form.",
+   "parts": [
+    {
+     "id": "q9",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\dfrac{x + 2}{4x + 9}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "ff(x) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "(x+2)/(4x+9)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "$\\text{f} : x \\mapsto x^2$ for $x \\in \\mathbb{R}$\n$\\text{g} : x \\mapsto x + 1$ for $x \\in \\mathbb{R}$\nExpress each of the following as a composite function, using only $\\text{f}$ and/or $\\text{g}$.",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "$x \\mapsto (x + 1)^2$",
+     "answer": "$\\text{fg}$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "$x \\mapsto x^2 + 1$",
+     "answer": "$\\text{gf}$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q10c",
+     "label": "c",
+     "prompt": "$x \\mapsto x + 2$",
+     "answer": "$\\text{gg}$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q10d",
+     "label": "d",
+     "prompt": "$x \\mapsto x^4$",
+     "answer": "$\\text{ff}$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q10e",
+     "label": "e",
+     "prompt": "$x \\mapsto x^2 + 2x + 2$",
+     "answer": "$\\text{gfg}$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q10f",
+     "label": "f",
+     "prompt": "$x \\mapsto x^4 + 2x^2 + 1$",
+     "answer": "$\\text{fgf}$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "$\\text{f}(x) = x^2 - 3x$ for $x \\in \\mathbb{R}$\n$\\text{g}(x) = 2x + 5$ for $x \\in \\mathbb{R}$\nShow that the equation $\\text{gf}(x) = 0$ has no real solutions.",
+   "parts": [
+    {
+     "id": "q11",
+     "label": "",
+     "prompt": "",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": null,
+   "stem": "$\\text{f}(x) = k - 2x$ for $x \\in \\mathbb{R}$\n$\\text{g}(x) = \\dfrac{2}{x}$ for $x \\in \\mathbb{R}, x \\neq 0$\nFind the values of $k$ for which the equation $\\text{fg}(x) = x$ has two equal roots.",
+   "parts": [
+    {
+     "id": "q12",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\pm4$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "numbers",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "values": [
+        "4",
+        "-4"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": null,
+   "stem": "$\\text{f}(x) = x^2 - 3x$ for $x \\in \\mathbb{R}$\n$\\text{g}(x) = 2x - 5$ for $x \\in \\mathbb{R}$\nFind the values of $k$ for which the equation $\\text{gf}(x) = k$ has real solutions.",
+   "parts": [
+    {
+     "id": "q13",
+     "label": "",
+     "prompt": "",
+     "answer": "$k \\geqslant -\\dfrac{19}{2}$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "tag": null,
+   "stem": "$\\text{f}(x) = \\dfrac{x + 5}{2x - 1}$ for $x \\in \\mathbb{R}, x \\neq \\dfrac{1}{2}$\nShow that $\\text{ff}(x) = x$.",
+   "parts": [
+    {
+     "id": "q14",
+     "label": "",
+     "prompt": "",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "tag": null,
+   "stem": "$\\text{f}(x) = 2x^2 + 4x - 8$ for $x \\in \\mathbb{R}, x \\geqslant k$",
+   "parts": [
+    {
+     "id": "q15a",
+     "label": "a",
+     "prompt": "Express $2x^2 + 4x - 8$ in the form $a(x + b)^2 + c$.",
+     "answer": "$2(x + 1)^2 - 10$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2(x+1)^2-10"
+      }
+     }
+    },
+    {
+     "id": "q15b",
+     "label": "b",
+     "prompt": "Find the least value of $k$ for which the function is one-one.",
+     "answer": "$-1$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "tag": null,
+   "stem": "$\\text{f}(x) = x^2 - 2x + 4$ for $x \\in \\mathbb{R}$",
+   "parts": [
+    {
+     "id": "q16a",
+     "label": "a",
+     "prompt": "Find the set of values of $x$ for which $\\text{f}(x) \\geqslant 7$.",
+     "answer": "$x \\leqslant -1 \\text{ or } x \\geqslant 3$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q16b",
+     "label": "b",
+     "prompt": "Express $x^2 - 2x + 4$ in the form $(x - a)^2 + b$.",
+     "answer": "$(x - 1)^2 + 3$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "(x-1)^2+3"
+      }
+     }
+    },
+    {
+     "id": "q16c",
+     "label": "c",
+     "prompt": "Write down the range of $\\text{f}$.",
+     "answer": "$\\text{f}(x) \\geqslant 3$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "tag": null,
+   "stem": "$\\text{f}(x) = x^2 - 5x$ for $x \\in \\mathbb{R}$\n$\\text{g}(x) = 2x + 3$ for $x \\in \\mathbb{R}$",
+   "parts": [
+    {
+     "id": "q17a",
+     "label": "a",
+     "prompt": "Find $\\text{fg}(x)$.",
+     "answer": "$4x^2 + 2x - 6$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "fg(x) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "4x^2+2x-6"
+      }
+     }
+    },
+    {
+     "id": "q17b",
+     "label": "b",
+     "prompt": "Find the range of the function $\\text{fg}(x)$.",
+     "answer": "$\\text{fg}(x) \\geqslant -6\\frac{1}{4}$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q18",
+   "number": 18,
+   "tag": null,
+   "stem": "$\\text{f}(x) = \\dfrac{2}{x + 1}$ for $x \\in \\mathbb{R}, x \\neq -1$",
+   "parts": [
+    {
+     "id": "q18a",
+     "label": "a",
+     "prompt": "Find $\\text{ff}(x)$ and state the domain of this function.",
+     "answer": "$\\text{ff}(x) = \\dfrac{2(x + 1)}{x + 3}$ for $x \\in \\mathbb{R}, x \\neq -3$",
+     "inputs": [
+      {
+       "id": "ff",
+       "kind": "expression",
+       "label": "ff(x) ="
+      }
+     ],
+     "key": {
+      "ff": {
+       "value": "2(x+1)/(x+3)"
+      }
+     }
+    },
+    {
+     "id": "q18b",
+     "label": "b",
+     "prompt": "Show that if $\\text{f}(x) = \\text{ff}(x)$ then $x^2 + x - 2 = 0$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q18c",
+     "label": "c",
+     "prompt": "Find the values of $x$ for which $\\text{f}(x) = \\text{ff}(x)$.",
+     "answer": "$-2 \\text{ or } 1$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "values": [
+        "-2",
+        "1"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q19",
+   "number": 19,
+   "tag": "PS",
+   "stem": "Functions $\\text{P}, \\text{Q}, \\text{R}$ and $\\text{S}$ are composed in some way to make a new function, $\\text{f}(x)$.\nFor each of the following, write $\\text{f}(x)$ in terms of the functions $\\text{P}, \\text{Q}, \\text{R}$ and/or $\\text{S}$, and state the domain and range for each composite function.\n\n$\\text{P}(x) = x^2 - 1$ for $x \\in \\mathbb{R}$\n$\\text{Q}(x) = x + 2$ for $x \\in \\mathbb{R}$\n$\\text{R}(x) = \\dfrac{1}{x}$ for $x \\in \\mathbb{R}, x \\neq 0$\n$\\text{S}(x) = \\sqrt{x + 1} - 1$ for $x \\in \\mathbb{R}, x \\geqslant -1$",
+   "parts": [
+    {
+     "id": "q19a",
+     "label": "a",
+     "prompt": "$\\text{f}(x) = x^2 + 4x + 3$",
+     "answer": "$\\text{PQ}(x)$, domain is $x \\in \\mathbb{R}$, range is $\\text{f}(x) \\in \\mathbb{R}, \\text{f}(x) \\geqslant -1$",
+     "inputs": [
+      {
+       "id": "f",
+       "kind": "expression",
+       "label": "f(x) ="
+      }
+     ],
+     "key": {
+      "f": {
+       "value": "PQ(x)"
+      }
+     }
+    },
+    {
+     "id": "q19b",
+     "label": "b",
+     "prompt": "$\\text{f}(x) = x^2 + 1$",
+     "answer": "$\\text{QP}(x)$, domain is $x \\in \\mathbb{R}$, range is $\\text{f}(x) \\in \\mathbb{R}, \\text{f}(x) \\geqslant 1$",
+     "inputs": [
+      {
+       "id": "f",
+       "kind": "expression",
+       "label": "f(x) ="
+      }
+     ],
+     "key": {
+      "f": {
+       "value": "QP(x)"
+      }
+     }
+    },
+    {
+     "id": "q19c",
+     "label": "c",
+     "prompt": "$\\text{f}(x) = x$",
+     "answer": "$\\text{RR}(x)$, domain is $x \\in \\mathbb{R}, x \\neq 0$, range is $\\text{f}(x) \\in \\mathbb{R}, \\text{f}(x) \\neq 0$",
+     "inputs": [
+      {
+       "id": "f",
+       "kind": "expression",
+       "label": "f(x) ="
+      }
+     ],
+     "key": {
+      "f": {
+       "value": "RR(x)"
+      }
+     }
+    },
+    {
+     "id": "q19d",
+     "label": "d",
+     "prompt": "$\\text{f}(x) = \\dfrac{1}{x^2} + 1$",
+     "answer": "$\\text{QPR}(x)$, domain is $x \\in \\mathbb{R}, x \\neq 0$, range is $\\text{f}(x) \\in \\mathbb{R}, \\text{f}(x) > 1$",
+     "inputs": [
+      {
+       "id": "f",
+       "kind": "expression",
+       "label": "f(x) ="
+      }
+     ],
+     "key": {
+      "f": {
+       "value": "QPR(x)"
+      }
+     }
+    },
+    {
+     "id": "q19e",
+     "label": "e",
+     "prompt": "$\\text{f}(x) = \\dfrac{1}{x + 4}$",
+     "answer": "$\\text{RQQ}(x)$, domain is $x \\in \\mathbb{R}, x \\neq -4$, range is $\\text{f}(x) \\in \\mathbb{R}, \\text{f}(x) \\neq 0$",
+     "inputs": [
+      {
+       "id": "f",
+       "kind": "expression",
+       "label": "f(x) ="
+      }
+     ],
+     "key": {
+      "f": {
+       "value": "RQQ(x)"
+      }
+     }
+    },
+    {
+     "id": "q19f",
+     "label": "f",
+     "prompt": "$\\text{f}(x) = x - 2\\sqrt{x + 1} + 1$",
+     "answer": "$\\text{PS}(x)$, domain is $x \\in \\mathbb{R}, x \\geqslant -1$, range is $\\text{f}(x) \\in \\mathbb{R}, \\text{f}(x) \\geqslant -1$",
+     "inputs": [
+      {
+       "id": "f",
+       "kind": "expression",
+       "label": "f(x) ="
+      }
+     ],
+     "key": {
+      "f": {
+       "value": "PS(x)"
+      }
+     }
+    },
+    {
+     "id": "q19g",
+     "label": "g",
+     "prompt": "$\\text{f}(x) = x - 1$",
+     "answer": "$\\text{SP}(x)$, domain is $x \\in \\mathbb{R}, x \\geqslant -1$, range is $\\text{f}(x) \\in \\mathbb{R}, \\text{f}(x) \\geqslant -1$",
+     "inputs": [
+      {
+       "id": "f",
+       "kind": "expression",
+       "label": "f(x) ="
+      }
+     ],
+     "key": {
+      "f": {
+       "value": "SP(x)"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

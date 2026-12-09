@@ -1,0 +1,617 @@
+{
+ "chapter": "ps1-central-tendency",
+ "exercise": "2E",
+ "section": "2.3",
+ "version": 1,
+ "title": "Exercise 2E",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 2,
+  "exercise": "Exercise 2E",
+  "printed": [
+   46,
+   49
+  ],
+  "pdf": [
+   58,
+   61
+  ],
+  "answers": {
+   "printed": [
+    227,
+    228
+   ],
+   "pdf": [
+    239,
+    240
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "The number of patients treated each day by a dentist during a 20-day period is shown in the following stem-and-leaf diagram.\n$\\begin{array}{l|lllllllll}\n0 & 4 & 4 & 4 & 5 & 6 & 6 & 6 & 7 & & \\text{Key: } 1 \\mid 5 \\\\\n1 & 4 & 5 & 5 & 6 & 6 & 7 & 7 & 8 & 8 & 9 & \\text{represents} \\\\\n2 & 0 & 1 & & & & & & & & \\text{15 patients}\n\\end{array}$",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "Find the median number of patients.",
+     "answer": "$15$",
+     "inputs": [
+      {
+       "id": "median",
+       "kind": "number",
+       "label": "Median ="
+      }
+     ],
+     "key": {
+      "median": {
+       "value": "15"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "On eight of these 20 days, the dentist arrived late to collect their son from school. If they decide to use their average number of patients as a reason for arriving late, would they use the median or the mean? Explain your answer.",
+     "answer": "Median; it is greater than the mean ($12.4$).",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "Describe a situation in which it would be to the dentist's advantage to use a mode as the average.",
+     "answer": "For example, being unable to pay a bill because of low earnings.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Find the median for the values of $t$ given in the following table.\n$\\begin{array}{|l|c|c|c|c|c|c|}\n\\hline\nt & 7 & 8 & 9 & 10 & 11 & 12 & 13 \\\\\n\\hline\nf & 4 & 7 & 9 & 14 & 16 & 41 & 9 \\\\\n\\hline\n\\end{array}$",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "Find the median for the values of $t$ given in the following table.",
+     "answer": "$11.5$",
+     "inputs": [
+      {
+       "id": "median",
+       "kind": "number",
+       "label": "Median ="
+      }
+     ],
+     "key": {
+      "median": {
+       "value": "11.5",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "What feature of the data suggests that $\\bar{t}$ is less than the median? Confirm whether or not this is the case.",
+     "answer": "Negatively skewed; $\\bar{t} = 10.9 <$ median.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Find the median and the mode for the values of $x$ given in the following table.\n$\\begin{array}{|l|c|c|c|c|c|}\n\\hline\nx & 4 & 5 & 6 & 7 & 8 \\\\\n\\hline\nf & 14 & 13 & 4 & 12 & 15 \\\\\n\\hline\n\\end{array}$",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "Find the median and the mode for the values of $x$ given in the following table.",
+     "answer": "Median $= 6$; mode $= 8$",
+     "inputs": [
+      {
+       "id": "median",
+       "kind": "number",
+       "label": "Median ="
+      },
+      {
+       "id": "mode",
+       "kind": "number",
+       "label": "Mode ="
+      }
+     ],
+     "key": {
+      "median": {
+       "value": "6"
+      },
+      "mode": {
+       "value": "8"
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "Give one positive and one negative aspect of using each of the median and the mode as the average value for $x$.",
+     "answer": "Median is central to the values but occurs less frequently than all others.\nMode is the most frequently occurring value but is also the highest value.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3c",
+     "label": "c",
+     "prompt": "Some values in the table have been incorrectly recorded as 8 instead of 4. Find the number of incorrectly recorded values, given that the true median of $x$ is 5.5.",
+     "answer": "Two incorrect",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "Number of incorrectly recorded values ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "The following graph illustrates the times taken by 112 people to complete a puzzle.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/2E-q4.png",
+     "alt": "A cumulative frequency curve showing Time (min) on the x-axis and Cumulative frequency (No. people) on the y-axis."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "Estimate the median time taken.",
+     "answer": "$\\approx 4.4$ min",
+     "inputs": [
+      {
+       "id": "median",
+       "kind": "number",
+       "label": "Median time taken ≈"
+      }
+     ],
+     "key": {
+      "median": {
+       "value": "4.4"
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "The median is used to divide these people into two groups. Find the median time taken by each of the groups.",
+     "answer": "$2.8$ and $6.4$ min",
+     "inputs": [
+      {
+       "id": "m1",
+       "kind": "number",
+       "label": "Median of first group ="
+      },
+      {
+       "id": "m2",
+       "kind": "number",
+       "label": "Median of second group ="
+      }
+     ],
+     "key": {
+      "m1": {
+       "value": "2.8"
+      },
+      "m2": {
+       "value": "6.4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "The masses, $m$ kilograms, of 148 objects are summarised in the following table.\n$\\begin{array}{|l|c|c|c|c|c|c|}\n\\hline\n\\text{Mass } (m \\text{ kg}) & m < 0 & m < 0.2 & m < 0.3 & m < 0.5 & m < 0.7 & m < 0.8 \\\\\n\\hline\ncf & 0 & 16 & 28 & 120 & 144 & 148 \\\\\n\\hline\n\\end{array}$\nConstruct a cumulative frequency polygon on graph paper, and use it to estimate the number of objects with masses that are:",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "within $0.1\\text{ kg}$ of the median",
+     "answer": "$92$",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "Number of objects ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "92"
+      }
+     }
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "more than $200\\text{ g}$ from the median.",
+     "answer": "$32$",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "Number of objects ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "32"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "A teacher recorded the quiz marks of eight students as 11, 13, 15, 15, 17, 18, 19 and 20.\nThey later realised that there was a typing error, so they changed the mark of 11 to 1.\nInvestigate what effect this change has on the mode, mean and median of the students' marks.",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "",
+     "prompt": "",
+     "answer": "Mode (15) and median (16) unaffected; mean decreases from 16 to 14.75.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "The following table shows the lifetimes, to the nearest 10 days, of a certain brand of light bulb.\n$\\begin{array}{|l|c|c|c|c|c|c|c|}\n\\hline\n\\text{Lifetime (days)} & 90-100 & 110-120 & 130-140 & 150-160 & 170-190 & 200-220 & 230-260 \\\\\n\\hline\n\\text{No. light bulbs } (f) & 12 & 28 & 54 & 63 & 41 & 16 & 6 \\\\\n\\hline\n\\end{array}$",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "Use upper class boundaries to represent the data in a cumulative frequency graph and estimate the median lifetime of the light bulbs.",
+     "answer": "Polygon and curve give median $\\approx 150$ days.",
+     "inputs": [
+      {
+       "id": "median",
+       "kind": "number",
+       "label": "Median lifetime ≈"
+      }
+     ],
+     "key": {
+      "median": {
+       "value": "150"
+      }
+     }
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "How might the manufacturer choose a value to use as the average lifetime of the light bulbs in a publicity campaign? Based on the figures in the table, investigate whether it would be to the manufacturer's advantage to use the median or the mean.",
+     "answer": "Likely to use whichever is the greatest.\nEstimate of mean ($152.84$) appears advantageous. (They could consider using the greatest possible mean, $164.41$.)",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "It is claimed on the packaging of a brand of battery that they can run a standard kitchen clock continuously for 'at least 150 days on average'. Tests are carried out to find the length of time, $t$ hours, that a standard kitchen clock runs using one of these batteries. The results are shown in the following table.\n$\\begin{array}{|l|c|c|c|c|}\n\\hline\n\\text{Time } (t \\text{ hours}) & 3000 \\leqslant t < 3096 & 3096 \\leqslant t < 3576 & 3576 \\leqslant t < 3768 & 3768 \\leqslant t < 3840 \\\\\n\\hline\n\\text{No. batteries } (f) & 34 & 66 & 117 & 33 \\\\\n\\hline\n\\end{array}$\nWhat could the words on the packaging mean? Test the claim by finding the mean, the median and the modal class. What conclusions, if any, can you make about the claim?",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "",
+     "prompt": "",
+     "answer": "'Average' could refer to the mean, the median or the mode.\nMedian $> 150$; Mean $< 150$.\n$150$ is close to lower boundary of modal class.\nClaim can be neither supported nor refuted.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "Homes in a certain neighbourhood have recently sold for $\\$220\\,000, \\$242\\,000, \\$236\\,000$ and $\\$3\\,500\\,000$.\nA potential buyer wants to know the average selling price in the neighbourhood. Which of the mean, median or mode would be more helpful? Explain your answer.",
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "",
+     "prompt": "",
+     "answer": "There is no mode.\nMean ($\\$1\\,000\\,000$) is distorted by the expensive home.\nMedian ($\\$239\\,000$) is the most useful.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "A study was carried out on 60 electronic items to find the currents, $x$ amperes, that could be safely passed through them at a fixed voltage before they overheat. The results are given in the two tables below.\n$\\begin{array}{|l|c|c|c|c|c|}\n\\hline\n\\text{Current } (x \\text{ amperes}) & 0.5 & 1.5 & 2.0 & 3.5 & 5.0 \\\\\n\\hline\n\\text{No. items that do not overheat} & 60 & 48 & 20 & 6 & 0 \\\\\n\\hline\n\\end{array}$\n$\\begin{array}{|l|c|c|c|c|c|}\n\\hline\n\\text{Current } (x \\text{ amperes}) & 0.5 & 1.5 & 2.0 & 3.5 & 5.0 \\\\\n\\hline\n\\text{No. items that overheat} & 0 & p & q & r & 60 \\\\\n\\hline\n\\end{array}$",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "Find the value of $p$, of $q$ and of $r$.",
+     "answer": "$p = 12, q = 40, r = 54$",
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "p ="
+      },
+      {
+       "id": "q",
+       "kind": "number",
+       "label": "q ="
+      },
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "r ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "12"
+      },
+      "q": {
+       "value": "40"
+      },
+      "r": {
+       "value": "54"
+      }
+     }
+    },
+    {
+     "id": "q10b_i",
+     "label": "b i",
+     "prompt": "Describe the transformation that maps one graph onto the other.",
+     "answer": "Reflection in a horizontal line through $cf$ value of $30$.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q10b_ii",
+     "label": "b ii",
+     "prompt": "Explain the significance of the point where the two graphs intersect.",
+     "answer": "Median safe current $=$ median unsafe current",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": "PS",
+   "stem": "The lengths of extra-time, $t$ minutes, played in the first and second halves of 100 football matches are summarised in the following table.\n$\\begin{array}{|l|c|c|c|c|c|c|}\n\\hline\n\\text{Extra-time } (t \\text{ min}) & t \\leqslant 1 & t \\leqslant 2 & t \\leqslant 4 & t \\leqslant 5 & t \\leqslant 7 & t \\leqslant 9 \\\\\n\\hline\n\\text{First halves } (cf) & 24 & 62 & 80 & 92 & 97 & 100 \\\\\n\\hline\n\\text{Second halves } (cf) & 6 & 17 & 35 & 82 & 93 & 100 \\\\\n\\hline\n\\end{array}$",
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "Explain how you know that the median extra-time played in the second halves is greater than in the first halves.",
+     "answer": "First-half median is in $1-2$; second-half median is in $4-5$.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q11b_i",
+     "label": "b i",
+     "prompt": "The first-half median is exactly 100 seconds.\nFind the upper boundary value of $k$, given that the second-half median is $k$ times longer than the first-half median.",
+     "answer": "$3$",
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "Upper boundary value of k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "3"
+      }
+     }
+    },
+    {
+     "id": "q11b_ii",
+     "label": "b ii",
+     "prompt": "Explain why the mean must be greater than the median for the extra-time played in the first halves.",
+     "answer": "First half data are positively skewed (least possible mean is $100.8$ s).",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": "PS",
+   "stem": "Eighty candidates took an examination in Astronomy, for which no candidate scored more than 80%. The examiners suggest that five grades, A, B, C, D and E, should be awarded to these candidates, using upper grade boundaries 64, 50, 36 and 26 for grades B, C, D and E, respectively. In this case, grades A, B, C, D and E, will be awarded in the ratio $1:3:5:4:3$.",
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "a",
+     "prompt": "Using the examiners' suggestion, represent the scores in a cumulative frequency polygon and use it to estimate the median score.",
+     "answer": "Points plotted at $(0, 0), (26, 15), (36, 35), (50, 60), (64, 75), (80, 80)$.\nMedian $= 39\\%$",
+     "inputs": [
+      {
+       "id": "median",
+       "kind": "number",
+       "label": "Median score ="
+      }
+     ],
+     "key": {
+      "median": {
+       "value": "39",
+       "tol": 1
+      }
+     }
+    },
+    {
+     "id": "q12b",
+     "label": "b",
+     "prompt": "All of the grade boundaries are later reduced by 10%. Estimate how many candidates will be awarded a higher grade because of this.",
+     "answer": "$20$",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "Number of candidates ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "20"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": null,
+   "stem": "The values of $x$ shown in the following table are to be represented in a bar chart.\n$\\begin{array}{|l|c|c|c|c|c|c|c|}\n\\hline\nx & 5 & 6 & 7 & 8 & 9 & 10 & 11 \\\\\n\\hline\n\\text{Frequency} & 2 & 5 & 9 & 10 & 9 & 5 & 2 \\\\\n\\hline\n\\end{array}$",
+   "parts": [
+    {
+     "id": "q13a_i",
+     "label": "a i",
+     "prompt": "Sketch a curve that shows the shape of the data.",
+     "answer": "A symmetrical bell-shaped curve showing the distribution.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q13a_ii",
+     "label": "a ii",
+     "prompt": "Find the mode, mean and the median of $x$.",
+     "answer": "Mode $=$ mean $=$ median $= 8$.",
+     "inputs": [
+      {
+       "id": "mode",
+       "kind": "number",
+       "label": "Mode ="
+      },
+      {
+       "id": "mean",
+       "kind": "number",
+       "label": "Mean ="
+      },
+      {
+       "id": "median",
+       "kind": "number",
+       "label": "Median ="
+      }
+     ],
+     "key": {
+      "mode": {
+       "value": "8"
+      },
+      "mean": {
+       "value": "8"
+      },
+      "median": {
+       "value": "8"
+      }
+     }
+    },
+    {
+     "id": "q13b",
+     "label": "b",
+     "prompt": "The two smallest values of $x$ (i.e. 5 and 5) are changed to 21 and 31. Investigate the effect that this has on the mode, the mean, the median and on the shape of the curve.",
+     "answer": "No effect on mode or median. Mean increases to $9$. Curve positively skewed.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q13c",
+     "label": "c",
+     "prompt": "If, instead, the two largest values of $x$ (i.e. 11 and 11) are changed to $-9$ and $b$, so that the mean of $x$ decreases by 1, find the value of $b$ and investigate the effect that this has on the mode, the median and the shape of the curve.",
+     "answer": "$b = -11$; No effect on mode or median. Curve negatively skewed.",
+     "inputs": [
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "b": {
+       "value": "-11"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "tag": null,
+   "stem": "A histogram is drawn to illustrate a set of continuous data whose mean and median are equal. Make sketches of the different types of curve that could be drawn to represent the shape of the histogram.",
+   "parts": [
+    {
+     "id": "q14a",
+     "label": "",
+     "prompt": "",
+     "answer": "Any symmetrical curve with any number of modes (or uniform).",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "tag": null,
+   "stem": "Students' marks in a Biology examination are shown by percentage in the following table.\n$\\begin{array}{|l|c|c|c|c|c|c|c|}\n\\hline\n\\text{Marks (\\%)} & 20- & 30- & 40- & 50- & 60- & 70- & 80-90 \\\\\n\\hline\n\\text{Frequency (\\%)} & 5 & 10 & 20 & 30 & 20 & 10 & 5 \\\\\n\\hline\n\\end{array}$",
+   "parts": [
+    {
+     "id": "q15a",
+     "label": "a",
+     "prompt": "Without drawing an accurate histogram, describe the shape of the set of marks. What does the shape suggest about the values of the mean, the median and the mode?",
+     "answer": "Symmetrical; mean $=$ median $=$ mode",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q15b",
+     "label": "b",
+     "prompt": "Information is provided about the marks in examinations in two other subjects:\nChemistry: $\\text{mode} > \\text{median} > \\text{mean}$\nPhysics: $\\text{mean} > \\text{median} > \\text{mode}$\nSketch a curve to show the shape of the distribution of marks in each of these exams.",
+     "answer": "Chemistry: negatively skewed; Physics: positively skewed.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,231 @@
+{
+ "chapter": "ps1-central-tendency",
+ "exercise": "2A",
+ "section": "2.1",
+ "version": 1,
+ "title": "Exercise 2A",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 2,
+  "exercise": "Exercise 2A",
+  "printed": [
+   29,
+   32
+  ],
+  "pdf": [
+   41,
+   44
+  ],
+  "answers": {
+   "printed": [
+    226
+   ],
+   "pdf": [
+    238
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Find the mode(s) of the following sets of numbers.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$12, 15, 11, 7, 4, 10, 32, 14, 6, 13, 19, 3$",
+     "answer": "No mode",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$19, 21, 23, 16, 35, 8, 21, 16, 13, 17, 12, 19, 14, 9$",
+     "answer": "$16, 19$ and $21$",
+     "inputs": [
+      {
+       "id": "modes",
+       "kind": "numbers",
+       "label": "modes ="
+      }
+     ],
+     "key": {
+      "modes": {
+       "values": [
+        "16",
+        "19",
+        "21"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Which of the eleven words in this sentence is the mode?",
+   "parts": [
+    {
+     "id": "q2",
+     "label": "",
+     "prompt": "",
+     "answer": "‘The’ is the mode.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Identify the mode of $x$ and of $y$ in the following tables.\n\n$$\\begin{array}{|l|c|c|c|c|c|}\\hline x & \\text{4} & \\text{5} & \\text{6} & \\text{7} & \\text{8} \\\\ \\hline f & \\text{1} & \\text{5} & \\text{5} & \\text{6} & \\text{4} \\\\ \\hline\\end{array}$$\n\n$$\\begin{array}{|l|c|c|c|c|c|}\\hline y & -4 & -3 & -2 & -1 & \\text{0} \\\\ \\hline f & \\text{27} & \\text{28} & \\text{29} & \\text{27} & \\text{25} \\\\ \\hline\\end{array}$$",
+   "parts": [
+    {
+     "id": "q3",
+     "label": "",
+     "prompt": "",
+     "answer": "$7$ for $x$; $-2$ for $y$.",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "mode of x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "mode of y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "7"
+      },
+      "y": {
+       "value": "-2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "Find the modal class for $x$ and for $y$ in the following tables.\n\n$$\\begin{array}{|l|c|c|c|}\\hline x & 0- & 4- & 14-20 \\\\ \\hline f & \\text{5} & \\text{9} & \\text{8} \\\\ \\hline\\end{array}$$\n\n$$\\begin{array}{|l|c|c|c|}\\hline y & 3-6 & 7-11 & 12-20 \\\\ \\hline f & \\text{66} & \\text{80} & \\text{134} \\\\ \\hline\\end{array}$$",
+   "parts": [
+    {
+     "id": "q4",
+     "label": "",
+     "prompt": "",
+     "answer": "$14-20$ for $x$; $3-6$ for $y$.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "A small company sells glass, which it cuts to size to fit into window frames. How could the company benefit from knowing the modal size of glass its customers purchase?",
+   "parts": [
+    {
+     "id": "q5",
+     "label": "",
+     "prompt": "",
+     "answer": "Most popular size(s) can be pre-cut to serve customers quickly, which may result in less wastage of materials.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "Four classes of continuous data are recorded as $1-7, 8-16, 17-20$ and $21-25$. The class $1-7$ has a frequency of 84 and there is no modal class. Find the total frequency of the other three classes.",
+   "parts": [
+    {
+     "id": "q6",
+     "label": "",
+     "prompt": "",
+     "answer": "$216$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Total frequency ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "216"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": "PS",
+   "stem": "Data about the times, in seconds, taken to run 100 metres by $n$ adults are given in the following table.\n\n$$\\begin{array}{|l|c|c|c|}\\hline \\text{Time (}x\\,\\text{s}\\text{)} & 13.6 \\leqslant x < 15.4 & 15.4 \\leqslant x < 17.4 & 17.4 \\leqslant x < 19.8 \\\\ \\hline \\text{No. adults (}f\\text{)} & a & b & \\text{27} \\\\ \\hline\\end{array}$$\n\nBy first investigating the possible values of $a$ and of $b$, find the largest possible value of $n$, given that the modal class contains the slowest runners.",
+   "parts": [
+    {
+     "id": "q7",
+     "label": "",
+     "prompt": "",
+     "answer": "$69$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "largest possible value of n ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "69"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": "PS",
+   "stem": "Three classes of continuous data are given as $0-4, 4-10$ and $10-18$. The frequency densities of the classes $0-4$ and $10-18$ are in the ratio $4:3$ and the total frequency of these two classes is 120. Find the least possible frequency of the modal class, given that the modal class is $4-10$.",
+   "parts": [
+    {
+     "id": "q8",
+     "label": "",
+     "prompt": "",
+     "answer": "$73$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "least possible frequency ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "73"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

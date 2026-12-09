@@ -1,0 +1,403 @@
+{
+ "chapter": "ps1-binomial-geometric",
+ "exercise": "7D",
+ "section": "7.2",
+ "version": 1,
+ "title": "Exercise 7D",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 7,
+  "exercise": "Exercise 7D",
+  "printed": [
+   182,
+   185
+  ],
+  "pdf": [
+   194,
+   197
+  ],
+  "answers": {
+   "printed": [
+    240,
+    241
+   ],
+   "pdf": [
+    252,
+    253
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Given that $X \\sim \\text{Geo}(0.36)$, find the exact value of $\\text{E}(X)$.",
+   "parts": [
+    {
+     "id": "q1",
+     "label": "",
+     "prompt": "",
+     "answer": "$2\\frac{7}{9}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "E(X) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "25/9"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "The random variable $Y$ follows a geometric distribution. Given that $\\text{P}(Y=1)=0.2$, find $\\text{E}(Y)$.",
+   "parts": [
+    {
+     "id": "q2",
+     "label": "",
+     "prompt": "",
+     "answer": "$5$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "E(Y) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Given that $S \\sim \\text{Geo}(p)$ and that $\\text{E}(S)=4\\frac{1}{2}$, find $\\text{P}(S=2)$.",
+   "parts": [
+    {
+     "id": "q3",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\frac{14}{81}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(S=2) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "14/81"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "Let $T$ be the number of times that a fair coin is tossed, up to and including the toss on which the first tail is obtained. Find the mode and the mean of $T$.",
+   "parts": [
+    {
+     "id": "q4",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\text{Mode} = 1, \\text{mean} = 2$",
+     "inputs": [
+      {
+       "id": "mode",
+       "kind": "number",
+       "label": "Mode ="
+      },
+      {
+       "id": "mean",
+       "kind": "number",
+       "label": "Mean ="
+      }
+     ],
+     "key": {
+      "mode": {
+       "value": "1"
+      },
+      "mean": {
+       "value": "2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "Let $X$ be the number of times an ordinary fair die is rolled, up to and including the roll on which the first 6 is obtained. Find $\\text{E}(X)$ and evaluate $\\text{P}[X > \\text{E}(X)]$.",
+   "parts": [
+    {
+     "id": "q5",
+     "label": "",
+     "prompt": "",
+     "answer": "$6$ and $0.335$",
+     "inputs": [
+      {
+       "id": "ex",
+       "kind": "number",
+       "label": "E(X) ="
+      },
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P[X > E(X)] ="
+      }
+     ],
+     "key": {
+      "ex": {
+       "value": "6"
+      },
+      "p": {
+       "value": "0.335",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "A biased 4-sided die is numbered 1, 3, 5 and 7. The probability of obtaining each score is proportional to that score.",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "Find the expected number of times that the die will be rolled, up to and including the roll on which the first non-prime number is obtained.",
+     "answer": "$16$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "16"
+      }
+     }
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "Find the probability that the first prime number is obtained on the third roll of the die.",
+     "answer": "$0.00366$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.00366",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "Sylvie and Thierry are members of a choir. The probabilities that they can sing a perfect high C note on each attempt are $\\frac{4}{7}$ and $\\frac{5}{8}$, respectively.",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "Who is expected to fail fewer times before singing a high C note for the first time?",
+     "answer": "Thierry",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "choice",
+       "label": "",
+       "options": [
+        "Sylvie",
+        "Thierry"
+       ]
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": 1
+      }
+     }
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "Find the probability that both Sylvie and Thierry succeed in singing a high C note on their second attempts.",
+     "answer": "$\\frac{45}{784}$ or $0.0574$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "45/784"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": "PS",
+   "stem": "A standard deck of 52 playing cards has an equal number of hearts, spades, clubs and diamonds. A deck is shuffled and a card is randomly selected. Let $X$ be the number of cards selected, up to and including the first diamond.",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "Given that $X$ follows a geometric distribution, describe the way in which the cards are selected, and give the reason for your answer.",
+     "answer": "With replacement, so that selections are independent.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q8b_i",
+     "label": "b i",
+     "prompt": "Find the probability that $X$ is equal to $\\text{E}(X)$",
+     "answer": "$\\frac{27}{256}$ or $0.105$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "27/256"
+      }
+     }
+    },
+    {
+     "id": "q8b_ii",
+     "label": "b ii",
+     "prompt": "Find the probability that neither of the first two cards selected is a heart and the first diamond is the third card selected.",
+     "answer": "$\\frac{1}{16}$ or $0.0625$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/16"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": "PS",
+   "stem": "A study reports that a particular gene in $0.2\\%$ of all people is defective. $X$ is the number of randomly selected people, up to and including the first person that has this defective gene. Given that $\\text{P}(X \\leqslant b) > 0.865$, find $\\text{E}(X)$ and find the smallest possible value of $b$.",
+   "parts": [
+    {
+     "id": "q9",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\text{E}(X) = 500; b = 1001$",
+     "inputs": [
+      {
+       "id": "ex",
+       "kind": "number",
+       "label": "E(X) ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "ex": {
+       "value": "500"
+      },
+      "b": {
+       "value": "1001"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": "PS",
+   "stem": "Anouar and Zane play a game in which they take turns at tossing a fair coin. The first person to toss heads is the winner. Anouar tosses the coin first, and the probability that he wins the game is $0.5^1 + 0.5^3 + 0.5^5 + 0.5^7 + \\dots$",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "Describe the sequence of results represented by the value $0.5^5$ in this series.",
+     "answer": "Any representation of the following sequence. 1st toss: Anouar T, Zane T. 2nd toss: Anouar T, Zane T. 3rd toss: Anouar H.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "Find, in a similar form, the probability that Zane wins the game.",
+     "answer": "$0.5^2 + 0.5^4 + 0.5^6 + 0.5^8 + \\dots$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q10c",
+     "label": "c",
+     "prompt": "Find the probability that Anouar wins the game.",
+     "answer": "$\\frac{2}{3}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2/3"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,237 @@
+{
+ "chapter": "pm1-functions",
+ "exercise": "2D",
+ "section": "2.4",
+ "version": 1,
+ "title": "Exercise 2D",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 2,
+  "exercise": "Exercise 2D",
+  "printed": [
+   50,
+   53
+  ],
+  "pdf": [
+   62,
+   65
+  ],
+  "answers": {
+   "printed": [
+    291,
+    292
+   ],
+   "pdf": [
+    303,
+    304
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "On a copy of each grid, draw the graph of $\\text{f}^{-1}(x)$ if it exists.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "",
+     "answer": "$\\text{f}^{-1}$ does not exist since $\\text{f}$ is not one-one",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "$\\text{f} : x \\mapsto 2x - 1$ for $x \\in \\mathbb{R}, -1 \\leqslant x \\leqslant 3$",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "Find an expression for $\\text{f}^{-1}(x)$.",
+     "answer": "$\\text{f}^{-1}(x) = \\dfrac{x + 1}{2}$",
+     "inputs": [
+      {
+       "id": "expr",
+       "kind": "expression",
+       "label": "f^-1(x) ="
+      }
+     ],
+     "key": {
+      "expr": {
+       "value": "(x+1)/2"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "State the domain and range of $\\text{f}^{-1}$.",
+     "answer": "Domain is $-3 \\leqslant x \\leqslant 5$, range is $-1 \\leqslant x \\leqslant 3$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "Sketch, on the same diagram, the graphs of $y = \\text{f}(x)$ and $y = \\text{f}^{-1}(x)$, making clear the relationship between the graphs.",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "The diagram shows the graph of $y = \\text{f}(x)$, where $\\text{f}(x) = \\dfrac{4}{x + 2}$ for $x \\in \\mathbb{R}, x \\geqslant 0$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/2D-q3.png",
+     "alt": "Graph of y = f(x)"
+    }
+   ],
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "State the range of $\\text{f}$.",
+     "answer": "$0 < \\text{f}(x) \\leqslant 2$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "Find an expression for $\\text{f}^{-1}(x)$.",
+     "answer": "$\\text{f}^{-1}(x) = \\dfrac{4 - 2x}{x}$",
+     "inputs": [
+      {
+       "id": "expr",
+       "kind": "expression",
+       "label": "f^-1(x) ="
+      }
+     ],
+     "key": {
+      "expr": {
+       "value": "(4-2x)/x"
+      }
+     }
+    },
+    {
+     "id": "q3c",
+     "label": "c",
+     "prompt": "State the domain and range of $\\text{f}^{-1}$.",
+     "answer": "Domain is $0 < x \\leqslant 2$, range is $\\text{f}^{-1}(x) \\geqslant 0$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3d",
+     "label": "d",
+     "prompt": "On a copy of the diagram, sketch the graph of $y = \\text{f}^{-1}(x)$, making clear the relationship between the graphs.",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "For each of the following functions, find an expression for $\\text{f}^{-1}(x)$ and, hence, decide if the graph of $y = \\text{f}(x)$ is symmetrical about the line $y = x$.",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "$\\text{f}(x) = \\dfrac{x + 5}{2x - 1}$ for $x \\in \\mathbb{R}, x \\neq \\dfrac{1}{2}$",
+     "answer": "Symmetrical about $y = x$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "$\\text{f}(x) = \\dfrac{2x - 3}{x - 5}$ for $x \\in \\mathbb{R}, x \\neq 5$",
+     "answer": "Not symmetrical about $y = x$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q4c",
+     "label": "c",
+     "prompt": "$\\text{f}(x) = \\dfrac{3x - 1}{2x - 3}$ for $x \\in \\mathbb{R}, x \\neq \\dfrac{3}{2}$",
+     "answer": "Symmetrical about $y = x$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q4d",
+     "label": "d",
+     "prompt": "$\\text{f}(x) = \\dfrac{4x + 5}{3x - 4}$ for $x \\in \\mathbb{R}, x \\neq \\dfrac{4}{3}$",
+     "answer": "Symmetrical about $y = x$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": "P",
+   "stem": "",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "$\\text{f}(x) = \\dfrac{x + a}{bx - 1}$ for $x \\in \\mathbb{R}, x \\neq \\dfrac{1}{b}$, where $a$ and $b$ are constants.\nProve that this function is self-inverse.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "$\\text{g}(x) = \\dfrac{ax + b}{cx + d}$ for $x \\in \\mathbb{R}, x \\neq -\\dfrac{d}{c}$, where $a, b, c$ and $d$ are constants.\nFind the condition for this function to be self-inverse.",
+     "answer": "$d = -a$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,281 @@
+{
+ "chapter": "pm1-integration",
+ "exercise": "9H",
+ "section": "9.8",
+ "version": 1,
+ "title": "Exercise 9H",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 9,
+  "exercise": "Exercise 9H",
+  "printed": [
+   267,
+   270
+  ],
+  "pdf": [
+   279,
+   282
+  ],
+  "answers": {
+   "printed": [
+    315
+   ],
+   "pdf": [
+    327
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Show that each of the following improper integrals has a finite value and, in each case, find this value.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$\\int_{1}^{\\infty} \\frac{2}{x^2} \\text{d}x$",
+     "answer": "$2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Value ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$\\int_{4}^{\\infty} \\frac{4}{x^5} \\text{d}x$",
+     "answer": "$\\frac{1}{256}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Value ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/256"
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$\\int_{-\\infty}^{-2} \\frac{10}{x^3} \\text{d}x$",
+     "answer": "$-\\frac{5}{4}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Value ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-5/4"
+      }
+     }
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "$\\int_{4}^{\\infty} \\frac{4}{x\\sqrt{x}} \\text{d}x$",
+     "answer": "$4$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Value ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "4"
+      }
+     }
+    },
+    {
+     "id": "q1e",
+     "label": "e",
+     "prompt": "$\\int_{0}^{25} \\frac{5}{\\sqrt{x}} \\text{d}x$",
+     "answer": "$50$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Value ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "50"
+      }
+     }
+    },
+    {
+     "id": "q1f",
+     "label": "f",
+     "prompt": "$\\int_{4}^{8} \\frac{4}{\\sqrt{x - 4}} \\text{d}x$",
+     "answer": "$16$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Value ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "16"
+      }
+     }
+    },
+    {
+     "id": "q1g",
+     "label": "g",
+     "prompt": "$\\int_{0}^{3} \\frac{3}{\\sqrt{3 - x}} \\text{d}x$",
+     "answer": "$6\\sqrt{3}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Value ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "6sqrt(3)"
+      }
+     }
+    },
+    {
+     "id": "q1h",
+     "label": "h",
+     "prompt": "$\\int_{2}^{\\infty} \\frac{1}{(1 - x)^2} \\text{d}x$",
+     "answer": "$1$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Value ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1"
+      }
+     }
+    },
+    {
+     "id": "q1i",
+     "label": "i",
+     "prompt": "$\\int_{1}^{\\infty} \\left( \\frac{2}{x^2} + \\frac{4}{(x + 2)^3} \\right) \\text{d}x$",
+     "answer": "$\\frac{20}{9}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Value ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "20/9"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "The diagram shows part of the curve $y = \\frac{20}{(2x + 5)^2}$.\nShow that as $p \\to \\infty$, the shaded area tends to the value $2$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/9H-q2.png",
+     "alt": "Graph of y = 20 / (2x + 5)^2 showing shaded area from x = 0 to x = p"
+    }
+   ],
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "",
+     "prompt": "",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Show that none of the following improper integrals exists.",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "$\\int_{4}^{\\infty} \\frac{6}{\\sqrt{x}} \\text{d}x$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "$\\int_{0}^{\\infty} \\frac{4}{x\\sqrt{x}} \\text{d}x$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3c",
+     "label": "c",
+     "prompt": "$\\int_{0}^{9} \\frac{12}{x^2\\sqrt{x}} \\text{d}x$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3d",
+     "label": "d",
+     "prompt": "$\\int_{5}^{\\infty} \\frac{2}{\\sqrt{x + 4}} \\text{d}x$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3e",
+     "label": "e",
+     "prompt": "$\\int_{\\frac{1}{2}}^{2} \\frac{5}{(2x - 1)^2} \\text{d}x$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3f",
+     "label": "f",
+     "prompt": "$\\int_{0}^{25} \\left( \\sqrt{x} + \\frac{1}{x^2} \\right) \\text{d}x$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  }
+ ]
+}

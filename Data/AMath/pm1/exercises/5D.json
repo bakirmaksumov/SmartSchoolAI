@@ -1,0 +1,1029 @@
+{
+ "chapter": "pm1-trigonometry",
+ "exercise": "5D",
+ "section": "5.3",
+ "version": 1,
+ "title": "Exercise 5D",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 5,
+  "exercise": "Exercise 5D",
+  "printed": [
+   134,
+   137
+  ],
+  "pdf": [
+   146,
+   149
+  ],
+  "answers": {
+   "printed": [
+    301,
+    302,
+    303,
+    304
+   ],
+   "pdf": [
+    313,
+    314,
+    315,
+    316
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Write down the period of each of these functions.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$y = \\cos x^{\\circ}$",
+     "answer": "$360^{\\circ}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Period ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "360"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$y = \\sin 2x^{\\circ}$",
+     "answer": "$180^{\\circ}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Period ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "180"
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$y = 3\\tan\\dfrac{1}{2}x^{\\circ}$",
+     "answer": "$360^{\\circ}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Period ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "360"
+      }
+     }
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "$y = 1 + 2\\sin 3x^{\\circ}$",
+     "answer": "$120^{\\circ}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Period ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "120"
+      }
+     }
+    },
+    {
+     "id": "q1e",
+     "label": "e",
+     "prompt": "$y = \\tan (x - 30)^{\\circ}$",
+     "answer": "$180^{\\circ}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Period ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "180"
+      }
+     }
+    },
+    {
+     "id": "q1f",
+     "label": "f",
+     "prompt": "$y = 5\\cos (2x + 45)^{\\circ}$",
+     "answer": "$180^{\\circ}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Period ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "180"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Write down the amplitude of each of these functions.",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "$y = \\sin x^{\\circ}$",
+     "answer": "$1$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Amplitude ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "$y = 5\\cos 2x^{\\circ}$",
+     "answer": "$5$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Amplitude ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "5"
+      }
+     }
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "$y = 7\\sin \\dfrac{1}{2}x^{\\circ}$",
+     "answer": "$7$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Amplitude ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "7"
+      }
+     }
+    },
+    {
+     "id": "q2d",
+     "label": "d",
+     "prompt": "$y = 2 - 3\\cos 4x^{\\circ}$",
+     "answer": "$3$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Amplitude ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "3"
+      }
+     }
+    },
+    {
+     "id": "q2e",
+     "label": "e",
+     "prompt": "$y = 4\\sin(2x + 60)^{\\circ}$",
+     "answer": "$4$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Amplitude ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "4"
+      }
+     }
+    },
+    {
+     "id": "q2f",
+     "label": "f",
+     "prompt": "$y = 2\\sin(3x + 10)^{\\circ} + 5$",
+     "answer": "$2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Amplitude ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Sketch the graph of each of these functions for $0^{\\circ} \\leqslant x \\leqslant 360^{\\circ}$.",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "$y = 2\\cos x$",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "$y = \\sin \\dfrac{1}{2}x$",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3c",
+     "label": "c",
+     "prompt": "$y = \\tan 3x$",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3d",
+     "label": "d",
+     "prompt": "$y = 3\\cos 2x$",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3e",
+     "label": "e",
+     "prompt": "$y = 1 + 3\\cos x$",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3f",
+     "label": "f",
+     "prompt": "$y = 2\\sin 3x - 1$",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3g",
+     "label": "g",
+     "prompt": "$y = \\sin(x - 45)$",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3h",
+     "label": "h",
+     "prompt": "$y = 2\\cos(x + 60)$",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3i",
+     "label": "i",
+     "prompt": "$y = \\tan(x - 90)$",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "Sketch the graph of each of these functions for $0 \\leqslant x \\leqslant 2\\pi$.\n\n$\\mathbf{i} \\quad y = 2\\sin x \\qquad\\qquad \\mathbf{ii} \\quad y = \\cos\\left(x - \\dfrac{\\pi}{2}\\right) \\qquad\\qquad \\mathbf{iii} \\quad y = \\sin\\left(2x + \\dfrac{\\pi}{4}\\right)$",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "Write down the coordinates of the turning points for your graph for part a iii.",
+     "answer": "$\\left(\\dfrac{\\pi}{8}, 1\\right), \\left(\\dfrac{5\\pi}{8}, -1\\right), \\left(\\dfrac{9\\pi}{8}, 1\\right), \\left(\\dfrac{13\\pi}{8}, -1\\right)$",
+     "inputs": [
+      {
+       "id": "x1",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y1",
+       "kind": "number",
+       "label": "y ="
+      },
+      {
+       "id": "x2",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y2",
+       "kind": "number",
+       "label": "y ="
+      },
+      {
+       "id": "x3",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y3",
+       "kind": "number",
+       "label": "y ="
+      },
+      {
+       "id": "x4",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y4",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x1": {
+       "value": "pi/8"
+      },
+      "y1": {
+       "value": "1"
+      },
+      "x2": {
+       "value": "5pi/8"
+      },
+      "y2": {
+       "value": "-1"
+      },
+      "x3": {
+       "value": "9pi/8"
+      },
+      "y3": {
+       "value": "1"
+      },
+      "x4": {
+       "value": "13pi/8"
+      },
+      "y4": {
+       "value": "-1"
+      }
+     },
+     "anyOrder": [
+      [
+       "x1",
+       "y1"
+      ],
+      [
+       "x2",
+       "y2"
+      ],
+      [
+       "x3",
+       "y3"
+      ],
+      [
+       "x4",
+       "y4"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "On the same diagram, sketch the graphs of $y = \\sin 2x$ and $y = 1 + \\cos 2x$ for $0^{\\circ} \\leqslant x \\leqslant 360^{\\circ}$.",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "State the number of solutions of the equation $\\sin 2x = 1 + \\cos 2x$ for $0^{\\circ} \\leqslant x \\leqslant 360^{\\circ}$.",
+     "answer": "$4$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Number of solutions ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "On the same diagram, sketch the graphs of $y = 2\\sin x$ and $y = 2 + \\cos 3x$ for $0 \\leqslant x \\leqslant 2\\pi$.",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "Hence, state the number of solutions, in the interval $0 \\leqslant x \\leqslant 2\\pi$, of the equation $2\\sin x = 2 + \\cos 3x$.",
+     "answer": "$2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Number of solutions ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "On the same diagram, sketch and label the graphs of $y = 3\\sin x$ and $y = \\cos 2x$ for the interval $0 \\leqslant x \\leqslant 2\\pi$.",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "State the number of solutions of the equation $3\\sin x = \\cos 2x$ in the interval $0 \\leqslant x \\leqslant 2\\pi$.",
+     "answer": "$2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Number of solutions ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "Part of the graph $y = a \\sin bx + c$ is shown above.\nFind the value of $a$, the value of $b$ and the value of $c$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/5D-q8.png",
+     "alt": "Graph of y = a sin bx + c showing a sine wave starting at (0, 5), reaching a maximum of 9 at pi/2, minimum of 1 at pi, passing through (3pi/2, 5), and ending at (2pi, 5)."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "",
+     "prompt": "",
+     "answer": "$a = 4, b = 2, c = 5$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      },
+      {
+       "id": "c",
+       "kind": "number",
+       "label": "c ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "4"
+      },
+      "b": {
+       "value": "2"
+      },
+      "c": {
+       "value": "5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "Part of the graph of $y = a + b\\cos cx$ is shown above.\nWrite down the value of $a$, the value of $b$ and the value of $c$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/5D-q9.png",
+     "alt": "Graph of y = a + b cos cx showing a cosine wave starting at a maximum of 5 when x=0, minimum of 1 when x=60, passing through (120, 5), (180, 1), (240, 5), (300, 1), and ending at a maximum of 5 when x=360."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "",
+     "prompt": "",
+     "answer": "$a = 3, b = 2, c = 3$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      },
+      {
+       "id": "c",
+       "kind": "number",
+       "label": "c ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "3"
+      },
+      "b": {
+       "value": "2"
+      },
+      "c": {
+       "value": "3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "Sketch the graph of $y = 2\\sin x$ for $-\\pi \\leqslant x \\leqslant \\pi$.\nThe straight line $y = kx$ intersects this curve at the maximum point.",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "Find the value of $k$. Give your answer in terms of $\\pi$.",
+     "answer": "$k = \\dfrac{4}{\\pi}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "4/pi"
+      }
+     }
+    },
+    {
+     "id": "q10c",
+     "label": "c",
+     "prompt": "State the coordinates of the other points where the line intersects the curve.",
+     "answer": "$(0, 0), \\left(-\\dfrac{\\pi}{2}, -2\\right)$",
+     "inputs": [
+      {
+       "id": "x1",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y1",
+       "kind": "number",
+       "label": "y ="
+      },
+      {
+       "id": "x2",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y2",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x1": {
+       "value": "0"
+      },
+      "y1": {
+       "value": "0"
+      },
+      "x2": {
+       "value": "-pi/2"
+      },
+      "y2": {
+       "value": "-2"
+      }
+     },
+     "anyOrder": [
+      [
+       "x1",
+       "y1"
+      ],
+      [
+       "x2",
+       "y2"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "Part of the graph of $y = a \\tan bx + c$ is shown above.\nThe graph passes through the point $P\\left(\\dfrac{\\pi}{4}, 8\\right)$.\nFind the value of $a$, the value of $b$ and the value of $c$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/5D-q11.png",
+     "alt": "Graph of y = a tan bx + c showing a tangent curve with a horizontal midline at y = 5, passing through point P(pi/4, 8), with vertical asymptotes at x = pi/2 and x = 3pi/2."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "",
+     "prompt": "",
+     "answer": "$a = 3, b = 1, c = 5$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      },
+      {
+       "id": "c",
+       "kind": "number",
+       "label": "c ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "3"
+      },
+      "b": {
+       "value": "1"
+      },
+      "c": {
+       "value": "5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": null,
+   "stem": "$\\text{f}(x) = a + b\\sin x$ for $0 \\leqslant x \\leqslant 2\\pi$\nGiven that $\\text{f}(0) = 3$ and that $\\text{f}\\left(\\dfrac{7\\pi}{6}\\right) = 2$, find:",
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "a",
+     "prompt": "the value of $a$ and the value of $b$",
+     "answer": "$a = 3, b = 2$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "3"
+      },
+      "b": {
+       "value": "2"
+      }
+     }
+    },
+    {
+     "id": "q12b",
+     "label": "b",
+     "prompt": "the range of $\\text{f}$.",
+     "answer": "$1 \\leqslant \\text{f}(x) \\leqslant 5$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": null,
+   "stem": "$\\text{f}(x) = a - b\\cos x$ for $0^{\\circ} \\leqslant x \\leqslant 360^{\\circ}$, where $a$ and $b$ are positive constants.\nThe maximum value of $\\text{f}(x)$ is $8$ and the minimum value is $-2$.",
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "a",
+     "prompt": "Find the value of $a$ and the value of $b$.",
+     "answer": "$a = 3, b = 5$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "3"
+      },
+      "b": {
+       "value": "5"
+      }
+     }
+    },
+    {
+     "id": "q13b",
+     "label": "b",
+     "prompt": "Sketch the graph of $y = \\text{f}(x)$.",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "tag": null,
+   "stem": "$\\text{f}(x) = a + b\\sin cx$ for $0^{\\circ} \\leqslant x \\leqslant 360^{\\circ}$, where $a$ and $b$ are positive constants.\nThe maximum value of $\\text{f}(x)$ is $9$, the minimum value of $\\text{f}(x)$ is $1$ and the period is $120^{\\circ}$.\nFind the value of $a$, the value of $b$ and the value of $c$.",
+   "parts": [
+    {
+     "id": "q14a",
+     "label": "",
+     "prompt": "",
+     "answer": "$a = 5, b = 4, c = 3$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      },
+      {
+       "id": "c",
+       "kind": "number",
+       "label": "c ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "5"
+      },
+      "b": {
+       "value": "4"
+      },
+      "c": {
+       "value": "3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "tag": null,
+   "stem": "$\\text{f}(x) = A + 5\\cos Bx$ for $0^{\\circ} \\leqslant x \\leqslant 120^{\\circ}$\nThe maximum value of $\\text{f}(x)$ is $7$ and the period is $60^{\\circ}$.",
+   "parts": [
+    {
+     "id": "q15a",
+     "label": "a",
+     "prompt": "Write down the value of $A$ and the value of $B$.",
+     "answer": "$A = 2, B = 6$",
+     "inputs": [
+      {
+       "id": "A",
+       "kind": "number",
+       "label": "A ="
+      },
+      {
+       "id": "B",
+       "kind": "number",
+       "label": "B ="
+      }
+     ],
+     "key": {
+      "A": {
+       "value": "2"
+      },
+      "B": {
+       "value": "6"
+      }
+     }
+    },
+    {
+     "id": "q15b",
+     "label": "b",
+     "prompt": "Write down the amplitude of $\\text{f}(x)$.",
+     "answer": "$5$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Amplitude ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "5"
+      }
+     }
+    },
+    {
+     "id": "q15c",
+     "label": "c",
+     "prompt": "Sketch the graph of $\\text{f}(x)$.",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "tag": "PS",
+   "stem": "The graph of $y = \\sin x$ is reflected in the line $x = \\pi$ and then in the line $y = 1$.\nFind the equation of the resulting function.",
+   "parts": [
+    {
+     "id": "q16a",
+     "label": "",
+     "prompt": "",
+     "answer": "$y = 2 + \\sin x$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2 + sin(x)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "tag": "PS",
+   "stem": "The graph of $y = \\cos x$ is reflected in the line $x = \\dfrac{\\pi}{2}$ and then in the line $y = 3$.\nFind the equation of the resulting function.",
+   "parts": [
+    {
+     "id": "q17a",
+     "label": "",
+     "prompt": "",
+     "answer": "$y = 6 + \\cos x$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "6 + cos(x)"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

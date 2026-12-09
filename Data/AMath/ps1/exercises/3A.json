@@ -1,0 +1,805 @@
+{
+ "chapter": "ps1-variation",
+ "exercise": "3A",
+ "section": "3.2",
+ "version": 1,
+ "title": "Exercise 3A",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 3,
+  "exercise": "Exercise 3A",
+  "printed": [
+   61,
+   64
+  ],
+  "pdf": [
+   73,
+   76
+  ],
+  "answers": {
+   "printed": [
+    228,
+    229
+   ],
+   "pdf": [
+    240,
+    241
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Find the range and the interquartile range of the following sets of data.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$5$, $8$, $13$, $17$, $22$, $25$, $30$",
+     "answer": "$25$ and $17$",
+     "inputs": [
+      {
+       "id": "range",
+       "kind": "number",
+       "label": "Range ="
+      },
+      {
+       "id": "iqr",
+       "kind": "number",
+       "label": "IQR ="
+      }
+     ],
+     "key": {
+      "range": {
+       "value": "25"
+      },
+      "iqr": {
+       "value": "17"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$7$, $13$, $21$, $2$, $37$, $28$, $17$, $11$, $2$",
+     "answer": "$35$ and $20$",
+     "inputs": [
+      {
+       "id": "range",
+       "kind": "number",
+       "label": "Range ="
+      },
+      {
+       "id": "iqr",
+       "kind": "number",
+       "label": "IQR ="
+      }
+     ],
+     "key": {
+      "range": {
+       "value": "35"
+      },
+      "iqr": {
+       "value": "20"
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$42$, $47$, $39$, $51$, $73$, $18$, $83$, $29$, $41$, $64$",
+     "answer": "$65$ and $25$",
+     "inputs": [
+      {
+       "id": "range",
+       "kind": "number",
+       "label": "Range ="
+      },
+      {
+       "id": "iqr",
+       "kind": "number",
+       "label": "IQR ="
+      }
+     ],
+     "key": {
+      "range": {
+       "value": "65"
+      },
+      "iqr": {
+       "value": "25"
+      }
+     }
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "$113$, $97$, $36$, $81$, $49$, $41$, $20$, $66$, $28$, $32$, $17$, $107$",
+     "answer": "$96$ and $59$",
+     "inputs": [
+      {
+       "id": "range",
+       "kind": "number",
+       "label": "Range ="
+      },
+      {
+       "id": "iqr",
+       "kind": "number",
+       "label": "IQR ="
+      }
+     ],
+     "key": {
+      "range": {
+       "value": "96"
+      },
+      "iqr": {
+       "value": "59"
+      }
+     }
+    },
+    {
+     "id": "q1e",
+     "label": "e",
+     "prompt": "$4.6$, $0$, $-2.6$, $0.8$, $-1.9$, $-3.3$, $5.2$, $-3.2$",
+     "answer": "$8.5$ and $5.6$",
+     "inputs": [
+      {
+       "id": "range",
+       "kind": "number",
+       "label": "Range ="
+      },
+      {
+       "id": "iqr",
+       "kind": "number",
+       "label": "IQR ="
+      }
+     ],
+     "key": {
+      "range": {
+       "value": "8.5"
+      },
+      "iqr": {
+       "value": "5.6"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/3A-q2.png",
+     "alt": "Box plot with scale from 0 to 4. Whiskers from approx 0.3 to 3.6. Box from 1.1 to 2.85, median at 2."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "Find the range and the interquartile range of the dataset represented in the following box plot.",
+     "answer": "Range $= 3.3$; IQR $= 1.75$",
+     "inputs": [
+      {
+       "id": "range",
+       "kind": "number",
+       "label": "Range ="
+      },
+      {
+       "id": "iqr",
+       "kind": "number",
+       "label": "IQR ="
+      }
+     ],
+     "key": {
+      "range": {
+       "value": "3.3"
+      },
+      "iqr": {
+       "value": "1.75",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "What type of skewness would you expect this set of data to have?",
+     "answer": "Negative",
+     "inputs": [
+      {
+       "id": "skew",
+       "kind": "choice",
+       "label": "",
+       "options": [
+        "Negative",
+        "Positive",
+        "Symmetrical"
+       ]
+      }
+     ],
+     "key": {
+      "skew": {
+       "value": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "The following stem-and-leaf diagram shows the marks out of $50$ obtained by $15$ students in a Science test.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/3A-q3.png",
+     "alt": "Stem and leaf diagram with key 2|5 represents a mark of 25 out of 50."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "Find the range and interquartile range of the marks.",
+     "answer": "$41$ and $18$",
+     "inputs": [
+      {
+       "id": "range",
+       "kind": "number",
+       "label": "Range ="
+      },
+      {
+       "id": "iqr",
+       "kind": "number",
+       "label": "IQR ="
+      }
+     ],
+     "key": {
+      "range": {
+       "value": "41"
+      },
+      "iqr": {
+       "value": "18"
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "Illustrate the data in a box-and-whisker diagram on graph paper and include a scale.",
+     "answer": "$9 \\dots 28 \\dots 37 \\dots 46 \\dots 50$ / Marks.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3c",
+     "label": "c",
+     "prompt": "For this set of data, express $Q_3$ in terms of $Q_1$ and $Q_2$.",
+     "answer": "$Q_3 = 2Q_2 - Q_1$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "The numbers of fouls made in eight hockey matches and in eight football matches played at the weekend are shown in the following back-to-back stem-and-leaf diagram.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/3A-q4.png",
+     "alt": "Back to back stem and leaf diagram of fouls in hockey and football."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "Is it true to say that the numbers of fouls in the two sports are equally varied? Explain your answer.",
+     "answer": "Yes, if the range alone is considered.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "Draw two box-and-whisker diagrams using the same scales. Write a sentence to compare the numbers of fouls committed in the two sports.",
+     "answer": "Hockey: $11 \\dots 13 \\dots 17 \\dots 20 \\dots 24$ / Fouls.\nFootball: $10 \\dots 18.5 \\dots 20 \\dots 22.5 \\dots 23$ / Fouls.\nwith the same scale.\nFewer fouls on average in hockey but the numbers varied more than in football.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "Rishi and Daisy take the same seven tests in Mathematics, and both students’ marks improve on successive tests. Their percentage marks are as follows.\n\nRishi’s marks: $15 \\ 24 \\ 28 \\ 33 \\ 39 \\ 42 \\ 50$\nDaisy’s marks: $51 \\ 65 \\ 69 \\ 72 \\ 78 \\ 83 \\ 86$",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "Explain why it would not be useful to use the range or the interquartile range alone as measures for comparing the marks of the two students.",
+     "answer": "Ranges and IQRs are the same ($35$ and $18$) but their marks are quite different.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "Name two measures that could be used together to give a meaningful comparison of the two students’ marks.",
+     "answer": "One of median ($33/72$) or mean ($33/72$) and one of range or IQR.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "The following table shows the maximum speeds, $s$ km/h, of some vintage cars.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/3A-q6.png",
+     "alt": "Table showing classes of maximum speeds and number of vintage cars."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "On the same sheet of graph paper, construct a cumulative frequency polygon and a box-and-whisker diagram to illustrate the data.",
+     "answer": "Points plotted at $(35, 0), (40, 20), (45, 85), (50, 195), (55, 222), (70, 235), (75, 240)$.\n$35 \\dots 43.1 \\dots 46.6 \\dots 49.3 \\dots 75$ / Speed (km/h), parallel to speed axis.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "Use your box-and-whisker diagram to assess what type of skewness the data have.",
+     "answer": "Positive skew",
+     "inputs": [
+      {
+       "id": "skew",
+       "kind": "choice",
+       "label": "",
+       "options": [
+        "Negative skew",
+        "Positive skew",
+        "Symmetrical"
+       ]
+      }
+     ],
+     "key": {
+      "skew": {
+       "value": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "Twenty adults are selected at random, and each is asked to state the number of trips abroad that they have made. The results are shown in the following back-to-back stem-and-leaf diagram.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/3A-q7.png",
+     "alt": "Back to back stem and leaf diagram for trips abroad by males and females."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q7ai",
+     "label": "a i",
+     "prompt": "Draw box-and-whisker diagrams, using the same scales for males and for females.",
+     "answer": "Males: $0 \\dots 0 \\dots 3 \\dots 14 \\dots 39$ / Trips abroad.\nFemales: $3 \\dots 5 \\dots 12 \\dots 20 \\dots 22$ / Trips abroad.\nSame scale.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q7aii",
+     "label": "a ii",
+     "prompt": "Interpret the key features of the data represented in your diagrams and compare the data for the two groups of adults.",
+     "answer": "Males: range $= 39$; IQR $= 14$; median $= 3$\nFemales: range $= 19$; IQR $= 15$; median $= 12$\nOn average, females made more trips abroad than males. Excluding the male who made $39$ trips, variation for males and females is similar.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "In a summary of the data, a student writes, ‘The females have visited more countries than the males.’ Is this statement justified? Give a reason to support your answer.",
+     "answer": "No, there are no data on the number of different countries visited.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "The resistances, in ohms($\\Omega$), of $100$ conductors are represented in the following graph.\n\nFind, to an appropriate degree of accuracy, an estimate of:",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/3A-q8.png",
+     "alt": "Cumulative frequency graph for resistance in ohms."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "the interquartile range",
+     "answer": "$\\approx 0.130\\, \\Omega$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "≈"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.130",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "the 90th percentile",
+     "answer": "$\\approx 0.345\\, \\Omega$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "≈"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.345",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q8c",
+     "label": "c",
+     "prompt": "the percentile that is equal to $0.192\\, \\Omega$",
+     "answer": "$\\approx 68$th percentile",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "≈"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "68"
+      }
+     }
+    },
+    {
+     "id": "q8d",
+     "label": "d",
+     "prompt": "the range of the middle $40\\%$ of the resistances.",
+     "answer": "$\\approx 0.095\\, \\Omega$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "≈"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.095"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "The areas, in $\\text{cm}^2$, of some circuit boards are represented in the following graph.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/3A-q9.png",
+     "alt": "Cumulative frequency curve for area of circuit boards."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "a",
+     "prompt": "State the greatest possible range of the data.",
+     "answer": "$52\\, \\text{cm}^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "52"
+      }
+     }
+    },
+    {
+     "id": "q9b",
+     "label": "b",
+     "prompt": "Construct a box-and-whisker diagram to illustrate the data.",
+     "answer": "$4.0 \\dots 25.8 \\dots 33.2 \\dots 38.8 \\dots 56.0$ / Area ($\\text{cm}^2$).",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q9c",
+     "label": "c",
+     "prompt": "Find the range of the middle $60\\%$ of the areas.",
+     "answer": "$15.2$ to $16.0\\, \\text{cm}^2$",
+     "inputs": [
+      {
+       "id": "ans1",
+       "kind": "number",
+       "label": "from"
+      },
+      {
+       "id": "ans2",
+       "kind": "number",
+       "label": "to"
+      }
+     ],
+     "key": {
+      "ans1": {
+       "value": "15.2",
+       "sf": 3
+      },
+      "ans2": {
+       "value": "16.0",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q9d",
+     "label": "d",
+     "prompt": "An outlier is an extreme value that is more than $1.5$ times the interquartile range above the upper quartile or more than $1.5$ times the interquartile range below the lower quartile. Find the areas that define the outliers in this set of data, and estimate how many there are. How accurate is your answer?",
+     "answer": "Area $< 6.3\\, \\text{cm}^2$ or area $> 58.3\\, \\text{cm}^2$.\nEstimate $\\approx 8$ (any from $0$ to $15$)",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "A company manufactures right-angled brackets for use in the construction industry. A sample of brackets are measured, and the number of degrees by which their angles deviate from a right angle are summarised in the following table.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/3A-q10.png",
+     "alt": "Frequency table for bracket angle deviation from 90 degrees."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "Draw a cumulative frequency polygon to illustrate these deviations.",
+     "answer": "Points plotted at $(-1.5, 0), (-1.0, 24), (-0.5, 70), (0, 131), (0.5, 165), (1.0, 199), (1.5, 219), (2.5, 236)$.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "Estimate the median and the interquartile range of the bracket angles, giving both answers correct to $1$ decimal place.",
+     "answer": "$89.9^\\circ$ and $1.3^\\circ$",
+     "inputs": [
+      {
+       "id": "median",
+       "kind": "number",
+       "label": "Median ="
+      },
+      {
+       "id": "iqr",
+       "kind": "number",
+       "label": "IQR ="
+      }
+     ],
+     "key": {
+      "median": {
+       "value": "89.9",
+       "sf": 3
+      },
+      "iqr": {
+       "value": "1.3"
+      }
+     }
+    },
+    {
+     "id": "q10c",
+     "label": "c",
+     "prompt": "A bracket is considered unsuitable for use if its angle deviates from a right angle by more than $1.2^\\circ$. Estimate what percentage of this sample is unsuitable for use, giving your answer correct to the nearest integer.",
+     "answer": "$18\\%$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "18"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "The following table shows the cumulative frequencies for values of $x$.\n\n\n$$\\begin{array}{|l|c|c|c|c|c|c|}\\hline x & <0 & <10 & <15 & <25 & <30 & <40 \\\\ \\hline cf & 0 & 12 & 30 & 90 & 102 & 120 \\\\ \\hline\\end{array}$$\n\nWithout drawing a cumulative frequency graph, find:",
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "the interquartile range",
+     "answer": "$10$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "10"
+      }
+     }
+    },
+    {
+     "id": "q11b",
+     "label": "b",
+     "prompt": "the 85th percentile.",
+     "answer": "$30$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "30"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": "M",
+   "stem": "Fifty $10$-gram samples of a particular type of mushroom are collected by volunteers at a university and tested. The following table shows the mass of toxins, in hundredths of a gram, in these samples.\n\n$$\\begin{array}{|l|c|c|c|c|c|}\\hline \\text{Mass } (0.01\\text{ g}) & 0- & 4- & 11- & 17- & 20-30 \\\\ \\hline \\text{No. 10 g samples} & 2 & 19 & 23 & 3 & 3 \\\\ \\hline\\end{array}$$",
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "a",
+     "prompt": "Draw a cumulative frequency curve to illustrate the data.",
+     "answer": "Points plotted at $(0, 0), (4, 2), (11, 21), (17, 44), (20, 47), (30, 50)$.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q12bi",
+     "label": "b i",
+     "prompt": "Use your curve to estimate, correct to $2$ decimal places:\n\nthe interquartile range",
+     "answer": "$\\approx 0.06\\, \\text{g}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "≈"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.06"
+      }
+     }
+    },
+    {
+     "id": "q12bii",
+     "label": "b ii",
+     "prompt": "the range of the middle $80\\%$.",
+     "answer": "$\\approx 0.12\\, \\text{g}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "≈"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.12"
+      }
+     }
+    },
+    {
+     "id": "q12c",
+     "label": "c",
+     "prompt": "It was found that toxins made up between $0.75\\%$ and $2.25\\%$ of the mass of $n$ of these samples. Use your curve to estimate the value of $n$.",
+     "answer": "$n \\approx 40$",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "n ≈"
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "40"
+      }
+     }
+    },
+    {
+     "id": "q12d",
+     "label": "d",
+     "prompt": "Make an assessment of the variation in the percentage of toxic material in these samples. Can you suggest any possible reasons for such variation?",
+     "answer": "Variation is quite dramatic (from $0$ up to a possible $3\\%$ of mass).\nMushrooms are notoriously difficult to identify (samples may not all be of the same type).\nToxicity varies by season.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": "M",
+   "stem": "A $9$-year study was carried out on the pollutants released when biomass fuels are used for cooking. Researchers offered nearly $1000$ people living in $12$ villages in southern China access to clean biogas and to improved kitchen ventilation. Some people took advantage of neither; some changed to clean fuels; some improved their kitchen ventilation; and some did both. The following diagram shows data on the concentrations of nitrogen dioxide in these people’s homes at the end of the study.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/3A-q13.png",
+     "alt": "Box plots of nitrogen dioxide pollutant concentration for four groups: Neither, Clean fuels only, Ventilation only, Both."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "",
+     "prompt": "Study the data represented in the diagram and then write a brief analysis that summarises the results of this part of the study.",
+     "answer": "Should compare averages and variation (and skewness) and assess effectiveness in reducing pollution level for health benefits.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  }
+ ]
+}

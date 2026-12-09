@@ -1,0 +1,707 @@
+{
+ "chapter": "ps1-permutations-combinations",
+ "exercise": "5F",
+ "section": "5.3",
+ "version": 1,
+ "title": "Exercise 5F",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 5,
+  "exercise": "Exercise 5F",
+  "printed": [
+   136,
+   139
+  ],
+  "pdf": [
+   148,
+   151
+  ],
+  "answers": {
+   "printed": [
+    235,
+    236
+   ],
+   "pdf": [
+    247,
+    248
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Find the number of ways in which five apples can be selected from:",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "eight apples",
+     "answer": "56",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "ways ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "56"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "nine apples and $12$ oranges.",
+     "answer": "126",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "ways ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "126"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "From seven men and eight women, find how many ways there are to select:",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "four men and five women",
+     "answer": "1960",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "ways ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1960"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "three men and six women",
+     "answer": "980",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "ways ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "980"
+      }
+     }
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "at least $13$ people.",
+     "answer": "121",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "ways ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "121"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "How many different hands of five cards can be dealt from a standard deck of 52 playing cards?",
+     "answer": "2598960",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "hands ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2598960"
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "How many of the hands in part (a) consist of three of the 26 red cards and two of the 26 black cards?",
+     "answer": "845000",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "hands ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "845000"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q4a_i",
+     "label": "a i",
+     "prompt": "From the 26 letters of the English alphabet, find how many ways there are to choose six different letters.",
+     "answer": "230230",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "ways ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "230230"
+      }
+     }
+    },
+    {
+     "id": "q4a_ii",
+     "label": "a ii",
+     "prompt": "From the 26 letters of the English alphabet, find how many ways there are to choose $20$ different letters.",
+     "answer": "230230",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "ways ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "230230"
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "Use your results from part (a) to find the condition under which $^x\\text{C}_y = {^x\\text{C}_z}$, where $x$ is a positive integer.",
+     "answer": "x=y+z",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "In a classroom there are four lights, each operated by a switch that has an *on* and an *off* position. How many possible lighting arrangements are there in the classroom?",
+   "parts": [
+    {
+     "id": "q5",
+     "label": "",
+     "prompt": "",
+     "answer": "16",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "arrangements ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "16"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "From six boys and seven girls, find how many ways there are to select a group of three children that consists of more girls than boys.",
+   "parts": [
+    {
+     "id": "q6",
+     "label": "",
+     "prompt": "",
+     "answer": "161",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "ways ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "161"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "A bag contains six red fuses, five blue fuses and four yellow fuses. Find how many ways there are to select:",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "three fuses of different colours",
+     "answer": "120",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "ways ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "120"
+      }
+     }
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "three fuses of the same colour",
+     "answer": "34",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "ways ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "34"
+      }
+     }
+    },
+    {
+     "id": "q7c",
+     "label": "c",
+     "prompt": "$10$ fuses in exactly two colours",
+     "answer": "12",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "ways ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "12"
+      }
+     }
+    },
+    {
+     "id": "q7d",
+     "label": "d",
+     "prompt": "nine fuses in exactly two colours.",
+     "answer": "66",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "ways ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "66"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "The diagram opposite shows the activities offered to children at a school camp.\nIf children must choose three activities to fill their day, how many sets of three activities are there to choose from?",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/5F-q8.png",
+     "alt": "Activities list"
+    }
+   ],
+   "parts": [
+    {
+     "id": "q8",
+     "label": "",
+     "prompt": "",
+     "answer": "45",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "sets ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "45"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "Two taxis are hired to take a group of eight friends to the airport. One taxi can carry five passengers and the other can carry three passengers.\nWhat information is given in this situation by the fact that $^8\\text{C}_5 = {^8\\text{C}_3} = 56$?",
+   "parts": [
+    {
+     "id": "q9",
+     "label": "",
+     "prompt": "",
+     "answer": "They can share the taxis in 56 ways, no matter which is occupied first.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "Ten cars are to be parked in a car park that has $20$ parking spaces set out in two rows of $10$. Find how many different patterns of unoccupied parking spaces are possible if:",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "the cars can be parked in any of the $20$ spaces",
+     "answer": "184756",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "patterns ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "184756"
+      }
+     }
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "the cars are parked in the same row",
+     "answer": "Two",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "patterns ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2"
+      }
+     }
+    },
+    {
+     "id": "q10c",
+     "label": "c",
+     "prompt": "the same number of cars are parked in each row",
+     "answer": "63504",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "patterns ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "63504"
+      }
+     }
+    },
+    {
+     "id": "q10d",
+     "label": "d",
+     "prompt": "two more cars are parked in one row than in the other.",
+     "answer": "88200",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "patterns ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "88200"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "A boy has eight pairs of trousers, seven shirts and six jackets. In how many ways can he dress in trousers, shirt and jacket if he refuses to wear a particular pair of red trousers with a particular red shirt?",
+   "parts": [
+    {
+     "id": "q11",
+     "label": "",
+     "prompt": "",
+     "answer": "330",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "ways ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "330"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": null,
+   "stem": "A girl has $11$ objects to arrange on a shelf but there is room for only seven of them.\nIn how many ways can she arrange seven of the objects in a row along the shelf, if her clock must be included?",
+   "parts": [
+    {
+     "id": "q12",
+     "label": "",
+     "prompt": "",
+     "answer": "1058400",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "ways ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1058400"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": null,
+   "stem": "A Mathematics teacher has $10$ different posters to pin up in their classroom but there is enough space for only five of them. They have three posters on algebra, two on calculus and five on trigonometry. In how many ways can they choose the five posters to pin up if:",
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "a",
+     "prompt": "there are no restrictions",
+     "answer": "252",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "ways ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "252"
+      }
+     }
+    },
+    {
+     "id": "q13b",
+     "label": "b",
+     "prompt": "they decide not to pin up either of the calculus posters",
+     "answer": "56",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "ways ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "56"
+      }
+     }
+    },
+    {
+     "id": "q13c",
+     "label": "c",
+     "prompt": "they decide to pin up at least one poster on each of the three topics algebra, calculus and trigonometry?",
+     "answer": "175",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "ways ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "175"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "tag": null,
+   "stem": "As discussed at the beginning of this chapter in Explore 5.1 about encrypting letters, it states that there are over 27 million possibilities for the password encrypted as UJSNOL. How many possibilities are there?",
+   "parts": [
+    {
+     "id": "q14",
+     "label": "",
+     "prompt": "",
+     "answer": "27907200",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "possibilities ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "27907200"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "tag": null,
+   "stem": "How many distinct three-digit numbers can be made from $1$, $2$, $2$, $3$, $4$ and $5$, using each at most once?",
+   "parts": [
+    {
+     "id": "q15",
+     "label": "",
+     "prompt": "",
+     "answer": "72",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "numbers ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "72"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "tag": "PS",
+   "stem": "From three sets of twins and four unrelated girls, find how many selections of five people can be made if exactly:",
+   "parts": [
+    {
+     "id": "q16a",
+     "label": "a",
+     "prompt": "two sets of twins must be included",
+     "answer": "18",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "selections ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "18"
+      }
+     }
+    },
+    {
+     "id": "q16b",
+     "label": "b",
+     "prompt": "one set of twins must be included.",
+     "answer": "132",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "selections ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "132"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,582 @@
+{
+ "chapter": "pm1-functions",
+ "exercise": "2A",
+ "section": "2.1",
+ "version": 1,
+ "title": "Exercise 2A",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 2,
+  "exercise": "Exercise 2A",
+  "printed": [
+   37,
+   40
+  ],
+  "pdf": [
+   49,
+   52
+  ],
+  "answers": {
+   "printed": [
+    289,
+    290
+   ],
+   "pdf": [
+    301,
+    302
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Which of these graphs represent functions? If the graph represents a function, state whether it is a one-one function or a many-one function.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$y = 2x - 3 \\quad \\text{for } x \\in \\mathbb{R}$",
+     "answer": "function, one-one",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$y = x^2 - 3 \\quad \\text{for } x \\in \\mathbb{R}$",
+     "answer": "function, many-one",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$y = 2x^3 - 1 \\quad \\text{for } x \\in \\mathbb{R}$",
+     "answer": "function, one-one",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "$y = 2^x \\quad \\text{for } x \\in \\mathbb{R}$",
+     "answer": "function, one-one",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1e",
+     "label": "e",
+     "prompt": "$y = \\dfrac{10}{x} \\quad \\text{for } x \\in \\mathbb{R}, x > 0$",
+     "answer": "function, one-one",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1f",
+     "label": "f",
+     "prompt": "$y = 3x^2 + 4 \\quad \\text{for } x \\in \\mathbb{R}, x \\geqslant 0$",
+     "answer": "function, one-one",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1g",
+     "label": "g",
+     "prompt": "$y = \\sqrt{x} \\quad \\text{for } x \\in \\mathbb{R}, x \\geqslant 0$",
+     "answer": "function, one-one",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1h",
+     "label": "h",
+     "prompt": "$y^2 = 4x \\quad \\text{for } x \\in \\mathbb{R}$",
+     "answer": "not a function",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Represent on a graph the function:\n$x \\mapsto \\begin{cases} 9 - x^2 \\text{ for } x \\in \\mathbb{R}, -3 \\leqslant x \\leqslant 2 \\\\ 2x + 1 \\text{ for } x \\in \\mathbb{R}, \\,\\,\\, 2 \\leqslant x \\leqslant 4 \\end{cases}$",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "Represent on a graph the function.",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "State the nature of the function.",
+     "answer": "Many-one",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Represent on a graph the relation:\n$y = \\begin{cases} x^2 + 1 \\text{ for } 0 \\leqslant x \\leqslant 2 \\\\ 2x - 3 \\text{ for } 2 \\leqslant x \\leqslant 4 \\end{cases}$",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "Represent on a graph the relation.",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "Explain why this relation is not a function.",
+     "answer": "each input does not have a unique output",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "State the domain and range for the functions represented by these two graphs.",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "",
+     "answer": "domain: $x \\in \\mathbb{R}, -1 \\leqslant x \\leqslant 5$\nrange: $\\mathrm{f}(x) \\in \\mathbb{R}, -8 \\leqslant \\mathrm{f}(x) \\leqslant 8$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "",
+     "answer": "domain: $x \\in \\mathbb{R}, -3 \\leqslant x \\leqslant 2$\nrange: $\\mathrm{f}(x) \\in \\mathbb{R}, -7 \\leqslant \\mathrm{f}(x) \\leqslant 20$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "Find the range for each of these functions.",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "$\\mathrm{f}(x) = x + 4 \\quad \\text{for } x > 8$",
+     "answer": "$\\mathrm{f}(x) > 12$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "$\\mathrm{f}(x) = 2x - 7 \\quad \\text{for } -3 \\leqslant x \\leqslant 2$",
+     "answer": "$-13 \\leqslant \\mathrm{f}(x) \\leqslant -3$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5c",
+     "label": "c",
+     "prompt": "$\\mathrm{f}(x) = 7 - 2x \\quad \\text{for } -1 \\leqslant x \\leqslant 4$",
+     "answer": "$-1 \\leqslant \\mathrm{f}(x) \\leqslant 9$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5d",
+     "label": "d",
+     "prompt": "$\\mathrm{f} : x \\mapsto 2x^2 \\quad \\text{for } 1 \\leqslant x \\leqslant 4$",
+     "answer": "$2 \\leqslant \\mathrm{f}(x) \\leqslant 32$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5e",
+     "label": "e",
+     "prompt": "$\\mathrm{f}(x) = 2^x \\quad \\text{for } -5 \\leqslant x \\leqslant 4$",
+     "answer": "$\\frac{1}{32} \\leqslant \\mathrm{f}(x) \\leqslant 16$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5f",
+     "label": "f",
+     "prompt": "$\\mathrm{f}(x) = \\dfrac{12}{x} \\quad \\text{for } 1 \\leqslant x \\leqslant 8$",
+     "answer": "$\\frac{3}{2} \\leqslant \\mathrm{f}(x) \\leqslant 12$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "Find the range for each of these functions.",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "$\\mathrm{f}(x) = x^2 - 2 \\quad \\text{for } x \\in \\mathbb{R}$",
+     "answer": "$\\mathrm{f}(x) \\geqslant -2$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "$\\mathrm{f} : x \\mapsto x^2 + 3 \\quad \\text{for } -2 \\leqslant x \\leqslant 5$",
+     "answer": "$3 \\leqslant \\mathrm{f}(x) \\leqslant 28$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q6c",
+     "label": "c",
+     "prompt": "$\\mathrm{f}(x) = 3 - 2x^2 \\quad \\text{for } x \\leqslant 2$",
+     "answer": "$\\mathrm{f}(x) \\leqslant 3$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q6d",
+     "label": "d",
+     "prompt": "$\\mathrm{f}(x) = 7 - 3x^2 \\quad \\text{for } -1 \\leqslant x \\leqslant 2$",
+     "answer": "$-5 \\leqslant \\mathrm{f}(x) \\leqslant 7$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "Find the range for each of these functions.",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "$\\mathrm{f}(x) = (x - 2)^2 + 5 \\quad \\text{for } x \\geqslant 2$",
+     "answer": "$\\mathrm{f}(x) \\geqslant 5$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "$\\mathrm{f}(x) = (2x - 1)^2 - 7 \\quad \\text{for } x \\geqslant \\dfrac{1}{2}$",
+     "answer": "$\\mathrm{f}(x) \\geqslant -7$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q7c",
+     "label": "c",
+     "prompt": "$\\mathrm{f} : x \\mapsto 8 - (x - 5)^2 \\quad \\text{for } 4 \\leqslant x \\leqslant 10$",
+     "answer": "$-17 \\leqslant \\mathrm{f}(x) \\leqslant 8$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q7d",
+     "label": "d",
+     "prompt": "$\\mathrm{f}(x) = 1 + \\sqrt{x - 4} \\quad \\text{for } x \\geqslant 4$",
+     "answer": "$\\mathrm{f}(x) \\geqslant 1$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "Express each function in the form $a(x + b)^2 + c$, where $a$, $b$ and $c$ are constants and, hence, state the range of each function.",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "$\\mathrm{f}(x) = x^2 + 6x - 11 \\quad \\text{for } x \\in \\mathbb{R}$",
+     "answer": "$\\mathrm{f}(x) \\geqslant -20$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "$\\mathrm{f}(x) = 3x^2 - 10x + 2 \\quad \\text{for } x \\in \\mathbb{R}$",
+     "answer": "$\\mathrm{f}(x) \\geqslant -6\\frac{1}{3}$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "Express each function in the form $a - b(x + c)^2$, where $a$, $b$ and $c$ are constants and, hence, state the range of each function.",
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "a",
+     "prompt": "$\\mathrm{f}(x) = 7 - 8x - x^2 \\quad \\text{for } x \\in \\mathbb{R}$",
+     "answer": "$\\mathrm{f}(x) \\leqslant 23$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q9b",
+     "label": "b",
+     "prompt": "$\\mathrm{f}(x) = 2 - 6x - 3x^2 \\quad \\text{for } x \\in \\mathbb{R}$",
+     "answer": "$\\mathrm{f}(x) \\leqslant 5$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "$\\mathrm{f}(x) = \\begin{cases} 3 - x^2 \\text{ for } 0 \\leqslant x \\leqslant 2 \\\\ 3x - 7 \\text{ for } 2 \\leqslant x \\leqslant 4 \\end{cases}$",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "Represent, on a graph, the function",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "Find the range of the function.",
+     "answer": "$-1 \\leqslant \\mathrm{f}(x) \\leqslant 5$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "The function $\\mathrm{f} : x \\mapsto x^2 + 6x + k$, where $k$ is a constant, is defined for $x \\in \\mathbb{R}$.\nFind the range of $\\mathrm{f}$ in terms of $k$.",
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\mathrm{f}(x) \\geqslant k - 9$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": null,
+   "stem": "The function $\\mathrm{g} : x \\mapsto 5 - ax - 2x^2$, where $a$ is a constant, is defined for $x \\in \\mathbb{R}$.\nFind the range of $\\mathrm{g}$ in terms of $a$.",
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\mathrm{g}(x) \\leqslant \\frac{a^2}{8} + 5$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": null,
+   "stem": "$\\mathrm{f}(x) = x^2 - 2x - 3 \\quad \\text{for } x \\in \\mathbb{R}, \\,\\, -a \\leqslant x \\leqslant a$\nIf the range of the function $\\mathrm{f}$ is $-4 \\leqslant \\mathrm{f}(x) \\leqslant 5$, find the value of $a$.",
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "",
+     "prompt": "",
+     "answer": "$a = 2$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "tag": null,
+   "stem": "$\\mathrm{f}(x) = x^2 + x - 4 \\quad \\text{for } x \\in \\mathbb{R}, \\,\\, a \\leqslant x \\leqslant a + 3$\nIf the range of the function $\\mathrm{f}$ is $-2 \\leqslant \\mathrm{f}(x) \\leqslant 16$, find the possible values of $a$.",
+   "parts": [
+    {
+     "id": "q14a",
+     "label": "",
+     "prompt": "",
+     "answer": "$a = 1 \\text{ or } a = -5$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "numbers",
+       "label": "a ="
+      }
+     ],
+     "key": {
+      "a": {
+       "values": [
+        "1",
+        "-5"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "tag": null,
+   "stem": "$\\mathrm{f}(x) = 2x^2 - 8x + 5 \\quad \\text{for } x \\in \\mathbb{R}, \\,\\, 0 \\leqslant x \\leqslant k$",
+   "parts": [
+    {
+     "id": "q15a",
+     "label": "a",
+     "prompt": "Express $\\mathrm{f}(x)$ in the form $a(x + b)^2 + c$.",
+     "answer": "$2(x - 2)^2 - 3$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "f(x) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2(x - 2)^2 - 3"
+      }
+     }
+    },
+    {
+     "id": "q15b",
+     "label": "b",
+     "prompt": "State the value of $k$ for which the graph of $y = \\mathrm{f}(x)$ has a line of symmetry.",
+     "answer": "$k = 4$",
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "4"
+      }
+     }
+    },
+    {
+     "id": "q15c",
+     "label": "c",
+     "prompt": "For your value of $k$ from part b, find the range of $\\mathrm{f}$.",
+     "answer": "$x \\in \\mathbb{R}, -3 \\leqslant x \\leqslant 5$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "tag": null,
+   "stem": "Find the largest possible domain for each function and state the corresponding range.",
+   "parts": [
+    {
+     "id": "q16a",
+     "label": "a",
+     "prompt": "$\\mathrm{f}(x) = 3x - 1$",
+     "answer": "domain: $x \\in \\mathbb{R}$\nrange: $\\mathrm{f}(x) \\in \\mathbb{R}$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q16b",
+     "label": "b",
+     "prompt": "$\\mathrm{f}(x) = x^2 + 2$",
+     "answer": "domain: $x \\in \\mathbb{R}$\nrange: $\\mathrm{f}(x) \\in \\mathbb{R}, \\mathrm{f}(x) \\geqslant 2$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q16c",
+     "label": "c",
+     "prompt": "$\\mathrm{f}(x) = 2^x$",
+     "answer": "domain: $x \\in \\mathbb{R}$\nrange: $\\mathrm{f}(x) \\in \\mathbb{R}, \\mathrm{f}(x) > 0$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q16d",
+     "label": "d",
+     "prompt": "$\\mathrm{f}(x) = \\dfrac{1}{x}$",
+     "answer": "domain: $x \\in \\mathbb{R}, x \\neq 0$,\nrange: $\\mathrm{f}(x) \\in \\mathbb{R}, \\mathrm{f}(x) \\neq 0$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q16e",
+     "label": "e",
+     "prompt": "$\\mathrm{f}(x) = \\dfrac{1}{x - 2}$",
+     "answer": "domain: $x \\in \\mathbb{R}, x \\neq 2$,\nrange: $\\mathrm{f}(x) \\in \\mathbb{R}, \\mathrm{f}(x) \\neq 0$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q16f",
+     "label": "f",
+     "prompt": "$\\mathrm{f}(x) = \\sqrt{x - 3} - 2$",
+     "answer": "domain: $x \\in \\mathbb{R}, x \\geqslant 3$,\nrange: $\\mathrm{f}(x) \\in \\mathbb{R}, \\mathrm{f}(x) \\geqslant -2$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,730 @@
+{
+ "chapter": "ps1-probability-distributions",
+ "exercise": "6B",
+ "section": "6.3",
+ "version": 1,
+ "title": "Exercise 6B",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 6,
+  "exercise": "Exercise 6B",
+  "printed": [
+   158,
+   161
+  ],
+  "pdf": [
+   170,
+   173
+  ],
+  "answers": {
+   "printed": [
+    238,
+    239
+   ],
+   "pdf": [
+    250,
+    251
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "The probability distribution for the random variable $X$ is given in the following table.\n\nCalculate $\\text{E}(X)$ and $\\text{Var}(X)$.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/6B-q1.png",
+     "alt": "Probability distribution table for random variable X."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\text{E}(X) = 2.1; \\text{Var}(X) = 0.93$",
+     "inputs": [
+      {
+       "id": "e",
+       "kind": "number",
+       "label": "E(X) ="
+      },
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "Var(X) ="
+      }
+     ],
+     "key": {
+      "e": {
+       "value": "2.1"
+      },
+      "v": {
+       "value": "0.93"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "The probability distribution for the random variable $Y$ is given in the following table.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/6B-q2.png",
+     "alt": "Probability distribution table for random variable Y."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "Find the value of $p$.",
+     "answer": "$p = 0.2$",
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "p ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.2"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "Calculate $\\text{E}(Y)$ and the standard deviation of $Y$.",
+     "answer": "$\\text{E}(Y) = 1.84; \\text{SD}(Y) = 0.946$",
+     "inputs": [
+      {
+       "id": "e",
+       "kind": "number",
+       "label": "E(Y) ="
+      },
+      {
+       "id": "sd",
+       "kind": "number",
+       "label": "SD(Y) ="
+      }
+     ],
+     "key": {
+      "e": {
+       "value": "1.84",
+       "sf": 3
+      },
+      "sd": {
+       "value": "0.946",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "The random variable $T$ is such that $T \\in \\{1, 3, 6, 10\\}$. Given that the four possible values of $T$ are equiprobable, find $\\text{E}(T)$ and $\\text{Var}(T)$.",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\text{E}(T) = 5, \\text{Var}(T) = 11.5$",
+     "inputs": [
+      {
+       "id": "e",
+       "kind": "number",
+       "label": "E(T) ="
+      },
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "Var(T) ="
+      }
+     ],
+     "key": {
+      "e": {
+       "value": "5"
+      },
+      "v": {
+       "value": "11.5",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "The following table shows the probability distribution for the random variable $V$.\n\nGiven that $\\text{E}(V) = 5.38$, find the value of $m$ and calculate $\\text{Var}(V)$.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/6B-q4.png",
+     "alt": "Probability distribution table for random variable V."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "",
+     "prompt": "",
+     "answer": "$m = 16; \\text{Var}(V) = 31.3956$",
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "m ="
+      },
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "Var(V) ="
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "16"
+      },
+      "v": {
+       "value": "31.3956"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "$R$ is a random variable such that $R \\in \\{10, 20, 70, 100\\}$. Given that $\\text{P}(R = r)$ is proportional to $r$, show that $\\text{E}(R) = 77$ and find $\\text{Var}(R)$.",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\text{Var}(R) = 831$",
+     "inputs": [
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "Var(R) ="
+      }
+     ],
+     "key": {
+      "v": {
+       "value": "831"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "The probability distribution for the random variable $W$ is given in the following table.\n\nGiven that $\\text{E}(W) = a$, find $a$ and evaluate $\\text{Var}(W)$.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/6B-q6.png",
+     "alt": "Probability distribution table for random variable W."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "",
+     "prompt": "",
+     "answer": "$a = 11; \\text{Var}(W) = 79.8$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "Var(W) ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "11"
+      },
+      "v": {
+       "value": "79.8",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": "M",
+   "stem": "The possible outcomes from a business venture are graded from 5 to 1, as shown in the following table.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/6B-q7.png",
+     "alt": "Table of grades, outcomes and probabilities."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "Calculate the expected grade and use it to describe the expected outcome of the venture. Find the standard deviation and explain what it gives a measure of in this case.",
+     "answer": "$\\text{E(grade)} = 3.54; \\text{SD(grade)} = 1.20$; A smallish profit.\n$\\text{SD} = 1.20$; variability of the profit.",
+     "inputs": [
+      {
+       "id": "e",
+       "kind": "number",
+       "label": "E(grade) ="
+      },
+      {
+       "id": "sd",
+       "kind": "number",
+       "label": "SD(grade) ="
+      }
+     ],
+     "key": {
+      "e": {
+       "value": "3.54",
+       "sf": 3
+      },
+      "sd": {
+       "value": "1.20",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "Investigate the expected outcome and the standard deviation when the grading is reversed (i.e. high profit is graded 1, and so on). Compare these outcomes with those from part a.",
+     "answer": "$\\text{E(grade)} = 2.46, \\text{SD(grade)} = 1.20$\nBoth are unchanged.",
+     "inputs": [
+      {
+       "id": "e",
+       "kind": "number",
+       "label": "E(grade) ="
+      },
+      {
+       "id": "sd",
+       "kind": "number",
+       "label": "SD(grade) ="
+      }
+     ],
+     "key": {
+      "e": {
+       "value": "2.46",
+       "sf": 3
+      },
+      "sd": {
+       "value": "1.20",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "Two ordinary fair dice are rolled. The discrete random variable $X$ is the lowest common multiple of the two numbers rolled.",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "Draw up the probability distribution table for $X$.",
+     "answer": "See table in answers.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "Find $\\text{E}(X)$ and $\\text{P}[X > \\text{E}(X)]$.",
+     "answer": "$\\text{E}(X) = 8\\frac{5}{12}; \\text{P}[X > \\text{E}(X)] = \\frac{1}{3}$",
+     "inputs": [
+      {
+       "id": "e",
+       "kind": "number",
+       "label": "E(X) ="
+      },
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P[X > E(X)] ="
+      }
+     ],
+     "key": {
+      "e": {
+       "value": "101/12"
+      },
+      "p": {
+       "value": "1/3"
+      }
+     }
+    },
+    {
+     "id": "q8c",
+     "label": "c",
+     "prompt": "Calculate $\\text{Var}(X)$.",
+     "answer": "$\\text{Var}(X) = 49\\frac{41}{48} \\text{ or } 49.9$",
+     "inputs": [
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "Var(X) ="
+      }
+     ],
+     "key": {
+      "v": {
+       "value": "2393/48"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "In a game, a player attempts to hit a target by throwing three darts. With each throw, a player has a $30\\%$ chance of hitting the target.",
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "a",
+     "prompt": "Draw up the probability distribution table for $H$, the number of times the target is hit in a game.",
+     "answer": "See table in answers.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q9b",
+     "label": "b",
+     "prompt": "How many times is the target expected to be hit in 1000 games?",
+     "answer": "900 times",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "900"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "Two students are randomly selected from a class of $12$ girls and $18$ boys.",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "Find the expected number of girls and the expected number of boys.",
+     "answer": "$\\text{E}(G) = 0.8; \\text{E}(B) = 1.2$",
+     "inputs": [
+      {
+       "id": "g",
+       "kind": "number",
+       "label": "E(G) ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "E(B) ="
+      }
+     ],
+     "key": {
+      "g": {
+       "value": "0.8"
+      },
+      "b": {
+       "value": "1.2"
+      }
+     }
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "Write the ratio of the expected number of girls to the expected number of boys in simplified form. What do you notice about this ratio?",
+     "answer": "$2 : 3$; It is the same as the ratio for the number of girls to boys in the class.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q10c",
+     "label": "c",
+     "prompt": "Calculate the variance of the number of girls selected.",
+     "answer": "$\\text{Var}(G) = 0.463 \\text{ or } \\frac{336}{725}$",
+     "inputs": [
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "Var(G) ="
+      }
+     ],
+     "key": {
+      "v": {
+       "value": "336/725"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "A sewing basket contains eight reels of cotton: four are green, three are red and one is yellow. Three reels of cotton are randomly selected from the basket.",
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "Show that the expected number of yellow cotton reels is $0.375$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q11b",
+     "label": "b",
+     "prompt": "Find the expected number of red cotton reels.",
+     "answer": "$\\text{E}(R) = 1.125$",
+     "inputs": [
+      {
+       "id": "e",
+       "kind": "number",
+       "label": "E(R) ="
+      }
+     ],
+     "key": {
+      "e": {
+       "value": "1.125"
+      }
+     }
+    },
+    {
+     "id": "q11c",
+     "label": "c",
+     "prompt": "Hence, state the expected number of green cotton reels.",
+     "answer": "$\\text{E}(G) = 1.5$",
+     "inputs": [
+      {
+       "id": "e",
+       "kind": "number",
+       "label": "E(G) ="
+      }
+     ],
+     "key": {
+      "e": {
+       "value": "1.5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": null,
+   "stem": "A company offers a $\\$1000$ cash loan to anyone earning a monthly salary of at least $\\$2000$. To secure the loan, the borrower signs a contract with a promise to repay the $\\$1000$ plus a fixed fee before 3 months have elapsed. Failure to do this gives the company a legal right to take $\\$1540$ from the borrower’s next salary before returning any amount that has been repaid.\n\nFrom past experience, the company predicts that $70\\%$ of borrowers succeed in repaying the loan plus the fixed fee before 3 months have elapsed.",
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "a",
+     "prompt": "Calculate the fixed fee that ensures the company an expected $40\\%$ profit from each $\\$1000$ loan.",
+     "answer": "$\\$340$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "340"
+      }
+     }
+    },
+    {
+     "id": "q12b",
+     "label": "b",
+     "prompt": "Assuming that the company charges the fee found in part a, how would it be possible, without changing the loan conditions, for the company’s expected profit from each $\\$1000$ loan to be greater than $40\\%$?",
+     "answer": "If the successful repayment rate is below $70\\%$.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": null,
+   "stem": "When a scout group of $8$ juniors and $12$ seniors meets on a Monday evening, one scout is randomly selected to hoist a flag. Let the variable $X$ represent the number of juniors selected over $n$ consecutive Monday evenings.",
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "a",
+     "prompt": "By drawing up the probability distribution table for $X$, or otherwise, show that $\\text{E}(X) = 1.2$ when $n = 3$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q13b",
+     "label": "b",
+     "prompt": "Find the number of Monday evenings over which $14$ juniors are expected to be selected to hoist the flag.",
+     "answer": "$n = 35$",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "n ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "35"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "tag": null,
+   "stem": "An ordinary fair die is rolled. If the die shows an odd number then $S$, the score awarded, is equal to that number. If the die shows an even number, then the die is rolled again. If on the second roll it shows an odd number, then that is the score awarded. If the die shows an even number on the second roll, the score awarded is equal to half of that even number.",
+   "parts": [
+    {
+     "id": "q14a",
+     "label": "a",
+     "prompt": "List the possible values of $S$ and draw up a probability distribution table.",
+     "answer": "$1, 2, 3, 5$. See table in answers.",
+     "inputs": [
+      {
+       "id": "s",
+       "kind": "numbers",
+       "label": "Values of S:"
+      }
+     ],
+     "key": {
+      "s": {
+       "values": [
+        "1",
+        "2",
+        "3",
+        "5"
+       ]
+      }
+     }
+    },
+    {
+     "id": "q14b",
+     "label": "b",
+     "prompt": "Find $\\text{P}[S > \\text{E}(S)]$.",
+     "answer": "$\\text{P}(S > 2\\frac{2}{3}) = \\frac{7}{12}$",
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P[S > E(S)] ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "7/12"
+      }
+     }
+    },
+    {
+     "id": "q14c",
+     "label": "c",
+     "prompt": "Calculate the exact value of $\\text{Var}(S)$.",
+     "answer": "$\\text{Var}(S) = 2\\frac{17}{48}$",
+     "inputs": [
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "Var(S) ="
+      }
+     ],
+     "key": {
+      "v": {
+       "value": "113/48"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "tag": "PS",
+   "stem": "A fair 4-sided spinner with sides labelled $A$, $B$, $B$, $B$ is spun four times.",
+   "parts": [
+    {
+     "id": "q15a",
+     "label": "a",
+     "prompt": "Show that there are six equally likely ways to obtain exactly two $B$s with the four spins.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q15b",
+     "label": "b",
+     "prompt": "By drawing up the probability distribution table for $X$, the number of times the spinner comes to rest on $B$, find the value of $\\dfrac{\\text{Var}(X)}{\\text{E}(X)}$.",
+     "answer": "$\\dfrac{\\text{Var}(X)}{\\text{E}(X)} = \\dfrac{1}{4}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Var(X)/E(X) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/4"
+      }
+     }
+    },
+    {
+     "id": "q15c",
+     "label": "c",
+     "prompt": "What, in the context of this question, does the value found in part b represent?",
+     "answer": "the probability of not obtaining $B$ with each spin.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  }
+ ]
+}

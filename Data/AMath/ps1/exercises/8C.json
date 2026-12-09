@@ -1,0 +1,917 @@
+{
+ "chapter": "ps1-normal-distribution",
+ "exercise": "8C",
+ "section": "8.2",
+ "version": 1,
+ "title": "Exercise 8C",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 8,
+  "exercise": "Exercise 8C",
+  "printed": [
+   203,
+   206
+  ],
+  "pdf": [
+   215,
+   218
+  ],
+  "answers": {
+   "printed": [
+    242
+   ],
+   "pdf": [
+    254
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Standardise the appropriate value(s) of the normal variable $X$ represented in each diagram, and find the required probabilities correct to 3 significant figures.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "Find $\\text{P}(X \\leqslant 11)$, given that $X \\sim \\text{N}(8, 25)$.",
+     "answer": "$0.726$",
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.726",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "Find $\\text{P}(X < 69.1)$, given that $X \\sim \\text{N}(72, 11)$.",
+     "answer": "$0.191$",
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.191",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "Find $\\text{P}(3 < X < 7)$, given that $X \\sim \\text{N}(5, 5)$.",
+     "answer": "$0.629$",
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.629",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    }
+   ],
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/8C-q1.png",
+     "alt": "Normal distribution curve showing the area to the left of 11. Mean is 8."
+    },
+    {
+     "src": "/amath/figures/ps1/8C-q1b.png",
+     "alt": "Normal distribution curve showing the area to the left of 69.1. Mean is 72."
+    },
+    {
+     "src": "/amath/figures/ps1/8C-q1c.png",
+     "alt": "Normal distribution curve showing the area between 3 and 7. Mean is 5."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Calculate the required probabilities correct to 3 significant figures.",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "Find $\\text{P}(X \\leqslant 9.7)$ and $\\text{P}(X > 9.7)$, given that $X \\sim \\text{N}(6.2, 6.25)$.",
+     "answer": "$0.919$ and $0.0808$",
+     "inputs": [
+      {
+       "id": "p1",
+       "kind": "number",
+       "label": "P(X ≤ 9.7) ="
+      },
+      {
+       "id": "p2",
+       "kind": "number",
+       "label": "P(X > 9.7) ="
+      }
+     ],
+     "key": {
+      "p1": {
+       "value": "0.919",
+       "sf": 3,
+       "tol": 0.001
+      },
+      "p2": {
+       "value": "0.0808",
+       "sf": 3,
+       "tol": 0.0001
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "Find $\\text{P}(X \\leqslant 5)$ and $\\text{P}(X > 5)$, given that $X \\sim \\text{N}(3, 49)$.",
+     "answer": "$0.613$ and $0.387$",
+     "inputs": [
+      {
+       "id": "p1",
+       "kind": "number",
+       "label": "P(X ≤ 5) ="
+      },
+      {
+       "id": "p2",
+       "kind": "number",
+       "label": "P(X > 5) ="
+      }
+     ],
+     "key": {
+      "p1": {
+       "value": "0.613",
+       "sf": 3,
+       "tol": 0.001
+      },
+      "p2": {
+       "value": "0.387",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "Find $\\text{P}(X > 33.4)$ and $\\text{P}(X \\leqslant 33.4)$, given that $X \\sim \\text{N}(37, 4)$.",
+     "answer": "$0.964$ and $0.0359$",
+     "inputs": [
+      {
+       "id": "p1",
+       "kind": "number",
+       "label": "P(X > 33.4) ="
+      },
+      {
+       "id": "p2",
+       "kind": "number",
+       "label": "P(X ≤ 33.4) ="
+      }
+     ],
+     "key": {
+      "p1": {
+       "value": "0.964",
+       "sf": 3,
+       "tol": 0.001
+      },
+      "p2": {
+       "value": "0.0359",
+       "sf": 3,
+       "tol": 0.0001
+      }
+     }
+    },
+    {
+     "id": "q2d",
+     "label": "d",
+     "prompt": "Find $\\text{P}(X < 13.5)$ and $\\text{P}(X \\geqslant 13.5)$, given that $X \\sim \\text{N}(20, 15)$.",
+     "answer": "$0.0467$ and $0.953$",
+     "inputs": [
+      {
+       "id": "p1",
+       "kind": "number",
+       "label": "P(X < 13.5) ="
+      },
+      {
+       "id": "p2",
+       "kind": "number",
+       "label": "P(X ≥ 13.5) ="
+      }
+     ],
+     "key": {
+      "p1": {
+       "value": "0.0467",
+       "sf": 3,
+       "tol": 0.0001
+      },
+      "p2": {
+       "value": "0.953",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q2e",
+     "label": "e",
+     "prompt": "Find $\\text{P}(X > 91)$ and $\\text{P}(X \\leqslant 91)$, given that $X \\sim \\text{N}(80, 375)$.",
+     "answer": "$0.285$ and $0.715$",
+     "inputs": [
+      {
+       "id": "p1",
+       "kind": "number",
+       "label": "P(X > 91) ="
+      },
+      {
+       "id": "p2",
+       "kind": "number",
+       "label": "P(X ≤ 91) ="
+      }
+     ],
+     "key": {
+      "p1": {
+       "value": "0.285",
+       "sf": 3,
+       "tol": 0.001
+      },
+      "p2": {
+       "value": "0.715",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q2f",
+     "label": "f",
+     "prompt": "Find $\\text{P}(1 \\leqslant X < 21)$, given that $X \\sim \\text{N}(11, 25)$.",
+     "answer": "$0.954$",
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.954",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q2g",
+     "label": "g",
+     "prompt": "Find $\\text{P}(2 \\leqslant X < 5)$, given that $X \\sim \\text{N}(3, 7)$.",
+     "answer": "$0.423$",
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.423",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q2h",
+     "label": "h",
+     "prompt": "Find $\\text{P}(6.2 \\geqslant X \\geqslant 8.8)$, given that $X \\sim \\text{N}(7, 1.44)$. [Read carefully.]",
+     "answer": "$0.319$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q2i",
+     "label": "i",
+     "prompt": "Find $\\text{P}(26 \\leqslant X < 28)$, given that $X \\sim \\text{N}(25, 6)$.",
+     "answer": "$0.231$",
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.231",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q2j",
+     "label": "j",
+     "prompt": "Find $\\text{P}(8 \\leqslant X < 10)$, given that $X \\sim \\text{N}(12, 2.56)$.",
+     "answer": "$0.0994$",
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.0994",
+       "sf": 3,
+       "tol": 0.0001
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "Find $a$, given that $X \\sim \\text{N}(30, 16)$ and that $\\text{P}(X \\leqslant a) = 0.8944$.",
+     "answer": "$a = 35.0$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "35.0",
+       "sf": 3,
+       "tol": 0.1
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "Find $b$, given that $X \\sim \\text{N}(12, 4)$ and that $\\text{P}(X \\leqslant b) = 0.9599$.",
+     "answer": "$b = 15.5$",
+     "inputs": [
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "b": {
+       "value": "15.5",
+       "sf": 3,
+       "tol": 0.1
+      }
+     }
+    },
+    {
+     "id": "q3c",
+     "label": "c",
+     "prompt": "Find $c$, given that $X \\sim \\text{N}(23, 9)$ and that $\\text{P}(X > c) = 0.9332$.",
+     "answer": "$c = 18.5$",
+     "inputs": [
+      {
+       "id": "c",
+       "kind": "number",
+       "label": "c ="
+      }
+     ],
+     "key": {
+      "c": {
+       "value": "18.5",
+       "sf": 3,
+       "tol": 0.1
+      }
+     }
+    },
+    {
+     "id": "q3d",
+     "label": "d",
+     "prompt": "Find $d$, given that $X \\sim \\text{N}(17, 25)$ and that $\\text{P}(X > d) = 0.0951$.",
+     "answer": "$d = 23.6$",
+     "inputs": [
+      {
+       "id": "d",
+       "kind": "number",
+       "label": "d ="
+      }
+     ],
+     "key": {
+      "d": {
+       "value": "23.6",
+       "sf": 3,
+       "tol": 0.1
+      }
+     }
+    },
+    {
+     "id": "q3e",
+     "label": "e",
+     "prompt": "Find $e$, given that $X \\sim \\text{N}(100, 64)$ and that $\\text{P}(X > e) = 0.95$.",
+     "answer": "$e = 86.8$",
+     "inputs": [
+      {
+       "id": "e",
+       "kind": "number",
+       "label": "e ="
+      }
+     ],
+     "key": {
+      "e": {
+       "value": "86.8",
+       "sf": 3,
+       "tol": 0.1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "Find $f$, given that $X \\sim \\text{N}(10, 7)$ and that $\\text{P}(f \\leqslant X < 13.3) = 0.1922$.",
+     "answer": "$f = 11.4$",
+     "inputs": [
+      {
+       "id": "f",
+       "kind": "number",
+       "label": "f ="
+      }
+     ],
+     "key": {
+      "f": {
+       "value": "11.4",
+       "sf": 3,
+       "tol": 0.1
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "Find $g$, given that $X \\sim \\text{N}(45, 50)$ and that $\\text{P}(g \\leqslant X < 55) = 0.5486$.",
+     "answer": "$g = 42.7$",
+     "inputs": [
+      {
+       "id": "g",
+       "kind": "number",
+       "label": "g ="
+      }
+     ],
+     "key": {
+      "g": {
+       "value": "42.7",
+       "sf": 3,
+       "tol": 0.1
+      }
+     }
+    },
+    {
+     "id": "q4c",
+     "label": "c",
+     "prompt": "Find $h$, given that $X \\sim \\text{N}(7, 2)$ and that $\\text{P}(8 \\leqslant X < h) = 0.216$.",
+     "answer": "$h = 9.80$",
+     "inputs": [
+      {
+       "id": "h",
+       "kind": "number",
+       "label": "h ="
+      }
+     ],
+     "key": {
+      "h": {
+       "value": "9.80",
+       "dp": 2,
+       "tol": 0.01
+      }
+     }
+    },
+    {
+     "id": "q4d",
+     "label": "d",
+     "prompt": "Find $j$, given that $X \\sim \\text{N}(20, 11)$ and that $\\text{P}(j \\leqslant X < 22) = 0.5$.",
+     "answer": "$j = 17.5$",
+     "inputs": [
+      {
+       "id": "j",
+       "kind": "number",
+       "label": "j ="
+      }
+     ],
+     "key": {
+      "j": {
+       "value": "17.5",
+       "sf": 3,
+       "tol": 0.1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "$X$ is normally distributed with mean $4$ and variance $6$. Find the probability that $X$ takes a negative value.",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "",
+     "prompt": "",
+     "answer": "$0.0513$",
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.0513",
+       "sf": 3,
+       "tol": 0.0001
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "Given that $X \\sim \\text{N}\\left(\\mu, \\frac{4}{9}\\mu^2\\right)$ where $\\mu > 0$, find $\\text{P}(X < 2\\mu)$.",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "",
+     "prompt": "",
+     "answer": "$0.933$",
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.933",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "If $T \\sim \\text{N}(10, \\sigma^2)$ and $\\text{P}(T > 14.7) = 0.04$, find the value of $\\sigma$.",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\sigma = 2.68$",
+     "inputs": [
+      {
+       "id": "sigma",
+       "kind": "number",
+       "label": "σ ="
+      }
+     ],
+     "key": {
+      "sigma": {
+       "value": "2.68",
+       "sf": 3,
+       "tol": 0.01
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "It is given that $V \\sim \\text{N}(\\mu, 13)$ and $\\text{P}(V < 15) = 0.75$. Find the value of $\\mu$.",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\mu = 12.6$",
+     "inputs": [
+      {
+       "id": "mu",
+       "kind": "number",
+       "label": "μ ="
+      }
+     ],
+     "key": {
+      "mu": {
+       "value": "12.6",
+       "sf": 3,
+       "tol": 0.1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "The variable $W \\sim \\text{N}(\\mu, \\sigma^2)$. Given that $\\mu = 4\\sigma$ and $\\text{P}(W < 83) = 0.95$, find the value of $\\mu$ and of $\\sigma$.",
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\mu = 58.8, \\sigma = 14.7$",
+     "inputs": [
+      {
+       "id": "mu",
+       "kind": "number",
+       "label": "μ ="
+      },
+      {
+       "id": "sigma",
+       "kind": "number",
+       "label": "σ ="
+      }
+     ],
+     "key": {
+      "mu": {
+       "value": "58.8",
+       "sf": 3,
+       "tol": 0.1
+      },
+      "sigma": {
+       "value": "14.7",
+       "sf": 3,
+       "tol": 0.1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "$X$ has a normal distribution in which $\\sigma = \\mu - 30$ and $\\text{P}(X \\geqslant 12) = 0.9$. Find the value of $\\mu$ and of $\\sigma$.",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\mu = 93.8, \\sigma = 63.8$",
+     "inputs": [
+      {
+       "id": "mu",
+       "kind": "number",
+       "label": "μ ="
+      },
+      {
+       "id": "sigma",
+       "kind": "number",
+       "label": "σ ="
+      }
+     ],
+     "key": {
+      "mu": {
+       "value": "93.8",
+       "sf": 3,
+       "tol": 0.1
+      },
+      "sigma": {
+       "value": "63.8",
+       "sf": 3,
+       "tol": 0.1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "The variable $Q \\sim \\text{N}(\\mu, \\sigma^2)$. Given that $\\text{P}(Q < 1.288) = 0.281$ and $\\text{P}(Q < 6.472) = 0.591$, find the value of $\\mu$ and of $\\sigma$, and calculate the $\\text{P}(4 \\leqslant Q < 5)$.",
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\mu = 5.00, \\sigma = 6.40; 0.0620$",
+     "inputs": [
+      {
+       "id": "mu",
+       "kind": "number",
+       "label": "μ ="
+      },
+      {
+       "id": "sigma",
+       "kind": "number",
+       "label": "σ ="
+      },
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P(4 ≤ Q < 5) ="
+      }
+     ],
+     "key": {
+      "mu": {
+       "value": "5.00",
+       "dp": 2,
+       "tol": 0.01
+      },
+      "sigma": {
+       "value": "6.40",
+       "dp": 2,
+       "tol": 0.01
+      },
+      "p": {
+       "value": "0.0620",
+       "sf": 3,
+       "tol": 0.0001
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": null,
+   "stem": "For the variable $V \\sim \\text{N}(\\mu, \\sigma^2)$, it is given that $\\text{P}(V < 8.4) = 0.7509$ and $\\text{P}(V > 9.2) = 0.1385$.\nFind the value of $\\mu$ and of $\\sigma$, and calculate $\\text{P}(V \\leqslant 10)$.",
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\mu = 7.08, \\sigma = 1.95; 0.933$",
+     "inputs": [
+      {
+       "id": "mu",
+       "kind": "number",
+       "label": "μ ="
+      },
+      {
+       "id": "sigma",
+       "kind": "number",
+       "label": "σ ="
+      },
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P(V ≤ 10) ="
+      }
+     ],
+     "key": {
+      "mu": {
+       "value": "7.08",
+       "sf": 3,
+       "tol": 0.01
+      },
+      "sigma": {
+       "value": "1.95",
+       "sf": 3,
+       "tol": 0.01
+      },
+      "p": {
+       "value": "0.933",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": null,
+   "stem": "Find the value of $\\mu$ and of $\\sigma$ and calculate $\\text{P}(W > 6.48)$ for the variable $W \\sim \\text{N}(\\mu, \\sigma^2)$, given that $\\text{P}(W \\geqslant 4.75) = 0.6858$ and $\\text{P}(W \\leqslant 2.25) = 0.0489$.",
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\mu = 5.78, \\sigma = 2.13; 0.372$",
+     "inputs": [
+      {
+       "id": "mu",
+       "kind": "number",
+       "label": "μ ="
+      },
+      {
+       "id": "sigma",
+       "kind": "number",
+       "label": "σ ="
+      },
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P(W > 6.48) ="
+      }
+     ],
+     "key": {
+      "mu": {
+       "value": "5.78",
+       "sf": 3,
+       "tol": 0.01
+      },
+      "sigma": {
+       "value": "2.13",
+       "sf": 3,
+       "tol": 0.01
+      },
+      "p": {
+       "value": "0.372",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "tag": null,
+   "stem": "$X$ has a normal distribution, such that $\\text{P}(X > 147.0) = 0.0136$ and $\\text{P}(X \\leqslant 59.0) = 0.0038$.\nUse this information to calculate the probability that $80.0 \\leqslant X < 130.0$.",
+   "parts": [
+    {
+     "id": "q14a",
+     "label": "",
+     "prompt": "",
+     "answer": "$0.831$",
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.831",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

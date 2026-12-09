@@ -359,6 +359,17 @@ public class AMathCourseTests : IDisposable
     }
 
     [Fact]
+    public void Every_chapter_of_Pure_1_and_Probability_and_Statistics_1_has_the_books_exercises()
+    {
+        var chapters = Catalog.Chapters.Where(c => c.Key.StartsWith("pm1-") || c.Key.StartsWith("ps1-")).ToList();
+        Assert.Equal(17, chapters.Count);
+        Assert.All(chapters, c => Assert.NotEmpty(c.Exercises));
+        Assert.Equal(new[] { "1A", "1B", "1C", "1D", "1E", "1F", "1G", "1H", "1I" }, Catalog.ByKey("pm1-quadratics")!.Exercises.Select(e => e.Id));
+        Assert.Equal(new[] { "8A", "8B", "8C", "8D", "8E" }, Catalog.ByKey("ps1-normal-distribution")!.Exercises.Select(e => e.Id));
+        Assert.Equal(95, chapters.Sum(c => c.Exercises.Count));
+    }
+
+    [Fact]
     public async Task An_exercise_becomes_homework_questions_with_the_books_answers_and_figures()
     {
         using var env = new FakeWebHostEnvironment();

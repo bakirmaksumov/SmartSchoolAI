@@ -1,0 +1,633 @@
+{
+ "chapter": "pm1-differentiation",
+ "exercise": "7D",
+ "section": "7.4",
+ "version": 1,
+ "title": "Exercise 7D",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 7,
+  "exercise": "Exercise 7D",
+  "printed": [
+   206,
+   209
+  ],
+  "pdf": [
+   218,
+   221
+  ],
+  "answers": {
+   "printed": [
+    310,
+    311
+   ],
+   "pdf": [
+    322,
+    323
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Find $\\dfrac{\\text{d}^2y}{\\text{d}x^2}$ for each of the following functions.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$y = x^2 + 8x - 4$",
+     "answer": "$2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "d^2y/dx^2 ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$y = 5x^3 - 7x^2 + 5$",
+     "answer": "$30x - 14$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "d^2y/dx^2 ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "30x - 14"
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$y = 2 - \\dfrac{6}{x^2}$",
+     "answer": "$-\\dfrac{36}{x^4}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "d^2y/dx^2 ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-36/x^4"
+      }
+     }
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "$y = (2x - 3)^4$",
+     "answer": "$48(2x - 3)^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "d^2y/dx^2 ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "48(2x - 3)^2"
+      }
+     }
+    },
+    {
+     "id": "q1e",
+     "label": "e",
+     "prompt": "$y = \\sqrt{4x - 9}$",
+     "answer": "$-\\dfrac{4}{\\sqrt{(4x - 9)^3}}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "d^2y/dx^2 ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-4/sqrt((4x - 9)^3)"
+      }
+     }
+    },
+    {
+     "id": "q1f",
+     "label": "f",
+     "prompt": "$y = \\dfrac{2}{\\sqrt{3x + 1}}$",
+     "answer": "$\\dfrac{27}{2\\sqrt{(3x + 1)^5}}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "d^2y/dx^2 ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "27/(2sqrt((3x + 1)^5))"
+      }
+     }
+    },
+    {
+     "id": "q1g",
+     "label": "g",
+     "prompt": "$y = \\dfrac{2x - 5}{x^2}$",
+     "answer": "$\\dfrac{4x - 30}{x^4}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "d^2y/dx^2 ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "(4x - 30)/x^4"
+      }
+     }
+    },
+    {
+     "id": "q1h",
+     "label": "h",
+     "prompt": "$y = 2x^2(5 - 3x + x^2)$",
+     "answer": "$24x^2 - 36x + 20$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "d^2y/dx^2 ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "24x^2 - 36x + 20"
+      }
+     }
+    },
+    {
+     "id": "q1i",
+     "label": "i",
+     "prompt": "$y = \\dfrac{5x - 4}{\\sqrt{x}}$",
+     "answer": "$-\\dfrac{5x + 12}{4\\sqrt{x^5}}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "d^2y/dx^2 ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-(5x + 12)/(4sqrt(x^5))"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Find $\\text{f}''(x)$ for each of the following functions.",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "$\\text{f}(x) = \\dfrac{5}{x^2} - \\dfrac{3}{2x^5}$",
+     "answer": "$\\dfrac{30}{x^4} - \\dfrac{45}{x^7}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "f''(x) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "30/x^4 - 45/x^7"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "$\\text{f}(x) = \\dfrac{4x^2 - 3}{2x}$",
+     "answer": "$-\\dfrac{3}{x^3}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "f''(x) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-3/x^3"
+      }
+     }
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "$\\text{f}(x) = \\dfrac{2x - 3\\sqrt{x}}{x^2}$",
+     "answer": "$\\dfrac{4}{x^3} - \\dfrac{45}{4\\sqrt{x^7}}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "f''(x) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "4/x^3 - 45/(4sqrt(x^7))"
+      }
+     }
+    },
+    {
+     "id": "q2d",
+     "label": "d",
+     "prompt": "$\\text{f}(x) = \\sqrt{1 - 3x}$",
+     "answer": "$-\\dfrac{9}{4\\sqrt{(1 - 3x)^3}}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "f''(x) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-9/(4sqrt((1 - 3x)^3))"
+      }
+     }
+    },
+    {
+     "id": "q2e",
+     "label": "e",
+     "prompt": "$\\text{f}(x) = x^2\\left(\\sqrt{x} - 3\\right)$",
+     "answer": "$\\dfrac{15\\sqrt{x}}{4} - 6$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "f''(x) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "15sqrt(x)/4 - 6"
+      }
+     }
+    },
+    {
+     "id": "q2f",
+     "label": "f",
+     "prompt": "$\\text{f}(x) = \\dfrac{15}{\\sqrt[3]{2x + 1}}$",
+     "answer": "$\\dfrac{80}{3\\sqrt[3]{(2x + 1)^7}}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "f''(x) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "80/(3(2x + 1)^(7/3))"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Given that $y = 4x - (2x - 1)^4$, find $\\dfrac{\\text{d}y}{\\text{d}x}$ and $\\dfrac{\\text{d}^2y}{\\text{d}x^2}$.",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "",
+     "prompt": "",
+     "answer": "$4 - 8(2x - 1)^3, -48(2x - 1)^2$",
+     "inputs": [
+      {
+       "id": "dydx",
+       "kind": "expression",
+       "label": "dy/dx ="
+      },
+      {
+       "id": "d2ydx2",
+       "kind": "expression",
+       "label": "d^2y/dx^2 ="
+      }
+     ],
+     "key": {
+      "dydx": {
+       "value": "4 - 8(2x - 1)^3"
+      },
+      "d2ydx2": {
+       "value": "-48(2x - 1)^2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "Given that $\\text{f}(x) = x^3 + 2x^2 - 3x - 1$, find:",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "$\\text{f}(1)$",
+     "answer": "$-1$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "f(1) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-1"
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "$\\text{f}'(1)$",
+     "answer": "$4$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "f'(1) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "4"
+      }
+     }
+    },
+    {
+     "id": "q4c",
+     "label": "c",
+     "prompt": "$\\text{f}''(1)$",
+     "answer": "$10$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "f''(1) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "10"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "Given that $\\text{f}'(x) = \\dfrac{3}{(2x - 1)^8}$, find $\\text{f}''(x)$.",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "",
+     "prompt": "",
+     "answer": "$-\\dfrac{48}{(2x - 1)^9}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "f''(x) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-48/(2x - 1)^9"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "Given that $\\text{f}(x) = \\dfrac{2}{\\sqrt{1 - 2x}}$, find the value of $\\text{f}''(-4)$.",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\dfrac{2}{81}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "f''(-4) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2/81"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "A curve has equation $y = 2x^3 - 21x^2 + 60x + 5$. Copy and complete the table to show whether $\\dfrac{\\text{d}y}{\\text{d}x}$ and $\\dfrac{\\text{d}^2y}{\\text{d}x^2}$ are positive (+), negative ($-$) or zero ($0$) for the given values of $x$.\n\n\n$$\\begin{array}{|l|c|c|c|c|c|c|c|c|}\\hline x & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\\\ \\hline \\frac{\\text{d}y}{\\text{d}x} & \\text{} & \\text{} & \\text{} & \\text{} & \\text{} & \\text{} & \\text{} & \\text{} \\\\ \\hline \\frac{\\text{d}^2y}{\\text{d}x^2} & \\text{} & \\text{} & \\text{} & \\text{} & \\text{} & \\text{} & \\text{} & \\text{} \\\\ \\hline\\end{array}$$\n",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/7D-q7.png",
+     "alt": "Table of signs for first and second derivatives"
+    }
+   ],
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "",
+     "prompt": "",
+     "answer": "Table completed: dy/dx: +, +, 0, -, -, 0, +, +; d^2y/dx^2: -, -, -, -, +, +, +, +",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "A curve has equation $y = x^3 - 6x^2 - 15x - 7$. Find the range of values of $x$ for which both $\\dfrac{\\text{d}y}{\\text{d}x}$ and $\\dfrac{\\text{d}^2y}{\\text{d}x^2}$ are positive.",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "",
+     "prompt": "",
+     "answer": "$x > 5$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "x >"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "Given that $y = x^2 - 2x + 5$, show that $4\\dfrac{\\text{d}^2y}{\\text{d}x^2} + (x - 1)\\dfrac{\\text{d}y}{\\text{d}x} = 2y$.",
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "",
+     "prompt": "",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "Given that $y = 4\\sqrt{x}$, show that $4x^2\\dfrac{\\text{d}^2y}{\\text{d}x^2} + 4x\\dfrac{\\text{d}y}{\\text{d}x} = y$.",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "",
+     "prompt": "",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "A curve has equation $y = x^3 + 2x^2 - 4x + 6$.",
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "Show that $\\dfrac{\\text{d}y}{\\text{d}x} = 0$ when $x = -2$ and when $x = \\dfrac{2}{3}$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q11b",
+     "label": "b",
+     "prompt": "Find the value of $\\dfrac{\\text{d}^2y}{\\text{d}x^2}$ when $x = -2$ and when $x = \\dfrac{2}{3}$.",
+     "answer": "$-8, 8$",
+     "inputs": [
+      {
+       "id": "x1",
+       "kind": "number",
+       "label": "x = -2: d^2y/dx^2 ="
+      },
+      {
+       "id": "x2",
+       "kind": "number",
+       "label": "x = 2/3: d^2y/dx^2 ="
+      }
+     ],
+     "key": {
+      "x1": {
+       "value": "-8"
+      },
+      "x2": {
+       "value": "8"
+      }
+     },
+     "anyOrder": [
+      [
+       "x1"
+      ],
+      [
+       "x2"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": null,
+   "stem": "A curve has equation $y = \\dfrac{ax + b}{x^2}$. Given that $\\dfrac{\\text{d}y}{\\text{d}x} = 0$ and $\\dfrac{\\text{d}^2y}{\\text{d}x^2} = \\dfrac{1}{2}$ when $x = 2$, find the value of $a$ and the value of $b$.",
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "",
+     "prompt": "",
+     "answer": "$a = -4, b = 4$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "-4"
+      },
+      "b": {
+       "value": "4"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

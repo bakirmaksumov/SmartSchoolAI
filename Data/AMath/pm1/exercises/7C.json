@@ -1,0 +1,781 @@
+{
+ "chapter": "pm1-differentiation",
+ "exercise": "7C",
+ "section": "7.3",
+ "version": 1,
+ "title": "Exercise 7C",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 7,
+  "exercise": "Exercise 7C",
+  "printed": [
+   203,
+   206
+  ],
+  "pdf": [
+   215,
+   218
+  ],
+  "answers": {
+   "printed": [
+    310
+   ],
+   "pdf": [
+    322
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Find the equation of the tangent to each curve at the given point.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$y = x^2 - 3x + 2$ at the point $(3, 2)$",
+     "answer": "$y = 3x - 7$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "3x - 7"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$y = (2x - 5)^4$ at the point $(2, 1)$",
+     "answer": "$8x + y = 17$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "17 - 8x"
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$y = \\dfrac{x^3 - 5}{x}$ at the point $(-1, 6)$",
+     "answer": "$y = 3x + 9$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "3x + 9"
+      }
+     }
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "$y = 2\\sqrt{x - 5}$ at the point $(9, 4)$",
+     "answer": "$2y = x - 1$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "(x - 1)/2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Find the equation of the normal to each curve at the given point.",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "$y = 3x^3 + x^2 - 4x + 1$ at the point $(0, 1)$",
+     "answer": "$4y = x + 4$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "(x + 4)/4"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "$y = \\dfrac{3}{\\sqrt[3]{x + 1}}$ at the point $(-2, -3)$",
+     "answer": "$y = x - 1$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "x - 1"
+      }
+     }
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "$y = (5 - 2x)^3$ at the point $(3, -1)$",
+     "answer": "$x - 6y = 9$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "(x - 9)/6"
+      }
+     }
+    },
+    {
+     "id": "q2d",
+     "label": "d",
+     "prompt": "$y = \\dfrac{20}{x^2 + 1}$ at the point $(3, 2)$",
+     "answer": "$5x - 6y = 3$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "(5x - 3)/6"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "A curve passes through the point $A\\left(2, \\dfrac{1}{2}\\right)$ and has equation $y = \\dfrac{8}{(x + 2)^2}$.",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "Find the equation of the tangent to the curve at the point $A$.",
+     "answer": "$x + 4y = 4$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "(4 - x)/4"
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "Find the equation of the normal to the curve at the point $A$.",
+     "answer": "$y = 4x - 7.5$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "4x - 7.5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "The equation of a curve is $y = 5 - 3x - 2x^2$.",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "Show that the equation of the normal to the curve at the point $(-2, 3)$ is $x + 5y = 13$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "Find the coordinates of the point at which the normal meets the curve again.",
+     "answer": "$(0.6, 2.48)$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "0.6"
+      },
+      "y": {
+       "value": "2.48",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "The normal to the curve $y = x^3 - 5x + 3$ at the point $(-1, 7)$ intersects the $y$-axis at the point $P$.\nFind the coordinates of $P$.",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "",
+     "prompt": "",
+     "answer": "$(0, 7.5)$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "0"
+      },
+      "y": {
+       "value": "7.5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "The tangents to the curve $y = 5 - 3x - x^2$ at the points $(-1, 7)$ and $(-4, 1)$ meet at the point $Q$.\nFind the coordinates of $Q$.",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "",
+     "prompt": "",
+     "answer": "$(-2.5, 8.5)$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "-2.5"
+      },
+      "y": {
+       "value": "8.5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "The normal to the curve $y = 4 - 2\\sqrt{x}$ at the point $P(16, -4)$ meets the $x$-axis at the point $Q$.",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "Find the equation of the normal $PQ$.",
+     "answer": "$y = 4x - 68$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "4x - 68"
+      }
+     }
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "Find the coordinates of $Q$.",
+     "answer": "$(17, 0)$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "17"
+      },
+      "y": {
+       "value": "0"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "The equation of a curve is $y = 2x - \\dfrac{10}{x^2} + 8$.",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "Find $\\dfrac{\\text{d}y}{\\text{d}x}$.",
+     "answer": "$2 + \\dfrac{20}{x^3}$",
+     "inputs": [
+      {
+       "id": "dydx",
+       "kind": "expression",
+       "label": "dy/dx ="
+      }
+     ],
+     "key": {
+      "dydx": {
+       "value": "2 + 20/x^3"
+      }
+     }
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "Show that the normal to the curve at the point $\\left(-4, -\\dfrac{5}{8}\\right)$ meets the $y$-axis at the point $(0, -3)$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "The normal to the curve $y = \\dfrac{6}{\\sqrt{x - 2}}$ at the point $(3, 6)$ meets the $x$-axis at $P$ and the $y$-axis at $Q$.\nFind the midpoint of $PQ$.",
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "",
+     "prompt": "",
+     "answer": "$(-7.5, 2.5)$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "-7.5"
+      },
+      "y": {
+       "value": "2.5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "A curve has equation $y = x^5 - 8x^3 + 16x$. The normal at the point $P(1, 9)$ and the tangent at the point $Q(-1, -9)$ intersect at the point $R$.\nFind the coordinates of $R$.",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "",
+     "prompt": "",
+     "answer": "$(-6.2, 6.6)$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "-6.2"
+      },
+      "y": {
+       "value": "6.6"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "A curve has equation $y = 2\\left(\\sqrt{x} - 1\\right)^3 + 2$. The normal at the point $P(4, 4)$ and the normal at the point $Q(9, 18)$ intersect at the point $R$.",
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "Find the coordinates of $R$.",
+     "answer": "$(-32.6, 28.4)$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "-32.6",
+       "sf": 3
+      },
+      "y": {
+       "value": "28.4",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q11b",
+     "label": "b",
+     "prompt": "Find the area of triangle $PQR$.",
+     "answer": "$317.2 \\text{ units}^2$",
+     "inputs": [
+      {
+       "id": "area",
+       "kind": "number",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "area": {
+       "value": "317.2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": null,
+   "stem": "A curve has equation $y = 3x + \\dfrac{12}{x}$ and passes through the points $A(2, 12)$ and $B(6, 20)$. At each of the points $C$ and $D$ on the curve, the tangent is parallel to $AB$.",
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "a",
+     "prompt": "Find the coordinates of the points $C$ and $D$. Give your answer in exact form.",
+     "answer": "$(2\\sqrt{3}, 8\\sqrt{3}), (-2\\sqrt{3}, -8\\sqrt{3})$",
+     "inputs": [
+      {
+       "id": "x1",
+       "kind": "number",
+       "label": "C: x ="
+      },
+      {
+       "id": "y1",
+       "kind": "number",
+       "label": "y ="
+      },
+      {
+       "id": "x2",
+       "kind": "number",
+       "label": "D: x ="
+      },
+      {
+       "id": "y2",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x1": {
+       "value": "2sqrt(3)"
+      },
+      "y1": {
+       "value": "8sqrt(3)"
+      },
+      "x2": {
+       "value": "-2sqrt(3)"
+      },
+      "y2": {
+       "value": "-8sqrt(3)"
+      }
+     },
+     "anyOrder": [
+      [
+       "x1",
+       "y1"
+      ],
+      [
+       "x2",
+       "y2"
+      ]
+     ]
+    },
+    {
+     "id": "q12b",
+     "label": "b",
+     "prompt": "Find the equation of the perpendicular bisector of $CD$.",
+     "answer": "$x + 4y = 0$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "-x/4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": null,
+   "stem": "The curve $y = x(x - 1)(x + 2)$ crosses the $x$-axis at the points $O(0, 0)$, $A(1, 0)$ and $B(-2, 0)$. The normals to the curve at the points $A$ and $B$ meet at the point $C$.\nFind the coordinates of the point $C$.",
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "",
+     "prompt": "",
+     "answer": "$(4, -1)$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "4"
+      },
+      "y": {
+       "value": "-1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "tag": null,
+   "stem": "A curve has equation $y = \\dfrac{5}{2 - 3x}$ and passes through the points $P(-1, 1)$. Find the equation of the tangent to the curve at $P$ and find the angle that this tangent makes with the $x$-axis.",
+   "parts": [
+    {
+     "id": "q14a",
+     "label": "",
+     "prompt": "",
+     "answer": "$y = 0.6x + 1.6, 30.96^\\circ$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      },
+      {
+       "id": "angle",
+       "kind": "number",
+       "label": "Angle ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "0.6x + 1.6"
+      },
+      "angle": {
+       "value": "30.96"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "tag": null,
+   "stem": "The curve $y = \\dfrac{12}{2x - 3} - 4$ intersects the $x$-axis at $P$. The tangent to the curve at $P$ intersects the $y$-axis at $Q$. Find the distance $PQ$.",
+   "parts": [
+    {
+     "id": "q15a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\sqrt{73}$",
+     "inputs": [
+      {
+       "id": "distance",
+       "kind": "number",
+       "label": "Distance ="
+      }
+     ],
+     "key": {
+      "distance": {
+       "value": "sqrt(73)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "tag": null,
+   "stem": "The normal to the curve $y = 2x^2 + kx - 3$ at the point $(3, -6)$ is parallel to the line $x + 5y = 10$.",
+   "parts": [
+    {
+     "id": "q16a",
+     "label": "a",
+     "prompt": "Find the value of $k$.",
+     "answer": "$-7$",
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "-7"
+      }
+     }
+    },
+    {
+     "id": "q16b",
+     "label": "b",
+     "prompt": "Find the coordinates of the point where the normal meets the curve again.",
+     "answer": "$(0.4, -5.48)$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "0.4"
+      },
+      "y": {
+       "value": "-5.48",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

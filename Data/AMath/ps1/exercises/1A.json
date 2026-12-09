@@ -1,0 +1,411 @@
+{
+ "chapter": "ps1-representation-of-data",
+ "exercise": "1A",
+ "section": "1.2",
+ "version": 1,
+ "title": "Exercise 1A",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 1,
+  "exercise": "Exercise 1A",
+  "printed": [
+   4,
+   7
+  ],
+  "pdf": [
+   16,
+   19
+  ],
+  "answers": {
+   "printed": [
+    223
+   ],
+   "pdf": [
+    235
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Twenty people leaving a cinema are each asked, “How many times have you attended the cinema in the past year?” Their responses are:\n$6, 2, 13, 1, 4, 8, 11, 3, 4, 16, 7, 20, 13, 5, 15, 3, 12, 9, 26$ and $10$.\nConstruct a stem-and-leaf diagram for these data and include a key.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\begin{array}{l|llllllll}\n0 & 1 & 2 & 3 & 3 & 4 & 4 & 5 & 6 & 7 & 8 & 9 \\\\\n1 & 0 & 1 & 2 & 3 & 3 & 5 & 6 \\\\\n2 & 0 & 6\n\\end{array} \\quad \\begin{array}{l}\n\\text{Key: } 1 \\mid 0 \\\\\n\\text{represents } 10 \\\\\n\\text{visits}\n\\end{array}$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "A shopkeeper takes $12$ bags of coins to the bank. The bags contain the following numbers of coins:\n$150, 163, 158, 165, 172, 152, 160, 170, 156, 162, 159$ and $175$.",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "Represent this information in a stem-and-leaf diagram.",
+     "answer": "$\\begin{array}{l|lllll}\n\\mathbf{15} & 0 & 2 & 6 & 8 & 9 \\\\\n\\mathbf{16} & 0 & 2 & 3 & 5 \\\\\n\\mathbf{17} & 0 & 2 & 5\n\\end{array} \\quad \\begin{array}{l}\n\\text{Key: } 15 \\mid 0 \\\\\n\\text{represents} \\\\\n150 \\text{ coins}\n\\end{array}$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "Each bag contains coins of the same value, and the shopkeeper has at least one bag containing coins with dollar values of $0.10, 0.25, 0.50$ and $1.00$ only.\nWhat is the greatest possible value of all the coins in the $12$ bags?",
+     "answer": "$\\$1615$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1615"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "This stem-and-leaf diagram shows the number of employees at $20$ companies.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/1A-q3.png",
+     "alt": "Stem and leaf diagram showing employees at 20 companies"
+    }
+   ],
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "What is the most common number of employees?",
+     "answer": "$18$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "18"
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "How many of the companies have fewer than $25$ employees?",
+     "answer": "$8$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "8"
+      }
+     }
+    },
+    {
+     "id": "q3c",
+     "label": "c",
+     "prompt": "What percentage of the companies have more than $30$ employees?",
+     "answer": "$20\\%$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "%"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "20"
+      }
+     }
+    },
+    {
+     "id": "q3d",
+     "label": "d",
+     "prompt": "Determine which of the three rows in the stem-and-leaf diagram contains the smallest number of:\n(i) companies\n(ii) employees.",
+     "answer": "(i) $30-39$\n(ii) $10-19$",
+     "inputs": [
+      {
+       "id": "i",
+       "kind": "choice",
+       "label": "i companies",
+       "options": [
+        "10-19",
+        "20-29",
+        "30-39"
+       ]
+      },
+      {
+       "id": "ii",
+       "kind": "choice",
+       "label": "ii employees",
+       "options": [
+        "10-19",
+        "20-29",
+        "30-39"
+       ]
+      }
+     ],
+     "key": {
+      "i": {
+       "value": 2
+      },
+      "ii": {
+       "value": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "Over a $14$-day period, data were collected on the number of passengers travelling on two ferries, A and Z. The results are presented to the right.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/1A-q4.png",
+     "alt": "Back to back stem and leaf diagram comparing ferry A and Z"
+    }
+   ],
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "How many more passengers travelled on ferry Z than on ferry A?",
+     "answer": "$88$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "88"
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "The cost of a trip on ferry A is $\\$12.50$ and the cost of a trip on ferry Z is $\\$x$. The takings on ferry Z were $\\$3.30$ less than the takings on ferry A over this period. Find the value of $x$.",
+     "answer": "$\\$10.80$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "10.80"
+      }
+     }
+    },
+    {
+     "id": "q4c",
+     "label": "c",
+     "prompt": "Find the least and greatest possible number of days on which the two ferries could have carried exactly the same number of passengers.",
+     "answer": "$0$ and $3$",
+     "inputs": [
+      {
+       "id": "least",
+       "kind": "number",
+       "label": "least ="
+      },
+      {
+       "id": "greatest",
+       "kind": "number",
+       "label": "greatest ="
+      }
+     ],
+     "key": {
+      "least": {
+       "value": "0"
+      },
+      "greatest": {
+       "value": "3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "The runs scored by two batsmen in $15$ cricket matches last season were:\nBatsman P: $53, 41, 57, 38, 41, 37, 59, 48, 52, 39, 47, 36, 37, 44, 59$.\nBatsman Q: $56, 48, 31, 64, 21, 52, 45, 36, 57, 68, 77, 20, 42, 51, 71$.",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "Show the data in a diagram that allows easy comparison of the two performances.",
+     "answer": "$\\begin{array}{r|c|l}\n\\text{Batsman P} & & \\text{Batsman Q} \\\\\n\\hline\n& \\mathbf{2} & 0 \\ 1 \\\\\n9 \\ 8 \\ 7 \\ 7 \\ 6 & \\mathbf{3} & 1 \\ 6 \\\\\n8 \\ 7 \\ 4 \\ 1 \\ 1 & \\mathbf{4} & 2 \\ 5 \\ 8 \\\\\n9 \\ 9 \\ 7 \\ 3 \\ 2 & \\mathbf{5} & 1 \\ 2 \\ 6 \\ 7 \\\\\n& \\mathbf{6} & 4 \\ 8 \\\\\n& \\mathbf{7} & 1 \\ 7\n\\end{array} \\quad \\begin{array}{l}\n\\text{Key: } 6 \\mid 3 \\mid 1 \\\\\n\\text{represents } 36 \\\\\n\\text{runs for P and} \\\\\n31 \\text{ runs for Q}\n\\end{array}$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "Giving a reason for your answer, decide which of the batsmen performed:\n(i) better\n(ii) more consistently.",
+     "answer": "(i) $Q$; scored more runs.\n(ii) $P$; scores are less spread out.",
+     "inputs": [
+      {
+       "id": "i",
+       "kind": "choice",
+       "label": "i better =",
+       "options": [
+        "P",
+        "Q"
+       ]
+      },
+      {
+       "id": "ii",
+       "kind": "choice",
+       "label": "ii more consistently =",
+       "options": [
+        "P",
+        "Q"
+       ]
+      }
+     ],
+     "key": {
+      "i": {
+       "value": 1
+      },
+      "ii": {
+       "value": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "The total numbers of eggs laid in the nests of two species of bird were recorded over several breeding seasons.\nThe numbers of eggs laid in the nests of $10$ wrens and $10$ dunnocks are:\nWrens: $22, 18, 21, 23, 17, 23, 20, 19, 24, 13$.\nDunnocks: $28, 24, 23, 19, 30, 27, 22, 25, 22, 17$.",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "Represent the data in a back-to-back stem-and-leaf diagram with rows of width $5$.",
+     "answer": "$\\begin{array}{r|c|l}\n\\text{Wrens (10)} & & \\text{Dunnocks (10)} \\\\\n\\hline\n3 & \\mathbf{1} & \\\\\n9 \\ 8 \\ 7 & \\mathbf{1} & 7 \\ 9 \\\\\n4 \\ 3 \\ 3 \\ 2 \\ 1 \\ 0 & \\mathbf{2} & 2 \\ 2 \\ 3 \\ 4 \\\\\n& \\mathbf{2} & 5 \\ 7 \\ 8 \\\\\n& \\mathbf{3} & 0\n\\end{array} \\quad \\begin{array}{l}\n\\text{Key: } 8 \\mid 1 \\mid 9 \\\\\n\\text{represents } 18 \\text{ eggs} \\\\\n\\text{for a wren and } 19 \\\\\n\\text{eggs for a dunnock}\n\\end{array}$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "Given that all of these eggs hatched and that the survival rate for dunnock chicks is $92\\%$, estimate the number of dunnock chicks that survived.",
+     "answer": "$218$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "218"
+      }
+     }
+    },
+    {
+     "id": "q6c",
+     "label": "c",
+     "prompt": "Find the survival rate for the wren chicks, given that $14$ did not survive.",
+     "answer": "$93\\%$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "%"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "93"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": "PS",
+   "stem": "This back-to-back stem-and-leaf diagram shows the percentage scores of the $25$ students who were the top performers in an examination.\n\n$\\begin{array}{r|c|l}\n\\text{Girls (12)} & & \\text{Boys (13)} \\\\\n\\hline\n4 \\ 1 & \\mathbf{8} & 2 \\\\\n8 \\ 6 \\ 6 & \\mathbf{8} & 5 \\ 9 \\\\\n3 \\ 2 \\ 1 \\ 0 & \\mathbf{9} & 0 \\ 1 \\ 3 \\ 3 \\ 4 \\ 4 \\\\\n8 \\ 7 \\ 7 & \\mathbf{9} & 5 \\ 6 \\ 6 \\ 9\n\\end{array} \\quad \\begin{array}{l}\n\\text{Key: } 1 \\mid 8 \\mid 2 \\\\\n\\text{represents} \\\\\n81\\% \\text{ for a} \\\\\n\\text{girl and } 82\\% \\\\\n\\text{for a boy}\n\\end{array}$\n\nThe $25$ students are arranged in a line in the order of their scores. Describe the student in the middle of the line and find the greatest possible number of boys in the line who are not standing next to a girl.",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "",
+     "prompt": "",
+     "answer": "The girl who scored $92\\%$; $5$ boys.",
+     "inputs": [
+      {
+       "id": "middle",
+       "kind": "choice",
+       "label": "Student in the middle:",
+       "options": [
+        "Boy",
+        "Girl"
+       ]
+      },
+      {
+       "id": "score",
+       "kind": "number",
+       "label": "score ="
+      },
+      {
+       "id": "boys",
+       "kind": "number",
+       "label": "number of boys ="
+      }
+     ],
+     "key": {
+      "middle": {
+       "value": 1
+      },
+      "score": {
+       "value": "92"
+      },
+      "boys": {
+       "value": "5"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

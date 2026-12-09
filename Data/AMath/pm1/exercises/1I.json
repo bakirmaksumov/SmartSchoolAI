@@ -1,0 +1,399 @@
+{
+ "chapter": "pm1-quadratics",
+ "exercise": "1I",
+ "section": "1.9",
+ "version": 1,
+ "title": "Exercise 1I",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 1,
+  "exercise": "Exercise 1I",
+  "printed": [
+   29,
+   31
+  ],
+  "pdf": [
+   41,
+   43
+  ],
+  "answers": {
+   "printed": [
+    288,
+    289
+   ],
+   "pdf": [
+    300,
+    301
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Find the values of $k$ for which the line $y = kx + 1$ is a tangent to the curve $y = x^2 - 7x + 2$.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "",
+     "prompt": "",
+     "answer": "$-5, -9$",
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "numbers",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "values": [
+        "-5",
+        "-9"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Find the values of $k$ for which the $x$-axis is a tangent to the curve $y = x^2 - (k + 3)x + (3k + 4)$.",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "",
+     "prompt": "",
+     "answer": "$-1, 7$",
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "numbers",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "values": [
+        "-1",
+        "7"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Find the value of $k$ for which the line $x + ky = 12$ is a tangent to the curve $y = \\dfrac{5}{x - 2}$.\n\nCan you explain graphically why there is only one such value of $k$? (You may want to use graph-drawing software to help with this.)",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "",
+     "prompt": "",
+     "answer": "$5$",
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "The line $y = k - 3x$ is a tangent to the curve $x^2 + 2xy - 20 = 0$.",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "Find the possible values of $k$.",
+     "answer": "$\\pm 10$",
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "numbers",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "values": [
+        "10",
+        "-10"
+       ]
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "For each of these values of $k$, find the coordinates of the point of contact of the tangent with the curve.",
+     "answer": "$(2, 4), (-2, -4)$",
+     "inputs": [
+      {
+       "id": "x1",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y1",
+       "kind": "number",
+       "label": "y ="
+      },
+      {
+       "id": "x2",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y2",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x1": {
+       "value": "2"
+      },
+      "y1": {
+       "value": "4"
+      },
+      "x2": {
+       "value": "-2"
+      },
+      "y2": {
+       "value": "-4"
+      }
+     },
+     "anyOrder": [
+      [
+       "x1",
+       "y1"
+      ],
+      [
+       "x2",
+       "y2"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "Find the values of $m$ for which the line $y = mx + 6$ is a tangent to the curve $y = x^2 - 4x + 7$.\n\nFor each of these values of $m$, find the coordinates of the point where the line touches the curve.",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "",
+     "prompt": "",
+     "answer": "$-6, -2, (-1, 12), (1, 4)$",
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "numbers",
+       "label": "m ="
+      },
+      {
+       "id": "x1",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y1",
+       "kind": "number",
+       "label": "y ="
+      },
+      {
+       "id": "x2",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y2",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "m": {
+       "values": [
+        "-6",
+        "-2"
+       ]
+      },
+      "x1": {
+       "value": "-1"
+      },
+      "y1": {
+       "value": "12"
+      },
+      "x2": {
+       "value": "1"
+      },
+      "y2": {
+       "value": "4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "Find the set of values of $k$ for which the line $y = 2x - 1$ intersects the curve $y = x^2 + kx + 3$ at two distinct points.",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "",
+     "prompt": "",
+     "answer": "$k < -2 \\text{ or } k > 6$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "Find the set of values of $k$ for which the line $x + 2y = k$ intersects the curve $xy = 6$ at two distinct points.",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "",
+     "prompt": "",
+     "answer": "$k < -4\\sqrt{3} \\text{ or } k > 4\\sqrt{3}$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "Find the set of values of $k$ for which the line $y = k - x$ cuts the curve $y = 5 - 3x - x^2$ at two distinct points.",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "",
+     "prompt": "",
+     "answer": "$k < 6$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "Find the set of values of $m$ for which the line $y = mx + 5$ does not meet the curve $y = x^2 - x + 6$.",
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "",
+     "prompt": "",
+     "answer": "$-3 < m < 1$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "Find the set of values of $k$ for which the line $y = 2x - 10$ does not meet the curve $y = x^2 - 6x + k$.",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "",
+     "prompt": "",
+     "answer": "$k > 6$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "Find the value of $k$ for which the line $y = kx + 6$ is a tangent to the curve $x^2 + y^2 - 10x + 8y = 84$.",
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\frac{1}{2}$",
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "1/2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": "P",
+   "stem": "The line $y = mx + c$ is a tangent to the curve $y = x^2 - 4x + 4$.\n\nProve that $m^2 + 8m + 4c = 0$.",
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "",
+     "prompt": "",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": "P",
+   "stem": "The line $y = mx + c$ is a tangent to the curve $ax^2 + by^2 = c$, where $a$, $b$, $c$ and $m$ are constants.\n\nProve that $m^2 = \\dfrac{abc - a}{b}$.",
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "",
+     "prompt": "",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  }
+ ]
+}

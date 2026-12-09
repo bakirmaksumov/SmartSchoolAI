@@ -1,0 +1,422 @@
+{
+ "chapter": "pm1-integration",
+ "exercise": "9C",
+ "section": "9.3",
+ "version": 1,
+ "title": "Exercise 9C",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 9,
+  "exercise": "Exercise 9C",
+  "printed": [
+   248,
+   249
+  ],
+  "pdf": [
+   260,
+   261
+  ],
+  "answers": {
+   "printed": [
+    314
+   ],
+   "pdf": [
+    326
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Find:",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$\\int (2x-7)^8 \\mathrm{d}x$",
+     "answer": "$\\frac{1}{18}(2x-7)^9+c$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "(2x-7)^9/18",
+       "plusC": true
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$\\int (3x+1)^5 \\mathrm{d}x$",
+     "answer": "$\\frac{1}{18}(3x+1)^6+c$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "(3x+1)^6/18",
+       "plusC": true
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$\\int 2(5x-2)^8 \\mathrm{d}x$",
+     "answer": "$\\frac{2}{45}(5x-2)^9+c$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2(5x-2)^9/45",
+       "plusC": true
+      }
+     }
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "$\\int 3(1-2x)^5 \\mathrm{d}x$",
+     "answer": "$-\\frac{1}{4}(1-2x)^6+c$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-(1-2x)^6/4",
+       "plusC": true
+      }
+     }
+    },
+    {
+     "id": "q1e",
+     "label": "e",
+     "prompt": "$\\int \\sqrt[3]{5-4x} \\mathrm{d}x$",
+     "answer": "$-\\frac{3}{16}(5-4x)^{\\frac{4}{3}}+c$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-3(5-4x)^(4/3)/16",
+       "plusC": true
+      }
+     }
+    },
+    {
+     "id": "q1f",
+     "label": "f",
+     "prompt": "$\\int \\sqrt{(2x+1)^3} \\mathrm{d}x$",
+     "answer": "$\\frac{1}{5}(2x+1)^{\\frac{5}{2}}+c$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "(2x+1)^(5/2)/5",
+       "plusC": true
+      }
+     }
+    },
+    {
+     "id": "q1g",
+     "label": "g",
+     "prompt": "$\\int \\frac{2}{\\sqrt{3x-2}} \\mathrm{d}x$",
+     "answer": "$\\frac{4}{3}\\sqrt{3x-2}+c$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "4sqrt(3x-2)/3",
+       "plusC": true
+      }
+     }
+    },
+    {
+     "id": "q1h",
+     "label": "h",
+     "prompt": "$\\int \\left( \\frac{2}{2x+1} \\right)^3 \\mathrm{d}x$",
+     "answer": "$-\\frac{2}{(2x+1)^2}+c$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-2/(2x+1)^2",
+       "plusC": true
+      }
+     }
+    },
+    {
+     "id": "q1i",
+     "label": "i",
+     "prompt": "$\\int \\frac{5}{4(7-2x)^5} \\mathrm{d}x$",
+     "answer": "$\\frac{5}{32(7-2x)^4}+c$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "5/(32(7-2x)^4)",
+       "plusC": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Find the equation of the curve, given $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ and a point $P$ on the curve.",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = (2x-1)^3,\\, P=\\left(\\frac{3}{2}, 4\\right)$",
+     "answer": "$y=\\frac{1}{8}(2x-1)^4+2$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "(2x-1)^4/8+2"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\sqrt{2x+5},\\, P=(2, 2)$",
+     "answer": "$y=\\frac{1}{3}(2x+5)^{\\frac{3}{2}}-7$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "(2x+5)^(3/2)/3-7"
+      }
+     }
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{1}{\\sqrt{x-2}},\\, P=(3, 7)$",
+     "answer": "$y=2\\sqrt{x-2}+5$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "2sqrt(x-2)+5"
+      }
+     }
+    },
+    {
+     "id": "q2d",
+     "label": "d",
+     "prompt": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{4}{(3-2x)^2},\\, P=(2, 4)$",
+     "answer": "$y=\\frac{2}{3-2x}+6$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "2/(3-2x)+6"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "A curve is such that $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = k(x-5)^3$, where $k$ is a constant. The gradient of the normal to the curve at the point $(4, 2)$ is $\\frac{1}{12}$. Find the equation of the curve.",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "",
+     "prompt": "",
+     "answer": "$y=3(x-5)^4-1$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "3(x-5)^4-1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "A curve is such that $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{5}{\\sqrt{2x-3}}$.\nGiven that the curve passes through the point $P(2, 1)$, find:",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "the equation of the normal to the curve at $P$",
+     "answer": "$x+5y=7$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "(7-x)/5"
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "the equation of the curve.",
+     "answer": "$y=5\\sqrt{2x-3}-4$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "5sqrt(2x-3)-4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "A curve is such that $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{12}{\\sqrt{3x+1}} - 4x - 2$.",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "Show that the curve has a stationary point when $x=1$ and determine its nature.",
+     "answer": "Maximum",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "Given that the curve passes through the point $(0, 13)$, find the equation of the curve.",
+     "answer": "$y=8\\sqrt{3x+1}-2x^2-2x+5$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "8sqrt(3x+1)-2x^2-2x+5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": "PS",
+   "stem": "A curve is such that $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{4}{\\sqrt{2x+k}}$, where $k$ is a constant. The point $P(3, 2)$ lies on the curve and the normal to the curve at $P$ is $x+4y=11$. Find the equation of the curve.",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "",
+     "prompt": "",
+     "answer": "$y=4\\sqrt{2x-5}-2$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "4sqrt(2x-5)-2"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

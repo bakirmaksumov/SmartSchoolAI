@@ -1,0 +1,402 @@
+{
+ "chapter": "ps1-variation",
+ "exercise": "3C",
+ "section": "3.3",
+ "version": 1,
+ "title": "Exercise 3C",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 3,
+  "exercise": "Exercise 3C",
+  "printed": [
+   73,
+   76
+  ],
+  "pdf": [
+   85,
+   88
+  ],
+  "answers": {
+   "printed": [
+    229
+   ],
+   "pdf": [
+    241
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Given that:",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$\\Sigma v^2=5480$, $\\Sigma v=288$ and $n=64$, find the variance of $v$.",
+     "answer": "65.375",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Variance ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "65.375"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$\\Sigma w^2=4000$, $\\bar{w}=5.2$ and $n=36$, find the standard deviation of $w$.",
+     "answer": "9.17",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Standard deviation ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "9.17",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$\\Sigma x^2 f=6120$, $\\Sigma f=40$ and the standard deviation of $x$ is $12$, find $\\Sigma xf$.",
+     "answer": "120",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Σ xf ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "120"
+      }
+     }
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "$\\Sigma xf=2800$, $\\Sigma f=50$ and the variance of $x$ is $100$, find $\\Sigma x^2 f$.",
+     "answer": "161800",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Σ x^2 f ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "161800"
+      }
+     }
+    },
+    {
+     "id": "q1e",
+     "label": "e",
+     "prompt": "$\\Sigma t^2=193144$, $\\Sigma t=2324$ and that the standard deviation of $t$ is $3$, find the number of data values of $t$.",
+     "answer": "28",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Number of values ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "28"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "A building is occupied by $n$ companies. The number of people employed by these companies is denoted by $x$. Find the mean number of employees, given that $\\Sigma x^2=8900$, $\\Sigma x=220$ and that the standard deviation of $x$ is $18$.",
+   "parts": [
+    {
+     "id": "q2",
+     "label": "",
+     "prompt": "",
+     "answer": "$n=20$; $\\bar{x}=11$",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "n ="
+      },
+      {
+       "id": "mean",
+       "kind": "number",
+       "label": "x̄ ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "20"
+      },
+      "mean": {
+       "value": "11"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Twenty-five values of $p$ are such that $\\Sigma p^2=6006$ and $\\Sigma p=388$, and $25$ values of $q$ are such that $\\Sigma q^2=6114$ and $\\Sigma q=387$. Calculate the variance of the $50$ values of $p$ and $q$ together.",
+   "parts": [
+    {
+     "id": "q3",
+     "label": "",
+     "prompt": "",
+     "answer": "2.15",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Variance ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2.15",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "In a class of $30$ students, the mean mass of the $14$ boys is $63.5\\text{ kg}$ and the mean mass of the girls is $57.3\\text{ kg}$. Calculate the mean and standard deviation of the masses of all the students together, given that the sums of the squares of the masses of the boys and girls are $58444\\text{ kg}^2$ and $56222\\text{ kg}^2$, respectively.",
+   "parts": [
+    {
+     "id": "q4",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\text{Mean}=60.2\\text{ kg}$; $\\text{SD}=14.1\\text{ kg}$",
+     "inputs": [
+      {
+       "id": "mean",
+       "kind": "number",
+       "label": "Mean ="
+      },
+      {
+       "id": "sd",
+       "kind": "number",
+       "label": "SD ="
+      }
+     ],
+     "key": {
+      "mean": {
+       "value": "60.2",
+       "sf": 3
+      },
+      "sd": {
+       "value": "14.1",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "The following table shows the front tyre pressure, in psi, of five 4-wheeled vehicles, A to E.\n$$\\begin{array}{|l|c|c|c|c|c|}\\hline  & \\text{A} & \\text{B} & \\text{C} & \\text{D} & \\text{E} \\\\ \\hline \\text{Front-left tyre} & \\text{26} & \\text{29} & \\text{30} & \\text{34} & \\text{26} \\\\ \\hline \\text{Front-right tyre} & \\text{24} & \\text{27} & \\text{31} & \\text{30} & \\text{28} \\\\ \\hline\\end{array}$$",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "Show that the variance of the pressure in all of these front tyres is $7.65\\text{ psi}^2$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "Rear tyre pressures for these five vehicles are denoted by $x$. Given that $\\Sigma x^2=7946$ and that the variance of the pressures in all of the front and rear tyres on these five vehicles together is $31.6275\\text{ psi}^2$, find the mean pressure in all the rear tyres.",
+     "answer": "27.2 psi",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Mean ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "27.2",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "The totals $\\Sigma x^2=7931$, $\\Sigma x=397$ and $\\Sigma y=499$ are given by $29$ values of $x$ and $n$ values of $y$. All the values of $x$ and $y$ together have a variance of $52$.",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "Express $\\Sigma y^2$ in terms of $n$.",
+     "answer": "$\\Sigma y^2 = \\frac{52n^2 - 4915n + 616549}{n + 29}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Σ y^2 ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "(52*n^2 - 4915*n + 616549)/(n + 29)"
+      }
+     }
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "Find the value of $n$ for which $\\Sigma y^2 - \\Sigma x^2=10$.",
+     "answer": "$n=35$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "n ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "35"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": "PS",
+   "stem": "The five values in a dataset have a sum of $250$ and standard deviation of $15$. A sixth value is added to the dataset, such that the mean is now $40$. Find the variance of the six values in the dataset.",
+   "parts": [
+    {
+     "id": "q7",
+     "label": "",
+     "prompt": "",
+     "answer": "687.5",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Variance ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "687.5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": "PS",
+   "stem": "A group of $10$ friends played a mini-golf competition. Eight of the friends tied for second place, each with a score of $34$, and the other two friends tied for first place. Find the winning score, given that the standard deviation of the scores of all $10$ friends was $1.2$ and that the lowest score in golf wins.",
+   "parts": [
+    {
+     "id": "q8",
+     "label": "",
+     "prompt": "",
+     "answer": "31",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Winning score ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "31"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": "M PS",
+   "stem": "An author has written $15$ children's books. The first eight books that she wrote contained between $240$ and $250$ pages each. The next six books contained between $180$ and $190$ pages each. Correct to $1$ decimal place, the standard deviation of the number of pages in the $15$ books together is $31.2$.",
+   "parts": [
+    {
+     "id": "q9",
+     "label": "",
+     "prompt": "Show that it is not possible to determine a specific calculated estimate of the number of pages in the author's 15th book.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": "PS",
+   "stem": "A set of $n$ pieces of data has mean $\\bar{x}$ and standard deviation $S$.\nAnother set of $2n$ pieces of data has mean $\\bar{x}$ and standard deviation $\\frac{1}{2}S$.\nFind the standard deviation of all these pieces of data together in terms of $S$.",
+   "parts": [
+    {
+     "id": "q10",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\frac{S}{\\sqrt{2}}$ or $\\frac{S\\sqrt{2}}{2}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Standard deviation ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "S/sqrt(2)"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,474 @@
+{
+ "chapter": "ps1-variation",
+ "exercise": "3D",
+ "section": "3.3",
+ "version": 1,
+ "title": "Exercise 3D",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 3,
+  "exercise": "Exercise 3D",
+  "printed": [
+   77,
+   80
+  ],
+  "pdf": [
+   89,
+   92
+  ],
+  "answers": {
+   "printed": [
+    229,
+    230
+   ],
+   "pdf": [
+    241,
+    242
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Two years ago, the standard deviation of the masses of a group of men and a group of women were $8\\text{ kg}$ and $6\\text{ kg}$, respectively. Today, all the men are $5\\text{ kg}$ heavier and all the women are $3\\text{ kg}$ lighter. Find the standard deviation for each group today.",
+   "parts": [
+    {
+     "id": "q1",
+     "label": "",
+     "prompt": "",
+     "answer": "Men $8\\text{ kg}$; women $6\\text{ kg}$",
+     "inputs": [
+      {
+       "id": "men",
+       "kind": "number",
+       "label": "Men ="
+      },
+      {
+       "id": "women",
+       "kind": "number",
+       "label": "Women ="
+      }
+     ],
+     "key": {
+      "men": {
+       "value": "8"
+      },
+      "women": {
+       "value": "6"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Twenty readings of $y$ are summarised by the totals $\\Sigma(y - 5)^2 = 890$ and $\\Sigma(y - 5) = 130$. Find the standard deviation of $y$.",
+   "parts": [
+    {
+     "id": "q2",
+     "label": "",
+     "prompt": "",
+     "answer": "$1.5$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "SD ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1.5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "The amounts of rainfall, $r\\text{ mm}$, at a certain location were recorded on $365$ consecutive days and are summarised by $\\Sigma(r - 3)^2 = 9950$ and $\\Sigma(r - 3) = 1795.8$. Calculate the mean daily rainfall and the value of $\\Sigma r^2$.",
+   "parts": [
+    {
+     "id": "q3",
+     "label": "",
+     "prompt": "",
+     "answer": "$7.92\\text{ mm}$ and $24\\,009.8$",
+     "inputs": [
+      {
+       "id": "mean",
+       "kind": "number",
+       "label": "Mean ="
+      },
+      {
+       "id": "sum",
+       "kind": "number",
+       "label": "Σ r^2 ="
+      }
+     ],
+     "key": {
+      "mean": {
+       "value": "7.92",
+       "sf": 3
+      },
+      "sum": {
+       "value": "24009.8"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "Exactly $20$ years ago, the mean age of a group of boys was $15.7$ years and the sum of the squares of their ages was $16\\,000$. If the sum of the squares of their ages has increased by $8224$ in this $20$-year period, find the number of boys in the group.",
+   "parts": [
+    {
+     "id": "q4",
+     "label": "",
+     "prompt": "",
+     "answer": "$8$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "n ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "8"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "Readings from a device, denoted by $y$, are such that $\\Sigma(y - 3)^2 = 2775$, $\\Sigma y = 105$ and the standard deviation of $y$ is $13$. Find the number of readings that were taken.",
+   "parts": [
+    {
+     "id": "q5",
+     "label": "",
+     "prompt": "",
+     "answer": "$n = 15$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "n ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "15"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": "M",
+   "stem": "Mei measured the heights of her classmates and, after correctly analysing her data, she found the mean and standard deviation to be $163.8\\text{ cm}$ and $7.6\\text{ cm}$. Decide whether or not these measures are valid, given the fact that Mei measured all the heights from the end of the tape measure, which is exactly $1.2\\text{ cm}$ from the zero mark.\n\nExplain your answers.",
+   "parts": [
+    {
+     "id": "q6",
+     "label": "",
+     "prompt": "",
+     "answer": "Mean is not valid (it is $165\\text{ cm}$); standard deviation is valid.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": "M",
+   "stem": "A transport company runs $21$ coaches between two cities every week. In the past, the mean and variance of the journey times were $4$ hours $35$ minutes and $53.29\\text{ minutes}^2$.\n\nWhat would be the mean and standard deviation of the times if all the coaches departed $10$ minutes later and arrived $5$ minutes earlier than in the past?\n\nAre there any situations in which achieving this might actually be possible?",
+   "parts": [
+    {
+     "id": "q7",
+     "label": "",
+     "prompt": "",
+     "answer": "Mean $= 4\\text{ h } 20\\text{ min}$; SD $= 7.3\\text{ min}$\nIf $10$-minute departure delay avoids busy traffic conditions.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": "PS",
+   "stem": "During a sale, a boy bought six pairs of jeans, each with leg length $x\\text{ cm}$. He also bought four pairs of pants, each with leg length $(x - 2)\\text{ cm}$. The boy is quite short, so his father removed $4\\text{ cm}$ from the length of each trouser leg. Find the variance of the leg lengths after his father made the alterations.",
+   "parts": [
+    {
+     "id": "q8",
+     "label": "",
+     "prompt": "",
+     "answer": "$0.96\\text{ cm}^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Variance ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.96"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": "P",
+   "stem": "",
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "a",
+     "prompt": "Find the mean and standard deviation of the first seven positive even integers.",
+     "answer": "Mean $= 8$; SD $= 4$",
+     "inputs": [
+      {
+       "id": "mean",
+       "kind": "number",
+       "label": "Mean ="
+      },
+      {
+       "id": "sd",
+       "kind": "number",
+       "label": "SD ="
+      }
+     ],
+     "key": {
+      "mean": {
+       "value": "8"
+      },
+      "sd": {
+       "value": "4"
+      }
+     }
+    },
+    {
+     "id": "q9b",
+     "label": "b",
+     "prompt": "Without using a calculator, write down the mean and standard deviation of the first seven positive odd integers.",
+     "answer": "Mean $= 7$; SD $= 4$",
+     "inputs": [
+      {
+       "id": "mean",
+       "kind": "number",
+       "label": "Mean ="
+      },
+      {
+       "id": "sd",
+       "kind": "number",
+       "label": "SD ="
+      }
+     ],
+     "key": {
+      "mean": {
+       "value": "7"
+      },
+      "sd": {
+       "value": "4"
+      }
+     }
+    },
+    {
+     "id": "q9c",
+     "label": "c",
+     "prompt": "Find an expression in terms of $n$ for the variance of the first $n$ positive even integers. What other measure can be found using this expression?",
+     "answer": "$\\dfrac{n^2 - 1}{3}$; variance of the first $n$ positive odd integers.",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Variance ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "(n^2-1)/3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "Each year Upchester United plays against Upchester City in a local derby match. The number of goals scored in a match by United is denoted by $u$ and the number of goals scored in a match by City is denoted by $c$. The number of goals scored in the past $15$ matches are summarised by $\\Sigma(u - 1)^2 = 25$, $\\Sigma(u - 1) = 9$, $\\Sigma c^2 = 39$ and $\\Sigma c = 19$.",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "How many goals have been scored altogether in these $15$ matches?",
+     "answer": "$43$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Goals ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "43"
+      }
+     }
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "Show that $\\Sigma u^2 = 58$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q10c",
+     "label": "c",
+     "prompt": "Find, correct to $3$ decimal places, the variance of the number of goals scored by the two teams together in these $15$ matches.",
+     "answer": "$1.179$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Variance ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1.179"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "Twenty values of $x$ are summarised by $\\Sigma(x - 1)^2 = 132$ and $\\Sigma(x - 1) = 44$.\n\nEighty values of $y$ are summarised by $\\Sigma(y + 1)^2 = 17\\,704$ and $\\Sigma(y + 1) = 1184$.",
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "Show that $\\Sigma x = 64$ and that $\\Sigma x^2 = 240$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q11b",
+     "label": "b",
+     "prompt": "Calculate the value of $\\Sigma y$ and of $\\Sigma y^2$.",
+     "answer": "$\\Sigma y = 1104$, $\\Sigma y^2 = 15\\,416$",
+     "inputs": [
+      {
+       "id": "sumy",
+       "kind": "number",
+       "label": "Σ y ="
+      },
+      {
+       "id": "sumy2",
+       "kind": "number",
+       "label": "Σ y^2 ="
+      }
+     ],
+     "key": {
+      "sumy": {
+       "value": "1104"
+      },
+      "sumy2": {
+       "value": "15416"
+      }
+     }
+    },
+    {
+     "id": "q11c",
+     "label": "c",
+     "prompt": "Find the exact variance of the $100$ values of $x$ and $y$ combined.",
+     "answer": "$20.1376$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Variance ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "20.1376"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": null,
+   "stem": "The heights, $x\\text{ cm}$, of $200$ boys and the heights, $y\\text{ cm}$, of $300$ girls are summarised by the following totals:\n\n$\\Sigma(x - 160)^2 = 18\\,240$, $\\Sigma(x - 160) = 1820$, $\\Sigma(y - 150)^2 = 20\\,100$, $\\Sigma(y - 150) = 2250$.",
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "a",
+     "prompt": "Find the mean height of these $500$ children.",
+     "answer": "$162.14\\text{ cm}$.",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Mean ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "162.14"
+      }
+     }
+    },
+    {
+     "id": "q12b",
+     "label": "b",
+     "prompt": "By first evaluating $\\Sigma x^2$ and $\\Sigma y^2$, find the variance of the heights of the $500$ children, including appropriate units with your answer.",
+     "answer": "$(\\Sigma x^2 = 5\\,720\\,640, \\Sigma y^2 = 7\\,445\\,100)$;\n$\\text{Var}(X) = 42.1004\\text{ cm}^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Variance ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "42.1004"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

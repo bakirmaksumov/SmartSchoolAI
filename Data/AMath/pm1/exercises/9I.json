@@ -1,0 +1,695 @@
+{
+ "chapter": "pm1-integration",
+ "exercise": "9I",
+ "section": "9.9",
+ "version": 1,
+ "title": "Exercise 9I",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 9,
+  "exercise": "Exercise 9I",
+  "printed": [
+   271,
+   274
+  ],
+  "pdf": [
+   283,
+   286
+  ],
+  "answers": {
+   "printed": [
+    315,
+    316
+   ],
+   "pdf": [
+    327,
+    328
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Find the volume obtained when the shaded region is rotated through $360^{\\circ}$ about the $x$-axis.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "",
+     "answer": "$\\dfrac{71\\pi}{5}$",
+     "inputs": [
+      {
+       "id": "val",
+       "kind": "number",
+       "label": "Volume ="
+      }
+     ],
+     "key": {
+      "val": {
+       "value": "71π/5"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "",
+     "answer": "$\\dfrac{16\\pi}{3}$",
+     "inputs": [
+      {
+       "id": "val",
+       "kind": "number",
+       "label": "Volume ="
+      }
+     ],
+     "key": {
+      "val": {
+       "value": "16π/3"
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "",
+     "answer": "$\\dfrac{15\\pi}{8}$",
+     "inputs": [
+      {
+       "id": "val",
+       "kind": "number",
+       "label": "Volume ="
+      }
+     ],
+     "key": {
+      "val": {
+       "value": "15π/8"
+      }
+     }
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "",
+     "answer": "$\\dfrac{25\\pi}{4}$",
+     "inputs": [
+      {
+       "id": "val",
+       "kind": "number",
+       "label": "Volume ="
+      }
+     ],
+     "key": {
+      "val": {
+       "value": "25π/4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Find the volume obtained when the shaded region is rotated through $360^{\\circ}$ about the $y$-axis.",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "",
+     "answer": "$\\dfrac{81\\pi}{2}$",
+     "inputs": [
+      {
+       "id": "val",
+       "kind": "number",
+       "label": "Volume ="
+      }
+     ],
+     "key": {
+      "val": {
+       "value": "81π/2"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "",
+     "answer": "$\\dfrac{124\\pi}{15}$",
+     "inputs": [
+      {
+       "id": "val",
+       "kind": "number",
+       "label": "Volume ="
+      }
+     ],
+     "key": {
+      "val": {
+       "value": "124π/15"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "The diagram shows part of the curve $y = \\dfrac{a}{x}$, where $a > 0$. The volume obtained when the shaded region is rotated through $360^{\\circ}$ about the $x$-axis is $18\\pi$. Find the value of $a$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/9I-q3.png",
+     "alt": "Diagram showing part of the curve y = a/x with the region between x=1 and x=2 shaded."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "",
+     "prompt": "",
+     "answer": "$6$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "6"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "The diagram shows part of the curve $y = \\sqrt{x^3 + 4x^2 + 3x + 2}$. Find the volume obtained when the shaded region is rotated through $360^{\\circ}$ about the $x$-axis.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/9I-q4.png",
+     "alt": "Diagram showing part of the curve y = sqrt(x^3 + 4x^2 + 3x + 2) with the region between x=-2 and x=1 shaded."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\dfrac{39\\pi}{4}$",
+     "inputs": [
+      {
+       "id": "val",
+       "kind": "number",
+       "label": "Volume ="
+      }
+     ],
+     "key": {
+      "val": {
+       "value": "39π/4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "The diagram shows part of the line $3x + 8y = 24$. Rotating the shaded region through $360^{\\circ}$ about the $x$-axis would give a cone of base radius $3$ and perpendicular height $8$.\n\nFind the volume of the cone using:",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/9I-q5.png",
+     "alt": "Diagram showing part of the line 3x + 8y = 24, meeting the y-axis at 3 and the x-axis at 8, with the triangular region bounded by the axes shaded."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "integration",
+     "answer": "$24\\pi$",
+     "inputs": [
+      {
+       "id": "val",
+       "kind": "number",
+       "label": "Volume ="
+      }
+     ],
+     "key": {
+      "val": {
+       "value": "24π"
+      }
+     }
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "the formula for the volume of a cone.",
+     "answer": "$24\\pi$",
+     "inputs": [
+      {
+       "id": "val",
+       "kind": "number",
+       "label": "Volume ="
+      }
+     ],
+     "key": {
+      "val": {
+       "value": "24π"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "Sketch the graph of $y = (x - 2)^2$.",
+     "answer": "$\\cup$-shaped curve, $y$-intercept $= 4$, vertex $= (2, 0)$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "Find the volume of the solid formed when the enclosed region bounded by the curve, the $x$-axis and the $y$-axis is rotated through $360^{\\circ}$ about the $x$-axis.",
+     "answer": "$\\dfrac{32\\pi}{5}$",
+     "inputs": [
+      {
+       "id": "val",
+       "kind": "number",
+       "label": "Volume ="
+      }
+     ],
+     "key": {
+      "val": {
+       "value": "32π/5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "The diagram shows part of the curve $y = 5\\sqrt{x} - x$.\nThe curve meets the $x$-axis at $O$ and $P$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/9I-q7.png",
+     "alt": "Diagram showing part of the curve y = 5sqrt(x) - x, meeting the x-axis at O and P, with the region under the curve shaded."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "Find the coordinates of $P$.",
+     "answer": "$(25, 0)$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "P: x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "25"
+      },
+      "y": {
+       "value": "0"
+      }
+     }
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "Find the volume obtained when the shaded region is rotated through $360^{\\circ}$ about the $x$-axis.",
+     "answer": "$\\dfrac{3125\\pi}{6}$",
+     "inputs": [
+      {
+       "id": "val",
+       "kind": "number",
+       "label": "Volume ="
+      }
+     ],
+     "key": {
+      "val": {
+       "value": "3125π/6"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "The diagram shows part of the curve $x = \\dfrac{9}{y^2} - 1$ that intercepts the $y$-axis at the point $P$. The shaded region is bounded by the curve, the $y$-axis and the line $y = 1$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/9I-q8.png",
+     "alt": "Diagram showing part of the curve x = 9/y^2 - 1 intersecting the y-axis at P. The region between the curve, the y-axis and the line y=1 is shaded."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "Find the coordinates of $P$.",
+     "answer": "$(0, 3)$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "P: x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "0"
+      },
+      "y": {
+       "value": "3"
+      }
+     }
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "Find the volume obtained when the shaded region is rotated through $360^{\\circ}$ about the $y$-axis.",
+     "answer": "$16\\pi$",
+     "inputs": [
+      {
+       "id": "val",
+       "kind": "number",
+       "label": "Volume ="
+      }
+     ],
+     "key": {
+      "val": {
+       "value": "16π"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "The diagram shows part of the curve $y = 3x + \\dfrac{2}{x}$.\nThe line $y = 7$ intersects the curve at the points $P$ and $Q$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/9I-q9.png",
+     "alt": "Diagram showing part of the curve y = 3x + 2/x intersected by the horizontal line y = 7 at points P and Q. The region bounded by the curve and the line segment PQ is shaded."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "a",
+     "prompt": "Find the coordinates of $P$ and $Q$.",
+     "answer": "$\\left(\\dfrac{1}{3}, 7\\right), (2, 7)$",
+     "inputs": [
+      {
+       "id": "x1",
+       "kind": "number",
+       "label": "P: x ="
+      },
+      {
+       "id": "y1",
+       "kind": "number",
+       "label": "y ="
+      },
+      {
+       "id": "x2",
+       "kind": "number",
+       "label": "Q: x ="
+      },
+      {
+       "id": "y2",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x1": {
+       "value": "1/3"
+      },
+      "y1": {
+       "value": "7"
+      },
+      "x2": {
+       "value": "2"
+      },
+      "y2": {
+       "value": "7"
+      }
+     },
+     "anyOrder": [
+      [
+       "x1",
+       "y1"
+      ],
+      [
+       "x2",
+       "y2"
+      ]
+     ]
+    },
+    {
+     "id": "q9b",
+     "label": "b",
+     "prompt": "Find the volume obtained when the shaded region is rotated through $360^{\\circ}$ about the $x$-axis.",
+     "answer": "$\\dfrac{250\\pi}{9}$",
+     "inputs": [
+      {
+       "id": "val",
+       "kind": "number",
+       "label": "Volume ="
+      }
+     ],
+     "key": {
+      "val": {
+       "value": "250π/9"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "The diagram shows part of the curve $y = \\dfrac{2}{2x + 1}$. The shaded area is rotated through $360^{\\circ}$ about the $x$-axis between $x = 0$ and $x = p$.\nShow that as $p \\to \\infty$, the volume approaches the value $2\\pi$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/9I-q10.png",
+     "alt": "Diagram showing part of the curve y = 2/(2x+1). The region between x=0 and x=p under the curve is shaded."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "",
+     "prompt": "",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "The diagram shows part of the curve $y = \\sqrt{25 - x^2}$. The point $P(4, 3)$ lies on the curve.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/9I-q11.png",
+     "alt": "Diagram showing the curve y = sqrt(25 - x^2) in the first quadrant. Point P(4, 3) is marked. The region bounded by the curve, the y-axis, and the horizontal line through P is shaded."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "Find the volume obtained when the shaded region is rotated through $360^{\\circ}$ about the $y$-axis.",
+     "answer": "$\\dfrac{52\\pi}{3}$",
+     "inputs": [
+      {
+       "id": "val",
+       "kind": "number",
+       "label": "Volume ="
+      }
+     ],
+     "key": {
+      "val": {
+       "value": "52π/3"
+      }
+     }
+    },
+    {
+     "id": "q11b",
+     "label": "b",
+     "prompt": "Find the volume obtained when the shaded region is rotated through $360^{\\circ}$ about the $x$-axis.",
+     "answer": "$\\dfrac{128\\pi}{3}$",
+     "inputs": [
+      {
+       "id": "val",
+       "kind": "number",
+       "label": "Volume ="
+      }
+     ],
+     "key": {
+      "val": {
+       "value": "128π/3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": null,
+   "stem": "The diagram shows the curve $y = \\sqrt{4 - x}$ and the line $x + 2y = 4$ that intersect at the points $(4, 0)$ and $(0, 2)$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/9I-q12.png",
+     "alt": "Diagram showing the curve y = sqrt(4 - x) and the line x + 2y = 4 intersecting at (4, 0) and (0, 2). The region between the curve and the line is shaded."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "a",
+     "prompt": "Find the volume obtained when the shaded region is rotated through $360^{\\circ}$ about the $x$-axis.",
+     "answer": "$\\dfrac{8\\pi}{3}$",
+     "inputs": [
+      {
+       "id": "val",
+       "kind": "number",
+       "label": "Volume ="
+      }
+     ],
+     "key": {
+      "val": {
+       "value": "8π/3"
+      }
+     }
+    },
+    {
+     "id": "q12b",
+     "label": "b",
+     "prompt": "Find the volume obtained when the shaded region is rotated through $360^{\\circ}$ about the $y$-axis.",
+     "answer": "$\\dfrac{32\\pi}{5}$",
+     "inputs": [
+      {
+       "id": "val",
+       "kind": "number",
+       "label": "Volume ="
+      }
+     ],
+     "key": {
+      "val": {
+       "value": "32π/5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": null,
+   "stem": "A mathematical model for the inside of a bowl is obtained by rotating the curve $x^2 + y^2 = 100$ through $360^{\\circ}$ about the $y$-axis between $y = -8$ and $y = 0$. Each unit of $x$ and $y$ represents $1\\text{ cm}$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/9I-q13.png",
+     "alt": "Diagram showing a bowl shape formed by rotating a part of the circle x^2 + y^2 = 100 between y=-8 and y=0 about the y-axis. A lower portion of the bowl is shaded."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "a",
+     "prompt": "Find the volume of the bowl.",
+     "answer": "$\\dfrac{1888\\pi}{3}\\text{ cm}^3$",
+     "inputs": [
+      {
+       "id": "val",
+       "kind": "number",
+       "label": "Volume ="
+      }
+     ],
+     "key": {
+      "val": {
+       "value": "1888π/3"
+      }
+     }
+    },
+    {
+     "id": "q13b",
+     "label": "b",
+     "prompt": "The bowl is filled with water to a depth of $3\\text{ cm}$.\nFind the volume of water in the bowl.",
+     "answer": "$171\\pi\\text{ cm}^3$",
+     "inputs": [
+      {
+       "id": "val",
+       "kind": "number",
+       "label": "Volume ="
+      }
+     ],
+     "key": {
+      "val": {
+       "value": "171π"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "tag": "P",
+   "stem": "Use integration to prove that the volume, $V\\text{ cm}^3$, of a sphere with radius $r\\text{ cm}$ is given by the formula $V = \\dfrac{4}{3}\\pi r^3$.",
+   "parts": [
+    {
+     "id": "q14a",
+     "label": "",
+     "prompt": "",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  }
+ ]
+}

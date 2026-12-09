@@ -1,0 +1,392 @@
+{
+ "chapter": "pm1-series",
+ "exercise": "6F",
+ "section": "6.6",
+ "version": 1,
+ "title": "Exercise 6F",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 6,
+  "exercise": "Exercise 6F",
+  "printed": [
+   181,
+   183
+  ],
+  "pdf": [
+   193,
+   195
+  ],
+  "answers": {
+   "printed": [
+    308,
+    309
+   ],
+   "pdf": [
+    320,
+    321
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "The first term of a progression is $16$ and the second term is $24$. Find the sum of the first eight terms given that the progression is:",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "arithmetic",
+     "answer": "$352$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "352"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "geometric",
+     "answer": "$788.125$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "788.125"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "The first term of a progression is $20$ and the second term is $16$.",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "Given that the progression is geometric, find the sum to infinity.",
+     "answer": "$100$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "100"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "Given that the progression is arithmetic, find the number of terms in the progression if the sum of all the terms is $-160$.",
+     "answer": "$16$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "16"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "The first, second and third terms of a geometric progression are the first, fourth and tenth terms, respectively, of an arithmetic progression. Given that the first term in each progression is $12$ and the common ratio of the geometric progression is $r$, where $r \\neq 1$, find:",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "the value of $r$",
+     "answer": "$2$",
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "r ="
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "2"
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "the sixth term of each progression.",
+     "answer": "$384, 32$",
+     "inputs": [
+      {
+       "id": "gp",
+       "kind": "number",
+       "label": "GP ="
+      },
+      {
+       "id": "ap",
+       "kind": "number",
+       "label": "AP ="
+      }
+     ],
+     "key": {
+      "gp": {
+       "value": "384"
+      },
+      "ap": {
+       "value": "32"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "A geometric progression has eight terms. The first term is $256$ and the common ratio is $\\dfrac{1}{2}$.\nAn arithmetic progression has $51$ terms and common difference $\\dfrac{1}{2}$.\nThe sum of all the terms in the geometric progression is equal to the sum of all the terms in the arithmetic progression. Find the first term and the last term in the arithmetic progression.",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "",
+     "prompt": "",
+     "answer": "$-2.5, 22.5$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "first term ="
+      },
+      {
+       "id": "l",
+       "kind": "number",
+       "label": "last term ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "-2.5"
+      },
+      "l": {
+       "value": "22.5",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "The first, second and third terms of a geometric progression are the first, sixth and ninth terms, respectively, of an arithmetic progression. Given that the first term in each progression is $100$ and the common ratio of the geometric progression is $r$, where $r \\neq 1$, find:",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "the value of $r$",
+     "answer": "$\\dfrac{3}{5}$",
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "r ="
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "3/5"
+      }
+     }
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "the fifth term of each progression.",
+     "answer": "$12.96, 68$",
+     "inputs": [
+      {
+       "id": "gp",
+       "kind": "number",
+       "label": "GP ="
+      },
+      {
+       "id": "ap",
+       "kind": "number",
+       "label": "AP ="
+      }
+     ],
+     "key": {
+      "gp": {
+       "value": "12.96"
+      },
+      "ap": {
+       "value": "68"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "The first term of an arithmetic progression is $16$ and the sum of the first $20$ terms is $1080$.",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "Find the common difference of this progression.",
+     "answer": "$4$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "4"
+      }
+     }
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "The first, third and $n$th terms of this arithmetic progression are the first, second and third terms, respectively, of a geometric progression.\nFind the common ratio of the geometric progression and the value of $n$.",
+     "answer": "$\\dfrac{3}{2}, n=6$",
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "r ="
+      },
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "n ="
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "3/2"
+      },
+      "n": {
+       "value": "6"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "The first term of a progression is $2x$ and the second term is $x^2$.",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "For the case where the progression is arithmetic with a common difference of $15$, find the two possible values of $x$ and corresponding values of the third term.",
+     "answer": "$x = -3$ or $5$, 3rd term $= 24$ or $40$",
+     "inputs": [
+      {
+       "id": "x1",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "t1",
+       "kind": "number",
+       "label": "3rd term ="
+      },
+      {
+       "id": "x2",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "t2",
+       "kind": "number",
+       "label": "3rd term ="
+      }
+     ],
+     "key": {
+      "x1": {
+       "value": "-3"
+      },
+      "t1": {
+       "value": "24"
+      },
+      "x2": {
+       "value": "5"
+      },
+      "t2": {
+       "value": "40"
+      }
+     },
+     "anyOrder": [
+      [
+       "x1",
+       "t1"
+      ],
+      [
+       "x2",
+       "t2"
+      ]
+     ]
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "For the case where the progression is geometric with a third term of $-\\dfrac{1}{16}$, find the sum to infinity.",
+     "answer": "$-\\dfrac{4}{5}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-4/5"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
