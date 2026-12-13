@@ -1,0 +1,522 @@
+{
+  "t07637": {
+    "uz": "Kola blokidan: ⟦0⟧, choylar yonma-yon bo‘lgan holatlarni ayiramiz ⟦1⟧: 18.",
+    "ru": "Блок из банок колы: ⟦0⟧, минус размещения, где банки чая стоят вместе: ⟦1⟧: 18."
+  },
+  "t07638": {
+    "uz": "Faktorial funksiya, takrorlanuvchi elementlar va cheklovlar bilan o‘rinlashtirishlar (o‘rin almashtirishlar), tanlashlar (guruhlashlar) hamda ehtimolliklarni topish uchun sanash.",
+    "ru": "Функция факториала, размещения (перестановки) с повторяющимися элементами и ограничениями, сочетания и подсчёт для нахождения вероятностей."
+  },
+  "t07639": {
+    "uz": "Ko‘p ehtimolliklar “qulay elementar hodisalar soni ÷ barcha elementar hodisalar soni” ko‘rinishida bo‘ladi, lekin elementar hodisalar soni ularni sanab chiqish uchun juda ko‘p. Sanash qoidalari buni osonlashtiradi: tartib muhim bo‘lgan o‘rinlashtirishlar va tartib muhim bo‘lmagan tanlashlar.",
+    "ru": "Многие вероятности равны «число благоприятных исходов ÷ общее число исходов», а исходов слишком много, чтобы перечислить их. Правила подсчёта позволяют обойтись без этого: размещения, где порядок важен, и сочетания, где он не важен."
+  },
+  "t07640": {
+    "uz": "⟦0⟧ dan va takrorlanishlar bilan ⟦1⟧ ta elementning o‘rinlashtirishlar sonidan foydalaning",
+    "ru": "использовать ⟦0⟧ и число размещений ⟦1⟧ элементов с повторениями"
+  },
+  "t07641": {
+    "uz": "cheklovlar bilan o‘rinlashtirishlarni sanang: elementlar birga, alohida yoki belgilangan o‘rinlarda bo‘lsin",
+    "ru": "подсчитывать число размещений с ограничениями: элементы вместе, отдельно или на фиксированных местах"
+  },
+  "t07642": {
+    "uz": "⟦0⟧ va ⟦1⟧ dan foydalaning",
+    "ru": "используйте ⟦0⟧ и ⟦1⟧"
+  },
+  "t07643": {
+    "uz": "shartli tanlashlarni holatlar yoki to‘ldiruvchi usul bilan sanang",
+    "ru": "подсчитывать число сочетаний с условиями, разбивая на случаи или используя дополнение"
+  },
+  "t07644": {
+    "uz": "sanash orqali ehtimolliklarni toping",
+    "ru": "находить вероятности с помощью подсчёта"
+  },
+  "t07645": {
+    "uz": "10 ta elementdan r tasini tanlash usullari soni; r = 5 da 252 gacha ko‘tarilib, so‘ng simmetrik ravishda kamayadi",
+    "ru": "Число сочетаний из 10 элементов по r возрастает до 252 при r = 5, а затем симметрично убывает"
+  },
+  "t07646": {
+    "uz": "⟦0⟧: olib ketish uchun 4 tasini tanlash, qoldirish uchun 6 tasini tanlash bilan bir xil.",
+    "ru": "⟦0⟧: выбрать 4 элемента, чтобы взять, — это то же самое, что выбрать 6, чтобы оставить."
+  },
+  "t07647": {
+    "uz": "Faktorial",
+    "ru": "Факториал"
+  },
+  "t07648": {
+    "uz": "⟦0⟧ ta turli elementni o‘rinlashtirishlar soni.",
+    "ru": "Число размещений ⟦0⟧ различных элементов."
+  },
+  "t07649": {
+    "uz": "Takrorlanuvchi elementlar",
+    "ru": "Повторяющиеся элементы"
+  },
+  "t07650": {
+    "uz": "Ba’zi elementlar bir xil bo‘lgandagi o‘rinlashtirishlar.",
+    "ru": "Размещения, в которых некоторые элементы одинаковые."
+  },
+  "t07651": {
+    "uz": "O‘rin almashtirish",
+    "ru": "Перестановка"
+  },
+  "t07652": {
+    "uz": "⟦0⟧ ta elementdan ⟦1⟧ tasining tartiblangan o‘rinlashtirishlari.",
+    "ru": "Упорядоченные размещения ⟦0⟧ элементов из ⟦1⟧."
+  },
+  "t07653": {
+    "uz": "Guruhlash",
+    "ru": "Сочетание"
+  },
+  "t07654": {
+    "uz": "⟦1⟧ ta elementdan ⟦0⟧ tasini tartib hisobga olinmagan holda tanlash.",
+    "ru": "Неупорядоченный выбор ⟦0⟧ элементов из ⟦1⟧."
+  },
+  "t07655": {
+    "uz": "To‘ldiruvchi usul bilan sanash",
+    "ru": "Подсчёт с использованием дополнения"
+  },
+  "t07656": {
+    "uz": "jami − keraksizlari",
+    "ru": "общее число − нежелательные"
+  },
+  "t07657": {
+    "uz": "Ko‘pincha “kamida” yoki “birga emas” holatlari uchun tezroq.",
+    "ru": "Часто быстрее при условии «не менее» или «не вместе»."
+  },
+  "t07658": {
+    "uz": "Faktoriallar va ko‘paytmalar.",
+    "ru": "Факториалы и произведения."
+  },
+  "t07659": {
+    "uz": "⟦0⟧ ni hisoblang.",
+    "ru": "Вычислите ⟦0⟧."
+  },
+  "t07660": {
+    "uz": "⟦0⟧ ni hisoblang.",
+    "ru": "Вычислите ⟦0⟧."
+  },
+  "t07661": {
+    "uz": "0–9 raqamlaridan takrorlanishiga ruxsat berilgan holda nechta 3 xonali kod tuzish mumkin?",
+    "ru": "Сколько трёхзначных кодов можно составить из цифр 0–9, если цифры могут повторяться?"
+  },
+  "t07662": {
+    "uz": "Faktorial funksiyasi",
+    "ru": "Функция факториала"
+  },
+  "t07663": {
+    "uz": "Birinchi o‘rin uchun ⟦0⟧ ta, keyingi o‘rin uchun ⟦1⟧ ta tanlov mavjud va hokazo: ⟦3⟧ ta turli elementning ⟦2⟧ ta o‘rinlashtirilishi.",
+    "ru": "Для первого места есть ⟦0⟧ вариантов, для следующего — ⟦1⟧ и так далее: ⟦2⟧ размещений ⟦3⟧ различных предметов."
+  },
+  "t07664": {
+    "uz": "Takrorlanishlar",
+    "ru": "Повторения"
+  },
+  "t07665": {
+    "uz": "Har bir takrorlanish sonining faktorialiga bo‘ling: BANANAS harflarini ⟦0⟧ ta o‘rinlashtirish mumkin.",
+    "ru": "Разделите на факториал числа повторений каждой буквы: слово BANANAS можно разместить ⟦0⟧ способами."
+  },
+  "t07666": {
+    "uz": "Qisqartirish",
+    "ru": "Сокращение"
+  },
+  "t07667": {
+    "uz": "Belgilangan bloklar",
+    "ru": "Фиксированные блоки"
+  },
+  "t07668": {
+    "uz": "A harflaridan uchtasi birinchi kelishi kerak bo‘lsa, faqat qolgan to‘rtta harfni joylashtirish kerak: ⟦0⟧.",
+    "ru": "Если три буквы A должны стоять первыми, нужно разместить только остальные четыре буквы: ⟦0⟧."
+  },
+  "t07669": {
+    "uz": "⟦0⟧ — ro‘yxat tuzishning iloji yo‘q.",
+    "ru": "⟦0⟧ — перечислить все варианты невозможно."
+  },
+  "t07670": {
+    "uz": "Takrorlanishli o‘rinlashtirishlar",
+    "ru": "Размещения с повторениями"
+  },
+  "t07671": {
+    "uz": "TOFFEES so‘zidagi harflarni nechta usulda joylashtirish mumkinki, so‘z bir xil harf bilan boshlanib, tugasin?",
+    "ru": "Сколько существует размещений букв слова TOFFEES, начинающихся и заканчивающихся одной и той же буквой?"
+  },
+  "t07672": {
+    "uz": "Boshlanishi va oxiri F bo‘lsa: T, O, E, E, S harflarini joylashtiring: ⟦0⟧",
+    "ru": "На концах F…F: разместите T, O, E, E, S: ⟦0⟧"
+  },
+  "t07673": {
+    "uz": "Birinchi va oxirgi harflarni belgilab oling.",
+    "ru": "Зафиксируйте крайние буквы."
+  },
+  "t07674": {
+    "uz": "Boshlanishi va oxiri E bo‘lsa: 60 ta; jami 120 ta.",
+    "ru": "На концах E…E: также 60; всего 120"
+  },
+  "t07675": {
+    "uz": "Holatlarni qo‘shing.",
+    "ru": "Сложите результаты для случаев."
+  },
+  "t07676": {
+    "uz": "ENGINEERING so‘zidagi harflarni nechta usulda joylashtirish mumkin?",
+    "ru": "Сколько существует размещений букв слова ENGINEERING?"
+  },
+  "t07677": {
+    "uz": "E va N harflaridan uchtadan, G va I harflaridan ikkitadan.",
+    "ru": "E, N встречаются по три раза; G, I — по два раза."
+  },
+  "t07678": {
+    "uz": "11 ta kitobning 4 tasining balandligi 10 cm, 4 tasining balandligi 15 cm, 3 tasining balandligi 20 cm (barchasi har xil). Ularni har bir kitobning balandligi o‘ng tomonidagi kitobnikidan kam bo‘lmaydigan qilib terish kerak. Nechta usul bor?",
+    "ru": "11 книг: 4 высотой 10 cm, 4 высотой 15 cm и 3 высотой 20 cm (все книги разные) стоят так, что ни одна книга не ниже книги справа от неё. Сколько существует размещений?"
+  },
+  "t07679": {
+    "uz": "Balandlik guruhlari tartibi o‘zgarmaydi; har bir guruh ichidagi kitoblarni joylashtiring.",
+    "ru": "Группы по высоте расположены в фиксированном порядке; разместите книги внутри каждой группы."
+  },
+  "t07680": {
+    "uz": "O‘rin almashtirishlar",
+    "ru": "Перестановки"
+  },
+  "t07681": {
+    "uz": "Agar ⟦1⟧ ta elementdan faqat ⟦0⟧ tasi joylashtirilsa, ko‘paytmani ⟦2⟧ ta ko‘paytuvchidan keyin to‘xtating.",
+    "ru": "Если размещаются только ⟦0⟧ из ⟦1⟧ предметов, остановите произведение после ⟦2⟧ множителей."
+  },
+  "t07682": {
+    "uz": "Birga",
+    "ru": "Вместе"
+  },
+  "t07683": {
+    "uz": "Elementlarni bitta blok qilib birlashtiring, bloklarni joylashtiring, so‘ng blok ichidagi elementlarni joylashtiring.",
+    "ru": "Объедините предметы в один блок, разместите блоки, затем разместите предметы внутри блока."
+  },
+  "t07684": {
+    "uz": "Alohida",
+    "ru": "Отдельно"
+  },
+  "t07685": {
+    "uz": "Qolgan elementlarni joylashtiring, so‘ng alohida turishi kerak bo‘lgan elementlarni bo‘sh joylarga joylashtiring: ⟦0⟧.",
+    "ru": "Разместите остальные предметы, затем поместите отделённые предметы в промежутки: ⟦0⟧."
+  },
+  "t07686": {
+    "uz": "Hammasi birga emas",
+    "ru": "Не все вместе"
+  },
+  "t07687": {
+    "uz": "Jami sondan «hammasi birga» holatini ayiring.",
+    "ru": "Общее количество минус количество случаев, когда «все вместе»."
+  },
+  "t07688": {
+    "uz": "Raqamlar",
+    "ru": "Цифры"
+  },
+  "t07689": {
+    "uz": "Avval cheklovli o‘rinlarni ko‘rib chiqing (birinchi raqam 0 emas, oxirgi raqam juft).",
+    "ru": "Сначала рассмотрите места с ограничениями (первая цифра не 0, последняя цифра чётная)."
+  },
+  "t07690": {
+    "uz": "Odamlarni ajratish",
+    "ru": "Люди порознь"
+  },
+  "t07691": {
+    "uz": "4 erkak, 3 bola va 2 ayol navbatda turibdi. Bolalarning hech biri yonma-yon turmaydigan qilib ularni nechta usulda navbatga tizish mumkin?",
+    "ru": "4 мужчины, 3 ребёнка и 2 женщины выстраиваются в очередь. Сколькими способами можно выстроить их так, чтобы дети не стояли рядом друг с другом?"
+  },
+  "t07692": {
+    "uz": "Qolgan 6 kishini joylashtiring: ⟦0⟧",
+    "ru": "Разместите остальных 6 человек: ⟦0⟧"
+  },
+  "t07693": {
+    "uz": "Avval qolganlarini joylashtiring.",
+    "ru": "Сначала разместите остальных."
+  },
+  "t07694": {
+    "uz": "7 ta bo‘sh joydan 3 tasini tartib bilan tanlang: ⟦0⟧",
+    "ru": "Выберите 3 из 7 промежутков и разместите в них детей: ⟦0⟧"
+  },
+  "t07695": {
+    "uz": "Har bir bo‘sh joyga bittadan bola joylashtiring.",
+    "ru": "В каждый промежуток — по одному ребёнку."
+  },
+  "t07696": {
+    "uz": "Xuddi shu navbatda ikki ayol bir-biridan alohida turadigan qilib ularni nechta usulda joylashtirish mumkin?",
+    "ru": "Сколькими способами можно выстроить в эту же очередь людей так, чтобы две женщины стояли порознь?"
+  },
+  "t07697": {
+    "uz": "0, 1, 3, 4, 6, 8 raqamlaridan har birini ko‘pi bilan bir marta ishlatib, 0 bilan boshlanmaydigan nechta juft to‘rt xonali son tuzish mumkin?",
+    "ru": "Сколько чётных четырёхзначных чисел можно составить из цифр 0, 1, 3, 4, 6, 8, используя каждую не более одного раза и не начиная с 0?"
+  },
+  "t07698": {
+    "uz": "Oxirgi raqami 0 bo‘lgan holatni, oxirgi raqami 4, 6 yoki 8 bo‘lgan holatlardan alohida ko‘rib chiqing.",
+    "ru": "Рассмотрите отдельно случаи, когда последняя цифра равна 0 или 4, 6, 8."
+  },
+  "t07699": {
+    "uz": "Oxiri 0 bilan tugaydiganlari: ⟦0⟧; oxiri 4/6/8 bilan tugaydiganlari: ⟦1⟧; jami 204 ta.",
+    "ru": "Последняя цифра 0: ⟦0⟧; последняя цифра 4/6/8: ⟦1⟧; всего 204."
+  },
+  "t07700": {
+    "uz": "Blok ichidagi tartibni hisobga olmaslik",
+    "ru": "Не учитывая порядок внутри блока"
+  },
+  "t07701": {
+    "uz": "A va B yonma-yon bo‘ladigan A, B, C, D, E harflarining o‘rinlashtirishlari: AB ni bitta element deb hisoblang, ⟦0⟧.",
+    "ru": "Размещения A, B, C, D, E, при которых A и B стоят рядом: считаем AB одним элементом, ⟦0⟧."
+  },
+  "t07702": {
+    "uz": "Blok AB yoki BA bo‘lishi mumkin: ⟦0⟧.",
+    "ru": "Блок может быть AB или BA: ⟦0⟧."
+  },
+  "t07703": {
+    "uz": "A va B yonma-yon bo‘ladigan A, B, C, D, E harflarining nechta o‘rinlashtirishi bor?",
+    "ru": "Сколько существует размещений A, B, C, D, E, при которых A и B стоят рядом?"
+  },
+  "t07704": {
+    "uz": "Blok ichidagi ikki tartib.",
+    "ru": "Два порядка внутри блока."
+  },
+  "t07705": {
+    "uz": "Guruhlashlar",
+    "ru": "Сочетания"
+  },
+  "t07706": {
+    "uz": "Tartib muhim bo‘lmasa, ⟦0⟧ ta elementdan iborat har bir tanlash o‘rin almashtirishlar ichida ⟦1⟧ marta hisoblangan.",
+    "ru": "Если порядок не имеет значения, каждый выбор ⟦0⟧ элементов среди перестановок был учтён ⟦1⟧ раз."
+  },
+  "t07707": {
+    "uz": "Bir nechta guruh",
+    "ru": "Несколько групп"
+  },
+  "t07708": {
+    "uz": "Har bir guruhdan tanlang va natijalarni ko‘paytiring: ⟦0⟧.",
+    "ru": "Выберите элементы из каждой группы и перемножьте: ⟦0⟧."
+  },
+  "t07709": {
+    "uz": "Holatlar",
+    "ru": "Случаи"
+  },
+  "t07710": {
+    "uz": "«Har biridan kamida ikkitadan» — mumkin bo‘lgan taqsimotlarni yozing va qo‘shing.",
+    "ru": "«Не менее двух каждого вида» — перечислите возможные разбиения и сложите результаты."
+  },
+  "t07711": {
+    "uz": "Birga bo‘lishni istamaslik",
+    "ru": "Не желающие быть вместе"
+  },
+  "t07712": {
+    "uz": "Ikkalasi ham qatnashadigan tanlashlarni jami sondan ayiring.",
+    "ru": "Общее число минус выборы, содержащие обоих."
+  },
+  "t07713": {
+    "uz": "Teng guruhlar",
+    "ru": "Равные группы"
+  },
+  "t07714": {
+    "uz": "12 ni 4 tadan iborat uchta belgilanmagan guruhga ajratish: ⟦0⟧ ga bo‘ling.",
+    "ru": "Разбиение 12 объектов на три неразличимые группы по 4: разделите на ⟦0⟧."
+  },
+  "t07715": {
+    "uz": "Birga xizmat qilishni istamaydigan ikki kishi",
+    "ru": "Два человека, не желающие входить в один комитет"
+  },
+  "t07716": {
+    "uz": "10 kishidan 4 kishilik qo‘mita tanlanadi; ulardan ikki nafari birga xizmat qilishni istamaydi. Nechta qo‘mita tuzish mumkin?",
+    "ru": "Из 10 человек выбирают комитет из 4 человек; двое из них не желают входить в один комитет. Сколько комитетов можно составить?"
+  },
+  "t07717": {
+    "uz": "Jami: ⟦0⟧",
+    "ru": "Все: ⟦0⟧"
+  },
+  "t07718": {
+    "uz": "Cheklov yo‘q.",
+    "ru": "Без ограничений."
+  },
+  "t07719": {
+    "uz": "Ikkalasi ham qatnashadi: ⟦0⟧",
+    "ru": "Оба входят: ⟦0⟧"
+  },
+  "t07720": {
+    "uz": "Qolgan ikki kishini tanlang.",
+    "ru": "Выберите остальных двух."
+  },
+  "t07721": {
+    "uz": "Ayiring.",
+    "ru": "Вычтите."
+  },
+  "t07722": {
+    "uz": "12 nafar bolani 4 kishidan iborat uchta guruhga necha xil usulda ajratish mumkin?",
+    "ru": "Сколькими способами можно разделить 12 детей на три группы по четыре человека?"
+  },
+  "t07723": {
+    "uz": "8 ta guldan iborat guldastada atirgullar (5 ta bor), lolalar (6 ta) va nargizlarning (4 ta) har biridan kamida 2 tadan gul bor; barcha gullar bir-biridan farqli. Nechta guldasta tuzish mumkin?",
+    "ru": "В букете из 8 цветов должно быть не менее 2 роз (в наличии 5), тюльпанов (6) и нарциссов (4); все цветы различны. Сколько букетов можно составить?"
+  },
+  "t07724": {
+    "uz": "Taqsimotlar: (2,2,4), (2,3,3), (2,4,2), (3,2,3), (3,3,2), (4,2,2).",
+    "ru": "Разбиения (2,2,4), (2,3,3), (2,4,2), (3,2,3), (3,3,2), (4,2,2)."
+  },
+  "t07725": {
+    "uz": "Taqsimotlar bo‘yicha ⟦0⟧ yig‘indisi: 4100.",
+    "ru": "Сумма ⟦0⟧ по всем разбиениям равна 4100."
+  },
+  "t07726": {
+    "uz": "O‘rin almashtirish va guruhlashlardan foydalanib masalalar yechish",
+    "ru": "Решение задач с использованием перестановок и сочетаний"
+  },
+  "t07727": {
+    "uz": "Qulay elementar hodisalarni ham, barcha elementar hodisalarni ham bir xil usulda — tartibli yoki tartibsiz — sanang va bo‘ling.",
+    "ru": "Подсчитайте число благоприятных исходов и общее число исходов одним и тем же способом — с учётом порядка или без него — и разделите."
+  },
+  "t07728": {
+    "uz": "Tanlashlar",
+    "ru": "Выбор"
+  },
+  "t07729": {
+    "uz": "10 ta guldan (4 tasi qizil) 4 tasini tanlaganda, kamida ikkitasi qizil bo‘lish ehtimolligi ⟦0⟧.",
+    "ru": "P(не менее двух красных среди четырёх цветов, выбранных из 10, если 4 из них красные) ⟦0⟧."
+  },
+  "t07730": {
+    "uz": "O‘rinlashtirishlar",
+    "ru": "Размещения"
+  },
+  "t07731": {
+    "uz": "TOFFEES so‘zi bir xil harf bilan boshlanib, bir xil harf bilan tugash ehtimolligi ⟦0⟧.",
+    "ru": "P(слово TOFFEES начинается и заканчивается одной и той же буквой) ⟦0⟧."
+  },
+  "t07732": {
+    "uz": "Taqsimlash",
+    "ru": "Распределение"
+  },
+  "t07733": {
+    "uz": "Turli buyumlarni odamlarga taqsimlash: har bir taqsimot uchun multinomial koeffitsiyentlar ⟦0⟧.",
+    "ru": "Различные предметы людям: мультиномиальные коэффициенты ⟦0⟧ для каждого разбиения."
+  },
+  "t07734": {
+    "uz": "Kichik holatlarni tekshiring",
+    "ru": "Проверьте на небольших случаях"
+  },
+  "t07735": {
+    "uz": "Usulni sinash uchun kichikroq holatni barcha imkoniyatlarini sanab tekshiring.",
+    "ru": "Рассмотрите все варианты для более простого случая, чтобы проверить метод."
+  },
+  "t07736": {
+    "uz": "Sanash orqali ehtimollik",
+    "ru": "Вероятность методом подсчёта"
+  },
+  "t07737": {
+    "uz": "3 ta pushti, 3 ta sariq va 4 ta qizil guldan tasodifiy ravishda 4 ta gul tanlanadi. Kamida 2 tasi qizil bo‘lish ehtimolligini toping.",
+    "ru": "4 цветка случайным образом выбирают из 3 розовых, 3 жёлтых и 4 красных. Найдите P(не менее двух красных)."
+  },
+  "t07738": {
+    "uz": "Qizil gul yo‘q: ⟦0⟧; bitta qizil gul: ⟦1⟧",
+    "ru": "Ни одного красного: ⟦0⟧; один красный: ⟦1⟧"
+  },
+  "t07739": {
+    "uz": "Keraksiz.",
+    "ru": "Нежелательное."
+  },
+  "t07740": {
+    "uz": "TOFFEES so‘zining tasodifiy o‘rinlashtirilishi bir xil harf bilan boshlanib, tugash ehtimolini toping.",
+    "ru": "Найдите P(случайное размещение букв TOFFEES начинается и заканчивается одной и той же буквой)."
+  },
+  "t07741": {
+    "uz": "⟦0⟧, istalgan ⟦1⟧ butun son uchun. ⟦2⟧",
+    "ru": "⟦0⟧, для любого целого числа ⟦1⟧. ⟦2⟧"
+  },
+  "t07742": {
+    "uz": "⟦0⟧ ta turli obyektning o‘rin almashtirishlari soni ⟦1⟧ ga teng, istalgan ⟦2⟧ butun son uchun.",
+    "ru": "Число перестановок ⟦0⟧ различных объектов равно ⟦1⟧ для любого целого числа ⟦2⟧."
+  },
+  "t07743": {
+    "uz": "⟦0⟧ ta obyektning o‘rin almashtirishlari soni, ulardan ⟦1⟧ tasi bir turga, ⟦2⟧ tasi boshqa turga, ⟦3⟧ tasi yana boshqa turga mansub va hokazo, ⟦4⟧ ga teng, bunda ⟦5⟧.",
+    "ru": "Число перестановок ⟦0⟧ объектов, из которых ⟦1⟧ относятся к одному типу, ⟦2⟧ — к другому типу, ⟦3⟧ — к третьему типу и так далее, равно ⟦4⟧, где ⟦5⟧."
+  },
+  "t07744": {
+    "uz": "⟦2⟧ ta turli obyektdan olingan ⟦1⟧ ta obyektning ⟦0⟧ ta o‘rin almashtirishi mavjud.",
+    "ru": "Имеется ⟦0⟧ перестановок ⟦1⟧ объектов из ⟦2⟧ различных объектов."
+  },
+  "t07745": {
+    "uz": "⟦2⟧ ta turli obyektdan olingan ⟦1⟧ ta obyektning ⟦0⟧ ta guruhlanishi mavjud.",
+    "ru": "Имеется ⟦0⟧ сочетаний ⟦1⟧ объектов из ⟦2⟧ различных объектов."
+  },
+  "t07746": {
+    "uz": "Yakuniy test · Ehtimolliklar taqsimoti",
+    "ru": "Итоговый тест · Распределения вероятностей"
+  },
+  "t07747": {
+    "uz": "Darslikdagi bob yakunidagi takrorlash mashqi. Ehtimolliklarni aniq kasr ko‘rinishida yoki 3 ta qiymatli raqamgacha kiritish mumkin; ehtimolliklar taqsimoti qiymatlar bo‘yicha bittadan kiritiladi. «Ko‘rsating» topshiriqlarining javoblarini o‘qituvchingiz tekshiradi.",
+    "ru": "Повторительное упражнение в конце главы учебника. Вероятности можно вводить в виде точных дробей или с точностью до 3 значащих цифр; распределение вероятностей вводится по одному значению за раз. Ответы на задания «Покажите, что» проверяет ваш учитель."
+  },
+  "t07748": {
+    "uz": "Quyidagi jadvalda ehtimolliklar taqsimoti berilgan ⟦0⟧ diskret tasodifiy miqdorning o‘rta qiymati va dispersiyasini toping.",
+    "ru": "Найдите среднее значение и дисперсию дискретной случайной величины ⟦0⟧, распределение вероятностей которой задано в следующей таблице."
+  },
+  "t07749": {
+    "uz": "⟦0⟧ ning o‘rta qiymati va dispersiyasini toping.",
+    "ru": "Найдите среднее значение и дисперсию ⟦0⟧."
+  },
+  "t07750": {
+    "uz": "Ehtimolliklar yig‘indisi 1 ga teng: ⟦0⟧; ⟦1⟧, ⟦2⟧.",
+    "ru": "Сумма вероятностей равна 1: ⟦0⟧; ⟦1⟧, ⟦2⟧."
+  },
+  "t07751": {
+    "uz": "Quyidagi jadvalda ⟦0⟧ tasodifiy miqdorning ehtimolliklar taqsimoti berilgan.",
+    "ru": "В следующей таблице показано распределение вероятностей случайной величины ⟦0⟧."
+  },
+  "t07752": {
+    "uz": "⟦0⟧ ekanligi ma’lum. ⟦1⟧ ekanini ko‘rsating va bu tenglamani yeching.",
+    "ru": "Учитывая, что ⟦0⟧, покажите, что ⟦1⟧, и решите это уравнение."
+  },
+  "t07753": {
+    "uz": "⟦0⟧ soddalashtirilganda ⟦1⟧ hosil bo‘ladi: ⟦2⟧ yoki ⟦3⟧.",
+    "ru": "⟦0⟧ упрощается до ⟦1⟧: ⟦2⟧ или ⟦3⟧."
+  },
+  "t07754": {
+    "uz": "⟦0⟧ ning mumkin bo‘lgan eng katta qiymatini toping.",
+    "ru": "Найдите наибольшее возможное значение ⟦0⟧."
+  },
+  "t07755": {
+    "uz": "E(Y) ning eng katta qiymati =",
+    "ru": "Наибольшее E(Y) ="
+  },
+  "t07756": {
+    "uz": "Investitsiya kompaniyasi 3 yil davomida kiritilgan mablag‘dan olinadigan turli foizli foydalar ehtimolliklarini ko‘rsatuvchi quyidagi jadvalni tuzdi.",
+    "ru": "Инвестиционная компания составила следующую таблицу, в которой указаны вероятности получения прибыли в процентах от вложенных средств за период 3 года."
+  },
+  "t07757": {
+    "uz": "⟦0⟧ miqdoridagi investitsiyadan kutiladigan foydani hisoblang.",
+    "ru": "Вычислите ожидаемую прибыль от инвестиции в размере ⟦0⟧."
+  },
+  "t07758": {
+    "uz": "kutiladigan foyda =",
+    "ru": "ожидаемая прибыль ="
+  },
+  "t07759": {
+    "uz": "Kutiladigan foyda 13.35%: ⟦0⟧.",
+    "ru": "Ожидаемая прибыль 13.35%: ⟦0⟧."
+  },
+  "t07760": {
+    "uz": "Bir ayol kompaniyaga ⟦0⟧ miqdorida mablag‘ kiritishni ko‘rib chiqadi, biroq shu davr mobaynida pulini yiliga ⟦1⟧ murakkab foiz to‘laydigan jamg‘arma hisobvarag‘iga qo‘ysa, ko‘proq daromad olishi mumkin deb hisoblaydi. ⟦2⟧ ning eng kichik mumkin bo‘lgan qiymatini 2 ta verguldan keyingi xonagacha aniqlikda hisoblang.",
+    "ru": "Женщина рассматривает возможность вложить ⟦0⟧ в эту компанию, но решает, что за тот же период её деньги, скорее всего, принесут больший доход на сберегательном счёте с капитализацией процентов по ставке ⟦1⟧ годовых. Вычислите, с точностью до 2 знаков после запятой, наименьшее возможное значение ⟦2⟧."
+  },
+  "t07761": {
+    "uz": "⟦0⟧: ⟦1⟧, eng kichik qiymati 4.27.",
+    "ru": "⟦0⟧: ⟦1⟧, наименьшее значение 4.27."
+  },
+  "t07762": {
+    "uz": "Oshpaz to‘rtta kapkeykning har birini tasodifiy tanlangan bittadan shirinlik bilan bezatmoqchi. U shirinliklarni sakkizta iris, uchta shokolad va bitta jeledan tasodifiy ravishda tanlaydi. Shokoladli shirinlik bilan bezatiladigan kapkeyklar sonining dispersiyasini toping.",
+    "ru": "Повар хочет украсить каждый из четырёх кексов одной случайно выбранной сладостью. Сладости выбирают случайным образом из восьми ирисок, трёх шоколадных конфет и одной желейной конфеты. Найдите дисперсию числа кексов, украшенных шоколадной конфетой."
+  },
+  "t07763": {
+    "uz": "Shokoladlar sonining taqsimoti (qaytarmasdan): 0 dan 3 gacha; dispersiya ⟦0⟧.",
+    "ru": "Распределение числа шоколадных конфет (без возвращения): от 0 до 3; дисперсия ⟦0⟧."
+  },
+  "t07764": {
+    "uz": "Nosimmetrik o‘yin kubigining yoqlariga 1, 2, 3, 4, 5 va 6 sonlari yozilgan. ⟦0⟧ tasodifiy miqdor kubik tashlanganda tushadigan ochkoni bildiradi. ⟦1⟧ uchun taqsimot jadvali berilgan.",
+    "ru": "Грани несимметричного игрального кубика пронумерованы числами 1, 2, 3, 4, 5 и 6. Случайная величина ⟦0⟧ — это количество очков, выпавшее при броске кубика. Дана таблица распределения вероятностей для ⟦1⟧."
+  },
+  "t07765": {
+    "uz": "Kubik 3 marta tashlanadi. 3 ta tashlashdan kamida 1 tasida tushgan ochko kamida 4 bo‘lish ehtimolini toping.",
+    "ru": "Игральную кость бросают 3 раза. Найдите вероятность того, что при хотя бы одном из 3 бросков выпадет не менее 4 очков."
+  },
+  "t07766": {
+    "uz": "⟦0⟧; kamida 4 tushish ehtimoli ⟦1⟧: ⟦2⟧.",
+    "ru": "⟦0⟧; P(не менее 4) ⟦1⟧: ⟦2⟧."
+  }
+}
