@@ -1,5 +1,5 @@
 @{
-    ViewData["Title"] = "Create Assignment";
+    ViewData["Title"] = T["Create Assignment"];
     var classes = ViewBag.Classes as IEnumerable<SmartSchoolAI.Models.Class> ?? Enumerable.Empty<SmartSchoolAI.Models.Class>();
     // Opened from a class page: that class is filled in and the way back leads to it.
     var presetClass = ViewBag.PresetClass as SmartSchoolAI.Models.Class;
@@ -10,11 +10,11 @@
     <h4 class="fw-bold py-3 mb-0">
       @if (presetClass is not null)
       {
-        <span class="text-muted fw-light">SmartSchool AI / <a href="/Classes">My Classes</a> / <a href="/Classes/Details/@presetClass.Id">@presetClass.Name</a> /</span> @("New assignment")
+        <span class="text-muted fw-light">SmartSchool AI / <a href="/Classes">@T["My Classes"]</a> / <a href="/Classes/Details/@presetClass.Id">@presetClass.Name</a> /</span> @("New assignment")
       }
       else
       {
-        <span class="text-muted fw-light">SmartSchool AI / <a href="/Assignments">Assignments</a> /</span> @("Create")
+        <span class="text-muted fw-light">SmartSchool AI / <a href="/Assignments">@T["Assignments"]</a> /</span> @("Create")
       }
     </h4>
   </div>
@@ -24,7 +24,7 @@
   <div class="col-lg-8">
     <div class="card">
       <div class="card-header">
-        <h5 class="mb-0"><i class="bx bx-task me-2"></i>New Assignment</h5>
+        <h5 class="mb-0"><i class="bx bx-task me-2"></i>@T["New Assignment"]</h5>
       </div>
       <div class="card-body">
 
@@ -36,29 +36,29 @@
         }
 
         <p class="text-muted small">
-          This saves a draft. You add questions next, then choose who gets it — nothing reaches students until you assign it.
+          @T["This saves a draft. You add questions next, then choose who gets it — nothing reaches students until you assign it."]
         </p>
 
         <form method="post" asp-action="Create" asp-controller="Assignments">
           @Html.AntiForgeryToken()
 
           <div class="mb-3">
-            <label class="form-label">Title <span class="text-danger">*</span></label>
+            <label class="form-label">@T["Title"] <span class="text-danger">*</span></label>
             <input type="text" class="form-control" name="title"
-                   placeholder="Assignment title" required autofocus />
+                   placeholder="@T["Assignment title"]" required autofocus />
           </div>
 
           <div class="mb-3">
-            <label class="form-label">Description</label>
+            <label class="form-label">@T["Description"]</label>
             <textarea class="form-control" name="description" rows="3"
-                      placeholder="Instructions for students..."></textarea>
+                      placeholder="@T["Instructions for students..."]"></textarea>
           </div>
 
           <div class="row">
             <div class="col-md-6 mb-3">
-              <label class="form-label">Class <span class="text-danger">*</span></label>
+              <label class="form-label">@T["Class"] <span class="text-danger">*</span></label>
               <select class="form-select" name="classId" required id="classSelect">
-                <option value="">— Select a class —</option>
+                <option value="">@T["— Select a class —"]</option>
                 @foreach (var cls in classes)
                 {
                   if (presetClass?.Id == cls.Id)
@@ -75,46 +75,46 @@
               {
                 <div class="form-text text-warning">
                   <i class="bx bx-info-circle me-1"></i>
-                  No classes yet. <a href="/Classes/Create">Create a class first.</a>
+                  @T["No classes yet."] <a href="/Classes/Create">@T["Create a class first."]</a>
                 </div>
               }
             </div>
             <div class="col-md-6 mb-3">
-              <label class="form-label">Type</label>
+              <label class="form-label">@T["Type"]</label>
               <select class="form-select" name="type" id="typeSelect">
-                <option value="0">Classroom Practice</option>
-                <option value="1">Homework</option>
+                <option value="0">@T["Classroom Practice"]</option>
+                <option value="1">@T["Homework"]</option>
               </select>
             </div>
           </div>
 
           <div class="row">
             <div class="col-md-6 mb-3">
-              <label class="form-label" for="availableFromInput">Opens <span class="text-muted small">(optional)</span></label>
+              <label class="form-label" for="availableFromInput">@T["Opens"] <span class="text-muted small">@T["(optional)"]</span></label>
               <input type="datetime-local" class="form-control" name="availableFrom" id="availableFromInput" />
-              <div class="form-text">Leave empty to let students start as soon as you assign it.</div>
+              <div class="form-text">@T["Leave empty to let students start as soon as you assign it."]</div>
             </div>
           </div>
 
           <div class="row">
             <div class="col-md-6 mb-3" id="deadlineGroup">
-              <label class="form-label">Deadline <span class="text-danger" id="deadlineRequired">*</span></label>
+              <label class="form-label">@T["Deadline"] <span class="text-danger" id="deadlineRequired">*</span></label>
               <input type="datetime-local" class="form-control" name="deadline" id="deadlineInput" />
-              <div class="form-text">Required for Homework assignments. Times are @SmartSchoolAI.Services.SchoolTime.Label.</div>
+              <div class="form-text">@T["Required for Homework assignments."] @T["Times are {0}.", SmartSchoolAI.Services.SchoolTime.Label]</div>
             </div>
             <div class="col-md-6 mb-3 d-flex align-items-end pb-1">
               <div class="form-check">
                 <input class="form-check-input" type="checkbox" name="allowLateSubmission" value="true" id="lateCheck" />
-                <label class="form-check-label" for="lateCheck">Allow late submissions</label>
+                <label class="form-check-label" for="lateCheck">@T["Allow late submissions"]</label>
               </div>
             </div>
           </div>
 
           <div class="d-flex gap-2 mt-2">
             <button type="submit" class="btn btn-primary">
-              <i class="bx bx-right-arrow-alt me-1"></i> Save and add questions
+              <i class="bx bx-right-arrow-alt me-1"></i> @T["Save and add questions"]
             </button>
-            <a href="@(presetClass is null ? "/Assignments" : $"/Classes/Details/{presetClass.Id}")" class="btn btn-outline-secondary">Cancel</a>
+            <a href="@(presetClass is null ? "/Assignments" : $"/Classes/Details/{presetClass.Id}")" class="btn btn-outline-secondary">@T["Cancel"]</a>
           </div>
         </form>
 

@@ -52,6 +52,18 @@
       .dropdown-notifications-item.notification-new { background: rgba(105, 108, 255, .06); }
     </style>
 
+    <script>
+      // The interface texts of this language for the page scripts: t('English text') → translation (English when none).
+      // Set in the head, so even a script that runs while the page body is still loading has them.
+      window.I18N = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(T.All(SmartSchoolAI.Services.I18n.UiText.Current)));
+      // window.t('Question {0}', '2a'): the text in the user's language with its {0}, {1} … filled in.
+      window.t = function (s) {
+        var r = (window.I18N && window.I18N[s]) || s;
+        for (var i = 1; i < arguments.length; i++) r = r.split('{' + (i - 1) + '}').join(String(arguments[i]));
+        return r;
+      };
+    </script>
+
     <!-- Page-specific CSS -->
     @RenderSection("Styles", required: false)
 
@@ -433,15 +445,6 @@
   <script src="~/sneat/js/main.js"></script>
 
   <script>
-    // The interface texts of this language for the page scripts: t('English text') → translation (English when none).
-    window.I18N = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(T.All(SmartSchoolAI.Services.I18n.UiText.Current)));
-    // window.t('Question {0}', '2a'): the text in the user's language with its {0}, {1} … filled in.
-    window.t = function (s) {
-      var r = (window.I18N && window.I18N[s]) || s;
-      for (var i = 1; i < arguments.length; i++) r = r.split('{' + (i - 1) + '}').join(String(arguments[i]));
-      return r;
-    };
-
     function toggleHelpChat() {
       var card = document.getElementById('helpChatCard');
       var iconOpen = document.getElementById('helpIconOpen');

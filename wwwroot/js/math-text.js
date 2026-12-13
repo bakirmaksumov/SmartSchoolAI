@@ -307,7 +307,7 @@
     } else {
       span.setAttribute('data-latex', seg.value);
       span.setAttribute('data-display', seg.display ? '1' : '0');
-      span.setAttribute('title', 'Complex notation, shown formatted');
+      span.setAttribute('title', window.t ? window.t('Complex notation, shown formatted') : 'Complex notation, shown formatted');
       span.textContent = seg.raw;        // KaTeX replaces this; the original stays if it cannot
     }
     return span;
@@ -426,7 +426,7 @@
         if (m) {
           var s = el('span', 'ms-element');
           s.textContent = m[1].trim();
-          s.title = 'One element of the mark';
+          s.title = window.t ? window.t('One element of the mark') : 'One element of the mark';
           frag.appendChild(s);
         } else if (p) frag.appendChild(document.createTextNode(p));
       });

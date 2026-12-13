@@ -32,7 +32,7 @@
     <h1 class="am-title mb-0 me-auto">@T["Exercise {0}", ex.Id]</h1>
     <span class="am-chip am-chip-muted">@T["Chapter {0}", c.Number] · @M(c.Title)</span>
   </div>
-  @if (ex.Section.Length > 0) { <p class="text-muted mb-2" id="exercise-section">@T["Section {0}", ex.Section]</p> }
+  @if (ex.Section.Length > 0) { <p class="text-muted mb-2" id="exercise-section">@T["Section {0}", M(ex.Section)]</p> }
 
   <nav class="am-ex-tabs mb-3" aria-label="@T["Exercises of this chapter"]">
     @foreach (var e in c.Exercises)

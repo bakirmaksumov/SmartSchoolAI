@@ -215,7 +215,7 @@ public class ActivityLogService
             rows.Add(new Row(chat.CreatedAt, "AI Tutor opened", "bx-message-rounded", ActivityKind.TutorOpened, null,
                              chat.Mode == "hint" ? "Opened (Get a hint)" : "Opened (Explain)", "secondary", After(chat.CreatedAt), false, false));
         if (submittedAt is { } at)
-            rows.Add(new Row(at, $"Work submitted (attempt {attempt.AttemptNumber})", "bx-file", 0, null, "Received", "success", false, false, false, true));
+            rows.Add(new Row(at, SmartSchoolAI.Services.I18n.UiText.L("Work submitted (attempt {0})", attempt.AttemptNumber), "bx-file", 0, null, "Received", "success", false, false, false, true));
         rows = rows.OrderBy(r => r.At).ThenBy(r => r.IsSubmission ? 1 : 0).ToList();
 
         var questions = rows.Where(r => r.Question is not null).Select(r => r.Question!.Value).Distinct().OrderBy(q => q).ToList();

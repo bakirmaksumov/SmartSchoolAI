@@ -12,8 +12,10 @@
   const config = JSON.parse(document.getElementById('exercise-config').textContent);
   const token = document.querySelector('#amath-token input[name="__RequestVerificationToken"]')?.value || '';
 
-  // Book text: escaped, then typeset ($…$ by KaTeX); line breaks kept.
-  const text = s => esc(s || '').replace(/\n/g, '<br>');
+  // Book text: escaped, then typeset ($…$ by KaTeX); line breaks kept, outside the formulas only (a <br> inside a
+  // table such as $\begin{array}…$ would split it and KaTeX would leave it as raw TeX).
+  const text = s => esc(s || '').split(/(\$\$[\s\S]+?\$\$|(?<!\\)\$(?:\\\$|[^$])+?(?<!\\)\$)/)
+    .map((part, i) => i % 2 ? part : part.replace(/\n/g, '<br>')).join('');
 
   function inputHtml(p, input) {
     const id = `in-${p.id}-${input.id}`;

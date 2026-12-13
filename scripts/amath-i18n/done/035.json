@@ -44,7 +44,7 @@
     "ru": "Не используя калькулятор, найдите точное значение ⟦0⟧. Ответ запишите в виде ⟦1⟧, где ⟦2⟧ и ⟦3⟧ — целые числа."
   },
   "t04534": {
-    "uz": "Diagrammada ⟦1⟧ uchun ⟦0⟧ egri chizig‘i tasvirlangan. ⟦2⟧ nuqta egri chiziqda yotadi.",
+    "uz": "Diagrammada ⟦1⟧ oraliqda ⟦0⟧ egri chizig‘i tasvirlangan. ⟦2⟧ nuqta egri chiziqda yotadi.",
     "ru": "На диаграмме изображена кривая ⟦0⟧ при ⟦1⟧. Точка ⟦2⟧ лежит на этой кривой."
   },
   "t04535": {
@@ -436,16 +436,16 @@
     "ru": "Сохраняйте не менее 4 знаков после запятой в значениях ординат."
   },
   "t04632": {
-    "uz": "Agar egri chiziq yuqoriga qarab egilsa (qavariq, ⟦0⟧), trapetsiyalar uning yuqorisida joylashadi.",
-    "ru": "Если кривая выгибается вверх (выпуклая, ⟦0⟧), трапеции располагаются над ней."
+    "uz": "Agar egri chiziq yuqoriga qarab egilsa (pastga qavariq, ⟦0⟧), trapetsiyalar uning yuqorisida joylashadi.",
+    "ru": "Если кривая изгибается вверх (выпукла вниз, ⟦0⟧), трапеции располагаются над ней."
   },
   "t04633": {
     "uz": "Kam baholash",
     "ru": "Оценка снизу"
   },
   "t04634": {
-    "uz": "Agar egri chiziq pastga qarab egilsa (botiq, ⟦0⟧), trapetsiyalar uning pastida joylashadi.",
-    "ru": "Если кривая выгибается вниз (вогнутая, ⟦0⟧), трапеции располагаются под ней."
+    "uz": "Agar egri chiziq pastga qarab egilsa (yuqoriga qavariq, ⟦0⟧), trapetsiyalar uning pastida joylashadi.",
+    "ru": "Если кривая изгибается вниз (выпукла вверх, ⟦0⟧), трапеции располагаются под ней."
   },
   "t04635": {
     "uz": "1 dan 3 gacha bo‘lgan y = 1/x egri chizig‘i va yuqori tomonlari egri chiziqdan biroz yuqorida joylashgan to‘rtta trapetsiya",
@@ -472,8 +472,8 @@
     "ru": "Формула."
   },
   "t04641": {
-    "uz": "Ortiqcha baho: egri chiziq qavariq",
-    "ru": "Завышенная оценка: кривая выпуклая"
+    "uz": "Ortiqcha baho: egri chiziq pastga qavariq",
+    "ru": "Завышенная оценка: кривая выпукла вниз"
   },
   "t04642": {
     "uz": "⟦0⟧ ni taqqoslang.",
@@ -492,8 +492,8 @@
     "ru": "⟦0⟧ изгибается вниз."
   },
   "t04646": {
-    "uz": "Botiq, shuning uchun trapetsiyalar egri chiziqdan pastda joylashadi: yuza kam baholanadi.",
-    "ru": "Кривая вогнута, поэтому трапеции расположены ниже неё: оценка заниженная."
+    "uz": "Egri chiziq yuqoriga qavariq, shuning uchun trapetsiyalar egri chiziqdan pastda joylashadi: yuza kam baholanadi.",
+    "ru": "Кривая выпукла вверх, поэтому трапеции расположены ниже неё: оценка заниженная."
   },
   "t04647": {
     "uz": "Logarifm",

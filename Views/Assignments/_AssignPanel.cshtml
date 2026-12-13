@@ -21,26 +21,26 @@
     {
         <div class="alert alert-danger py-2 small" role="alert" id="assignError">
             <i class="bx bx-error-circle me-1"></i>@Model.Error
-            <div class="text-muted mt-1">Nothing was changed — your choices are kept below, so you can fix this and try again.</div>
+            <div class="text-muted mt-1">@T["Nothing was changed — your choices are kept below, so you can fix this and try again."]</div>
         </div>
     }
 
     <!-- What is being given out -->
     <dl class="row small mb-3" id="assignSummary">
-        <dt class="col-4 text-muted fw-normal">Assignment</dt>
+        <dt class="col-4 text-muted fw-normal">@T["Assignment"]</dt>
         <dd class="col-8 fw-semibold mb-1">@a.Title</dd>
-        <dt class="col-4 text-muted fw-normal">Class</dt>
+        <dt class="col-4 text-muted fw-normal">@T["Class"]</dt>
         <dd class="col-8 mb-1">@a.Class.Name</dd>
-        <dt class="col-4 text-muted fw-normal">Type</dt>
-        <dd class="col-8 mb-1">@(a.Type == AssignmentType.Homework ? "Homework" : "Classroom practice")</dd>
+        <dt class="col-4 text-muted fw-normal">@T["Type"]</dt>
+        <dd class="col-8 mb-1">@(T[a.Type == AssignmentType.Homework ? "Homework" : "Classroom practice"])</dd>
         @if (!isDraft)
         {
-            <dt class="col-4 text-muted fw-normal">Opens</dt>
-            <dd class="col-8 mb-1">@(SmartSchoolAI.Services.SchoolTime.Show(a.AvailableFrom, empty: "Straight away"))</dd>
-            <dt class="col-4 text-muted fw-normal">Due</dt>
-            <dd class="col-8 mb-1">@(SmartSchoolAI.Services.SchoolTime.Show(a.Deadline, empty: "No due date"))</dd>
-            <dt class="col-4 text-muted fw-normal">Recipients</dt>
-            <dd class="col-8 mb-1">@Model.AssignedIds.Count of @members.Count in the class</dd>
+            <dt class="col-4 text-muted fw-normal">@T["Opens"]</dt>
+            <dd class="col-8 mb-1">@(SmartSchoolAI.Services.SchoolTime.Show(a.AvailableFrom, empty: T["Straight away"]))</dd>
+            <dt class="col-4 text-muted fw-normal">@T["Due"]</dt>
+            <dd class="col-8 mb-1">@(SmartSchoolAI.Services.SchoolTime.Show(a.Deadline, empty: T["No due date"]))</dd>
+            <dt class="col-4 text-muted fw-normal">@T["Recipients"]</dt>
+            <dd class="col-8 mb-1">@T["{0} of {1} in the class", Model.AssignedIds.Count, members.Count]</dd>
         }
     </dl>
 
@@ -48,10 +48,10 @@
     {
         <div class="border rounded p-3 text-center mb-3" id="assignEmptyClass">
             <i class="bx bx-user-plus fs-2 text-primary"></i>
-            <div class="fw-semibold mt-1">@a.Class.Name has no students yet</div>
-            <div class="text-muted small mb-2">Invite students with the class code first — your draft stays as it is.</div>
+            <div class="fw-semibold mt-1">@T["{0} has no students yet", a.Class.Name]</div>
+            <div class="text-muted small mb-2">@T["Invite students with the class code first — your draft stays as it is."]</div>
             <a href="@inviteUrl" class="btn btn-primary btn-sm" id="inviteStudentsLink">
-                <i class="bx bx-envelope me-1"></i>Invite students
+                <i class="bx bx-envelope me-1"></i>@T["Invite students"]
             </a>
         </div>
     }
@@ -59,24 +59,24 @@
     {
         <!-- Recipients -->
         <fieldset class="mb-3">
-            <legend class="form-label fw-semibold fs-6 mb-2">Recipients</legend>
+            <legend class="form-label fw-semibold fs-6 mb-2">@T["Recipients"]</legend>
             <div class="form-check mb-1">
                 <input class="form-check-input" type="radio" name="audience" value="EntireClass" id="audEntire" @(entire ? "checked" : null) />
-                <label class="form-check-label" for="audEntire">Entire class (@members.Count)</label>
+                <label class="form-check-label" for="audEntire">@T["Entire class ({0})", members.Count]</label>
             </div>
             <div class="form-check">
                 <input class="form-check-input" type="radio" name="audience" value="SelectedStudents" id="audSelected" @(!entire ? "checked" : null) />
-                <label class="form-check-label" for="audSelected">Choose students</label>
+                <label class="form-check-label" for="audSelected">@T["Choose students"]</label>
             </div>
 
             <div id="assignPicker" class="mt-2 border rounded p-2 @(entire ? "d-none" : "")">
                 <input type="search" class="form-control form-control-sm mb-2" id="assignSearch"
-                       placeholder="Search by name or email" aria-label="Search students" autocomplete="off" />
+                       placeholder="@T["Search by name or email"]" aria-label="@T["Search students"]" autocomplete="off" />
                 <div class="d-flex justify-content-between align-items-center small mb-1">
-                    <span class="text-muted">Selected: <strong id="assignSelectedCount">0</strong></span>
+                    <span class="text-muted">@T["Selected:"] <strong id="assignSelectedCount">0</strong></span>
                     <span>
-                        <button type="button" class="btn btn-link btn-sm p-0 me-2" id="assignSelectShown">Select shown</button>
-                        <button type="button" class="btn btn-link btn-sm p-0" id="assignClear">Clear</button>
+                        <button type="button" class="btn btn-link btn-sm p-0 me-2" id="assignSelectShown">@T["Select shown"]</button>
+                        <button type="button" class="btn btn-link btn-sm p-0" id="assignClear">@T["Clear"]</button>
                     </span>
                 </div>
                 <div class="list-group list-group-flush" style="max-height:240px;overflow:auto;" id="assignStudentList">
@@ -95,32 +95,32 @@
                             </span>
                             @if (locked)
                             {
-                                <span class="badge bg-label-success">Has it</span>
+                                <span class="badge bg-label-success">@T["Has it"]</span>
                             }
                         </label>
                     }
                 </div>
-                <div class="small text-muted mt-1 d-none" id="assignNoMatch">No student matches the search.</div>
+                <div class="small text-muted mt-1 d-none" id="assignNoMatch">@T["No student matches the search."]</div>
             </div>
         </fieldset>
 
         <!-- Students who join later — only for the whole class -->
         <fieldset class="mb-3 @(entire ? "" : "d-none")" id="assignLateJoin">
-            <legend class="form-label fw-semibold fs-6 mb-2">If a student joins the class later</legend>
+            <legend class="form-label fw-semibold fs-6 mb-2">@T["If a student joins the class later"]</legend>
             <div class="form-check mb-1">
                 <input class="form-check-input" type="radio" name="lateJoin" value="AutoAssign" id="lateAuto"
                        @(Model.LateJoin == LateJoinPolicy.AutoAssign ? "checked" : null) />
                 <label class="form-check-label" for="lateAuto">
-                    Assign automatically
-                    <span class="d-block small text-muted">They get this assignment as soon as they join.</span>
+                    @T["Assign automatically"]
+                    <span class="d-block small text-muted">@T["They get this assignment as soon as they join."]</span>
                 </label>
             </div>
             <div class="form-check">
                 <input class="form-check-input" type="radio" name="lateJoin" value="TeacherApproval" id="lateApproval"
                        @(Model.LateJoin != LateJoinPolicy.AutoAssign ? "checked" : null) />
                 <label class="form-check-label" for="lateApproval">
-                    With teacher approval
-                    <span class="d-block small text-muted">You decide in the class's Students tab; until then they can't open it.</span>
+                    @T["With teacher approval"]
+                    <span class="d-block small text-muted">@T["You decide in the class's Students tab; until then they can't open it."]</span>
                 </label>
             </div>
         </fieldset>
@@ -128,15 +128,15 @@
 
     @if (isDraft)
     {
-        <div class="small text-muted mb-1"><i class="bx bx-time-five me-1"></i>Times are @SmartSchoolAI.Services.SchoolTime.Label.</div>
+        <div class="small text-muted mb-1"><i class="bx bx-time-five me-1"></i>@T["Times are {0}.", SmartSchoolAI.Services.SchoolTime.Label]</div>
         <div class="row g-2 mb-3">
             <div class="col-sm-6">
-                <label class="form-label small fw-semibold" for="assignOpens">Opens <span class="text-muted fw-normal">(optional)</span></label>
+                <label class="form-label small fw-semibold" for="assignOpens">@T["Opens"] <span class="text-muted fw-normal">@T["(optional)"]</span></label>
                 <input type="datetime-local" class="form-control form-control-sm" name="availableFrom" id="assignOpens" value="@Local(Model.AvailableFrom)" />
             </div>
             <div class="col-sm-6">
                 <label class="form-label small fw-semibold" for="assignDue">
-                    Due date @if (a.Type == AssignmentType.Homework) { <span class="text-danger">*</span> } else { <span class="text-muted fw-normal">(optional)</span> }
+                    @T["Due date"] @if (a.Type == AssignmentType.Homework) { <span class="text-danger">*</span> } else { <span class="text-muted fw-normal">@T["(optional)"]</span> }
                 </label>
                 <input type="datetime-local" class="form-control form-control-sm" name="deadline" id="assignDue" value="@Local(Model.Deadline)"
                        @(a.Type == AssignmentType.Homework ? "required" : null) />
@@ -146,7 +146,7 @@
 
     @if (members.Count > 0)
     {
-        <button type="submit" class="btn btn-primary w-100" id="assignSubmit">Assign</button>
+        <button type="submit" class="btn btn-primary w-100" id="assignSubmit">@T["Assign"]</button>
         <div class="form-text text-center" id="assignHint"></div>
     }
 </form>
@@ -170,7 +170,12 @@
 
   const boxes   = () => Array.from(form.querySelectorAll('input[name="studentIds"]'));
   const entire  = () => form.querySelector('input[name="audience"]:checked')?.value === 'EntireClass';
+  const tr = (s, ...a) => window.t ? window.t(s, ...a) : s.replace(/\{(\d+)\}/g, (_, i) => a[i]);
+  const isEnglish = (document.documentElement.lang || 'en') === 'en';
   const plural  = n => n === 1 ? '1 student' : n + ' students';
+  // English keeps its plurals; the other languages say "Assign (students: n)".
+  const assignTo = (n, more) => isEnglish ? 'Assign to ' + plural(n) + (more ? ' more' : '')
+                                          : tr(more ? 'Assign to more students: {0}' : 'Assign to students: {0}', n);
 
   function refresh() {
     const isEntire = entire();
@@ -184,16 +189,16 @@
     let n, label;
     if (isEntire) {
       n = isDraft ? members : unassigned;
-      label = isDraft ? 'Assign to ' + plural(n)
-            : n > 0   ? 'Assign to ' + plural(n) + ' more'
-            :           'Save the rule for students who join later';
+      label = isDraft ? assignTo(n, false)
+            : n > 0   ? assignTo(n, true)
+            :           tr('Save the rule for students who join later');
       submit.disabled = false;
-      hint.textContent = isDraft ? 'Everyone now in the class gets it, and it becomes active.' : '';
+      hint.textContent = isDraft ? tr('Everyone now in the class gets it, and it becomes active.') : '';
     } else {
       n = isDraft ? chosen.length : newOnes;
-      label = n === 0 ? 'Choose students' : 'Assign to ' + plural(n) + (isDraft ? '' : ' more');
+      label = n === 0 ? tr('Choose students') : assignTo(n, !isDraft);
       submit.disabled = n === 0;
-      hint.textContent = isDraft ? 'Only the chosen students get it. Students who join later do not.' : '';
+      hint.textContent = isDraft ? tr('Only the chosen students get it. Students who join later do not.') : '';
     }
     submit.textContent = label;
   }

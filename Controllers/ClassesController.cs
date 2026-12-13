@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
+using SmartSchoolAI.Services.I18n;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SmartSchoolAI.Data;
@@ -60,7 +61,7 @@ public class ClassesController : Controller
     {
         if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(subject))
         {
-            ViewBag.Error = "Name and subject are required.";
+            ViewBag.Error = UiText.L("Name and subject are required.");
             return View();
         }
 
@@ -71,7 +72,7 @@ public class ClassesController : Controller
 
         if (duplicate)
         {
-            ViewBag.Error = "You already have a class with this name in this academic year.";
+            ViewBag.Error = UiText.L("You already have a class with this name in this academic year.");
             return View();
         }
 
@@ -88,7 +89,7 @@ public class ClassesController : Controller
         _db.Classes.Add(newClass);
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = $"Class '{newClass.Name}' created! Invite code: {newClass.InviteCode}";
+        TempData["Success"] = UiText.L("Class '{0}' created! Invite code: {1}", newClass.Name, newClass.InviteCode);
         return RedirectToAction(nameof(Index));
     }
 
@@ -107,7 +108,7 @@ public class ClassesController : Controller
 
         if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(subject))
         {
-            TempData["Error"] = "Name and subject are required.";
+            TempData["Error"] = UiText.L("Name and subject are required.");
             return RedirectToAction(nameof(Details), new { id, tab = "settings" });
         }
 
@@ -120,7 +121,7 @@ public class ClassesController : Controller
 
         if (duplicate)
         {
-            TempData["Error"] = "You already have a class with this name in this academic year.";
+            TempData["Error"] = UiText.L("You already have a class with this name in this academic year.");
             return RedirectToAction(nameof(Details), new { id, tab = "settings" });
         }
 
@@ -132,7 +133,7 @@ public class ClassesController : Controller
         cls.UpdatedAt    = DateTime.UtcNow;
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = $"Class '{cls.Name}' updated.";
+        TempData["Success"] = UiText.L("Class '{0}' updated.", cls.Name);
         return RedirectToAction(nameof(Details), new { id, tab = "settings" });
     }
 
@@ -147,7 +148,7 @@ public class ClassesController : Controller
         cls.Archive();
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = $"Class '{cls.Name}' archived. Restore it any time from the Archived tab.";
+        TempData["Success"] = UiText.L("Class '{0}' archived. Restore it any time from the Archived tab.", cls.Name);
         return RedirectToAction(nameof(Index));
     }
 
@@ -162,7 +163,7 @@ public class ClassesController : Controller
         cls.Restore();
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = $"Class '{cls.Name}' restored.";
+        TempData["Success"] = UiText.L("Class '{0}' restored.", cls.Name);
         return RedirectToAction(nameof(Index));
     }
 
@@ -265,14 +266,16 @@ public class ClassesController : Controller
         var ids = (requestIds ?? new()).Distinct().ToList();
         if (ids.Count == 0)
         {
-            TempData["Error"] = "Choose at least one student and assignment.";
+            TempData["Error"] = UiText.L("Choose at least one student and assignment.");
             return RedirectToAction(nameof(Details), new { id = classId, tab = "students" });
         }
 
         if (decision == "decline")
         {
             var declined = await _distribution.DeclineAsync(classId, CurrentUserId, ids);
-            TempData["Success"] = declined.Declined == 1 ? "1 request declined." : $"{declined.Declined} requests declined.";
+            TempData["Success"] = UiText.Current == UiText.English
+                ? (declined.Declined == 1 ? "1 request declined." : $"{declined.Declined} requests declined.")
+                : UiText.L("Requests declined: {0}.", declined.Declined);
             return RedirectToAction(nameof(Details), new { id = classId, tab = "students" });
         }
 
@@ -291,14 +294,18 @@ public class ClassesController : Controller
         {
             var students    = outcome.Students == 1 ? "1 student" : $"{outcome.Students} students";
             var assignments = outcome.Assignments == 1 ? "1 assignment" : $"{outcome.Assignments} assignments";
-            TempData["Success"] = outcome.Assignments == 1
+            TempData["Success"] = UiText.Current != UiText.English
+                ? (outcome.Assignments == 1
+                    ? UiText.L("Assigned to students: {0}.", outcome.Students)
+                    : UiText.L("Requests approved: {0} · students: {1} · assignments: {2}.", outcome.Approved, outcome.Students, outcome.Assignments))
+                : outcome.Assignments == 1
                 ? $"Assigned to {students}."
                 : $"Approved {(outcome.Approved == 1 ? "1 request" : $"{outcome.Approved} requests")}: {students} · {assignments}.";
         }
         if (outcome.Notes.Count > 0 || outcome.Approved == 0)
             TempData["Error"] = outcome.Notes.Count > 0
-                ? "Not approved: " + string.Join(" ", outcome.Notes)
-                : "Nothing was approved.";
+                ? UiText.L("Not approved:") + " " + string.Join(" ", outcome.Notes)
+                : UiText.L("Nothing was approved.");
 
         return RedirectToAction(nameof(Details), new { id = classId, tab = "students" });
     }
@@ -401,14 +408,14 @@ public class ClassesController : Controller
 
         if (enrollment is null)
         {
-            TempData["Error"] = "Student not found in this class.";
+            TempData["Error"] = UiText.L("Student not found in this class.");
             return BackToStudents(classId, returnTo);
         }
 
         _db.ClassStudents.Remove(enrollment);
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = "Student removed from the class.";
+        TempData["Success"] = UiText.L("Student removed from the class.");
         return BackToStudents(classId, returnTo);
     }
 
@@ -422,7 +429,7 @@ public class ClassesController : Controller
 
         if (string.IsNullOrWhiteSpace(fullName) || string.IsNullOrWhiteSpace(email))
         {
-            TempData["Error"] = "Name and email are required.";
+            TempData["Error"] = UiText.L("Name and email are required.");
             return BackToStudents(classId, returnTo);
         }
 
@@ -433,7 +440,7 @@ public class ClassesController : Controller
 
         if (emailTaken)
         {
-            TempData["Error"] = "That email is already used by another account.";
+            TempData["Error"] = UiText.L("That email is already used by another account.");
             return BackToStudents(classId, returnTo);
         }
 
@@ -442,7 +449,7 @@ public class ClassesController : Controller
         student.UpdatedAt = DateTime.UtcNow;
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = $"{student.FullName}'s details were updated.";
+        TempData["Success"] = UiText.L("{0}'s details were updated.", student.FullName);
         return BackToStudents(classId, returnTo);
     }
 
@@ -456,7 +463,7 @@ public class ClassesController : Controller
 
         if (string.IsNullOrWhiteSpace(newPassword) || newPassword.Length < 8)
         {
-            TempData["Error"] = "The new password must be at least 8 characters.";
+            TempData["Error"] = UiText.L("The new password must be at least 8 characters.");
             return BackToStudents(classId, returnTo);
         }
 
@@ -494,13 +501,13 @@ public class ClassesController : Controller
 
         if (teacher is null)
         {
-            TempData["Error"] = "No teacher account found with that email.";
+            TempData["Error"] = UiText.L("No teacher account found with that email.");
             return RedirectToAction(nameof(Details), new { id = classId, tab = "settings" });
         }
 
         if (teacher.Id == cls.TeacherId)
         {
-            TempData["Error"] = "That teacher already owns this class.";
+            TempData["Error"] = UiText.L("That teacher already owns this class.");
             return RedirectToAction(nameof(Details), new { id = classId, tab = "settings" });
         }
 
@@ -509,14 +516,14 @@ public class ClassesController : Controller
 
         if (alreadyAdded)
         {
-            TempData["Error"] = $"{teacher.FullName} is already a co-teacher on this class.";
+            TempData["Error"] = UiText.L("{0} is already a co-teacher on this class.", teacher.FullName);
             return RedirectToAction(nameof(Details), new { id = classId, tab = "settings" });
         }
 
         _db.ClassTeachers.Add(new ClassTeacher { ClassId = classId, TeacherId = teacher.Id });
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = $"{teacher.FullName} added as a co-teacher.";
+        TempData["Success"] = UiText.L("{0} added as a co-teacher.", teacher.FullName);
         return RedirectToAction(nameof(Details), new { id = classId, tab = "settings" });
     }
 
@@ -535,7 +542,7 @@ public class ClassesController : Controller
         {
             _db.ClassTeachers.Remove(link);
             await _db.SaveChangesAsync();
-            TempData["Success"] = "Co-teacher removed.";
+            TempData["Success"] = UiText.L("Co-teacher removed.");
         }
 
         return RedirectToAction(nameof(Details), new { id = classId, tab = "settings" });
@@ -563,7 +570,7 @@ public class ClassesController : Controller
         cls.UpdatedAt          = DateTime.UtcNow;
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = "Accessibility settings updated.";
+        TempData["Success"] = UiText.L("Accessibility settings updated.");
         return RedirectToAction(nameof(Details), new { id = classId, tab = "settings" });
     }
 
@@ -584,7 +591,7 @@ public class ClassesController : Controller
         cls.UpdatedAt        = DateTime.UtcNow;
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = "Languages updated.";
+        TempData["Success"] = UiText.L("Languages updated.");
         return RedirectToAction(nameof(Details), new { id = classId, tab = "settings" });
     }
 

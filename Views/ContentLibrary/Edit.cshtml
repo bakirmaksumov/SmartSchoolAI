@@ -1,6 +1,6 @@
 @model SmartSchoolAI.Models.Question
 @{
-    ViewData["Title"] = "Edit Question";
+    ViewData["Title"] = T["Edit Question"];
     var currentOptions  = (List<string>)(ViewBag.CurrentOptions  ?? new List<string>());
     var letters         = new[] { "A","B","C","D","E","F" };
 }
@@ -9,8 +9,8 @@
   <div class="col">
     <h4 class="fw-bold py-3 mb-0">
       <span class="text-muted fw-light">
-        SmartSchool AI / <a href="/ContentLibrary">Library</a> /
-      </span> Edit Question
+        SmartSchool AI / <a href="/ContentLibrary">@T["Library"]</a> /
+      </span> @T["Edit Question"]
     </h4>
   </div>
 </div>
@@ -35,7 +35,7 @@
 
       <div class="card mb-4">
         <div class="card-header d-flex align-items-center justify-content-between flex-wrap gap-2">
-          <h6 class="mb-0"><i class="bx bx-question-mark me-2 text-primary"></i>Question</h6>
+          <h6 class="mb-0"><i class="bx bx-question-mark me-2 text-primary"></i>@T["Question"]</h6>
           <div class="d-flex gap-2 align-items-center">
             <!-- Hidden real input posted with form -->
             <input type="hidden" name="type" id="questionType" value="@((int)Model.Type)" />
@@ -44,23 +44,23 @@
               <button type="button" class="btn btn-outline-secondary btn-sm dropdown-toggle d-flex align-items-center gap-1 px-3"
                       id="typeDropBtn" data-bs-toggle="dropdown" aria-expanded="false" style="min-width:180px;">
                 <span id="typeDropIcon"></span>
-                <span id="typeDropLabel">Loading…</span>
+                <span id="typeDropLabel">@T["Loading…"]</span>
               </button>
               <ul class="dropdown-menu shadow" style="min-width:220px;" aria-labelledby="typeDropBtn">
-                <li><button type="button" class="dropdown-item d-flex align-items-center gap-2 type-opt" data-val="0"><i class="bx bx-text text-primary"></i> Text / Numeric</button></li>
-                <li><button type="button" class="dropdown-item d-flex align-items-center gap-2 type-opt" data-val="4"><i class="bx bx-check-circle text-success"></i> Single choice</button></li>
-                <li><button type="button" class="dropdown-item d-flex align-items-center gap-2 type-opt" data-val="1"><i class="bx bx-list-check text-primary"></i> Multiple choice</button></li>
-                <li><button type="button" class="dropdown-item d-flex align-items-center gap-2 type-opt" data-val="5"><i class="bx bx-line-chart text-info"></i> Graphing</button></li>
-                <li><button type="button" class="dropdown-item d-flex align-items-center gap-2 type-opt" data-val="6"><i class="bx bx-shape-triangle text-warning"></i> Geometry drawing</button></li>
-                <li><button type="button" class="dropdown-item d-flex align-items-center gap-2 type-opt" data-val="7"><i class="bx bx-right-arrow-alt text-secondary"></i> Number line</button></li>
-                <li><button type="button" class="dropdown-item d-flex align-items-center gap-2 type-opt" data-val="8"><i class="bx bx-scatter-chart text-danger"></i> Dot plot</button></li>
-                <li><button type="button" class="dropdown-item d-flex align-items-center gap-2 type-opt" data-val="9"><i class="bx bx-grid-alt text-primary"></i> Table check</button></li>
-                <li><button type="button" class="dropdown-item d-flex align-items-center gap-2 type-opt" data-val="10"><i class="bx bx-table text-secondary"></i> Table text</button></li>
-                <li><button type="button" class="dropdown-item d-flex align-items-center gap-2 type-opt" data-val="11"><i class="bx bx-math text-info"></i> Vertical operation</button></li>
-                <li><button type="button" class="dropdown-item d-flex align-items-center gap-2 type-opt" data-val="3"><i class="bx bx-calculator text-warning"></i> Math expression</button></li>
-                <li><button type="button" class="dropdown-item d-flex align-items-center gap-2 type-opt" data-val="12"><i class="bx bx-compass text-danger"></i> Protractor</button></li>
-                <li><button type="button" class="dropdown-item d-flex align-items-center gap-2 type-opt" data-val="13"><i class="bx bx-grid text-success"></i> Rectangular fraction model</button></li>
-                <li><button type="button" class="dropdown-item d-flex align-items-center gap-2 type-opt" data-val="2"><i class="bx bx-edit text-muted"></i> Open text</button></li>
+                <li><button type="button" class="dropdown-item d-flex align-items-center gap-2 type-opt" data-val="0"><i class="bx bx-text text-primary"></i> @T["Text / Numeric"]</button></li>
+                <li><button type="button" class="dropdown-item d-flex align-items-center gap-2 type-opt" data-val="4"><i class="bx bx-check-circle text-success"></i> @T["Single choice"]</button></li>
+                <li><button type="button" class="dropdown-item d-flex align-items-center gap-2 type-opt" data-val="1"><i class="bx bx-list-check text-primary"></i> @T["Multiple choice"]</button></li>
+                <li><button type="button" class="dropdown-item d-flex align-items-center gap-2 type-opt" data-val="5"><i class="bx bx-line-chart text-info"></i> @T["Graphing"]</button></li>
+                <li><button type="button" class="dropdown-item d-flex align-items-center gap-2 type-opt" data-val="6"><i class="bx bx-shape-triangle text-warning"></i> @T["Geometry drawing"]</button></li>
+                <li><button type="button" class="dropdown-item d-flex align-items-center gap-2 type-opt" data-val="7"><i class="bx bx-right-arrow-alt text-secondary"></i> @T["Number line"]</button></li>
+                <li><button type="button" class="dropdown-item d-flex align-items-center gap-2 type-opt" data-val="8"><i class="bx bx-scatter-chart text-danger"></i> @T["Dot plot"]</button></li>
+                <li><button type="button" class="dropdown-item d-flex align-items-center gap-2 type-opt" data-val="9"><i class="bx bx-grid-alt text-primary"></i> @T["Table check"]</button></li>
+                <li><button type="button" class="dropdown-item d-flex align-items-center gap-2 type-opt" data-val="10"><i class="bx bx-table text-secondary"></i> @T["Table text"]</button></li>
+                <li><button type="button" class="dropdown-item d-flex align-items-center gap-2 type-opt" data-val="11"><i class="bx bx-math text-info"></i> @T["Vertical operation"]</button></li>
+                <li><button type="button" class="dropdown-item d-flex align-items-center gap-2 type-opt" data-val="3"><i class="bx bx-calculator text-warning"></i> @T["Math expression"]</button></li>
+                <li><button type="button" class="dropdown-item d-flex align-items-center gap-2 type-opt" data-val="12"><i class="bx bx-compass text-danger"></i> @T["Protractor"]</button></li>
+                <li><button type="button" class="dropdown-item d-flex align-items-center gap-2 type-opt" data-val="13"><i class="bx bx-grid text-success"></i> @T["Rectangular fraction model"]</button></li>
+                <li><button type="button" class="dropdown-item d-flex align-items-center gap-2 type-opt" data-val="2"><i class="bx bx-edit text-muted"></i> @T["Open text"]</button></li>
               </ul>
             </div>
             <select class="form-select form-select-sm" name="difficulty" style="width:auto;">
@@ -73,11 +73,11 @@
               {
                 if (Model.Difficulty == val)
                 {
-                  <option value="@((int)val)" selected>@emoji @lbl</option>
+                  <option value="@((int)val)" selected>@emoji @T[lbl]</option>
                 }
                 else
                 {
-                  <option value="@((int)val)">@emoji @lbl</option>
+                  <option value="@((int)val)">@emoji @T[lbl]</option>
                 }
               }
             </select>
@@ -90,17 +90,17 @@
             <div class="qeditor-toolbar" id="editorToolbar">
 
               <!-- Insert Equation -->
-              <button type="button" class="tb-btn" onclick="openEqModal()" title="Insert equation">
+              <button type="button" class="tb-btn" onclick="openEqModal()" title="@T["Insert equation"]">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M4 7h16M4 12h10M4 17h7"/><text x="17" y="19" font-size="9" fill="currentColor" stroke="none">&#x2211;</text>
                 </svg>
-                Insert equation
+                @T["Insert equation"]
               </button>
 
               <div class="tb-sep"></div>
 
               <!-- Bold -->
-              <button type="button" class="tb-btn" id="btnBold" onclick="execCmd('bold')" title="Bold (Ctrl+B)">
+              <button type="button" class="tb-btn" id="btnBold" onclick="execCmd('bold')" title="@T["Bold (Ctrl+B)"]">
                 <strong>B</strong>
               </button>
 
@@ -109,15 +109,15 @@
               <!-- Insert Table (dropdown) -->
               <div class="dropdown">
                 <button type="button" class="tb-btn dropdown-toggle" id="tblDropBtn"
-                        data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" title="Insert table">
+                        data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" title="@T["Insert table"]">
                   <i class="bx bx-table"></i>
                 </button>
                 <div class="dropdown-menu p-0 shadow-sm" style="min-width:0;" id="tblDropMenu">
                   <div class="tbl-picker" id="tblPicker"></div>
-                  <div class="tbl-picker-label" id="tblPickerLabel">Insert table</div>
+                  <div class="tbl-picker-label" id="tblPickerLabel">@T["Insert table"]</div>
                   <div class="px-2 pb-2">
                     <button type="button" class="btn btn-sm btn-outline-danger w-100" onclick="deleteTable()">
-                      Delete table
+                      @T["Delete table"]
                     </button>
                   </div>
                 </div>
@@ -126,25 +126,25 @@
               <div class="tb-sep"></div>
 
               <!-- Insert Diagram -->
-              <button type="button" class="tb-btn" onclick="openDiagramModal()" title="Insert diagram">
-                <i class="bx bx-shape-square"></i> Insert diagram
+              <button type="button" class="tb-btn" onclick="openDiagramModal()" title="@T["Insert diagram"]">
+                <i class="bx bx-shape-square"></i> @T["Insert diagram"]
               </button>
 
               <div class="tb-sep"></div>
 
               <!-- Insert Image -->
-              <button type="button" class="tb-btn" onclick="document.getElementById('imgUpload').click()" title="Insert image">
-                <i class="bx bx-image-add"></i> Insert image
+              <button type="button" class="tb-btn" onclick="document.getElementById('imgUpload').click()" title="@T["Insert image"]">
+                <i class="bx bx-image-add"></i> @T["Insert image"]
               </button>
               <input type="file" id="imgUpload" accept="image/*" style="display:none" onchange="insertImage(this)" />
 
               <div class="tb-sep"></div>
 
               <!-- Undo / Redo -->
-              <button type="button" class="tb-btn" onclick="execCmd('undo')" title="Undo (Ctrl+Z)">
+              <button type="button" class="tb-btn" onclick="execCmd('undo')" title="@T["Undo (Ctrl+Z)"]">
                 <i class="bx bx-undo"></i>
               </button>
-              <button type="button" class="tb-btn" onclick="execCmd('redo')" title="Redo (Ctrl+Y)">
+              <button type="button" class="tb-btn" onclick="execCmd('redo')" title="@T["Redo (Ctrl+Y)"]">
                 <i class="bx bx-redo"></i>
               </button>
 
@@ -152,12 +152,12 @@
 
             <!-- ── EDITOR BODY — pre-filled with existing title ── -->
             <div id="questionEditor" class="qeditor-body" contenteditable="true"
-                 data-placeholder="Type your question here…"
+                 data-placeholder="@T["Type your question here…"]"
                  data-content="@System.Text.Json.JsonSerializer.Serialize(Model.Title)"></div>
           </div>
           <div class="px-3 pb-3">
             <div class="math-preview mt-2" id="titlePreview" data-preview-of="#questionEditor" hidden>
-              <div class="math-preview-label">How students see it</div>
+              <div class="math-preview-label">@T["How students see it"]</div>
               <div class="math-block" data-preview-body></div>
             </div>
           </div>
@@ -171,9 +171,9 @@
       <div class="card mb-4 answer-panel" id="panelChoices"
            style="display:@((Model.Type == SmartSchoolAI.Models.QuestionType.MultipleChoice || Model.Type == SmartSchoolAI.Models.QuestionType.SingleChoice) ? "block" : "none")">
         <div class="card-header d-flex justify-content-between align-items-center">
-          <h6 class="mb-0" id="choicesCardTitle"><i class="bx bx-list-check me-2 text-primary"></i>Answer Choices</h6>
+          <h6 class="mb-0" id="choicesCardTitle"><i class="bx bx-list-check me-2 text-primary"></i>@T["Answer Choices"]</h6>
           <button type="button" class="btn btn-sm btn-outline-primary" onclick="addOption()">
-            <i class="bx bx-plus me-1"></i> Add Option
+            <i class="bx bx-plus me-1"></i> @T["Add Option"]
           </button>
         </div>
         <div class="card-body">
@@ -195,43 +195,43 @@
             {
               <div class="input-group mb-2">
                 <span class="input-group-text fw-bold">A</span>
-                <input type="text" class="form-control" name="options" placeholder="Option A" />
+                <input type="text" class="form-control" name="options" placeholder="@T["Option A"]" />
                 <button type="button" class="btn btn-outline-danger" onclick="removeOption(this)"><i class="bx bx-x"></i></button>
               </div>
               <div class="input-group mb-2">
                 <span class="input-group-text fw-bold">B</span>
-                <input type="text" class="form-control" name="options" placeholder="Option B" />
+                <input type="text" class="form-control" name="options" placeholder="@T["Option B"]" />
                 <button type="button" class="btn btn-outline-danger" onclick="removeOption(this)"><i class="bx bx-x"></i></button>
               </div>
             }
           </div>
-          <small class="text-muted">Min 2 options. Answer Key = A, B, C…</small>
+          <small class="text-muted">@T["Min 2 options. Answer Key = A, B, C…"]</small>
         </div>
       </div>
 
       <!-- Number line (type 7) -->
       <div class="card mb-4 answer-panel" id="panelNumberLine"
            style="display:@(Model.Type == SmartSchoolAI.Models.QuestionType.NumberLine ? "block" : "none")">
-        <div class="card-header"><h6 class="mb-0"><i class="bx bx-right-arrow-alt me-2 text-secondary"></i>Number Line</h6></div>
+        <div class="card-header"><h6 class="mb-0"><i class="bx bx-right-arrow-alt me-2 text-secondary"></i>@T["Number Line"]</h6></div>
         <div class="card-body">
           <div class="row g-3">
             <div class="col-md-4">
-              <label class="form-label fw-semibold">Start</label>
+              <label class="form-label fw-semibold">@T["Start"]</label>
               <input type="number" class="form-control" name="nlStart" placeholder="e.g. 0" />
             </div>
             <div class="col-md-4">
-              <label class="form-label fw-semibold">End</label>
+              <label class="form-label fw-semibold">@T["End"]</label>
               <input type="number" class="form-control" name="nlEnd" placeholder="e.g. 10" />
             </div>
             <div class="col-md-4">
-              <label class="form-label fw-semibold">Tick interval</label>
+              <label class="form-label fw-semibold">@T["Tick interval"]</label>
               <input type="number" class="form-control" name="nlStep" placeholder="e.g. 1" min="0.01" step="0.01" />
             </div>
           </div>
           <div class="mt-3">
-            <label class="form-label fw-semibold">Correct point(s)</label>
-            <input type="text" class="form-control" name="nlAnswer" placeholder="e.g. 3  or  2,5,8" />
-            <div class="form-text">Comma-separate multiple points.</div>
+            <label class="form-label fw-semibold">@T["Correct point(s)"]</label>
+            <input type="text" class="form-control" name="nlAnswer" placeholder="@T["e.g. 3 or 2,5,8"]" />
+            <div class="form-text">@T["Comma-separate multiple points."]</div>
           </div>
         </div>
       </div>
@@ -240,17 +240,17 @@
       <div class="card mb-4 answer-panel" id="panelTable"
            style="display:@((Model.Type == SmartSchoolAI.Models.QuestionType.TableCheck || Model.Type == SmartSchoolAI.Models.QuestionType.TableText) ? "block" : "none")">
         <div class="card-header d-flex justify-content-between align-items-center">
-          <h6 class="mb-0" id="tableCardTitle"><i class="bx bx-table me-2 text-secondary"></i>Table</h6>
+          <h6 class="mb-0" id="tableCardTitle"><i class="bx bx-table me-2 text-secondary"></i>@T["Table"]</h6>
           <div class="d-flex gap-2">
-            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="addTableRow()"><i class="bx bx-plus"></i> Row</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="addTableCol()"><i class="bx bx-plus"></i> Col</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="addTableRow()"><i class="bx bx-plus"></i> @T["Row"]</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="addTableCol()"><i class="bx bx-plus"></i> @T["Col"]</button>
           </div>
         </div>
         <div class="card-body p-0" style="overflow-x:auto;">
           <table class="table table-bordered mb-0" id="answerTable">
             <thead><tr id="tableHeaderRow">
-              <th><input type="text" class="form-control form-control-sm border-0" placeholder="Header 1" name="tableHeaders" /></th>
-              <th><input type="text" class="form-control form-control-sm border-0" placeholder="Header 2" name="tableHeaders" /></th>
+              <th><input type="text" class="form-control form-control-sm border-0" placeholder="@T["Header 1"]" name="tableHeaders" /></th>
+              <th><input type="text" class="form-control form-control-sm border-0" placeholder="@T["Header 2"]" name="tableHeaders" /></th>
             </tr></thead>
             <tbody id="tableBody">
               <tr>
@@ -260,22 +260,22 @@
             </tbody>
           </table>
         </div>
-        <div class="card-footer"><small class="text-muted">Fill correct values in the cells — these become the answer key.</small></div>
+        <div class="card-footer"><small class="text-muted">@T["Fill correct values in the cells — these become the answer key."]</small></div>
       </div>
 
       <!-- Vertical operation (type 11) -->
       <div class="card mb-4 answer-panel" id="panelVertical"
            style="display:@(Model.Type == SmartSchoolAI.Models.QuestionType.VerticalOperation ? "block" : "none")">
-        <div class="card-header"><h6 class="mb-0"><i class="bx bx-math me-2 text-info"></i>Vertical Operation</h6></div>
+        <div class="card-header"><h6 class="mb-0"><i class="bx bx-math me-2 text-info"></i>@T["Vertical Operation"]</h6></div>
         <div class="card-body">
           <div class="row g-3 mb-3">
             <div class="col-md-6">
-              <label class="form-label fw-semibold">Operation</label>
+              <label class="form-label fw-semibold">@T["Operation"]</label>
               <select class="form-select" name="vertOp">
-                <option value="+">Addition (+)</option>
-                <option value="-">Subtraction (−)</option>
-                <option value="×">Multiplication (×)</option>
-                <option value="÷">Division (÷)</option>
+                <option value="+">@T["Addition (+)"]</option>
+                <option value="-">@T["Subtraction (−)"]</option>
+                <option value="×">@T["Multiplication (×)"]</option>
+                <option value="÷">@T["Division (÷)"]</option>
               </select>
             </div>
           </div>
@@ -289,26 +289,26 @@
               <input type="text" class="form-control text-end font-monospace" name="vertOperands" placeholder="e.g. 127" />
             </div>
           </div>
-          <button type="button" class="btn btn-sm btn-outline-secondary mt-2" onclick="addVertOperand()"><i class="bx bx-plus me-1"></i>Add row</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary mt-2" onclick="addVertOperand()"><i class="bx bx-plus me-1"></i>@T["Add row"]</button>
         </div>
       </div>
 
       <!-- Fraction model (type 13) -->
       <div class="card mb-4 answer-panel" id="panelFraction"
            style="display:@(Model.Type == SmartSchoolAI.Models.QuestionType.FractionModel ? "block" : "none")">
-        <div class="card-header"><h6 class="mb-0"><i class="bx bx-grid me-2 text-success"></i>Rectangular Fraction Model</h6></div>
+        <div class="card-header"><h6 class="mb-0"><i class="bx bx-grid me-2 text-success"></i>@T["Rectangular Fraction Model"]</h6></div>
         <div class="card-body">
           <div class="row g-3">
             <div class="col-md-4">
-              <label class="form-label fw-semibold">Rows</label>
+              <label class="form-label fw-semibold">@T["Rows"]</label>
               <input type="number" class="form-control" name="fracRows" value="2" min="1" max="10" oninput="renderFractionPreview()" />
             </div>
             <div class="col-md-4">
-              <label class="form-label fw-semibold">Columns</label>
+              <label class="form-label fw-semibold">@T["Columns"]</label>
               <input type="number" class="form-control" name="fracCols" value="4" min="1" max="20" oninput="renderFractionPreview()" />
             </div>
             <div class="col-md-4">
-              <label class="form-label fw-semibold">Shaded cells</label>
+              <label class="form-label fw-semibold">@T["Shaded cells"]</label>
               <input type="number" class="form-control" name="fracShaded" value="3" min="0" oninput="renderFractionPreview()" />
             </div>
           </div>
@@ -319,10 +319,10 @@
       <!-- Open text hint (type 2) -->
       <div class="card mb-4 answer-panel" id="panelOpenText"
            style="display:@(Model.Type == SmartSchoolAI.Models.QuestionType.OpenText ? "block" : "none")">
-        <div class="card-header"><h6 class="mb-0"><i class="bx bx-edit me-2 text-muted"></i>Open Text</h6></div>
+        <div class="card-header"><h6 class="mb-0"><i class="bx bx-edit me-2 text-muted"></i>@T["Open Text"]</h6></div>
         <div class="card-body">
-          <label class="form-label fw-semibold">Rubric / Grading notes <span class="text-muted fw-normal">(optional)</span></label>
-          <textarea class="form-control" name="rubric" rows="3" placeholder="Key points to award marks for…"></textarea>
+          <label class="form-label fw-semibold">@T["Rubric / Grading notes"] <span class="text-muted fw-normal">@T["(optional)"]</span></label>
+          <textarea class="form-control" name="rubric" rows="3" placeholder="@T["Key points to award marks for…"]"></textarea>
         </div>
       </div>
 
@@ -335,7 +335,7 @@
            style="display:@(isVisual ? "block" : "none")">
         <div class="card-body text-center py-4">
           <i class="bx bx-image-alt display-6 text-muted mb-2 d-block"></i>
-          <p class="text-muted mb-0 small" id="panelVisualMsg">Students will interact with this type on-screen. Describe the expected answer in the <strong>Answer Key</strong> field below.</p>
+          <p class="text-muted mb-0 small" id="panelVisualMsg">@Html.Raw(T["Students will interact with this type on-screen. Describe the expected answer in the {0} field below.", "<strong>" + Html.Encode(T["Answer Key"]) + "</strong>"])</p>
         </div>
       </div>
 
@@ -344,30 +344,30 @@
         <!-- Exam paper part: its shared stem, figure, marks and marking criteria -->
         <div class="card mb-4" id="examPartCard">
           <div class="card-header d-flex flex-wrap gap-2 align-items-center">
-            <h6 class="mb-0 me-auto"><i class="bx bx-file me-2 text-primary"></i>Exam paper part</h6>
+            <h6 class="mb-0 me-auto"><i class="bx bx-file me-2 text-primary"></i>@T["Exam paper part"]</h6>
             @if (Model.SourceLabel is not null) { <span class="badge bg-label-secondary" id="examSource">@Model.SourceLabel</span> }
           </div>
           <div class="card-body">
-            <label class="form-label small fw-semibold" for="examStem">Shared question text (stem)</label>
+            <label class="form-label small fw-semibold" for="examStem">@T["Shared question text (stem)"]</label>
             <textarea class="form-control mb-2" id="examStem" name="stem" rows="3">@Model.Stem</textarea>
             <div class="math-preview mt-2 mb-3" id="stemPreview" data-preview-of="#examStem" hidden>
-              <div class="math-preview-label">How students see it</div>
+              <div class="math-preview-label">@T["How students see it"]</div>
               <div class="math-block" data-preview-body></div>
             </div>
             @if (Model.ImagePath is not null)
             {
-              <img src="@Model.ImagePath" alt="Figure of this question" class="img-fluid border rounded mb-3" style="max-height:18rem" id="examFigure" />
+              <img src="@Model.ImagePath" alt="@T["Figure of this question"]" class="img-fluid border rounded mb-3" style="max-height:18rem" id="examFigure" />
             }
             <div class="row g-2">
               <div class="col-sm-3">
-                <label class="form-label small fw-semibold" for="examMarks">Marks</label>
+                <label class="form-label small fw-semibold" for="examMarks">@T["Marks"]</label>
                 <input class="form-control" id="examMarks" name="marks" type="number" min="1" max="100" value="@Model.Marks" />
               </div>
               <div class="col-sm-9">
-                <label class="form-label small fw-semibold" for="examMarkScheme">Marking criteria (used by the marker)</label>
+                <label class="form-label small fw-semibold" for="examMarkScheme">@T["Marking criteria (used by the marker)"]</label>
                 <textarea class="form-control" id="examMarkScheme" name="markScheme" rows="5">@Model.MarkScheme</textarea>
                 <div class="math-preview mt-2" id="markSchemePreview" data-preview-of="#examMarkScheme" data-criteria hidden>
-              <div class="math-preview-label">How students see it</div>
+              <div class="math-preview-label">@T["How students see it"]</div>
               <div class="math-block" data-preview-body></div>
             </div>
               </div>
@@ -375,7 +375,7 @@
             <input type="hidden" name="requireDrawingField" value="1" />
             <div class="form-check mt-3">
               <input class="form-check-input" type="checkbox" id="examRequireDrawing" name="requireDrawing" value="true" @(Model.RequireDrawing ? "checked" : null) />
-              <label class="form-check-label" for="examRequireDrawing">The student draws the answer on the sketch pad (over the figure, when there is one)</label>
+              <label class="form-check-label" for="examRequireDrawing">@T["The student draws the answer on the sketch pad (over the figure, when there is one)"]</label>
             </div>
           </div>
         </div>
@@ -384,23 +384,23 @@
       <!-- Answer Key -->
       <div class="card mb-4" id="answerKeyCard">
         <div class="card-header">
-          <h6 class="mb-0"><i class="bx bx-check-circle me-2 text-success"></i>Answer Key</h6>
+          <h6 class="mb-0"><i class="bx bx-check-circle me-2 text-success"></i>@T["Answer Key"]</h6>
         </div>
         <div class="card-body">
           <div class="mb-3" id="answerKeyInputWrap">
             <label class="form-label fw-semibold">
-              Correct Answer <span class="text-danger">*</span>
+              @T["Correct Answer"] <span class="text-danger">*</span>
             </label>
             <input type="text" class="form-control" name="answerKey" id="answerKeyInput"
                    value="@Model.AnswerKey" required />
             <div class="math-preview mt-2" id="answerKeyPreview" data-preview-of="#answerKeyInput" hidden>
-              <div class="math-preview-label">How students see it</div>
+              <div class="math-preview-label">@T["How students see it"]</div>
               <div class="math-block" data-preview-body></div>
             </div>
           </div>
           <div>
             <label class="form-label fw-semibold">
-              Explanation <span class="text-muted fw-normal">(optional)</span>
+              @T["Explanation"] <span class="text-muted fw-normal">@T["(optional)"]</span>
             </label>
             <textarea class="form-control" name="explanation" rows="2">@Model.Explanation</textarea>
           </div>
@@ -414,11 +414,11 @@
 
       <div class="card mb-4">
         <div class="card-header">
-          <h6 class="mb-0"><i class="bx bx-category me-2 text-primary"></i>Category</h6>
+          <h6 class="mb-0"><i class="bx bx-category me-2 text-primary"></i>@T["Category"]</h6>
         </div>
         <div class="card-body">
           <div class="mb-3">
-            <label class="form-label fw-semibold">Subject</label>
+            <label class="form-label fw-semibold">@T["Subject"]</label>
             <input type="text" class="form-control" name="subject"
                    value="@Model.Subject" list="subjectList" />
             <datalist id="subjectList">
@@ -433,18 +433,18 @@
           </div>
           <partial name="_SyllabusTopicPicker" model="Model.SyllabusTopicId" />
           <div class="mb-3">
-            <label class="form-label fw-semibold">Grade Level</label>
+            <label class="form-label fw-semibold">@T["Grade Level"]</label>
             <select class="form-select" name="gradeLevel">
-              <option value="">— Not specified —</option>
+              <option value="">@T["— Not specified —"]</option>
               @for (int g = 1; g <= 12; g++)
               {
                 if (Model.GradeLevel == g)
                 {
-                  <option value="@g" selected>Grade @g</option>
+                  <option value="@g" selected>@T["Grade {0}", g]</option>
                 }
                 else
                 {
-                  <option value="@g">Grade @g</option>
+                  <option value="@g">@T["Grade {0}", g]</option>
                 }
               }
             </select>
@@ -453,7 +453,7 @@
             <input class="form-check-input" type="checkbox" name="isPublic" id="isPublic" value="true"
                    @(Model.IsPublic ? "checked" : "") />
             <label class="form-check-label small" for="isPublic">
-              Make visible to other teachers
+              @T["Make visible to other teachers"]
             </label>
           </div>
         </div>
@@ -461,9 +461,9 @@
 
       <div class="d-grid gap-2">
         <button type="submit" class="btn btn-primary btn-lg">
-          <i class="bx bx-save me-1"></i> Save Changes
+          <i class="bx bx-save me-1"></i> @T["Save Changes"]
         </button>
-        <a href="/ContentLibrary" class="btn btn-outline-secondary">Cancel</a>
+        <a href="/ContentLibrary" class="btn btn-outline-secondary">@T["Cancel"]</a>
       </div>
 
     </div>
@@ -480,26 +480,26 @@
         <h6 class="modal-title fw-semibold" id="eqModalLabel">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-2">
             <path d="M4 7h16M4 12h10M4 17h7"/>
-          </svg>Insert equation
+          </svg>@T["Insert equation"]
         </h6>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body">
         <div class="mb-3">
-          <label class="form-label fw-semibold small">LaTeX</label>
+          <label class="form-label fw-semibold small">@T["LaTeX"]</label>
           <input type="text" id="eqInput" class="form-control font-monospace"
-                 placeholder="e.g.  1.28 \times 10^3" oninput="updateEqPreview()" />
+                 placeholder="@T["e.g. 1.28 \\times 10^3"]" oninput="updateEqPreview()" />
         </div>
         <div class="mb-3">
-          <label class="form-label fw-semibold small">Preview</label>
+          <label class="form-label fw-semibold small">@T["Preview"]</label>
           <div class="eq-preview" id="eqPreview"></div>
         </div>
         <ul class="nav nav-tabs nav-tabs-bordered mb-3">
           <li class="nav-item">
-            <button class="nav-link active small px-3 py-2" data-bs-toggle="tab" data-bs-target="#eqTabMain">Symbols</button>
+            <button class="nav-link active small px-3 py-2" data-bs-toggle="tab" data-bs-target="#eqTabMain">@T["Symbols"]</button>
           </li>
           <li class="nav-item">
-            <button class="nav-link small px-3 py-2" data-bs-toggle="tab" data-bs-target="#eqTabFn">Functions</button>
+            <button class="nav-link small px-3 py-2" data-bs-toggle="tab" data-bs-target="#eqTabFn">@T["Functions"]</button>
           </li>
         </ul>
         <div class="tab-content">
@@ -512,9 +512,9 @@
         </div>
       </div>
       <div class="modal-footer py-2">
-        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">@T["Cancel"]</button>
         <button type="button" class="btn btn-primary btn-sm" id="eqSaveBtn" onclick="insertEquation()">
-          <i class="bx bx-check me-1"></i> Save
+          <i class="bx bx-check me-1"></i> @T["Save"]
         </button>
       </div>
     </div>
@@ -529,52 +529,52 @@
     <div class="modal-content">
       <div class="modal-header py-3">
         <h6 class="modal-title fw-semibold" id="diagramModalLabel">
-          <i class="bx bx-line-chart me-2 text-primary"></i>Insert diagram
+          <i class="bx bx-line-chart me-2 text-primary"></i>@T["Insert diagram"]
         </h6>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body">
 
         <!-- Diagram type selector -->
-        <p class="text-primary fw-semibold small mb-2">Select diagram type</p>
+        <p class="text-primary fw-semibold small mb-2">@T["Select diagram type"]</p>
         <div class="d-flex flex-wrap gap-2 mb-4" id="dgTypeRow">
-          <button type="button" class="btn btn-sm btn-outline-primary dg-type-btn active" data-type="scatter">Scatter plot</button>
-          <button type="button" class="btn btn-sm btn-outline-secondary dg-type-btn" data-type="bar">Bar plot</button>
-          <button type="button" class="btn btn-sm btn-outline-secondary dg-type-btn" data-type="dot">Dot plot</button>
-          <button type="button" class="btn btn-sm btn-outline-secondary dg-type-btn" data-type="pdf">Probability density function</button>
-          <button type="button" class="btn btn-sm btn-outline-secondary dg-type-btn" data-type="box">Box plot</button>
+          <button type="button" class="btn btn-sm btn-outline-primary dg-type-btn active" data-type="scatter">@T["Scatter plot"]</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary dg-type-btn" data-type="bar">@T["Bar plot"]</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary dg-type-btn" data-type="dot">@T["Dot plot"]</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary dg-type-btn" data-type="pdf">@T["Probability density function"]</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary dg-type-btn" data-type="box">@T["Box plot"]</button>
         </div>
 
         <!-- ── SCATTER ── -->
         <div class="dg-panel" id="dgPanel-scatter">
-          <p class="text-primary fw-semibold small mb-2">Configure data distribution</p>
+          <p class="text-primary fw-semibold small mb-2">@T["Configure data distribution"]</p>
           <div class="row g-3 mb-3">
             <div class="col-md-6">
-              <label class="form-label small">Number of samples</label>
+              <label class="form-label small">@T["Number of samples"]</label>
               <input type="number" class="form-control form-control-sm" id="sc-samples" value="60" min="5" max="500" />
             </div>
             <div class="col-md-6">
-              <label class="form-label small">Number of outliers <span class="text-muted">(optional)</span></label>
+              <label class="form-label small">@T["Number of outliers"] <span class="text-muted">@T["(optional)"]</span></label>
               <input type="number" class="form-control form-control-sm" id="sc-outliers" placeholder="" min="0" />
             </div>
           </div>
           <div class="mb-3">
-            <label class="form-label small">Line of best fit</label>
+            <label class="form-label small">@T["Line of best fit"]</label>
             <div class="d-flex align-items-center gap-2">
               <span class="small text-nowrap">y =</span>
-              <input type="number" class="form-control form-control-sm" id="sc-slope" value="1" placeholder="slope" style="max-width:90px" />
+              <input type="number" class="form-control form-control-sm" id="sc-slope" value="1" placeholder="@T["slope"]" style="max-width:90px" />
               <span class="small text-nowrap">x +</span>
-              <input type="number" class="form-control form-control-sm" id="sc-intercept" value="0" placeholder="intercept" style="max-width:90px" />
-              <span class="small text-nowrap ms-2">Correlation (r):</span>
+              <input type="number" class="form-control form-control-sm" id="sc-intercept" value="0" placeholder="@T["intercept"]" style="max-width:90px" />
+              <span class="small text-nowrap ms-2">@T["Correlation (r):"]</span>
               <input type="number" class="form-control form-control-sm" id="sc-r" value="0.8" min="-1" max="1" step="0.1" style="max-width:90px" />
             </div>
           </div>
           <div class="row g-3 mb-3">
             <div class="col-md-6">
-              <label class="form-label small">X-axis data range <span class="text-muted">(optional)</span></label>
+              <label class="form-label small">@T["X-axis data range"] <span class="text-muted">@T["(optional)"]</span></label>
               <div class="d-flex gap-2">
-                <input type="number" class="form-control form-control-sm" id="sc-xmin" placeholder="min" />
-                <input type="number" class="form-control form-control-sm" id="sc-xmax" placeholder="max" />
+                <input type="number" class="form-control form-control-sm" id="sc-xmin" placeholder="@T["min"]" />
+                <input type="number" class="form-control form-control-sm" id="sc-xmax" placeholder="@T["max"]" />
               </div>
             </div>
           </div>
@@ -582,38 +582,38 @@
             <div class="col-md-6">
               <div class="form-check">
                 <input class="form-check-input" type="checkbox" id="sc-bestfit" />
-                <label class="form-check-label small" for="sc-bestfit">Show line of best fit</label>
+                <label class="form-check-label small" for="sc-bestfit">@T["Show line of best fit"]</label>
               </div>
             </div>
             <div class="col-md-6">
               <div class="form-check">
                 <input class="form-check-input" type="checkbox" id="sc-labelout" checked />
-                <label class="form-check-label small" for="sc-labelout">Label outliers</label>
+                <label class="form-check-label small" for="sc-labelout">@T["Label outliers"]</label>
               </div>
             </div>
           </div>
-          <p class="text-primary fw-semibold small mb-2">Configure plane</p>
+          <p class="text-primary fw-semibold small mb-2">@T["Configure plane"]</p>
           <div class="row g-3">
             <div class="col-md-6">
-              <label class="form-label small">X-axis label <span class="text-muted">(optional)</span></label>
+              <label class="form-label small">@T["X-axis label"] <span class="text-muted">@T["(optional)"]</span></label>
               <input type="text" class="form-control form-control-sm" id="sc-xlabel" maxlength="30" />
             </div>
             <div class="col-md-6">
-              <label class="form-label small">X-axis range</label>
+              <label class="form-label small">@T["X-axis range"]</label>
               <div class="d-flex gap-2">
                 <input type="number" class="form-control form-control-sm" id="sc-axmin" value="0" />
                 <input type="number" class="form-control form-control-sm" id="sc-axmax" value="10" />
               </div>
             </div>
             <div class="col-md-6">
-              <label class="form-label small">Y-axis label <span class="text-muted">(optional)</span></label>
+              <label class="form-label small">@T["Y-axis label"] <span class="text-muted">@T["(optional)"]</span></label>
               <input type="text" class="form-control form-control-sm" id="sc-ylabel" maxlength="30" />
             </div>
             <div class="col-md-6">
-              <label class="form-label small">Y-axis range <span class="text-muted">(optional)</span></label>
+              <label class="form-label small">@T["Y-axis range"] <span class="text-muted">@T["(optional)"]</span></label>
               <div class="d-flex gap-2">
-                <input type="number" class="form-control form-control-sm" id="sc-aymin" placeholder="min" />
-                <input type="number" class="form-control form-control-sm" id="sc-aymax" placeholder="max" />
+                <input type="number" class="form-control form-control-sm" id="sc-aymin" placeholder="@T["min"]" />
+                <input type="number" class="form-control form-control-sm" id="sc-aymax" placeholder="@T["max"]" />
               </div>
             </div>
           </div>
@@ -621,45 +621,45 @@
 
         <!-- ── BAR ── -->
         <div class="dg-panel d-none" id="dgPanel-bar">
-          <p class="text-primary fw-semibold small mb-2">Select data distribution</p>
+          <p class="text-primary fw-semibold small mb-2">@T["Select data distribution"]</p>
           <div class="d-flex flex-wrap gap-2 mb-4" id="barDistRow">
-            <button type="button" class="btn btn-sm btn-outline-primary dg-dist-btn active" data-dist="normal">Normal</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary dg-dist-btn" data-dist="skewed">Skewed</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary dg-dist-btn" data-dist="bimodal">Bimodal</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary dg-dist-btn" data-dist="uniform">Uniform</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary dg-dist-btn" data-dist="list">List of data points</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary dg-dist-btn" data-dist="exponential">Exponential</button>
+            <button type="button" class="btn btn-sm btn-outline-primary dg-dist-btn active" data-dist="normal">@T["Normal"]</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary dg-dist-btn" data-dist="skewed">@T["Skewed"]</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary dg-dist-btn" data-dist="bimodal">@T["Bimodal"]</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary dg-dist-btn" data-dist="uniform">@T["Uniform"]</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary dg-dist-btn" data-dist="list">@T["List of data points"]</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary dg-dist-btn" data-dist="exponential">@T["Exponential"]</button>
           </div>
-          <p class="text-primary fw-semibold small mb-2">Configure data distribution</p>
+          <p class="text-primary fw-semibold small mb-2">@T["Configure data distribution"]</p>
           <div class="row g-3 mb-3">
             <div class="col-md-6">
-              <label class="form-label small">Number of samples</label>
+              <label class="form-label small">@T["Number of samples"]</label>
               <input type="number" class="form-control form-control-sm" id="bar-samples" value="60" min="5" max="500" />
             </div>
           </div>
           <!-- Normal distribution fields -->
           <div class="row g-3 mb-3" id="bar-normal-fields">
             <div class="col-md-6">
-              <label class="form-label small">Mean</label>
+              <label class="form-label small">@T["Mean"]</label>
               <input type="number" class="form-control form-control-sm" id="bar-mean" placeholder="" />
             </div>
             <div class="col-md-6">
-              <label class="form-label small">Standard deviation</label>
+              <label class="form-label small">@T["Standard deviation"]</label>
               <input type="number" class="form-control form-control-sm" id="bar-std" placeholder="" />
             </div>
           </div>
           <!-- Skewed distribution fields -->
           <div class="row g-3 mb-3 d-none" id="bar-skewed-fields">
             <div class="col-md-4">
-              <label class="form-label small">Mean</label>
+              <label class="form-label small">@T["Mean"]</label>
               <input type="number" class="form-control form-control-sm" id="bar-skew-mean" placeholder="" />
             </div>
             <div class="col-md-4">
-              <label class="form-label small">Standard deviation</label>
+              <label class="form-label small">@T["Standard deviation"]</label>
               <input type="number" class="form-control form-control-sm" id="bar-skew-std" placeholder="" />
             </div>
             <div class="col-md-4">
-              <label class="form-label small">Skewness</label>
+              <label class="form-label small">@T["Skewness"]</label>
               <input type="number" class="form-control form-control-sm" id="bar-skew-skewness" placeholder="" />
             </div>
           </div>
@@ -667,29 +667,29 @@
           <div class="d-none" id="bar-bimodal-fields">
             <div class="row g-3 mb-2">
               <div class="col-md-4">
-                <label class="form-label small">Mean 1</label>
+                <label class="form-label small">@T["Mean 1"]</label>
                 <input type="number" class="form-control form-control-sm" id="bar-bim-mean1" placeholder="" />
               </div>
               <div class="col-md-4">
-                <label class="form-label small">Standard deviation 1</label>
+                <label class="form-label small">@T["Standard deviation 1"]</label>
                 <input type="number" class="form-control form-control-sm" id="bar-bim-std1" placeholder="" />
               </div>
               <div class="col-md-4">
-                <label class="form-label small">Weight 1</label>
+                <label class="form-label small">@T["Weight 1"]</label>
                 <input type="number" class="form-control form-control-sm" id="bar-bim-w1" placeholder="" min="0" max="1" step="0.1" />
               </div>
             </div>
             <div class="row g-3 mb-3">
               <div class="col-md-4">
-                <label class="form-label small">Mean 2</label>
+                <label class="form-label small">@T["Mean 2"]</label>
                 <input type="number" class="form-control form-control-sm" id="bar-bim-mean2" placeholder="" />
               </div>
               <div class="col-md-4">
-                <label class="form-label small">Standard deviation 2</label>
+                <label class="form-label small">@T["Standard deviation 2"]</label>
                 <input type="number" class="form-control form-control-sm" id="bar-bim-std2" placeholder="" />
               </div>
               <div class="col-md-4">
-                <label class="form-label small">Weight 2</label>
+                <label class="form-label small">@T["Weight 2"]</label>
                 <input type="number" class="form-control form-control-sm" id="bar-bim-w2" placeholder="" min="0" max="1" step="0.1" />
               </div>
             </div>
@@ -697,55 +697,55 @@
           <!-- Exponential distribution fields -->
           <div class="row g-3 mb-3 d-none" id="bar-exp-fields">
             <div class="col-md-6">
-              <label class="form-label small">Lambda</label>
+              <label class="form-label small">@T["Lambda"]</label>
               <input type="number" class="form-control form-control-sm" id="bar-lambda" placeholder="" min="0.01" step="0.01" />
             </div>
           </div>
           <!-- List of data points fields -->
           <div class="row g-3 mb-3 d-none" id="bar-list-fields">
             <div class="col-12">
-              <label class="form-label small">Data points <span class="text-muted">(comma-separated)</span></label>
+              <label class="form-label small">@T["Data points"] <span class="text-muted">@T["(comma-separated)"]</span></label>
               <input type="text" class="form-control form-control-sm" id="bar-list" placeholder="e.g. 1,2,3,4,5" />
             </div>
           </div>
-          <p class="text-primary fw-semibold small mb-2">Configure bar plot</p>
+          <p class="text-primary fw-semibold small mb-2">@T["Configure bar plot"]</p>
           <div class="row g-3 mb-3">
             <div class="col-12">
               <div class="form-check">
                 <input class="form-check-input" type="checkbox" id="bar-continuous" checked />
-                <label class="form-check-label small" for="bar-continuous">Continuous data</label>
+                <label class="form-check-label small" for="bar-continuous">@T["Continuous data"]</label>
               </div>
             </div>
             <div class="col-md-6">
-              <label class="form-label small">Bin size</label>
+              <label class="form-label small">@T["Bin size"]</label>
               <input type="number" class="form-control form-control-sm" id="bar-binsize" placeholder="" min="1" />
             </div>
             <div class="col-md-6">
-              <label class="form-label small">First bin start <span class="text-muted">(optional)</span></label>
+              <label class="form-label small">@T["First bin start"] <span class="text-muted">@T["(optional)"]</span></label>
               <input type="number" class="form-control form-control-sm" id="bar-binstart" placeholder="" />
             </div>
           </div>
           <div class="row g-3">
             <div class="col-md-6">
-              <label class="form-label small">X-axis label <span class="text-muted">(optional)</span></label>
+              <label class="form-label small">@T["X-axis label"] <span class="text-muted">@T["(optional)"]</span></label>
               <input type="text" class="form-control form-control-sm" id="bar-xlabel" maxlength="30" />
             </div>
             <div class="col-md-6">
-              <label class="form-label small">X-axis range</label>
+              <label class="form-label small">@T["X-axis range"]</label>
               <div class="d-flex gap-2">
                 <input type="number" class="form-control form-control-sm" id="bar-axmin" value="0" />
                 <input type="number" class="form-control form-control-sm" id="bar-axmax" value="10" />
               </div>
             </div>
             <div class="col-md-6">
-              <label class="form-label small">Y-axis label <span class="text-muted">(optional)</span></label>
+              <label class="form-label small">@T["Y-axis label"] <span class="text-muted">@T["(optional)"]</span></label>
               <input type="text" class="form-control form-control-sm" id="bar-ylabel" maxlength="30" />
             </div>
             <div class="col-md-6">
-              <label class="form-label small">Y-axis range <span class="text-muted">(optional)</span></label>
+              <label class="form-label small">@T["Y-axis range"] <span class="text-muted">@T["(optional)"]</span></label>
               <div class="d-flex gap-2">
-                <input type="number" class="form-control form-control-sm" id="bar-aymin" placeholder="min" />
-                <input type="number" class="form-control form-control-sm" id="bar-aymax" placeholder="max" />
+                <input type="number" class="form-control form-control-sm" id="bar-aymin" placeholder="@T["min"]" />
+                <input type="number" class="form-control form-control-sm" id="bar-aymax" placeholder="@T["max"]" />
               </div>
             </div>
           </div>
@@ -753,46 +753,46 @@
 
         <!-- ── DOT ── -->
         <div class="dg-panel d-none" id="dgPanel-dot">
-          <p class="text-primary fw-semibold small mb-2">Select data distribution</p>
+          <p class="text-primary fw-semibold small mb-2">@T["Select data distribution"]</p>
           <div class="d-flex flex-wrap gap-2 mb-4" id="dotDistRow">
-            <button type="button" class="btn btn-sm btn-outline-primary dg-dist-btn active" data-dist="normal">Normal</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary dg-dist-btn" data-dist="skewed">Skewed</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary dg-dist-btn" data-dist="bimodal">Bimodal</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary dg-dist-btn" data-dist="uniform">Uniform</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary dg-dist-btn" data-dist="list">List of data points</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary dg-dist-btn" data-dist="exponential">Exponential</button>
+            <button type="button" class="btn btn-sm btn-outline-primary dg-dist-btn active" data-dist="normal">@T["Normal"]</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary dg-dist-btn" data-dist="skewed">@T["Skewed"]</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary dg-dist-btn" data-dist="bimodal">@T["Bimodal"]</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary dg-dist-btn" data-dist="uniform">@T["Uniform"]</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary dg-dist-btn" data-dist="list">@T["List of data points"]</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary dg-dist-btn" data-dist="exponential">@T["Exponential"]</button>
           </div>
-          <p class="text-primary fw-semibold small mb-2">Configure data distribution</p>
+          <p class="text-primary fw-semibold small mb-2">@T["Configure data distribution"]</p>
           <!-- Samples row: hidden for list -->
           <div class="row g-3 mb-3" id="dot-samples-row">
             <div class="col-md-6">
-              <label class="form-label small">Number of samples</label>
+              <label class="form-label small">@T["Number of samples"]</label>
               <input type="number" class="form-control form-control-sm" id="dot-samples" value="60" min="5" max="500" />
             </div>
           </div>
           <!-- Normal -->
           <div class="row g-3 mb-3" id="dot-normal-fields">
             <div class="col-md-6">
-              <label class="form-label small">Mean</label>
+              <label class="form-label small">@T["Mean"]</label>
               <input type="number" class="form-control form-control-sm" id="dot-mean" placeholder="" />
             </div>
             <div class="col-md-6">
-              <label class="form-label small">Standard deviation</label>
+              <label class="form-label small">@T["Standard deviation"]</label>
               <input type="number" class="form-control form-control-sm" id="dot-std" placeholder="" />
             </div>
           </div>
           <!-- Skewed -->
           <div class="row g-3 mb-3 d-none" id="dot-skewed-fields">
             <div class="col-md-4">
-              <label class="form-label small">Mean</label>
+              <label class="form-label small">@T["Mean"]</label>
               <input type="number" class="form-control form-control-sm" id="dot-skew-mean" placeholder="" />
             </div>
             <div class="col-md-4">
-              <label class="form-label small">Standard deviation</label>
+              <label class="form-label small">@T["Standard deviation"]</label>
               <input type="number" class="form-control form-control-sm" id="dot-skew-std" placeholder="" />
             </div>
             <div class="col-md-4">
-              <label class="form-label small">Skewness</label>
+              <label class="form-label small">@T["Skewness"]</label>
               <input type="number" class="form-control form-control-sm" id="dot-skew-skewness" placeholder="" />
             </div>
           </div>
@@ -800,29 +800,29 @@
           <div class="d-none" id="dot-bimodal-fields">
             <div class="row g-3 mb-2">
               <div class="col-md-4">
-                <label class="form-label small">Mean 1</label>
+                <label class="form-label small">@T["Mean 1"]</label>
                 <input type="number" class="form-control form-control-sm" id="dot-bim-mean1" placeholder="" />
               </div>
               <div class="col-md-4">
-                <label class="form-label small">Standard deviation 1</label>
+                <label class="form-label small">@T["Standard deviation 1"]</label>
                 <input type="number" class="form-control form-control-sm" id="dot-bim-std1" placeholder="" />
               </div>
               <div class="col-md-4">
-                <label class="form-label small">Weight 1</label>
+                <label class="form-label small">@T["Weight 1"]</label>
                 <input type="number" class="form-control form-control-sm" id="dot-bim-w1" placeholder="" min="0" max="1" step="0.1" />
               </div>
             </div>
             <div class="row g-3 mb-3">
               <div class="col-md-4">
-                <label class="form-label small">Mean 2</label>
+                <label class="form-label small">@T["Mean 2"]</label>
                 <input type="number" class="form-control form-control-sm" id="dot-bim-mean2" placeholder="" />
               </div>
               <div class="col-md-4">
-                <label class="form-label small">Standard deviation 2</label>
+                <label class="form-label small">@T["Standard deviation 2"]</label>
                 <input type="number" class="form-control form-control-sm" id="dot-bim-std2" placeholder="" />
               </div>
               <div class="col-md-4">
-                <label class="form-label small">Weight 2</label>
+                <label class="form-label small">@T["Weight 2"]</label>
                 <input type="number" class="form-control form-control-sm" id="dot-bim-w2" placeholder="" min="0" max="1" step="0.1" />
               </div>
             </div>
@@ -830,42 +830,42 @@
           <!-- Exponential -->
           <div class="row g-3 mb-3 d-none" id="dot-exp-fields">
             <div class="col-md-6">
-              <label class="form-label small">Lambda</label>
+              <label class="form-label small">@T["Lambda"]</label>
               <input type="number" class="form-control form-control-sm" id="dot-lambda" placeholder="" min="0.01" step="0.01" />
             </div>
           </div>
           <!-- List -->
           <div class="row g-3 mb-3 d-none" id="dot-list-fields">
             <div class="col-12">
-              <label class="form-label small">Data points <span class="text-muted">(comma-separated)</span></label>
+              <label class="form-label small">@T["Data points"] <span class="text-muted">@T["(comma-separated)"]</span></label>
               <input type="text" class="form-control form-control-sm" id="dot-list" placeholder="e.g. 1,2,3,4,5" />
             </div>
           </div>
-          <p class="text-primary fw-semibold small mb-2">Configure dot plot</p>
+          <p class="text-primary fw-semibold small mb-2">@T["Configure dot plot"]</p>
           <div class="row g-3 mb-3">
             <div class="col-md-6">
-              <label class="form-label small">Step size</label>
+              <label class="form-label small">@T["Step size"]</label>
               <input type="number" class="form-control form-control-sm" id="dot-step" placeholder="" min="0.01" step="0.01" />
             </div>
             <div class="col-md-6">
-              <label class="form-label small">First step start <span class="text-muted">(optional)</span></label>
+              <label class="form-label small">@T["First step start"] <span class="text-muted">@T["(optional)"]</span></label>
               <input type="number" class="form-control form-control-sm" id="dot-start" placeholder="" />
             </div>
           </div>
           <div class="row g-3">
             <div class="col-md-6">
-              <label class="form-label small">X-axis label <span class="text-muted">(optional)</span></label>
+              <label class="form-label small">@T["X-axis label"] <span class="text-muted">@T["(optional)"]</span></label>
               <input type="text" class="form-control form-control-sm" id="dot-xlabel" maxlength="30" />
             </div>
             <div class="col-md-6">
-              <label class="form-label small">X-axis range</label>
+              <label class="form-label small">@T["X-axis range"]</label>
               <div class="d-flex gap-2">
                 <input type="number" class="form-control form-control-sm" id="dot-axmin" value="0" />
                 <input type="number" class="form-control form-control-sm" id="dot-axmax" value="10" />
               </div>
             </div>
             <div class="col-md-6">
-              <label class="form-label small">Y-axis label <span class="text-muted">(optional)</span></label>
+              <label class="form-label small">@T["Y-axis label"] <span class="text-muted">@T["(optional)"]</span></label>
               <input type="text" class="form-control form-control-sm" id="dot-ylabel" maxlength="30" />
             </div>
           </div>
@@ -873,39 +873,39 @@
 
         <!-- ── PDF ── -->
         <div class="dg-panel d-none" id="dgPanel-pdf">
-          <p class="text-primary fw-semibold small mb-2">Select data distribution</p>
+          <p class="text-primary fw-semibold small mb-2">@T["Select data distribution"]</p>
           <div class="d-flex flex-wrap gap-2 mb-4" id="pdfDistRow">
-            <button type="button" class="btn btn-sm btn-outline-primary dg-dist-btn active" data-dist="normal">Normal</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary dg-dist-btn" data-dist="skewed">Skewed</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary dg-dist-btn" data-dist="bimodal">Bimodal</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary dg-dist-btn" data-dist="uniform">Uniform</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary dg-dist-btn" data-dist="list">List of data points</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary dg-dist-btn" data-dist="exponential">Exponential</button>
+            <button type="button" class="btn btn-sm btn-outline-primary dg-dist-btn active" data-dist="normal">@T["Normal"]</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary dg-dist-btn" data-dist="skewed">@T["Skewed"]</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary dg-dist-btn" data-dist="bimodal">@T["Bimodal"]</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary dg-dist-btn" data-dist="uniform">@T["Uniform"]</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary dg-dist-btn" data-dist="list">@T["List of data points"]</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary dg-dist-btn" data-dist="exponential">@T["Exponential"]</button>
           </div>
-          <p class="text-primary fw-semibold small mb-2">Configure data distribution</p>
+          <p class="text-primary fw-semibold small mb-2">@T["Configure data distribution"]</p>
           <!-- Normal -->
           <div class="row g-3 mb-3" id="pdf-normal-fields">
             <div class="col-md-6">
-              <label class="form-label small">Mean</label>
+              <label class="form-label small">@T["Mean"]</label>
               <input type="number" class="form-control form-control-sm" id="pdf-mean" placeholder="" />
             </div>
             <div class="col-md-6">
-              <label class="form-label small">Standard deviation</label>
+              <label class="form-label small">@T["Standard deviation"]</label>
               <input type="number" class="form-control form-control-sm" id="pdf-std" placeholder="" />
             </div>
           </div>
           <!-- Skewed -->
           <div class="row g-3 mb-3 d-none" id="pdf-skewed-fields">
             <div class="col-md-4">
-              <label class="form-label small">Mean</label>
+              <label class="form-label small">@T["Mean"]</label>
               <input type="number" class="form-control form-control-sm" id="pdf-skew-mean" placeholder="" />
             </div>
             <div class="col-md-4">
-              <label class="form-label small">Standard deviation</label>
+              <label class="form-label small">@T["Standard deviation"]</label>
               <input type="number" class="form-control form-control-sm" id="pdf-skew-std" placeholder="" />
             </div>
             <div class="col-md-4">
-              <label class="form-label small">Skewness</label>
+              <label class="form-label small">@T["Skewness"]</label>
               <input type="number" class="form-control form-control-sm" id="pdf-skew-skewness" placeholder="" />
             </div>
           </div>
@@ -913,29 +913,29 @@
           <div class="d-none" id="pdf-bimodal-fields">
             <div class="row g-3 mb-2">
               <div class="col-md-4">
-                <label class="form-label small">Mean 1</label>
+                <label class="form-label small">@T["Mean 1"]</label>
                 <input type="number" class="form-control form-control-sm" id="pdf-bim-mean1" placeholder="" />
               </div>
               <div class="col-md-4">
-                <label class="form-label small">Standard deviation 1</label>
+                <label class="form-label small">@T["Standard deviation 1"]</label>
                 <input type="number" class="form-control form-control-sm" id="pdf-bim-std1" placeholder="" />
               </div>
               <div class="col-md-4">
-                <label class="form-label small">Weight 1</label>
+                <label class="form-label small">@T["Weight 1"]</label>
                 <input type="number" class="form-control form-control-sm" id="pdf-bim-w1" placeholder="" min="0" max="1" step="0.1" />
               </div>
             </div>
             <div class="row g-3 mb-3">
               <div class="col-md-4">
-                <label class="form-label small">Mean 2</label>
+                <label class="form-label small">@T["Mean 2"]</label>
                 <input type="number" class="form-control form-control-sm" id="pdf-bim-mean2" placeholder="" />
               </div>
               <div class="col-md-4">
-                <label class="form-label small">Standard deviation 2</label>
+                <label class="form-label small">@T["Standard deviation 2"]</label>
                 <input type="number" class="form-control form-control-sm" id="pdf-bim-std2" placeholder="" />
               </div>
               <div class="col-md-4">
-                <label class="form-label small">Weight 2</label>
+                <label class="form-label small">@T["Weight 2"]</label>
                 <input type="number" class="form-control form-control-sm" id="pdf-bim-w2" placeholder="" min="0" max="1" step="0.1" />
               </div>
             </div>
@@ -943,39 +943,39 @@
           <!-- Exponential -->
           <div class="row g-3 mb-3 d-none" id="pdf-exp-fields">
             <div class="col-12">
-              <label class="form-label small">Lambda</label>
+              <label class="form-label small">@T["Lambda"]</label>
               <input type="number" class="form-control form-control-sm" id="pdf-lambda" placeholder="" min="0.01" step="0.01" />
             </div>
           </div>
           <!-- List -->
           <div class="row g-3 mb-3 d-none" id="pdf-list-fields">
             <div class="col-12">
-              <label class="form-label small">Data points <span class="text-muted">(comma-separated)</span></label>
+              <label class="form-label small">@T["Data points"] <span class="text-muted">@T["(comma-separated)"]</span></label>
               <input type="text" class="form-control form-control-sm" id="pdf-list" placeholder="e.g. 1,2,3,4,5" />
             </div>
           </div>
-          <p class="text-primary fw-semibold small mb-2">Configure plane</p>
+          <p class="text-primary fw-semibold small mb-2">@T["Configure plane"]</p>
           <div class="row g-3">
             <div class="col-md-6">
-              <label class="form-label small">X-axis label <span class="text-muted">(optional)</span></label>
+              <label class="form-label small">@T["X-axis label"] <span class="text-muted">@T["(optional)"]</span></label>
               <input type="text" class="form-control form-control-sm" id="pdf-xlabel" maxlength="30" />
             </div>
             <div class="col-md-6">
-              <label class="form-label small">X-axis range</label>
+              <label class="form-label small">@T["X-axis range"]</label>
               <div class="d-flex gap-2">
                 <input type="number" class="form-control form-control-sm" id="pdf-axmin" value="0" />
                 <input type="number" class="form-control form-control-sm" id="pdf-axmax" value="10" />
               </div>
             </div>
             <div class="col-md-6">
-              <label class="form-label small">Y-axis label <span class="text-muted">(optional)</span></label>
+              <label class="form-label small">@T["Y-axis label"] <span class="text-muted">@T["(optional)"]</span></label>
               <input type="text" class="form-control form-control-sm" id="pdf-ylabel" maxlength="30" />
             </div>
             <div class="col-md-6">
-              <label class="form-label small">Y-axis range <span class="text-muted">(optional)</span></label>
+              <label class="form-label small">@T["Y-axis range"] <span class="text-muted">@T["(optional)"]</span></label>
               <div class="d-flex gap-2">
-                <input type="number" class="form-control form-control-sm" id="pdf-aymin" placeholder="min" />
-                <input type="number" class="form-control form-control-sm" id="pdf-aymax" placeholder="max" />
+                <input type="number" class="form-control form-control-sm" id="pdf-aymin" placeholder="@T["min"]" />
+                <input type="number" class="form-control form-control-sm" id="pdf-aymax" placeholder="@T["max"]" />
               </div>
             </div>
           </div>
@@ -983,10 +983,10 @@
 
         <!-- ── BOX ── -->
         <div class="dg-panel d-none" id="dgPanel-box">
-          <p class="text-primary fw-semibold small mb-2">Configure data distribution</p>
+          <p class="text-primary fw-semibold small mb-2">@T["Configure data distribution"]</p>
           <div class="row g-3 mb-3">
             <div class="col-md-4">
-              <label class="form-label small">Min</label>
+              <label class="form-label small">@T["Min"]</label>
               <input type="number" class="form-control form-control-sm" id="box-min" placeholder="" />
             </div>
             <div class="col-md-4">
@@ -994,11 +994,11 @@
               <input type="number" class="form-control form-control-sm" id="box-q1" placeholder="" />
             </div>
             <div class="col-md-4">
-              <label class="form-label small">Median</label>
+              <label class="form-label small">@T["Median"]</label>
               <input type="number" class="form-control form-control-sm" id="box-median" placeholder="" />
             </div>
             <div class="col-md-4">
-              <label class="form-label small">Average <span class="text-muted">(optional)</span></label>
+              <label class="form-label small">@T["Average"] <span class="text-muted">@T["(optional)"]</span></label>
               <input type="number" class="form-control form-control-sm" id="box-avg" placeholder="" />
             </div>
             <div class="col-md-4">
@@ -1006,18 +1006,18 @@
               <input type="number" class="form-control form-control-sm" id="box-q3" placeholder="" />
             </div>
             <div class="col-md-4">
-              <label class="form-label small">Max</label>
+              <label class="form-label small">@T["Max"]</label>
               <input type="number" class="form-control form-control-sm" id="box-max" placeholder="" />
             </div>
           </div>
-          <p class="text-primary fw-semibold small mb-2">Configure plane</p>
+          <p class="text-primary fw-semibold small mb-2">@T["Configure plane"]</p>
           <div class="row g-3">
             <div class="col-md-6">
-              <label class="form-label small">X-axis label <span class="text-muted">(optional)</span></label>
+              <label class="form-label small">@T["X-axis label"] <span class="text-muted">@T["(optional)"]</span></label>
               <input type="text" class="form-control form-control-sm" id="box-xlabel" maxlength="30" />
             </div>
             <div class="col-md-6">
-              <label class="form-label small">X-axis range</label>
+              <label class="form-label small">@T["X-axis range"]</label>
               <div class="d-flex gap-2">
                 <input type="number" class="form-control form-control-sm" id="box-axmin" value="0" />
                 <input type="number" class="form-control form-control-sm" id="box-axmax" value="10" />
@@ -1031,9 +1031,9 @@
 
       </div>
       <div class="modal-footer py-2">
-        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">@T["Cancel"]</button>
         <button type="button" class="btn btn-primary btn-sm" onclick="generateDiagram()">
-          <i class="bx bx-check me-1"></i> Generate
+          <i class="bx bx-check me-1"></i> @T["Generate"]
         </button>
       </div>
     </div>
@@ -1051,6 +1051,9 @@
 //  EDITOR SETUP
 // ════════════════════════════════════════════
 const editor = document.getElementById('questionEditor');
+// tr('Option {0}', 'A'): the text in the teacher's language (window.t, set in the layout's head), English otherwise.
+// Chart labels (Data, Frequency, …) stay as they are: they become part of the question's figure.
+const tr = (s, ...a) => window.t ? window.t(s, ...a) : s.replace(/\{(\d+)\}/g, (_, i) => a[i]);
 
 // Mirror content to hidden input on form submit
 document.getElementById('questionForm').addEventListener('submit', () => {
@@ -1788,7 +1791,7 @@ function appendLatex(fragment) {
 function updateEqPreview() {
   const raw  = document.getElementById('eqInput').value.trim();
   const prev = document.getElementById('eqPreview');
-  if (!raw) { prev.innerHTML = '<span class="text-muted small">Preview will appear here</span>'; return; }
+  if (!raw) { prev.innerHTML = '<span class="text-muted small">' + tr('Preview will appear here') + '</span>'; return; }
   try {
     prev.innerHTML = katex.renderToString(raw, { throwOnError: false, displayMode: true });
   } catch(e) {
@@ -1810,7 +1813,7 @@ function insertEquation() {
   try { rendered = katex.renderToString(raw, { throwOnError: false, displayMode: false }); }
   catch(e) { rendered = raw; }
   const chip = `<span class="eq-chip" contenteditable="false" data-latex="${raw.replace(/"/g,'&quot;')}"
-    onclick="editEquation(this)" title="Click to edit">${rendered}</span>`;
+    onclick="editEquation(this)" title="${tr('Click to edit')}">${rendered}</span>`;
   editor.focus();
   document.execCommand('insertHTML', false, chip);
   bootstrap.Modal.getInstance(document.getElementById('eqModal')).hide();
@@ -1866,7 +1869,7 @@ const VISUAL_MSGS = {
 (function initTypePicker() {
   const val  = +document.getElementById('questionType').value || 0;
   const meta = TYPE_META[val] || TYPE_META[0];
-  document.getElementById('typeDropLabel').textContent = meta.label;
+  document.getElementById('typeDropLabel').textContent = tr(meta.label);
   document.getElementById('typeDropIcon').innerHTML    = meta.icon;
   document.querySelectorAll('.type-opt').forEach(b => {
     if (+b.dataset.val === val) b.classList.add('active');
@@ -1878,7 +1881,7 @@ document.querySelectorAll('.type-opt').forEach(btn => {
     const val = +btn.dataset.val;
     document.getElementById('questionType').value = val;
     const meta = TYPE_META[val];
-    document.getElementById('typeDropLabel').textContent = meta.label;
+    document.getElementById('typeDropLabel').textContent = tr(meta.label);
     document.getElementById('typeDropIcon').innerHTML    = meta.icon;
     document.querySelectorAll('.type-opt').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
@@ -1904,7 +1907,7 @@ function toggleTypePanels(val) {
   }
   if (val === 9) document.getElementById('tableCardTitle').innerHTML = '<i class="bx bx-grid-alt me-2 text-primary"></i>Table (Check)';
   if (val === 10) document.getElementById('tableCardTitle').innerHTML = '<i class="bx bx-table me-2 text-secondary"></i>Table (Text)';
-  if (VISUAL_MSGS[val]) document.getElementById('panelVisualMsg').innerHTML = VISUAL_MSGS[val];
+  if (VISUAL_MSGS[val]) document.getElementById('panelVisualMsg').textContent = tr(VISUAL_MSGS[val]);
   if (val === 11) syncVertOpSign();
   if (val === 13) renderFractionPreview();
 }
@@ -1919,12 +1922,12 @@ function toggleOptions() {} // kept for back-compat
 function addOption() {
   const list  = document.getElementById('optionsList');
   const count = list.children.length;
-  if (count >= 6) { alert('Maximum 6 options allowed.'); return; }
+  if (count >= 6) { alert(tr('Maximum 6 options allowed.')); return; }
   const div = document.createElement('div');
   div.className = 'input-group mb-2';
   div.innerHTML =
     `<span class="input-group-text fw-bold">${LETTERS[count]}</span>
-     <input type="text" class="form-control" name="options" placeholder="Option ${LETTERS[count]}" />
+     <input type="text" class="form-control" name="options" placeholder="${tr('Option {0}', LETTERS[count])}" />
      <button type="button" class="btn btn-outline-danger" onclick="removeOption(this)">
        <i class="bx bx-x"></i>
      </button>`;
@@ -1933,7 +1936,7 @@ function addOption() {
 
 function removeOption(btn) {
   const list = document.getElementById('optionsList');
-  if (list.children.length <= 2) { alert('Minimum 2 options required.'); return; }
+  if (list.children.length <= 2) { alert(tr('Minimum 2 options required.')); return; }
   btn.closest('.input-group').remove();
   reindexOptions();
 }
@@ -1941,7 +1944,7 @@ function removeOption(btn) {
 function reindexOptions() {
   [...document.getElementById('optionsList').children].forEach((row, i) => {
     row.querySelector('.input-group-text').textContent = LETTERS[i];
-    row.querySelector('input').placeholder = `Option ${LETTERS[i]}`;
+    row.querySelector('input').placeholder = tr('Option {0}', LETTERS[i]);
   });
 }
 

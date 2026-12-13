@@ -2,6 +2,9 @@
 //  EDITOR SETUP
 // ════════════════════════════════════════════
 const editor = document.getElementById('questionEditor');
+// tr('Option {0}', 'A'): the text in the teacher's language (window.t, set by the layout), English otherwise.
+// Chart labels (Data, Frequency, …) stay as they are: they become part of the question's figure.
+const tr = (s, ...a) => window.t ? window.t(s, ...a) : s.replace(/\{(\d+)\}/g, (_, i) => a[i]);
 
 // Mirror content to hidden input on form submit
 document.getElementById('questionForm').addEventListener('submit', () => {
@@ -770,7 +773,7 @@ function appendLatex(fragment) {
 function updateEqPreview() {
   const raw = document.getElementById('eqInput').value.trim();
   const prev = document.getElementById('eqPreview');
-  if (!raw) { prev.innerHTML = '<span class="text-muted small">Preview will appear here</span>'; return; }
+  if (!raw) { prev.innerHTML = '<span class="text-muted small">' + tr('Preview will appear here') + '</span>'; return; }
   try {
     prev.innerHTML = katex.renderToString(raw, { throwOnError: false, displayMode: true });
   } catch(e) {
@@ -793,7 +796,7 @@ function insertEquation() {
   } catch(e) { rendered = raw; }
   // contenteditable=false makes the chip atomic — treated as one unit by the browser
   const chip = `<span class="eq-chip" contenteditable="false" data-latex="${raw.replace(/"/g,"&quot;")}"
-    onclick="editEquation(this)" title="Click to edit">${rendered}</span>`;
+    onclick="editEquation(this)" title="${tr('Click to edit')}">${rendered}</span>`;
   editor.focus();
   document.execCommand('insertHTML', false, chip);
   bootstrap.Modal.getInstance(document.getElementById('eqModal')).hide();
@@ -848,7 +851,7 @@ document.querySelectorAll('.type-opt').forEach(btn => {
     const val = +btn.dataset.val;
     document.getElementById('questionType').value = val;
     const meta = TYPE_META[val];
-    document.getElementById('typeDropLabel').textContent = meta.label;
+    document.getElementById('typeDropLabel').textContent = tr(meta.label);
     document.getElementById('typeDropIcon').innerHTML    = meta.icon;
     // active state
     document.querySelectorAll('.type-opt').forEach(b => b.classList.remove('active'));
@@ -879,7 +882,7 @@ function toggleTypePanels(val) {
   if (val === 9) document.getElementById('tableCardTitle').innerHTML = '<i class="bx bx-grid-alt me-2 text-primary"></i>Table (Check)';
   if (val === 10) document.getElementById('tableCardTitle').innerHTML = '<i class="bx bx-table me-2 text-secondary"></i>Table (Text)';
   if (val === 9 || val === 10) setTimeout(sstInit, 10);
-  if (VISUAL_MSGS[val]) { const vmEl = document.getElementById('panelVisualMsg'); if (vmEl) vmEl.innerHTML = VISUAL_MSGS[val]; }
+  if (VISUAL_MSGS[val]) { const vmEl = document.getElementById('panelVisualMsg'); if (vmEl) vmEl.textContent = tr(VISUAL_MSGS[val]); }
 
   // Vertical op sign sync
   if (val === 11) syncVertOpSign();
@@ -913,12 +916,12 @@ function toggleOptions() {} // kept for back-compat
 function addOption() {
   const list  = document.getElementById('optionsList');
   const count = list.children.length;
-  if (count >= 6) { alert('Maximum 6 options allowed.'); return; }
+  if (count >= 6) { alert(tr('Maximum 6 options allowed.')); return; }
   const div = document.createElement('div');
   div.className = 'input-group mb-2';
   div.innerHTML =
     `<span class="input-group-text fw-bold">${LETTERS[count]}</span>
-     <input type="text" class="form-control" name="options" placeholder="Option ${LETTERS[count]}" />
+     <input type="text" class="form-control" name="options" placeholder="${tr('Option {0}', LETTERS[count])}" />
      <button type="button" class="btn btn-outline-danger" onclick="removeOption(this)">
        <i class="bx bx-x"></i>
      </button>`;
@@ -927,7 +930,7 @@ function addOption() {
 
 function removeOption(btn) {
   const list = document.getElementById('optionsList');
-  if (list.children.length <= 2) { alert('Minimum 2 options required.'); return; }
+  if (list.children.length <= 2) { alert(tr('Minimum 2 options required.')); return; }
   btn.closest('.input-group').remove();
   reindexOptions();
 }
@@ -935,7 +938,7 @@ function removeOption(btn) {
 function reindexOptions() {
   [...document.getElementById('optionsList').children].forEach((row, i) => {
     row.querySelector('.input-group-text').textContent = LETTERS[i];
-    row.querySelector('input').placeholder = `Option ${LETTERS[i]}`;
+    row.querySelector('input').placeholder = tr('Option {0}', LETTERS[i]);
   });
 }
 
@@ -977,7 +980,7 @@ function sstRender() {
     const inp = document.createElement('input');
     inp.type        = 'text';
     inp.className   = 'sst-input sst-header-input';
-    inp.placeholder = `Header ${c + 1}`;
+    inp.placeholder = tr('Header {0}', c + 1);
     inp.name        = 'tableHeaders';
     th.appendChild(inp);
 
@@ -995,7 +998,7 @@ function sstRender() {
     // whatever the teacher has already typed into the grid.
     givenChk.addEventListener('change', () => { sstColGiven[c] = givenChk.checked; });
     givenLabel.appendChild(givenChk);
-    givenLabel.appendChild(document.createTextNode('Given to students'));
+    givenLabel.appendChild(document.createTextNode(tr('Given to students')));
     th.appendChild(givenLabel);
 
     htr.appendChild(th);

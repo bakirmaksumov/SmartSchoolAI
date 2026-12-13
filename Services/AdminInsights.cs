@@ -3,6 +3,7 @@ using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
 using SmartSchoolAI.Data;
 using SmartSchoolAI.Models;
+using SmartSchoolAI.Services.I18n;
 
 namespace SmartSchoolAI.Services;
 
@@ -46,7 +47,7 @@ public class AdminInsights
     public sealed record Scope(string Period, string PeriodLabel, Guid? ClassId, DateTime FromUtc, DateTime ToUtc, DateOnly FromDay, DateOnly ToDay)
     {
         /// <summary>e.g. "Last 7 days · 24 Nov – 30 Nov 2026 (Tashkent time)"</summary>
-        public string Describe => $"{PeriodLabel} · {FromDay.ToString("dd MMM", CultureInfo.InvariantCulture)} – {ToDay.ToString("dd MMM yyyy", CultureInfo.InvariantCulture)} ({SchoolTime.Label})";
+        public string Describe => $"{UiText.L(PeriodLabel)} · {FromDay.ToString("dd MMM", UiText.DateCulture)} – {ToDay.ToString("dd MMM yyyy", UiText.DateCulture)} ({SchoolTime.Label})";
     }
 
     /// <summary>The period as whole school days ending today (school clock), and the class, from the page's filters.</summary>
@@ -74,11 +75,11 @@ public class AdminInsights
         public const string Marking = "marking", Failed = "failed", Review = "review", Teacher = "teacher", Ai = "ai";
         public static readonly string[] All = { Marking, Failed, Review, Teacher, Ai };
 
-        public static string Label(string s) => s switch
+        public static string Label(string s) => UiText.L(s switch
         {
             Marking => "Being marked by AI", Failed => "AI marking did not finish", Review => "Awaiting teacher review",
             Teacher => "Marked · reviewed by teacher", Ai => "Marked by AI", _ => s
-        };
+        });
         public static string Tone(string s) => s switch
         {
             Marking => "info", Failed => "danger", Review => "warning", _ => "success"
@@ -193,20 +194,20 @@ public class AdminInsights
             .Select(r => r.SubmittedAt).ToListAsync();
         var needsReview = await ResultsIn(classId).Where(InState(States.Review, nowUtc)).CountAsync();
 
-        var classScope = classId is null ? "all classes" : "this class";
+        var classScope = UiText.L(classId is null ? "all classes" : "this class");
         var metrics = new List<Metric>
         {
-            new("students", "Students", students,
-                classId is null ? "Active student accounts in the school. Not limited by the period." : "Distinct students enrolled in this class. Not limited by the period.",
+            new("students", UiText.L("Students"), students,
+                UiText.L(classId is null ? "Active student accounts in the school. Not limited by the period." : "Distinct students enrolled in this class. Not limited by the period."),
                 Q("/Admin/Users", ("role", "Student"))),
-            new("active", "Active students", active,
-                $"Of the students counted, those with a recorded learning action in the period ({classScope}): an attempt started or an answer saved, a hand-in, or an action in the activity log. A sign-in alone does not count.",
+            new("active", UiText.L("Active students"), active,
+                UiText.L("Of the students counted, those with a recorded learning action in the period ({0}): an attempt started or an answer saved, a hand-in, or an action in the activity log. A sign-in alone does not count.", classScope),
                 Q("/Admin/Users", ("role", "Student"), ("activeIn", scope.Period))),
-            new("submissions", "Submissions", submittedTimes.Count,
-                $"Handed-in attempts saved in the period ({classScope}). Each attempt counts once.",
+            new("submissions", UiText.L("Submissions"), submittedTimes.Count,
+                UiText.L("Handed-in attempts saved in the period ({0}). Each attempt counts once.", classScope),
                 Q("/Admin/Submissions", ("from", Day(scope.FromDay)), ("to", Day(scope.ToDay)))),
-            new("review", "Needs review", needsReview,
-                $"Handed-in attempts waiting for a teacher's review now ({classScope}), whatever the period.",
+            new("review", UiText.L("Needs review"), needsReview,
+                UiText.L("Handed-in attempts waiting for a teacher's review now ({0}), whatever the period.", classScope),
                 Q("/Admin/Submissions", ("state", States.Review), ("period", "all")))
         };
 
@@ -296,10 +297,10 @@ public class AdminInsights
     public static class Sources
     {
         public const string Browser = "browser", Server = "server", Submission = "submission";
-        public static string Label(string s) => s switch
+        public static string Label(string s) => UiText.L(s switch
         {
             Browser => "Browser (observed in the page)", Submission => "Server · saved attempt", _ => "Server"
-        };
+        });
     }
 
     public sealed record FeedRow(DateTime At, string Action, string Icon, int? Question, int Attempt,
@@ -492,15 +493,15 @@ public class AdminInsights
             var (label, icon) = KindLabel(x.Kind);
             var (outcome, tone) = ActivityLogService.OutcomeText(x.Kind, x.Outcome);
             var browser = (x.Flags & (byte)ActivityFlags.FromBrowser) != 0;
-            return new FeedRow(x.At, label, icon, x.Question, x.Attempt, x.StudentId, x.StudentName, x.AssignmentId, x.AssignmentTitle, x.ClassName,
-                               browser ? Sources.Browser : Sources.Server, outcome, tone,
+            return new FeedRow(x.At, UiText.L(label), icon, x.Question, x.Attempt, x.StudentId, x.StudentName, x.AssignmentId, x.AssignmentTitle, x.ClassName,
+                               browser ? Sources.Browser : Sources.Server, UiText.L(outcome), tone,
                                attemptResults.TryGetValue((x.AssignmentId, x.StudentId, x.Attempt), out var rid) ? rid : null);
         }));
-        rows.AddRange(s.Select(x => new FeedRow(x.At, $"Work submitted (attempt {x.Attempt})", "bx-file", null, x.Attempt, x.StudentId, x.StudentName,
-                                                x.AssignmentId, x.AssignmentTitle, x.ClassName, Sources.Submission, "Saved", "success", x.Id)));
-        rows.AddRange(c.Select(x => new FeedRow(x.At, "AI Tutor opened (after hand-in)", "bx-message-rounded", null, x.Attempt, x.StudentId, x.StudentName,
+        rows.AddRange(s.Select(x => new FeedRow(x.At, UiText.L("Work submitted (attempt {0})", x.Attempt), "bx-file", null, x.Attempt, x.StudentId, x.StudentName,
+                                                x.AssignmentId, x.AssignmentTitle, x.ClassName, Sources.Submission, UiText.L("Saved"), "success", x.Id)));
+        rows.AddRange(c.Select(x => new FeedRow(x.At, UiText.L("AI Tutor opened (after hand-in)"), "bx-message-rounded", null, x.Attempt, x.StudentId, x.StudentName,
                                                 x.AssignmentId, x.AssignmentTitle, x.ClassName, Sources.Server,
-                                                x.Mode == "hint" ? "Opened (Get a hint)" : "Opened (Explain)", "secondary", x.ResultId)));
+                                                UiText.L(x.Mode == "hint" ? "Opened (Get a hint)" : "Opened (Explain)"), "secondary", x.ResultId)));
         var pageRows = rows.OrderByDescending(r => r.At).Skip((page - 1) * pageSize).Take(pageSize).ToList();
 
         // Totals over the whole filtered set, by the database.
@@ -538,7 +539,7 @@ public class AdminInsights
         public static readonly string[] Order = { Open, Overdue, States.Marking, States.Failed, States.Review, States.Teacher, States.Ai };
         public static string Label(string s) => s switch
         {
-            Open => "Not submitted · still open", Overdue => "Not submitted · due date passed", _ => States.Label(s)
+            Open => UiText.L("Not submitted · still open"), Overdue => UiText.L("Not submitted · due date passed"), _ => States.Label(s)
         };
     }
 

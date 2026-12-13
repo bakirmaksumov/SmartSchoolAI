@@ -4,6 +4,7 @@ using SmartSchoolAI.Data;
 using SmartSchoolAI.Models;
 using SmartSchoolAI.Models.Dtos;
 using SmartSchoolAI.ViewModels;
+using SmartSchoolAI.Services.I18n;
 
 namespace SmartSchoolAI.Services;
 
@@ -294,6 +295,8 @@ public class AnalyticsService
     {
         var actions = new List<AnalyticsAction>();
         if (m.Assigned == 0) return actions;
+        // English keeps its plurals; the other languages use "word: n" texts, which need none.
+        var en = UiText.Current == UiText.English;
 
         if (m.AwaitingReview > 0)
         {
@@ -301,10 +304,11 @@ public class AnalyticsService
             actions.Add(new AnalyticsAction
             {
                 Icon = "bx-task", Tone = "warning",
-                Title  = $"Review {Plural(m.AwaitingReview, "submitted assignment")}",
-                Detail = marking > 0 ? $"{m.AwaitingReview} awaiting review ({marking} still being marked by the AI)"
-                                     : $"{Plural(m.AwaitingReview, "submitted assignment")} {(m.AwaitingReview == 1 ? "needs" : "need")} your review",
-                Button = "Open review list", Href = m.Link("work", "awaiting")
+                Title  = en ? $"Review {Plural(m.AwaitingReview, "submitted assignment")}" : UiText.L("Review submitted work: {0}", m.AwaitingReview),
+                Detail = marking > 0 ? UiText.L("{0} awaiting review ({1} still being marked by the AI)", m.AwaitingReview, marking)
+                                     : en ? $"{Plural(m.AwaitingReview, "submitted assignment")} {(m.AwaitingReview == 1 ? "needs" : "need")} your review"
+                                          : UiText.L("Submitted work waiting for your review: {0}", m.AwaitingReview),
+                Button = UiText.L("Open review list"), Href = m.Link("work", "awaiting")
             });
         }
 
@@ -314,9 +318,10 @@ public class AnalyticsService
             actions.Add(new AnalyticsAction
             {
                 Icon = "bx-calendar-x", Tone = "danger",
-                Title  = "Follow up on overdue work",
-                Detail = $"{Plural(m.Overdue, "assignment")} past due, not submitted, from {Plural(students, "student")}",
-                Button = "View overdue work", Href = m.Link("work", "overdue")
+                Title  = UiText.L("Follow up on overdue work"),
+                Detail = en ? $"{Plural(m.Overdue, "assignment")} past due, not submitted, from {Plural(students, "student")}"
+                            : UiText.L("Past due and not submitted: {0} · students: {1}", m.Overdue, students),
+                Button = UiText.L("View overdue work"), Href = m.Link("work", "overdue")
             });
         }
 
@@ -334,10 +339,12 @@ public class AnalyticsService
             actions.Add(new AnalyticsAction
             {
                 Icon = "bx-bar-chart-alt-2", Tone = "primary",
-                Title  = $"Revisit question {weakest.Question.Label} of “{weakest.Assignment.Title}”",
-                Detail = $"Average {Marks(weakest.Question.AveragePoints!.Value)} of {Marks(weakest.Question.MaxPoints)} " +
-                         $"over {Plural(weakest.Question.GradedAnswers, "graded answer")}",
-                Button = "View question",
+                Title  = UiText.L("Revisit question {0} of “{1}”", weakest.Question.Label, weakest.Assignment.Title),
+                Detail = en ? $"Average {Marks(weakest.Question.AveragePoints!.Value)} of {Marks(weakest.Question.MaxPoints)} " +
+                              $"over {Plural(weakest.Question.GradedAnswers, "graded answer")}"
+                            : UiText.L("Average {0} of {1} · graded answers: {2}", Marks(weakest.Question.AveragePoints!.Value),
+                                       Marks(weakest.Question.MaxPoints), weakest.Question.GradedAnswers),
+                Button = UiText.L("View question"),
                 Href   = m.Link("questions", questionAssignment: weakest.Assignment.Id) + $"#q-{weakest.Question.Index}"
             });
         }
@@ -349,11 +356,12 @@ public class AnalyticsService
                 actions.Add(new AnalyticsAction
                 {
                     Icon = "bx-calendar", Tone = "secondary",
-                    Title  = $"Track “{a.Title}”",
-                    Detail = $"{a.Submitted} of {a.Recipients} submitted" +
-                             (a.Deadline is { } d ? $" · due {SchoolTime.Show(d, "dd MMM, HH:mm")}" : " · no due date") +
-                             (a.HasPersonalDue ? " (some students have their own due date)" : ""),
-                    Button = $"View {Plural(a.Recipients, "student")}", Href = m.Link("work", assignmentId: a.Id)
+                    Title  = UiText.L("Track “{0}”", a.Title),
+                    Detail = UiText.L("{0} of {1} submitted", a.Submitted, a.Recipients) +
+                             (a.Deadline is { } d ? " · " + UiText.L("due {0}", SchoolTime.Show(d, "dd MMM, HH:mm")) : " · " + UiText.L("no due date")) +
+                             (a.HasPersonalDue ? " " + UiText.L("(some students have their own due date)") : ""),
+                    Button = en ? $"View {Plural(a.Recipients, "student")}" : UiText.L("View students: {0}", a.Recipients),
+                    Href = m.Link("work", assignmentId: a.Id)
                 });
         }
 
@@ -361,7 +369,7 @@ public class AnalyticsService
             actions.Add(new AnalyticsAction
             {
                 Icon = "bx-check-circle", Tone = "success",
-                Title = "All caught up", Detail = "All submitted work is graded and nothing is overdue."
+                Title = UiText.L("All caught up"), Detail = UiText.L("All submitted work is graded and nothing is overdue.")
             });
         return actions;
     }

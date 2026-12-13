@@ -1,3 +1,4 @@
+using SmartSchoolAI.Services.I18n;
 using System.Text.RegularExpressions;
 using iText.Kernel.Pdf;
 using iText.Kernel.Pdf.Canvas.Parser;
@@ -119,7 +120,7 @@ public static class SyllabusPdfParser
 
         if (components.Count == 0) problems.Add("No components were found in the Subject content section.");
         foreach (var c in components.Where(c => c.Topics.Count == 0))
-            problems.Add($"No topics were found for component {c.Number} ({c.Title}).");
+            problems.Add(UiText.L("No topics were found for component {0} ({1}).", c.Number, c.Title));
         components = components.OrderBy(c => c.Number).ToList();
         foreach (var c in components) c.Topics.Sort((a, b) => CompareNumbers(a.Number, b.Number));
 

@@ -45,7 +45,7 @@
     }
     @if (c.Papers is { } papers)
     {
-      <span class="am-chip am-chip-muted" title="@T["The syllabus papers this chapter is for"]">@papers</span>
+      <span class="am-chip am-chip-muted" title="@T["The syllabus papers this chapter is for"]">@M(papers)</span>
     }
   </div>
   @if (Model.Preview)
@@ -67,7 +67,7 @@
     <section class="am-card mb-3 p-3" id="chapter-exercises" aria-labelledby="chapter-exercises-title">
       <h2 class="h6 mb-2" id="chapter-exercises-title">@T["Coursebook exercises · practice with the book's answers"]</h2>
       <div class="am-exercises">
-        @foreach (var e in c.Exercises) { <a class="am-ex-tab" href="@e.Path" title="@(e.Section.Length > 0 ? e.Section + " · " : "")@T["{0} questions", e.QuestionCount]">@T["Exercise {0}", e.Id]</a> }
+        @foreach (var e in c.Exercises) { <a class="am-ex-tab" href="@e.Path" title="@(e.Section.Length > 0 ? M(e.Section) + " · " : "")@T["{0} questions", e.QuestionCount]">@T["Exercise {0}", e.Id]</a> }
       </div>
     </section>
   }

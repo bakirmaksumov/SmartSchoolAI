@@ -4,6 +4,8 @@
 // phones. The topic list is the local published catalogue (/Syllabus/Catalog) — no AI is involved.
 (function () {
   "use strict";
+  // tr('Link to Cambridge {0}', code): the text in the teacher's language (window.t, set by the layout), English otherwise.
+  const tr = (s, ...a) => window.t ? window.t(s, ...a) : s.replace(/\{(\d+)\}/g, (_, i) => a[i]);
   let catalogPromise = null;
   function catalog() {
     if (!catalogPromise) {
@@ -33,40 +35,39 @@
     root.innerHTML = `
       <input type="hidden" name="${name}" data-sp-value>
       <button type="button" class="btn btn-sm btn-outline-primary" data-sp-open hidden>
-        <i class="bx bx-link me-1" aria-hidden="true"></i><span data-sp-open-text>Link to Cambridge syllabus</span>
+        <i class="bx bx-link me-1" aria-hidden="true"></i><span data-sp-open-text>${tr("Link to Cambridge syllabus")}</span>
       </button>
       <div class="sp-chosen" data-sp-chosen hidden>
-        <span class="badge bg-label-info mb-1" data-sp-aligned>Aligned to Cambridge</span>
+        <span class="badge bg-label-info mb-1" data-sp-aligned>${tr("Aligned to Cambridge")}</span>
         <div class="small fw-semibold text-break" data-sp-label></div>
         <div class="d-flex gap-2 mt-1">
-          <button type="button" class="btn btn-sm btn-link p-0" data-sp-change>Change</button>
-          <button type="button" class="btn btn-sm btn-link p-0 text-danger" data-sp-remove>Remove link</button>
+          <button type="button" class="btn btn-sm btn-link p-0" data-sp-change>${tr("Change")}</button>
+          <button type="button" class="btn btn-sm btn-link p-0 text-danger" data-sp-remove>${tr("Remove link")}</button>
         </div>
       </div>
       <div class="sp-panel border rounded p-2 mt-1" data-sp-panel hidden>
         <div class="mb-2" data-sp-version-wrap hidden>
-          <label class="form-label small mb-1" for="${id}-version">Syllabus version</label>
+          <label class="form-label small mb-1" for="${id}-version">${tr("Syllabus version")}</label>
           <select class="form-select form-select-sm" id="${id}-version" data-sp-version></select>
         </div>
         <div class="mb-2">
-          <label class="form-label small mb-1" for="${id}-component">Component</label>
+          <label class="form-label small mb-1" for="${id}-component">${tr("Component")}</label>
           <select class="form-select form-select-sm" id="${id}-component" data-sp-component></select>
         </div>
         <div class="alert alert-warning small mb-2" data-sp-none hidden role="status">
-          No Cambridge syllabus is published yet, so there are no topics to choose. An administrator imports and
-          publishes the syllabus PDF under <em>Syllabus</em>; its topics then appear here.
+          ${tr("No Cambridge syllabus is published yet, so there are no topics to choose. An administrator imports and publishes the syllabus PDF under <em>Syllabus</em>; its topics then appear here.")}
         </div>
         <div class="mb-2" data-sp-select-wrap>
-          <label class="form-label small mb-1" for="${id}-select">Topic</label>
+          <label class="form-label small mb-1" for="${id}-select">${tr("Topic")}</label>
           <select class="form-select form-select-sm" id="${id}-select" data-sp-select></select>
         </div>
-        <label class="form-label small mb-1" for="${id}-search">Or search by words</label>
+        <label class="form-label small mb-1" for="${id}-search">${tr("Or search by words")}</label>
         <input type="text" class="form-control form-control-sm" id="${id}-search" data-sp-search autocomplete="off"
                role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="${id}-list"
-               placeholder="e.g. quad, chain rule, 1.7, arithmetic progression">
-        <ul class="list-unstyled sp-list mb-0 mt-1" id="${id}-list" role="listbox" aria-label="Syllabus topics" data-sp-list></ul>
+               placeholder="${escapeHtml(tr("e.g. quad, chain rule, 1.7, arithmetic progression"))}">
+        <ul class="list-unstyled sp-list mb-0 mt-1" id="${id}-list" role="listbox" aria-label="${escapeHtml(tr("Syllabus topics"))}" data-sp-list></ul>
         <div class="small text-muted mt-1" data-sp-empty hidden role="status"></div>
-        <div class="text-end mt-1"><button type="button" class="btn btn-sm btn-outline-secondary" data-sp-cancel>Cancel</button></div>
+        <div class="text-end mt-1"><button type="button" class="btn btn-sm btn-outline-secondary" data-sp-cancel>${tr("Cancel")}</button></div>
       </div>`;
     const $ = s => root.querySelector(s);
     const hidden = $("[data-sp-value]"), openBtn = $("[data-sp-open]"), chosen = $("[data-sp-chosen]"),
@@ -79,13 +80,13 @@
 
     function fillComponents() {
       const v = version();
-      compSel.innerHTML = `<option value="">All components</option>` +
+      compSel.innerHTML = `<option value="">${tr("All components")}</option>` +
         (v ? v.components.map(c => `<option value="${c.id}">${c.number} · ${escapeHtml(c.title)}</option>`).join("") : "");
     }
 
     function fillTopics() {
       const v = version();
-      topicSel.innerHTML = `<option value="">Choose a topic…</option>` + (v ? v.components
+      topicSel.innerHTML = `<option value="">${tr("Choose a topic…")}</option>` + (v ? v.components
         .filter(c => !compSel.value || c.id === compSel.value)
         .map(c => `<optgroup label="${escapeHtml(c.number + " · " + c.title)}">` +
           c.topics.map(t => `<option value="${t.id}">${escapeHtml(((t.number ? t.number + " " : "") + t.title))}</option>`).join("") +
@@ -112,8 +113,8 @@
       empty.hidden = results.length > 0;
       empty.textContent = results.length ? "" :
         (versions.length === 0 ? ""
-          : compSel.value ? "No topic matches in this component. Change the search or choose All components."
-                          : "No topic matches. Try fewer or shorter words.");
+          : compSel.value ? tr("No topic matches in this component. Change the search or choose All components.")
+                          : tr("No topic matches. Try fewer or shorter words."));
       highlight();
     }
 
@@ -134,7 +135,7 @@
       chosen.hidden = !stateId;
       openBtn.hidden = !!stateId || versions.length === 0;
       panel.hidden = true;
-      if (stateId) $("[data-sp-label]").textContent = hit ? label(hit) : "Linked syllabus topic";
+      if (stateId) $("[data-sp-label]").textContent = hit ? label(hit) : tr("Linked syllabus topic");
       root.dispatchEvent(new CustomEvent("syllabus-change", { bubbles: true, detail: { topicId: hidden.value } }));
     }
 
@@ -199,8 +200,8 @@
         versionSel.innerHTML = vs.map(v => `<option value="${v.id}">${escapeHtml(v.label)}</option>`).join("");
         $("[data-sp-version-wrap]").hidden = vs.length < 2;   // one published version is chosen automatically
         const code = vs[0]?.code || "";
-        $("[data-sp-open-text]").textContent = code ? `Link to Cambridge ${code}` : "Link to Cambridge syllabus";
-        $("[data-sp-aligned]").textContent = code ? `Aligned to Cambridge ${code}` : "Aligned to Cambridge";
+        $("[data-sp-open-text]").textContent = code ? tr("Link to Cambridge {0}", code) : tr("Link to Cambridge syllabus");
+        $("[data-sp-aligned]").textContent = code ? tr("Aligned to Cambridge {0}", code) : tr("Aligned to Cambridge");
         show(root.dataset.value || hidden.value || "");
       }),
       set(topicId) { return api.ready.then(() => show(topicId || "")); },

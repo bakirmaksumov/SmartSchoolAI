@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using SmartSchoolAI.Services.I18n;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SmartSchoolAI.Models;
@@ -35,12 +36,12 @@ public class SyllabusController : Controller
     {
         if (file is null || file.Length == 0)
         {
-            TempData["Error"] = "Choose the syllabus PDF to import.";
+            TempData["Error"] = UiText.L("Choose the syllabus PDF to import.");
             return RedirectToAction(nameof(Index));
         }
         if (file.Length > MaxPdfBytes || !file.FileName.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase))
         {
-            TempData["Error"] = "Import a PDF file of up to 20 MB.";
+            TempData["Error"] = UiText.L("Import a PDF file of up to 20 MB.");
             return RedirectToAction(nameof(Index));
         }
 
@@ -49,24 +50,24 @@ public class SyllabusController : Controller
         var result = await _syllabus.ImportAsync(ms.ToArray(), file.FileName, sourceUrl, CurrentUserId);
         if (result.Error is not null || result.Version is null)
         {
-            TempData["Error"] = result.Error ?? "The file could not be imported.";
+            TempData["Error"] = UiText.L(result.Error ?? "The file could not be imported.");
             return RedirectToAction(nameof(Index));
         }
         var v = await _syllabus.VersionAsync(result.Version.Id) ?? result.Version;   // with its components and topics
         if (result.Outcome == SyllabusService.ImportOutcome.SameFile)
-            TempData["Info"] = $"This syllabus is already in the library ({v.Years}). Nothing was added; here it is.";
+            TempData["Info"] = UiText.L("This syllabus is already in the library ({0}). Nothing was added; here it is.", v.Years);
         else if (result.Outcome == SyllabusService.ImportOutcome.DifferentFileSameYears && result.Uploaded is { } up)
         {
             // Not the same file, but the library already holds this programme for these exam years. Say so plainly,
             // show both editions side by side, and change nothing: published topics and question links stay.
             static string Edition(string name, string? docVersion, string sha, int comps, int topics) =>
-                $"{name}{(docVersion is null ? "" : $", {docVersion}")}, {comps} components, {topics} topics, SHA-256 {sha[..12]}…";
+                $"{name}{(docVersion is null ? "" : $", {docVersion}")}, " + (UiText.Current == UiText.English ? $"{comps} components, {topics} topics" : UiText.L("components: {0}, topics: {1}", comps, topics)) + $", SHA-256 {sha[..12]}…";
             TempData["SyllabusDifferentFile"] =
-                $"The uploaded file is different from the {v.Years} syllabus already in the library, so nothing was imported or replaced. " +
-                $"Kept: {Edition(v.SourceName, v.DocumentVersion, v.SourceSha256, v.Components.Count, v.Components.Sum(c => c.Topics.Count))}" +
-                $" ({(v.Status == SyllabusVersionStatus.Published ? "published" : "draft")}, imported {v.ImportedAt:dd MMM yyyy}). " +
-                $"Uploaded: {Edition(up.Name, up.DocumentVersion, up.Sha256, up.Components, up.Topics)}. " +
-                "Published topics and question links are unchanged. If the uploaded edition is the correct one, correct the topics below.";
+                UiText.L("The uploaded file is different from the {0} syllabus already in the library, so nothing was imported or replaced.", v.Years) + " " +
+                UiText.L("Kept: {0} ({1}, imported {2}).", Edition(v.SourceName, v.DocumentVersion, v.SourceSha256, v.Components.Count, v.Components.Sum(c => c.Topics.Count)),
+                    UiText.L(v.Status == SyllabusVersionStatus.Published ? "published" : "draft"), v.ImportedAt.ToString("dd MMM yyyy", UiText.DateCulture)) + " " +
+                UiText.L("Uploaded: {0}.", Edition(up.Name, up.DocumentVersion, up.Sha256, up.Components, up.Topics)) + " " +
+                UiText.L("Published topics and question links are unchanged. If the uploaded edition is the correct one, correct the topics below.");
         }
         return RedirectToAction(nameof(Review), new { id = result.Version.Id });
     }
@@ -106,15 +107,15 @@ public class SyllabusController : Controller
         var error = await _syllabus.SaveEditsAsync(id, edits, additions);
         if (error is not null)
         {
-            TempData["Error"] = error;
+            TempData["Error"] = UiText.L(error ?? "");
             return RedirectToAction(nameof(Review), new { id });
         }
         if (publish)
         {
             await _syllabus.PublishAsync(id);
-            TempData["Success"] = "Published. Teachers can now link their questions to these topics.";
+            TempData["Success"] = UiText.L("Published. Teachers can now link their questions to these topics.");
         }
-        else TempData["Success"] = "Changes saved.";
+        else TempData["Success"] = UiText.L("Changes saved.");
         return RedirectToAction(nameof(Review), new { id });
     }
 
@@ -124,8 +125,8 @@ public class SyllabusController : Controller
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Discard(Guid id)
     {
-        if (await _syllabus.DiscardDraftAsync(id)) TempData["Success"] = "Draft discarded.";
-        else TempData["Error"] = "Only a draft can be discarded; a published version stays in the library.";
+        if (await _syllabus.DiscardDraftAsync(id)) TempData["Success"] = UiText.L("Draft discarded.");
+        else TempData["Error"] = UiText.L("Only a draft can be discarded; a published version stays in the library.");
         return RedirectToAction(nameof(Index));
     }
 

@@ -5,9 +5,9 @@
   <table class="table admin-table mb-0" id="activityTable">
     <thead>
       <tr>
-        <th>Time</th>
-        @if (Model.ShowStudent) { <th>Student</th> }
-        <th>Action</th><th>Question</th><th>Attempt</th><th>Assignment · class</th><th>Outcome</th><th>Source</th>
+        <th>@T["Time"]</th>
+        @if (Model.ShowStudent) { <th>@T["Student"]</th> }
+        <th>@T["Action"]</th><th>@T["Question"]</th><th>@T["Attempt"]</th><th>@T["Assignment · class"]</th><th>@T["Outcome"]</th><th>@T["Source"]</th>
       </tr>
     </thead>
     <tbody>
@@ -17,13 +17,13 @@
           <td class="text-nowrap-sm">@SchoolTime.Show(r.At, "dd MMM yyyy, HH:mm:ss")</td>
           @if (Model.ShowStudent) { <td><a href="/Admin/Account/@r.StudentId?tab=activity">@r.StudentName</a></td> }
           <td data-action class="text-nowrap"><i class="bx @r.Icon me-1" aria-hidden="true"></i>@r.Action</td>
-          <td>@(r.Question is { } q ? $"Q{q + 1}" : "—")</td>
+          <td>@(r.Question is { } q ? T["Q{0}", q + 1] : "—")</td>
           <td>#@r.Attempt</td>
           <td class="small admin-context"><div class="text-truncate" title="@r.AssignmentTitle">@r.AssignmentTitle</div><div class="text-muted text-truncate" title="@r.ClassName">@r.ClassName</div></td>
           <td><span class="badge bg-label-@r.Tone" data-outcome>@r.Outcome</span></td>
           <td class="admin-source text-muted text-nowrap" title="@AdminInsights.Sources.Label(r.Source)">
-            @if (r.Source == AdminInsights.Sources.Browser) { <i class="bx bx-globe me-1" aria-hidden="true"></i><span>Browser</span> }
-            else { <i class="bx bx-server me-1" aria-hidden="true"></i><span>@(r.Source == AdminInsights.Sources.Submission ? "Server · saved" : "Server")</span> }
+            @if (r.Source == AdminInsights.Sources.Browser) { <i class="bx bx-globe me-1" aria-hidden="true"></i><span>@T["Browser"]</span> }
+            else { <i class="bx bx-server me-1" aria-hidden="true"></i><span>@(T[r.Source == AdminInsights.Sources.Submission ? "Server · saved" : "Server"])</span> }
           </td>
         </tr>
       }

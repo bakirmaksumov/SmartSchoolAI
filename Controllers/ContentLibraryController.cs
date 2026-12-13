@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
+using SmartSchoolAI.Services.I18n;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SmartSchoolAI.Data;
@@ -277,13 +278,13 @@ public class ContentLibraryController : Controller
     {
         if (string.IsNullOrWhiteSpace(title))
         {
-            ViewBag.Error = "Question text is required.";
+            ViewBag.Error = UiText.L("Question text is required.");
             return View();
         }
 
         if (string.IsNullOrWhiteSpace(answerKey))
         {
-            ViewBag.Error = "Answer key is required.";
+            ViewBag.Error = UiText.L("Answer key is required.");
             return View();
         }
 
@@ -354,7 +355,7 @@ public class ContentLibraryController : Controller
                 "text/html");
         }
 
-        TempData["Success"] = "Question added to your library!";
+        TempData["Success"] = UiText.L("Question added to your library!");
         return RedirectToAction(nameof(Index));
     }
 
@@ -415,7 +416,7 @@ public class ContentLibraryController : Controller
 
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = "Question updated!";
+        TempData["Success"] = UiText.L("Question updated!");
         return RedirectToAction(nameof(Index));
     }
 
@@ -431,7 +432,7 @@ public class ContentLibraryController : Controller
         question.DeletedAt = DateTime.UtcNow; // soft delete
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = "Question removed from library.";
+        TempData["Success"] = UiText.L("Question removed from library.");
         // Back to the same page and filters the teacher was on (Index moves to the last page if this one is now empty).
         if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl) &&
             returnUrl.StartsWith("/ContentLibrary", StringComparison.OrdinalIgnoreCase))
@@ -453,7 +454,7 @@ public class ContentLibraryController : Controller
         var submitted = await _db.StudentResults.AnyAsync(r => r.AssignmentId == assignmentId && r.IsSubmitted);
         if (!assignment.AllowsQuestionEditing(submitted))
         {
-            TempData["Error"] = "This assignment's questions can no longer be changed.";
+            TempData["Error"] = UiText.L("This assignment's questions can no longer be changed.");
             return RedirectToAction(nameof(Index), new { assignmentId });
         }
 
@@ -465,7 +466,7 @@ public class ContentLibraryController : Controller
         assignment.UpdatedAt = DateTime.UtcNow;
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = $"'{question.Title}' added to assignment.";
+        TempData["Success"] = UiText.L("'{0}' added to assignment.", question.Title);
         return RedirectToAction("Edit", "Assignments", new { id = assignmentId });
     }
 
@@ -497,7 +498,7 @@ public class ContentLibraryController : Controller
         var submitted = await _db.StudentResults.AnyAsync(r => r.AssignmentId == assignmentId && r.IsSubmitted);
         if (!assignment.AllowsQuestionEditing(submitted))
         {
-            TempData["Error"] = "This assignment's questions can no longer be changed.";
+            TempData["Error"] = UiText.L("This assignment's questions can no longer be changed.");
             return RedirectToAction(nameof(Index), new { assignmentId });
         }
         var list = JsonSerializer.Deserialize<List<JsonElement>>(assignment.Questions ?? "[]") ?? new List<JsonElement>();

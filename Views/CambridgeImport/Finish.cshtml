@@ -1,7 +1,7 @@
 @model SmartSchoolAI.Models.CambridgeImport
 @using SmartSchoolAI.Models
 @{
-    ViewData["Title"] = "Import Cambridge Paper · Finish";
+    ViewData["Title"] = T["Import Cambridge Paper"] + " · " + T["Finish"];
     var saved = Model.Parts.Count(p => p.Status == ImportPartStatus.Saved);
     var waiting = Model.Parts.Count(p => p.Status != ImportPartStatus.Saved);
     var needs = Model.Parts.Count(p => p.Status == ImportPartStatus.NeedsReview || p.PendingReplacement != null);
@@ -13,28 +13,29 @@
 
 <div class="card mb-4" id="finishSummary">
   <div class="card-body">
-    <h5 class="card-title"><i class="bx bx-check-circle text-success me-1" aria-hidden="true"></i>Saved to your Content Library</h5>
-    <p class="fs-5 mb-1" id="finishCounts"><strong>@saved</strong> part@(saved == 1 ? "" : "s") saved · <strong>@waiting</strong> waiting for review</p>
+    <h5 class="card-title"><i class="bx bx-check-circle text-success me-1" aria-hidden="true"></i>@T["Saved to your Content Library"]</h5>
+    <p class="fs-5 mb-1" id="finishCounts">@if (UiText.Current == UiText.English) { <strong>@saved</strong> @:part@(saved == 1 ? "" : "s") saved · <strong>@waiting</strong> waiting for review
+      } else { @Html.Raw(T["Parts saved: {0} · waiting for review: {1}", "<strong>" + saved + "</strong>", "<strong>" + waiting + "</strong>"]) }</p>
     @if (justSaved is not null)
     {
       <p class="small text-muted mb-1" id="finishThisTime">
-        This time: @justSaved new@(alreadySaved is > 0 ? $", {alreadySaved} already in your library (not saved twice)" : "").
+        @(alreadySaved is > 0 ? T["This time: {0} new, {1} already in your library (not saved twice).", justSaved, alreadySaved] : T["This time: {0} new.", justSaved])
       </p>
     }
-    @if (needs > 0) { <p class="small text-warning mb-1">@needs part@(needs == 1 ? "" : "s") still need@(needs == 1 ? "s" : "") your review.</p> }
-    <p class="small text-muted mb-3">Each saved part keeps its question text, shared stem and figure, marks, Cambridge topic, answer key and marking criteria. Add them to an assignment from the Content Library as usual.</p>
+    @if (needs > 0) { <p class="small text-warning mb-1">@(UiText.Current == UiText.English ? $"{needs} part{(needs == 1 ? "" : "s")} still need{(needs == 1 ? "s" : "")} your review." : T["Parts still waiting for your review: {0}.", needs])</p> }
+    <p class="small text-muted mb-3">@T["Each saved part keeps its question text, shared stem and figure, marks, Cambridge topic, answer key and marking criteria. Add them to an assignment from the Content Library as usual."]</p>
     <div class="d-flex flex-wrap gap-2">
-      <a class="btn btn-primary" href="/ContentLibrary?cambridgeImport=@Model.Id" id="viewQuestions"><i class="bx bx-list-ul me-1" aria-hidden="true"></i>View questions</a>
+      <a class="btn btn-primary" href="/ContentLibrary?cambridgeImport=@Model.Id" id="viewQuestions"><i class="bx bx-list-ul me-1" aria-hidden="true"></i>@T["View questions"]</a>
       @if (waiting > 0)
       {
-        <a class="btn btn-outline-primary" href="/CambridgeImport/@Model.Id/Review?filter=open" id="continueReview">Continue review</a>
+        <a class="btn btn-outline-primary" href="/CambridgeImport/@Model.Id/Review?filter=open" id="continueReview">@T["Continue review"]</a>
       }
     </div>
   </div>
 </div>
 
 <div class="ci-actionbar">
-  <a href="/CambridgeImport/@Model.Id/Review" class="btn btn-outline-secondary"><i class="bx bx-arrow-back me-1" aria-hidden="true"></i>Back</a>
+  <a href="/CambridgeImport/@Model.Id/Review" class="btn btn-outline-secondary"><i class="bx bx-arrow-back me-1" aria-hidden="true"></i>@T["Back"]</a>
   <span class="me-auto"></span>
-  <a href="/ContentLibrary" class="btn btn-outline-primary">Content Library</a>
+  <a href="/ContentLibrary" class="btn btn-outline-primary">@T["Content Library"]</a>
 </div>

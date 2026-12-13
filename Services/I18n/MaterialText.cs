@@ -21,7 +21,7 @@ public sealed class MaterialText
         "ideas", "rule", "problem", "steps", "work", "fix", "formulas", "text", "intro", "stem", "answer", "options",
         "question", "label", "labels", "placeholder", "sections", "criteria", "xLabel", "yLabel", "suffix", "exercise",
         "error", "responses", "topic", "brief", "figure", "task", "action", "concept", "worked", "forms", "retry",
-        "success", "order", "note", "unit",
+        "success", "order", "note", "unit", "rows", "papers",
     };
 
     private readonly Dictionary<string, Dictionary<string, string>> _byLanguage = new();

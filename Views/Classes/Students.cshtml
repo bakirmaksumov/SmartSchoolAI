@@ -1,6 +1,6 @@
 @model SmartSchoolAI.ViewModels.StudentRosterViewModel
 @{
-    ViewData["Title"] = "Students";
+    ViewData["Title"] = T["Students"];
     var rows     = Model.Rows;
     var classes  = Model.Classes;
     var selected = Model.SelectedClassId;
@@ -10,7 +10,7 @@
 <div class="row mb-4">
   <div class="col">
     <h4 class="fw-bold py-3 mb-0">
-      <span class="text-muted fw-light">SmartSchool AI /</span> Students
+      <span class="text-muted fw-light">SmartSchool AI /</span> @T["Students"]
     </h4>
   </div>
 </div>
@@ -20,17 +20,17 @@
   <div class="card-body">
     <form method="get" class="row g-2 align-items-end">
       <div class="col-md-5">
-        <label class="form-label small text-muted mb-1">Search</label>
+        <label class="form-label small text-muted mb-1">@T["Search"]</label>
         <div class="input-group">
           <span class="input-group-text"><i class="bx bx-search"></i></span>
           <input type="text" class="form-control" name="search" value="@search"
-                 placeholder="Name or email…" />
+                 placeholder="@T["Name or email…"]" />
         </div>
       </div>
       <div class="col-md-4">
-        <label class="form-label small text-muted mb-1">Class</label>
+        <label class="form-label small text-muted mb-1">@T["Class"]</label>
         <select class="form-select" name="classId">
-          <option value="">All classes</option>
+          <option value="">@T["All classes"]</option>
           @foreach (var c in classes)
           {
             if (selected == c.Id)
@@ -46,7 +46,7 @@
       </div>
       <div class="col-md-3 d-flex gap-2">
         <button type="submit" class="btn btn-primary">
-          <i class="bx bx-filter-alt me-1"></i> Filter
+          <i class="bx bx-filter-alt me-1"></i> @T["Filter"]
         </button>
         <a href="/Classes/Students" class="btn btn-outline-secondary">
           <i class="bx bx-x"></i>
@@ -58,18 +58,18 @@
 
 <div class="card">
   <div class="card-header d-flex justify-content-between align-items-center">
-    <h5 class="mb-0" id="rosterCount">@Model.Page.Total student@(Model.Page.Total == 1 ? "" : "s")</h5>
-    <small class="text-muted">Use the ⋯ menu to edit, reset a password or remove</small>
+    <h5 class="mb-0" id="rosterCount">@(UiText.Current == UiText.English ? $"{Model.Page.Total} student{(Model.Page.Total == 1 ? "" : "s")}" : T["Students: {0}", Model.Page.Total])</h5>
+    <small class="text-muted">@T["Use the ⋯ menu to edit, reset a password or remove"]</small>
   </div>
   <div class="table-responsive table-has-dropdown">
     <table class="table table-hover mb-0">
       <thead class="table-light">
         <tr>
-          <th>Name</th>
-          <th>Class</th>
-          <th>Joined</th>
-          <th>Participation</th>
-          <th>Average score</th>
+          <th>@T["Name"]</th>
+          <th>@T["Class"]</th>
+          <th>@T["Joined"]</th>
+          <th>@T["Participation"]</th>
+          <th>@T["Average score"]</th>
           <th></th>
         </tr>
       </thead>
@@ -80,11 +80,11 @@
             <td colspan="6" class="text-center py-4 text-muted">
               @if (!classes.Any())
               {
-                <span>You have no active classes yet. <a href="/Classes/Create">Create a class</a> first.</span>
+                <span>@T["You have no active classes yet."] <a href="/Classes/Create">@T["Create a class first."]</a></span>
               }
               else
               {
-                <span>No students match this filter. Share a class invite code to enrol students.</span>
+                <span>@T["No students match this filter. Share a class invite code to enrol students."]</span>
               }
             </td>
           </tr>
@@ -113,16 +113,16 @@
               <td>
                 <a href="/Classes/Details/@row.ClassId?tab=students" class="text-body">@row.ClassName</a>
               </td>
-              <td>@row.JoinedAt.ToString("dd MMM yyyy")</td>
+              <td>@row.JoinedAt.ToString("dd MMM yyyy", UiText.DateCulture)</td>
               <td>
                 @if (row.Stats.Assigned == 0)
                 {
-                  <span class="text-muted small">No work assigned</span>
+                  <span class="text-muted small">@T["No work assigned"]</span>
                 }
                 else
                 {
                   <span>@row.Stats.ParticipationRate%</span>
-                  <small class="text-muted d-block">@row.Stats.Submitted of @row.Stats.Assigned submitted</small>
+                  <small class="text-muted d-block">@T["{0} of {1} submitted", row.Stats.Submitted, row.Stats.Assigned]</small>
                 }
               </td>
               <td>
@@ -145,26 +145,26 @@
                     <li>
                       <button type="button" class="dropdown-item"
                               onclick="openEditStudent('@row.ClassId', '@row.StudentId', '@row.FullName', '@row.Email')">
-                        <i class="bx bx-edit me-1"></i> Edit student
+                        <i class="bx bx-edit me-1"></i> @T["Edit student"]
                       </button>
                     </li>
                     <li>
                       <button type="button" class="dropdown-item"
                               onclick="openResetPassword('@row.ClassId', '@row.StudentId', '@row.FullName')">
-                        <i class="bx bx-lock-open-alt me-1"></i> Reset password
+                        <i class="bx bx-lock-open-alt me-1"></i> @T["Reset password"]
                       </button>
                     </li>
                     <li><hr class="dropdown-divider"></li>
                     <li>
                       <form method="post" asp-controller="Classes" asp-action="RemoveStudent"
-                            onsubmit="return confirm('Remove @row.FullName from @row.ClassName? Their submitted work stays, but they lose access to the class.')">
+                            onsubmit="return confirm(@System.Text.Json.JsonSerializer.Serialize(T["Remove {0} from {1}? Their submitted work stays, but they lose access to the class.", row.FullName, row.ClassName]))">
                         @Html.AntiForgeryToken()
                         <input type="hidden" name="classId"   value="@row.ClassId" />
                         <input type="hidden" name="studentId" value="@row.StudentId" />
                         <input type="hidden" name="returnTo"  value="roster" />
                         <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
                         <button type="submit" class="dropdown-item text-danger">
-                          <i class="bx bx-user-minus me-1"></i> Remove from class
+                          <i class="bx bx-user-minus me-1"></i> @T["Remove from class"]
                         </button>
                       </form>
                     </li>

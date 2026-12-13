@@ -1,6 +1,7 @@
 @model List<SmartSchoolAI.Models.Question>
 @{
-    ViewData["Title"] = "Content Library";
+    ViewData["Title"] = T["Content Library"];
+    var en = UiText.Current == UiText.English;
     var subjects     = (List<string>)(ViewBag.Subjects ?? new List<string>());
     var assignmentId = ViewBag.AssignmentId as Guid?;
     var pickerMode   = assignmentId.HasValue;
@@ -30,27 +31,34 @@
     @if (pickerMode)
     {
       <a href="/Assignments/Edit/@assignmentId" class="btn btn-sm btn-outline-secondary me-2">
-        <i class="bx bx-arrow-back me-1"></i>Back to assignment
+        <i class="bx bx-arrow-back me-1"></i>@T["Back to assignment"]
       </a>
       <h4 class="fw-bold py-3 mb-0 d-inline-block">
-        <span class="text-muted fw-light">Add from</span> Content Library
+        @if (UiText.Current == UiText.English)
+        {
+          <span class="text-muted fw-light">Add from</span> <text>Content Library</text>
+        }
+        else
+        {
+          @T["Add from the Content Library"]
+        }
       </h4>
     }
     else
     {
       <h4 class="fw-bold py-3 mb-0">
-        <span class="text-muted fw-light">SmartSchool AI /</span> Content Library
+        <span class="text-muted fw-light">SmartSchool AI /</span> @T["Content Library"]
       </h4>
     }
   </div>
   <div class="col-auto d-flex flex-wrap gap-2">
     <a href="/ContentLibrary/Create@(pickerMode ? $"?assignmentId={assignmentId}" : "")" class="btn btn-primary">
-      <i class="bx bx-plus me-1"></i> @(pickerMode ? "Create new question" : "Add Question")
+      <i class="bx bx-plus me-1"></i> @(T[pickerMode ? "Create new question" : "Add Question"])
     </a>
     @if (!pickerMode)
     {
       <a href="/CambridgeImport" class="btn btn-outline-primary" id="importCambridgeBtn">
-        <i class="bx bx-file me-1" aria-hidden="true"></i> Import Cambridge Paper
+        <i class="bx bx-file me-1" aria-hidden="true"></i> @T["Import Cambridge Paper"]
       </a>
     }
   </div>
@@ -60,15 +68,15 @@
 {
   <div class="card mb-4 border-primary-subtle" id="cambridgeDrafts">
     <div class="card-body py-3">
-      <h6 class="mb-2"><i class="bx bx-time-five me-1" aria-hidden="true"></i>Cambridge paper imports in progress</h6>
+      <h6 class="mb-2"><i class="bx bx-time-five me-1" aria-hidden="true"></i>@T["Cambridge paper imports in progress"]</h6>
       <ul class="list-unstyled mb-0">
         @foreach (var d in drafts)
         {
-          var lastStep = d.LastCompletedStep == 0 ? "Not started yet" : $"Last completed: {SmartSchoolAI.Controllers.CambridgeImportController.StepNames[Math.Min(d.LastCompletedStep, 4) - 1]}";
+          var lastStep = d.LastCompletedStep == 0 ? T["Not started yet"] : T["Last completed: {0}", T[SmartSchoolAI.Controllers.CambridgeImportController.StepNames[Math.Min(d.LastCompletedStep, 4) - 1]]];
           <li class="d-flex flex-wrap align-items-center gap-2 py-1 border-top" data-draft="@d.Id">
             <span class="fw-semibold me-auto">@d.Label <span class="text-muted fw-normal small">· @d.PaperFileName</span></span>
             <span class="small text-muted" data-draft-step>@lastStep</span>
-            <a class="btn btn-sm btn-primary" href="/CambridgeImport/@d.Id/@SmartSchoolAI.Controllers.CambridgeImportController.ContinueAction(d)">Continue import</a>
+            <a class="btn btn-sm btn-primary" href="/CambridgeImport/@d.Id/@SmartSchoolAI.Controllers.CambridgeImportController.ContinueAction(d)">@T["Continue import"]</a>
           </li>
         }
       </ul>
@@ -78,8 +86,8 @@
 @if (ViewBag.CambridgeImportFilter is string importLabel)
 {
   <div class="alert alert-info d-flex flex-wrap align-items-center gap-2" id="importedFilter">
-    <span class="me-auto">Showing the questions saved from <strong>@importLabel</strong>.</span>
-    <a href="/ContentLibrary" class="btn btn-sm btn-outline-secondary">Show all questions</a>
+    <span class="me-auto">@Html.Raw(T["Showing the questions saved from {0}.", "<strong>" + Html.Encode(importLabel) + "</strong>"])</span>
+    <a href="/ContentLibrary" class="btn btn-sm btn-outline-secondary">@T["Show all questions"]</a>
   </div>
 }
 
@@ -92,17 +100,17 @@
         <input type="hidden" name="assignmentId" value="@assignmentId" />
       }
       <div class="col-md-4">
-        <label class="form-label small fw-semibold">Search</label>
+        <label class="form-label small fw-semibold">@T["Search"]</label>
         <div class="input-group">
           <span class="input-group-text"><i class="bx bx-search"></i></span>
           <input type="text" class="form-control" name="search"
-                 value="@ViewBag.CurrentSearch" placeholder="Search questions..." />
+                 value="@ViewBag.CurrentSearch" placeholder="@T["Search questions..."]" />
         </div>
       </div>
       <div class="col-md-2">
-        <label class="form-label small fw-semibold">Subject</label>
+        <label class="form-label small fw-semibold">@T["Subject"]</label>
         <select class="form-select" name="subject">
-          <option value="">All subjects</option>
+          <option value="">@T["All subjects"]</option>
           @foreach (var s in subjects)
           {
             if (ViewBag.CurrentSubject == s)
@@ -117,27 +125,27 @@
         </select>
       </div>
       <div class="col-md-2">
-        <label class="form-label small fw-semibold">Grade</label>
+        <label class="form-label small fw-semibold">@T["Grade"]</label>
         <select class="form-select" name="grade">
-          <option value="">All grades</option>
+          <option value="">@T["All grades"]</option>
           @for (int g = 1; g <= 12; g++)
           {
             if (ViewBag.CurrentGrade?.ToString() == g.ToString())
             {
-              <option value="@g" selected>Grade @g</option>
+              <option value="@g" selected>@T["Grade {0}", g]</option>
             }
             else
             {
-              <option value="@g">Grade @g</option>
+              <option value="@g">@T["Grade {0}", g]</option>
             }
           }
         </select>
       </div>
       <div class="col-md-2">
-        <label class="form-label small fw-semibold">Difficulty</label>
+        <label class="form-label small fw-semibold">@T["Difficulty"]</label>
         <select class="form-select" name="difficulty">
-          <option value="">All levels</option>
-          @foreach (var (val, label) in new[] { ("Easy","🌶 Easy"), ("Medium","🌶🌶 Medium"), ("Hard","🌶🌶🌶 Hard") })
+          <option value="">@T["All levels"]</option>
+          @foreach (var (val, label) in new[] { ("Easy","🌶 " + T["Easy"]), ("Medium","🌶🌶 " + T["Medium"]), ("Hard","🌶🌶🌶 " + T["Hard"]) })
           {
             if (ViewBag.CurrentDifficulty == val)
             {
@@ -152,9 +160,9 @@
       </div>
       <div class="col-md-2 d-flex gap-2">
         <button type="submit" class="btn btn-primary flex-grow-1">
-          <i class="bx bx-filter-alt me-1"></i> Filter
+          <i class="bx bx-filter-alt me-1"></i> @T["Filter"]
         </button>
-        <a href="/ContentLibrary@(pickerMode ? $"?assignmentId={assignmentId}" : "")" class="btn btn-outline-secondary" title="Clear filters" aria-label="Clear filters" id="clearFilters">
+        <a href="/ContentLibrary@(pickerMode ? $"?assignmentId={assignmentId}" : "")" class="btn btn-outline-secondary" title="@T["Clear filters"]" aria-label="@T["Clear filters"]" id="clearFilters">
           <i class="bx bx-x"></i>
         </a>
       </div>
@@ -162,9 +170,9 @@
       {
         <!-- Optional: questions the teacher aligned to a published syllabus. Combine with the filters above. -->
         <div class="col-12 col-md-4">
-          <label class="form-label small fw-semibold" for="filterSyllabusVersion">Cambridge syllabus</label>
+          <label class="form-label small fw-semibold" for="filterSyllabusVersion">@T["Cambridge syllabus"]</label>
           <select class="form-select" name="syllabusVersion" id="filterSyllabusVersion" data-sp-reset="filterSyllabusComponent,filterSyllabusTopic">
-            <option value="">Any (or none)</option>
+            <option value="">@T["Any (or none)"]</option>
             @foreach (var v in syllabusCatalog)
             {
               <option value="@v.Id" selected="@(curVersion == v.Id)">@v.Label</option>
@@ -172,9 +180,9 @@
           </select>
         </div>
         <div class="col-12 col-md-4">
-          <label class="form-label small fw-semibold" for="filterSyllabusComponent">Component</label>
+          <label class="form-label small fw-semibold" for="filterSyllabusComponent">@T["Component"]</label>
           <select class="form-select" name="syllabusComponent" id="filterSyllabusComponent" data-sp-reset="filterSyllabusTopic" disabled="@(spVersion is null)">
-            <option value="">@(spVersion is null ? "Choose a syllabus first" : "All components")</option>
+            <option value="">@(T[spVersion is null ? "Choose a syllabus first" : "All components"])</option>
             @foreach (var c in spVersion?.Components ?? new())
             {
               <option value="@c.Id" selected="@(spComponent?.Id == c.Id && curComponent.HasValue)">@c.Number · @c.Title</option>
@@ -182,9 +190,9 @@
           </select>
         </div>
         <div class="col-12 col-md-4">
-          <label class="form-label small fw-semibold" for="filterSyllabusTopic">Topic</label>
+          <label class="form-label small fw-semibold" for="filterSyllabusTopic">@T["Topic"]</label>
           <select class="form-select" name="syllabusTopic" id="filterSyllabusTopic" disabled="@(spVersion is null)">
-            <option value="">All topics</option>
+            <option value="">@T["All topics"]</option>
             @foreach (var (t, c) in spTopics)
             {
               <option value="@t.Id" selected="@(curTopic == t.Id)">@t.Title@(spComponent is null ? $" · {c.Title}" : "")</option>
@@ -200,7 +208,7 @@
 {
   <div class="alert alert-primary d-flex align-items-center gap-2 mb-4 py-2">
     <i class="bx bx-info-circle fs-5"></i>
-    <span>Select questions to add to your assignment, or <a href="/ContentLibrary/Create?assignmentId=@assignmentId" class="fw-semibold">create a new one</a>.</span>
+    <span>@Html.Raw(T["Select questions to add to your assignment, or {0}.", "<a href=\"/ContentLibrary/Create?assignmentId=" + assignmentId + "\" class=\"fw-semibold\">" + Html.Encode(T["create a new one"]) + "</a>"])</span>
   </div>
 }
 
@@ -209,9 +217,9 @@
   <div class="card" id="libraryNoMatch">
     <div class="card-body text-center py-5">
       <i class="bx bx-search-alt" style="font-size:3rem; color:#696cff;" aria-hidden="true"></i>
-      <h5 class="mt-3">No questions match these filters</h5>
-      <p class="text-muted">Change a filter, or clear them to see every question.</p>
-      <a href="/ContentLibrary@(pickerMode ? $"?assignmentId={assignmentId}" : "")" class="btn btn-outline-primary">Clear filters</a>
+      <h5 class="mt-3">@T["No questions match these filters"]</h5>
+      <p class="text-muted">@T["Change a filter, or clear them to see every question."]</p>
+      <a href="/ContentLibrary@(pickerMode ? $"?assignmentId={assignmentId}" : "")" class="btn btn-outline-primary">@T["Clear filters"]</a>
     </div>
   </div>
 }
@@ -220,10 +228,10 @@ else if (!Model.Any())
   <div class="card">
     <div class="card-body text-center py-5">
       <i class="bx bx-book-open" style="font-size:3rem; color:#696cff;"></i>
-      <h5 class="mt-3">No questions yet</h5>
-      <p class="text-muted">Build your library by adding reusable questions.</p>
+      <h5 class="mt-3">@T["No questions yet"]</h5>
+      <p class="text-muted">@T["Build your library by adding reusable questions."]</p>
       <a href="/ContentLibrary/Create@(pickerMode ? $"?assignmentId={assignmentId}" : "")" class="btn btn-primary">
-        <i class="bx bx-plus me-1"></i> Add First Question
+        <i class="bx bx-plus me-1"></i> @T["Add First Question"]
       </a>
     </div>
   </div>
@@ -233,19 +241,20 @@ else
   <div class="card">
     <div class="card-header d-flex align-items-center justify-content-between py-3">
       <span class="text-muted small">
-        <strong>@pageInfo.Total</strong> question@(pageInfo.Total != 1 ? "s" : "") found
+        @if (en) { <strong>@pageInfo.Total</strong> @:question@(pageInfo.Total != 1 ? "s" : "") found
+        } else { @Html.Raw(T["Questions found: {0}", "<strong>" + pageInfo.Total + "</strong>"]) }
       </span>
     </div>
     <div class="table-responsive">
       <table class="table table-hover mb-0">
         <thead class="table-light">
           <tr>
-            <th style="width:42%">Question</th>
-            <th>Type</th>
-            <th>Subject / Grade</th>
-            <th>Difficulty</th>
-            <th>Answer</th>
-            <th>Actions</th>
+            <th style="width:42%">@T["Question"]</th>
+            <th>@T["Type"]</th>
+            <th>@T["Subject / Grade"]</th>
+            <th>@T["Difficulty"]</th>
+            <th>@T["Answer"]</th>
+            <th>@T["Actions"]</th>
           </tr>
         </thead>
         <tbody>
@@ -269,8 +278,8 @@ else
               <tr class="lib-q-row" data-question-group="@openGroup">
                 <td colspan="5">
                   <div class="d-flex flex-wrap align-items-baseline gap-2">
-                    <span class="fw-semibold"><i class="bx bx-git-repo-forked me-1 text-muted" aria-hidden="true"></i>Question @qNumber</span>
-                    <span class="small text-muted">@paperLabel · @members.Count part@(members.Count == 1 ? "" : "s")@(totalMarks > 0 ? $" · {totalMarks} marks" : "")</span>
+                    <span class="fw-semibold"><i class="bx bx-git-repo-forked me-1 text-muted" aria-hidden="true"></i>@T["Question {0}", qNumber]</span>
+                    <span class="small text-muted">@paperLabel · @(en ? $"{members.Count} part{(members.Count == 1 ? "" : "s")}" : T["Parts: {0}", members.Count])@(totalMarks > 0 ? " · " + T["{0} marks", totalMarks] : "")</span>
                   </div>
                   @if (stemText is not null) { <div class="small text-muted math-text lib-q-stem" data-q-stem>@(stemText.Length > 160 ? stemText[..160] + " …" : stemText)</div> }
                 </td>
@@ -281,8 +290,8 @@ else
                       @Html.AntiForgeryToken()
                       <input type="hidden" name="groupKey" value="@openGroup" />
                       <input type="hidden" name="assignmentId" value="@assignmentId" />
-                      <button type="submit" class="btn btn-sm btn-primary text-nowrap" data-add-question title="Add every part of this question, under its shared text">
-                        <i class="bx bx-plus me-1"></i>Add whole question
+                      <button type="submit" class="btn btn-sm btn-primary text-nowrap" data-add-question title="@T["Add every part of this question, under its shared text"]">
+                        <i class="bx bx-plus me-1"></i>@T["Add whole question"]
                       </button>
                     </form>
                   }
@@ -322,7 +331,7 @@ else
               </td>
               <td>
                 <span class="badge bg-label-secondary">
-                  <i class="bx @typeIcon me-1"></i>@typeLabel
+                  <i class="bx @typeIcon me-1"></i>@T[typeLabel]
                 </span>
               </td>
               <td>
@@ -332,11 +341,11 @@ else
                 }
                 @if (q.GradeLevel.HasValue)
                 {
-                  <small class="text-muted">Grade @q.GradeLevel</small>
+                  <small class="text-muted">@T["Grade {0}", q.GradeLevel]</small>
                 }
                 @if (q.SyllabusTopicId is { } stid && syllabusLabels.TryGetValue(stid, out var sl))
                 {
-                  <span class="badge bg-label-info syllabus-chip d-inline-block mt-1" title="Aligned to Cambridge @sl.Code: @sl.Full" data-syllabus-label>@sl.Short</span>
+                  <span class="badge bg-label-info syllabus-chip d-inline-block mt-1" title="@T["Aligned to Cambridge {0}: {1}", sl.Code, sl.Full]" data-syllabus-label>@sl.Short</span>
                 }
                 @if (q.SourceLabel is not null)
                 {
@@ -344,11 +353,11 @@ else
                   var sourceParts = q.SourceLabel.Split(" · ");
                   var sourceQuestion = sourceParts.Length > 1 && sourceParts[^1].StartsWith("Q") ? sourceParts[^1][1..] : null;
                   var sourcePaper = sourceQuestion is null ? q.SourceLabel : string.Join(" · ", sourceParts[..^1]);
-                  <div class="lib-source mt-1" data-source-label title="From @q.SourceLabel">
+                  <div class="lib-source mt-1" data-source-label title="@T["From {0}", q.SourceLabel]">
                     @if (inGroup)
                     {
                       @* The paper and the question are on the question row above; here only this part's marks. *@
-                      if (q.Marks is > 0) { <div class="lib-source-question">@q.Marks mark@(q.Marks == 1 ? "" : "s")</div> }
+                      if (q.Marks is > 0) { <div class="lib-source-question">@(en ? $"{q.Marks} mark{(q.Marks == 1 ? "" : "s")}" : T["{0} marks", q.Marks])</div> }
                     }
                     else
                     {
@@ -356,13 +365,13 @@ else
                     }
                     @if (!inGroup && (sourceQuestion is not null || q.Marks is > 0))
                     {
-                      <div class="lib-source-question">@(sourceQuestion is null ? "" : $"Question {sourceQuestion}")@(sourceQuestion is not null && q.Marks is > 0 ? " · " : "")@(q.Marks is > 0 ? $"{q.Marks} mark{(q.Marks == 1 ? "" : "s")}" : "")</div>
+                      <div class="lib-source-question">@(sourceQuestion is null ? "" : T["Question {0}", sourceQuestion])@(sourceQuestion is not null && q.Marks is > 0 ? " · " : "")@(q.Marks is > 0 ? (en ? $"{q.Marks} mark{(q.Marks == 1 ? "" : "s")}" : T["{0} marks", q.Marks]) : "")</div>
                     }
                   </div>
                 }
               </td>
               <td>
-                <span class="badge bg-label-@diffColor">@diffEmoji @diffLabel</span>
+                <span class="badge bg-label-@diffColor">@diffEmoji @T[diffLabel]</span>
               </td>
               <td>
                 <span class="text-success fw-semibold small math-text" data-answer-key>@q.AnswerKey</span>
@@ -375,22 +384,22 @@ else
                       @Html.AntiForgeryToken()
                       <input type="hidden" name="questionId"   value="@q.Id" />
                       <input type="hidden" name="assignmentId" value="@assignmentId" />
-                      <button type="submit" class="btn btn-sm btn-primary" title="Add to assignment">
-                        <i class="bx bx-plus me-1"></i>Add
+                      <button type="submit" class="btn btn-sm btn-primary" title="@T["Add to assignment"]">
+                        <i class="bx bx-plus me-1"></i>@T["Add"]
                       </button>
                     </form>
                   }
                   @if (q.CreatedByEmail == (string?)ViewBag.Me)
                   {
                   <a href="/ContentLibrary/Edit/@q.Id"
-                     class="btn btn-sm btn-icon btn-outline-primary" title="Edit">
+                     class="btn btn-sm btn-icon btn-outline-primary" title="@T["Edit"]">
                     <i class="bx bx-edit"></i>
                   </a>
                   <form method="post" action="/ContentLibrary/Delete/@q.Id"
-                        onsubmit="return confirm('Delete this question?')">
+                        onsubmit="return confirm(@System.Text.Json.JsonSerializer.Serialize(T["Delete this question?"]))">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="returnUrl" value="@hereUrl" />
-                    <button type="submit" class="btn btn-sm btn-icon btn-outline-danger" title="Delete">
+                    <button type="submit" class="btn btn-sm btn-icon btn-outline-danger" title="@T["Delete"]">
                       <i class="bx bx-trash"></i>
                     </button>
                   </form>
@@ -398,8 +407,8 @@ else
                   else
                   {
                     var authors = ViewBag.Authors as Dictionary<string, string> ?? new();
-                    <span class="badge bg-label-secondary text-wrap" data-author title="Only the author can change or delete it">
-                      <i class="bx bx-user me-1"></i>by @(authors.TryGetValue(q.CreatedByEmail, out var an) && !string.IsNullOrWhiteSpace(an) ? an : "another teacher")
+                    <span class="badge bg-label-secondary text-wrap" data-author title="@T["Only the author can change or delete it"]">
+                      <i class="bx bx-user me-1"></i>@T["by {0}", authors.TryGetValue(q.CreatedByEmail, out var an) && !string.IsNullOrWhiteSpace(an) ? an : T["another teacher"]]
                     </span>
                   }
                 </div>

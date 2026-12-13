@@ -45,7 +45,7 @@
                   <div class="d-flex flex-wrap gap-2 align-items-center">
                     <span class="fw-semibold">@T["Chapter {0}", ch.Number] · @M(ch.Title)</span>
                     @foreach (var t in ch.SyllabusTopics) { <span class="am-chip am-chip-muted" title="@T["Cambridge 9709 syllabus topic"]" data-syllabus="@t">@t</span> }
-                    @if (ch.Papers is { } papers) { <span class="small text-muted">@papers</span> }
+                    @if (ch.Papers is { } papers) { <span class="small text-muted">@SmartSchoolAI.Services.I18n.MaterialText.Of(papers)</span> }
                   </div>
                   <div class="small text-muted">@T["{0} sections", ch.Sections.Count]@(ch.Exit is not null ? " · " + T["exit test"] : "")</div>
                   @if (ch.Exercises.Count > 0)

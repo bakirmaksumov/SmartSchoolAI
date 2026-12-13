@@ -21,17 +21,17 @@
      data-live="@(a.Status == AssignmentStatus.Active ? "true" : "false")">
 
   <!-- ── Header ─────────────────────────────────────────────────────────── -->
-  <a href="/Assignments" class="small text-muted d-inline-flex align-items-center gap-1 mt-2"><i class="bx bx-arrow-back"></i> Assignments</a>
+  <a href="/Assignments" class="small text-muted d-inline-flex align-items-center gap-1 mt-2"><i class="bx bx-arrow-back"></i> @T["Assignments"]</a>
   <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mt-2 mb-4">
     <div class="min-w-0">
       <h3 class="fw-bold mb-1 d-flex flex-wrap align-items-center gap-2">
         <span class="text-break">@a.Title</span>
-        <span class="badge rounded-pill bg-label-@statusTone fs-6" id="assignmentStatus"><span class="status-dot bg-@statusTone"></span>@a.Status</span>
+        <span class="badge rounded-pill bg-label-@statusTone fs-6" id="assignmentStatus"><span class="status-dot bg-@statusTone"></span>@T[a.Status.ToString()]</span>
       </h3>
       <div class="text-muted">
         <a href="/Classes/Details/@a.ClassId" class="text-muted">@a.Class.Name</a>
-        · @(a.Type == AssignmentType.Homework ? "Homework" : "Classroom practice")
-        · @(a.Deadline.HasValue ? $"Due {SchoolTime.Show(a.Deadline, "dd MMM, HH:mm")}" : "No due date")
+        · @T[a.Type == AssignmentType.Homework ? "Homework" : "Classroom practice"]
+        · @(a.Deadline.HasValue ? T["Due {0}", SchoolTime.Show(a.Deadline, "dd MMM, HH:mm")] : T["No due date"])
         @if (a.Deadline.HasValue)
         {
           <span class="small">(@SchoolTime.Label)</span>
@@ -41,44 +41,44 @@
     <div class="d-flex flex-wrap align-items-center gap-2">
       @if (a.Status == AssignmentStatus.Active)
       {
-        <span class="badge bg-label-danger d-inline-flex align-items-center gap-1" id="liveBadge" title="Updates by itself as students hand in work">
-          <span class="spinner-grow spinner-grow-sm" style="width:.5rem;height:.5rem;"></span>Live
+        <span class="badge bg-label-danger d-inline-flex align-items-center gap-1" id="liveBadge" title="@T["Updates by itself as students hand in work"]">
+          <span class="spinner-grow spinner-grow-sm" style="width:.5rem;height:.5rem;"></span>@T["Live"]
         </span>
       }
       @if (a.Status == AssignmentStatus.Draft && Model.AssignPanel is not null)
       {
         <button type="button" class="btn btn-primary" id="openAssignBtn" data-bs-toggle="modal" data-bs-target="#assignModal">
-          <i class="bx bx-send me-1"></i> Assign
+          <i class="bx bx-send me-1"></i> @T["Assign"]
         </button>
       }
       @if (a.Status != AssignmentStatus.Archived)
       {
-        <a href="/Assignments/Edit/@a.Id?tab=settings" class="btn btn-outline-secondary"><i class="bx bx-cog me-1"></i> Settings</a>
+        <a href="/Assignments/Edit/@a.Id?tab=settings" class="btn btn-outline-secondary"><i class="bx bx-cog me-1"></i> @T["Settings"]</a>
       }
       <div class="dropdown">
-        <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" id="moreMenu">More</button>
+        <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" id="moreMenu">@T["More"]</button>
         <ul class="dropdown-menu dropdown-menu-end">
           @if (Model.CanEditQuestions)
           {
-            <li><a class="dropdown-item" href="/Assignments/Edit/@a.Id"><i class="bx bx-pencil me-2"></i>Edit questions</a></li>
+            <li><a class="dropdown-item" href="/Assignments/Edit/@a.Id"><i class="bx bx-pencil me-2"></i>@T["Edit questions"]</a></li>
           }
           else if (hasSubmissions && a.Status != AssignmentStatus.Archived)
           {
-            <li><span class="dropdown-item disabled" title="Students have answered — changing questions would mis-align their marks"><i class="bx bx-lock-alt me-2"></i>Questions locked</span></li>
+            <li><span class="dropdown-item disabled" title="@T["Students have answered — changing questions would mis-align their marks"]"><i class="bx bx-lock-alt me-2"></i>@T["Questions locked"]</span></li>
           }
-          <li><a class="dropdown-item" href="/Assignments/Preview/@a.Id" target="_blank" rel="noopener"><i class="bx bx-show me-2"></i>Preview as student</a></li>
+          <li><a class="dropdown-item" href="/Assignments/Preview/@a.Id" target="_blank" rel="noopener"><i class="bx bx-show me-2"></i>@T["Preview as student"]</a></li>
           @if (a.Status == AssignmentStatus.Active && Model.AssignPanel is not null)
           {
-            <li><button type="button" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#assignModal" id="menuAssignMore"><i class="bx bx-user-plus me-2"></i>Assign more students</button></li>
+            <li><button type="button" class="dropdown-item" data-bs-toggle="modal" data-bs-target="#assignModal" id="menuAssignMore"><i class="bx bx-user-plus me-2"></i>@T["Assign more students"]</button></li>
           }
-          <li><a class="dropdown-item" href="/Assignments/ExportGrades/@a.Id"><i class="bx bx-download me-2"></i>Export CSV</a></li>
+          <li><a class="dropdown-item" href="/Assignments/ExportGrades/@a.Id"><i class="bx bx-download me-2"></i>@T["Export CSV"]</a></li>
           <li><hr class="dropdown-divider" /></li>
           @if (a.Status == AssignmentStatus.Active)
           {
             <li>
               <form method="post" asp-action="Close" asp-route-id="@a.Id" onsubmit="return confirm('Close this assignment? Students can no longer submit. You can reopen it afterwards.')">
                 @Html.AntiForgeryToken()
-                <button type="submit" class="dropdown-item text-warning"><i class="bx bx-lock me-2"></i>Close</button>
+                <button type="submit" class="dropdown-item text-warning"><i class="bx bx-lock me-2"></i>@T["Close"]</button>
               </form>
             </li>
           }
@@ -87,7 +87,7 @@
             <li>
               <form method="post" asp-action="Reopen" asp-route-id="@a.Id">
                 @Html.AntiForgeryToken()
-                <button type="submit" class="dropdown-item"><i class="bx bx-lock-open me-2"></i>Reopen</button>
+                <button type="submit" class="dropdown-item"><i class="bx bx-lock-open me-2"></i>@T["Reopen"]</button>
               </form>
             </li>
           }
@@ -96,7 +96,7 @@
             <li>
               <form method="post" asp-action="Delete" asp-route-id="@a.Id" onsubmit="return confirm('Delete this assignment? This cannot be undone.')">
                 @Html.AntiForgeryToken()
-                <button type="submit" class="dropdown-item text-danger"><i class="bx bx-trash me-2"></i>Delete</button>
+                <button type="submit" class="dropdown-item text-danger"><i class="bx bx-trash me-2"></i>@T["Delete"]</button>
               </form>
             </li>
           }
@@ -110,38 +110,38 @@
 
   <!-- ── Tabs ───────────────────────────────────────────────────────────── -->
   <ul class="nav nav-tabs mb-3" id="detailTabs" role="tablist">
-    <li class="nav-item"><a class="nav-link @Tab("students")" href="?tab=students" data-tab="students" role="tab">Students &amp; attempts</a></li>
-    <li class="nav-item"><a class="nav-link @Tab("questions")" href="?tab=questions" data-tab="questions" role="tab">Question performance</a></li>
-    <li class="nav-item"><a class="nav-link @Tab("details")" href="?tab=details" data-tab="details" role="tab">Assignment details</a></li>
+    <li class="nav-item"><a class="nav-link @Tab("students")" href="?tab=students" data-tab="students" role="tab">@T["Students & attempts"]</a></li>
+    <li class="nav-item"><a class="nav-link @Tab("questions")" href="?tab=questions" data-tab="questions" role="tab">@T["Question performance"]</a></li>
+    <li class="nav-item"><a class="nav-link @Tab("details")" href="?tab=details" data-tab="details" role="tab">@T["Assignment details"]</a></li>
   </ul>
 
   <!-- ══ STUDENTS & ATTEMPTS ══════════════════════════════════════════════ -->
   <section class="@Pane("students")" data-pane="students" id="paneStudents">
     <div class="card">
       <div class="card-header d-flex flex-wrap align-items-center gap-2">
-        <h5 class="mb-0 me-auto">Students &amp; attempts</h5>
+        <h5 class="mb-0 me-auto">@T["Students & attempts"]</h5>
         <div class="input-group input-group-sm student-search">
           <span class="input-group-text"><i class="bx bx-search"></i></span>
-          <input type="search" class="form-control" id="studentSearch" placeholder="Search students" aria-label="Search students" autocomplete="off" />
+          <input type="search" class="form-control" id="studentSearch" placeholder="@T["Search students"]" aria-label="@T["Search students"]" autocomplete="off" />
         </div>
         <div class="form-check form-switch mb-0 mx-1">
           <input class="form-check-input" type="checkbox" id="anonToggle" />
-          <label class="form-check-label small" for="anonToggle">Anonymous</label>
+          <label class="form-check-label small" for="anonToggle">@T["Anonymous"]</label>
         </div>
-        <a href="/Assignments/ExportGrades/@a.Id" class="btn btn-sm btn-primary" id="exportCsv"><i class="bx bx-download me-1"></i>Export CSV</a>
+        <a href="/Assignments/ExportGrades/@a.Id" class="btn btn-sm btn-primary" id="exportCsv"><i class="bx bx-download me-1"></i>@T["Export CSV"]</a>
         @if (a.Status == AssignmentStatus.Active && Model.AssignPanel is not null)
         {
-          <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#assignModal" id="openAssignBtn"><i class="bx bx-user-plus me-1"></i>Assign more</button>
+          <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#assignModal" id="openAssignBtn"><i class="bx bx-user-plus me-1"></i>@T["Assign more"]</button>
         }
       </div>
 
       <div class="px-3 pt-2 small text-muted d-flex flex-wrap gap-2 align-items-center" id="filterInfo">
         <span id="filterLabel"></span>
-        <button type="button" class="btn btn-link btn-sm p-0 d-none" id="clearFilter">Show all</button>
+        <button type="button" class="btn btn-link btn-sm p-0 d-none" id="clearFilter">@T["Show all"]</button>
         @if (Model.PendingRequests > 0)
         {
           <span class="ms-auto">
-            <a href="/Classes/Details/@a.ClassId?tab=students#pendingRequests" class="text-warning fw-semibold">@Model.PendingRequests waiting for your approval</a>
+            <a href="/Classes/Details/@a.ClassId?tab=students#pendingRequests" class="text-warning fw-semibold">@T["Waiting for your approval: {0}", Model.PendingRequests]</a>
           </span>
         }
       </div>
@@ -151,15 +151,15 @@
         <div class="card-body text-center text-muted py-5" id="noRecipients">
           @if (!a.Class.ClassStudents.Any())
           {
-            <p class="mb-2"><strong>@a.Class.Name</strong> has no students yet.</p>
-            <a class="btn btn-sm btn-primary" href="/Classes/Details/@a.ClassId?tab=students&returnUrl=@Uri.EscapeDataString($"/Assignments/Details/{a.Id}")"><i class="bx bx-envelope me-1"></i>Invite students</a>
+            <p class="mb-2">@Html.Raw(T["{0} has no students yet.", "<strong>" + Html.Encode(a.Class.Name) + "</strong>"])</p>
+            <a class="btn btn-sm btn-primary" href="/Classes/Details/@a.ClassId?tab=students&returnUrl=@Uri.EscapeDataString($"/Assignments/Details/{a.Id}")"><i class="bx bx-envelope me-1"></i>@T["Invite students"]</a>
           }
           else
           {
-            <p class="mb-2">Nobody has this assignment yet.</p>
+            <p class="mb-2">@T["Nobody has this assignment yet."]</p>
             @if (Model.AssignPanel is not null)
             {
-              <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#assignModal">Choose students</button>
+              <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#assignModal">@T["Choose students"]</button>
             }
           }
         </div>
@@ -168,12 +168,12 @@
         <table class="table mb-0 align-middle recipient-table" id="recipientTable">
           <thead class="table-light">
             <tr>
-              <th class="toggle-cell"><span class="visually-hidden">Expand</span></th>
-              <th>Student</th>
-              <th>Submission</th>
-              <th class="review-cell">Review</th>
-              <th class="score-cell">Score</th>
-              <th class="text-end action-cell">Action</th>
+              <th class="toggle-cell"><span class="visually-hidden">@T["Expand"]</span></th>
+              <th>@T["Student"]</th>
+              <th>@T["Submission"]</th>
+              <th class="review-cell">@T["Review"]</th>
+              <th class="score-cell">@T["Score"]</th>
+              <th class="text-end action-cell">@T["Action"]</th>
             </tr>
           </thead>
           @await Html.PartialAsync("_RecipientRows", Model)
@@ -188,16 +188,23 @@
   <section class="@Pane("questions")" data-pane="questions" id="paneQuestions">
     <div class="card">
       <div class="card-header">
-        <h5 class="mb-1">Question performance</h5>
+        <h5 class="mb-1">@T["Question performance"]</h5>
         <div class="small text-muted" id="questionUnit">
-          Counted in <strong>students</strong>: the newest submitted attempt of each of the @p.SubmittedStudents
-          student@(p.SubmittedStudents == 1 ? "" : "s") who handed in. Earlier attempts and former recipients are not counted.
+          @if (UiText.Current == UiText.English)
+          {
+            @:Counted in <strong>students</strong>: the newest submitted attempt of each of the @p.SubmittedStudents
+            @:student@(p.SubmittedStudents == 1 ? "" : "s") who handed in. Earlier attempts and former recipients are not counted.
+          }
+          else
+          {
+            @Html.Raw(T["Counted in {0}: the newest submitted attempt of each student who handed in (students: {1}). Earlier attempts and former recipients are not counted.", "<strong>" + Html.Encode(T["students"]) + "</strong>", p.SubmittedStudents])
+          }
         </div>
       </div>
       <div class="card-body">
         @if (!Model.QuestionStats.Any())
         {
-          <p class="text-muted mb-0">This assignment has no questions.</p>
+          <p class="text-muted mb-0">@T["This assignment has no questions."]</p>
         }
         <ol class="list-unstyled mb-0 question-stats">
           @foreach (var s in Model.QuestionStats)
@@ -216,7 +223,7 @@
                 <span class="badge bg-label-secondary me-2">@s.Label</span>
                 <span class="math-render">@s.Title</span>
               </div>
-              <div class="qs-bar" role="img" aria-label="@(s.Answered == 0 ? "No answers" : $"{s.Correct} of {s.Answered} correct")">
+              <div class="qs-bar" role="img" aria-label="@(s.Answered == 0 ? T["No answers"] : T["{0} of {1} correct", s.Correct, s.Answered])">
                 <div class="progress" style="height:8px;">
                   <div class="progress-bar bg-@tone" style="width:@(s.SolveRate < 0 ? 0 : s.SolveRate)%;"></div>
                 </div>
@@ -224,15 +231,15 @@
               <div class="qs-figure text-nowrap small">
                 @if (s.Answered == 0)
                 {
-                  <span class="text-muted qs-none">No answers</span>
+                  <span class="text-muted qs-none">@T["No answers"]</span>
                 }
                 else
                 {
                   <span class="fw-semibold text-@tone">@s.SolveRate%</span>
-                  <span class="text-muted qs-fraction">@s.Correct of @s.Answered correct</span>
+                  <span class="text-muted qs-fraction">@T["{0} of {1} correct", s.Correct, s.Answered]</span>
                   @if (s.NotMarked > 0)
                   {
-                    <span class="text-muted d-block">@s.NotMarked not marked yet</span>
+                    <span class="text-muted d-block">@T["Not marked yet: {0}", s.NotMarked]</span>
                   }
                 }
               </div>
@@ -248,11 +255,11 @@
     <div class="row g-4">
       <div class="col-lg-7">
         <div class="card h-100">
-          <div class="card-header"><h5 class="mb-0">Instructions</h5></div>
+          <div class="card-header"><h5 class="mb-0">@T["Instructions"]</h5></div>
           <div class="card-body">
             @if (string.IsNullOrWhiteSpace(a.Description))
             {
-              <p class="text-muted mb-0">No instructions were written for this assignment.</p>
+              <p class="text-muted mb-0">@T["No instructions were written for this assignment."]</p>
             }
             else
             {
@@ -263,29 +270,29 @@
       </div>
       <div class="col-lg-5">
         <div class="card">
-          <div class="card-header"><h5 class="mb-0">Dates and rules</h5></div>
+          <div class="card-header"><h5 class="mb-0">@T["Dates and rules"]</h5></div>
           <div class="card-body">
             <dl class="row mb-0 small settings-list">
-              <dt class="col-6 text-muted fw-normal">Class</dt><dd class="col-6"><a href="/Classes/Details/@a.ClassId">@a.Class.Name</a></dd>
-              <dt class="col-6 text-muted fw-normal">Type</dt><dd class="col-6">@(a.Type == AssignmentType.Homework ? "Homework" : "Classroom practice")</dd>
-              <dt class="col-6 text-muted fw-normal">Status</dt><dd class="col-6">@a.Status</dd>
-              <dt class="col-6 text-muted fw-normal">Opens</dt><dd class="col-6">@SchoolTime.Show(a.AvailableFrom, empty: "Straight away")</dd>
-              <dt class="col-6 text-muted fw-normal">Due</dt><dd class="col-6">@SchoolTime.Show(a.Deadline, empty: "No due date")</dd>
-              <dt class="col-6 text-muted fw-normal">Time zone</dt><dd class="col-6">@SchoolTime.Label</dd>
-              <dt class="col-6 text-muted fw-normal">Personal dates</dt><dd class="col-6">@p.Rows.Count(r => r.Enrollment!.DueDateOverride.HasValue || r.Enrollment.StartDateOverride.HasValue) student(s)</dd>
-              <dt class="col-6 text-muted fw-normal">Late submissions</dt><dd class="col-6">@(a.AllowLateSubmission ? "Allowed" : "Not allowed")</dd>
-              <dt class="col-6 text-muted fw-normal">Attempts</dt><dd class="col-6">@(a.AllowsUnlimitedAttempts ? "Unlimited" : a.MaxAttempts.ToString())</dd>
-              <dt class="col-6 text-muted fw-normal">Grading scale</dt><dd class="col-6">@a.GradingType</dd>
-              <dt class="col-6 text-muted fw-normal">Pass mark</dt><dd class="col-6">@a.PassThreshold%</dd>
-              <dt class="col-6 text-muted fw-normal">Questions</dt><dd class="col-6">@Model.QuestionCount · @Model.TotalMarks.ToString("0.##") marks</dd>
-              <dt class="col-6 text-muted fw-normal">Instant feedback</dt><dd class="col-6">@(a.ShowsInstantFeedback ? "On" : "Off")</dd>
-              <dt class="col-6 text-muted fw-normal">Tutor reveals solutions</dt><dd class="col-6">@(a.AllowSolutionReveal ? "Yes" : "No")</dd>
-              <dt class="col-6 text-muted fw-normal">Pasting blocked</dt><dd class="col-6">@(a.AntiCopyPaste ? "Yes" : "No")</dd>
-              <dt class="col-6 text-muted fw-normal">Created</dt><dd class="col-6">@SchoolTime.Show(a.CreatedAt, "dd MMM yyyy")</dd>
+              <dt class="col-6 text-muted fw-normal">@T["Class"]</dt><dd class="col-6"><a href="/Classes/Details/@a.ClassId">@a.Class.Name</a></dd>
+              <dt class="col-6 text-muted fw-normal">@T["Type"]</dt><dd class="col-6">@T[a.Type == AssignmentType.Homework ? "Homework" : "Classroom practice"]</dd>
+              <dt class="col-6 text-muted fw-normal">@T["Status"]</dt><dd class="col-6">@a.Status</dd>
+              <dt class="col-6 text-muted fw-normal">@T["Opens"]</dt><dd class="col-6">@SchoolTime.Show(a.AvailableFrom, empty: T["Straight away"])</dd>
+              <dt class="col-6 text-muted fw-normal">@T["Due"]</dt><dd class="col-6">@SchoolTime.Show(a.Deadline, empty: T["No due date"])</dd>
+              <dt class="col-6 text-muted fw-normal">@T["Time zone"]</dt><dd class="col-6">@SchoolTime.Label</dd>
+              <dt class="col-6 text-muted fw-normal">@T["Personal dates"]</dt><dd class="col-6">@T["Students: {0}", p.Rows.Count(r => r.Enrollment!.DueDateOverride.HasValue || r.Enrollment.StartDateOverride.HasValue)]</dd>
+              <dt class="col-6 text-muted fw-normal">@T["Late submissions"]</dt><dd class="col-6">@T[a.AllowLateSubmission ? "Allowed" : "Not allowed"]</dd>
+              <dt class="col-6 text-muted fw-normal">@T["Attempts"]</dt><dd class="col-6">@(a.AllowsUnlimitedAttempts ? T["Unlimited"] : a.MaxAttempts.ToString())</dd>
+              <dt class="col-6 text-muted fw-normal">@T["Grading scale"]</dt><dd class="col-6">@(T[a.GradingType switch { GradingType.Letter => "Letter", GradingType.PassFail => "Pass / fail", GradingType.Gpa => "GPA", _ => "Percentage" }])</dd>
+              <dt class="col-6 text-muted fw-normal">@T["Pass mark"]</dt><dd class="col-6">@a.PassThreshold%</dd>
+              <dt class="col-6 text-muted fw-normal">@T["Questions"]</dt><dd class="col-6">@Model.QuestionCount · @T["{0} marks", Model.TotalMarks.ToString("0.##")]</dd>
+              <dt class="col-6 text-muted fw-normal">@T["Instant feedback"]</dt><dd class="col-6">@T[a.ShowsInstantFeedback ? "On" : "Off"]</dd>
+              <dt class="col-6 text-muted fw-normal">@T["Tutor reveals solutions"]</dt><dd class="col-6">@T[a.AllowSolutionReveal ? "Yes" : "No"]</dd>
+              <dt class="col-6 text-muted fw-normal">@T["Pasting blocked"]</dt><dd class="col-6">@(a.AntiCopyPaste ? "Yes" : "No")</dd>
+              <dt class="col-6 text-muted fw-normal">@T["Created"]</dt><dd class="col-6">@SchoolTime.Show(a.CreatedAt, "dd MMM yyyy")</dd>
             </dl>
             @if (a.Status != AssignmentStatus.Archived)
             {
-              <a href="/Assignments/Edit/@a.Id?tab=settings" class="btn btn-sm btn-outline-secondary mt-3"><i class="bx bx-cog me-1"></i>Change in Settings</a>
+              <a href="/Assignments/Edit/@a.Id?tab=settings" class="btn btn-sm btn-outline-secondary mt-3"><i class="bx bx-cog me-1"></i>@T["Change in Settings"]</a>
             }
           </div>
         </div>
@@ -295,37 +302,37 @@
           var follows = a.FollowsNewClassMembers;
           <div class="card mt-4" id="lateJoinCard">
             <div class="card-body">
-              <h6 class="card-title mb-1"><i class="bx bx-user-plus me-1"></i>If a student joins the class later</h6>
+              <h6 class="card-title mb-1"><i class="bx bx-user-plus me-1"></i>@T["If a student joins the class later"]</h6>
               <p class="small text-muted mb-2">
                 @if (!follows)
                 {
-                  <span id="lateJoinCurrent">They are <strong>not</strong> given this assignment — you add them by hand.</span>
+                  <span id="lateJoinCurrent">@Html.Raw(T["They are <strong>not</strong> given this assignment — you add them by hand."])</span>
                 }
                 else if (a.LateJoinPolicy == LateJoinPolicy.AutoAssign)
                 {
-                  <span id="lateJoinCurrent">They get it <strong>automatically</strong>.</span>
+                  <span id="lateJoinCurrent">@Html.Raw(T["They get it <strong>automatically</strong>."])</span>
                 }
                 else
                 {
-                  <span id="lateJoinCurrent">They wait for <strong>your approval</strong> in the class's Students tab.</span>
+                  <span id="lateJoinCurrent">@Html.Raw(T["They wait for <strong>your approval</strong> in the class's Students tab."])</span>
                 }
               </p>
               @if (a.Status == AssignmentStatus.Active)
               {
                 <form method="post" asp-action="SetLateJoinPolicy" asp-route-id="@a.Id" class="d-flex gap-2 align-items-center" id="lateJoinForm">
                   @Html.AntiForgeryToken()
-                  <select name="policy" class="form-select form-select-sm" aria-label="Rule for students who join later">
-                    <option value="Manual" selected="@(!follows)">Don't assign (manual)</option>
-                    <option value="AutoAssign" selected="@(follows && a.LateJoinPolicy == LateJoinPolicy.AutoAssign)">Assign automatically</option>
-                    <option value="TeacherApproval" selected="@(follows && a.LateJoinPolicy == LateJoinPolicy.TeacherApproval)">With my approval</option>
+                  <select name="policy" class="form-select form-select-sm" aria-label="@T["Rule for students who join later"]">
+                    <option value="Manual" selected="@(!follows)">@T["Don't assign (manual)"]</option>
+                    <option value="AutoAssign" selected="@(follows && a.LateJoinPolicy == LateJoinPolicy.AutoAssign)">@T["Assign automatically"]</option>
+                    <option value="TeacherApproval" selected="@(follows && a.LateJoinPolicy == LateJoinPolicy.TeacherApproval)">@T["With my approval"]</option>
                   </select>
-                  <button type="submit" class="btn btn-sm btn-outline-primary">Save</button>
+                  <button type="submit" class="btn btn-sm btn-outline-primary">@T["Save"]</button>
                 </form>
-                <div class="form-text">Only affects students who join from now on. Nobody already in the class is added.</div>
+                <div class="form-text">@T["Only affects students who join from now on. Nobody already in the class is added."]</div>
               }
               else
               {
-                <div class="form-text">You choose this when you assign the work.</div>
+                <div class="form-text">@T["You choose this when you assign the work."]</div>
               }
             </div>
           </div>
@@ -343,11 +350,11 @@
         <div class="modal-content">
           <div class="modal-header">
             <h5 class="modal-title fw-bold" id="assignModalTitle">
-              @(a.Status == AssignmentStatus.Draft
+              @T[a.Status == AssignmentStatus.Draft
                   ? (a.Type == AssignmentType.Homework ? "Assign homework" : "Assign practice")
-                  : "Assign more students")
+                  : "Assign more students"]
             </h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@T["Close"]"></button>
           </div>
           <div class="modal-body">
             @await Html.PartialAsync("_AssignPanel", Model.AssignPanel)

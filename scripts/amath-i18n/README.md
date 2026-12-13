@@ -51,8 +51,15 @@ The translation of `todo/NNN.json` goes into `done/NNN.json` with the same file 
 ```
 python scripts/amath-i18n/import_done.py --check   # lists every refused translation (markers changed, o' …)
 python scripts/amath-i18n/import_done.py           # merges the good ones into Data/I18n/amath/
+python scripts/amath-i18n/import_done.py --update  # also replaces a dictionary text that done/ now says differently
+python scripts/amath-i18n/check_quality.py         # mechanical checks of done/: formulas, numbers, markup, English left, letters
+python scripts/amath-i18n/check_quality.py --dicts # the same for the merged dictionaries, and texts with no translation
 python scripts/amath-i18n/export_todo.py           # the task files again, for what is still missing
 ```
 
-A text already in the dictionaries is never overwritten, so corrections made by hand stay.
+Without `--update` a text already in the dictionaries is never overwritten, so corrections made by hand stay; with it,
+done/ wins (correct the done/ file rather than the dictionary). `check_quality.py` changes nothing: it lists what a
+person should read (a flag is not always an error: names, units such as mph, letter puzzles). The unit tests
+`AMathTranslationTests` check the dictionaries in every build: every text of Data/AMath translated, formulas, tags and
+line breaks kept, no key twice, Uzbek in Latin letters with o‘ / g‘.
 `translate_amath.py` does the same with an AI model through OpenRouter (paid).

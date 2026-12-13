@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using SmartSchoolAI.Services.I18n;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -101,19 +102,19 @@ public class CambridgeImportController : Controller
         var pdf = await ReadPdf(paper);
         if (pdf is null)
         {
-            TempData["Error"] = "Choose the Question Paper as a PDF file of up to 30 MB.";
+            TempData["Error"] = UiText.L("Choose the Question Paper as a PDF file of up to 30 MB.");
             return RedirectToAction(nameof(Index));
         }
         var r = await _imports.StartAsync(CurrentUserId, User.LibraryOwnerKey(), pdf, paper!.FileName);
         if (r.Error is not null || r.Import is null)
         {
-            TempData["Error"] = r.Error ?? "The paper could not be imported.";
+            TempData["Error"] = UiText.L(r.Error ?? "The paper could not be imported.");
             return RedirectToAction(nameof(Index));
         }
         if (r.Existing)
         {
             var existing = (await Mine(r.Import.Id))!;
-            TempData["Info"] = "You have already imported this paper. Continue where you stopped — nothing was read again.";
+            TempData["Info"] = UiText.L("You have already imported this paper. Continue where you stopped — nothing was read again.");
             return RedirectToAction(ContinueAction(existing), new { id = existing.Id });
         }
         if (await _imports.BeginAsync(r.Import, markScheme: false)) Queue(r.Import.Id, markScheme: false);
@@ -161,7 +162,7 @@ public class CambridgeImportController : Controller
         if (i is null) return NotFound();
         await _imports.RefreshTopicsAsync(i);
         if (await _imports.BeginTopicsAsync(i)) Queue(i.Id, "topics");
-        else TempData["Error"] = "There is nothing to suggest: every part has a topic or was decided by you, or no syllabus topics apply yet.";
+        else TempData["Error"] = UiText.L("There is nothing to suggest: every part has a topic or was decided by you, or no syllabus topics apply yet.");
         return Redirect(Url.Action(nameof(Paper), new { id }) + "#topicSummary");
     }
 
@@ -182,7 +183,7 @@ public class CambridgeImportController : Controller
         var i = await Mine(id);
         if (i is null) return NotFound();
         await _imports.SaveDetailsAsync(i, component, variant, session, year, subject);
-        TempData["Success"] = "Paper details saved.";
+        TempData["Success"] = UiText.L("Paper details saved.");
         return RedirectToAction(nameof(Paper), new { id });
     }
 
@@ -193,7 +194,7 @@ public class CambridgeImportController : Controller
         var i = await Mine(id);
         var p = i?.Parts.FirstOrDefault(x => x.Id == partId);
         if (i is null || p is null) return NotFound();
-        if (!await _imports.SetTopicAsync(p, syllabusTopicId)) TempData["Error"] = "That topic is not in a published syllabus.";
+        if (!await _imports.SetTopicAsync(p, syllabusTopicId)) TempData["Error"] = UiText.L("That topic is not in a published syllabus.");
         return returnTo == "review"
             ? RedirectToAction(nameof(Review), new { id, part = partId })
             : Redirect(Url.Action(nameof(Paper), new { id }) + "#part-" + partId);
@@ -206,7 +207,7 @@ public class CambridgeImportController : Controller
     {
         var i = await Mine(id);
         if (i is null) return NotFound();
-        TempData["Success"] = $"Draft saved: {i.Label}. Continue it from the Content Library at any time.";
+        TempData["Success"] = UiText.L("Draft saved: {0}. Continue it from the Content Library at any time.", i.Label);
         return RedirectToAction("Index", "ContentLibrary");
     }
 
@@ -235,13 +236,13 @@ public class CambridgeImportController : Controller
         var pdf = await ReadPdf(markScheme);
         if (pdf is null)
         {
-            TempData["Error"] = "Choose the Mark Scheme as a PDF file of up to 30 MB.";
+            TempData["Error"] = UiText.L("Choose the Mark Scheme as a PDF file of up to 30 MB.");
             return RedirectToAction(nameof(MarkScheme), new { id });
         }
         var check = await _imports.AttachMarkSchemeAsync(i, pdf, markScheme!.FileName);
         if (check.Error is not null)
         {
-            TempData["Error"] = check.Error;
+            TempData["Error"] = UiText.L(check.Error);
             return RedirectToAction(nameof(MarkScheme), new { id });
         }
         await StartSchemeIfReady(i);
@@ -301,10 +302,10 @@ public class CambridgeImportController : Controller
         var i = await Mine(id);
         var p = i?.Parts.FirstOrDefault(x => x.Id == partId);
         if (i is null || p is null) return NotFound();
-        if (await _imports.ConfirmAsync(p) is { } error) TempData["Error"] = error;
+        if (await _imports.ConfirmAsync(p) is { } error) TempData["Error"] = UiText.L(error ?? "");
         else
         {
-            TempData["Success"] = $"{p.Number} confirmed.";
+            TempData["Success"] = UiText.L("{0} confirmed.", p.Number);
             // Move on to the next part that still needs the teacher, if any.
             var next = i.Parts.Where(x => x.Order > p.Order).Concat(i.Parts)
                 .FirstOrDefault(x => x.Status is ImportPartStatus.NeedsReview or ImportPartStatus.Matched && (filter != "needs" || x.Status == ImportPartStatus.NeedsReview));
@@ -320,7 +321,7 @@ public class CambridgeImportController : Controller
         var i = await Mine(id);
         if (i is null) return NotFound();
         var n = await _imports.ConfirmMatchedAsync(i, partIds ?? new());
-        TempData["Success"] = n == 1 ? "1 part confirmed." : $"{n} parts confirmed.";
+        TempData["Success"] = UiText.Current == UiText.English ? (n == 1 ? "1 part confirmed." : $"{n} parts confirmed.") : UiText.L("Parts confirmed: {0}.", n);
         return RedirectToAction(nameof(Review), new { id, filter });
     }
 
@@ -332,8 +333,8 @@ public class CambridgeImportController : Controller
         var i = await Mine(id);
         var p = i?.Parts.FirstOrDefault(x => x.Id == partId);
         if (i is null || p is null) return NotFound();
-        if (await _imports.EditAsync(p, answerKey, criteria, marks, text, stem, i) is { } error) TempData["Error"] = error;
-        else TempData["Success"] = $"{p.Number} updated. Confirm the part when it is right.";
+        if (await _imports.EditAsync(p, answerKey, criteria, marks, text, stem, i) is { } error) TempData["Error"] = UiText.L(error ?? "");
+        else TempData["Success"] = UiText.L("{0} updated. Confirm the part when it is right.", p.Number);
         return BackToPart(id, partId, filter);
     }
 
@@ -344,11 +345,11 @@ public class CambridgeImportController : Controller
         var i = await Mine(id);
         var p = i?.Parts.FirstOrDefault(x => x.Id == partId);
         if (i is null || p is null) return NotFound();
-        if (format is not ("drawn" or "written")) TempData["Error"] = "Choose a drawn or a written answer.";
-        else if (await _imports.SetFormatAsync(p, format == "drawn") is { } error) TempData["Error"] = error;
+        if (format is not ("drawn" or "written")) TempData["Error"] = UiText.L("Choose a drawn or a written answer.");
+        else if (await _imports.SetFormatAsync(p, format == "drawn") is { } error) TempData["Error"] = UiText.L(error ?? "");
         else TempData["Success"] = format == "drawn"
-            ? $"{p.Number}: the student draws the answer on the sketch pad."
-            : $"{p.Number}: the student writes the answer.";
+            ? UiText.L("{0}: the student draws the answer on the sketch pad.", p.Number)
+            : UiText.L("{0}: the student writes the answer.", p.Number);
         return BackToPart(id, partId, filter);
     }
 
@@ -360,7 +361,7 @@ public class CambridgeImportController : Controller
         var p = i?.Parts.FirstOrDefault(x => x.Id == partId);
         if (i is null || p is null) return NotFound();
         await _imports.ResolvePendingAsync(p, useNew);
-        TempData["Success"] = useNew ? "The new reading replaced your version." : "Your version was kept.";
+        TempData["Success"] = useNew ? UiText.L("The new reading replaced your version.") : UiText.L("Your version was kept.");
         return BackToPart(id, partId, filter);
     }
 
@@ -373,7 +374,7 @@ public class CambridgeImportController : Controller
         var r = await _imports.SaveConfirmedAsync(i, partIds is { Count: > 0 } ? partIds : null);
         if (r.Saved + r.AlreadySaved == 0)
         {
-            TempData["Error"] = "Confirm at least one part before saving.";
+            TempData["Error"] = UiText.L("Confirm at least one part before saving.");
             return RedirectToAction(nameof(Review), new { id });
         }
         return RedirectToAction(nameof(Finish), new { id, saved = r.Saved, already = r.AlreadySaved });
@@ -399,7 +400,7 @@ public class CambridgeImportController : Controller
         var i = await Mine(id);
         if (i is null) return NotFound();
         await _imports.DiscardAsync(i);
-        TempData["Success"] = "Import discarded. Questions already saved stay in your Content Library.";
+        TempData["Success"] = UiText.L("Import discarded. Questions already saved stay in your Content Library.");
         return RedirectToAction("Index", "ContentLibrary");
     }
 
@@ -438,7 +439,7 @@ public class CambridgeImportController : Controller
         await image.CopyToAsync(ms);
         var bytes = ms.ToArray();
         // PNG only (the browser crop produces PNG): check the signature, not the name.
-        if (bytes.Length < 8 || bytes[0] != 0x89 || bytes[1] != 0x50 || bytes[2] != 0x4E || bytes[3] != 0x47) return BadRequest(new { error = "PNG only." });
+        if (bytes.Length < 8 || bytes[0] != 0x89 || bytes[1] != 0x50 || bytes[2] != 0x4E || bytes[3] != 0x47) return BadRequest(new { error = UiText.L("PNG only.") });
         if (!await LibraryFileStorage.SaveFigureAsync(_env, id, key, bytes)) return NotFound();
         // A question that had no figure from the reading gets this one on all its parts.
         if (int.TryParse(key[1..], out var qn))

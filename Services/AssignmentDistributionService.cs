@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using SmartSchoolAI.Data;
 using SmartSchoolAI.Models;
+using SmartSchoolAI.Services.I18n;
 
 namespace SmartSchoolAI.Services;
 
@@ -296,21 +297,21 @@ public class AssignmentDistributionService
             if (r.Status != LateJoinRequestStatus.Pending)
             {
                 skipped++;
-                notes.Add($"{r.Student.FullName} — {r.Assignment.Title}: already decided.");
+                notes.Add(UiText.L("{0} — {1}: already decided.", r.Student.FullName, r.Assignment.Title));
                 continue;
             }
             if (!members.Contains(r.StudentId))
             {
                 skipped++;
-                notes.Add($"{r.Student.FullName} has left the class.");
+                notes.Add(UiText.L("{0} has left the class.", r.Student.FullName));
                 continue;
             }
             if (!r.Assignment.AcceptsNewRecipient(now, d.DueOverride))
             {
                 skipped++;
                 notes.Add(r.Assignment.Status == AssignmentStatus.Active
-                    ? $"{r.Assignment.Title} is past its due date — give {r.Student.FullName} a later due date to assign it."
-                    : $"{r.Assignment.Title} is no longer active.");
+                    ? UiText.L("{0} is past its due date — give {1} a later due date to assign it.", r.Assignment.Title, r.Student.FullName)
+                    : UiText.L("{0} is no longer active.", r.Assignment.Title));
                 continue;
             }
 

@@ -3,14 +3,14 @@
 @using SmartSchoolAI.Services
 <div class="card" id="assignmentsTab">
   <div class="card-header pb-2">
-    <h5 class="card-title mb-0">Assignments</h5>
-    <small class="text-muted">Counted per student given the work. Average = graded work only (newest submitted attempt).</small>
+    <h5 class="card-title mb-0">@T["Assignments"]</h5>
+    <small class="text-muted">@T["Counted per student given the work. Average = graded work only (newest submitted attempt)."]</small>
   </div>
   <div class="table-responsive">
     <table class="table table-hover align-middle mb-0">
       <thead class="table-light">
-        <tr><th>Assignment</th><th>Due</th><th class="text-center">Given to</th><th class="text-center">Submitted</th>
-            <th class="text-center">Awaiting review</th><th class="text-center">Overdue</th><th>Average</th></tr>
+        <tr><th>@T["Assignment"]</th><th>@T["Due"]</th><th class="text-center">@T["Given to"]</th><th class="text-center">@T["Submitted"]</th>
+            <th class="text-center">@T["Awaiting review"]</th><th class="text-center">@T["Overdue"]</th><th>@T["Average"]</th></tr>
       </thead>
       <tbody>
         @foreach (var a in Model.Assignments)
@@ -18,11 +18,11 @@
           <tr data-assignment-row="@a.Id">
             <td>
               <a class="fw-semibold" href="/Assignments/Details/@a.Id">@a.Title</a>
-              <span class="d-block small text-muted">@AnalyticsViewModel.TypeLabel(a.Type)@(a.Status == SmartSchoolAI.Models.AssignmentStatus.Closed ? " · closed" : "")</span>
+              <span class="d-block small text-muted">@T[AnalyticsViewModel.TypeLabel(a.Type)]@(a.Status == SmartSchoolAI.Models.AssignmentStatus.Closed ? " · " + T["closed"] : "")</span>
             </td>
             <td class="text-nowrap">
-              @SchoolTime.Show(a.Deadline, "dd MMM yyyy", "No due date")
-              @if (a.HasPersonalDue) { <span class="d-block small text-muted">some personal dates</span> }
+              @SchoolTime.Show(a.Deadline, "dd MMM yyyy", T["No due date"])
+              @if (a.HasPersonalDue) { <span class="d-block small text-muted">@T["some personal dates"]</span> }
             </td>
             <td class="text-center"><a href="@Model.Link("work", assignmentId: a.Id)">@a.Recipients</a></td>
             <td class="text-center"><a href="@Model.Link("work", "submitted", a.Id)">@a.Submitted of @a.Recipients</a></td>
@@ -37,10 +37,10 @@
             <td class="text-nowrap">
               @if (a.AverageScore is { } s)
               {
-                <a href="@Model.Link("work", "graded", a.Id)"><strong>@s%</strong></a> <span class="small text-muted">· @a.Graded graded</span>
+                <a href="@Model.Link("work", "graded", a.Id)"><strong>@s%</strong></a> <span class="small text-muted">· @T["{0} graded", a.Graded]</span>
               }
-              else { <span class="text-muted fst-italic">No grades yet</span> }
-              <a class="ms-2 small" href="@Model.Link("questions", questionAssignment: a.Id)" title="Questions of this assignment">Questions</a>
+              else { <span class="text-muted fst-italic">@T["No grades yet"]</span> }
+              <a class="ms-2 small" href="@Model.Link("questions", questionAssignment: a.Id)" title="@T["Questions of this assignment"]">@T["Questions"]</a>
             </td>
           </tr>
         }

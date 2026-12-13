@@ -29,7 +29,7 @@
         }
         else
         {
-          <a href="/Classes/Students">Students</a> <text>/</text>
+          <a href="/Classes/Students">@T["Students"]</a> <text>/</text>
         }
       </span>
       @s.FullName
@@ -38,7 +38,7 @@
 </div>
 
 <div class="d-flex align-items-center gap-3 mb-4">
-  <a href="@Model.ReturnUrl" class="btn btn-outline-secondary btn-icon" id="studentWorkBack" title="Back" aria-label="Back">
+  <a href="@Model.ReturnUrl" class="btn btn-outline-secondary btn-icon" id="studentWorkBack" title="@T["Back"]" aria-label="@T["Back"]">
     <i class="bx bx-arrow-back"></i>
   </a>
   <div class="avatar avatar-md">
@@ -52,15 +52,15 @@
 
 <div class="card">
   <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
-    <h5 class="mb-0">Student work</h5>
+    <h5 class="mb-0">@T["Student work"]</h5>
     @if (Model.Classes.Count > 1)
     {
       <form method="get" class="d-flex gap-2 align-items-center">
         <input type="hidden" name="studentId" value="@s.Id" />
         <input type="hidden" name="returnUrl" value="@Model.ReturnUrl" />
-        <label class="small text-muted" for="workClassFilter">Class</label>
+        <label class="small text-muted" for="workClassFilter">@T["Class"]</label>
         <select class="form-select form-select-sm" name="classId" id="workClassFilter" onchange="this.form.submit()">
-          <option value="" selected="@(Model.ClassId is null)">All classes</option>
+          <option value="" selected="@(Model.ClassId is null)">@T["All classes"]</option>
           @foreach (var c in Model.Classes)
           {
             <option value="@c.Id" selected="@(Model.ClassId == c.Id)">@c.Name</option>
@@ -74,7 +74,7 @@
   {
     <div class="card-body text-center text-muted py-5" id="studentWorkEmpty">
       <i class="bx bx-task fs-1"></i>
-      <p class="mt-2 mb-0">No assignments for @s.FullName@(current is null ? "" : $" in {current.Name}") yet.</p>
+      <p class="mt-2 mb-0">@(current is null ? T["No assignments for {0} yet.", s.FullName] : T["No assignments for {0} in {1} yet.", s.FullName, current.Name])</p>
     </div>
   }
   else
@@ -83,11 +83,11 @@
       <table class="table table-hover mb-0 align-middle" id="studentWorkTable">
         <thead class="table-light">
           <tr>
-            <th>Assignment</th>
-            <th>Class</th>
-            <th>Due</th>
-            <th>Status</th>
-            <th>Score</th>
+            <th>@T["Assignment"]</th>
+            <th>@T["Class"]</th>
+            <th>@T["Due"]</th>
+            <th>@T["Status"]</th>
+            <th>@T["Score"]</th>
             <th class="text-end"></th>
           </tr>
         </thead>
@@ -100,7 +100,7 @@
                 <a href="/Assignments/Details/@r.Assignment.Id" class="fw-semibold text-body">@r.Assignment.Title</a>
                 @if (r.Assignment.Status != SmartSchoolAI.Models.AssignmentStatus.Active)
                 {
-                  <span class="badge bg-label-secondary ms-1">@r.Assignment.Status</span>
+                  <span class="badge bg-label-secondary ms-1">@T[r.Assignment.Status.ToString()]</span>
                 }
               </td>
               <td>@r.Assignment.Class.Name</td>
@@ -108,10 +108,10 @@
                 @SmartSchoolAI.Services.SchoolTime.Show(r.Due)
                 @if (r.PersonalDue)
                 {
-                  <span class="badge bg-label-info ms-1">Personal</span>
+                  <span class="badge bg-label-info ms-1">@T["Personal"]</span>
                 }
               </td>
-              <td><span class="badge @Badge(r.Status)">@r.Status</span></td>
+              <td><span class="badge @Badge(r.Status)">@T[r.Status]</span></td>
               <td>
                 @if (r.Latest is not null)
                 {
@@ -125,15 +125,15 @@
               <td class="text-end">
                 @if (r.Latest is not null && r.NeedsReview)
                 {
-                  <a href="/Assignments/SubmissionDetail?resultId=@r.Latest.Id&returnUrl=@Uri.EscapeDataString(self)" class="btn btn-sm btn-warning">Review work</a>
+                  <a href="/Assignments/SubmissionDetail?resultId=@r.Latest.Id&returnUrl=@Uri.EscapeDataString(self)" class="btn btn-sm btn-warning">@T["Review work"]</a>
                 }
                 else if (r.Latest is not null)
                 {
-                  <a href="/Assignments/SubmissionDetail?resultId=@r.Latest.Id&returnUrl=@Uri.EscapeDataString(self)" class="btn btn-sm btn-outline-primary">Open attempt</a>
+                  <a href="/Assignments/SubmissionDetail?resultId=@r.Latest.Id&returnUrl=@Uri.EscapeDataString(self)" class="btn btn-sm btn-outline-primary">@T["Open attempt"]</a>
                 }
                 else if (r.Status == "Awaiting approval")
                 {
-                  <a href="/Classes/Details/@r.Assignment.ClassId?tab=students#pendingRequests" class="btn btn-sm btn-outline-warning">Decide</a>
+                  <a href="/Classes/Details/@r.Assignment.ClassId?tab=students#pendingRequests" class="btn btn-sm btn-outline-warning">@T["Decide"]</a>
                 }
               </td>
             </tr>

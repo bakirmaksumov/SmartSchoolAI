@@ -1,16 +1,18 @@
 @model SmartSchoolAI.ViewModels.AssignmentDetailsViewModel
 @{
     var p = Model.Progress;
+    // English keeps its plurals; the other languages use "word: n", which needs none.
+    var en = SmartSchoolAI.Services.I18n.UiText.Current == SmartSchoolAI.Services.I18n.UiText.English;
     var cards = new[]
     {
-        (Key: "all",           Label: "Assigned",      Value: p.Assigned,            Icon: "bx-user",         Tone: "primary",
-         Note: p.Assigned == 1 ? "student" : "students"),
-        (Key: "submitted",     Label: "Submitted",     Value: p.SubmittedStudents,   Icon: "bx-check-circle", Tone: "success",
-         Note: $"{p.SubmittedAttempts} submitted attempt{(p.SubmittedAttempts == 1 ? "" : "s")}"),
-        (Key: "not-submitted", Label: "Not submitted", Value: p.NotSubmitted,        Icon: "bx-x-circle",     Tone: "danger",
-         Note: $"{p.InProgress} in progress · {p.NotStarted} not started"),
-        (Key: "needs-review",  Label: "Need review",   Value: p.NeedsReviewStudents, Icon: "bx-time-five",    Tone: "warning",
-         Note: $"students · {p.NeedsReviewAttempts} attempt{(p.NeedsReviewAttempts == 1 ? "" : "s")}")
+        (Key: "all",           Label: T["Assigned"],      Value: p.Assigned,            Icon: "bx-user",         Tone: "primary",
+         Note: en ? (p.Assigned == 1 ? "student" : "students") : T["students"]),
+        (Key: "submitted",     Label: T["Submitted"],     Value: p.SubmittedStudents,   Icon: "bx-check-circle", Tone: "success",
+         Note: en ? $"{p.SubmittedAttempts} submitted attempt{(p.SubmittedAttempts == 1 ? "" : "s")}" : T["Submitted attempts: {0}", p.SubmittedAttempts]),
+        (Key: "not-submitted", Label: T["Not submitted"], Value: p.NotSubmitted,        Icon: "bx-x-circle",     Tone: "danger",
+         Note: T["{0} in progress · {1} not started", p.InProgress, p.NotStarted]),
+        (Key: "needs-review",  Label: T["Need review"],   Value: p.NeedsReviewStudents, Icon: "bx-time-five",    Tone: "warning",
+         Note: en ? $"students · {p.NeedsReviewAttempts} attempt{(p.NeedsReviewAttempts == 1 ? "" : "s")}" : T["students · attempts: {0}", p.NeedsReviewAttempts])
     };
 }
 @foreach (var c in cards)

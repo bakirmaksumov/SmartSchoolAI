@@ -1,3 +1,4 @@
+using SmartSchoolAI.Services.I18n;
 using System.Security.Cryptography;
 using Microsoft.EntityFrameworkCore;
 using SmartSchoolAI.Data;
@@ -49,7 +50,7 @@ public class SyllabusService
 
         var parsed = SyllabusPdfParser.Parse(pdf);
         if (parsed.Code is null || parsed.FirstYear is null || parsed.Components.Count == 0)
-            return new ImportResult(ImportOutcome.Failed, null, "This file does not look like a Cambridge syllabus: " + string.Join(" ", parsed.Problems));
+            return new ImportResult(ImportOutcome.Failed, null, UiText.L("This file does not look like a Cambridge syllabus:") + " " + string.Join(" ", parsed.Problems.Select(x => UiText.L(x))));
 
         var program = await _db.SyllabusPrograms.FirstOrDefaultAsync(p => p.Code == parsed.Code);
         if (program is null)
@@ -146,12 +147,12 @@ public class SyllabusService
             if (e.Remove)
             {
                 if (links.GetValueOrDefault(t.Id) > 0)
-                    return $"\"{t.Title}\" has questions linked to it, so it stays in the library. Correct its title instead.";
+                    return UiText.L("\"{0}\" has questions linked to it, so it stays in the library. Correct its title instead.", t.Title);
                 _db.SyllabusTopics.Remove(t);
                 continue;
             }
             var title = (e.Title ?? "").Trim();
-            if (title.Length == 0) return $"Topic {t.Number} needs a title.";
+            if (title.Length == 0) return UiText.L("Topic {0} needs a title.", t.Number);
             t.Title = title.Length > 200 ? title[..200] : title;
             t.Number = string.IsNullOrWhiteSpace(e.Number) ? null : e.Number.Trim();
             t.SourcePage = e.Page;

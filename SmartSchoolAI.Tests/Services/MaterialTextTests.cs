@@ -84,8 +84,8 @@ public class MaterialTextTests : IDisposable
             var map = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(file))!;
             foreach (var (en, t) in map)
             {
-                var formulas = System.Text.RegularExpressions.Regex.Matches(en, @"\$[^$]+\$").Select(m => m.Value).Order().ToList();
-                var kept = System.Text.RegularExpressions.Regex.Matches(t, @"\$[^$]+\$").Select(m => m.Value).Order().ToList();
+                var formulas = System.Text.RegularExpressions.Regex.Matches(en, @"\$\$.+?\$\$|(?<!\\)\$.+?(?<!\\)\$", System.Text.RegularExpressions.RegexOptions.Singleline).Select(m => m.Value).Order().ToList();
+                var kept = System.Text.RegularExpressions.Regex.Matches(t, @"\$\$.+?\$\$|(?<!\\)\$.+?(?<!\\)\$", System.Text.RegularExpressions.RegexOptions.Singleline).Select(m => m.Value).Order().ToList();
                 Assert.True(formulas.SequenceEqual(kept), $"{language}: the formulas of \"{en}\" changed in \"{t}\".");
             }
         }

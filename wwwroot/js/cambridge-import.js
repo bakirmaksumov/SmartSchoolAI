@@ -4,6 +4,7 @@
 // the ticked rows. Everything here is progressive: without JavaScript the forms still post.
 (function () {
   "use strict";
+  const tr = (s, ...a) => window.t ? window.t(s, ...a) : s.replace(/\{(\d+)\}/g, (_, i) => a[i]);
   const token = () => document.querySelector('input[name="__RequestVerificationToken"]')?.value || "";
 
   // ── Dropping a PDF on the upload box: it fills the file input as if it had been chosen ─────────────────────────
@@ -27,7 +28,7 @@
       const files = e.dataTransfer && e.dataTransfer.files;
       const f = files && files[0];
       if (!isPdf(f) || files.length !== 1) {
-        if (note) { note.className = "small mt-2 text-danger"; note.textContent = "Drop one PDF file."; }
+        if (note) { note.className = "small mt-2 text-danger"; note.textContent = tr("Drop one PDF file."); }
         return;
       }
       const dt = new DataTransfer();
@@ -56,8 +57,8 @@
       if (bar) bar.style.width = pct + "%";
       if (meter) meter.setAttribute("aria-valuenow", String(pct));
       if (text) text.textContent = pct < 100
-        ? `Uploading… ${pct}% (${(ev.loaded / 1048576).toFixed(1)} of ${(ev.total / 1048576).toFixed(1)} MB)`
-        : "Uploaded — checking the file…";
+        ? tr("Uploading… {0}% ({1} of {2} MB)", pct, (ev.loaded / 1048576).toFixed(1), (ev.total / 1048576).toFixed(1))
+        : tr("Uploaded — checking the file…");
     });
     xhr.addEventListener("load", () => {
       // The server answers with the step that follows; open it there. Anything else: post the form the plain way.
@@ -79,7 +80,7 @@
     let elapsed = Number(poll.dataset.elapsed || 0), estimate = Number(poll.dataset.estimate || 60), since = Date.now();
     const bar = poll.querySelector("[data-progress-bar]"), stepEl = poll.querySelector("[data-progress-step]");
     const timeEl = poll.querySelector("[data-progress-time]");
-    const fmt = s => s < 60 ? `${Math.round(s)} s` : `${Math.floor(s / 60)} min ${String(Math.round(s % 60)).padStart(2, "0")} s`;
+    const fmt = s => s < 60 ? tr("{0} s", Math.round(s)) : tr("{0} min {1} s", Math.floor(s / 60), String(Math.round(s % 60)).padStart(2, "0"));
 
     // Fills towards ~80% at the estimate and keeps creeping after it, never claiming 100% before the server does.
     const draw = () => {
@@ -91,8 +92,8 @@
       document.querySelectorAll("[data-game-bar]").forEach(b => b.style.width = Math.max(2, pct) + "%");
       if (stepEl && steps.length) stepEl.textContent = steps[Math.min(steps.length - 1, Math.floor(Math.min(r, 0.999) * steps.length))] + "…";
       if (timeEl) timeEl.textContent = t < estimate
-        ? `${fmt(t)} so far · about ${fmt(Math.max(5, estimate - t))} left`
-        : `${fmt(t)} so far · taking a little longer than usual, still working`;
+        ? tr("{0} so far · about {1} left", fmt(t), fmt(Math.max(5, estimate - t)))
+        : tr("{0} so far · taking a little longer than usual, still working", fmt(t));
     };
     if (bar) { draw(); setInterval(draw, 1000); }
 
@@ -161,7 +162,7 @@
         canvas.dataset.stored = "1";
       } catch (e) {
         canvas.replaceWith(Object.assign(document.createElement("div"), {
-          className: "small text-warning", textContent: "The figure could not be cut from the PDF; open the paper page to see it."
+          className: "small text-warning", textContent: tr("The figure could not be cut from the PDF; open the paper page to see it.")
         }));
       }
     });

@@ -34,10 +34,10 @@
       legend: { show: false }, dataLabels: { enabled: true, formatter: function (v, o) { return o.w.config.series[o.seriesIndex] || ''; } },
       stroke: { width: 2 },
       states: { hover: { filter: { type: 'darken', value: 0.9 } } },
-      tooltip: { y: { formatter: function (v) { return v + ' of ' + total; } } },
+      tooltip: { y: { formatter: function (v) { return window.t ? window.t('{0} of {1}', v, total) : v + ' of ' + total; } } },
       plotOptions: { pie: { donut: { size: '62%', labels: { show: true,
         value: { fontSize: '1.6rem', fontWeight: 700 },
-        total: { show: true, showAlways: true, label: 'assigned', formatter: function () { return String(total); } } } } } }
+        total: { show: true, showAlways: true, label: window.t ? window.t('assigned') : 'assigned', formatter: function () { return String(total); } } } } } }
     }).render();
     donut.style.cursor = 'pointer';
   }

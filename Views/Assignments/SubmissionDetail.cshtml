@@ -4,7 +4,8 @@
     var result    = Model.Result;
     var questions = Model.Questions;
     var layout    = SmartSchoolAI.Services.QuestionLayout.Compute(questions);   // "2a", "2b"; shared stems are context only
-    ViewData["Title"] = $"Submission — {result.Student.FullName}";
+    ViewData["Title"] = T["Submission — {0}", result.Student.FullName];
+    var en = SmartSchoolAI.Services.I18n.UiText.Current == SmartSchoolAI.Services.I18n.UiText.English;
     var scoreColor = result.Assignment.IsPass(result.Score) ? "success"
                  : result.Score >= result.Assignment.PassThreshold / 2 ? "warning" : "danger";
 }
@@ -14,7 +15,7 @@
     <h4 class="fw-bold py-3 mb-0">
       <span class="text-muted fw-light">
         SmartSchool AI /
-        <a href="/Assignments" class="text-muted">Assignments</a> /
+        <a href="/Assignments" class="text-muted">@T["Assignments"]</a> /
         <a href="/Assignments/Details/@result.AssignmentId" class="text-muted">@result.Assignment.Title</a> /
       </span> @result.Student.FullName
     </h4>
@@ -22,7 +23,7 @@
   <div class="col-auto d-flex align-items-center">
     @{ var backUrl = ViewBag.ReturnUrl as string; }
     <a href="@(backUrl ?? $"/Assignments/Details/{result.AssignmentId}")" class="btn btn-outline-secondary btn-sm" id="submissionBack">
-      <i class="bx bx-arrow-back me-1"></i> @(backUrl is null ? "Back to Assignment" : "Back")
+      <i class="bx bx-arrow-back me-1"></i> @(T[backUrl is null ? "Back to Assignment" : "Back"])
     </a>
   </div>
 </div>
@@ -38,11 +39,11 @@
             @(unmarked > 0 ? "—" : result.Assignment.FormatGrade(result.Score))
           </span>
         </div>
-        <h6 class="mb-1">Overall Score</h6>
+        <h6 class="mb-1">@T["Overall Score"]</h6>
         @if (unmarked > 0)
         {
           @* A technical failure is not a mark: the score waits until every answer is marked. *@
-          <span class="badge bg-label-warning" data-score-pending>Not fully marked · @unmarked answer@(unmarked == 1 ? "" : "s") to mark</span>
+          <span class="badge bg-label-warning" data-score-pending>@(en ? $"Not fully marked · {unmarked} answer{(unmarked == 1 ? "" : "s")} to mark" : T["Not fully marked · answers to mark: {0}", unmarked])</span>
         }
         else
         {
@@ -51,11 +52,11 @@
         <div class="mt-2">
           @if (result.TeacherReviewedAt.HasValue)
           {
-            <span class="badge bg-label-primary"><i class="bx bx-user-check me-1"></i>Teacher reviewed</span>
+            <span class="badge bg-label-primary"><i class="bx bx-user-check me-1"></i>@T["Teacher reviewed"]</span>
           }
           else
           {
-            <span class="badge bg-label-secondary"><i class="bx bx-bot me-1"></i>AI graded</span>
+            <span class="badge bg-label-secondary"><i class="bx bx-bot me-1"></i>@T["AI graded"]</span>
           }
         </div>
       </div>
@@ -74,7 +75,7 @@
     <div class="card text-center h-100">
       <div class="card-body py-4">
         <i class="bx bx-calendar text-info mb-2" style="font-size:2rem;"></i>
-        <h6 class="mb-1">Submitted</h6>
+        <h6 class="mb-1">@T["Submitted"]</h6>
         <small class="text-muted">@SmartSchoolAI.Services.SchoolTime.Show(result.SubmittedAt)</small>
       </div>
     </div>
@@ -83,11 +84,11 @@
     <div class="card text-center h-100">
       <div class="card-body py-4">
         <i class="bx bx-revision text-warning mb-2" style="font-size:2rem;"></i>
-        <h6 class="mb-1">Attempt</h6>
+        <h6 class="mb-1">@T["Attempt"]</h6>
         <span class="text-muted">
           @if (result.Assignment.AllowsUnlimitedAttempts)
           {
-            <span>Practice</span>
+            <span>@T["Practice"]</span>
           }
           else
           {
@@ -105,14 +106,14 @@
     var tabBase = $"/Assignments/SubmissionDetail?resultId={result.Id}" +
                   (ViewBag.ReturnUrl is string ru ? $"&returnUrl={Uri.EscapeDataString(ru)}" : "");
 }
-<ul class="nav nav-tabs mb-3" id="submissionTabs" role="tablist" aria-label="Submission">
+<ul class="nav nav-tabs mb-3" id="submissionTabs" role="tablist" aria-label="@T["Submission"]">
   <li class="nav-item" role="presentation">
     <a class="nav-link @(activeTab == "answers" ? "active" : "")" href="@tabBase" data-tab="answers" role="tab"
-       aria-selected="@(activeTab == "answers" ? "true" : "false")"><i class="bx bx-list-check me-1" aria-hidden="true"></i>Answers</a>
+       aria-selected="@(activeTab == "answers" ? "true" : "false")"><i class="bx bx-list-check me-1" aria-hidden="true"></i>@T["Answers"]</a>
   </li>
   <li class="nav-item" role="presentation">
     <a class="nav-link @(activeTab == "activity" ? "active" : "")" href="@(tabBase)&tab=activity" data-tab="activity" role="tab"
-       aria-selected="@(activeTab == "activity" ? "true" : "false")"><i class="bx bx-pulse me-1" aria-hidden="true"></i>Activity</a>
+       aria-selected="@(activeTab == "activity" ? "true" : "false")"><i class="bx bx-pulse me-1" aria-hidden="true"></i>@T["Activity"]</a>
   </li>
 </ul>
 
@@ -127,7 +128,7 @@ else
 {
   <div class="card mb-4">
     <div class="card-body">
-      <h6 class="mb-2"><i class="bx bx-comment-detail me-1 text-primary"></i> AI Summary</h6>
+      <h6 class="mb-2"><i class="bx bx-comment-detail me-1 text-primary"></i> @T["AI Summary"]</h6>
       <p class="mb-0">@result.AiSummary</p>
     </div>
   </div>
@@ -138,15 +139,13 @@ else
 {
   @* Marking that hangs is not shown as "still marking" for ever: it is run again by itself (PendingMarkingSweep). *@
   <div class="alert alert-warning py-2 small" role="status" id="aiMarkingSlow">
-    <i class="bx bx-time-five me-1"></i>The AI's marking of this work is taking much longer than usual. It is run again
-    automatically within a few minutes. You can also mark the answers shown as "not marked" yourself.
+    <i class="bx bx-time-five me-1"></i>@T["The AI's marking of this work is taking much longer than usual. It is run again automatically within a few minutes. You can also mark the answers shown as \"not marked\" yourself."]
   </div>
 }
 else if (result.GradingPending)
 {
   <div class="alert alert-info py-2 small" role="status" id="aiStillMarking">
-    <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>The AI is still marking this work.
-    Answers shown as "not marked" get their marks when it finishes; saving now does not change them.
+    <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>@T["The AI is still marking this work. Answers shown as \"not marked\" get their marks when it finishes; saving now does not change them."]
   </div>
 }
 <form method="post" asp-action="GradeSubmission" id="gradeForm">
@@ -158,8 +157,8 @@ else if (result.GradingPending)
 
 <div class="card">
   <div class="card-header d-flex justify-content-between align-items-center">
-    <h5 class="mb-0"><i class="bx bx-list-check me-2"></i>Question-by-Question Breakdown</h5>
-    <small class="text-muted">Adjust the AI's grade below, then save.</small>
+    <h5 class="mb-0"><i class="bx bx-list-check me-2"></i>@T["Question-by-Question Breakdown"]</h5>
+    <small class="text-muted">@T["Adjust the AI's grade below, then save."]</small>
   </div>
   <div class="card-body p-0">
     @for (int i = 0; i < questions.Count; i++)
@@ -169,11 +168,11 @@ else if (result.GradingPending)
       {
         @* A shared stem: context for the parts that follow. Nothing to grade here. *@
         <div class="p-3 bg-light border-start border-primary border-3 @(i > 0 ? "border-top" : "")">
-          <span class="badge bg-label-primary mb-1">Question @layout.Labels[i] — shared question</span>
+          <span class="badge bg-label-primary mb-1">@T["Question {0} — shared question", layout.Labels[i]]</span>
           <h6 class="mb-0 math-render">@q.Title</h6>
           @if (!string.IsNullOrEmpty(q.ImagePath))
           {
-            <img src="@q.ImagePath" class="img-fluid rounded border mt-2 mb-1" style="max-height:220px;" alt="Diagram" />
+            <img src="@q.ImagePath" class="img-fluid rounded border mt-2 mb-1" style="max-height:220px;" alt="@T["Diagram"]" />
           }
         </div>
         continue;
@@ -204,9 +203,9 @@ else if (result.GradingPending)
                 <h6 class="mb-0 math-render">@q.Title</h6>
                 @if (!string.IsNullOrEmpty(q.ImagePath))
                 {
-                  <img src="@q.ImagePath" class="img-fluid rounded border mt-2 mb-1" style="max-height:220px;" alt="Diagram" />
+                  <img src="@q.ImagePath" class="img-fluid rounded border mt-2 mb-1" style="max-height:220px;" alt="@T["Diagram"]" />
                 }
-                <small class="text-muted">Type: @q.Type</small>
+                <small class="text-muted">@T["Type:"] @q.Type</small>
               </div>
               <div class="text-end">
                 <span class="badge bg-label-@(isCorrect == true ? "success" : isCorrect == false ? "danger" : "secondary")">
@@ -215,8 +214,8 @@ else if (result.GradingPending)
                 @if (answer?.NeedsReview == true)
                 {
                   <span class="badge bg-warning ms-1" data-needs-review data-bs-toggle="tooltip"
-                        title="The AI could not confirm this grade — please check it yourself">
-                    <i class="bx bx-error me-1"></i>Needs your review
+                        title="@T["The AI could not confirm this grade — please check it yourself"]">
+                    <i class="bx bx-error me-1"></i>@T["Needs your review"]
                   </span>
                 }
               </div>
@@ -225,16 +224,16 @@ else if (result.GradingPending)
             <div class="row">
               <div class="col-md-6">
                 <div class="bg-lighter rounded p-2 mb-2">
-                  <small class="text-muted d-block mb-1"><i class="bx bx-user me-1"></i>Student's Answer:</small>
+                  <small class="text-muted d-block mb-1"><i class="bx bx-user me-1"></i>@T["Student's Answer:"]</small>
                   <span class="math-text @(isCorrect == false ? "text-danger" : "")" data-student-answer>
                     @(!string.IsNullOrEmpty(answer?.AnswerValue) ? answer.AnswerValue
-                      : !string.IsNullOrEmpty(answer?.ImagePath) ? "— No typed answer: see the photo —" : "— No answer —")
+                      : !string.IsNullOrEmpty(answer?.ImagePath) ? T["— No typed answer: see the photo —"] : T["— No answer —"])
                   </span>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="bg-lighter rounded p-2 mb-2">
-                  <small class="text-muted d-block mb-1"><i class="bx bx-check-circle me-1"></i>Correct Answer:</small>
+                  <small class="text-muted d-block mb-1"><i class="bx bx-check-circle me-1"></i>@T["Correct Answer:"]</small>
                   <span class="text-success fw-semibold math-text">
                     @(string.IsNullOrEmpty(q.AnswerKey) ? "— N/A —" : q.AnswerKey)
                   </span>
@@ -256,7 +255,7 @@ else if (result.GradingPending)
             {
               <div class="bg-lighter rounded p-2 mb-2">
                 <small class="text-muted d-block mb-1">
-                  <i class="bx bx-edit me-1"></i>Student's working:
+                  <i class="bx bx-edit me-1"></i>@T["Student's working:"]
                 </small>
                 <div class="math-text math-block" style="line-height:2;">@answer.WorkText</div>
               </div>
@@ -265,9 +264,9 @@ else if (result.GradingPending)
             @if (!string.IsNullOrEmpty(answer?.SketchPath))
             {
               <div class="mb-2">
-                <small class="text-muted d-block mb-1"><i class="bx bx-pencil me-1"></i>Student's drawing:</small>
-                <a href="@answer.SketchPath" target="_blank" rel="noopener" title="Open full size">
-                  <img src="@answer.SketchPath" class="img-fluid rounded border" style="max-height:480px;" alt="Student's drawing" />
+                <small class="text-muted d-block mb-1"><i class="bx bx-pencil me-1"></i>@T["Student's drawing:"]</small>
+                <a href="@answer.SketchPath" target="_blank" rel="noopener" title="@T["Open full size"]">
+                  <img src="@answer.SketchPath" class="img-fluid rounded border" style="max-height:480px;" alt="@T["Student's drawing"]" />
                 </a>
                 @if (!string.IsNullOrWhiteSpace(answer.AiSummary))
                 {
@@ -277,7 +276,7 @@ else if (result.GradingPending)
             }
             else if (q.RequireDrawing)
             {
-              <div class="small text-muted mb-2"><i class="bx bx-pencil me-1"></i>No drawing was submitted.</div>
+              <div class="small text-muted mb-2"><i class="bx bx-pencil me-1"></i>@T["No drawing was submitted."]</div>
             }
 
             @{
@@ -288,12 +287,12 @@ else if (result.GradingPending)
               <div class="row mt-2">
                 <div class="col-md-4 mb-2">
                   <small class="text-muted d-block mb-1">
-                    <i class="bx bx-camera me-1"></i>Handwritten solution@(answerPhotos.Count > 1 ? $" ({answerPhotos.Count} pages)" : ""):
+                    <i class="bx bx-camera me-1"></i>@T["Handwritten solution"]@(answerPhotos.Count > 1 ? " (" + T["pages: {0}", answerPhotos.Count] + ")" : ""):
                   </small>
                   <div class="d-flex flex-column gap-2">
                     @foreach (var photo in answerPhotos)
                     {
-                      <img src="@photo" class="img-fluid rounded border" alt="Solution photo" />
+                      <img src="@photo" class="img-fluid rounded border" alt="@T["Solution photo"]" />
                     }
                   </div>
                 </div>
@@ -301,22 +300,22 @@ else if (result.GradingPending)
                   @if (unfinished)
                   {
                     var pending = SmartSchoolAI.Services.GradingService.PendingSteps(answer!);
-                    <small class="text-muted d-block mb-1"><i class="bx bx-list-ol me-1"></i>Student's steps (not marked yet):</small>
+                    <small class="text-muted d-block mb-1"><i class="bx bx-list-ol me-1"></i>@T["Student's steps (not marked yet):"]</small>
                     @foreach (var s in pending)
                     {
-                      <div class="border rounded p-2 mb-1 small" data-step="@s.Number">Step @s.Number: <span class="math-text">@s.Text</span></div>
+                      <div class="border rounded p-2 mb-1 small" data-step="@s.Number">@T["Step {0}:", s.Number] <span class="math-text">@s.Text</span></div>
                     }
                   }
                   else
                   {
-                    <small class="text-muted d-block mb-1"><i class="bx bx-list-ol me-1"></i>Recognized steps:</small>
+                    <small class="text-muted d-block mb-1"><i class="bx bx-list-ol me-1"></i>@T["Recognized steps:"]</small>
                     @foreach (var s in steps)
                     {
                       var ok = s.Status == ResultStatus.Correct;
                       var isDisputed = disputed.Contains(s.StepNumber);
                       <div class="border rounded p-2 mb-1 @(isDisputed ? "disputed-step" : "")" data-step="@s.StepNumber"
                            style="border-left:4px solid @(isDisputed ? "#ffab00" : ok ? "#71dd37" : "#ff3e1d") !important;">
-                        <div class="small"><span aria-hidden="true">@(ok ? "✅" : "❌")</span> Step @s.StepNumber: <span class="math-text" data-step-text>@s.StepText</span></div>
+                        <div class="small"><span aria-hidden="true">@(ok ? "✅" : "❌")</span> @T["Step {0}:", s.StepNumber] <span class="math-text" data-step-text>@s.StepText</span></div>
                         @if (!ok && !string.IsNullOrEmpty(s.Explanation))
                         {
                           <div class="small text-muted mt-1">💡 <span class="math-text">@s.Explanation</span></div>
@@ -325,7 +324,7 @@ else if (result.GradingPending)
                         {
                           <div class="small mt-1 text-warning fw-semibold" data-issue>
                             <i class="bx bx-error me-1" aria-hidden="true"></i>
-                            On the photo: “<span class="math-text">@t.OnPhoto</span>”, read as “<span class="math-text">@t.Transcribed</span>”@(t.Certain ? "" : " (not certain)")@(t.MarksAffected is > 0 ? $" — {t.MarksAffected:0.##} mark(s) depend on it" : "").
+                            @Html.Raw(T["On the photo: “{0}”, read as “{1}”", "<span class=\"math-text\">" + Html.Encode(t.OnPhoto) + "</span>", "<span class=\"math-text\">" + Html.Encode(t.Transcribed) + "</span>"])@(t.Certain ? "" : " (" + T["not certain"] + ")")@(t.MarksAffected is > 0 ? " — " + T["{0} mark(s) depend on it", $"{t.MarksAffected:0.##}"] : "").
                             @if (!string.IsNullOrWhiteSpace(t.Note)) { <span class="fw-normal">@t.Note</span> }
                           </div>
                         }
@@ -335,14 +334,14 @@ else if (result.GradingPending)
                   @if (verdict?.RecognizedSteps is { Count: > 0 } read)
                   {
                     <details class="mt-2 small" data-ocr>
-                      <summary class="text-muted">As first read from the photo@(string.IsNullOrEmpty(verdict.RecognitionModel) ? "" : $" ({verdict.RecognitionModel})")</summary>
+                      <summary class="text-muted">@T["As first read from the photo"]@(string.IsNullOrEmpty(verdict.RecognitionModel) ? "" : $" ({verdict.RecognitionModel})")</summary>
                       <ol class="mb-0 mt-1 ps-3">
                         @foreach (var r in read)
                         {
                           <li class="@(disputed.Contains(r.Number) ? "text-warning fw-semibold" : "")">
                             <span class="math-text">@r.Text</span>
-                            @if (!string.IsNullOrWhiteSpace(r.CrossedOut)) { <span class="text-muted"> (crossed out: <s>@r.CrossedOut</s>)</span> }
-                            @foreach (var u in r.Unclear) { <span class="badge bg-label-warning ms-1">unclear: @u.Fragment</span> }
+                            @if (!string.IsNullOrWhiteSpace(r.CrossedOut)) { <span class="text-muted"> (@T["crossed out:"] <s>@r.CrossedOut</s>)</span> }
+                            @foreach (var u in r.Unclear) { <span class="badge bg-label-warning ms-1">@T["unclear:"] @u.Fragment</span> }
                           </li>
                         }
                       </ol>
@@ -355,10 +354,10 @@ else if (result.GradingPending)
             @if (verdict is { Criteria.Count: > 0 })
             {
               <div class="mt-2" data-criteria>
-                <small class="text-muted d-block mb-1"><i class="bx bx-check-square me-1"></i>Marks by criterion (AI@(string.IsNullOrEmpty(verdict.Model) ? "" : $", {verdict.Model}")):</small>
+                <small class="text-muted d-block mb-1"><i class="bx bx-check-square me-1"></i>@T["Marks by criterion"] (AI@(string.IsNullOrEmpty(verdict.Model) ? "" : $", {verdict.Model}")):</small>
                 <div class="table-responsive">
                   <table class="table table-sm table-bordered mb-1 small">
-                    <thead class="table-light"><tr><th>Criterion</th><th class="text-center">Marks</th><th>Why</th><th>Based on</th></tr></thead>
+                    <thead class="table-light"><tr><th>@T["Criterion"]</th><th class="text-center">@T["Marks"]</th><th>@T["Why"]</th><th>@T["Based on"]</th></tr></thead>
                     <tbody>
                       @foreach (var c in verdict.Criteria)
                       {
@@ -381,14 +380,14 @@ else if (result.GradingPending)
                 @if (aiCost is not null)
                 {
                   <span title="@string.Join("\n", aiCost.Lines.Select(l => $"{l.Stage} · {l.Model} · {l.InputTokens?.ToString() ?? "?"} in / {l.OutputTokens?.ToString() ?? "?"} out · {(l.Cost is { } lc ? $"${lc:0.#####}" : "no data")}{(l.Succeeded ? "" : $" · failed ({l.Failure})")}{(l.Shared ? " · shared with other answers" : "")}"))">
-                    <i class="bx bx-coin-stack me-1" aria-hidden="true"></i>AI checking: @aiCost.Calls call@(aiCost.Calls == 1 ? "" : "s") ·
-                    @aiCost.InputTokens.ToString("N0") in / @aiCost.OutputTokens.ToString("N0") out tokens · cost @aiCost.CostText@(aiCost.Shared ? " (one call shared by several answers)" : "")
+                    <i class="bx bx-coin-stack me-1" aria-hidden="true"></i>@(en ? $"AI checking: {aiCost.Calls} call{(aiCost.Calls == 1 ? "" : "s")}" : T["AI checking: calls: {0}", aiCost.Calls]) ·
+                    @T["{0} in / {1} out tokens · cost {2}", aiCost.InputTokens.ToString("N0"), aiCost.OutputTokens.ToString("N0"), aiCost.CostText]@(aiCost.Shared ? " (" + T["one call shared by several answers"] + ")" : "")
                   </span>
                 }
                 @if (unfinished)
                 {
                   <button type="submit" form="retry_@(i)" class="btn btn-xs btn-warning" data-retry>
-                    <i class="bx bx-refresh me-1" aria-hidden="true"></i>Retry AI marking
+                    <i class="bx bx-refresh me-1" aria-hidden="true"></i>@T["Retry AI marking"]
                   </button>
                 }
               </div>
@@ -397,7 +396,7 @@ else if (result.GradingPending)
             @if (isCorrect == false && !string.IsNullOrEmpty(q.Explanation))
             {
               <div class="bg-label-info rounded p-2">
-                <small class="text-muted d-block mb-1"><i class="bx bx-bulb me-1"></i>Explanation:</small>
+                <small class="text-muted d-block mb-1"><i class="bx bx-bulb me-1"></i>@T["Explanation:"]</small>
                 <span class="math-text math-block">@q.Explanation</span>
               </div>
             }
@@ -413,7 +412,7 @@ else if (result.GradingPending)
             <div class="border-top mt-3 pt-3">
               <div class="row g-2 align-items-end">
                 <div class="col-auto">
-                  <label class="form-label small text-muted d-block mb-1">Grade</label>
+                  <label class="form-label small text-muted d-block mb-1">@T["Grade"]</label>
                   <div class="btn-group" role="group">
                     <input type="radio" class="btn-check grade-correct" name="gc_@i" id="gcCorrect_@i"
                            value="true" data-idx="@i" @(isCorrect == true ? "checked" : "")>
@@ -424,22 +423,22 @@ else if (result.GradingPending)
                   </div>
                 </div>
                 <div class="col-auto">
-                  <label class="form-label small text-muted d-block mb-1">Marks (out of @maxPoints)</label>
+                  <label class="form-label small text-muted d-block mb-1">@T["Marks (out of {0})", maxPoints]</label>
                   <div class="input-group input-group-sm" style="width:130px;">
                     <input type="number" step="0.5" min="0" max="@maxPoints" class="form-control grade-points"
-                           data-idx="@i" data-max="@maxPoints" value="@gradePoints" placeholder="@(notMarked ? "not marked" : "")">
+                           data-idx="@i" data-max="@maxPoints" value="@gradePoints" placeholder="@(notMarked ? T["not marked"] : "")">
                     <span class="input-group-text">/ @maxPoints</span>
                   </div>
                 </div>
                 <div class="col">
-                  <label class="form-label small text-muted d-block mb-1">Comment to student</label>
+                  <label class="form-label small text-muted d-block mb-1">@T["Comment to student"]</label>
                   <input type="text" class="form-control form-control-sm grade-comment"
-                         data-idx="@i" placeholder="Optional feedback…" value="@(answer?.TeacherComment ?? "")">
+                         data-idx="@i" placeholder="@T["Optional feedback…"]" value="@(answer?.TeacherComment ?? "")">
                 </div>
                 @if (answer?.TeacherOverridden == true)
                 {
                   <div class="col-auto">
-                    <span class="badge bg-label-primary"><i class="bx bx-edit me-1"></i>Overridden</span>
+                    <span class="badge bg-label-primary"><i class="bx bx-edit me-1"></i>@T["Overridden"]</span>
                   </div>
                 }
               </div>
@@ -451,7 +450,7 @@ else if (result.GradingPending)
 
     @if (!questions.Any())
     {
-      <div class="p-4 text-center text-muted">No questions found in this assignment.</div>
+      <div class="p-4 text-center text-muted">@T["No questions found in this assignment."]</div>
     }
   </div>
 </div>
@@ -464,17 +463,17 @@ else if (result.GradingPending)
   <div class="card-body d-flex flex-wrap align-items-end justify-content-between gap-3">
     <div>
       <label class="form-label small text-muted d-block mb-1">
-        Bonus points <span class="text-muted">(extra credit added to the total)</span>
+        @T["Bonus points"] <span class="text-muted">@T["(extra credit added to the total)"]</span>
       </label>
       <input type="number" step="0.5" min="0" name="bonusPoints" value="@bonusValue"
              class="form-control form-control-sm" style="width:120px;">
     </div>
     <div class="d-flex gap-2">
       <a href="/Assignments/Details/@result.AssignmentId" class="btn btn-outline-secondary">
-        <i class="bx bx-arrow-back me-1"></i> Back
+        <i class="bx bx-arrow-back me-1"></i> @T["Back"]
       </a>
       <button type="submit" class="btn btn-primary">
-        <i class="bx bx-save me-1"></i> Save grades
+        <i class="bx bx-save me-1"></i> @T["Save grades"]
       </button>
     </div>
   </div>

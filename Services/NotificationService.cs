@@ -1,3 +1,4 @@
+using SmartSchoolAI.Services.I18n;
 using Microsoft.EntityFrameworkCore;
 using SmartSchoolAI.Data;
 using SmartSchoolAI.Models;
@@ -70,7 +71,7 @@ public class NotificationService
             r.Waiting ? "review" : "submitted",
             r.Waiting ? "bx-error-circle" : "bx-check-circle",
             r.Waiting ? "warning" : "success",
-            r.Waiting ? $"{r.Student}'s work needs your review" : $"{r.Student} handed in their work",
+            r.Waiting ? UiText.L("{0}'s work needs your review", r.Student) : UiText.L("{0} handed in their work", r.Student),
             r.Title, $"/Assignments/SubmissionDetail?resultId={r.Id}", r.SubmittedAt)));
 
         var joins = await _db.LateJoinRequests.AsNoTracking()
@@ -78,14 +79,14 @@ public class NotificationService
             .OrderByDescending(j => j.RequestedAt).Take(MaxItems)
             .Select(j => new { j.AssignmentId, j.RequestedAt, Student = j.Student.FullName, j.Assignment.Title }).ToListAsync();
         list.AddRange(joins.Select(j => new NotificationItem("late-join", "bx-user-plus", "info",
-            $"{j.Student} joined late and waits for your approval", j.Title, $"/Assignments/Details/{j.AssignmentId}", j.RequestedAt)));
+            UiText.L("{0} joined late and waits for your approval", j.Student), j.Title, $"/Assignments/Details/{j.AssignmentId}", j.RequestedAt)));
 
         var reports = await _db.QuestionReports.AsNoTracking()
             .Where(q => !q.Resolved && q.CreatedAt >= since && mine.Contains(q.AssignmentId))
             .OrderByDescending(q => q.CreatedAt).Take(MaxItems)
             .Select(q => new { q.AssignmentId, q.CreatedAt, q.QuestionIndex, Student = q.Student.FullName, q.Assignment.Title }).ToListAsync();
         list.AddRange(reports.Select(q => new NotificationItem("report", "bx-flag", "danger",
-            $"{q.Student} reported a problem in question {q.QuestionIndex + 1}", q.Title, $"/Assignments/Details/{q.AssignmentId}", q.CreatedAt)));
+            UiText.L("{0} reported a problem in question {1}", q.Student, q.QuestionIndex + 1), q.Title, $"/Assignments/Details/{q.AssignmentId}", q.CreatedAt)));
 
         return list;
     }

@@ -17,28 +17,28 @@
   <div class="card-header d-flex flex-wrap align-items-start gap-2">
     <div class="me-auto">
       <a href="@Model.Link("overview")" class="small d-inline-flex align-items-center mb-1" id="backToOverview">
-        <i class="bx bx-arrow-back me-1" aria-hidden="true"></i>Overview
+        <i class="bx bx-arrow-back me-1" aria-hidden="true"></i>@T["Overview"]
       </a>
       <h5 class="card-title mb-0">
-        @AnalyticsViewModel.StatusTitle(Model.WorkStatus)
+        @T[AnalyticsViewModel.StatusTitle(Model.WorkStatus)]
         @if (aTitle is not null) { <span class="text-muted fw-normal">· @aTitle</span> }
         @if (sName is not null) { <span class="text-muted fw-normal js-anon">· @sName</span> }
       </h5>
-      <small class="text-muted" id="workCount" data-count="@rows.Count">@AnalyticsService.Plural(rows.Count, "item") · one per student given the assignment</small>
+      <small class="text-muted" id="workCount" data-count="@rows.Count">@(UiText.Current == UiText.English ? AnalyticsService.Plural(rows.Count, "item") : T["Items: {0}", rows.Count]) · @T["one per student given the assignment"]</small>
     </div>
     @if (Model.WorkAssignmentId is { } a2)
     {
-      <a class="btn btn-sm btn-outline-primary" href="/Assignments/Details/@a2">Open assignment page</a>
+      <a class="btn btn-sm btn-outline-primary" href="/Assignments/Details/@a2">@T["Open assignment page"]</a>
     }
   </div>
-  <div class="px-3 pt-3 d-flex flex-wrap gap-2" role="group" aria-label="Show">
+  <div class="px-3 pt-3 d-flex flex-wrap gap-2" role="group" aria-label="@T["Show"]">
     @foreach (var c in chips)
     {
       var n = scope.Count(w => AnalyticsViewModel.Matches(w, c));
       var on = c == Model.WorkStatus;
       <a class="btn btn-sm @(on ? "btn-primary" : "btn-outline-secondary")" aria-pressed="@(on ? "true" : "false")"
          data-chip="@c" href="@Model.Link("work", c, Model.WorkAssignmentId, Model.WorkStudentId)">
-        @AnalyticsViewModel.StatusTitle(c).Replace("All assigned work", "All") <span class="badge bg-white text-dark ms-1">@n</span>
+        @T[AnalyticsViewModel.StatusTitle(c).Replace("All assigned work", "All")] <span class="badge bg-white text-dark ms-1">@n</span>
       </a>
     }
   </div>
@@ -46,7 +46,7 @@
   {
     <div class="card-body text-center text-muted py-5" id="workEmpty">
       <i class="bx bx-check-circle empty-icon" aria-hidden="true"></i>
-      <p class="mt-2 mb-0">Nothing here — no work is @AnalyticsViewModel.StatusTitle(Model.WorkStatus).ToLowerInvariant() right now.</p>
+      <p class="mt-2 mb-0">@T["Nothing here — no work is {0} right now.", T[AnalyticsViewModel.StatusTitle(Model.WorkStatus)].ToLower(UiText.DateCulture)]</p>
     </div>
   }
   else
@@ -54,7 +54,7 @@
     <div class="table-responsive mt-2">
       <table class="table table-hover align-middle mb-0 work-table">
         <thead class="table-light">
-          <tr><th>Student</th><th>Assignment</th><th>Due</th><th>Status</th><th>Score</th><th class="text-end"><span class="visually-hidden">Open</span></th></tr>
+          <tr><th>@T["Student"]</th><th>@T["Assignment"]</th><th>@T["Due"]</th><th>@T["Status"]</th><th>@T["Score"]</th><th class="text-end"><span class="visually-hidden">@T["Open"]</span></th></tr>
         </thead>
         <tbody>
           @foreach (var w in rows)
@@ -65,42 +65,42 @@
               </td>
               <td>
                 <a href="/Assignments/Details/@w.AssignmentId">@w.AssignmentTitle</a>
-                <span class="d-block small text-muted">@AnalyticsViewModel.TypeLabel(w.AssignmentType) · given @SchoolTime.Show(w.AssignedAt, "dd MMM")</span>
+                <span class="d-block small text-muted">@T[AnalyticsViewModel.TypeLabel(w.AssignmentType)] · @T["given {0}", SchoolTime.Show(w.AssignedAt, "dd MMM")]</span>
               </td>
               <td class="text-nowrap">
                 @SchoolTime.Show(w.Due, "dd MMM, HH:mm", "—")
-                @if (w.PersonalDue) { <span class="badge bg-label-info ms-1">personal</span> }
+                @if (w.PersonalDue) { <span class="badge bg-label-info ms-1">@T["personal"]</span> }
               </td>
               <td>
                 @switch (w.Status)
                 {
                   case AnalyticsWorkStatus.Graded:
-                    <span class="badge bg-label-success">Graded</span>
+                    <span class="badge bg-label-success">@T["Graded"]</span>
                     break;
                   case AnalyticsWorkStatus.AwaitingReview:
-                    <span class="badge bg-label-warning">@(w.MarkingPending ? "AI marking" : "Awaiting review")</span>
+                    <span class="badge bg-label-warning">@(T[w.MarkingPending ? "AI marking" : "Awaiting review"])</span>
                     break;
                   default:
-                    if (w.Overdue) { <span class="badge bg-label-danger">Overdue</span> }
-                    else { <span class="badge bg-label-secondary">Not submitted</span> }
-                    if (w.DraftOpen) { <span class="d-block small text-muted">draft in progress</span> }
+                    if (w.Overdue) { <span class="badge bg-label-danger">@T["Overdue"]</span> }
+                    else { <span class="badge bg-label-secondary">@T["Not submitted"]</span> }
+                    if (w.DraftOpen) { <span class="d-block small text-muted">@T["draft in progress"]</span> }
                     break;
                 }
-                @if (w.SubmittedAttempts > 1) { <span class="d-block small text-muted">@w.SubmittedAttempts attempts</span> }
+                @if (w.SubmittedAttempts > 1) { <span class="d-block small text-muted">@T["{0} attempts", w.SubmittedAttempts]</span> }
               </td>
               <td>
                 @if (w.Status == AnalyticsWorkStatus.Graded) { <strong>@w.Score%</strong> }
-                else if (w.Status == AnalyticsWorkStatus.AwaitingReview) { <span class="text-muted" title="Not final until reviewed">@w.Score% <small>(provisional)</small></span> }
+                else if (w.Status == AnalyticsWorkStatus.AwaitingReview) { <span class="text-muted" title="@T["Not final until reviewed"]">@w.Score% <small>@T["(provisional)"]</small></span> }
                 else { <span class="text-muted">—</span> }
               </td>
               <td class="text-end text-nowrap">
                 @if (w.LatestResultId is { } rid)
                 {
-                  <a class="btn btn-sm btn-outline-primary" href="/Assignments/SubmissionDetail?resultId=@rid&returnUrl=@here">Open work</a>
+                  <a class="btn btn-sm btn-outline-primary" href="/Assignments/SubmissionDetail?resultId=@rid&returnUrl=@here">@T["Open work"]</a>
                 }
                 else
                 {
-                  <a class="btn btn-sm btn-outline-secondary" href="/Assignments/Details/@w.AssignmentId?filter=not-submitted">Assignment</a>
+                  <a class="btn btn-sm btn-outline-secondary" href="/Assignments/Details/@w.AssignmentId?filter=not-submitted">@T["Assignment"]</a>
                 }
               </td>
             </tr>

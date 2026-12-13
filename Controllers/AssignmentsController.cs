@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
+using SmartSchoolAI.Services.I18n;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
@@ -96,7 +97,7 @@ public class AssignmentsController : Controller
     {
         if (string.IsNullOrWhiteSpace(title))
         {
-            ViewBag.Error = "Title is required.";
+            ViewBag.Error = UiText.L("Title is required.");
             await PopulateClassesDropdownAsync(classId);
             return View();
         }
@@ -106,7 +107,7 @@ public class AssignmentsController : Controller
 
         if (cls is null)
         {
-            ViewBag.Error = "Selected class not found.";
+            ViewBag.Error = UiText.L("Selected class not found.");
             await PopulateClassesDropdownAsync();
             return View();
         }
@@ -168,7 +169,7 @@ public class AssignmentsController : Controller
         if (string.IsNullOrWhiteSpace(title))
         {
             // Back to the settings tab so the teacher can fix it in place.
-            TempData["Error"] = "Title is required.";
+            TempData["Error"] = UiText.L("Title is required.");
             return RedirectToAction(nameof(Edit), new { id, tab = "settings" });
         }
 
@@ -179,7 +180,7 @@ public class AssignmentsController : Controller
 
         if (!ownsTargetClass)
         {
-            TempData["Error"] = "Selected class not found.";
+            TempData["Error"] = UiText.L("Selected class not found.");
             return RedirectToAction(nameof(Edit), new { id, tab = "settings" });
         }
 
@@ -189,7 +190,7 @@ public class AssignmentsController : Controller
             (await _db.AssignmentStudents.AnyAsync(x => x.AssignmentId == id) ||
              await _db.LateJoinRequests.AnyAsync(r => r.AssignmentId == id)))
         {
-            TempData["Error"] = "This assignment has already been given to students of its class, so it can't be moved to another class.";
+            TempData["Error"] = UiText.L("This assignment has already been given to students of its class, so it can't be moved to another class.");
             return RedirectToAction(nameof(Edit), new { id, tab = "settings" });
         }
 
@@ -211,7 +212,7 @@ public class AssignmentsController : Controller
         assignment.UpdatedAt            = DateTime.UtcNow;
 
         await _db.SaveChangesAsync();
-        TempData["Success"] = $"Settings for '{assignment.Title}' saved.";
+        TempData["Success"] = UiText.L("Settings for '{0}' saved.", assignment.Title);
         return RedirectToAction(nameof(Index));
     }
 
@@ -251,7 +252,7 @@ public class AssignmentsController : Controller
                    ?? new List<JsonElement>();
 
         if (index < 0 || index >= list.Count)
-            return BadRequest(new { error = "Invalid question index." });
+            return BadRequest(new { error = UiText.L("Invalid question index.") });
 
         if (!TryParseQuestionJson(questionJson, out var replacement, out var parseError))
             return BadRequest(new { error = parseError });
@@ -308,7 +309,7 @@ public class AssignmentsController : Controller
             await _db.SaveChangesAsync();
         }
 
-        TempData["Success"] = "Question removed.";
+        TempData["Success"] = UiText.L("Question removed.");
         return RedirectToAction(nameof(Edit), new { id });
     }
 
@@ -547,7 +548,7 @@ public class AssignmentsController : Controller
         assignment.UpdatedAt = DateTime.UtcNow;
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = "Question with parts added. Click Edit on each part to write it and set its marks.";
+        TempData["Success"] = UiText.L("Question with parts added. Click Edit on each part to write it and set its marks.");
         return RedirectToAction(nameof(Edit), new { id });
     }
 
@@ -746,14 +747,24 @@ public class AssignmentsController : Controller
         ActivityLog.Record(_env, "AssignmentAssigned", "Teacher", CurrentUserId,
             $"assignment={id} audience={audience} recipients={outcome.Recipients} added={outcome.Added}");
 
-        var who = outcome.Recipients == 1 ? "1 student" : $"{outcome.Recipients} students";
-        var message = outcome.Published
-            ? $"Assigned to {who} from {outcome.ClassName}."
-            : outcome.Added == 0
-                ? $"No one new to add — it is assigned to {who} from {outcome.ClassName}."
-                : $"Added {(outcome.Added == 1 ? "1 student" : $"{outcome.Added} students")} — now assigned to {who} from {outcome.ClassName}.";
+        string message;
+        if (UiText.Current == UiText.English)
+        {
+            var who = outcome.Recipients == 1 ? "1 student" : $"{outcome.Recipients} students";
+            message = outcome.Published
+                ? $"Assigned to {who} from {outcome.ClassName}."
+                : outcome.Added == 0
+                    ? $"No one new to add — it is assigned to {who} from {outcome.ClassName}."
+                    : $"Added {(outcome.Added == 1 ? "1 student" : $"{outcome.Added} students")} — now assigned to {who} from {outcome.ClassName}.";
+        }
+        else
+            message = outcome.Published
+                ? UiText.L("Assigned to students of {1}: {0}.", outcome.Recipients, outcome.ClassName)
+                : outcome.Added == 0
+                    ? UiText.L("No one new to add — students of {1} who have it: {0}.", outcome.Recipients, outcome.ClassName)
+                    : UiText.L("Students added: {0} — students of {2} who have it now: {1}.", outcome.Added, outcome.Recipients, outcome.ClassName);
         if (outcome.OpensAt is { } opens)
-            message += $" Students can start on {SchoolTime.Show(opens)} ({SchoolTime.Label}).";
+            message += " " + UiText.L("Students can start on {0} ({1}).", SchoolTime.Show(opens), SchoolTime.Label);
 
         TempData["Success"] = message;
         return RedirectToAction(nameof(Details), new { id });
@@ -769,9 +780,9 @@ public class AssignmentsController : Controller
 
         TempData["Success"] = policy switch
         {
-            LateJoinPolicy.AutoAssign      => "Students who join the class from now on get this assignment automatically.",
-            LateJoinPolicy.TeacherApproval => "Students who join the class from now on wait for your approval for this assignment.",
-            _                              => "Students who join the class later are no longer given this assignment."
+            LateJoinPolicy.AutoAssign      => UiText.L("Students who join the class from now on get this assignment automatically."),
+            LateJoinPolicy.TeacherApproval => UiText.L("Students who join the class from now on wait for your approval for this assignment."),
+            _                              => UiText.L("Students who join the class later are no longer given this assignment.")
         };
         return RedirectToAction(nameof(Details), new { id });
     }
@@ -1013,7 +1024,7 @@ public class AssignmentsController : Controller
 
         using var scope = _scopeFactory.CreateScope();
         var outcome = await scope.ServiceProvider.GetRequiredService<GradingService>().RegradeAnswerAsync(resultId, questionIndex);
-        if (outcome.Success) TempData["Success"] = $"AI marking finished: {outcome.Marks:0.##} of {outcome.MaxMarks:0.##} marks.";
+        if (outcome.Success) TempData["Success"] = UiText.L("AI marking finished: {0} of {1} marks.", $"{outcome.Marks:0.##}", $"{outcome.MaxMarks:0.##}");
         else                 TempData["Error"]   = outcome.Error ?? "AI marking did not finish. Please try again later.";
 
         var back = $"/Assignments/SubmissionDetail?resultId={resultId}" +
@@ -1055,11 +1066,11 @@ public class AssignmentsController : Controller
         {
             assignment.Publish();
             await _db.SaveChangesAsync();
-            TempData["Success"] = $"'{assignment.Title}' is now Active.";
+            TempData["Success"] = UiText.L("'{0}' is now Active.", assignment.Title);
         }
         catch (InvalidOperationException ex)
         {
-            TempData["Error"] = ex.Message;
+            TempData["Error"] = UiText.L(ex.Message);
         }
 
         return RedirectToAction(nameof(Details), new { id });
@@ -1077,11 +1088,11 @@ public class AssignmentsController : Controller
         {
             assignment.Close();
             await _db.SaveChangesAsync();
-            TempData["Success"] = $"'{assignment.Title}' is now Closed.";
+            TempData["Success"] = UiText.L("'{0}' is now Closed.", assignment.Title);
         }
         catch (InvalidOperationException ex)
         {
-            TempData["Error"] = ex.Message;
+            TempData["Error"] = UiText.L(ex.Message);
         }
 
         return RedirectToAction(nameof(Details), new { id });
@@ -1101,12 +1112,12 @@ public class AssignmentsController : Controller
             await _db.SaveChangesAsync();
 
             TempData["Success"] = assignment.Deadline.HasValue && assignment.Deadline.Value < DateTime.UtcNow
-                ? $"'{assignment.Title}' is Active again, but its deadline has passed — set a new one in Settings."
-                : $"'{assignment.Title}' is Active again.";
+                ? UiText.L("'{0}' is Active again, but its deadline has passed — set a new one in Settings.", assignment.Title)
+                : UiText.L("'{0}' is Active again.", assignment.Title);
         }
         catch (InvalidOperationException ex)
         {
-            TempData["Error"] = ex.Message;
+            TempData["Error"] = UiText.L(ex.Message);
         }
 
         return RedirectToAction(nameof(Details), new { id });
@@ -1126,11 +1137,11 @@ public class AssignmentsController : Controller
         {
             assignment.SoftDelete(hasSubmissions);
             await _db.SaveChangesAsync();
-            TempData["Success"] = "Assignment deleted.";
+            TempData["Success"] = UiText.L("Assignment deleted.");
         }
         catch (InvalidOperationException ex)
         {
-            TempData["Error"] = ex.Message;
+            TempData["Error"] = UiText.L(ex.Message);
         }
 
         return RedirectToAction(nameof(Index));
@@ -1153,7 +1164,7 @@ public class AssignmentsController : Controller
 
         if (!enrolled)
         {
-            TempData["Error"] = "Student is not enrolled in this class.";
+            TempData["Error"] = UiText.L("Student is not enrolled in this class.");
             return RedirectToAction(nameof(Details), new { id = assignmentId });
         }
 
@@ -1162,7 +1173,7 @@ public class AssignmentsController : Controller
 
         if (alreadyAssigned)
         {
-            TempData["Error"] = "Student is already assigned to this task.";
+            TempData["Error"] = UiText.L("Student is already assigned to this task.");
             return RedirectToAction(nameof(Details), new { id = assignmentId });
         }
 
@@ -1176,7 +1187,7 @@ public class AssignmentsController : Controller
         });
 
         await _db.SaveChangesAsync();
-        TempData["Success"] = "Student assigned to this task.";
+        TempData["Success"] = UiText.L("Student assigned to this task.");
         return RedirectToAction(nameof(Details), new { id = assignmentId });
     }
 
@@ -1199,7 +1210,7 @@ public class AssignmentsController : Controller
         record.DueDateOverride   = SchoolTime.ToUtc(dueDate);
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = "Student's dates updated.";
+        TempData["Success"] = UiText.L("Student's dates updated.");
         return RedirectToAction(nameof(Details), new { id = assignmentId });
     }
 
@@ -1216,14 +1227,14 @@ public class AssignmentsController : Controller
 
         if (record is null)
         {
-            TempData["Error"] = "Student is not assigned to this task.";
+            TempData["Error"] = UiText.L("Student is not assigned to this task.");
             return RedirectToAction(nameof(Details), new { id = assignmentId });
         }
 
         _db.AssignmentStudents.Remove(record);
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = "Student removed from this task.";
+        TempData["Success"] = UiText.L("Student removed from this task.");
         return RedirectToAction(nameof(Details), new { id = assignmentId });
     }
 
@@ -1258,7 +1269,7 @@ public class AssignmentsController : Controller
         }
 
         await _db.SaveChangesAsync();
-        TempData["Success"] = $"{toAssign.Count} student(s) assigned.";
+        TempData["Success"] = UiText.L("Students assigned: {0}.", toAssign.Count);
         return RedirectToAction(nameof(Details), new { id = assignmentId });
     }
 
@@ -1271,19 +1282,19 @@ public class AssignmentsController : Controller
     public async Task<IActionResult> ImportFromPdf(Guid id, IFormFile? pdf)
     {
         if (pdf is null || pdf.Length == 0)
-            return Json(new { error = "No file uploaded." });
+            return Json(new { error = UiText.L("No file uploaded.") });
 
         var ext = Path.GetExtension(pdf.FileName).ToLowerInvariant();
         if (ext != ".pdf")
-            return Json(new { error = "Only PDF files are supported." });
+            return Json(new { error = UiText.L("Only PDF files are supported.") });
 
         const long maxBytes = 20 * 1024 * 1024; // 20 MB
         if (pdf.Length > maxBytes)
-            return Json(new { error = "File is too large (max 20 MB)." });
+            return Json(new { error = UiText.L("File is too large (max 20 MB).") });
 
         var assignment = await FindEditableAssignmentAsync(id);
         if (assignment is null)
-            return Json(new { error = "Assignment not found." });
+            return Json(new { error = UiText.L("Assignment not found.") });
 
         try
         {
@@ -1298,7 +1309,7 @@ public class AssignmentsController : Controller
             }
 
             if (!FileSignature.IsPdf(pdfBytes))
-                return Json(new { error = "File is not a valid PDF." });
+                return Json(new { error = UiText.L("File is not a valid PDF.") });
 
             var parsed = await _pdfImport.ParseQuestionsFromPdfAsync(pdfBytes);
 
@@ -1310,12 +1321,12 @@ public class AssignmentsController : Controller
         }
         catch (InvalidOperationException ex) when (ex.Message.Contains("API key"))
         {
-            return Json(new { error = "OpenRouter API key is not configured on the server." });
+            return Json(new { error = UiText.L("OpenRouter API key is not configured on the server.") });
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "ImportFromPdf failed for assignment {AssignmentId}", id);
-            return Json(new { error = "Import failed. Please try again." });
+            return Json(new { error = UiText.L("Import failed. Please try again.") });
         }
     }
 
@@ -1333,7 +1344,7 @@ public class AssignmentsController : Controller
 
         var assignment = await FindEditableAssignmentAsync(id);
         if (assignment is null)
-            return Json(new { error = "Assignment not found." });
+            return Json(new { error = UiText.L("Assignment not found.") });
 
         try
         {
@@ -1342,12 +1353,12 @@ public class AssignmentsController : Controller
         }
         catch (InvalidOperationException ex) when (ex.Message.Contains("API key"))
         {
-            return Json(new { error = "OpenRouter API key is not configured on the server." });
+            return Json(new { error = UiText.L("OpenRouter API key is not configured on the server.") });
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "ImportFromImage failed for assignment {AssignmentId}", id);
-            return Json(new { error = "Import failed. Please try again." });
+            return Json(new { error = UiText.L("Import failed. Please try again.") });
         }
     }
 
@@ -1371,7 +1382,7 @@ public class AssignmentsController : Controller
         Guid id, string questionId, IFormFile? file, string kind)
     {
         if (!Guid.TryParse(questionId, out _))
-            return Json(new { error = "Invalid question." });
+            return Json(new { error = UiText.L("Invalid question.") });
 
         var (imageBytes, _, validationError) = await ValidateImageUploadAsync(file);
         if (validationError is not null)
@@ -1379,7 +1390,7 @@ public class AssignmentsController : Controller
 
         var assignment = await FindEditableAssignmentAsync(id);
         if (assignment is null)
-            return Json(new { error = "Assignment not found." });
+            return Json(new { error = UiText.L("Assignment not found.") });
 
         var ext = Path.GetExtension(file!.FileName).ToLowerInvariant();
         var path = await QuestionAttachmentStorage.SaveAsync(_env, imageBytes!, ext, id, questionId, kind);
@@ -1455,11 +1466,11 @@ public class AssignmentsController : Controller
         string? difficulty, int count, string? types)
     {
         if (string.IsNullOrWhiteSpace(topic))
-            return Json(new { error = "Please describe what the questions should be about." });
+            return Json(new { error = UiText.L("Please describe what the questions should be about.") });
 
         var assignment = await FindOwnedAssignmentAsync(id);
         if (assignment is null)
-            return Json(new { error = "Assignment not found." });
+            return Json(new { error = UiText.L("Assignment not found.") });
 
         count      = Math.Clamp(count, 1, 20);
         difficulty = string.IsNullOrWhiteSpace(difficulty) ? "Medium" : difficulty.Trim();
@@ -1473,18 +1484,18 @@ public class AssignmentsController : Controller
                 subject, topic.Trim(), gradeLevel, difficulty, count, types);
 
             if (questions.Count == 0)
-                return Json(new { error = "The AI did not return any questions. Try rephrasing the topic." });
+                return Json(new { error = UiText.L("The AI did not return any questions. Try rephrasing the topic.") });
 
             return Json(new { questions });
         }
         catch (InvalidOperationException ex) when (ex.Message.Contains("API key"))
         {
-            return Json(new { error = "OpenRouter API key is not configured on the server." });
+            return Json(new { error = UiText.L("OpenRouter API key is not configured on the server.") });
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "GenerateQuestions failed for assignment {AssignmentId}", id);
-            return Json(new { error = "Generation failed. Please try again." });
+            return Json(new { error = UiText.L("Generation failed. Please try again.") });
         }
     }
 
@@ -1502,19 +1513,19 @@ public class AssignmentsController : Controller
     public async Task<IActionResult> ImportFromPdfStart(Guid id, IFormFile? pdf)
     {
         if (pdf is null || pdf.Length == 0)
-            return Json(new { error = "No file uploaded." });
+            return Json(new { error = UiText.L("No file uploaded.") });
 
         var ext = Path.GetExtension(pdf.FileName).ToLowerInvariant();
         if (ext != ".pdf")
-            return Json(new { error = "Only PDF files are supported." });
+            return Json(new { error = UiText.L("Only PDF files are supported.") });
 
         const long maxBytes = 20 * 1024 * 1024; // 20 MB
         if (pdf.Length > maxBytes)
-            return Json(new { error = "File is too large (max 20 MB)." });
+            return Json(new { error = UiText.L("File is too large (max 20 MB).") });
 
         var assignment = await FindEditableAssignmentAsync(id);
         if (assignment is null)
-            return Json(new { error = "Assignment not found." });
+            return Json(new { error = UiText.L("Assignment not found.") });
 
         byte[] pdfBytes;
         await using (var stream = pdf.OpenReadStream())
@@ -1525,7 +1536,7 @@ public class AssignmentsController : Controller
         }
 
         if (!FileSignature.IsPdf(pdfBytes))
-            return Json(new { error = "File is not a valid PDF." });
+            return Json(new { error = UiText.L("File is not a valid PDF.") });
 
         var job = _jobs.Create(TimeSpan.FromSeconds(20));
         job.OwnerId = CurrentUserId;
@@ -1544,13 +1555,13 @@ public class AssignmentsController : Controller
             }
             catch (InvalidOperationException ex) when (ex.Message.Contains("API key"))
             {
-                job.Error  = "OpenRouter API key is not configured on the server.";
+                job.Error  = UiText.L("OpenRouter API key is not configured on the server.");
                 job.Status = "error";
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "ImportFromPdfStart failed for assignment {AssignmentId}", id);
-                job.Error  = "Import failed. Please try again.";
+                job.Error  = UiText.L("Import failed. Please try again.");
                 job.Status = "error";
             }
         });
@@ -1570,7 +1581,7 @@ public class AssignmentsController : Controller
 
         var assignment = await FindEditableAssignmentAsync(id);
         if (assignment is null)
-            return Json(new { error = "Assignment not found." });
+            return Json(new { error = UiText.L("Assignment not found.") });
 
         var job = _jobs.Create(TimeSpan.FromSeconds(12));
         job.OwnerId = CurrentUserId;
@@ -1589,13 +1600,13 @@ public class AssignmentsController : Controller
             }
             catch (InvalidOperationException ex) when (ex.Message.Contains("API key"))
             {
-                job.Error  = "OpenRouter API key is not configured on the server.";
+                job.Error  = UiText.L("OpenRouter API key is not configured on the server.");
                 job.Status = "error";
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "ImportFromImageStart failed for assignment {AssignmentId}", id);
-                job.Error  = "Import failed. Please try again.";
+                job.Error  = UiText.L("Import failed. Please try again.");
                 job.Status = "error";
             }
         });
@@ -1612,11 +1623,11 @@ public class AssignmentsController : Controller
         string? difficulty, int count, string? types)
     {
         if (string.IsNullOrWhiteSpace(topic))
-            return Json(new { error = "Please describe what the questions should be about." });
+            return Json(new { error = UiText.L("Please describe what the questions should be about.") });
 
         var assignment = await FindOwnedAssignmentAsync(id);
         if (assignment is null)
-            return Json(new { error = "Assignment not found." });
+            return Json(new { error = UiText.L("Assignment not found.") });
 
         count      = Math.Clamp(count, 1, 20);
         difficulty = string.IsNullOrWhiteSpace(difficulty) ? "Medium" : difficulty.Trim();
@@ -1642,7 +1653,7 @@ public class AssignmentsController : Controller
 
                 if (questions.Count == 0)
                 {
-                    job.Error  = "The AI did not return any questions. Try rephrasing the topic.";
+                    job.Error  = UiText.L("The AI did not return any questions. Try rephrasing the topic.");
                     job.Status = "error";
                     return;
                 }
@@ -1652,13 +1663,13 @@ public class AssignmentsController : Controller
             }
             catch (InvalidOperationException ex) when (ex.Message.Contains("API key"))
             {
-                job.Error  = "OpenRouter API key is not configured on the server.";
+                job.Error  = UiText.L("OpenRouter API key is not configured on the server.");
                 job.Status = "error";
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "GenerateQuestionsStart failed for assignment {AssignmentId}", id);
-                job.Error  = "Generation failed. Please try again.";
+                job.Error  = UiText.L("Generation failed. Please try again.");
                 job.Status = "error";
             }
         });
@@ -1674,7 +1685,7 @@ public class AssignmentsController : Controller
     {
         var job = _jobs.Get(id);
         if (job is null || job.OwnerId != CurrentUserId)
-            return Json(new { status = "error", percent = 100, error = "This job has expired. Please try again." });
+            return Json(new { status = "error", percent = 100, error = UiText.L("This job has expired. Please try again.") });
 
         if (job.Status == "running")
             return Json(new { status = "running", percent = job.PercentComplete() });
@@ -1695,13 +1706,13 @@ public class AssignmentsController : Controller
         // The target: an assignment this teacher owns or co-teaches whose questions may still change.
         var assignment = await FindEditableAssignmentAsync(id);
         if (assignment is null)
-            return NotFound(new { error = "Assignment not found." });
+            return NotFound(new { error = UiText.L("Assignment not found.") });
 
         List<Guid> ids;
         try { ids = (JsonSerializer.Deserialize<List<Guid>>(questionIds ?? "") ?? new()).Distinct().ToList(); }
-        catch (JsonException) { return BadRequest(new { error = "No questions selected." }); }
+        catch (JsonException) { return BadRequest(new { error = UiText.L("No questions selected.") }); }
         if (!ids.Any())
-            return Json(new { error = "No questions selected." });
+            return Json(new { error = UiText.L("No questions selected.") });
 
         // Every source question must be one the Content Library lets this teacher use (their own, or shared with
         // all teachers). One that is not — another teacher's private question, deleted, or unknown — refuses the
@@ -1712,7 +1723,7 @@ public class AssignmentsController : Controller
             .Where(q => ids.Contains(q.Id))
             .ToListAsync();
         if (questions.Count != ids.Count)
-            return NotFound(new { error = "Some of the selected questions are not available to you. Nothing was added." });
+            return NotFound(new { error = UiText.L("Some of the selected questions are not available to you. Nothing was added.") });
         questions = ids.Select(i => questions.First(q => q.Id == i)).ToList();   // keep the teacher's order
 
         var list = JsonSerializer.Deserialize<List<JsonElement>>(assignment.Questions ?? "[]")
@@ -1742,7 +1753,7 @@ public class AssignmentsController : Controller
 
         if (result is null)
         {
-            TempData["Error"] = "Result not found.";
+            TempData["Error"] = UiText.L("Result not found.");
             return RedirectToAction(nameof(Details), new { id = assignmentId });
         }
 
@@ -1756,7 +1767,7 @@ public class AssignmentsController : Controller
 
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = $"{studentName}'s result has been reset. They can now retake the assignment.";
+        TempData["Success"] = UiText.L("{0}'s result has been reset. They can now retake the assignment.", studentName);
         return RedirectToAction(nameof(Details), new { id = assignmentId });
     }
 
@@ -1773,7 +1784,7 @@ public class AssignmentsController : Controller
 
         if (result is null)
         {
-            TempData["Error"] = "Result not found.";
+            TempData["Error"] = UiText.L("Result not found.");
             return RedirectToAction(nameof(Details), new { id = assignmentId });
         }
 
@@ -1830,7 +1841,7 @@ public class AssignmentsController : Controller
 
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = "Grades saved.";
+        TempData["Success"] = UiText.L("Grades saved.");
         return RedirectToAction(nameof(SubmissionDetail), new
         {
             resultId,
@@ -1936,7 +1947,7 @@ public class AssignmentsController : Controller
         }
         catch (Exception ex) when (ex is JsonException or InvalidOperationException or FormatException)
         {
-            error = "That question's data is malformed and couldn't be saved.";
+            error = UiText.L("That question's data is malformed and couldn't be saved.");
             return false;
         }
     }

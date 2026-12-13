@@ -1,4 +1,4 @@
-@* EN / UZ / RU in the top bar (and on the sign-in pages): posts the choice to /Language/Set and comes back here. *@
+@* EN / UZ / RU in the top bar (and on the sign-in pages): posts the choice to /Language/Set and comes back here, to the same slide. *@
 @using SmartSchoolAI.Services.I18n
 @{
     var current = UiText.Current;
@@ -14,7 +14,8 @@
     @foreach (var (code, name, shortName) in UiText.Languages)
     {
       <li>
-        <form method="post" action="/Language/Set">
+        @* The slide or part being read (#s-12) is not sent to the server: it is added here, so the page comes back to it. *@
+        <form method="post" action="/Language/Set" onsubmit="this.returnUrl.value = this.returnUrl.value.split('#')[0] + location.hash">
           @Html.AntiForgeryToken()
           <input type="hidden" name="lang" value="@code" />
           <input type="hidden" name="returnUrl" value="@here" />

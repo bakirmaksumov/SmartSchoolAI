@@ -7,8 +7,8 @@
 <div class="card mb-4" id="questionsTab">
   <div class="card-header d-flex flex-wrap gap-2 align-items-end">
     <div class="me-auto">
-      <h5 class="card-title mb-0">Questions</h5>
-      <small class="text-muted">From the newest submitted attempt of each student. Average = marks over graded answers only.</small>
+      <h5 class="card-title mb-0">@T["Questions"]</h5>
+      <small class="text-muted">@T["From the newest submitted attempt of each student. Average = marks over graded answers only."]</small>
     </div>
     <form method="get" action="/Analytics" class="d-flex gap-2 align-items-end">
       <input type="hidden" name="classId" value="@Model.SelectedClassId" />
@@ -16,21 +16,21 @@
       @if (Model.Type != "all") { <input type="hidden" name="type" value="@Model.Type" /> }
       @if (Model.Period != "all") { <input type="hidden" name="period" value="@Model.Period" /> }
       <div>
-        <label class="form-label small text-muted mb-1" for="qAssignment">Assignment</label>
+        <label class="form-label small text-muted mb-1" for="qAssignment">@T["Assignment"]</label>
         <select class="form-select form-select-sm" id="qAssignment" name="questionAssignment" data-autosubmit>
           @foreach (var a in Model.Assignments)
           {
-            <option value="@a.Id" selected="@(a.Id == Model.QuestionAssignmentId)">@a.Title (@a.Submitted of @a.Recipients submitted)</option>
+            <option value="@a.Id" selected="@(a.Id == Model.QuestionAssignmentId)">@a.Title (@T["{0} of {1} submitted", a.Submitted, a.Recipients])</option>
           }
         </select>
       </div>
-      <noscript><button class="btn btn-sm btn-primary">Show</button></noscript>
+      <noscript><button class="btn btn-sm btn-primary">@T["Show"]</button></noscript>
     </form>
   </div>
 
   @if (Model.Questions.Count == 0)
   {
-    <div class="card-body text-muted">This assignment has no questions.</div>
+    <div class="card-body text-muted">@T["This assignment has no questions."]</div>
   }
   else
   {
@@ -59,22 +59,22 @@
               }
               else
               {
-                <span class="text-muted fst-italic">no marks yet</span>
-                <span class="text-muted"> · max @AnalyticsService.Marks(q.MaxPoints)</span>
+                <span class="text-muted fst-italic">@T["no marks yet"]</span>
+                <span class="text-muted"> · @T["max {0}", AnalyticsService.Marks(q.MaxPoints)]</span>
               }
-              <span class="d-block small text-muted" data-graded>@q.GradedAnswers of @q.Answered graded</span>
+              <span class="d-block small text-muted" data-graded>@T["{0} of {1} graded", q.GradedAnswers, q.Answered]</span>
             </span>
             <i class="bx bx-chevron-down q-chevron" aria-hidden="true"></i>
           </button>
           <div class="question-answers" id="answers-@q.Index" hidden>
             @if (q.Answers.Count == 0)
             {
-              <p class="text-muted small mb-0">No answers handed in yet.</p>
+              <p class="text-muted small mb-0">@T["No answers handed in yet."]</p>
             }
             else
             {
               <table class="table table-sm align-middle mb-0">
-                <thead><tr><th>Student</th><th>Answer</th><th>Marks</th><th class="text-end"><span class="visually-hidden">Open</span></th></tr></thead>
+                <thead><tr><th>@T["Student"]</th><th>@T["Answer"]</th><th>@T["Marks"]</th><th class="text-end"><span class="visually-hidden">@T["Open"]</span></th></tr></thead>
                 <tbody>
                   @foreach (var an in q.Answers)
                   {
@@ -82,15 +82,15 @@
                       <td class="js-anon">@an.StudentName</td>
                       <td class="answer-cell">
                         @if (!string.IsNullOrWhiteSpace(an.Value)) { <span class="math-text">@(an.Value.Length > 160 ? an.Value[..160] + "…" : an.Value)</span> }
-                        @if (!string.IsNullOrEmpty(an.ImagePath)) { <a class="d-inline-block small me-2" href="@an.ImagePath" target="_blank" rel="noopener"><i class="bx bx-image me-1" aria-hidden="true"></i>Photo of working</a> }
-                        @if (!string.IsNullOrEmpty(an.SketchPath)) { <a class="d-inline-block small" href="@an.SketchPath" target="_blank" rel="noopener"><i class="bx bx-pencil me-1" aria-hidden="true"></i>Drawing</a> }
+                        @if (!string.IsNullOrEmpty(an.ImagePath)) { <a class="d-inline-block small me-2" href="@an.ImagePath" target="_blank" rel="noopener"><i class="bx bx-image me-1" aria-hidden="true"></i>@T["Photo of working"]</a> }
+                        @if (!string.IsNullOrEmpty(an.SketchPath)) { <a class="d-inline-block small" href="@an.SketchPath" target="_blank" rel="noopener"><i class="bx bx-pencil me-1" aria-hidden="true"></i>@T["Drawing"]</a> }
                       </td>
                       <td class="text-nowrap">
                         @if (an.Graded) { <strong>@AnalyticsService.Marks(an.Points!.Value)</strong><span class="text-muted"> / @AnalyticsService.Marks(q.MaxPoints)</span> }
-                        else if (an.NeedsReview) { <span class="badge bg-label-warning">needs review</span> }
-                        else { <span class="text-muted small">not marked</span> }
+                        else if (an.NeedsReview) { <span class="badge bg-label-warning">@T["needs review"]</span> }
+                        else { <span class="text-muted small">@T["not marked"]</span> }
                       </td>
-                      <td class="text-end"><a class="btn btn-xs btn-outline-primary" href="/Assignments/SubmissionDetail?resultId=@an.ResultId&returnUrl=@here">Open work</a></td>
+                      <td class="text-end"><a class="btn btn-xs btn-outline-primary" href="/Assignments/SubmissionDetail?resultId=@an.ResultId&returnUrl=@here">@T["Open work"]</a></td>
                     </tr>
                   }
                 </tbody>

@@ -1,49 +1,48 @@
 @{
-    ViewData["Title"] = "Import Cambridge Paper";
+    ViewData["Title"] = T["Import Cambridge Paper"];
     var drafts = ViewBag.Drafts as List<SmartSchoolAI.Models.CambridgeImport> ?? new();
 }
 <link rel="stylesheet" href="~/css/cambridge-import.css" asp-append-version="true" />
-<nav aria-label="breadcrumb">
+<nav aria-label="@T["breadcrumb"]">
   <ol class="breadcrumb mb-1">
-    <li class="breadcrumb-item"><a href="/ContentLibrary">Content Library</a></li>
-    <li class="breadcrumb-item active" aria-current="page">Import Cambridge Paper</li>
+    <li class="breadcrumb-item"><a href="/ContentLibrary">@T["Content Library"]</a></li>
+    <li class="breadcrumb-item active" aria-current="page">@T["Import Cambridge Paper"]</li>
   </ol>
 </nav>
-<h4 class="fw-bold mb-3">Import Cambridge Paper</h4>
+<h4 class="fw-bold mb-3">@T["Import Cambridge Paper"]</h4>
 
-<ol class="ci-stepper" aria-label="Import steps" id="importSteps">
-  <li class="ci-step is-current" aria-current="step" data-step="1"><span class="ci-step-mark">1</span> <span class="ci-step-name">Question Paper</span></li>
+<ol class="ci-stepper" aria-label="@T["Import steps"]" id="importSteps">
+  <li class="ci-step is-current" aria-current="step" data-step="1"><span class="ci-step-mark">1</span> <span class="ci-step-name">@T["Question Paper"]</span></li>
   <li class="ci-step-line" aria-hidden="true"></li>
-  <li class="ci-step" data-step="2"><span class="ci-step-mark">2</span> <span class="ci-step-name">Mark Scheme</span></li>
+  <li class="ci-step" data-step="2"><span class="ci-step-mark">2</span> <span class="ci-step-name">@T["Mark Scheme"]</span></li>
   <li class="ci-step-line" aria-hidden="true"></li>
-  <li class="ci-step" data-step="3"><span class="ci-step-mark">3</span> <span class="ci-step-name">Review answer keys</span></li>
+  <li class="ci-step" data-step="3"><span class="ci-step-mark">3</span> <span class="ci-step-name">@T["Review answer keys"]</span></li>
   <li class="ci-step-line" aria-hidden="true"></li>
-  <li class="ci-step" data-step="4"><span class="ci-step-mark">4</span> <span class="ci-step-name">Finish</span></li>
+  <li class="ci-step" data-step="4"><span class="ci-step-mark">4</span> <span class="ci-step-name">@T["Finish"]</span></li>
 </ol>
 
 <div class="row g-4">
   <div class="col-lg-7">
     <div class="card">
       <div class="card-body">
-        <h5 class="card-title">Question Paper</h5>
+        <h5 class="card-title">@T["Question Paper"]</h5>
         <p class="text-muted small mb-3">
-          Cambridge International AS &amp; A Level Mathematics (9709). The questions are read with AI, and each subpart gets
-          a suggested syllabus topic for you to check. You can add the Mark Scheme now or days later — the draft is kept.
+          @T["Cambridge International AS & A Level Mathematics (9709). The questions are read with AI, and each subpart gets a suggested syllabus topic for you to check. You can add the Mark Scheme now or days later — the draft is kept."]
         </p>
         <form method="post" action="/CambridgeImport/Start" enctype="multipart/form-data" id="paperUploadForm" data-upload-form>
           @Html.AntiForgeryToken()
-          <label class="form-label" for="paperFile">Question Paper (PDF)</label>
+          <label class="form-label" for="paperFile">@T["Question Paper (PDF)"]</label>
           <div class="ci-drop mb-3" data-drop>
             <i class="bx bx-cloud-upload ci-drop-icon" aria-hidden="true"></i>
-            <div class="fw-semibold">Drag and drop the PDF here</div>
-            <div class="small text-muted mb-2">or choose it from your computer</div>
+            <div class="fw-semibold">@T["Drag and drop the PDF here"]</div>
+            <div class="small text-muted mb-2">@T["or choose it from your computer"]</div>
             <input class="form-control" type="file" id="paperFile" name="paper" accept="application/pdf,.pdf" required />
             <div class="small mt-2" data-drop-note aria-live="polite"></div>
           </div>
-          <button type="submit" class="btn btn-primary"><i class="bx bx-upload me-1" aria-hidden="true"></i>Read the paper</button>
+          <button type="submit" class="btn btn-primary"><i class="bx bx-upload me-1" aria-hidden="true"></i>@T["Read the paper"]</button>
           <div class="mt-2" data-upload hidden>
-            <div class="small mb-1" data-upload-text>Uploading…</div>
-            <div class="progress" style="height: .5rem" role="progressbar" aria-label="Upload progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-upload-progress>
+            <div class="small mb-1" data-upload-text>@T["Uploading…"]</div>
+            <div class="progress" style="height: .5rem" role="progressbar" aria-label="@T["Upload progress"]" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-upload-progress>
               <div class="progress-bar" data-upload-bar style="width: 0%"></div>
             </div>
           </div>
@@ -54,10 +53,10 @@
   <div class="col-lg-5">
     <div class="card">
       <div class="card-body">
-        <h5 class="card-title">Your drafts</h5>
+        <h5 class="card-title">@T["Your drafts"]</h5>
         @if (drafts.Count == 0)
         {
-          <p class="text-muted small mb-0">No import in progress.</p>
+          <p class="text-muted small mb-0">@T["No import in progress."]</p>
         }
         else
         {
@@ -65,8 +64,8 @@
             @foreach (var d in drafts)
             {
               <li class="py-2 border-top d-flex flex-wrap gap-2 align-items-center">
-                <span class="me-auto"><strong>@d.Label</strong><br /><span class="small text-muted">@(d.LastCompletedStep == 0 ? "Not started yet" : "Last completed: " + SmartSchoolAI.Controllers.CambridgeImportController.StepNames[Math.Min(d.LastCompletedStep, 4) - 1])</span></span>
-                <a class="btn btn-sm btn-primary" href="/CambridgeImport/@d.Id/@SmartSchoolAI.Controllers.CambridgeImportController.ContinueAction(d)">Continue import</a>
+                <span class="me-auto"><strong>@d.Label</strong><br /><span class="small text-muted">@(d.LastCompletedStep == 0 ? T["Not started yet"] : T["Last completed: {0}", T[SmartSchoolAI.Controllers.CambridgeImportController.StepNames[Math.Min(d.LastCompletedStep, 4) - 1]]])</span></span>
+                <a class="btn btn-sm btn-primary" href="/CambridgeImport/@d.Id/@SmartSchoolAI.Controllers.CambridgeImportController.ContinueAction(d)">@T["Continue import"]</a>
               </li>
             }
           </ul>

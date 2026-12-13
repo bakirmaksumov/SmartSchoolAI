@@ -1,39 +1,39 @@
 @model SmartSchoolAI.ViewModels.AdminSubmissionsViewModel
 @using SmartSchoolAI.Services
 @{
-    ViewData["Title"] = "Submissions";
+    ViewData["Title"] = T["Submissions"];
 }
 @section Styles { <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" /> }
 
 <div class="admin-head">
   <div>
-    <h4 class="fw-bold"><a href="/Admin" class="text-muted fw-light">Administration /</a> Submissions</h4>
-    <div class="text-muted admin-scope" id="submissionsScope">@Model.Describe · @Model.Page.Total handed-in attempt@(Model.Page.Total == 1 ? "" : "s") · @SchoolTime.Label</div>
+    <h4 class="fw-bold"><a href="/Admin" class="text-muted fw-light">@T["Administration /"]</a> @T["Submissions"]</h4>
+    <div class="text-muted admin-scope" id="submissionsScope">@Model.Describe · @(UiText.Current == UiText.English ? $"{Model.Page.Total} handed-in attempt{(Model.Page.Total == 1 ? "" : "s")}" : T["Handed-in attempts: {0}", Model.Page.Total]) · @SchoolTime.Label</div>
   </div>
 </div>
 
 <form method="get" class="card card-body mb-3" id="submissionFilters">
   <div class="row g-2 align-items-end">
-    <div class="col-6 col-md-2"><label class="form-label small" for="from">From</label>
+    <div class="col-6 col-md-2"><label class="form-label small" for="from">@T["From"]</label>
       <input type="date" class="form-control form-control-sm" id="from" name="from" value="@Model.From" /></div>
-    <div class="col-6 col-md-2"><label class="form-label small" for="to">To</label>
+    <div class="col-6 col-md-2"><label class="form-label small" for="to">@T["To"]</label>
       <input type="date" class="form-control form-control-sm" id="to" name="to" value="@Model.To" /></div>
-    <div class="col-12 col-md-3"><label class="form-label small" for="classId">Class</label>
+    <div class="col-12 col-md-3"><label class="form-label small" for="classId">@T["Class"]</label>
       <select class="form-select form-select-sm" id="classId" name="classId">
-        <option value="">All classes</option>
+        <option value="">@T["All classes"]</option>
         @foreach (var c in Model.Classes) { <option value="@c.Id" selected="@(c.Id == Model.ClassId)">@c.Name</option> }
       </select></div>
-    <div class="col-12 col-md-3"><label class="form-label small" for="state">Review state</label>
+    <div class="col-12 col-md-3"><label class="form-label small" for="state">@T["Review state"]</label>
       <select class="form-select form-select-sm" id="state" name="state">
-        <option value="">Any</option>
+        <option value="">@T["Any"]</option>
         @foreach (var st in AdminInsights.States.All) { <option value="@st" selected="@(st == Model.State)">@AdminInsights.States.Label(st)</option> }
       </select></div>
     <div class="col-12 col-md-2 d-flex gap-2">
       @if (Model.StudentId is { } sid) { <input type="hidden" name="studentId" value="@sid" /> }
       @if (Model.TeacherId is { } tid) { <input type="hidden" name="teacherId" value="@tid" /> }
       @if (Model.AssignmentId is { } aid) { <input type="hidden" name="assignmentId" value="@aid" /> }
-      <button class="btn btn-sm btn-primary flex-fill" type="submit">Apply</button>
-      <a class="btn btn-sm btn-outline-secondary" href="/Admin/Submissions" title="Clear the filters">Clear</a>
+      <button class="btn btn-sm btn-primary flex-fill" type="submit">@T["Apply"]</button>
+      <a class="btn btn-sm btn-outline-secondary" href="/Admin/Submissions" title="@T["Clear the filters"]">@T["Clear"]</a>
     </div>
   </div>
 </form>
@@ -41,14 +41,14 @@
 <div class="card">
   @if (Model.Rows.Count == 0)
   {
-    <div class="admin-empty" data-empty><i class="bx bx-file-blank"></i>No handed-in work matches these filters.</div>
+    <div class="admin-empty" data-empty><i class="bx bx-file-blank"></i>@T["No handed-in work matches these filters."]</div>
   }
   else
   {
     <div class="table-responsive">
       <table class="table admin-table mb-0" id="submissionTable">
         <thead>
-          <tr><th>Submitted</th><th>Student</th><th>Assignment · class</th><th>Attempt</th><th>Review</th><th>Student sees result</th><th>Responsible teacher</th></tr>
+          <tr><th>@T["Submitted"]</th><th>@T["Student"]</th><th>@T["Assignment · class"]</th><th>@T["Attempt"]</th><th>@T["Review"]</th><th>@T["Student sees result"]</th><th>@T["Responsible teacher"]</th></tr>
         </thead>
         <tbody>
           @foreach (var r in Model.Rows)
@@ -59,7 +59,7 @@
               <td>@r.AssignmentTitle<div class="small text-muted">@r.ClassName</div></td>
               <td>#@r.Attempt</td>
               <td><span class="badge bg-label-@AdminInsights.States.Tone(r.State)" data-review-state>@AdminInsights.States.Label(r.State)</span></td>
-              <td data-visible="@(r.VisibleToStudent ? "yes" : "no")">@(r.VisibleToStudent ? "Yes" : "Not yet")</td>
+              <td data-visible="@(r.VisibleToStudent ? "yes" : "no")">@(T[r.VisibleToStudent ? "Yes" : "Not yet"])</td>
               <td><a href="/Admin/Account/@r.TeacherId">@r.TeacherName</a></td>
             </tr>
           }
@@ -69,4 +69,4 @@
     <partial name="_Pager" model="Model.Page" />
   }
 </div>
-<p class="text-muted small mt-2">Source: saved attempts (StudentResults) handed in by students. Each attempt appears once; a repeated "Submit" request finds the same attempt, a new attempt is a new row. The review state is the teachers' review queue rule; "Student sees result" is the rule of the student's My work page.</p>
+<p class="text-muted small mt-2">@T["Source: saved attempts (StudentResults) handed in by students. Each attempt appears once; a repeated \"Submit\" request finds the same attempt, a new attempt is a new row. The review state is the teachers' review queue rule; \"Student sees result\" is the rule of the student's My work page."]</p>

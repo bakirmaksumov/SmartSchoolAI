@@ -1,3 +1,4 @@
+using SmartSchoolAI.Services.I18n;
 using System.Security.Cryptography;
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
@@ -75,7 +76,7 @@ public class CambridgeImportService
         if (details.Pages == 0) return new StartResult(null, false, "This file could not be opened as a PDF.");
         if (details.IsMarkScheme) return new StartResult(null, false, "This looks like a Mark Scheme. Start with the Question Paper; the mark scheme comes in step 2.");
         if (details.Code is not null && details.Code != "9709")
-            return new StartResult(null, false, $"This is a {details.Code} paper. Only Cambridge International AS & A Level Mathematics (9709) papers can be imported here.");
+            return new StartResult(null, false, UiText.L("This is a {0} paper. Only Cambridge International AS & A Level Mathematics (9709) papers can be imported here.", details.Code));
 
         var import = new CambridgeImport
         {

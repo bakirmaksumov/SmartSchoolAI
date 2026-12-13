@@ -1,7 +1,8 @@
 @model SmartSchoolAI.Services.AdminInsights.Overview
 @using SmartSchoolAI.Services
 @{
-    ViewData["Title"] = "Admin Overview";
+    ViewData["Title"] = T["Admin Overview"];
+    var en = UiText.Current == UiText.English;
     var s = Model.Scope;
     string Icon(string key) => key switch { "students" => "bx-group", "active" => "bx-check-circle", "submissions" => "bx-file", _ => "bx-error" };
     string Tone(string key) => key switch { "students" => "primary", "active" => "success", "submissions" => "info", _ => "warning" };
@@ -18,26 +19,26 @@
 
 <div class="admin-head">
   <div>
-    <h4 class="fw-bold">Administration</h4>
-    <div class="text-muted admin-scope" id="adminScope">School data · @s.Describe</div>
+    <h4 class="fw-bold">@T["Administration"]</h4>
+    <div class="text-muted admin-scope" id="adminScope">@T["School data"] · @s.Describe</div>
   </div>
   <form method="get" action="/Admin" class="admin-filters" id="overviewFilters">
-    <label class="small text-muted" for="period">Period</label>
+    <label class="small text-muted" for="period">@T["Period"]</label>
     <select class="form-select form-select-sm" id="period" name="period" onchange="this.form.submit()">
       @foreach (var p in AdminInsights.Periods)
       {
-        <option value="@p.Key" selected="@(p.Key == s.Period)">@p.Label</option>
+        <option value="@p.Key" selected="@(p.Key == s.Period)">@T[p.Label]</option>
       }
     </select>
-    <label class="small text-muted" for="classId">Class</label>
+    <label class="small text-muted" for="classId">@T["Class"]</label>
     <select class="form-select form-select-sm" id="classId" name="classId" onchange="this.form.submit()">
-      <option value="">All classes</option>
+      <option value="">@T["All classes"]</option>
       @foreach (var c in Model.Classes)
       {
         <option value="@c.Id" selected="@(c.Id == s.ClassId)">@c.Name@(c.IsArchived ? " (archived)" : "")</option>
       }
     </select>
-    <noscript><button class="btn btn-sm btn-primary">Apply</button></noscript>
+    <noscript><button class="btn btn-sm btn-primary">@T["Apply"]</button></noscript>
   </form>
 </div>
 
@@ -63,15 +64,15 @@
   <div class="col-lg-7">
     <div class="card h-100" id="submissionsByDay">
       <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
-        <h5 class="mb-0">Submissions by day</h5>
-        <span class="text-muted small">@total in the period · @SchoolTime.Label</span>
+        <h5 class="mb-0">@T["Submissions by day"]</h5>
+        <span class="text-muted small">@T["{0} in the period", total] · @SchoolTime.Label</span>
       </div>
       <div class="card-body">
         @if (!Model.AnySubmissionsEver)
         {
           <div class="admin-empty" data-chart-state="no-data">
             <i class="bx bx-data"></i>
-            No work has been handed in @(s.ClassId is null ? "in the school" : "in this class") yet, so there is nothing to chart.
+            @T[s.ClassId is null ? "No work has been handed in in the school yet, so there is nothing to chart." : "No work has been handed in in this class yet, so there is nothing to chart."]
           </div>
         }
         else
@@ -79,19 +80,19 @@
           @if (total == 0)
           {
             <div class="alert alert-secondary py-2 small mb-3" data-chart-state="zero">
-              No submissions in this period. Earlier work exists — choose a longer period to see it.
+              @T["No submissions in this period. Earlier work exists — choose a longer period to see it."]
             </div>
           }
-          <div id="dayChart" class="admin-chart" role="img" aria-label="Submissions per day; the table below lists the same numbers"></div>
+          <div id="dayChart" class="admin-chart" role="img" aria-label="@T["Submissions per day; the table below lists the same numbers"]"></div>
           <details class="mt-2">
-            <summary class="small text-muted">Show as a table</summary>
+            <summary class="small text-muted">@T["Show as a table"]</summary>
             <div class="table-responsive mt-2">
               <table class="table table-sm admin-table mb-0" id="dayTable">
-                <thead><tr><th>Day</th><th class="text-end">Submissions</th></tr></thead>
+                <thead><tr><th>@T["Day"]</th><th class="text-end">@T["Submissions"]</th></tr></thead>
                 <tbody>
                   @foreach (var d in Model.Days)
                   {
-                    <tr data-day="@d.Day.ToString("yyyy-MM-dd")"><td>@d.Day.ToString("ddd dd MMM")</td><td class="text-end"><a href="@d.Url">@d.Count</a></td></tr>
+                    <tr data-day="@d.Day.ToString("yyyy-MM-dd")"><td>@d.Day.ToString("ddd dd MMM", UiText.DateCulture)</td><td class="text-end"><a href="@d.Url">@d.Count</a></td></tr>
                   }
                 </tbody>
               </table>
@@ -104,12 +105,12 @@
 
   <div class="col-lg-5">
     <div class="card h-100" id="needsAttention">
-      <div class="card-header"><h5 class="mb-0">Needs attention</h5></div>
+      <div class="card-header"><h5 class="mb-0">@T["Needs attention"]</h5></div>
       <div class="card-body">
         <a class="admin-attention-item" href="/Admin/Submissions?@Q(("state", "review"), ("period", "all"))" data-attention="review">
           <i class="bx bx-file text-warning" aria-hidden="true"></i>
-          <span class="flex-grow-1"><span class="fw-semibold d-block">@Model.ReviewTotal submission@(Model.ReviewTotal == 1 ? "" : "s") awaiting review</span>
-            <span class="small text-muted">The teachers' review queue, now.</span></span>
+          <span class="flex-grow-1"><span class="fw-semibold d-block">@(en ? $"{Model.ReviewTotal} submission{(Model.ReviewTotal == 1 ? "" : "s")} awaiting review" : T["Awaiting review: {0}", Model.ReviewTotal])</span>
+            <span class="small text-muted">@T["The teachers' review queue, now."]</span></span>
           <i class="bx bx-chevron-right" aria-hidden="true"></i>
         </a>
         @if (Model.ReviewByTeacher.Count > 0)
@@ -118,8 +119,8 @@
             @foreach (var t in Model.ReviewByTeacher.Take(5))
             {
               <li class="d-flex justify-content-between gap-2 py-1 border-bottom" data-teacher="@t.TeacherId">
-                <span>Responsible: <a href="/Admin/Account/@t.TeacherId">@t.Name</a></span>
-                <a href="/Admin/Submissions?@Q(("state", "review"), ("period", "all"), ("teacherId", t.TeacherId.ToString()))">@t.Count waiting</a>
+                <span>@T["Responsible:"] <a href="/Admin/Account/@t.TeacherId">@t.Name</a></span>
+                <a href="/Admin/Submissions?@Q(("state", "review"), ("period", "all"), ("teacherId", t.TeacherId.ToString()))">@T["{0} waiting", t.Count]</a>
               </li>
             }
           </ul>
@@ -128,8 +129,8 @@
         {
           <a class="admin-attention-item" href="/Admin/Submissions?@Q(("state", "failed"), ("period", "all"))" data-attention="failed">
             <i class="bx bx-error-circle text-danger" aria-hidden="true"></i>
-            <span class="flex-grow-1"><span class="fw-semibold d-block">@Model.MarkingFailed submission@(Model.MarkingFailed == 1 ? "" : "s") where AI marking did not finish</span>
-              <span class="small text-muted">Saved; the teacher marks them or the AI retries.</span></span>
+            <span class="flex-grow-1"><span class="fw-semibold d-block">@(en ? $"{Model.MarkingFailed} submission{(Model.MarkingFailed == 1 ? "" : "s")} where AI marking did not finish" : T["AI marking did not finish: {0}", Model.MarkingFailed])</span>
+              <span class="small text-muted">@T["Saved; the teacher marks them or the AI retries."]</span></span>
             <i class="bx bx-chevron-right" aria-hidden="true"></i>
           </a>
         }
@@ -137,7 +138,7 @@
         {
           <a class="admin-attention-item" href="/Admin/Submissions?@Q(("state", "marking"), ("period", "all"))" data-attention="marking">
             <i class="bx bx-loader-circle text-info" aria-hidden="true"></i>
-            <span class="flex-grow-1"><span class="fw-semibold d-block">@Model.MarkingRunning being marked by AI now</span></span>
+            <span class="flex-grow-1"><span class="fw-semibold d-block">@T["{0} being marked by AI now", Model.MarkingRunning]</span></span>
             <i class="bx bx-chevron-right" aria-hidden="true"></i>
           </a>
         }
@@ -145,8 +146,8 @@
         {
           <a class="admin-attention-item" href="/Admin/System#imports" data-attention="imports">
             <i class="bx bx-upload text-danger" aria-hidden="true"></i>
-            <span class="flex-grow-1"><span class="fw-semibold d-block">@Model.FailedImports failed import@(Model.FailedImports == 1 ? "" : "s")</span>
-              <span class="small text-muted">Cambridge paper imports that stopped with an error.</span></span>
+            <span class="flex-grow-1"><span class="fw-semibold d-block">@(en ? $"{Model.FailedImports} failed import{(Model.FailedImports == 1 ? "" : "s")}" : T["Failed imports: {0}", Model.FailedImports])</span>
+              <span class="small text-muted">@T["Cambridge paper imports that stopped with an error."]</span></span>
             <i class="bx bx-chevron-right" aria-hidden="true"></i>
           </a>
         }
@@ -154,13 +155,13 @@
         {
           <a class="admin-attention-item" href="/Admin/System?period=@s.Period#ai" data-attention="ai">
             <i class="bx bx-bot text-danger" aria-hidden="true"></i>
-            <span class="flex-grow-1"><span class="fw-semibold d-block">@Model.AiFailures failed AI call@(Model.AiFailures == 1 ? "" : "s") in the period</span></span>
+            <span class="flex-grow-1"><span class="fw-semibold d-block">@(en ? $"{Model.AiFailures} failed AI call{(Model.AiFailures == 1 ? "" : "s")} in the period" : T["Failed AI calls in the period: {0}", Model.AiFailures])</span></span>
             <i class="bx bx-chevron-right" aria-hidden="true"></i>
           </a>
         }
         @if (Model.ReviewTotal == 0 && Model.MarkingFailed == 0 && Model.FailedImports == 0 && Model.AiFailures == 0)
         {
-          <p class="text-muted small mb-0" data-attention="none"><i class="bx bx-check me-1"></i>Nothing else needs attention.</p>
+          <p class="text-muted small mb-0" data-attention="none"><i class="bx bx-check me-1"></i>@T["Nothing else needs attention."]</p>
         }
       </div>
     </div>
@@ -169,18 +170,18 @@
 
 <div class="card mb-4" id="recentActivity">
   <div class="card-header d-flex justify-content-between align-items-center">
-    <h5 class="mb-0">Recent student activity</h5>
-    <a href="/Admin/Activity@(s.ClassId is { } cid ? $"?classId={cid}" : "")" class="small fw-semibold">View activity <i class="bx bx-chevron-right"></i></a>
+    <h5 class="mb-0">@T["Recent student activity"]</h5>
+    <a href="/Admin/Activity@(s.ClassId is { } cid ? $"?classId={cid}" : "")" class="small fw-semibold">@T["View activity"] <i class="bx bx-chevron-right"></i></a>
   </div>
   @if (Model.Recent.Count == 0)
   {
-    <div class="admin-empty" data-recent-state="empty"><i class="bx bx-time"></i>No student activity has been recorded yet.</div>
+    <div class="admin-empty" data-recent-state="empty"><i class="bx bx-time"></i>@T["No student activity has been recorded yet."]</div>
   }
   else
   {
     <div class="table-responsive">
       <table class="table admin-table mb-0">
-        <thead><tr><th>Time</th><th>Student</th><th>Event</th><th class="d-none d-md-table-cell">Context</th></tr></thead>
+        <thead><tr><th>@T["Time"]</th><th>@T["Student"]</th><th>@T["Event"]</th><th class="d-none d-md-table-cell">@T["Context"]</th></tr></thead>
         <tbody>
           @foreach (var r in Model.Recent)
           {
@@ -204,18 +205,18 @@
     (function () {
       const el = document.getElementById("dayChart");
       if (!el || !window.ApexCharts) return;
-      const days = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Days.Select(d => new { label = d.Day.ToString("ddd dd MMM"), count = d.Count, url = d.Url })));
+      const days = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Days.Select(d => new { label = d.Day.ToString("ddd dd MMM", UiText.DateCulture), count = d.Count, url = d.Url })));
       const style = getComputedStyle(document.documentElement);
       const color = (style.getPropertyValue("--bs-primary") || "#696cff").trim();
       new ApexCharts(el, {
         chart: { type: "bar", height: 260, toolbar: { show: false }, fontFamily: "inherit",
                  events: { dataPointSelection: (e, ctx, cfg) => { const d = days[cfg.dataPointIndex]; if (d) location.href = d.url; } } },
-        series: [{ name: "Submissions", data: days.map(d => d.count) }],
+        series: [{ name: window.t("Submissions"), data: days.map(d => d.count) }],
         xaxis: { categories: days.map(d => d.label), labels: { rotate: -45, hideOverlappingLabels: true } },
         yaxis: { min: 0, forceNiceScale: true, labels: { formatter: v => Math.round(v) } },
         colors: [color], plotOptions: { bar: { borderRadius: 4, columnWidth: days.length > 31 ? "90%" : "55%" } },
         dataLabels: { enabled: false }, grid: { strokeDashArray: 4 },
-        tooltip: { y: { formatter: v => `${v} submission${v === 1 ? "" : "s"} — click to open the list` } }
+        tooltip: { y: { formatter: v => (document.documentElement.lang || "en") === "en" ? `${v} submission${v === 1 ? "" : "s"} — click to open the list` : window.t("Submissions: {0} — click to open the list", v) } }
       }).render();
     })();
   </script>

@@ -13,7 +13,7 @@
     };
 }
 <link rel="stylesheet" href="~/css/cambridge-import.css" asp-append-version="true" />
-<nav aria-label="Import steps">
+<nav aria-label="@T["Import steps"]">
   <ol class="ci-stepper" id="importSteps">
     @for (var s = 1; s <= 4; s++)
     {
@@ -28,11 +28,11 @@
         }
         @if (url is not null)
         {
-          <a href="@url"><span class="ci-step-mark">@mark</span> <span class="ci-step-name">@CambridgeImportController.StepNames[s - 1]</span><span class="visually-hidden"> (@state)</span></a>
+          <a href="@url"><span class="ci-step-mark">@mark</span> <span class="ci-step-name">@T[CambridgeImportController.StepNames[s - 1]]</span><span class="visually-hidden"> (@T[state])</span></a>
         }
         else
         {
-          <span class="ci-step-mark">@mark</span> <span class="ci-step-name">@CambridgeImportController.StepNames[s - 1]</span><span class="visually-hidden"> (@state)</span>
+          <span class="ci-step-mark">@mark</span> <span class="ci-step-name">@T[CambridgeImportController.StepNames[s - 1]]</span><span class="visually-hidden"> (@T[state])</span>
         }
       </li>
     }

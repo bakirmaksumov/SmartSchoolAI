@@ -7,6 +7,7 @@
 
   var page = document.getElementById('assignmentPage');
   if (!page) return;
+  var tr = function (s) { var a = [].slice.call(arguments, 1); return window.t ? window.t.apply(null, arguments) : s.replace(/\{(\d+)\}/g, function (_, i) { return a[i]; }); };
 
   var assignmentId = page.dataset.assignment;
   // Read before the address is tidied up below.
@@ -70,9 +71,9 @@
       if (on) shown++;
     });
     var count = document.getElementById('showingCount');
-    if (count) count.textContent = rows.length ? 'Showing ' + shown + ' of ' + rows.length + '.' : '';
+    if (count) count.textContent = rows.length ? tr('Showing {0} of {1}.', shown, rows.length) : '';
     var label = document.getElementById('filterLabel');
-    if (label) label.textContent = FILTER_LABELS[state.filter] || '';
+    if (label) label.textContent = FILTER_LABELS[state.filter] ? tr(FILTER_LABELS[state.filter]) : '';
     var clear = document.getElementById('clearFilter');
     if (clear) clear.classList.toggle('d-none', state.filter === 'all');
     document.querySelectorAll('#liveCounters [data-filter]').forEach(function (c) {
@@ -213,7 +214,7 @@
 
     page.dataset.signature = frag.dataset.signature;
     applyRows();
-    if (changed) announcer.textContent = changed === 1 ? 'One student row was updated.' : changed + ' student rows were updated.';
+    if (changed) announcer.textContent = changed === 1 ? tr('One student row was updated.') : tr('Student rows updated: {0}.', changed);
   }
 
   var polling = false;

@@ -1,4 +1,5 @@
 using System.Globalization;
+using SmartSchoolAI.Services.I18n;
 using System.Reflection;
 using System.Security.Claims;
 using System.Text.Json;
@@ -72,13 +73,13 @@ public class AdminController : Controller
 
         var words = new List<string>();
         if (filter.State is { } st) words.Add(AdminInsights.States.Label(st));
-        if (classId is { } c) words.Add(classes.FirstOrDefault(x => x.Id == c)?.Name ?? "one class");
-        if (teacherId is { } t) words.Add("classes of " + (await _db.Users.Where(u => u.Id == t).Select(u => u.FullName).FirstOrDefaultAsync() ?? "one teacher"));
-        if (studentId is { } s) words.Add(await _db.Users.Where(u => u.Id == s).Select(u => u.FullName).FirstOrDefaultAsync() ?? "one student");
-        if (assignmentId is { } a) words.Add(await _db.Assignments.Where(x => x.Id == a).Select(x => x.Title).FirstOrDefaultAsync() ?? "one assignment");
-        words.Add(fromDay is null && toDay is null ? "all dates"
-                  : fromDay == toDay ? $"on {fromDay!.Value.ToString("dd MMM yyyy", CultureInfo.InvariantCulture)}"
-                  : $"{(fromDay is { } f ? f.ToString("dd MMM yyyy", CultureInfo.InvariantCulture) : "…")} – {(toDay is { } e ? e.ToString("dd MMM yyyy", CultureInfo.InvariantCulture) : "today")}");
+        if (classId is { } c) words.Add(classes.FirstOrDefault(x => x.Id == c)?.Name ?? UiText.L("one class"));
+        if (teacherId is { } t) words.Add(UiText.L("classes of {0}", await _db.Users.Where(u => u.Id == t).Select(u => u.FullName).FirstOrDefaultAsync() ?? UiText.L("one teacher")));
+        if (studentId is { } s) words.Add(await _db.Users.Where(u => u.Id == s).Select(u => u.FullName).FirstOrDefaultAsync() ?? UiText.L("one student"));
+        if (assignmentId is { } a) words.Add(await _db.Assignments.Where(x => x.Id == a).Select(x => x.Title).FirstOrDefaultAsync() ?? UiText.L("one assignment"));
+        words.Add(fromDay is null && toDay is null ? UiText.L("all dates")
+                  : fromDay == toDay ? UiText.L("on {0}", fromDay!.Value.ToString("dd MMM yyyy", UiText.DateCulture))
+                  : $"{(fromDay is { } f ? f.ToString("dd MMM yyyy", UiText.DateCulture) : "…")} – {(toDay is { } e ? e.ToString("dd MMM yyyy", UiText.DateCulture) : UiText.L("today"))}");
 
         return View(new AdminSubmissionsViewModel
         {
@@ -119,7 +120,7 @@ public class AdminController : Controller
             var scope = AdminInsights.ResolveScope(activeIn, classId, Now);
             var ids = (await _insights.ActiveStudentIdsAsync(classId, scope.FromUtc, scope.ToUtc)).ToList();
             users = users.Where(u => ids.Contains(u.Id));
-            activeLabel = $"Active students · {scope.Describe}";
+            activeLabel = $"{UiText.L("Active students")} · {scope.Describe}";
         }
         else activeIn = null;
 
@@ -230,12 +231,12 @@ public class AdminController : Controller
         if (user is null) return NotFound();
         if (userId == CurrentUserId)
         {
-            TempData["Error"] = "Change your own password on My Profile.";
+            TempData["Error"] = UiText.L("Change your own password on My Profile.");
             return RedirectToAction(nameof(Account), new { id = userId });
         }
         if (string.IsNullOrWhiteSpace(newPassword) || newPassword.Length < 8)
         {
-            TempData["Error"] = "The new password must be at least 8 characters.";
+            TempData["Error"] = UiText.L("The new password must be at least 8 characters.");
             return RedirectToAction(nameof(Account), new { id = userId });
         }
 
@@ -270,12 +271,12 @@ public class AdminController : Controller
         if (user is null) return NotFound();
         if (userId == CurrentUserId)
         {
-            TempData["Error"] = "You cannot deactivate your own account.";
+            TempData["Error"] = UiText.L("You cannot deactivate your own account.");
             return RedirectToAction(nameof(Account), new { id = userId });
         }
         if (user.Role.Name == Role.Admin && await _db.Users.CountAsync(u => u.IsActive && u.Role.Name == Role.Admin) <= 1)
         {
-            TempData["Error"] = "This is the last active administrator.";
+            TempData["Error"] = UiText.L("This is the last active administrator.");
             return RedirectToAction(nameof(Account), new { id = userId });
         }
         if (user.IsActive)
@@ -287,7 +288,7 @@ public class AdminController : Controller
             AccountStatusGuard.Forget(_cache, userId);
             ActivityLog.Record(_env, "AccountDeactivated", Role.Admin, CurrentUserId, $"user={userId}");
         }
-        TempData["Success"] = $"{user.FullName}'s account is deactivated. Their open sessions end at their next request; their records are kept.";
+        TempData["Success"] = UiText.L("{0}'s account is deactivated. Their open sessions end at their next request; their records are kept.", user.FullName);
         return RedirectToAction(nameof(Account), new { id = userId });
     }
 
@@ -307,7 +308,7 @@ public class AdminController : Controller
             AccountStatusGuard.Forget(_cache, userId);
             ActivityLog.Record(_env, "AccountRestored", Role.Admin, CurrentUserId, $"user={userId}");
         }
-        TempData["Success"] = $"{user.FullName}'s account is active again.";
+        TempData["Success"] = UiText.L("{0}'s account is active again.", user.FullName);
         return RedirectToAction(nameof(Account), new { id = userId });
     }
 
