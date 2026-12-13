@@ -1,0 +1,298 @@
+{
+  "t09466": {
+    "uz": "Aylanuvchi strelka 100 marta aylantiriladi va har safar tushgan ball qayd etiladi. ⟦0⟧ ni 100 ta kuzatuv yig‘indisini ifodalovchi tasodifiy miqdor deb oling. ⟦1⟧ ning taxminiy taqsimotini yozing.",
+    "ru": "Вертушку вращают 100 раз и записывают каждый результат. Пусть ⟦0⟧ — случайная величина, равная сумме 100 наблюдений. Запишите приближённое распределение ⟦1⟧."
+  },
+  "t09467": {
+    "uz": "S ~ N( o‘rta qiymat =",
+    "ru": "S ~ N(среднее значение ="
+  },
+  "t09468": {
+    "uz": "100 ta kuzatuv yig‘indisi 350 dan kam bo‘lish ehtimolini normal taqsimotdan foydalanib hisoblang. Bu vaziyatda nima uchun normal taqsimotdan foydalanish mumkinligini tushuntiring.",
+    "ru": "Используя нормальное распределение, вычислите вероятность того, что сумма 100 наблюдений меньше 350. Объясните, почему в данной ситуации можно использовать нормальное распределение."
+  },
+  "t09469": {
+    "uz": "B1 markaziy limit teoremasi: ⟦0⟧ katta, shuning uchun ⟦1⟧ taxminan normal taqsimotga ega.",
+    "ru": "B1 Центральная предельная теорема: ⟦0⟧ велико, поэтому ⟦1⟧ приблизительно имеет нормальное распределение."
+  },
+  "t09470": {
+    "uz": "Ballar butun sonlar, shuning uchun 349.5 dan foydalaning: ⟦0⟧. Markaziy limit teoremasiga ko‘ra, ⟦1⟧ taxminan normal taqsimotga ega (⟦2⟧ katta).",
+    "ru": "Результаты — целые числа, поэтому используйте 349.5: ⟦0⟧. Согласно центральной предельной теореме, ⟦1⟧ приблизительно имеет нормальное распределение (⟦2⟧ велико)."
+  },
+  "t09471": {
+    "uz": "Muayyan markadagi shamning yonish vaqti (daqiqalarda) o‘rta qiymati 90 va standart chetlanishi 15.6 bo‘lgan normal taqsimotga ega deb modellashtirilishi mumkin. Har biri avvalgi sham o‘chgandan so‘ng darhol yoqiladigan beshta shamdan iborat tasodifiy tanlanmaning jami yonish vaqti 500 daqiqa yoki undan kam bo‘lish ehtimolini toping.",
+    "ru": "Время горения свечи определённой марки в минутах можно моделировать нормальным распределением со средним значением 90 и стандартным отклонением 15.6. Найдите вероятность того, что случайная выборка из пяти свечей, каждую из которых зажигают сразу после того, как догорит предыдущая, будет гореть в общей сложности не более 500 минут."
+  },
+  "t09472": {
+    "uz": "Jami ⟦0⟧: ⟦1⟧.",
+    "ru": "Итого ⟦0⟧: ⟦1⟧."
+  },
+  "t09473": {
+    "uz": "O‘rta qiymati 15 va dispersiyasi 9 bo‘lgan normal taqsimotdan 35 ta kuzatuvdan iborat tasodifiy tanlanma olinadi. Agar ⟦0⟧ tanlanma o‘rta qiymati bo‘lsa, quyidagilarni toping:",
+    "ru": "Из нормального распределения со средним значением 15 и дисперсией 9 берут случайную выборку из 35 наблюдений. Если ⟦0⟧ — выборочное среднее, найдите:"
+  },
+  "t09474": {
+    "uz": "⟦0⟧ ning qiymatini toping, bunda ⟦1⟧.",
+    "ru": "значение ⟦0⟧, где ⟦1⟧."
+  },
+  "t09475": {
+    "uz": "Sport to‘garagida qobiliyatlari teng bo‘lgan 12 nafar bola bor. Jamil to‘garak nomidan qatnashish uchun shu bolalardan birini tasodifiy ravishda tanlamoqchi. Bolalar 1, 2, 3 va hokazo tarzda 12 gacha raqamlangan. So‘ng Jamil 1 dan 6 gacha raqamlangan ikkita oddiy simmetrik kubikni tashlaydi va tushgan ballar yig‘indisini topadi. U raqami tushgan ballar yig‘indisiga teng bo‘lgan bolani tanlaydi.",
+    "ru": "В спортивном клубе есть 12 одинаково талантливых детей. Джамиль хочет случайным образом выбрать одного из них, чтобы представить клуб. Дети пронумерованы от 1 до 12. Затем Джамиль бросает два обычных правильных кубика, каждый из которых пронумерован от 1 до 6, и находит сумму выпавших очков. Он выбирает ребёнка, номер которого совпадает с суммой выпавших очков."
+  },
+  "t09476": {
+    "uz": "Nima uchun bu usul bolani tanlashda nosimmetrik ekanini tushuntiring.",
+    "ru": "Объясните, почему этот способ выбора ребёнка является несимметричным."
+  },
+  "t09477": {
+    "uz": "B1 1-raqamli bolani tanlab bo‘lmaydi / yig‘indilar teng ehtimolli emas. B1 Masalan, 7 ning ehtimolligi ⟦0⟧, 2 ning esa ⟦1⟧.",
+    "ru": "B1 Ребёнка 1 нельзя выбрать / суммы не равновероятны. B1 Например, вероятность выпадения 7 равна ⟦0⟧, а вероятность выпадения 2 равна ⟦1⟧."
+  },
+  "t09478": {
+    "uz": "Tushgan ballar yig‘indilarining ehtimolliklari bir xil emas (1-raqamli bolani hech qachon tanlab bo‘lmaydi; 7 eng ehtimolli).",
+    "ru": "Не все суммы выпавших очков имеют одинаковую вероятность (ребёнка 1 нельзя выбрать; 7 — наиболее вероятная сумма)."
+  },
+  "t09479": {
+    "uz": "Bolani tanlashning xolis usulini qisqacha tavsiflang.",
+    "ru": "Кратко опишите способ, при котором все дети имеют равные шансы быть выбранными."
+  },
+  "t09480": {
+    "uz": "B1 har bir bolaga ⟦0⟧ ehtimollik beradigan usul. B1 aniq tavsiflangan (masalan, 1–12 oralig‘idan tashqaridagi raqamlar qanday e’tiborga olinmasligi).",
+    "ru": "B1 Способ, дающий каждому ребёнку вероятность ⟦0⟧. B1 Чётко описанный способ (например, как игнорировать числа, не входящие в диапазон 1–12)."
+  },
+  "t09481": {
+    "uz": "Har qanday yaroqli usul: tasodifiy sonlar jadvallari, shlyapadan tortib olinadigan raqam yozilgan qog‘oz bo‘laklari, kalkulyator yoki elektron jadvaldagi tasodifiy sonlar funksiyasi va hokazo.",
+    "ru": "Любой подходящий способ: таблицы случайных чисел, пронумерованные бумажки, которые вытягивают из шляпы, функция генерации случайных чисел в калькуляторе или электронной таблице и т. д."
+  },
+  "t09482": {
+    "uz": "Dominic o‘z sinfidagi 150 nafar o‘quvchidan besh nafardan iborat tasodifiy tanlanma olmoqchi. U o‘quvchilarni 1 dan 150 gacha raqamlaydi. So‘ng kalkulyator yordamida 0 va 1 orasidagi beshta tasodifiy son hosil qiladi. Har bir tasodifiy sonni 150 ga ko‘paytiradi va o‘quvchi raqamini olish uchun natijani keyingi butun songacha yaxlitlaydi.",
+    "ru": "Доминик хочет выбрать случайную выборку из пяти учеников из 150 учеников своего года обучения. Он нумерует учеников от 1 до 150. Затем с помощью калькулятора генерирует пять случайных чисел от 0 до 1. Он умножает каждое случайное число на 150 и округляет результат вверх до ближайшего целого числа, получая номер ученика."
+  },
+  "t09483": {
+    "uz": "Dominic hosil qilgan birinchi tasodifiy son 0.392 ga teng. Shu tasodifiy son hosil qiladigan o‘quvchi raqamini toping.",
+    "ru": "Первое случайное число Доминика равно 0.392. Найдите номер ученика, который получается из этого случайного числа."
+  },
+  "t09484": {
+    "uz": "o‘quvchi raqami =",
+    "ru": "номер ученика ="
+  },
+  "t09485": {
+    "uz": "⟦0⟧, yuqoriga qarab yaxlitlanganda: 59.",
+    "ru": "⟦0⟧, округлённое вверх: 59."
+  },
+  "t09486": {
+    "uz": "Dominicning ikkinchi o‘quvchi raqami 104 ga teng. Shu o‘quvchi raqamini hosil qilishi mumkin bo‘lgan tasodifiy sonni toping.",
+    "ru": "Второй полученный номер ученика у Доминика — 104. Найдите возможное случайное число, которое даст этот номер ученика."
+  },
+  "t09487": {
+    "uz": "tasodifiy son =",
+    "ru": "случайное число ="
+  },
+  "t09488": {
+    "uz": "3 ta ahamiyatli raqamgacha 0.687 dan 0.693 gacha bo‘lgan istalgan qiymat: ⟦0⟧.",
+    "ru": "Любое значение от 0.687 до 0.693 (3 значащие цифры): ⟦0⟧."
+  },
+  "t09489": {
+    "uz": "Nima uchun beshta tasodifiy son beshta o‘quvchi raqamidan iborat tanlanma olish uchun yetarli bo‘lmasligi mumkinligini qisqacha tushuntiring.",
+    "ru": "Кратко объясните, почему пяти случайных чисел может быть недостаточно для получения выборки из пяти номеров учеников."
+  },
+  "t09490": {
+    "uz": "B1 bir xil o‘quvchi raqami ikki marta chiqishi mumkin.",
+    "ru": "B1 Один и тот же номер ученика может выпасть дважды."
+  },
+  "t09491": {
+    "uz": "Takroriy raqamlar chiqishi mumkin, shuning uchun yana bir tasodifiy son tanlash kerak bo‘ladi.",
+    "ru": "Возможны повторения, поэтому потребуется выбрать ещё одно случайное число."
+  },
+  "t09492": {
+    "uz": "Ma’lumki, muayyan gazetadagi har kungi bosh maqolada mavjud so‘zlar soni ⟦0⟧ o‘rta qiymati 352 va dispersiyasi 29 bo‘lgan normal taqsimotga ega deb modellashtirilishi mumkin. Tadqiqotchi 10 ta bosh maqoladan tasodifiy tanlanma olib, ⟦2⟧ ning tanlanma o‘rta qiymati ⟦1⟧ ni topadi.",
+    "ru": "Известно, что количество ⟦0⟧ слов в передовой статье, публикуемой ежедневно в определённой газете, можно моделировать нормальным распределением со средним значением 352 и дисперсией 29. Исследователь берёт случайную выборку из 10 передовых статей и находит выборочное среднее значение ⟦1⟧ для ⟦2⟧."
+  },
+  "t09493": {
+    "uz": "⟦0⟧ ning taqsimotini yozing va parametrlarning qiymatlarini ko‘rsating.",
+    "ru": "Укажите распределение ⟦0⟧, указав значения всех параметров."
+  },
+  "t09494": {
+    "uz": "N̄ ~ N( o‘rta qiymat =",
+    "ru": "N̄ ~ N(среднее значение ="
+  },
+  "t09495": {
+    "uz": "⟦0⟧ ni toping.",
+    "ru": "Найдите ⟦0⟧."
+  },
+  "t09496": {
+    "uz": "Jyothi o‘z sinfidagi 82 nafar o‘quvchidan 5 nafardan iborat vakillik tanlanmasini olmoqchi.",
+    "ru": "Джоти хочет выбрать репрезентативную выборку из 5 учеников из 82 учеников своего года обучения."
+  },
+  "t09497": {
+    "uz": "U oshxonaga borib, o‘z sinfidagi besh nafar o‘quvchi o‘tirgan stolni tanlashni va shu besh kishini tanlanma sifatida olishni o‘ylaydi. Bu usul nima uchun qoniqarsiz ekaniga ikkita sabab keltiring.",
+    "ru": "Она рассматривает возможность прийти в столовую, выбрать стол, за которым сидят пять учеников из её года обучения, и использовать этих пятерых в качестве выборки. Назовите две причины, по которым этот метод неудовлетворителен."
+  },
+  "t09498": {
+    "uz": "Ikkita sabab…",
+    "ru": "Две причины…"
+  },
+  "t09499": {
+    "uz": "B1 Bir stolda o‘tirgan o‘quvchilar do‘st / o‘xshash bo‘lishi mumkin. B1 Faqat oshxonadan foydalanadigan o‘quvchilarni tanlash mumkin.",
+    "ru": "B1 Учащиеся, сидящие за одним столом, скорее всего, друзья / похожи друг на друга. B1 Можно выбрать только учащихся, которые пользуются столовой."
+  },
+  "t09500": {
+    "uz": "Ular bir stolda o‘tirishsa, do‘st bo‘lishlari mumkin; bu usulda faqat oshxonadan foydalanadiganlar hisobga olinadi.",
+    "ru": "Они, скорее всего, друзья, если сидят за одним столом; учитываются только люди, которые пользуются столовой."
+  },
+  "t09501": {
+    "uz": "Jyothi boshqa usuldan foydalanishga qaror qildi. U o‘z yilidagi barcha o‘quvchilarga 1 dan 82 gacha raqam berdi. So‘ng kalkulyatoridan foydalanib, quyidagi tasodifiy sonlarni hosil qildi: 231492 762305 346280. Bu sonlardan u 23, 14, 76, 5, 34 va 62 o‘quvchi raqamlarini oldi. Jyothi bu o‘quvchi raqamlarini tasodifiy sonlar ro‘yxatidan qanday olganini tushuntiring.",
+    "ru": "Джоти решает использовать другой метод. Она нумерует всех учащихся своего года обучения от 1 до 82. Затем она использует калькулятор и получает следующие случайные числа: 231492 762305 346280. Из этих чисел она получает номера учащихся 23, 14, 76, 5, 34 и 62. Объясните, как Джоти получила эти номера учащихся из списка случайных чисел."
+  },
+  "t09502": {
+    "uz": "B1 Sonlarni 2 xonali guruhlarga ajrating. B1 82 dan katta sonlarni (va 00 ni) hisobga olmang. B1 Takrorlangan sonlarni hisobga olmang.",
+    "ru": "B1 Разбить на двузначные числа. B1 Не учитывать числа больше 82 (и 00). B1 Не учитывать повторяющиеся числа."
+  },
+  "t09503": {
+    "uz": "U sonlarni tartib bilan 2 xonali guruhlarga ajratdi, 82 dan katta sonlarni hisobga olmadi va takrorlangan sonlarni chiqarib tashladi.",
+    "ru": "Она брала двузначные числа по порядку, не учитывала числа больше 82 и повторяющиеся числа."
+  },
+  "t09504": {
+    "uz": "Jurnal muharriri jurnalning kelajagi haqida o‘quvchilarning fikrlarini tasodifiy tanlanma orqali bilmoqchi.",
+    "ru": "Редактор журнала хочет узнать мнение случайной выборки читателей о будущем журнала."
+  },
+  "t09505": {
+    "uz": "Muharrir yordamchisi jurnalning bir soniga o‘quvchilar to‘ldirib, qaytarib yuborishi uchun so‘rovnoma kiritishni taklif qildi. So‘rovnomani qaytarib yuborgan o‘quvchilar nima uchun tasodifiy tanlanmani tashkil etmasligining ikkita sababini yozing.",
+    "ru": "Заместитель редактора предлагает опубликовать в одном из выпусков журнала анкету, которую читатели смогут заполнить и отправить обратно. Укажите две причины, по которым читатели, отправившие анкету обратно, не образовали бы случайную выборку."
+  },
+  "t09506": {
+    "uz": "B1 Faqat jurnalning o‘sha sonini o‘qiganlar. B1 Faqat javob berishni o‘zlari tanlaganlar.",
+    "ru": "B1 Только читатели этого выпуска. B1 Только те, кто решил ответить (самоотбор)."
+  },
+  "t09507": {
+    "uz": "Tanlanmaga faqat jurnalning o‘sha sonini o‘qiganlar kiradi; unga faqat so‘rovnomani to‘ldirib, qaytarishga yetarlicha qiziqqan o‘quvchilar kiradi.",
+    "ru": "В выборку входят только читатели этого выпуска; в неё входят только те читатели, которым достаточно важно высказать своё мнение, чтобы заполнить анкету и отправить её обратно."
+  },
+  "t09508": {
+    "uz": "Muharrir 7302 nafar doimiy o‘quvchidan 50 nafarini tasodifiy tanlash uchun tasodifiy sonlar jadvalidan foydalanishga qaror qildi. Bu doimiy o‘quvchilarga 1 dan 7302 gacha raqam berilgan. Muharrir jadvaldan olgan dastlabki tasodifiy sonlar quyidagicha: 49757 80239 52038 60882. Tanlanmadagi dastlabki uchta o‘quvchini tanlash uchun ushbu tasodifiy sonlardan foydalaning.",
+    "ru": "Редактор решает использовать таблицу случайных чисел, чтобы выбрать случайную выборку из 50 читателей среди 7302 постоянных читателей. Эти постоянные читатели пронумерованы от 1 до 7302. Вот первые случайные числа, полученные редактором из таблицы: 49757 80239 52038 60882. Используйте эти случайные числа, чтобы выбрать первых трёх участников выборки."
+  },
+  "t09509": {
+    "uz": "Uchta o‘quvchi raqami…",
+    "ru": "Номера трёх читателей…"
+  },
+  "t09510": {
+    "uz": "B1 Sonlarni ketma-ket 4 xonali guruhlarga ajrating, 7302 dan kattalarini hisobga olmang. B1 4975, 3952, 386 (yoki 4975, 5203, 6088).",
+    "ru": "B1 Четырёхзначные числа по порядку, не учитывая числа больше 7302. B1 4975, 3952, 386 (или 4975, 5203, 6088)."
+  },
+  "t09511": {
+    "uz": "4 xonali sonlarni tartib bilan olsak: 4975, 3952, (0)386 — yoki har bir blokning dastlabki to‘rtta raqamidan foydalansak: 4975, 5203, 6088.",
+    "ru": "Если брать четырёхзначные числа по порядку: 4975, 3952, (0)386 — или, используя первые четыре цифры каждого блока: 4975, 5203, 6088."
+  },
+  "t09512": {
+    "uz": "Muayyan turdagi boshqotirmani yechishga ketadigan vaqt normal taqsimotga ega bo‘lib, o‘rta qiymati 48.8 minut va standart chetlanishi 15.6 minut. ⟦0⟧ tasodifiy tanlangan kishining ushbu turdagi boshqotirmani yechishga sarflagan vaqtini (minutlarda) ifodalaydi. 5 kishidan iborat tasodifiy tanlanmalarda sarflangan vaqtlar qayd etiladi. Har bir tanlanma uchun o‘rta vaqt ⟦1⟧ hisoblanadi.",
+    "ru": "Время, которое требуется людям для решения головоломки определённого типа, имеет нормальное распределение со средним значением 48.8 минут и стандартным отклонением 15.6 минут. Случайная величина ⟦0⟧ представляет время в минутах, затраченное случайно выбранным человеком на решение головоломки этого типа. Записывают время, затраченное случайными выборками из 5 человек. Для каждой выборки вычисляют среднее время ⟦1⟧."
+  },
+  "t09513": {
+    "uz": "⟦0⟧ ning taqsimotini yozing va parametrlarning qiymatlarini ko‘rsating.",
+    "ru": "Укажите распределение ⟦0⟧, указав значения всех параметров."
+  },
+  "t09514": {
+    "uz": "X̄ ~ N( o‘rta qiymat =",
+    "ru": "X̄ ~ N( среднее значение ="
+  },
+  "t09515": {
+    "uz": "⟦0⟧ ni toping.",
+    "ru": "Найдите ⟦0⟧."
+  },
+  "t09516": {
+    "uz": "Bosh to‘plamlar va tanlanmalar, tasodifiy tanlash usullari va nosimmetriklik, shuningdek, markaziy limit teoremasini o‘z ichiga olgan tanlanma o‘rta qiymatining taqsimoti.",
+    "ru": "Генеральные совокупности и выборки, методы случайного отбора и смещение, а также распределение выборочного среднего, включая центральную предельную теорему."
+  },
+  "t09517": {
+    "uz": "Biz butun bosh to‘plamni kamdan-kam hollarda o‘lchaymiz. Har bir a’zoning tanlanish imkoniyati bir xil bo‘ladigan qilib olingan tasodifiy tanlanma bosh to‘plam haqida xulosa chiqarish imkonini beradi — tanlanma o‘rta qiymatining taqsimoti bashorat qilinadigan bo‘lib, bosh to‘plam o‘rta qiymati atrofida markazlashadi va tanlanma kattalashgan sari kamroq tarqaladi.",
+    "ru": "Мы редко измеряем всю генеральную совокупность. Случайная выборка, выбранная так, чтобы каждый элемент имел одинаковую вероятность отбора, позволяет делать выводы о генеральной совокупности — а выборочное среднее имеет предсказуемое распределение, центр которого находится в точке среднего значения генеральной совокупности; чем больше выборка, тем меньше разброс."
+  },
+  "t09518": {
+    "uz": "bosh to‘plamlar, tanlanmalar, parametrlar va statistik ko‘rsatkichlarni farqlash",
+    "ru": "различать генеральные совокупности, выборки, параметры и статистики"
+  },
+  "t09519": {
+    "uz": "nosimmetrik usullarni aniqlash va tasodifiy tanlanmani tanlash uchun tasodifiy sonlardan foydalanish",
+    "ru": "распознавать несимметричные методы и использовать случайные числа для отбора случайной выборки"
+  },
+  "t09520": {
+    "uz": "normal bosh to‘plamlar uchun ⟦0⟧ dan foydalanish",
+    "ru": "использовать ⟦0⟧ для нормально распределённых генеральных совокупностей"
+  },
+  "t09521": {
+    "uz": "har qanday bosh to‘plamdan olingan katta tanlanmalar uchun markaziy limit teoremasidan foydalanish",
+    "ru": "использовать центральную предельную теорему для больших выборок из любой генеральной совокупности"
+  },
+  "t09522": {
+    "uz": "tanlanma o‘rta qiymatlari va yig‘indilari uchun ehtimollarni topish",
+    "ru": "находить вероятности для выборочных средних и сумм"
+  },
+  "t09523": {
+    "uz": "Bitta tashrif davomiyligining taqsimoti (keng) va 50 ta tashrif davomiyligining o‘rta qiymati taqsimoti (tor); ikkalasi ham 2.4 atrofida markazlashgan",
+    "ru": "Распределение времени одного посещения (широкое) и распределение среднего времени 50 посещений (узкое); оба распределения имеют центр в точке 2.4"
+  },
+  "t09524": {
+    "uz": "bitta tashrif",
+    "ru": "одно посещение"
+  },
+  "t09525": {
+    "uz": "50 ta tashrifning o‘rta qiymati",
+    "ru": "среднее значение для 50 посещений"
+  },
+  "t09526": {
+    "uz": "Ikkalasi ham ⟦0⟧ atrofida markazlashgan; tanlanma o‘rta qiymatining standart chetlanishi ⟦1⟧ ga teng.",
+    "ru": "Оба распределения имеют центр в точке ⟦0⟧; стандартное отклонение выборочного среднего равно ⟦1⟧."
+  },
+  "t09527": {
+    "uz": "Bosh to‘plam",
+    "ru": "Генеральная совокупность"
+  },
+  "t09528": {
+    "uz": "barcha a’zolar",
+    "ru": "все элементы"
+  },
+  "t09529": {
+    "uz": "O‘rganilayotgan butun guruh.",
+    "ru": "Вся группа, представляющая интерес."
+  },
+  "t09530": {
+    "uz": "Tanlanma",
+    "ru": "Выборка"
+  },
+  "t09531": {
+    "uz": "tanlab olingan qism",
+    "ru": "выбранная подгруппа"
+  },
+  "t09532": {
+    "uz": "Haqiqatan o‘rganilgan a’zolar.",
+    "ru": "Элементы, которые фактически изучаются."
+  },
+  "t09533": {
+    "uz": "Tasodifiy tanlanma",
+    "ru": "Случайная выборка"
+  },
+  "t09534": {
+    "uz": "har bir a’zo uchun tanlanish imkoniyati teng",
+    "ru": "одинаковая вероятность для каждого элемента"
+  },
+  "t09535": {
+    "uz": "O‘lchami ⟦0⟧ bo‘lgan har bir mumkin bo‘lgan tanlanmaning tanlanish ehtimoli bir xil.",
+    "ru": "Каждая возможная выборка объёма ⟦0⟧ равновероятна."
+  },
+  "t09536": {
+    "uz": "Nosimmetriklik",
+    "ru": "Смещение"
+  },
+  "t09537": {
+    "uz": "ayrim a’zolarning muntazam ravishda ortiqcha yoki kam vakillik qilishi",
+    "ru": "систематическое чрезмерное или недостаточное представительство"
+  },
+  "t09538": {
+    "uz": "Ayrim a’zolarga ustunlik beradigan usul.",
+    "ru": "Метод, который отдаёт предпочтение некоторым элементам."
+  },
+  "t09539": {
+    "uz": "Tanlanmaning o‘rta qiymati",
+    "ru": "Среднее значение выборки"
+  }
+}

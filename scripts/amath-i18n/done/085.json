@@ -1,0 +1,466 @@
+{
+  "t09350": {
+    "uz": "Po(2): 0.143.",
+    "ru": "Po(2): 0.143."
+  },
+  "t09351": {
+    "uz": "Istalgan ikkita alohida 4 oylik davrda jami 7 ta katta qor ko‘chkisi sodir bo‘lish ehtimolligini toping.",
+    "ru": "Найдите вероятность того, что за любые два отдельных периода по 4 месяца в общей сложности произойдёт 7 крупных лавин."
+  },
+  "t09352": {
+    "uz": "Po⟦0⟧: 0.118.",
+    "ru": "Po⟦0⟧: 0.118."
+  },
+  "t09353": {
+    "uz": "20 yillik davr ichida jami 137 tadan kam katta qor ko‘chkisi sodir bo‘lish ehtimolligini toping.",
+    "ru": "Найдите вероятность того, что за период в 20 лет произойдёт меньше 137 крупных лавин."
+  },
+  "t09354": {
+    "uz": "Vaqt yoki fazodagi tasodifiy hodisalar uchun Puasson taqsimoti, turli oraliqlar uchun chastotani masshtablash, binomial taqsimotni Puasson taqsimoti orqali va Puasson taqsimotini normal taqsimot orqali taqribiy hisoblash hamda Puasson o‘rta qiymati uchun gipotezalarni tekshirish.",
+    "ru": "Распределение Пуассона для случайных событий во времени или пространстве, пересчёт интенсивности для разных промежутков, приближение биномиального распределения распределением Пуассона, а распределения Пуассона — нормальным распределением, а также проверки гипотез о среднем значении распределения Пуассона."
+  },
+  "t09355": {
+    "uz": "Yakkaholda, mustaqil va o‘zgarmas o‘rtacha tezlikda sodir bo‘ladigan hodisalar — elektron xatlarning kelishi, matodagi nuqsonlar, o‘yindagi gollar — Puasson taqsimoti orqali hisoblanadi. Bitta son, ⟦0⟧ o‘rta qiymat, uni to‘liq tavsiflaydi.",
+    "ru": "События, происходящие по одному, независимо и с постоянной средней интенсивностью, — например, приходящие электронные письма, дефекты ткани, голы в матче, — подсчитываются с помощью распределения Пуассона. Его полностью описывает одно число — среднее значение ⟦0⟧."
+  },
+  "t09356": {
+    "uz": "o‘rta qiymat va dispersiyasi ⟦2⟧ bo‘lgan ⟦0⟧: ⟦1⟧ dan foydalaning",
+    "ru": "используйте ⟦0⟧: ⟦1⟧, где среднее значение и дисперсия равны ⟦2⟧"
+  },
+  "t09357": {
+    "uz": "boshqa oraliq uchun ⟦0⟧ ni masshtablash",
+    "ru": "пересчитайте ⟦0⟧ для другого промежутка"
+  },
+  "t09358": {
+    "uz": "⟦2⟧ katta va ⟦3⟧ kichik bo‘lganda ⟦0⟧ ni ⟦1⟧ orqali taqribiy hisoblash",
+    "ru": "приближайте ⟦0⟧ распределением ⟦1⟧, когда ⟦2⟧ велико, а ⟦3⟧ мало"
+  },
+  "t09359": {
+    "uz": "⟦2⟧ bo‘lganda ⟦0⟧ ni ⟦1⟧ orqali taqribiy hisoblash",
+    "ru": "приближайте ⟦0⟧ распределением ⟦1⟧, когда ⟦2⟧"
+  },
+  "t09360": {
+    "uz": "Puasson o‘rta qiymati haqidagi gipotezani tekshirish",
+    "ru": "проверьте гипотезу о среднем значении распределения Пуассона"
+  },
+  "t09361": {
+    "uz": "Po(3.2) taqsimoti, eng yuqori nuqtasi 3 da, uzun o‘ng dumga ega",
+    "ru": "Распределение Po(3.2) с максимумом при 3 и длинным правым хвостом"
+  },
+  "t09362": {
+    "uz": "⟦0⟧: o‘rta qiymat = dispersiya = 3.2.",
+    "ru": "⟦0⟧: среднее значение = дисперсия = 3.2."
+  },
+  "t09363": {
+    "uz": "Puasson taqsimoti",
+    "ru": "Распределение Пуассона"
+  },
+  "t09364": {
+    "uz": "O‘zgarmas o‘rtacha tezlikdagi tasodifiy hodisalar soni.",
+    "ru": "Количество случайных событий при постоянной средней интенсивности."
+  },
+  "t09365": {
+    "uz": "yakkaholda, mustaqil, tasodifiy ravishda, o‘zgarmas tezlikda",
+    "ru": "по одному, независимо, случайным образом, постоянная интенсивность"
+  },
+  "t09366": {
+    "uz": "Puasson modeli uchun nimalar o‘rinli bo‘lishi kerak.",
+    "ru": "Что должно выполняться для модели Пуассона."
+  },
+  "t09367": {
+    "uz": "Ma’lumotlarning Puasson modeliga mos kelishini tekshirish.",
+    "ru": "Проверка того, согласуются ли данные с моделью Пуассона."
+  },
+  "t09368": {
+    "uz": "haftasiga 4 ta → ikki haftada 8 ta",
+    "ru": "4 в неделю → 8 за две недели"
+  },
+  "t09369": {
+    "uz": "O‘rta qiymat oraliq uzunligiga proporsional.",
+    "ru": "Среднее значение пропорционально длине промежутка."
+  },
+  "t09370": {
+    "uz": "Kichik ⟦1⟧ ga ega katta ⟦0⟧ uchun; ⟦2⟧ uchun.",
+    "ru": "При больших ⟦0⟧ и малых ⟦1⟧; при ⟦2⟧."
+  },
+  "t09371": {
+    "uz": "Ko‘rsatkichli funksiyalar va faktoriallar.",
+    "ru": "Экспоненты и факториалы."
+  },
+  "t09372": {
+    "uz": "⟦0⟧ ni 4 ta o‘nli kasr xonasigacha hisoblang.",
+    "ru": "Вычислите ⟦0⟧ с точностью до 4 знаков после запятой."
+  },
+  "t09373": {
+    "uz": "⟦0⟧ ni hisoblang.",
+    "ru": "Вычислите ⟦0⟧."
+  },
+  "t09374": {
+    "uz": "Hodisalar soatiga 6 marta sodir bo‘ladi. 20 daqiqa ichidagi o‘rta qiymat qanchaga teng?",
+    "ru": "События происходят с интенсивностью 6 в час. Каково среднее число событий за 20 минут?"
+  },
+  "t09375": {
+    "uz": "Soatning uchdan bir qismi.",
+    "ru": "Треть часа."
+  },
+  "t09376": {
+    "uz": "Puasson taqsimotiga kirish",
+    "ru": "Введение в распределение Пуассона"
+  },
+  "t09377": {
+    "uz": "Agar hodisalar yakkaholda, mustaqil va tasodifiy ravishda o‘zgarmas o‘rtacha tezlikda sodir bo‘lsa, oraliqdagi miqdor Puasson taqsimotiga ega bo‘ladi.",
+    "ru": "Если события происходят по одному, независимо и случайным образом с постоянной средней интенсивностью, то число событий за некоторый промежуток времени имеет распределение Пуассона."
+  },
+  "t09378": {
+    "uz": "Kumulyativ",
+    "ru": "Накопленная"
+  },
+  "t09379": {
+    "uz": "⟦0⟧: birinchi to‘rtta hadni qo‘shing yoki jadvallardan foydalaning.",
+    "ru": "⟦0⟧: сложите первые четыре члена или воспользуйтесь таблицами."
+  },
+  "t09380": {
+    "uz": "«Yoki undan ko‘p»",
+    "ru": "«Или более»"
+  },
+  "t09381": {
+    "uz": "Ma’lumotlarni tekshirish",
+    "ru": "Проверка данных"
+  },
+  "t09382": {
+    "uz": "O‘rta qiymat va dispersiyaning taxminan tengligi Puasson modelini taklif qiladi; kutilayotgan va kuzatilgan chastotalarni ham taqqoslang.",
+    "ru": "Если среднее значение и дисперсия примерно равны, это указывает на пуассоновскую модель; также сравните ожидаемые и наблюдаемые частоты."
+  },
+  "t09383": {
+    "uz": "Yuqori chegara yo‘q",
+    "ru": "Без верхнего предела"
+  },
+  "t09384": {
+    "uz": "Binomial taqsimotdan farqli ravishda, istalgan miqdor bo‘lishi mumkin.",
+    "ru": "В отличие от биномиального распределения, возможно любое количество."
+  },
+  "t09385": {
+    "uz": "Bir haftadagi sotuvlar",
+    "ru": "Продажи за неделю"
+  },
+  "t09386": {
+    "uz": "Do‘kon haftasiga o‘rtacha 5 ta mahsulot sotadi. Bir hafta ichida aynan 4 ta va 4 ta yoki undan ko‘p sotilish ehtimolliklarini toping.",
+    "ru": "Магазин продаёт в среднем 5 единиц товара в неделю. Найдите P(продано ровно 4 единицы) и P(продано 4 единицы или более) за неделю."
+  },
+  "t09387": {
+    "uz": "⟦0⟧. ⟦1⟧ ni 3 ta ahamiyatli raqamgacha toping.",
+    "ru": "⟦0⟧. Найдите ⟦1⟧ с точностью до 3 значащих цифр."
+  },
+  "t09388": {
+    "uz": "Puasson taqsimotini turli oraliqlarga moslashtirish",
+    "ru": "Применение распределения Пуассона к промежуткам разной длины"
+  },
+  "t09389": {
+    "uz": "O‘zgarmas tezlik o‘rta qiymat oraliq uzunligiga proporsional ekanini anglatadi.",
+    "ru": "Постоянная интенсивность означает, что среднее значение пропорционально длине промежутка."
+  },
+  "t09390": {
+    "uz": "Qisqaroq oraliqlar",
+    "ru": "Более короткие промежутки"
+  },
+  "t09391": {
+    "uz": "Haftasiga 3.5 ta kuniga 0.5 taga teng.",
+    "ru": "3.5 в неделю — это 0.5 в день."
+  },
+  "t09392": {
+    "uz": "Mustaqil oraliqlar",
+    "ru": "Независимые промежутки"
+  },
+  "t09393": {
+    "uz": "Alohida oraliqlardagi sonlar qo‘shiladi: ⟦0⟧.",
+    "ru": "Количество событий в отдельных промежутках складывается: ⟦0⟧."
+  },
+  "t09394": {
+    "uz": "Birlashtirilgan shartlar",
+    "ru": "Комбинированные условия"
+  },
+  "t09395": {
+    "uz": "1-kuni hech biri va hafta davomida 4 ta: ⟦0⟧.",
+    "ru": "Ни одного в день 1 и 4 за неделю: ⟦0⟧."
+  },
+  "t09396": {
+    "uz": "Eng uzoq vaqt",
+    "ru": "Наибольшее время"
+  },
+  "t09397": {
+    "uz": "⟦0⟧ ni ⟦1⟧ uchun yeching.",
+    "ru": "Решите ⟦0⟧ при ⟦1⟧."
+  },
+  "t09398": {
+    "uz": "Ikki haftalik talab",
+    "ru": "Спрос за две недели"
+  },
+  "t09399": {
+    "uz": "Haftalik talab ⟦0⟧ ga teng. Ikki haftada talab aynan 6 ta bo‘lish ehtimolligini toping.",
+    "ru": "Спрос за неделю равен ⟦0⟧. Найдите P(за две недели спросили ровно 6 единиц)."
+  },
+  "t09400": {
+    "uz": "Tezlikni ikki baravar oshiring.",
+    "ru": "Удвойте интенсивность."
+  },
+  "t09401": {
+    "uz": "Zarralar har 120 daqiqada 0.6 ta tezlik bilan chiqariladi. Zarralar chiqmasligi ehtimolligi kamida 0.98 bo‘ladigan eng uzoq vaqt ⟦0⟧ daqiqani 3 ta ahamiyatli raqamgacha toping.",
+    "ru": "Частицы испускаются с частотой 0.6 за 120 минут. Найдите наибольшее время ⟦0⟧ минут, при котором P(ни одной частицы) не менее 0.98, с точностью до 3 значащих цифр."
+  },
+  "t09402": {
+    "uz": "⟦0⟧ daqiqa.",
+    "ru": "⟦0⟧ минут."
+  },
+  "t09403": {
+    "uz": "Puasson taqsimotidan binomial taqsimotga yaqinlashtirish sifatida foydalanish",
+    "ru": "Использование распределения Пуассона как приближения к биномиальному распределению"
+  },
+  "t09404": {
+    "uz": "Sinovlar soni ko‘p va muvaffaqiyat ehtimolligi kichik bo‘lsa, ⟦0⟧ ⟦1⟧ ga yaqin bo‘ladi — undan foydalanish ancha oson.",
+    "ru": "При большом количестве испытаний и малой вероятности успеха ⟦0⟧ близко к ⟦1⟧ — и его гораздо проще использовать."
+  },
+  "t09405": {
+    "uz": "Ikkalasining ham o‘rta qiymati ⟦0⟧ ga teng, ⟦2⟧ bo‘lganda esa ⟦1⟧.",
+    "ru": "У обоих среднее значение равно ⟦0⟧, и ⟦1⟧, когда ⟦2⟧."
+  },
+  "t09406": {
+    "uz": "Kelmay qolganlar",
+    "ru": "Неявки"
+  },
+  "t09407": {
+    "uz": "200 yo‘lovchining 3% i: ⟦0⟧.",
+    "ru": "3% от 200 пассажиров: ⟦0⟧."
+  },
+  "t09408": {
+    "uz": "Nuqsonlar",
+    "ru": "Дефекты"
+  },
+  "t09409": {
+    "uz": "Har 200 ta buyumdan 1 tasi, jami 400 ta buyum: ⟦0⟧.",
+    "ru": "1 из 200 единиц из 400: ⟦0⟧."
+  },
+  "t09410": {
+    "uz": "Yaqinlashtirishdan foydalanish shartlarini yozing.",
+    "ru": "Укажите условия, при которых используется это приближение."
+  },
+  "t09411": {
+    "uz": "Ortiqcha bronlash",
+    "ru": "Сверхбронирование"
+  },
+  "t09412": {
+    "uz": "200 yo‘lovchining har biri kelmay qolish ehtimolligi 0.03 ga teng. 195 ta o‘rindiq bo‘lsa, o‘rindiqlar yetarli bo‘lish ehtimolligini toping.",
+    "ru": "Каждый из 200 пассажиров не явится с вероятностью 0.03. При наличии 195 мест найдите P(мест хватит)."
+  },
+  "t09413": {
+    "uz": "Kelmay qolganlar soni ⟦0⟧",
+    "ru": "Число неявившихся ⟦0⟧"
+  },
+  "t09414": {
+    "uz": "Kamida 5 kishi kelmay qolishi kerak: ⟦0⟧",
+    "ru": "Необходимо не менее 5 неявившихся: ⟦0⟧"
+  },
+  "t09415": {
+    "uz": "200 ta buyumdan 1 tasi nuqsonli; 400 ta buyum ishlab chiqariladi. Puasson taqsimotidan yaqinlashtirish sifatida foydalanib, ⟦0⟧ ni 3 ta ahamiyatli raqamgacha toping.",
+    "ru": "1 из 200 единиц продукции имеет дефект; произведено 400 единиц. Используя приближение распределением Пуассона, найдите ⟦0⟧ с точностью до 3 значащих цифр."
+  },
+  "t09416": {
+    "uz": "Puasson taqsimotiga yaqinlashtirish sifatida normal taqsimotdan foydalanish",
+    "ru": "Использование нормального распределения как приближения к распределению Пуассона"
+  },
+  "t09417": {
+    "uz": "O‘rta qiymat katta bo‘lganda Puasson taqsimoti deyarli simmetrik bo‘ladi, shuning uchun o‘rta qiymati va dispersiyasi bir xil bo‘lgan normal taqsimot uzluksizlik tuzatmasi bilan unga yaqinlashadi.",
+    "ru": "При большом среднем значении распределение Пуассона почти симметрично, поэтому нормальное распределение с теми же средним значением и дисперсией приближает его — с поправкой на непрерывность."
+  },
+  "t09418": {
+    "uz": "Dispersiya = o‘rta qiymat",
+    "ru": "Дисперсия = среднее значение"
+  },
+  "t09419": {
+    "uz": "Demak, ⟦0⟧.",
+    "ru": "Следовательно, ⟦0⟧."
+  },
+  "t09420": {
+    "uz": "Uzoq davrlar",
+    "ru": "Длительные периоды"
+  },
+  "t09421": {
+    "uz": "Yiliga 6 tadan, 20 yil davomida ⟦0⟧ bo‘ladi — normal taqsimotdan foydalaning.",
+    "ru": "20 лет при 6 в год — это ⟦0⟧ — используйте нормальное приближение."
+  },
+  "t09422": {
+    "uz": "Kichik λ uchun aniq",
+    "ru": "Точное при малых λ"
+  },
+  "t09423": {
+    "uz": "⟦0⟧ uchun Puasson formulasidan yoki jadvallardan foydalaning.",
+    "ru": "Для ⟦0⟧ используйте формулу Пуассона или таблицы."
+  },
+  "t09424": {
+    "uz": "45 dan ko‘p tahdid",
+    "ru": "Больше 45 угроз"
+  },
+  "t09425": {
+    "uz": "Tahdidlar kuniga 4 tadan sodir bo‘ladi. 10 kunda 45 dan ko‘p bo‘lish ehtimolligini baholang.",
+    "ru": "Угрозы возникают с частотой 4 в день. Оцените P(больше 45 за 10 дней)."
+  },
+  "t09426": {
+    "uz": "Uzluksizlik tuzatmasini qo‘llang.",
+    "ru": "Учитывайте поправку на непрерывность."
+  },
+  "t09427": {
+    "uz": "Mijozlar har 4 daqiqada 1 tadan keladi. 2 soatda 25 dan kam bo‘lish ehtimolligini 3 qiymatli raqamgacha baholang.",
+    "ru": "Клиенты прибывают по одному каждые 4 минуты. Оцените P(меньше 25 за 2 часа), округлив до 3 значащих цифр."
+  },
+  "t09428": {
+    "uz": "σ = λ dan foydalanish",
+    "ru": "Используя σ = λ"
+  },
+  "t09429": {
+    "uz": "⟦0⟧, demak, ⟦1⟧.",
+    "ru": "⟦0⟧, поэтому ⟦1⟧."
+  },
+  "t09430": {
+    "uz": "Ikkinchi parametr dispersiyadir: ⟦0⟧ ga bo‘ling.",
+    "ru": "Второй параметр — дисперсия: разделите на ⟦0⟧."
+  },
+  "t09431": {
+    "uz": "⟦0⟧ uchun σ nimaga teng?",
+    "ru": "Для ⟦0⟧ чему равно σ?"
+  },
+  "t09432": {
+    "uz": "Dispersiyaning kvadrat ildizi.",
+    "ru": "Квадратный корень из дисперсии."
+  },
+  "t09433": {
+    "uz": "Puasson taqsimoti bilan gipotezalarni tekshirish",
+    "ru": "Проверка гипотез с помощью распределения Пуассона"
+  },
+  "t09434": {
+    "uz": "Da’vo qilingan tezlikni kuzatish davriga moslang va kuzatilgan sanoq qanchalik ekstremal ekanini aniqlang.",
+    "ru": "Проверьте заявленную интенсивность, пересчитав её на период наблюдения и определив, насколько необычно наблюдаемое число событий."
+  },
+  "t09435": {
+    "uz": "Avval davrga moslang",
+    "ru": "Сначала пересчитайте"
+  },
+  "t09436": {
+    "uz": "4 hafta davomida haftasiga 0.6: ⟦0⟧, ⟦1⟧ bo‘yicha.",
+    "ru": "0.6 в неделю за 4 недели: ⟦0⟧ при ⟦1⟧."
+  },
+  "t09437": {
+    "uz": "Eng kichik ⟦0⟧, bunda ⟦1⟧ (yuqori), yoki eng katta qiymat, bunda ⟦2⟧ (quyi).",
+    "ru": "Наименьшее ⟦0⟧ при ⟦1⟧ (верхний хвост) или наибольшее при ⟦2⟧ (нижний хвост)."
+  },
+  "t09438": {
+    "uz": "Haqiqiy o‘rta qiymat kerak: ⟦0⟧.",
+    "ru": "Требуется фактическое среднее значение: ⟦0⟧."
+  },
+  "t09439": {
+    "uz": "Kampaniyadan keyingi savdolar",
+    "ru": "Продажи после рекламной кампании"
+  },
+  "t09440": {
+    "uz": "Savdolar haftasiga ⟦0⟧ edi. Kampaniyadan so‘ng 4 haftada 6 ta savdo amalga oshdi. Savdolar ko‘paygan-ko‘paymaganini 5% darajada tekshiring.",
+    "ru": "Продажи составляли ⟦0⟧ в неделю. После рекламной кампании за 4 недели было совершено 6 продаж. Проверьте на уровне значимости 5%, увеличились ли продажи."
+  },
+  "t09441": {
+    "uz": "⟦0⟧ (4 hafta), ⟦1⟧",
+    "ru": "⟦0⟧ (за 4 недели), ⟦1⟧"
+  },
+  "t09442": {
+    "uz": "Davrga moslang.",
+    "ru": "Пересчитайте."
+  },
+  "t09443": {
+    "uz": "Yuqori dum sohasi.",
+    "ru": "Верхний хвост."
+  },
+  "t09444": {
+    "uz": "⟦0⟧ ni rad eting: savdolar oshganiga dalil bor",
+    "ru": "Отклоните ⟦0⟧: есть свидетельства увеличения продаж"
+  },
+  "t09445": {
+    "uz": "⟦0⟧, ⟦1⟧, 10% darajada. ⟦3⟧ kritik sohasidagi eng katta ⟦2⟧ ni toping.",
+    "ru": "⟦0⟧, ⟦1⟧, уровень значимости 10%. Найдите наибольшее ⟦2⟧ в критической области ⟦3⟧."
+  },
+  "t09446": {
+    "uz": "Binomial taqsimotga yaqinlashish",
+    "ru": "Биномиальное приближение"
+  },
+  "t09447": {
+    "uz": "Normal taqsimotga yaqinlashish",
+    "ru": "Нормальное приближение"
+  },
+  "t09448": {
+    "uz": "⟦0⟧, ⟦1⟧, uzluksizlik tuzatmasi",
+    "ru": "⟦0⟧, ⟦1⟧, поправка на непрерывность"
+  },
+  "t09449": {
+    "uz": "Puasson taqsimotidan fazo yoki vaqtning berilgan oralig‘ida hodisalar bittadan, tasodifiy ravishda va bir-biridan mustaqil ravishda sodir bo‘ladigan diskret ehtimolliklar taqsimotini modellashtirishda foydalanish mumkin. Puasson taqsimotining o‘rta qiymati va dispersiyasi teng; bundan foydalanib, Puasson taqsimotining faqat bitta parametri borligini ko‘ramiz.",
+    "ru": "Распределение Пуассона можно использовать для моделирования дискретного распределения вероятностей, в котором события происходят по одному, случайным образом и независимо друг от друга в заданном промежутке пространства или времени. Среднее значение и дисперсия распределения Пуассона равны; отсюда следует, что распределение Пуассона имеет только один параметр."
+  },
+  "t09450": {
+    "uz": "Ma’lumotlarni Puasson taqsimoti yordamida modellashtirganda:\n• O‘rta qiymat va dispersiyani hisoblang hamda ularning taxminan tengligini tekshiring.\nAgar o‘rta qiymat va dispersiya taxminan teng bo‘lmasa, Puasson taqsimoti ma’lumotlarni modellashtirish uchun mos kelmaydi.\n• Ehtimolliklar va kutilgan chastotalarni hisoblash uchun o‘rta qiymatdan foydalaning.\n• Kutilgan chastotalarni kuzatilgan chastotalar bilan taqqoslang.",
+    "ru": "При моделировании данных с помощью распределения Пуассона:\n• Вычислите среднее значение и дисперсию и проверьте, приблизительно ли они равны.\nЕсли среднее значение и дисперсия не приблизительно равны, распределение Пуассона не является подходящей моделью для этих данных.\n• Используйте среднее значение для вычисления вероятностей и ожидаемых частот.\n• Сравните ожидаемые частоты с наблюдаемыми частотами."
+  },
+  "t09451": {
+    "uz": "Agar ⟦0⟧ tasodifiy miqdorining parametri ⟦1⟧ bo‘lgan Puasson taqsimoti mavjud bo‘lsa, bunda ⟦2⟧, buni ⟦3⟧ deb yozamiz va:\n• ⟦4⟧, bunda ⟦5⟧\n• ⟦6⟧\n• ⟦7⟧",
+    "ru": "Если случайная величина ⟦0⟧ имеет распределение Пуассона с параметром ⟦1⟧, где ⟦2⟧, то записывают ⟦3⟧ и:\n• ⟦4⟧, где ⟦5⟧\n• ⟦6⟧\n• ⟦7⟧"
+  },
+  "t09452": {
+    "uz": "Puasson taqsimotida hodisalar o‘zgarmas tezlikda sodir bo‘ladi; berilgan oraliqdagi hodisalarning o‘rtacha soni shu oraliqqa proporsional bo‘ladi.",
+    "ru": "В распределении Пуассона события происходят с постоянной интенсивностью; среднее число событий в заданном промежутке пропорционально длине этого промежутка."
+  },
+  "t09453": {
+    "uz": "Agar ⟦0⟧ qiymati katta va ⟦1⟧ kichik bo‘lsa (bu hodisaning ro‘y berishi kam uchraydi deganidir), ⟦2⟧ o‘rtacha bo‘ladigan darajada (taxminiy mezon sifatida, ⟦3⟧ va ⟦4⟧), binomial taqsimotga yaqinlashish sifatida o‘rta qiymati ⟦5⟧ bo‘lgan Puasson taqsimotidan foydalanish mumkin.",
+    "ru": "Для биномиального распределения, если значение ⟦0⟧ велико, а ⟦1⟧ мало (то есть событие происходит редко), так что ⟦2⟧ имеет умеренное значение (ориентировочно, ⟦3⟧ и ⟦4⟧), распределение Пуассона со средним значением ⟦5⟧ можно использовать как приближение биномиального распределения."
+  },
+  "t09454": {
+    "uz": "⟦0⟧ uchun, o‘rta qiymati ⟦1⟧ bo‘lgan Puasson taqsimotini uzluksizlik tuzatmasini qo‘llagan holda, o‘rta qiymati ⟦2⟧ va dispersiyasi ⟦3⟧ bo‘lgan normal taqsimot bilan yetarlicha aniqlikda yaqinlashtirish mumkin. ⟦4⟧ ortgani sari bu yaqinlashishning aniqligi oshadi.",
+    "ru": "Для ⟦0⟧ распределение Пуассона со средним значением ⟦1⟧ можно с достаточной точностью аппроксимировать нормальным распределением со средним значением ⟦2⟧ и дисперсией ⟦3⟧, применив поправку на непрерывность. Точность этого приближения повышается с увеличением ⟦4⟧."
+  },
+  "t09455": {
+    "uz": "Yakuniy test · Tanlanma olish",
+    "ru": "Итоговый тест · Выборка"
+  },
+  "t09456": {
+    "uz": "Darslikdagi bob yakunidagi takrorlash mashqi. Javoblarni 3 qiymatli raqamgacha bering; normal taqsimot jadvallaridagi kichik farqlar qabul qilinadi. Tushuntirishlar va tanlanma olish usullarini o‘qituvchingiz baholaydi.",
+    "ru": "Итоговое упражнение для повторения в конце главы в учебнике. Дайте ответы с точностью до 3 значащих цифр; небольшие расхождения с таблицами нормального распределения допустимы. Объяснения и методы выборки оценивает ваш учитель."
+  },
+  "t09457": {
+    "uz": "San’at galereyasiga tashrif buyuruvchilarning u yerda o‘tkazgan vaqtining o‘rta qiymati va standart chetlanishi mos ravishda 3.5 soat va 1.5 soat.",
+    "ru": "Среднее значение и стандартное отклонение времени, проведённого посетителями в художественной галерее, равны соответственно 3.5 часа и 1.5 часа."
+  },
+  "t09458": {
+    "uz": "60 kishidan tasodifiy ravishda olingan tanlanma bo‘yicha san’at galereyasida o‘tkazilgan vaqtning o‘rta qiymati 4 soatdan ko‘p bo‘lish ehtimolligini toping.",
+    "ru": "Найдите вероятность того, что среднее время, проведённое в художественной галерее случайной выборкой из 60 человек, превышает 4 часа."
+  },
+  "t09459": {
+    "uz": "⟦0⟧ markaziy limit teoremasiga ko‘ra: ⟦1⟧.",
+    "ru": "⟦0⟧ по центральной предельной теореме: ⟦1⟧."
+  },
+  "t09460": {
+    "uz": "Tasodifiy ravishda tanlangan 20 kishidan iborat tanlanmaning san’at galereyasida o‘tkazgan o‘rtacha vaqti 4 soatdan kam bo‘lish ehtimolini toping.",
+    "ru": "Найдите вероятность того, что среднее время пребывания в художественной галерее случайной выборки из 20 человек будет меньше 4 часов."
+  },
+  "t09461": {
+    "uz": "a ii bandida qanday taxmin(lar) qilish kerak bo‘ldi, agar kerak bo‘lgan bo‘lsa?",
+    "ru": "Какие предположения, если они требовались, вы сделали в пункте a ii?"
+  },
+  "t09462": {
+    "uz": "B1 vaqtlar normal taqsimotga ega (20 kishidan iborat tanlanma markaziy limit teoremasini qo‘llash uchun juda kichik).",
+    "ru": "B1 Время пребывания имеет нормальное распределение (выборка из 20 человек слишком мала для применения центральной предельной теоремы)."
+  },
+  "t09463": {
+    "uz": "Dastlabki taqsimot (o‘tkazilgan vaqt) normal, chunki ⟦0⟧ atigi 20 ga teng.",
+    "ru": "Исходное распределение (времени пребывания) является нормальным, так как ⟦0⟧ равно всего 20."
+  },
+  "t09464": {
+    "uz": "To‘rt tomonli aylanuvchi strelka (spinner) tushirgan ball jadvalda ko‘rsatilgan ehtimolliklar taqsimotiga ega bo‘lgan ⟦0⟧ tasodifiy miqdori bilan berilgan.",
+    "ru": "Результат вращения четырёхсекторной вертушки задаётся случайной величиной ⟦0⟧ с распределением вероятностей, представленным в таблице."
+  },
+  "t09465": {
+    "uz": "Dispersiya 1.01 ga teng ekanini ko‘rsating.",
+    "ru": "Покажите, что дисперсия равна 1.01."
+  }
+}
