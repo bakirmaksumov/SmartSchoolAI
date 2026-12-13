@@ -1,0 +1,618 @@
+{
+  "t00162": {
+    "uz": "Masofa, kesmaning o‘rta nuqtasi va burchak koeffitsiyenti; parallel va perpendikular to‘g‘ri chiziqlar; to‘g‘ri chiziq va aylana tenglamalari; ularning kesishish nuqtalari.",
+    "ru": "Расстояния, середины отрезков и угловые коэффициенты; параллельные и перпендикулярные прямые; уравнения прямых и окружностей; точки их пересечения."
+  },
+  "t00163": {
+    "uz": "Koordinatalar yordamida geometrik masalani algebraik usulda yechish mumkin: uzunlik Pifagor teoremasi bilan topiladi, yo‘nalish burchak koeffitsiyenti bilan aniqlanadi, to‘g‘ri chiziq yoki aylana tenglama bilan beriladi. Ikki shaklning kesishish nuqtalarini topish uchun ularning tenglamalari birgalikda yechiladi.",
+    "ru": "Координаты позволяют решать геометрические задачи алгебраически: длину находят по теореме Пифагора, направление задают угловым коэффициентом, прямую или окружность описывают уравнением, а точки пересечения двух фигур находят, решая систему их уравнений."
+  },
+  "t00164": {
+    "uz": "Kesmaning uzunligi va o‘rta nuqtasini toping.",
+    "ru": "Найдите длину и середину отрезка."
+  },
+  "t00165": {
+    "uz": "Burchak koeffitsiyentlariga qarab to‘g‘ri chiziqlar parallel yoki perpendikular ekanini aniqlang (⟦0⟧).",
+    "ru": "По угловым коэффициентам определите, параллельны ли прямые или перпендикулярны (⟦0⟧)."
+  },
+  "t00166": {
+    "uz": "To‘g‘ri chiziq tenglamasini ⟦0⟧, ⟦1⟧ yoki ⟦2⟧ ko‘rinishida yozing.",
+    "ru": "Запишите уравнение прямой в виде ⟦0⟧, ⟦1⟧ или ⟦2⟧."
+  },
+  "t00167": {
+    "uz": "⟦0⟧ tenglama markazi ⟦1⟧ va radiusi ⟦2⟧ bo‘lgan aylanani ifodalashini aniqlang.",
+    "ru": "Распознайте в уравнении ⟦0⟧ окружность с центром ⟦1⟧ и радиусом ⟦2⟧."
+  },
+  "t00168": {
+    "uz": "To‘g‘ri chiziq va aylana tenglamalarini birgalikda yechib, ularga doir masalalarni, jumladan, urinmaga doir masalalarni yeching.",
+    "ru": "Решите задачи о прямых и окружностях, в том числе о касательных, решая соответствующие системы уравнений."
+  },
+  "t00169": {
+    "uz": "Markazi (3, 1), radiusi 4 bo‘lgan aylana, uning vatari va markazdan o‘tuvchi vatarning o‘rta perpendikulari",
+    "ru": "Окружность с центром (3, 1) и радиусом 4, её хорда и серединный перпендикуляр к хорде, проходящий через центр"
+  },
+  "t00170": {
+    "uz": "vatar",
+    "ru": "хорда"
+  },
+  "t00171": {
+    "uz": "o‘rta perpendikular",
+    "ru": "серединный перпендикуляр"
+  },
+  "t00172": {
+    "uz": "markaz (3, 1)",
+    "ru": "центр (3, 1)"
+  },
+  "t00173": {
+    "uz": "Burchak koeffitsiyenti",
+    "ru": "Угловой коэффициент"
+  },
+  "t00174": {
+    "uz": "To‘g‘ri chiziqning qiyaligini ko‘rsatadi: o‘ngga bir birlik siljiganda balandlik qanchaga o‘zgaradi.",
+    "ru": "Показывает наклон прямой: на сколько меняется высота при смещении на единицу вправо."
+  },
+  "t00175": {
+    "uz": "O‘rta nuqta",
+    "ru": "Середина отрезка"
+  },
+  "t00176": {
+    "uz": "Kesmani teng ikkiga bo‘luvchi nuqta. Har bir koordinatasi kesma uchlarining mos koordinatalari o‘rta arifmetigiga teng.",
+    "ru": "Точка, делящая отрезок пополам. Каждая её координата равна среднему арифметическому соответствующих координат концов."
+  },
+  "t00177": {
+    "uz": "Perpendikular",
+    "ru": "Перпендикулярные прямые"
+  },
+  "t00178": {
+    "uz": "To‘g‘ri burchak ostida kesishadi. Ikkala to‘g‘ri chiziq ham vertikal bo‘lmasa, ularning burchak koeffitsiyentlari ko‘paytmasi ⟦0⟧ ga teng.",
+    "ru": "Пересекаются под прямым углом. Если обе прямые невертикальны, произведение их угловых коэффициентов равно ⟦0⟧."
+  },
+  "t00179": {
+    "uz": "O‘rta perpendikular",
+    "ru": "Серединный перпендикуляр"
+  },
+  "t00180": {
+    "uz": "o‘rta nuqtadan o‘tadi, ⟦0⟧ kesmaga",
+    "ru": "проходит через середину отрезка, ⟦0⟧ отрезку"
+  },
+  "t00181": {
+    "uz": "Undagi har bir nuqta kesmaning ikkala uchidan bir xil masofada joylashgan.",
+    "ru": "Каждая его точка равноудалена от концов отрезка."
+  },
+  "t00182": {
+    "uz": "Aylana",
+    "ru": "Окружность"
+  },
+  "t00183": {
+    "uz": "⟦1⟧ markazdan ⟦0⟧ masofada joylashgan barcha nuqtalar.",
+    "ru": "Все точки, находящиеся на расстоянии ⟦0⟧ от центра ⟦1⟧."
+  },
+  "t00184": {
+    "uz": "Urinma",
+    "ru": "Касательная"
+  },
+  "t00185": {
+    "uz": "bitta urinish nuqtasi",
+    "ru": "одна точка касания"
+  },
+  "t00186": {
+    "uz": "Egri chiziqqa shu joyda bitta nuqtada tegadigan to‘g‘ri chiziq. Aylanaga o‘tkazilgan urinma urinish nuqtasidagi radiusga perpendikular.",
+    "ru": "Прямая, касающаяся кривой в данной точке. Касательная к окружности перпендикулярна радиусу, проведённому в точку касания."
+  },
+  "t00187": {
+    "uz": "⟦0⟧ va ⟦1⟧ nuqtalardan o‘tuvchi to‘g‘ri chiziqning burchak koeffitsiyentini toping.",
+    "ru": "Найдите угловой коэффициент прямой, проходящей через точки ⟦0⟧ и ⟦1⟧."
+  },
+  "t00188": {
+    "uz": "⟦0⟧ ning o‘zgarishini ⟦1⟧ ning o‘zgarishiga bo‘ling.",
+    "ru": "Разделите изменение ⟦0⟧ на изменение ⟦1⟧."
+  },
+  "t00189": {
+    "uz": "⟦0⟧ ni soddalashtirib, ⟦1⟧ ko‘rinishida yozing.",
+    "ru": "Упростите ⟦0⟧ и запишите в виде ⟦1⟧."
+  },
+  "t00190": {
+    "uz": "⟦0⟧ va ⟦1⟧ tenglamalar sistemasini yeching va ⟦2⟧ ni ko‘rsating.",
+    "ru": "Решите систему уравнений ⟦0⟧ и ⟦1⟧. Укажите ⟦2⟧."
+  },
+  "t00191": {
+    "uz": "⟦0⟧ uchun berilgan ikki ifodani tenglashtiring.",
+    "ru": "Приравняйте два выражения для ⟦0⟧."
+  },
+  "t00192": {
+    "uz": "⟦0⟧ (va ⟦1⟧).",
+    "ru": "⟦0⟧ (и ⟦1⟧)."
+  },
+  "t00193": {
+    "uz": "Kesmaning uzunligi va o‘rta nuqtasi",
+    "ru": "Длина и середина отрезка"
+  },
+  "t00194": {
+    "uz": "Koordinata to‘rida uzunlikni Pifagor teoremasi yordamida, o‘rta nuqtani esa koordinatalarning o‘rta arifmetigi orqali topamiz.",
+    "ru": "На координатной сетке длину находят по теореме Пифагора, а середину отрезка — по средним арифметическим координат."
+  },
+  "t00195": {
+    "uz": "Nega bu usul ishlaydi?",
+    "ru": "Почему это верно?"
+  },
+  "t00196": {
+    "uz": "⟦0⟧ dan ⟦1⟧ gacha gorizontal va vertikal siljishlar to‘g‘ri burchakli uchburchakning katetlarini hosil qiladi, ⟦2⟧ esa uning gipotenuzasidir.",
+    "ru": "Горизонтальное и вертикальное смещения от ⟦0⟧ до ⟦1⟧ образуют катеты прямоугольного треугольника, а ⟦2⟧ — его гипотенуза."
+  },
+  "t00197": {
+    "uz": "Ishoralar natijaga ta’sir qilmaydi",
+    "ru": "Знаки не влияют на результат"
+  },
+  "t00198": {
+    "uz": "Ayirmalar kvadratga ko‘tariladi, shuning uchun ⟦0⟧ dan ⟦1⟧ gacha va ⟦2⟧ dan ⟦3⟧ gacha bo‘lgan masofalar teng.",
+    "ru": "Разности возводятся в квадрат, поэтому расстояние от ⟦0⟧ до ⟦1⟧ равно расстоянию от ⟦2⟧ до ⟦3⟧."
+  },
+  "t00199": {
+    "uz": "Aniq javoblar",
+    "ru": "Точные ответы"
+  },
+  "t00200": {
+    "uz": "O‘nli kasr ko‘rinishidagi javob so‘ralmasa, uzunliklarni irratsional ildiz ko‘rinishida qoldiring, masalan, ⟦0⟧.",
+    "ru": "Оставьте длины в виде иррациональных корней, например ⟦0⟧, если в задаче не требуется ответ в виде десятичной дроби."
+  },
+  "t00201": {
+    "uz": "Teskari masala",
+    "ru": "Обратная задача"
+  },
+  "t00202": {
+    "uz": "Kesmaning o‘rta nuqtasi va bir uchi ma’lum bo‘lsa, ikkinchi uchini topish uchun har bir koordinataga ⟦0⟧ ni qo‘llang.",
+    "ru": "Если известны середина отрезка и один его конец, каждую координату другого конца находят по правилу ⟦0⟧."
+  },
+  "t00203": {
+    "uz": "A(1, 1), B(7, 5), to‘g‘ri burchakli uchburchak va kesmaning o‘rta nuqtasi (4, 3)",
+    "ru": "A(1, 1), B(7, 5), прямоугольный треугольник и середина отрезка (4, 3)"
+  },
+  "t00204": {
+    "uz": "Uzunlik orqali noma’lum koordinatani topish",
+    "ru": "Нахождение неизвестной координаты по длине"
+  },
+  "t00205": {
+    "uz": "⟦0⟧ nuqtaning koordinatalari ⟦1⟧, ⟦2⟧ nuqtaniki esa ⟦3⟧. ⟦4⟧. ⟦5⟧ ning mumkin bo‘lgan qiymatlarini toping.",
+    "ru": "Координаты точки ⟦0⟧ равны ⟦1⟧, а точки ⟦2⟧ — ⟦3⟧. ⟦4⟧. Найдите возможные значения ⟦5⟧."
+  },
+  "t00206": {
+    "uz": "Masofa formulasining ikki tomonini kvadratga ko‘taring.",
+    "ru": "Возведите обе части формулы расстояния в квадрат."
+  },
+  "t00207": {
+    "uz": "Ikkita kvadrat ildiz.",
+    "ru": "Два квадратных корня."
+  },
+  "t00208": {
+    "uz": "⟦0⟧ yoki ⟦1⟧",
+    "ru": "⟦0⟧ или ⟦1⟧"
+  },
+  "t00209": {
+    "uz": "⟦0⟧ ikki holatda joylashishi mumkin: yuqorida yoki pastda.",
+    "ru": "Два положения ⟦0⟧: одно выше, другое ниже."
+  },
+  "t00210": {
+    "uz": "⟦0⟧ va ⟦1⟧ nuqtalarni tutashtiruvchi kesmaning uzunligini toping.",
+    "ru": "Найдите длину отрезка с концами ⟦0⟧ и ⟦1⟧."
+  },
+  "t00211": {
+    "uz": "uzunlik =",
+    "ru": "длина ="
+  },
+  "t00212": {
+    "uz": "Ayirmalar 6 va 8 ga teng.",
+    "ru": "Разности равны 6 и 8."
+  },
+  "t00213": {
+    "uz": "⟦0⟧ kesmaning o‘rta nuqtasi ⟦1⟧, ⟦2⟧ nuqtaning koordinatalari esa ⟦3⟧. ⟦4⟧ ni toping.",
+    "ru": "Середина отрезка ⟦0⟧ — точка ⟦1⟧, а координаты точки ⟦2⟧ равны ⟦3⟧. Найдите ⟦4⟧."
+  },
+  "t00214": {
+    "uz": "Parallel va perpendikular to‘g‘ri chiziqlar",
+    "ru": "Параллельные и перпендикулярные прямые"
+  },
+  "t00215": {
+    "uz": "To‘g‘ri chiziqlarning yo‘nalishi burchak koeffitsiyentlariga bog‘liq.",
+    "ru": "Угловые коэффициенты определяют направления прямых."
+  },
+  "t00216": {
+    "uz": "Parallel",
+    "ru": "Параллельные прямые"
+  },
+  "t00217": {
+    "uz": "Burchak koeffitsiyentlari teng bo‘lgan to‘g‘ri chiziqlar ustma-ust tushmasa, kesishmaydi.",
+    "ru": "Прямые с одинаковыми угловыми коэффициентами не пересекаются, если они не совпадают."
+  },
+  "t00218": {
+    "uz": "To‘g‘ri chiziq ⟦0⟧ ga burilsa, uning ⟦1⟧ burchak koeffitsiyenti ⟦2⟧ ga aylanadi: teskari sonni olib, ishorasini almashtiring.",
+    "ru": "При повороте прямой на ⟦0⟧ её угловой коэффициент ⟦1⟧ становится равным ⟦2⟧: возьмите обратное число и смените знак."
+  },
+  "t00219": {
+    "uz": "Vertikal va gorizontal to‘g‘ri chiziqlar",
+    "ru": "Вертикальная и горизонтальная прямые"
+  },
+  "t00220": {
+    "uz": "⟦0⟧ (burchak koeffitsiyenti aniqlanmagan) va ⟦1⟧ (burchak koeffitsiyenti 0) o‘zaro perpendikular.",
+    "ru": "Прямые ⟦0⟧ (угловой коэффициент не определён) и ⟦1⟧ (угловой коэффициент равен 0) перпендикулярны."
+  },
+  "t00221": {
+    "uz": "Shakllardagi to‘g‘ri burchaklar",
+    "ru": "Прямые углы в фигурах"
+  },
+  "t00222": {
+    "uz": "⟦0⟧ burchak ⟦1⟧ ga tengligini ko‘rsatish uchun ⟦2⟧ ekanini ko‘rsating.",
+    "ru": "Чтобы показать, что угол ⟦0⟧ равен ⟦1⟧, покажите, что ⟦2⟧."
+  },
+  "t00223": {
+    "uz": "Burchakning to‘g‘riligini isbotlash",
+    "ru": "Доказательство того, что угол прямой"
+  },
+  "t00224": {
+    "uz": "⟦0⟧, ⟦1⟧, ⟦2⟧. ⟦3⟧ burchak to‘g‘ri burchak ekanini ko‘rsating.",
+    "ru": "⟦0⟧, ⟦1⟧, ⟦2⟧. Покажите, что угол ⟦3⟧ прямой."
+  },
+  "t00225": {
+    "uz": "Bir tomonning burchak koeffitsiyenti.",
+    "ru": "Угловой коэффициент одной стороны."
+  },
+  "t00226": {
+    "uz": "Ikkinchi tomonning burchak koeffitsiyenti.",
+    "ru": "Угловой коэффициент другой стороны."
+  },
+  "t00227": {
+    "uz": "Ko‘paytma ⟦0⟧ ga teng, demak, ⟦1⟧ va burchak ⟦2⟧.",
+    "ru": "Произведение равно ⟦0⟧, поэтому ⟦1⟧ и угол ⟦2⟧."
+  },
+  "t00228": {
+    "uz": "To‘g‘ri chiziqning burchak koeffitsiyenti ⟦0⟧ ga teng. Unga perpendikular to‘g‘ri chiziqning burchak koeffitsiyentini toping.",
+    "ru": "Угловой коэффициент прямой равен ⟦0⟧. Найдите угловой коэффициент перпендикулярной к ней прямой."
+  },
+  "t00229": {
+    "uz": "Teskari sonni olib, ishorasini almashtiring.",
+    "ru": "Возьмите обратное число и смените знак."
+  },
+  "t00230": {
+    "uz": "⟦0⟧ va ⟦1⟧ to‘g‘ri chiziqlar o‘zaro perpendikular. ⟦2⟧ ni toping.",
+    "ru": "Прямые ⟦0⟧ и ⟦1⟧ перпендикулярны. Найдите ⟦2⟧."
+  },
+  "t00231": {
+    "uz": "Ishorani almashtirishni unutish",
+    "ru": "Забыли сменить знак"
+  },
+  "t00232": {
+    "uz": "⟦0⟧ to‘g‘ri chiziqning burchak koeffitsiyenti ⟦1⟧, demak, unga perpendikular to‘g‘ri chiziqning burchak koeffitsiyenti ⟦2⟧.",
+    "ru": "Угловой коэффициент прямой ⟦0⟧ равен ⟦1⟧, значит, у перпендикулярной к ней прямой он равен ⟦2⟧."
+  },
+  "t00233": {
+    "uz": "Perpendikular to‘g‘ri chiziqlarning burchak koeffitsiyentlari ko‘paytmasi ⟦0⟧ ga teng: ⟦1⟧, ⟦2⟧ emas. Perpendikular to‘g‘ri chiziqning burchak koeffitsiyenti ⟦3⟧ ga teng.",
+    "ru": "Произведение угловых коэффициентов перпендикулярных прямых равно ⟦0⟧: ⟦1⟧, а не ⟦2⟧. Угловой коэффициент перпендикулярной прямой равен ⟦3⟧."
+  },
+  "t00234": {
+    "uz": "Burchak koeffitsiyenti ⟦0⟧ bo‘lgan to‘g‘ri chiziqqa perpendikular chiziqning burchak koeffitsiyenti qancha?",
+    "ru": "Каков угловой коэффициент прямой, перпендикулярной к прямой с угловым коэффициентом ⟦0⟧?"
+  },
+  "t00235": {
+    "uz": "Ko‘paytma ⟦0⟧.",
+    "ru": "Произведение равно ⟦0⟧."
+  },
+  "t00236": {
+    "uz": "To‘g‘ri chiziq tenglamalari",
+    "ru": "Уравнения прямой"
+  },
+  "t00237": {
+    "uz": "Burchak koeffitsiyenti va bitta nuqta to‘g‘ri chiziqni aniqlaydi.",
+    "ru": "Угловой коэффициент и одна точка однозначно задают прямую."
+  },
+  "t00238": {
+    "uz": "Nuqta va burchak koeffitsiyenti orqali tenglama",
+    "ru": "Уравнение по точке и угловому коэффициенту"
+  },
+  "t00239": {
+    "uz": "Eng tez usul: burchak koeffitsiyenti va to‘g‘ri chiziqdagi istalgan nuqtaning koordinatalarini qo‘ying, so‘ng tenglamani kerakli ko‘rinishga keltiring.",
+    "ru": "Самый быстрый способ: подставьте угловой коэффициент и координаты любой точки прямой, затем преобразуйте уравнение."
+  },
+  "t00240": {
+    "uz": "Ikki nuqta",
+    "ru": "Две точки"
+  },
+  "t00241": {
+    "uz": "Avval ikki nuqta orqali burchak koeffitsiyentini toping, so‘ng nuqtalardan istalgan birini oling.",
+    "ru": "Сначала найдите угловой коэффициент по двум точкам, затем используйте любую из них."
+  },
+  "t00242": {
+    "uz": "Kesmaning o‘rta nuqtasi va unga perpendikular to‘g‘ri chiziqning burchak koeffitsiyentini topish imtihonlarda ko‘p uchraydi.",
+    "ru": "В экзаменационных задачах часто требуется найти середину отрезка и угловой коэффициент перпендикулярной к нему прямой."
+  },
+  "t00243": {
+    "uz": "To‘g‘ri chiziqlarning kesishish nuqtasi",
+    "ru": "Точка пересечения прямых"
+  },
+  "t00244": {
+    "uz": "Ularning tenglamalar sistemasini yeching. To‘g‘ri chiziqning o‘q bilan kesishish nuqtasini topish uchun ⟦0⟧ yoki ⟦1⟧ deb oling.",
+    "ru": "Решите систему их уравнений. Чтобы найти точку пересечения прямой с осью, положите ⟦0⟧ или ⟦1⟧."
+  },
+  "t00245": {
+    "uz": "Uchlari (0, 2) va (4, 6) bo‘lgan kesma va uning y = 6 − x o‘rta perpendikulari",
+    "ru": "Отрезок с концами (0, 2) и (4, 6) и его серединный перпендикуляр y = 6 − x"
+  },
+  "t00246": {
+    "uz": "Kesmaning o‘rta perpendikulari",
+    "ru": "Серединный перпендикуляр к отрезку"
+  },
+  "t00247": {
+    "uz": "⟦0⟧ nuqtaning koordinatalari ⟦1⟧, ⟦2⟧ nuqtaniki esa ⟦3⟧. ⟦4⟧ kesmaning o‘rta perpendikulari tenglamasini ⟦5⟧ ko‘rinishida toping.",
+    "ru": "Координаты точки ⟦0⟧ равны ⟦1⟧, а точки ⟦2⟧ — ⟦3⟧. Найдите уравнение серединного перпендикуляра к отрезку ⟦4⟧ в виде ⟦5⟧."
+  },
+  "t00248": {
+    "uz": "Mos koordinatalarning o‘rta arifmetigini toping.",
+    "ru": "Найдите средние арифметические соответствующих координат."
+  },
+  "t00249": {
+    "uz": "Perpendikular to‘g‘ri chiziqning burchak koeffitsiyenti.",
+    "ru": "Угловой коэффициент перпендикулярной прямой."
+  },
+  "t00250": {
+    "uz": "⟦0⟧ nuqta va burchak koeffitsiyenti orqali tenglama.",
+    "ru": "Уравнение по точке ⟦0⟧ и угловому коэффициенту."
+  },
+  "t00251": {
+    "uz": "2 ga ko‘paytiring va tenglamani kerakli ko‘rinishga keltiring.",
+    "ru": "Умножьте на 2 и преобразуйте уравнение."
+  },
+  "t00252": {
+    "uz": "⟦0⟧ nuqtadan o‘tuvchi, burchak koeffitsiyenti ⟦1⟧ bo‘lgan to‘g‘ri chiziq tenglamasini ⟦2⟧ ko‘rinishida toping.",
+    "ru": "Найдите уравнение прямой, проходящей через точку ⟦0⟧ с угловым коэффициентом ⟦1⟧. Запишите ответ в виде ⟦2⟧."
+  },
+  "t00253": {
+    "uz": "⟦0⟧ va ⟦1⟧ to‘g‘ri chiziqlarning kesishish nuqtasini toping.",
+    "ru": "Найдите точку пересечения прямых ⟦0⟧ и ⟦1⟧."
+  },
+  "t00254": {
+    "uz": "⟦0⟧ ni o‘rniga qo‘ying.",
+    "ru": "Подставьте ⟦0⟧."
+  },
+  "t00255": {
+    "uz": "Aylana tenglamasi",
+    "ru": "Уравнение окружности"
+  },
+  "t00256": {
+    "uz": "Har bir nuqta markazdan bir xil masofada joylashgan.",
+    "ru": "Все точки равноудалены от центра."
+  },
+  "t00257": {
+    "uz": "Masofa formulasi yordamida",
+    "ru": "Вывод из формулы расстояния"
+  },
+  "t00258": {
+    "uz": "⟦0⟧ nuqtadan ⟦1⟧ gacha bo‘lgan masofa ⟦2⟧ ga teng bo‘lsa, nuqta aylanada yotadi. Ikkala tomonni kvadratga ko‘tarsak, aylana tenglamasi hosil bo‘ladi.",
+    "ru": "Точка ⟦0⟧ лежит на окружности, если расстояние от неё до ⟦1⟧ равно ⟦2⟧. Возведение обеих частей в квадрат даёт уравнение окружности."
+  },
+  "t00259": {
+    "uz": "Qavslar ochilgan ko‘rinish",
+    "ru": "Вид с раскрытыми скобками"
+  },
+  "t00260": {
+    "uz": "Markaz va radiusni topish uchun ⟦0⟧ va ⟦1⟧ bo‘yicha to‘la kvadratlarni ajrating.",
+    "ru": "Чтобы найти центр и радиус, выделите полные квадраты по ⟦0⟧ и по ⟦1⟧."
+  },
+  "t00261": {
+    "uz": "Aylananing geometrik xossalari",
+    "ru": "Геометрические свойства окружности"
+  },
+  "t00262": {
+    "uz": "Vatarning o‘rta perpendikulari markazdan o‘tadi; urinma urinish nuqtasiga o‘tkazilgan radiusga perpendikular; yarim aylanaga tiralgan burchak ⟦0⟧ ga teng.",
+    "ru": "Серединный перпендикуляр к хорде проходит через центр; касательная перпендикулярна радиусу, проведённому в точку касания; угол, опирающийся на полуокружность, равен ⟦0⟧."
+  },
+  "t00263": {
+    "uz": "Nuqta aylanada yotadimi?",
+    "ru": "Лежит ли точка на окружности?"
+  },
+  "t00264": {
+    "uz": "Koordinatalarni qo‘ying. Natija ⟦0⟧ ga teng bo‘lsa, nuqta aylanada, kichik bo‘lsa, uning ichida, katta bo‘lsa, tashqarisida yotadi.",
+    "ru": "Подставьте координаты. Если результат равен ⟦0⟧, точка лежит на окружности, если меньше — внутри, если больше — снаружи."
+  },
+  "t00265": {
+    "uz": "(x − 1)² + (y + 2)² = 9 aylana, uning markazi va radiusi",
+    "ru": "Окружность (x − 1)² + (y + 2)² = 9, её центр и радиус"
+  },
+  "t00266": {
+    "uz": "Qavslar ochilgan tenglamadan markaz va radiusni topish",
+    "ru": "Нахождение центра и радиуса по уравнению с раскрытыми скобками"
+  },
+  "t00267": {
+    "uz": "⟦0⟧ aylananing markazi va radiusini toping.",
+    "ru": "Найдите центр и радиус окружности ⟦0⟧."
+  },
+  "t00268": {
+    "uz": "Har bir o‘zgaruvchi bo‘yicha to‘la kvadratni ajrating.",
+    "ru": "Выделите полный квадрат по каждой переменной."
+  },
+  "t00269": {
+    "uz": "Sonli hadlarni birlashtiring.",
+    "ru": "Приведите числовые слагаемые."
+  },
+  "t00270": {
+    "uz": "Markaz ⟦0⟧, radius ⟦1⟧",
+    "ru": "Центр ⟦0⟧, радиус ⟦1⟧"
+  },
+  "t00271": {
+    "uz": "Tenglamadan ularni aniqlang.",
+    "ru": "Определите их по уравнению."
+  },
+  "t00272": {
+    "uz": "Markazi ⟦0⟧ va radiusi ⟦1⟧ bo‘lgan aylana tenglamasini yozing. ⟦2⟧ ni ko‘rsating.",
+    "ru": "Запишите уравнение окружности с центром ⟦0⟧ и радиусом ⟦1⟧. Укажите ⟦2⟧."
+  },
+  "t00273": {
+    "uz": "⟦0⟧ aylananing radiusini toping.",
+    "ru": "Найдите радиус окружности ⟦0⟧."
+  },
+  "t00274": {
+    "uz": "Markaz ⟦0⟧.",
+    "ru": "Центр ⟦0⟧."
+  },
+  "t00275": {
+    "uz": "Markaz koordinatalarining ishoralarini adashtirish",
+    "ru": "Ошибка в знаках координат центра"
+  },
+  "t00276": {
+    "uz": "⟦0⟧ aylananing markazi ⟦1⟧, radiusi ⟦2⟧.",
+    "ru": "У окружности ⟦0⟧ центр ⟦1⟧ и радиус ⟦2⟧."
+  },
+  "t00277": {
+    "uz": "Markaz koordinatalarida har bir qavs ichidagi ifoda nolga teng: ⟦0⟧. O‘ng tomon ⟦1⟧ ga teng, demak, ⟦2⟧.",
+    "ru": "При подстановке координат центра выражение в каждой скобке равно нулю: ⟦0⟧. Правая часть равна ⟦1⟧, поэтому ⟦2⟧."
+  },
+  "t00278": {
+    "uz": "⟦0⟧ aylananing markazi va radiusi qanday?",
+    "ru": "Каковы центр и радиус окружности ⟦0⟧?"
+  },
+  "t00279": {
+    "uz": "Har bir qavs ichidagi ifodani nolga tenglashtiring; o‘ng tomondan kvadrat ildiz chiqaring.",
+    "ru": "Приравняйте к нулю выражение в каждой скобке и извлеките квадратный корень из правой части."
+  },
+  "t00280": {
+    "uz": "Markaz ⟦0⟧, radius ⟦1⟧.",
+    "ru": "Центр ⟦0⟧, радиус ⟦1⟧."
+  },
+  "t00281": {
+    "uz": "To‘g‘ri chiziq va aylananing kesishishiga doir masalalar",
+    "ru": "Задачи на пересечение прямой и окружности"
+  },
+  "t00282": {
+    "uz": "To‘g‘ri chiziq tenglamasidan olingan ifodani aylana tenglamasiga qo‘ying va hosil bo‘lgan kvadrat tenglamani tekshiring.",
+    "ru": "Подставьте выражение из уравнения прямой в уравнение окружности и исследуйте полученное квадратное уравнение."
+  },
+  "t00283": {
+    "uz": "O‘rniga qo‘yish",
+    "ru": "Подстановка"
+  },
+  "t00284": {
+    "uz": "To‘g‘ri chiziq tenglamasidan ⟦0⟧ ni (yoki ⟦1⟧ ni) ifodalang. Ifodani aylana tenglamasiga qo‘yib soddalashtiring va kvadrat tenglama hosil qiling.",
+    "ru": "Выразите ⟦0⟧ (или ⟦1⟧) из уравнения прямой, подставьте в уравнение окружности и упростите до квадратного уравнения."
+  },
+  "t00285": {
+    "uz": "Diskriminant",
+    "ru": "Дискриминант"
+  },
+  "t00286": {
+    "uz": "Kvadrat tenglamaning yechimlari soni kesishish nuqtalari soniga teng.",
+    "ru": "Число решений этого квадратного уравнения равно числу точек пересечения."
+  },
+  "t00287": {
+    "uz": "Berilgan nuqtadagi urinma",
+    "ru": "Касательная в заданной точке"
+  },
+  "t00288": {
+    "uz": "Avval shu nuqtaga o‘tkazilgan radiusning burchak koeffitsiyentini toping. So‘ng shu nuqtadan o‘tuvchi perpendikular to‘g‘ri chiziqning burchak koeffitsiyentini aniqlang.",
+    "ru": "Сначала найдите угловой коэффициент радиуса, проведённого в эту точку, затем — угловой коэффициент перпендикулярной прямой, проходящей через ту же точку."
+  },
+  "t00289": {
+    "uz": "Ikki aylana",
+    "ru": "Две окружности"
+  },
+  "t00290": {
+    "uz": "Markazlar orasidagi masofani radiuslar yig‘indisi va ayirmasi bilan taqqoslang.",
+    "ru": "Сравните расстояние между центрами с суммой и разностью радиусов."
+  },
+  "t00291": {
+    "uz": "x² + y² = 25 aylana va uni (3, 4) hamda (−4, −3) nuqtalarda kesib o‘tuvchi y = x + 1 to‘g‘ri chiziq",
+    "ru": "Окружность x² + y² = 25 и прямая y = x + 1, пересекающая её в точках (3, 4) и (−4, −3)"
+  },
+  "t00292": {
+    "uz": "To‘g‘ri chiziqning aylana bilan kesishish nuqtalari",
+    "ru": "Точки пересечения прямой с окружностью"
+  },
+  "t00293": {
+    "uz": "⟦0⟧ va ⟦1⟧ ning kesishish nuqtalarini toping.",
+    "ru": "Найдите точки пересечения ⟦0⟧ и ⟦1⟧."
+  },
+  "t00294": {
+    "uz": "To‘g‘ri chiziq tenglamasidan olingan ifodani o‘rniga qo‘ying.",
+    "ru": "Подставьте выражение из уравнения прямой."
+  },
+  "t00295": {
+    "uz": "Soddalashtiring.",
+    "ru": "Упростите."
+  },
+  "t00296": {
+    "uz": "Ko‘paytuvchilarga ajrating.",
+    "ru": "Разложите на множители."
+  },
+  "t00297": {
+    "uz": "⟦0⟧ va ⟦1⟧",
+    "ru": "⟦0⟧ и ⟦1⟧"
+  },
+  "t00298": {
+    "uz": "⟦0⟧ ni topish uchun to‘g‘ri chiziq tenglamasidan foydalaning.",
+    "ru": "Найдите ⟦0⟧ из уравнения прямой."
+  },
+  "t00299": {
+    "uz": "⟦1⟧ to‘g‘ri chiziq ⟦2⟧ aylanaga urinma bo‘ladigan ⟦0⟧ qiymatlarini toping.",
+    "ru": "Найдите значения ⟦0⟧, при которых прямая ⟦1⟧ касается окружности ⟦2⟧."
+  },
+  "t00300": {
+    "uz": "⟦0⟧; diskriminant nolga teng.",
+    "ru": "⟦0⟧; дискриминант равен нулю."
+  },
+  "t00301": {
+    "uz": "⟦0⟧ nuqta ⟦1⟧ aylanada yotadi. Shu nuqtadagi urinma tenglamasini ⟦2⟧ ko‘rinishida toping.",
+    "ru": "Точка ⟦0⟧ лежит на окружности ⟦1⟧. Найдите уравнение касательной в этой точке и запишите его в виде ⟦2⟧."
+  },
+  "t00302": {
+    "uz": "Radiusning burchak koeffitsiyenti ⟦0⟧.",
+    "ru": "Угловой коэффициент радиуса равен ⟦0⟧."
+  },
+  "t00303": {
+    "uz": "Urinmaning burchak koeffitsiyenti ⟦0⟧: ⟦1⟧, ⟦2⟧.",
+    "ru": "Угловой коэффициент касательной равен ⟦0⟧: ⟦1⟧, ⟦2⟧."
+  },
+  "t00304": {
+    "uz": "Uzunlik",
+    "ru": "Длина"
+  },
+  "t00305": {
+    "uz": "Perpendikular to‘g‘ri chiziqlarning burchak koeffitsiyentlari",
+    "ru": "Угловые коэффициенты перпендикулярных прямых"
+  },
+  "t00306": {
+    "uz": "To‘g‘ri chiziq",
+    "ru": "Прямая"
+  },
+  "t00307": {
+    "uz": "To‘g‘ri chiziq va aylana",
+    "ru": "Прямая и окружность"
+  },
+  "t00308": {
+    "uz": "⟦1⟧ kesmaning ⟦0⟧ o‘rta nuqtasini topish uchun: ⟦2⟧\n⟦3⟧ ning uzunligini topish uchun: ⟦4⟧",
+    "ru": "Чтобы найти середину ⟦0⟧ отрезка ⟦1⟧: ⟦2⟧\nЧтобы найти длину ⟦3⟧: ⟦4⟧"
+  },
+  "t00309": {
+    "uz": "⟦0⟧ ning burchak koeffitsiyenti",
+    "ru": "Угловой коэффициент ⟦0⟧"
+  },
+  "t00310": {
+    "uz": "O‘zaro perpendikular ikki to‘g‘ri chiziqning burchak koeffitsiyentlari ⟦0⟧ va ⟦1⟧ bo‘lsa, ⟦2⟧.",
+    "ru": "Если угловые коэффициенты двух перпендикулярных прямых равны ⟦0⟧ и ⟦1⟧, то ⟦2⟧."
+  },
+  "t00311": {
+    "uz": "Vertikal bo‘lmagan to‘g‘ri chiziq uchun ⟦0⟧, bunda ⟦1⟧ — burchak koeffitsiyenti, ⟦2⟧ esa ⟦3⟧ o‘qi bilan kesishish nuqtasining shu o‘qdagi koordinatasi.\nVertikal to‘g‘ri chiziq uchun ⟦4⟧, bunda ⟦5⟧ — ⟦6⟧ o‘qi bilan kesishish nuqtasining shu o‘qdagi koordinatasi.",
+    "ru": "Для невертикальной прямой ⟦0⟧, где ⟦1⟧ — угловой коэффициент, а ⟦2⟧ — координата точки пересечения с осью ⟦3⟧ на этой оси.\nДля вертикальной прямой ⟦4⟧, где ⟦5⟧ — координата точки пересечения с осью ⟦6⟧ на этой оси."
+  },
+  "t00312": {
+    "uz": "Burchak koeffitsiyenti ⟦0⟧ bo‘lgan va ⟦1⟧ nuqtadan o‘tuvchi to‘g‘ri chiziq tenglamasi:\n⟦2⟧",
+    "ru": "Уравнение прямой с угловым коэффициентом ⟦0⟧, проходящей через точку ⟦1⟧, имеет вид:\n⟦2⟧"
+  },
+  "t00313": {
+    "uz": "Markazi ⟦0⟧ va radiusi ⟦1⟧ bo‘lgan aylana tenglamasini **to‘la kvadratlar ajratilgan ko‘rinishda** quyidagicha yozish mumkin:\n⟦2⟧",
+    "ru": "Уравнение окружности с центром ⟦0⟧ и радиусом ⟦1⟧ можно записать **в виде суммы полных квадратов**:\n⟦2⟧"
+  },
+  "t00314": {
+    "uz": "⟦0⟧\nbunda ⟦1⟧ — markaz, ⟦2⟧ esa radius.\nBu aylana tenglamasining qavslar ochilgan **umumiy ko‘rinishi**.",
+    "ru": "⟦0⟧\nгде ⟦1⟧ — центр, а ⟦2⟧ — радиус.\nЭто уравнение окружности с раскрытыми скобками, записанное **в общем виде**."
+  },
+  "t00315": {
+    "uz": "Yakuniy test · Differensiallash",
+    "ru": "Итоговый тест · Дифференцирование"
+  }
+}
