@@ -1,0 +1,474 @@
+{
+  "t07964": {
+    "uz": "⟦0⟧ va ⟦1⟧ erkli hodisalar. Agar ⟦2⟧ va ⟦3⟧ bo‘lsa, ⟦4⟧ ni toping.",
+    "ru": "⟦0⟧ и ⟦1⟧ — независимые события. Если ⟦2⟧ и ⟦3⟧, найдите ⟦4⟧."
+  },
+  "t07965": {
+    "uz": "Ikkita oddiy simmetrik kubik tashlanadi. ⟦0⟧ hodisasi — «tushgan sonlar yig‘indisi 2, 3 yoki 4». ⟦1⟧ hodisasi — «tushgan sonlarning ayirmasi moduli 2, 3 yoki 4».",
+    "ru": "Бросают два обычных правильных кубика. Событие ⟦0⟧ — «сумма выпавших чисел равна 2, 3 или 4». Событие ⟦1⟧ — «модуль разности выпавших чисел равен 2, 3 или 4»."
+  },
+  "t07966": {
+    "uz": "Kubiklar tashlanganda, ularda 1 va 3 tushdi. Bu natija ⟦0⟧ va ⟦1⟧ hodisalari o‘zaro istisno emasligini nima uchun ko‘rsatishini tushuntiring.",
+    "ru": "При бросании кубиков выпали числа 1 и 3. Объясните, почему этот результат показывает, что события ⟦0⟧ и ⟦1⟧ не являются несовместными."
+  },
+  "t07967": {
+    "uz": "B1 ⟦0⟧ va ⟦1⟧ ikkalasi ham sodir bo‘ladi, demak ⟦2⟧.",
+    "ru": "B1 Произошли оба события ⟦0⟧ и ⟦1⟧, поэтому ⟦2⟧."
+  },
+  "t07968": {
+    "uz": "Yig‘indi 4 va ayirma moduli 2: ikkala hodisa bir vaqtda sodir bo‘ladi.",
+    "ru": "Сумма равна 4, разность равна 2: оба события происходят одновременно."
+  },
+  "t07969": {
+    "uz": "⟦0⟧ ekanini qanday bilishingizni tushuntiring.",
+    "ru": "Объясните, откуда вы знаете, что ⟦0⟧."
+  },
+  "t07970": {
+    "uz": "B1 (1, 3) va (3, 1) juftliklarini yozadi. B1 ⟦0⟧.",
+    "ru": "B1 Перечислены исходы (1, 3) и (3, 1). B1 ⟦0⟧."
+  },
+  "t07971": {
+    "uz": "36 ta elementar hodisadan faqat (1, 3) va (3, 1) ikkalasiga ham tegishli.",
+    "ru": "Только исходы (1, 3) и (3, 1) из 36 элементарных событий относятся к обоим событиям."
+  },
+  "t07972": {
+    "uz": "⟦0⟧ va ⟦1⟧ hodisalarining erkli yoki erkli emasligini aniqlang.",
+    "ru": "Определите, являются ли события ⟦0⟧ и ⟦1⟧ независимыми."
+  },
+  "t07973": {
+    "uz": "Erkli emas: 1/18 ≠ 1/6 × 1/2",
+    "ru": "Не являются независимыми: 1/18 ≠ 1/6 × 1/2"
+  },
+  "t07974": {
+    "uz": "Erkli: 1/18 = 1/6 × 1/3",
+    "ru": "Независимы: 1/18 = 1/6 × 1/3"
+  },
+  "t07975": {
+    "uz": "Erkli: ular o‘zaro istisno emas",
+    "ru": "Независимы: они не являются несовместными"
+  },
+  "t07976": {
+    "uz": "⟦0⟧ va ⟦1⟧ erkli hodisalar, bunda ⟦2⟧, ⟦3⟧ va ⟦4⟧. Venn diagrammasidan foydalanib yoki boshqa usulda ⟦5⟧ ni toping.",
+    "ru": "⟦0⟧ и ⟦1⟧ — независимые события, причём ⟦2⟧, ⟦3⟧ и ⟦4⟧. Используя диаграмму Венна или другой способ, найдите ⟦5⟧."
+  },
+  "t07977": {
+    "uz": "⟦0⟧, ⟦1⟧ (boshqa yechim ⟦2⟧ ni beradi): ⟦3⟧.",
+    "ru": "⟦0⟧, ⟦1⟧ (другое решение даёт ⟦2⟧): ⟦3⟧."
+  },
+  "t07978": {
+    "uz": "So‘rovda kattalardan «Kechki televizion yangiliklarni muntazam ko‘rasizmi?» degan savolga «ha» yoki «yo‘q» deb javob berish so‘raldi. So‘rov natijalarining bir qismi yonidagi Venn diagrammasida batafsil ko‘rsatilgan. Bitta katta yoshli kishi tasodifiy ravishda tanlanadi va «ayol kishi tanlanishi» hamda «kechki televizion yangiliklarni muntazam ko‘radigan kishi tanlanishi» hodisalari erkli ekani aniqlanadi.",
+    "ru": "В ходе опроса взрослых попросили ответить «да» или «нет» на вопрос «Вы регулярно смотрите вечерние телевизионные новости?». Некоторые результаты опроса представлены на диаграмме Венна напротив. Случайным образом выбирают одного взрослого и выясняют, что события «выбран человек женского пола» и «выбран человек, который регулярно смотрит вечерние телевизионные новости» являются независимыми."
+  },
+  "t07979": {
+    "uz": "Venn diagrammasi: «Erkak» aylanasida faqat 90, «Yo‘q» aylanasi bilan kesishgan qismida x, «Yo‘q» aylanasining o‘zida 63, ikkala aylana tashqarisida 105",
+    "ru": "Диаграмма Венна: круг «Мужчины»: только 90, в пересечении с кругом «Нет» — x, только в круге «Нет» — 63, вне обоих кругов — 105"
+  },
+  "t07980": {
+    "uz": "So‘rovda so‘ralgan kattalar sonini toping.",
+    "ru": "Найдите число взрослых, опрошенных в ходе исследования."
+  },
+  "t07981": {
+    "uz": "⟦0⟧: ⟦1⟧ (demak, ⟦2⟧).",
+    "ru": "⟦0⟧: ⟦1⟧ (следовательно, ⟦2⟧)."
+  },
+  "t07982": {
+    "uz": "Mehmonxonada qilingan bronlarga xona va nonushta (⟦0⟧), tushlik (⟦1⟧) hamda kechki ovqat (⟦2⟧)ning istalgan kombinatsiyasi kiradi. Qarshidagi Venn diagrammasida juma kuni 71 mehmon qilgan har bir turdagi bronlar soni ko‘rsatilgan.",
+    "ru": "Бронирование в гостинице включает номер и любой набор из завтрака (⟦0⟧), обеда (⟦1⟧) и ужина (⟦2⟧). На диаграмме Венна напротив показано количество бронирований каждого типа, сделанных 71 гостем в пятницу."
+  },
+  "t07983": {
+    "uz": "71 ta bron uchun Venn diagrammasi: faqat B — 24, faqat B va L — 6, faqat L — 9, faqat B va S — 7, uchalasi — 3, faqat L va S — 5, faqat S — 16, hech biri — 1",
+    "ru": "Диаграмма Венна для 71 бронирования: только B — 24, только B и L — 6, только L — 9, только B и S — 7, все три — 3, только L и S — 5, только S — 16, ни одного — 1"
+  },
+  "t07984": {
+    "uz": "Uchala ovqatning hammasiga bron qilmagan mehmon tasodifiy ravishda tanlanadi. Bu mehmon nonushta yoki kechki ovqatga bron qilgan bo‘lish ehtimolligini toping.",
+    "ru": "Случайным образом выбирают гостя, который не забронировал все три приёма пищи. Найдите вероятность того, что этот гость забронировал завтрак или ужин"
+  },
+  "t07985": {
+    "uz": "tushlikka bron qilgani ma’lum bo‘lsa, kechki ovqatga bron qilmagan.",
+    "ru": "не забронировал ужин при условии, что забронировал обед."
+  },
+  "t07986": {
+    "uz": "Tasodifiy ravishda tanlangan ikki mehmonning ikkalasi ham kamida ikkita ovqatga bron qilgani ma’lum bo‘lsa, ikkalasi ham tushlikka bron qilgan bo‘lish ehtimolligini toping.",
+    "ru": "Найдите вероятность того, что два случайным образом выбранных гостя оба забронировали обед, при условии, что оба забронировали не менее двух приёмов пищи."
+  },
+  "t07987": {
+    "uz": "Kamida ikkita ovqatga 21 ta bron qilingan, ulardan 14 tasi tushlikka: ⟦0⟧.",
+    "ru": "21 человек забронировал не менее двух приёмов пищи, 14 из них — обед: ⟦0⟧."
+  },
+  "t07988": {
+    "uz": "Poyezdda uch notanish kishi uchrashadi. Biror kishi yilning 12 oyidan istalgan birida tug‘ilgan bo‘lish ehtimoli teng deb olib, bu uch kishidan kamida ikkitasi yilning bir oyida tug‘ilgan bo‘lish ehtimolligini toping.",
+    "ru": "Трое незнакомых людей встречаются в поезде. Считая, что человек с одинаковой вероятностью может родиться в любом из 12 месяцев года, найдите вероятность того, что не менее двух из этих трёх людей родились в одном и том же месяце года."
+  },
+  "t07989": {
+    "uz": "Qutida uchta qora va to‘rtta oq shaxmat donasi bor. Qaytarmasdan, bittadan olingan beshta shaxmat donasidan aynan ikkita qora donaning tanlanish va ular ketma-ket tanlanish ehtimolligini toping.",
+    "ru": "В коробке находятся три чёрные и четыре белые шахматные фигуры. Найдите вероятность того, что при случайном выборе пяти шахматных фигур по одной без возвращения будут выбраны ровно две чёрные фигуры, причём одна сразу после другой."
+  },
+  "t07990": {
+    "uz": "O‘rinlashtirishlarni sanash orqali: ⟦0⟧.",
+    "ru": "Подсчёт размещений: ⟦0⟧."
+  },
+  "t07991": {
+    "uz": "Quyidagi jadvalda bir guruh universitet talabalari topshirgan IGCSE (I) va A Level (A) imtihonlari soni ko‘rsatilgan.",
+    "ru": "В следующей таблице указано количество экзаменов IGCSE (I) и A Level (A), сданных группой студентов университета."
+  },
+  "t07992": {
+    "uz": "Tasodifiy ravishda tanlangan talaba uchun ⟦0⟧ ni toping.",
+    "ru": "Для случайным образом выбранного студента найдите ⟦0⟧"
+  },
+  "t07993": {
+    "uz": "A Level imtihonlaridan kamida uchtasidan o‘tgan olti talaba tasodifiy ravishda tanlanadi. Ularning IGCSE imtihonlaridan o‘tgan jami sonining mumkin bo‘lgan eng katta variatsiya kengligini toping.",
+    "ru": "Случайным образом выбирают шесть студентов, каждый из которых сдал не менее трёх экзаменов A Level. Найдите наибольший возможный размах общего количества сданных ими экзаменов IGCSE."
+  },
+  "t07994": {
+    "uz": "Eng katta jami ⟦0⟧, eng kichigi ⟦1⟧: variatsiya kengligi 22.",
+    "ru": "Наибольшая сумма ⟦0⟧, наименьшая ⟦1⟧: размах 22."
+  },
+  "t07995": {
+    "uz": "Tajribalar, hodisalar va elementar hodisalar; birgalikda bo‘lmagan hodisalar va qo‘shish qoidasi; erkli hodisalar va ko‘paytirish qoidasi; jadvallar, Venn diagrammalari va daraxt diagrammalari yordamida shartli ehtimollik.",
+    "ru": "Эксперименты, события и исходы; несовместные события и закон сложения; независимые события и закон умножения; условная вероятность с использованием таблиц, диаграмм Венна и деревьев вероятностей."
+  },
+  "t07996": {
+    "uz": "Ehtimollik hodisaning qanchalik yuz berishi mumkinligini 0 (mumkin emas) dan 1 (muqarrar) gacha bo‘lgan qiymatlar bilan ifodalaydi. Teng ehtimolli elementar hodisalarni sanash, «yoki» uchun qo‘shish, «va» uchun ko‘paytirish hamda «... bo‘lgani ma’lum bo‘lsa» sharti uchun bo‘lish aksariyat masalalarni yechishga yordam beradi — vaziyat jadval, Venn diagrammasi yoki daraxt diagrammasida tartibga solingach.",
+    "ru": "Вероятность показывает, насколько вероятно событие: от 0 (невозможно) до 1 (достоверно). Подсчёт равновероятных исходов, сложение для «или», умножение для «и» и деление для «при условии, что» помогают решить большинство задач — если сначала представить ситуацию в таблице, на диаграмме Венна или в виде дерева."
+  },
+  "t07997": {
+    "uz": "teng ehtimolli elementar hodisalar, jadvallar va nisbiy chastotalardan foydalanib ehtimolliklarni topish",
+    "ru": "находить вероятности по равновероятным исходам, таблицам и относительным частотам"
+  },
+  "t07998": {
+    "uz": "⟦0⟧ dan foydalanish va birgalikda bo‘lmagan hodisalarni aniqlash",
+    "ru": "использовать ⟦0⟧ и распознавать несовместные события"
+  },
+  "t07999": {
+    "uz": "erkli hodisalar uchun ⟦0⟧ dan foydalanish va erkli ekanini tekshirish",
+    "ru": "использовать ⟦0⟧ для независимых событий и проверять независимость"
+  },
+  "t08000": {
+    "uz": "⟦0⟧ yordamida shartli ehtimolliklarni topish",
+    "ru": "находить условные вероятности ⟦0⟧"
+  },
+  "t08001": {
+    "uz": "ketma-ketlikdagi hodisalar, jumladan qaytarmasdan tanlash uchun daraxt diagrammalaridan foydalanish",
+    "ru": "использовать деревья вероятностей для последовательности событий, включая выбор без возвращения"
+  },
+  "t08002": {
+    "uz": "Venn diagrammasi: to‘g‘ri to‘rtburchak ichidagi A va B nomli ikkita kesishuvchi aylana, ularning kesishmasi A ∩ B",
+    "ru": "Диаграмма Венна: две пересекающиеся окружности A и B внутри прямоугольника, область пересечения A ∩ B"
+  },
+  "t08003": {
+    "uz": "⟦0⟧: kesishma bir marta hisoblanadi.",
+    "ru": "⟦0⟧: область пересечения учитывается один раз."
+  },
+  "t08004": {
+    "uz": "Elementar hodisalar fazosi",
+    "ru": "Пространство элементарных исходов"
+  },
+  "t08005": {
+    "uz": "Barcha mumkin bo‘lgan elementar hodisalar to‘plami.",
+    "ru": "Множество всех возможных исходов."
+  },
+  "t08006": {
+    "uz": "Hodisa",
+    "ru": "Событие"
+  },
+  "t08007": {
+    "uz": "Elementar hodisalar to‘plami.",
+    "ru": "Множество исходов."
+  },
+  "t08008": {
+    "uz": "To‘ldiruvchi hodisa",
+    "ru": "Противоположное событие"
+  },
+  "t08009": {
+    "uz": "«⟦0⟧ emas».",
+    "ru": "«Не ⟦0⟧»."
+  },
+  "t08010": {
+    "uz": "Birgalikda bo‘lmagan hodisalar",
+    "ru": "Несовместные события"
+  },
+  "t08011": {
+    "uz": "Hodisalar bir vaqtda sodir bo‘la olmaydi.",
+    "ru": "События не могут произойти одновременно."
+  },
+  "t08012": {
+    "uz": "Bir hodisaning sodir bo‘lishi ikkinchi hodisaning ehtimolligini o‘zgartirmaydi.",
+    "ru": "Одно событие не влияет на вероятность другого."
+  },
+  "t08013": {
+    "uz": "Shartli ehtimollik",
+    "ru": "Условная вероятность"
+  },
+  "t08014": {
+    "uz": "⟦0⟧ hodisasining, ⟦1⟧ sodir bo‘lgani ma’lum bo‘lgandagi ehtimolligi.",
+    "ru": "Вероятность события ⟦0⟧ при условии, что событие ⟦1⟧ произошло."
+  },
+  "t08015": {
+    "uz": "Kasrlar va sanash.",
+    "ru": "Дроби и подсчёт."
+  },
+  "t08016": {
+    "uz": "Simmetrik o‘yin kubigi tashlanadi. P(4 dan katta son) ni toping.",
+    "ru": "Бросают правильную игральную кость. Найдите P(число больше 4)."
+  },
+  "t08017": {
+    "uz": "5 yoki 6.",
+    "ru": "5 или 6."
+  },
+  "t08018": {
+    "uz": "Ikkita tanga tashlanadi. P(ikkala tanga ham gerb tushishi) ni toping.",
+    "ru": "Бросают две монеты. Найдите P(выпадение двух орлов)."
+  },
+  "t08019": {
+    "uz": "HH, HT, TH, TT.",
+    "ru": "HH, HT, TH, TT."
+  },
+  "t08020": {
+    "uz": "⟦0⟧ ni kasr ko‘rinishida hisoblang.",
+    "ru": "Вычислите ⟦0⟧ в виде дроби."
+  },
+  "t08021": {
+    "uz": "Surat va maxrajlarni ko‘paytiring.",
+    "ru": "Умножьте числители и знаменатели."
+  },
+  "t08022": {
+    "uz": "Tajribalar, hodisalar va elementar hodisalar",
+    "ru": "Испытания, события и исходы"
+  },
+  "t08023": {
+    "uz": "Teng imkoniyatli elementar hodisalar uchun ehtimollik sonlar nisbatiga teng. Tajriba natijalariga ko‘ra, nisbiy chastota ehtimollikni baholaydi.",
+    "ru": "Для равновозможных исходов вероятность равна отношению их количества. По результатам испытания её можно оценить с помощью относительной частоты."
+  },
+  "t08024": {
+    "uz": "Mumkin bo‘lgan natijalar diagrammalari",
+    "ru": "Схемы возможных исходов"
+  },
+  "t08025": {
+    "uz": "Ikki kubik: 36 ta teng imkoniyatli elementar hodisadan iborat ⟦0⟧ katakli jadval.",
+    "ru": "Два кубика: сетка ⟦0⟧ из 36 равновозможных исходов."
+  },
+  "t08026": {
+    "uz": "Nisbiy chastota",
+    "ru": "Относительная частота"
+  },
+  "t08027": {
+    "uz": "Hodisa sodir bo‘lgan sinovlar ulushi; sinovlar soni qancha ko‘p bo‘lsa, baholash shuncha aniqroq bo‘ladi.",
+    "ru": "Доля испытаний, в которых произошло событие; чем больше испытаний, тем точнее оценка."
+  },
+  "t08028": {
+    "uz": "Kutilayotgan son",
+    "ru": "Ожидаемое число"
+  },
+  "t08029": {
+    "uz": "⟦0⟧: 8400 ta komponentning 0.5% i 42 ga teng.",
+    "ru": "⟦0⟧: 0.5% от 8400 компонентов составляет 42."
+  },
+  "t08030": {
+    "uz": "“Kamida bitta”",
+    "ru": "«Не менее одного»"
+  },
+  "t08031": {
+    "uz": "Ko‘pincha ⟦0⟧ orqali yechish eng oson.",
+    "ru": "Часто проще найти через ⟦0⟧."
+  },
+  "t08032": {
+    "uz": "Ikki kubik",
+    "ru": "Два кубика"
+  },
+  "t08033": {
+    "uz": "Ikkita simmetrik kubik tashlanadi. Yig‘indi ko‘pi bilan 5 bo‘lish ehtimolligini toping.",
+    "ru": "Бросают два правильных кубика. Найдите вероятность того, что сумма выпавших очков не более 5."
+  },
+  "t08034": {
+    "uz": "Yig‘indisi 2, 3, 4, 5 ga teng bo‘lgan elementar hodisalar: ⟦0⟧",
+    "ru": "Исходы, в которых сумма равна 2, 3, 4 или 5: ⟦0⟧"
+  },
+  "t08035": {
+    "uz": "Jadvaldagi sonini sanang.",
+    "ru": "Подсчитайте количество исходов в таблице."
+  },
+  "t08036": {
+    "uz": "36 ga bo‘ling.",
+    "ru": "Разделите на 36."
+  },
+  "t08037": {
+    "uz": "Ikki kubik: sonlar ayirmasining moduli kamida 3 bo‘lish ehtimolligini toping.",
+    "ru": "Два кубика: найдите P(абсолютная разность не менее 3)."
+  },
+  "t08038": {
+    "uz": "Ayirmalar 3, 4, 5: ⟦0⟧.",
+    "ru": "Разности 3, 4, 5: ⟦0⟧."
+  },
+  "t08039": {
+    "uz": "To‘rt kishining har biri hafta kunlaridan birini tasodifiy ravishda tanlaydi. Kamida ikki kishi bir xil kunni tanlash ehtimolligini toping.",
+    "ru": "Четыре человека случайным образом выбирают каждый день недели. Найдите P(не менее двух человек выберут один и тот же день)."
+  },
+  "t08040": {
+    "uz": "Birgalikda bo‘lmagan (birgalikdamas) hodisalar va qo‘shish qoidasi",
+    "ru": "Несовместные события и закон сложения"
+  },
+  "t08041": {
+    "uz": "“⟦0⟧ yoki ⟦1⟧” ni topish uchun ularni qo‘shing, lekin kesishmani ayiring, toki u ikki marta hisoblanmasin.",
+    "ru": "Чтобы найти «⟦0⟧ или ⟦1⟧», сложите вероятности, но вычтите вероятность пересечения, чтобы оно не учитывалось дважды."
+  },
+  "t08042": {
+    "uz": "Birgalikda bo‘lmagan",
+    "ru": "Несовместные"
+  },
+  "t08043": {
+    "uz": "Ikkala hodisaga ham tegishli bitta elementar hodisa (masalan, kubiklarda 1 va 4 tushishi, yig‘indi 5 va ayirma 3 bo‘lishi) hodisalar birgalikda sodir bo‘lishi mumkinligini isbotlaydi.",
+    "ru": "Один исход, соответствующий обоим событиям (например, на кубиках выпали 1 и 4, сумма равна 5, а разность — 3), доказывает, что события не являются несовместными."
+  },
+  "t08044": {
+    "uz": "Venn diagrammalari",
+    "ru": "Диаграммы Венна"
+  },
+  "t08045": {
+    "uz": "Avval markazni, so‘ng kesishmalarni, keyin qolgan qismlarni to‘ldiring.",
+    "ru": "Сначала заполните центр, затем пересечения, потом оставшиеся области."
+  },
+  "t08046": {
+    "uz": "Jadvallardan",
+    "ru": "По таблицам"
+  },
+  "t08047": {
+    "uz": "“YAIM yuqori va tug‘ilish darajasi yuqori” katagidagi nol bu hodisalarning birgalikda bo‘lmaganligini anglatadi.",
+    "ru": "Нулевое значение в ячейке для «высокий ВВП и высокая рождаемость» означает, что эти события несовместны."
+  },
+  "t08048": {
+    "uz": "Qarama-qarshi hodisalar",
+    "ru": "Противоположные события"
+  },
+  "t08049": {
+    "uz": "Kesishma",
+    "ru": "Пересечение"
+  },
+  "t08050": {
+    "uz": "⟦0⟧, ⟦1⟧, ⟦2⟧. ⟦3⟧ va ⟦4⟧ ni toping.",
+    "ru": "⟦0⟧, ⟦1⟧, ⟦2⟧. Найдите ⟦3⟧ и ⟦4⟧."
+  },
+  "t08051": {
+    "uz": "Qo‘shish qoidasi.",
+    "ru": "Закон сложения."
+  },
+  "t08052": {
+    "uz": "⟦0⟧, ⟦1⟧ hamda ⟦2⟧ va ⟦3⟧ birgalikda bo‘lmagan hodisalardir. ⟦4⟧ ni toping.",
+    "ru": "⟦0⟧, ⟦1⟧, а также ⟦2⟧ и ⟦3⟧ являются несовместными событиями. Найдите ⟦4⟧."
+  },
+  "t08053": {
+    "uz": "Kesishma yo‘q.",
+    "ru": "Пересечения нет."
+  },
+  "t08054": {
+    "uz": "Erkli (bog‘liq bo‘lmagan) hodisalar va ko‘paytirish qoidasi",
+    "ru": "Независимые события и закон умножения"
+  },
+  "t08055": {
+    "uz": "Bir hodisaning sodir bo‘lishi ikkinchisi haqida hech qanday ma’lumot bermasa, hodisalar erkli bo‘ladi; bunday holda “va” ko‘paytirishni anglatadi.",
+    "ru": "События независимы, если знание одного ничего не говорит о другом; тогда «и» означает умножение."
+  },
+  "t08056": {
+    "uz": "Tekshirish",
+    "ru": "Проверка"
+  },
+  "t08057": {
+    "uz": "⟦0⟧ ni ⟦1⟧ bilan taqqoslang.",
+    "ru": "Сравните ⟦0⟧ с ⟦1⟧."
+  },
+  "t08058": {
+    "uz": "Takroriy sinovlar",
+    "ru": "Повторные испытания"
+  },
+  "t08059": {
+    "uz": "Bir-biridan erkli ravishda ishlaydigan uchta qurilma: ularning ehtimolliklarini ko‘paytiring.",
+    "ru": "Для трёх независимо работающих устройств перемножьте их вероятности."
+  },
+  "t08060": {
+    "uz": "Agar ⟦0⟧ va ⟦1⟧ mustaqil bo‘lsa, ⟦2⟧ va ⟦3⟧ ham mustaqil: ⟦4⟧.",
+    "ru": "Если ⟦0⟧ и ⟦1⟧ независимы, то также независимы ⟦2⟧ и ⟦3⟧: ⟦4⟧."
+  },
+  "t08061": {
+    "uz": "Birgalikda sodir bo‘lmaydigan hodisalar mustaqil emas",
+    "ru": "Несовместные события не являются независимыми"
+  },
+  "t08062": {
+    "uz": "Noldan farqli ehtimolliklarga ega, birgalikda sodir bo‘lmaydigan hodisalar har doim bog‘liq bo‘ladi.",
+    "ru": "Несовместные события с ненулевыми вероятностями всегда зависимы."
+  },
+  "t08063": {
+    "uz": "Hech qaysi hodisa",
+    "ru": "Ни одно из событий"
+  },
+  "t08064": {
+    "uz": "⟦0⟧ va ⟦1⟧ mustaqil, ⟦2⟧, ⟦3⟧. ⟦4⟧ ni toping.",
+    "ru": "⟦0⟧ и ⟦1⟧ независимы, ⟦2⟧, ⟦3⟧. Найдите ⟦4⟧."
+  },
+  "t08065": {
+    "uz": "To‘ldiruvchi hodisalar mustaqil.",
+    "ru": "Независимые противоположные события."
+  },
+  "t08066": {
+    "uz": "Qurilmalar mustaqil ravishda 1, 2 yoki 3 volts beradi; ularning ehtimolliklari mos ravishda 0.2, 0.5, 0.3. Ikkita qurilma jami 4 volt berish ehtimolligini toping.",
+    "ru": "Устройства выдают 1, 2 или 3 вольта с вероятностями 0.2, 0.5, 0.3 независимо друг от друга. Найдите P(суммарное напряжение двух устройств равно 4 вольтам)."
+  },
+  "t08067": {
+    "uz": "Ikkita o‘yin soqqasi: A = “yig‘indi ko‘pi bilan 5”, B = “ayirma kamida 3”. ⟦0⟧. A va B mustaqilmi?",
+    "ru": "Два игральных кубика: A = «сумма не более 5», B = «разность не менее 3». ⟦0⟧. Независимы ли A и B?"
+  },
+  "t08068": {
+    "uz": "⟦0⟧: mustaqil emas.",
+    "ru": "⟦0⟧: события не независимы."
+  },
+  "t08069": {
+    "uz": "“⟦0⟧ ekani ma’lum bo‘lsa” tanlanma fazosini ⟦1⟧ gacha toraytiradi: faqat uning ichidagi elementar hodisalarni sanang (yoki ularning ehtimolliklarini hisobga oling).",
+    "ru": "«При условии, что ⟦0⟧» пространство элементарных исходов сужается до ⟦1⟧: учитывайте только исходы внутри него."
+  },
+  "t08070": {
+    "uz": "Jadvaldan foydalanib",
+    "ru": "По таблице"
+  },
+  "t08071": {
+    "uz": "Berilgan satr yoki ustun bilan cheklang, so‘ng bo‘ling.",
+    "ru": "Ограничьтесь заданной строкой или столбцом, затем разделите."
+  },
+  "t08072": {
+    "uz": "Venn diagrammasidan foydalanib",
+    "ru": "По диаграмме Венна"
+  },
+  "t08073": {
+    "uz": "Umumiy qismining ehtimolligini berilgan to‘plamning ehtimolligiga bo‘ling.",
+    "ru": "Разделите число элементов пересечения на число элементов заданного множества."
+  },
+  "t08074": {
+    "uz": "Mustaqillik yana",
+    "ru": "Снова о независимости"
+  },
+  "t08075": {
+    "uz": "⟦0⟧ va ⟦1⟧ mustaqil ⟦2⟧.",
+    "ru": "⟦0⟧ и ⟦1⟧ независимы ⟦2⟧."
+  },
+  "t08076": {
+    "uz": "Ikki marta tanlash",
+    "ru": "Два выбора"
+  },
+  "t08077": {
+    "uz": "“Ikki kishi, ikkalasi ham berilgan guruhdan” — qaytarmasdan, cheklangan guruh ichida ehtimolliklarni ko‘paytiring.",
+    "ru": "«Два человека, оба из заданной группы» — перемножьте вероятности внутри этой ограниченной группы, без возвращения."
+  },
+  "t08078": {
+    "uz": "Ikki tomonlama jadvaldan foydalanib",
+    "ru": "По таблице сопряжённости"
+  },
+  "t08079": {
+    "uz": "O‘rtacha YaIMga ega bo‘lmagan 110 ta mamlakatdan 40 tasida tug‘ilish darajasi past. P(tug‘ilish darajasi past | o‘rtacha YaIM emas) ni toping.",
+    "ru": "Из 110 стран без среднего уровня ВВП у 40 низкий уровень рождаемости. Найдите P(низкий уровень рождаемости | не средний уровень ВВП)."
+  },
+  "t08080": {
+    "uz": "110 ta mamlakat bilan cheklaning.",
+    "ru": "Ограничьтесь 110 странами."
+  },
+  "t08081": {
+    "uz": "70 ta mehmondan 22 tasi kamida ikki mahal ovqat buyurtma qilgan, ulardan 13 tasi tushlik buyurtma qilgan. Shu 22 kishidan ikkitasi tanlanadi. Ikkalasi ham tushlik buyurtma qilgan bo‘lish ehtimolligini toping.",
+    "ru": "Из 70 гостей 22 заказали не менее двух блюд, а 13 из них заказали обед. Выбрали двух из этих 22 гостей. Найдите P(оба заказали обед)."
+  }
+}
