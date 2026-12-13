@@ -1,0 +1,248 @@
+{
+ "glossary": {
+  "mutually exclusive events": {
+   "uz": "birgalikda bo‘lmagan (birgalikdamas) hodisalar",
+   "ru": "несовместные события"
+  },
+  "conditional probability": {
+   "uz": "shartli ehtimollik",
+   "ru": "условная вероятность"
+  },
+  "without replacement": {
+   "uz": "qaytarmasdan",
+   "ru": "без возвращения"
+  },
+  "relative frequency": {
+   "uz": "nisbiy chastota",
+   "ru": "относительная частота"
+  },
+  "independent events": {
+   "uz": "erkli (bog‘liq bo‘lmagan) hodisalar",
+   "ru": "независимые события"
+  },
+  "fair (coin, die)": {
+   "uz": "simmetrik (tanga, kubik)",
+   "ru": "правильный (монета, кубик)"
+  },
+  "range (of data)": {
+   "uz": "variatsiya kengligi",
+   "ru": "размах"
+  },
+  "sample space": {
+   "uz": "elementar hodisalar fazosi",
+   "ru": "пространство элементарных исходов"
+  },
+  "tree diagram": {
+   "uz": "daraxt diagrammasi",
+   "ru": "дерево вероятностей"
+  },
+  "Venn diagram": {
+   "uz": "Venn diagrammasi",
+   "ru": "диаграмма Венна"
+  },
+  "arrangement": {
+   "uz": "o‘rinlashtirish",
+   "ru": "размещение"
+  },
+  "combination": {
+   "uz": "guruhlash",
+   "ru": "сочетание"
+  },
+  "probability": {
+   "uz": "ehtimollik",
+   "ru": "вероятность"
+  },
+  "die (dice)": {
+   "uz": "o‘yin kubigi",
+   "ru": "игральная кость"
+  },
+  "frequency": {
+   "uz": "chastota",
+   "ru": "частота"
+  },
+  "selection": {
+   "uz": "tanlash",
+   "ru": "выбор"
+  },
+  "at random": {
+   "uz": "tasodifiy ravishda",
+   "ru": "случайным образом"
+  },
+  "sequence": {
+   "uz": "ketma-ketlik",
+   "ru": "последовательность"
+  },
+  "at least": {
+   "uz": "kamida",
+   "ru": "не менее"
+  },
+  "outcome": {
+   "uz": "elementar hodisa",
+   "ru": "элементарное событие (исход)"
+  },
+  "at most": {
+   "uz": "ko‘pi bilan",
+   "ru": "не более"
+  },
+  "working": {
+   "uz": "yechim jarayoni",
+   "ru": "ход решения"
+  },
+  "circle": {
+   "uz": "aylana",
+   "ru": "окружность"
+  },
+  "centre": {
+   "uz": "markaz",
+   "ru": "центр"
+  },
+  "sample": {
+   "uz": "tanlanma",
+   "ru": "выборка"
+  },
+  "solve": {
+   "uz": "yechmoq",
+   "ru": "решить"
+  },
+  "prove": {
+   "uz": "isbotlang",
+   "ru": "докажите"
+  },
+  "range": {
+   "uz": "qiymatlar sohasi",
+   "ru": "множество значений"
+  },
+  "event": {
+   "uz": "hodisa",
+   "ru": "событие"
+  },
+  "trial": {
+   "uz": "sinov",
+   "ru": "испытание"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t07964": "⟦0⟧ and ⟦1⟧ are independent events. If ⟦2⟧ and ⟦3⟧, find ⟦4⟧.",
+  "t07965": "Two ordinary fair dice are rolled. Event ⟦0⟧ is ‘the sum of the numbers rolled is 2, 3 or 4’. Event ⟦1⟧ is ‘the absolute difference between the numbers rolled is 2, 3 or 4’.",
+  "t07966": "When the dice are rolled, they show a 1 and a 3. Explain why this result shows that events ⟦0⟧ and ⟦1⟧ are not mutually exclusive.",
+  "t07967": "B1 both ⟦0⟧ and ⟦1⟧ occur, so ⟦2⟧.",
+  "t07968": "Sum 4 and difference 2: both events occur together.",
+  "t07969": "Explain how you know that ⟦0⟧.",
+  "t07970": "B1 lists (1, 3) and (3, 1). B1 ⟦0⟧.",
+  "t07971": "Only (1, 3) and (3, 1) of the 36 outcomes are in both.",
+  "t07972": "Determine whether events ⟦0⟧ and ⟦1⟧ are independent.",
+  "t07973": "Not independent: 1/18 ≠ 1/6 × 1/2",
+  "t07974": "Independent: 1/18 = 1/6 × 1/3",
+  "t07975": "Independent: they are not mutually exclusive",
+  "t07976": "⟦0⟧ and ⟦1⟧ are independent events, where ⟦2⟧, ⟦3⟧ and ⟦4⟧. Use a Venn diagram, or otherwise, to find ⟦5⟧.",
+  "t07977": "⟦0⟧, ⟦1⟧ (the other solution gives ⟦2⟧): ⟦3⟧.",
+  "t07978": "In a survey, adults were asked to answer yes or no to the question ‘Do you regularly watch the evening TV news?’ Some of the results from the survey are detailed in the Venn diagram opposite. One adult is selected at random and it is found that the events ‘a female is selected’ and ‘a person who regularly watches the evening TV news is selected’ are independent.",
+  "t07979": "A Venn diagram: Male circle with 90 only, overlap x with the No circle, 63 in No only, and 105 outside both",
+  "t07980": "Find the number of adults questioned in the survey.",
+  "t07981": "⟦0⟧: ⟦1⟧ (so ⟦2⟧).",
+  "t07982": "Bookings made at a hotel include a room plus any meal combination of breakfast (⟦0⟧), lunch (⟦1⟧) and supper (⟦2⟧). The Venn diagram opposite shows the number of each type of booking made by 71 guests on Friday.",
+  "t07983": "A Venn diagram for 71 bookings: B only 24, B and L only 6, L only 9, B and S only 7, all three 3, L and S only 5, S only 16, none 1",
+  "t07984": "A guest who has not booked all three meals is selected at random. Find the probability that this guest has booked breakfast or supper",
+  "t07985": "has not booked supper, given that they have booked lunch.",
+  "t07986": "Find the probability that two randomly selected guests have both booked lunch, given that they have both booked at least two meals.",
+  "t07987": "21 booked at least two meals, 14 of them lunch: ⟦0⟧.",
+  "t07988": "Three strangers meet on a train. Assuming that a person is equally likely to be born in any of the 12 months of the year, find the probability that at least two of these three people were born in the same month of the year.",
+  "t07989": "A box contains three black and four white chess pieces. Find the probability that a random selection of five chess pieces, taken one at a time without replacement, contains exactly two black pieces which are selected one immediately after the other.",
+  "t07990": "By counting arrangements: ⟦0⟧.",
+  "t07991": "The following table shows the numbers of IGCSE (I) and A Level (A) examinations passed by a group of university students.",
+  "t07992": "For a student selected at random, find ⟦0⟧",
+  "t07993": "Six students who all have at least three A Level passes are selected at random. Find the greatest possible range of the total number of IGCSE passes that they could have.",
+  "t07994": "Greatest total ⟦0⟧, least ⟦1⟧: range 22.",
+  "t07995": "Experiments, events and outcomes; mutually exclusive events and the addition law; independent events and the multiplication law; conditional probability with tables, Venn diagrams and tree diagrams.",
+  "t07996": "Probability measures how likely an event is, from 0 (impossible) to 1 (certain). Counting equally likely outcomes, adding for “or”, multiplying for “and”, and dividing for “given that” solve most problems — once the situation is organised in a table, a Venn diagram or a tree.",
+  "t07997": "find probabilities from equally likely outcomes, tables and relative frequencies",
+  "t07998": "use ⟦0⟧ and recognise mutually exclusive events",
+  "t07999": "use ⟦0⟧ for independent events and test independence",
+  "t08000": "find conditional probabilities ⟦0⟧",
+  "t08001": "use tree diagrams for events in sequence, including selection without replacement",
+  "t08002": "A Venn diagram: two overlapping circles A and B inside a rectangle, with the overlap A ∩ B",
+  "t08003": "⟦0⟧: the overlap is counted once.",
+  "t08004": "Sample space",
+  "t08005": "The set of all possible outcomes.",
+  "t08006": "Event",
+  "t08007": "A set of outcomes.",
+  "t08008": "Complement",
+  "t08009": "“Not ⟦0⟧”.",
+  "t08010": "Mutually exclusive",
+  "t08011": "The events cannot happen together.",
+  "t08012": "One event does not change the probability of the other.",
+  "t08013": "Conditional probability",
+  "t08014": "The probability of ⟦0⟧ when ⟦1⟧ is known to have happened.",
+  "t08015": "Fractions and counting.",
+  "t08016": "A fair die is rolled. Find P(a number greater than 4).",
+  "t08017": "5 or 6.",
+  "t08018": "Two coins are tossed. Find P(two heads).",
+  "t08019": "HH, HT, TH, TT.",
+  "t08020": "Evaluate ⟦0⟧ as a fraction.",
+  "t08021": "Multiply tops and bottoms.",
+  "t08022": "Experiments, events and outcomes",
+  "t08023": "For equally likely outcomes, probability is a ratio of counts. From an experiment, the relative frequency estimates it.",
+  "t08024": "Possibility diagrams",
+  "t08025": "Two dice: a ⟦0⟧ grid of 36 equally likely outcomes.",
+  "t08026": "Relative frequency",
+  "t08027": "Proportion of trials in which the event happened; more trials give a better estimate.",
+  "t08028": "Expected number",
+  "t08029": "⟦0⟧: 0.5% of 8400 components is 42.",
+  "t08030": "“At least one”",
+  "t08031": "Often easiest as ⟦0⟧.",
+  "t08032": "Two dice",
+  "t08033": "Two fair dice are rolled. Find the probability that the sum is at most 5.",
+  "t08034": "Outcomes with sum 2, 3, 4, 5: ⟦0⟧",
+  "t08035": "Count in the grid.",
+  "t08036": "Divide by 36.",
+  "t08037": "Two dice: find P(the absolute difference is at least 3).",
+  "t08038": "Differences 3, 4, 5: ⟦0⟧.",
+  "t08039": "Four people each choose a day of the week at random. Find P(at least two choose the same day).",
+  "t08040": "Mutually exclusive events and the addition law",
+  "t08041": "To find “⟦0⟧ or ⟦1⟧”, add — but take away the overlap so it is not counted twice.",
+  "t08042": "Exclusive",
+  "t08043": "One outcome showing both (e.g. dice 1 and 4 with sum 5 and difference 3) proves events are not exclusive.",
+  "t08044": "Venn diagrams",
+  "t08045": "Fill the centre first, then the overlaps, then the rest.",
+  "t08046": "From tables",
+  "t08047": "A zero cell for “high GDP and high birth rate” means those events are exclusive.",
+  "t08048": "Complements",
+  "t08049": "Overlap",
+  "t08050": "⟦0⟧, ⟦1⟧, ⟦2⟧. Find ⟦3⟧ and ⟦4⟧.",
+  "t08051": "Addition law.",
+  "t08052": "⟦0⟧, ⟦1⟧, and ⟦2⟧ and ⟦3⟧ are mutually exclusive. Find ⟦4⟧.",
+  "t08053": "No overlap.",
+  "t08054": "Independent events and the multiplication law",
+  "t08055": "Events are independent when one tells you nothing about the other; then “and” means multiply.",
+  "t08056": "Testing",
+  "t08057": "Compare ⟦0⟧ with ⟦1⟧.",
+  "t08058": "Repeated trials",
+  "t08059": "Three devices working independently: multiply their probabilities.",
+  "t08060": "If ⟦0⟧ and ⟦1⟧ are independent, so are ⟦2⟧ and ⟦3⟧: ⟦4⟧.",
+  "t08061": "Exclusive is not independent",
+  "t08062": "Exclusive events with non-zero probabilities are always dependent.",
+  "t08063": "Neither event",
+  "t08064": "⟦0⟧ and ⟦1⟧ are independent, ⟦2⟧, ⟦3⟧. Find ⟦4⟧.",
+  "t08065": "Independent complements.",
+  "t08066": "Devices give 1, 2 or 3 volts with probabilities 0.2, 0.5, 0.3, independently. Find P(two devices give a total of 4 volts).",
+  "t08067": "Two dice: A = “sum at most 5”, B = “difference at least 3”. ⟦0⟧. Are A and B independent?",
+  "t08068": "⟦0⟧: not independent.",
+  "t08069": "“Given that ⟦0⟧” shrinks the sample space to ⟦1⟧: count (or weigh) only the outcomes inside it.",
+  "t08070": "From a table",
+  "t08071": "Restrict to the given row or column, then divide.",
+  "t08072": "From a Venn diagram",
+  "t08073": "Divide the overlap by the whole of the given set.",
+  "t08074": "Independence again",
+  "t08075": "⟦0⟧ and ⟦1⟧ independent ⟦2⟧.",
+  "t08076": "Two selections",
+  "t08077": "“Two people, both from the given group” — multiply within the restricted group, without replacement.",
+  "t08078": "From a two-way table",
+  "t08079": "Of 110 countries without a medium GDP, 40 have a low birth rate. Find P(low birth rate | not medium GDP).",
+  "t08080": "Restrict to the 110.",
+  "t08081": "Of 70 guests, 22 booked at least two meals, and 13 of those booked lunch. Two of the 22 are chosen. Find P(both booked lunch)."
+ }
+}

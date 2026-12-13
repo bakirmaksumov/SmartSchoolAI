@@ -1,0 +1,148 @@
+{
+ "glossary": {
+  "random variable": {
+   "uz": "tasodifiy miqdor",
+   "ru": "случайная величина"
+  },
+  "probability": {
+   "uz": "ehtimollik",
+   "ru": "вероятность"
+  },
+  "fewer than": {
+   "uz": "dan kam",
+   "ru": "меньше"
+  },
+  "show that": {
+   "uz": "ko‘rsating",
+   "ru": "покажите, что"
+  },
+  "at random": {
+   "uz": "tasodifiy ravishda",
+   "ru": "случайным образом"
+  },
+  "more than": {
+   "uz": "dan ko‘p",
+   "ru": "больше"
+  },
+  "variable": {
+   "uz": "o‘zgaruvchi",
+   "ru": "переменная"
+  },
+  "constant": {
+   "uz": "o‘zgarmas",
+   "ru": "постоянная"
+  },
+  "at least": {
+   "uz": "kamida",
+   "ru": "не менее"
+  },
+  "at most": {
+   "uz": "ko‘pi bilan",
+   "ru": "не более"
+  },
+  "period": {
+   "uz": "davr",
+   "ru": "период"
+  },
+  "state": {
+   "uz": "yozing (ko‘rsating)",
+   "ru": "укажите"
+  },
+  "event": {
+   "uz": "hodisa",
+   "ru": "событие"
+  },
+  "data": {
+   "uz": "ma’lumotlar",
+   "ru": "данные"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t09268": "Threats to steal online data are detected by an IT security firm independently and at random at the rate of five per day. Use a suitable approximating distribution where appropriate and find the probability of the following events.",
+  "t09269": "Exactly 25 threats are detected in a 5-day period.",
+  "t09270": "Po(25): 0.0796.",
+  "t09271": "More than 60 threats are detected over a 10-day period.",
+  "t09272": "140 to 152 (inclusive) threats are detected over a 30-day period.",
+  "t09273": "Pairs of denim jeans made at a factory are found to have faults at an average rate of one in every 100. The faults occur independently and at random. In a batch of 300 pairs of denim jeans produced by a new employee, five are found to have faults. Show that at the 5% level of significance the pairs of denim jeans produced by the new employee do not have more faults than expected.",
+  "t09274": "Accept H₀: no evidence of more faults",
+  "t09275": "Reject H₀: more faults than expected",
+  "t09276": "⟦0⟧, ⟦1⟧; ⟦2⟧: accept ⟦3⟧.",
+  "t09277": "An airline has found, from long experience, that the number of people booked on flights who do not arrive at the airport to catch the flight follows a Poisson distribution at an average rate of 2% per flight. For a flight with 146 available seats, 150 seats are sold. Use a suitable approximating distribution to find the probability that there are sufficient seats available for everyone who arrives to catch the flight.",
+  "t09278": "No-shows Po(3); at least 4 must not arrive: ⟦0⟧.",
+  "t09279": "At a certain shop the demand for hair dryers has a Poisson distribution with mean 3.4 per week.",
+  "t09280": "Find the probability that, in a randomly chosen two-week period, the demand is for exactly 5 hair dryers.",
+  "t09281": "Po(6.8): 0.135.",
+  "t09282": "At the beginning of a week the shop has a certain number of hair dryers for sale. Find the probability that the shop has enough hair dryers to satisfy the demand for the week if they have 4 hair dryers in the shop",
+  "t09283": "they have 5 hair dryers in the shop.",
+  "t09284": "Find the smallest number of hair dryers that the shop needs to have at the beginning of a week so that the probability of being able to satisfy the demand that week is at least 0.9.",
+  "t09285": "A Lost Property office is open 7 days a week. It may be assumed that items are handed in to the office randomly, singly and independently.",
+  "t09286": "State another condition for the number of items handed in to have a Poisson distribution.",
+  "t09287": "Items are handed in at a constant mean rate",
+  "t09288": "At most one item is handed in each day",
+  "t09289": "Items are handed in on weekdays only",
+  "t09290": "A constant mean rate.",
+  "t09291": "It is now given that the number of items handed in per week has the distribution Po(4.0). Find the probability that exactly 2 items are handed in on a particular day.",
+  "t09292": "Po⟦0⟧: 0.0922.",
+  "t09293": "Find the probability that at least 4 items are handed in during a 10-day period.",
+  "t09294": "Po⟦0⟧: ⟦1⟧.",
+  "t09295": "Find the probability that, during a certain week, 5 items are handed in altogether, but no items are handed in on the first day of the week.",
+  "t09296": "The number of radioactive particles emitted per 150-minute period by some material has a Poisson distribution with mean 0.7.",
+  "t09297": "Find the probability that at most 2 particles will be emitted during a randomly chosen 10-hour period.",
+  "t09298": "Po(2.8): 0.469.",
+  "t09299": "Find, in minutes, the longest time period for which the probability that no particles are emitted is at least 0.99.",
+  "t09300": "⟦0⟧: ⟦1⟧ minutes.",
+  "t09301": "Customers arrive at an enquiry desk at a constant average rate of 1 every 5 minutes.",
+  "t09302": "State one condition for the number of customers arriving in a given period to be modelled by a Poisson distribution.",
+  "t09303": "Customers arrive independently of each other",
+  "t09304": "Customers arrive in groups",
+  "t09305": "The desk is open for exactly 5 minutes",
+  "t09306": "Customers arrive independently.",
+  "t09307": "Assume now that a Poisson distribution is a suitable model. Find the probability that exactly 5 customers will arrive during a randomly chosen 30-minute period.",
+  "t09308": "Po(6): 0.161.",
+  "t09309": "Find the probability that fewer than 3 customers will arrive during a randomly chosen 12-minute period.",
+  "t09310": "Po(2.4): ⟦0⟧.",
+  "t09311": "Find an estimate of the probability that fewer than 30 customers will arrive during a randomly chosen 2-hour period.",
+  "t09312": "The number of goals scored per match by Everly Rovers is represented by the random variable ⟦0⟧, which has mean 1.8.",
+  "t09313": "State two conditions for ⟦0⟧ to be modelled by a Poisson distribution.",
+  "t09314": "Two conditions…",
+  "t09315": "B1 constant average rate. B1 goals scored independently (singly, at random).",
+  "t09316": "Goals are scored at a constant average rate, and independently of each other.",
+  "t09317": "Assume now that ⟦0⟧. Find ⟦1⟧.",
+  "t09318": "The manager promises the team a bonus if they score at least 1 goal in each of the next 10 matches. Find the probability that they win the bonus.",
+  "t09319": "In the past, the number of house sales completed per week by a building company has been modelled by a random variable which has the distribution Po(0.8). Following a publicity campaign, the builders hope that the mean number of sales per week will increase. In order to test at the 5% significance level whether this is the case, the total number of sales during the first 3 weeks after the campaign is noted. It is assumed that a Poisson model is still appropriate.",
+  "t09320": "Given that the total number of sales during the 3 weeks is 5, carry out the test.",
+  "t09321": "Reject H₀: mean sales have increased",
+  "t09322": "Accept H₀: insufficient evidence that mean sales have increased",
+  "t09323": "Po(2.4): ⟦0⟧: insufficient evidence.",
+  "t09324": "During the following 3 weeks the same test is carried out again, using the same significance level. Find the probability of a Type I error.",
+  "t09325": "Critical region ⟦0⟧: ⟦1⟧.",
+  "t09326": "Explain what is meant by a Type I error in this context.",
+  "t09327": "Concluding that mean sales have increased when they are still 0.8 per week",
+  "t09328": "Concluding that mean sales have not increased when they have",
+  "t09329": "Recording the number of sales wrongly",
+  "t09330": "Mean sales are still 0.8 per week but 6 or more sales in 3 weeks lead to rejecting this.",
+  "t09331": "State what further information would be required in order to find the probability of a Type II error.",
+  "t09332": "The value of the new mean",
+  "t09333": "The number of houses for sale",
+  "t09334": "The significance level",
+  "t09335": "The value of the new mean.",
+  "t09336": "A hospital patient’s white blood cell count has a Poisson distribution. Before undergoing treatment the patient had a mean white blood cell count of 5.2. After the treatment a random measurement of the patient’s white blood cell count is made, and is used to test at the 10% significance level whether the mean white blood cell count has decreased.",
+  "t09337": "State what is meant by a Type I error in the context of the question, and find the probability that the test results in a Type I error.",
+  "t09338": "A Type I error is",
+  "t09339": "concluding the count has decreased when it has not",
+  "t09340": "concluding the count has not decreased when it has",
+  "t09341": "measuring the count wrongly",
+  "t09342": "Critical region ⟦0⟧: ⟦1⟧.",
+  "t09343": "Given that the measured value of the white blood cell count after the treatment is 2, carry out the test.",
+  "t09344": "Reject H₀: the count has decreased",
+  "t09345": "Accept H₀: insufficient evidence of a decrease",
+  "t09346": "2 is not in the critical region: insufficient evidence.",
+  "t09347": "Find the probability of a Type II error if the mean white blood cell count after the treatment is actually 4.1.",
+  "t09348": "Major avalanches can be regarded as randomly occurring events. They occur at a uniform average rate of 8 per year.",
+  "t09349": "Find the probability that more than 3 major avalanches occur in a 3-month period."
+ }
+}

@@ -39,6 +39,12 @@ builder.Services.AddScoped<AiMarkingService>();
 builder.Services.AddScoped<HandwritingAnalysisService>();
 builder.Services.AddScoped<AnswerGradingService>();
 builder.Services.AddScoped<TranslationService>();
+// Interface in English, Uzbek and Russian (Data/I18n/*.json); the language of a request comes from LanguageMiddleware.
+builder.Services.AddSingleton<SmartSchoolAI.Services.I18n.UiText>();
+// Content (questions, exercises, feedback) into Uzbek / Russian by the AI with the maths glossary; kept in the database.
+builder.Services.AddSingleton<SmartSchoolAI.Services.I18n.MathGlossary>();
+builder.Services.AddSingleton<SmartSchoolAI.Services.I18n.MaterialText>();
+builder.Services.AddScoped<SmartSchoolAI.Services.I18n.ContentTranslator>();
 builder.Services.AddScoped<GradingService>();
 builder.Services.AddScoped<AnalyticsService>();
 builder.Services.AddScoped<ClassStatisticsService>();
@@ -278,6 +284,8 @@ app.Use(async (context, next) =>
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
+// The interface language of the request (cookie "lang"; English by default). UI culture only.
+app.UseMiddleware<SmartSchoolAI.Middleware.LanguageMiddleware>();
 app.UseRouting();
 app.UseAuthentication();   // must come before UseAuthorization and the rate limiter
 // Pages for a signed-in user are never kept by the browser, so Back after logout or after another person

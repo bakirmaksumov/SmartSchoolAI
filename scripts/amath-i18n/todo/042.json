@@ -1,0 +1,283 @@
+{
+ "glossary": {
+  "measure of central tendency": {
+   "uz": "markaziy tendensiya ko‘rsatkichi",
+   "ru": "мера центральной тенденции"
+  },
+  "geometric distribution": {
+   "uz": "geometrik taqsimot",
+   "ru": "геометрическое распределение"
+  },
+  "binomial distribution": {
+   "uz": "binomial taqsimot",
+   "ru": "биномиальное распределение"
+  },
+  "fair (coin, die)": {
+   "uz": "simmetrik (tanga, kubik)",
+   "ru": "правильный (монета, кубик)"
+  },
+  "range (of data)": {
+   "uz": "variatsiya kengligi",
+   "ru": "размах"
+  },
+  "random variable": {
+   "uz": "tasodifiy miqdor",
+   "ru": "случайная величина"
+  },
+  "in terms of": {
+   "uz": "orqali ifodalang",
+   "ru": "через (выразите через)"
+  },
+  "arrangement": {
+   "uz": "o‘rinlashtirish",
+   "ru": "размещение"
+  },
+  "combination": {
+   "uz": "guruhlash",
+   "ru": "сочетание"
+  },
+  "probability": {
+   "uz": "ehtimollik",
+   "ru": "вероятность"
+  },
+  "symmetrical": {
+   "uz": "simmetrik",
+   "ru": "симметричный"
+  },
+  "die (dice)": {
+   "uz": "o‘yin kubigi",
+   "ru": "игральная кость"
+  },
+  "fewer than": {
+   "uz": "dan kam",
+   "ru": "меньше"
+  },
+  "mid-value": {
+   "uz": "interval o‘rtasi",
+   "ru": "середина интервала"
+  },
+  "histogram": {
+   "uz": "gistogramma",
+   "ru": "гистограмма"
+  },
+  "at random": {
+   "uz": "tasodifiy ravishda",
+   "ru": "случайным образом"
+  },
+  "more than": {
+   "uz": "dan ko‘p",
+   "ru": "больше"
+  },
+  "exit test": {
+   "uz": "yakuniy test",
+   "ru": "итоговый тест"
+  },
+  "variable": {
+   "uz": "o‘zgaruvchi",
+   "ru": "переменная"
+  },
+  "constant": {
+   "uz": "o‘zgarmas",
+   "ru": "постоянная"
+  },
+  "variance": {
+   "uz": "dispersiya",
+   "ru": "дисперсия"
+  },
+  "at least": {
+   "uz": "kamida",
+   "ru": "не менее"
+  },
+  "exercise": {
+   "uz": "mashq",
+   "ru": "упражнение"
+  },
+  "integer": {
+   "uz": "butun son",
+   "ru": "целое число"
+  },
+  "outcome": {
+   "uz": "elementar hodisa",
+   "ru": "элементарное событие (исход)"
+  },
+  "success": {
+   "uz": "muvaffaqiyat",
+   "ru": "успех"
+  },
+  "failure": {
+   "uz": "muvaffaqiyatsizlik",
+   "ru": "неудача"
+  },
+  "sketch": {
+   "uz": "eskizini yasang",
+   "ru": "постройте эскиз"
+  },
+  "median": {
+   "uz": "mediana",
+   "ru": "медиана"
+  },
+  "biased": {
+   "uz": "nosimmetrik",
+   "ru": "несимметричный"
+  },
+  "sample": {
+   "uz": "tanlanma",
+   "ru": "выборка"
+  },
+  "solve": {
+   "uz": "yechmoq",
+   "ru": "решить"
+  },
+  "range": {
+   "uz": "qiymatlar sohasi",
+   "ru": "множество значений"
+  },
+  "trial": {
+   "uz": "sinov",
+   "ru": "испытание"
+  },
+  "term": {
+   "uz": "had",
+   "ru": "член"
+  },
+  "data": {
+   "uz": "ma’lumotlar",
+   "ru": "данные"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  },
+  "mode": {
+   "uz": "moda",
+   "ru": "мода"
+  }
+ },
+ "texts": {
+  "t05544": "In Restaurant Bijoux 13% of customers rated the food as ‘poor’, 22% of customers rated the food as ‘satisfactory’ and 65% rated it as ‘good’. A random sample of 12 customers who went for a meal at Restaurant Bijoux was taken.",
+  "t05545": "Find the probability that more than 2 and fewer than 12 of them rated the food as ‘good’.",
+  "t05546": "⟦0⟧ for ⟦1⟧: 0.993.",
+  "t05547": "On a separate occasion, a random sample of ⟦0⟧ customers who went for a meal at the restaurant was taken. Find the smallest value of ⟦1⟧ for which the probability that at least 1 person will rate the food as ‘poor’ is greater than 0.95.",
+  "t05548": "⟦0⟧: ⟦1⟧, so 22.",
+  "t05549": "A biased coin is four times as likely to land heads up compared with tails up. The coin is tossed ⟦0⟧ times so that the probability that it lands tails up on at least one occasion is greater than 99%. Find the least possible value of ⟦1⟧.",
+  "t05550": "P(tails) ⟦0⟧: ⟦1⟧, ⟦2⟧: 21.",
+  "t05551": "Given that ⟦0⟧ and that ⟦1⟧, express the constant ⟦2⟧ in terms of ⟦3⟧, and find the smallest value of ⟦4⟧ for which ⟦5⟧.",
+  "t05552": "smallest n =",
+  "t05553": "A book publisher has noted that, on average, one page in eight contains at least one spelling error, one page in five contains at least one punctuation error, and that these errors occur independently and at random. The publisher checks 480 randomly selected pages from various books for errors.",
+  "t05554": "How many pages are expected to contain at least one of both types of error?",
+  "t05555": "expected =",
+  "t05556": "Find the probability that the first spelling error occurs after the 10th page",
+  "t05557": "the first punctuation error occurs before the 10th page",
+  "t05558": "the 10th page is the first to contain both types of error.",
+  "t05559": "Robert uses his calculator to generate 5 random integers between 1 and 9 inclusive. Find the probability that at least 2 of the 5 integers are less than or equal to 4.",
+  "t05560": "Robert now generates ⟦0⟧ random integers between 1 and 9 inclusive. The random variable ⟦1⟧ is the number of these ⟦2⟧ integers which are less than or equal to a certain integer ⟦3⟧ between 1 and 9 inclusive. It is given that the mean of ⟦4⟧ is 96 and the variance of ⟦5⟧ is 32. Find the values of ⟦6⟧ and ⟦7⟧.",
+  "t05561": "Anna, Bel and Chai take turns, in that order, at rolling an ordinary fair die. The first person to roll a 6 wins the game.",
+  "t05562": "Find the ratio P(Anna wins) : P(Bel wins) : P(Chai wins), giving your answer in its simplest form.",
+  "t05563": "Anna :",
+  "t05564": "Bel :",
+  "t05565": "Chai :",
+  "t05566": "Each player’s chance is ⟦0⟧ of the previous one’s: ⟦1⟧.",
+  "t05567": "The binomial distribution B(n, p) for the number of successes in fixed independent trials, and the geometric distribution Geo(p) for the trial on which the first success occurs.",
+  "t05568": "Repeated independent trials, each a success with the same probability ⟦0⟧, lead to two standard models. Count the successes in ⟦1⟧ trials, and you have a binomial variable; wait for the first success, and you have a geometric one.",
+  "t05569": "recognise when ⟦0⟧ is a suitable model",
+  "t05570": "use ⟦0⟧, with ⟦1⟧",
+  "t05571": "use ⟦0⟧ and ⟦1⟧",
+  "t05572": "use ⟦0⟧: ⟦1⟧, ⟦2⟧, ⟦3⟧",
+  "t05573": "find the least number of trials for a required probability",
+  "t05574": "The distribution of X ~ B(10, 0.6), peaking at r = 6",
+  "t05575": "⟦0⟧: mean ⟦1⟧.",
+  "t05576": "Bernoulli trial",
+  "t05577": "success or failure",
+  "t05578": "A single trial with two outcomes.",
+  "t05579": "Binomial distribution",
+  "t05580": "The number of successes in ⟦0⟧ independent trials with constant ⟦1⟧.",
+  "t05581": "Geometric distribution",
+  "t05582": "The number of the trial on which the first success occurs.",
+  "t05583": "Mean and variance",
+  "t05584": "For ⟦0⟧.",
+  "t05585": "Geometric mean",
+  "t05586": "The expected wait for the first success.",
+  "t05587": "Combinations and powers.",
+  "t05588": "Evaluate ⟦0⟧.",
+  "t05589": "Evaluate ⟦0⟧.",
+  "t05590": "Multiply.",
+  "t05591": "Solve ⟦0⟧ for the least integer ⟦1⟧.",
+  "t05592": "The binomial distribution",
+  "t05593": "With ⟦0⟧ independent trials, each a success with probability ⟦1⟧, every arrangement of ⟦2⟧ successes has probability ⟦3⟧, and there are ⟦4⟧ arrangements.",
+  "t05594": "Conditions",
+  "t05595": "Fixed number of trials, two outcomes, constant ⟦0⟧, independence.",
+  "t05596": "Ranges",
+  "t05597": "“More than 3 and fewer than 10” is ⟦0⟧: sum or use complements.",
+  "t05598": "At least one",
+  "t05599": "⟦0⟧; to make it exceed a target, solve with logarithms and round up.",
+  "t05600": "From mean and variance",
+  "t05601": "⟦0⟧ and ⟦1⟧ give ⟦2⟧.",
+  "t05602": "A binomial range",
+  "t05603": "⟦0⟧. Find ⟦1⟧.",
+  "t05604": "Complement.",
+  "t05605": "⟦0⟧. Find ⟦1⟧, to 3 s.f.",
+  "t05606": "⟦0⟧ has mean 60 and variance 40. Find ⟦1⟧.",
+  "t05607": "Forgetting the arrangements",
+  "t05608": "That is one order. There are ⟦0⟧ orders: ⟦1⟧.",
+  "t05609": "What is ⟦0⟧ for ⟦1⟧?",
+  "t05610": "Multiply by ⟦0⟧.",
+  "t05611": "The geometric distribution",
+  "t05612": "The first success on trial ⟦0⟧ needs ⟦1⟧ failures and then a success.",
+  "t05613": "“After the ⟦0⟧th”",
+  "t05614": "⟦0⟧: the first ⟦1⟧ trials all fail.",
+  "t05615": "“Before the ⟦0⟧th”",
+  "t05616": "Blocks",
+  "t05617": "First 5 in the third block of four digits: 8 non-5s, then at least one 5 in the next four.",
+  "t05618": "Taking turns",
+  "t05619": "Player who goes first wins with probability ⟦0⟧ for three players.",
+  "t05620": "Waiting for rain",
+  "t05621": "Rain falls on a day with probability 0.25, independently. Find P(the first rain is on day 4) and P(no rain in the first 10 days).",
+  "t05622": "Three dry days, then rain.",
+  "t05623": "Ten dry days.",
+  "t05624": "⟦0⟧. Find ⟦1⟧.",
+  "t05625": "⟦0⟧. Find ⟦1⟧.",
+  "t05626": "Binomial mean and variance",
+  "t05627": "Geometric",
+  "t05628": "If ⟦0⟧ then the probability of ⟦1⟧ successes is ⟦2⟧.",
+  "t05629": "The mean and variance of ⟦0⟧ are given by ⟦1⟧ and ⟦2⟧.",
+  "t05630": "A random variable ⟦0⟧ that has a geometric distribution is denoted by ⟦1⟧, and the probability that the first success occurs on the ⟦2⟧th trial is\n⟦3⟧ for ⟦4⟧",
+  "t05631": "When ⟦0⟧ and ⟦1⟧, then\n• ⟦2⟧\n• ⟦3⟧",
+  "t05632": "The mode of all geometric distributions is 1.",
+  "t05633": "If ⟦0⟧ then ⟦1⟧.",
+  "t05634": "Exit test · Measures of central tendency",
+  "t05635": "The End-of-chapter review exercise of the coursebook. Typed answers are marked when you hand in; explanations, histograms and sketches are marked by your teacher.",
+  "t05636": "For each of the following sets of data, decide whether you would expect the mean to be less than, equal to or greater than the median and the mode.",
+  "t05637": "The ages of patients receiving long-term care at a hospital.",
+  "t05638": "mean is",
+  "t05639": "less than the median and the mode",
+  "t05640": "equal to the median and the mode",
+  "t05641": "greater than the median and the mode",
+  "t05642": "Mostly elderly patients, a tail of younger ones (negative skew): mean < median and mode.",
+  "t05643": "The numbers of goals scored in football matches.",
+  "t05644": "Mostly low scores with a few high ones (positive skew): mean > median and mode.",
+  "t05645": "The heights of adults living in a particular city.",
+  "t05646": "Roughly symmetrical: mean = median = mode.",
+  "t05647": "The mean mass of 13 textbooks is 875 grams, and ⟦0⟧ novels have a total mass of 13 706 grams. Find the mean mass of a novel, given that the textbooks and novels together have a mean mass of 716.6 grams.",
+  "t05648": "mean mass of a novel =",
+  "t05649": "⟦0⟧: ⟦1⟧, mean ⟦2⟧ g.",
+  "t05650": "Nine values are 7, 13, 28, 36, 13, 29, 31, 13 and ⟦0⟧.",
+  "t05651": "Write down the name and the value of the measure of central tendency that can be found without knowing the value of ⟦0⟧.",
+  "t05652": "measure:",
+  "t05653": "mode",
+  "t05654": "median",
+  "t05655": "mean",
+  "t05656": "Mode = 13.",
+  "t05657": "If it is known that ⟦0⟧ is greater than 40, which other measure of central tendency can be found and what is its value?",
+  "t05658": "Median = 28 (the 5th of 7, 13, 13, 13, 28, 29, 31, 36, x).",
+  "t05659": "If the remaining measure of central tendency is 25, find the value of ⟦0⟧.",
+  "t05660": "For the data shown in the following table, ⟦0⟧ has a mean of 7.15.",
+  "t05661": "Find the mean value of ⟦0⟧ given in the following table.",
+  "t05662": "mean of y =",
+  "t05663": "Find a calculated estimate of the mean value of ⟦0⟧ given in the following table.",
+  "t05664": "mean of z ≈",
+  "t05665": "Mid-values 5, 11, 19, 29 ⟦0⟧: ⟦1⟧.",
+  "t05666": "The table below shows the number of books read last month by a group of children.",
+  "t05667": "If the mean number of books read is exactly 3.75, find the value of ⟦0⟧.",
+  "t05668": "Find the greatest possible value of ⟦0⟧ if the modal number of books read is 4"
+ }
+}

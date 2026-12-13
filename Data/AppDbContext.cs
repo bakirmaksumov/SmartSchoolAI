@@ -44,10 +44,19 @@ public class AppDbContext : DbContext
     public DbSet<AMathProgress>       AMathProgress        { get; set; }
     public DbSet<AMathExitAttempt>    AMathExitAttempts    { get; set; }
     public DbSet<AMathExerciseProgress> AMathExerciseProgress { get; set; }
+    public DbSet<ContentTranslation>  ContentTranslations  { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+
+        // Content translated into Uzbek or Russian: one row per language and English text.
+        modelBuilder.Entity<ContentTranslation>(e =>
+        {
+            e.HasIndex(x => new { x.Language, x.SourceHash }).IsUnique();
+            e.Property(x => x.Language).HasMaxLength(5);
+            e.Property(x => x.SourceHash).HasMaxLength(64);
+        });
 
         // A* Math exit tests: attempts read per student and chapter, and the review queue; one draft per student and chapter.
         modelBuilder.Entity<AMathExitAttempt>(e =>

@@ -1,4 +1,6 @@
+using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication;
+using SmartSchoolAI.Services.I18n;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -73,13 +75,13 @@ public class AuthController : Controller
 
         if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
         {
-            ViewBag.Error = "Please enter your email and password.";
+            ViewBag.Error = UiText.L("Please enter your email and password.");
             return View();
         }
 
         if (!await _reCaptchaService.VerifyAsync(reCaptchaToken, HttpContext.Connection.RemoteIpAddress?.ToString()))
         {
-            ViewBag.Error = "We couldn't confirm the sign-in was made by a person. Please try again.";
+            ViewBag.Error = UiText.L("We couldn't confirm the sign-in was made by a person. Please try again.");
             return View();
         }
 
@@ -87,7 +89,7 @@ public class AuthController : Controller
 
         if (user is null)
         {
-            ViewBag.Error = "Invalid email or password.";
+            ViewBag.Error = UiText.L("Invalid email or password.");
             return View();
         }
 
@@ -119,6 +121,19 @@ public class AuthController : Controller
             });
 
         ActivityLog.Record(_env, "Login", user.Role.Name, user.Id);
+
+        // The language the user chose before, on any computer, from the first page after signing in. One chosen on
+        // the sign-in page by someone who never chose before is kept in their profile.
+        if (SmartSchoolAI.Services.I18n.UiText.IsSupported(user.Language))
+            SmartSchoolAI.Middleware.LanguageMiddleware.Remember(Response, user.Language!);
+        else if (Request.Cookies[SmartSchoolAI.Services.I18n.UiText.CookieName] is { } chosen
+                 && SmartSchoolAI.Services.I18n.UiText.IsSupported(chosen) && chosen != SmartSchoolAI.Services.I18n.UiText.English)
+        {
+            user.Language = chosen;
+            await HttpContext.RequestServices.GetRequiredService<SmartSchoolAI.Data.AppDbContext>().Users
+                .Where(u => u.Id == user.Id)
+                .ExecuteUpdateAsync(set => set.SetProperty(u => u.Language, chosen));
+        }
 
         // A new password comes first, whatever page was asked for.
         if (user.MustChangePassword)
@@ -155,20 +170,20 @@ public class AuthController : Controller
     {
         if (string.IsNullOrWhiteSpace(newPassword) || newPassword.Length < 8)
         {
-            ViewBag.Error = "Password must be at least 8 characters.";
+            ViewBag.Error = UiText.L("Password must be at least 8 characters.");
             return View();
         }
 
         if (newPassword != confirmPassword)
         {
-            ViewBag.Error = "Passwords do not match.";
+            ViewBag.Error = UiText.L("Passwords do not match.");
             return View();
         }
 
         var userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         if (!await _authService.ChangePasswordAsync(userId, newPassword))
         {
-            ViewBag.Error = "Something went wrong. Please sign in again.";
+            ViewBag.Error = UiText.L("Something went wrong. Please sign in again.");
             return View();
         }
 
@@ -185,7 +200,7 @@ public class AuthController : Controller
         await HttpContext.SignInAsync(
             CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(fresh), currentTicket.Properties);
 
-        TempData["Success"] = "Your password has been updated.";
+        TempData["Success"] = UiText.L("Your password has been updated.");
         return User.IsInRole(Role.Student)
             ? RedirectToAction("Index", "Student")
             : RedirectToAction("Index", "Home");
@@ -212,19 +227,19 @@ public class AuthController : Controller
             string.IsNullOrWhiteSpace(fullName) ||
             string.IsNullOrWhiteSpace(password))
         {
-            ViewBag.Error = "All fields are required.";
+            ViewBag.Error = UiText.L("All fields are required.");
             return View();
         }
 
         if (password != confirmPassword)
         {
-            ViewBag.Error = "Passwords do not match.";
+            ViewBag.Error = UiText.L("Passwords do not match.");
             return View();
         }
 
         if (password.Length < 8)
         {
-            ViewBag.Error = "Password must be at least 8 characters.";
+            ViewBag.Error = UiText.L("Password must be at least 8 characters.");
             return View();
         }
 
@@ -232,11 +247,11 @@ public class AuthController : Controller
 
         if (!success)
         {
-            ViewBag.Error = error;
+            ViewBag.Error = UiText.L(error ?? "");
             return View();
         }
 
-        TempData["Success"] = "Account created! Please sign in.";
+        TempData["Success"] = UiText.L("Account created! Please sign in.");
         return RedirectToAction(nameof(Login));
     }
 
@@ -259,19 +274,19 @@ public class AuthController : Controller
         if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(fullName) ||
             string.IsNullOrWhiteSpace(password) || string.IsNullOrWhiteSpace(inviteCode))
         {
-            ViewBag.Error = "All fields are required.";
+            ViewBag.Error = UiText.L("All fields are required.");
             return View();
         }
 
         if (password != confirmPassword)
         {
-            ViewBag.Error = "Passwords do not match.";
+            ViewBag.Error = UiText.L("Passwords do not match.");
             return View();
         }
 
         if (password.Length < 8)
         {
-            ViewBag.Error = "Password must be at least 8 characters.";
+            ViewBag.Error = UiText.L("Password must be at least 8 characters.");
             return View();
         }
 
@@ -279,11 +294,11 @@ public class AuthController : Controller
 
         if (!success)
         {
-            ViewBag.Error = error;
+            ViewBag.Error = UiText.L(error ?? "");
             return View();
         }
 
-        TempData["Success"] = "Account created! Please sign in.";
+        TempData["Success"] = UiText.L("Account created! Please sign in.");
         return RedirectToAction(nameof(Login));
     }
 

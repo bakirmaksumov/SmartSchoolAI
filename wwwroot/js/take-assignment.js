@@ -6,6 +6,10 @@
 (function () {
   'use strict';
 
+  // tr('Question {0}', '2a'): the text in the user's language (window.t, set by the layout), English otherwise.
+  function tr(s) { var a = arguments; return window.t ? window.t.apply(null, a) : String(s).replace(/\{(\d+)\}/g, function (m, i) { return a[+i + 1]; }); }
+  var isEnglish = (document.documentElement.lang || 'en') === 'en';
+
   // ── State ────────────────────────────────────────────────────────────────
   let currentIndex   = 0;
   let totalQuestions = 0;
@@ -125,19 +129,20 @@
     var kind, lines, pill;
     if (!o.correct) {
       kind = 'bad'; pill = 'wrong';
-      lines = [o.feedback || 'Your answer is not correct. Check your work and try again.'];
+      lines = [o.feedback || tr('Your answer is not correct. Check your work and try again.')];
     } else if (work && work.correct) {
       kind = 'good'; pill = 'correct';
-      lines = ['Your answer and working are correct.'];
+      lines = [tr('Your answer and working are correct.')];
     } else if (work) {
       kind = 'warn'; pill = 'wrong';
-      lines = ['Your answer is correct, but your working has a mistake.'].concat(work.firstError ? [work.firstError] : []);
+      lines = [tr('Your answer is correct, but your working has a mistake.')].concat(work.firstError ? [work.firstError] : []);
     } else if (o.requireWork && !workPresent(idx)) {
       kind = 'good'; pill = 'correct';
-      lines = ['Your choice is correct. Add your working to complete this question.'];
+      lines = [tr('Your choice is correct. Add your working to complete this question.')];
+      var needsWorking = true;
     } else {
       kind = 'good'; pill = 'correct';
-      lines = [o.feedback || 'Your answer is correct! 🎉'];
+      lines = [o.feedback || tr('Your answer is correct! 🎉')];
     }
 
     showFeedbackLines(feedbackBox(idx), kind, lines);
@@ -145,7 +150,7 @@
 
     var btn = checkButton(idx);
     if (btn) toggleTutorNudge(btn, !o.correct && (wrongStreak[idx] || 0) >= TUTOR_NUDGE_THRESHOLD);
-    if (opts && opts.fresh && kind === 'good' && lines[0].indexOf('Add your working') === -1) celebrate();
+    if (opts && opts.fresh && kind === 'good' && !needsWorking) celebrate();
   }
 
   // The verdict of a "Check answer" (an instant key check or the AI's).
@@ -179,7 +184,7 @@
       var bad = steps.filter(function (s) { return (s.status || '').toLowerCase() !== 'correct'; })[0];
       var correct = ((result && result.overall) || '').toLowerCase() === 'correct' && !bad;
       var firstError = bad
-        ? 'Step ' + bad.number + ': ' + (readableText(bad.explanation) || 'this step is not correct.')
+        ? tr('Step {0}:', bad.number) + ' ' + (readableText(bad.explanation) || tr('this step is not correct.'))
         : (!correct && result && result.summary ? readableText(result.summary) : '');
 
       var st = checkState[idx] = checkState[idx] || {};
@@ -239,7 +244,7 @@
     var answer = answers['q_' + idx] || '';
 
     if (!answer.trim()) {
-      showFeedback(box, false, 'Please answer this question first.');
+      showFeedback(box, false, tr('Please answer this question first.'));
       return;
     }
 
@@ -251,7 +256,7 @@
 
     var original = btn.innerHTML;
     btn.disabled = true;
-    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Checking…';
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>' + tr('Checking…');
 
     var restoreBtn = function () { btn.disabled = false; btn.innerHTML = original; };
 
@@ -278,7 +283,7 @@
       var data = await res.json();
 
       if (!data.success) {
-        fail(data.error || 'Could not check your answer. Please try again.');
+        fail(data.error || tr('Could not check your answer. Please try again.'));
         return;
       }
 
@@ -302,11 +307,11 @@
           onError: fail
         });
       } else {
-        fail('Could not check your answer. Please try again.');
+        fail(tr('Could not check your answer. Please try again.'));
       }
     } catch (err) {
       if (window.WaitingGame) WaitingGame.close();
-      fail('Could not check your answer. Please check your connection and try again.');
+      fail(tr('Could not check your answer. Please check your connection and try again.'));
     }
   }
 
@@ -354,7 +359,7 @@
       if (isSubmitting || !dirty) return;   // nothing unsaved, or an intentional submit
       // A non-empty string is the most reliable cross-browser trigger; the browser
       // shows its own generic "Leave site?" text and ignores ours.
-      var msg = 'You have answers that are not submitted yet. If you leave, they will be lost.';
+      var msg = tr('You have answers that are not submitted yet. If you leave, they will be lost.');
       e.preventDefault();
       e.returnValue = msg;
       return msg;
@@ -413,7 +418,7 @@
     // Update "Question N of M" label
     var ql = document.getElementById('questionLabel');
     var lead = document.querySelector('.question-panel[data-qindex="' + idx + '"]');
-    if (ql) ql.textContent = 'Question ' + (lead && lead.dataset.label ? lead.dataset.label : idx + 1);
+    if (ql) ql.textContent = tr('Question {0}', lead && lead.dataset.label ? lead.dataset.label : idx + 1);
 
     // A tutor conversation belongs to one question — moving to a different one
     // (Next/Previous, a nav pill, anything) must not leave the old question's
@@ -577,7 +582,7 @@
     if (!note) {
       note = document.createElement('div');
       note.className = 'paste-blocked-note text-danger small mt-1';
-      note.textContent = 'Pasting is turned off for this assignment — please type your answer.';
+      note.textContent = tr('Pasting is turned off for this assignment — please type your answer.');
       ta.parentElement.insertBefore(note, ta.nextSibling);
     }
     note.classList.remove('d-none');
@@ -766,16 +771,16 @@
     Object.keys(answers).forEach(function (k) {
       if (/^(q|work)_\d+$/.test(k)) fd.append(k, answers[k] || '');
     });
-    draftStatus('Saving…');
+    draftStatus(tr('Saving…'));
     try {
       var res = await fetch('/Student/SaveDraft', { method: 'POST', body: fd, headers: { 'X-Requested-With': 'fetch' }, credentials: 'same-origin' });
       var data = null;
       try { data = await res.json(); } catch (e) { data = null; }
-      if (res.ok && data && data.ok) draftStatus('Saved to your account · ' + data.savedAt);
+      if (res.ok && data && data.ok) draftStatus(tr('Saved to your account · {0}', data.savedAt));
       else if (data && data.stale) draftStatus(data.error, 'error');
-      else { draftStatus('Not saved to your account yet — kept on this device.', 'error'); serverDirty = true; }
+      else { draftStatus(tr('Not saved to your account yet — kept on this device.'), 'error'); serverDirty = true; }
     } catch (e) {
-      draftStatus('Offline — your answers are kept on this device and will be saved when you are back online.', 'error');
+      draftStatus(tr('Offline — your answers are kept on this device and will be saved when you are back online.'), 'error');
       serverDirty = true;
     } finally {
       serverSaving = false;
@@ -888,7 +893,7 @@
         if (!answers[k] || answers[k].toString().trim() === '') answers[k] = draft[k];
       });
     });
-    if (remote) draftStatus('Continuing your saved work');
+    if (remote) draftStatus(tr('Continuing your saved work'));
     if (local && localAt > remoteAt) scheduleServerSave();   // changes made here while offline go up now
 
     // Put recovered text back into the fields it came from.
@@ -946,7 +951,7 @@
 
       if (modalEl && window.bootstrap) {
         bootstrap.Modal.getOrCreateInstance(modalEl).show();
-      } else if (confirm('Submit and finish? You cannot come back or change your answers.')) {
+      } else if (confirm(tr('Submit and finish? You cannot come back or change your answers.'))) {
         sendSubmission(form, null, submitBtn);
       }
     });
@@ -984,17 +989,19 @@
       var work = document.getElementById('hidden_work_' + i);
       var hasWork = !!(work && (work.value || '').trim());
       var panelEl = document.querySelector('.question-panel[data-qindex="' + i + '"]');
-      var name = 'Question ' + (panelEl && panelEl.dataset.label ? panelEl.dataset.label : i + 1);
+      var name = tr('Question {0}', panelEl && panelEl.dataset.label ? panelEl.dataset.label : i + 1);
       // Answered as the navigation buttons count it: an answer, a drawing, a photo or written working (a proof).
       if (has || hasWork) answered++;
       // A part left empty is named, so the student can go back to it ("20 of 21 answered" alone does not say which).
-      else missing.push(name + ' has no answer yet.');
+      else missing.push(tr('{0} has no answer yet.', name));
       var block = document.querySelector('.question-panel[data-qindex="' + i + '"] .work-toggle[data-required="true"]');
-      if (block && !photo && !hasWork) missing.push(name + ' needs your working (typed or a photo).');
+      if (block && !photo && !hasWork) missing.push(tr('{0} needs your working (typed or a photo).', name));
     }
     var photos = window.PhotoStatus ? PhotoStatus.savedCount() : 0;
-    summary.textContent = answered + ' of ' + total + ' question' + (total === 1 ? '' : 's') + ' answered' +
-                          (photos ? ' · ' + photos + ' photo' + (photos === 1 ? '' : 's') + ' attached' : '');
+    summary.textContent = isEnglish
+      ? answered + ' of ' + total + ' question' + (total === 1 ? '' : 's') + ' answered' +
+        (photos ? ' · ' + photos + ' photo' + (photos === 1 ? '' : 's') + ' attached' : '')
+      : tr('Answered: {0} of {1}', answered, total) + (photos ? ' · ' + tr('Photos attached: {0}', photos) : '');
     var list = document.getElementById('submitMissing');
     if (list) list.innerHTML = missing.map(function (m) { var li = document.createElement('li'); li.textContent = m; return li.outerHTML; }).join('');
 
@@ -1002,7 +1009,9 @@
     var busy = window.PhotoStatus ? PhotoStatus.activeCount() : 0;
     if (uploads) {
       uploads.classList.toggle('d-none', busy === 0);
-      uploads.querySelector('span:last-child').textContent = busy ? 'Waiting for ' + busy + ' photo' + (busy === 1 ? '' : 's') + ' to finish saving…' : '';
+      uploads.querySelector('span:last-child').textContent = !busy ? '' : isEnglish
+        ? 'Waiting for ' + busy + ' photo' + (busy === 1 ? '' : 's') + ' to finish saving…'
+        : tr('Photos still saving: {0}…', busy);
     }
     var confirm = document.getElementById('confirmSubmitBtn');
     if (confirm && !sending) confirm.disabled = busy > 0;
@@ -1058,16 +1067,16 @@
       }
       failure = (data && data.error) ||
         (response.status === 429
-          ? 'Too many tries in a short time. Wait a minute, then press Try again.'
-          : 'The server could not save your work (error ' + response.status + ').');
+          ? tr('Too many tries in a short time. Wait a minute, then press Try again.')
+          : tr('The server could not save your work (error {0}).', response.status));
       if (data && data.retry === false) {
         // Not something a retry can fix (e.g. no attempts left); the key is not needed any more.
         try { localStorage.removeItem(submitKeyName()); } catch (e) { /* ignore */ }
       }
     } catch (e) {
       failure = e && e.name === 'AbortError'
-        ? 'The server took too long to answer. Your work may still have been saved — press Try again: it will not use another attempt.'
-        : 'No connection to the server. Check your internet, then press Try again.';
+        ? tr('The server took too long to answer. Your work may still have been saved — press Try again: it will not use another attempt.')
+        : tr('No connection to the server. Check your internet, then press Try again.');
     } finally {
       if (timer) clearTimeout(timer);
     }
@@ -1075,9 +1084,9 @@
     sending = false;
     submittingNow = false;                     // not handed in: keep saving the draft
     progress && progress.classList.add('d-none');
-    if (errorText) errorText.textContent = failure + ' Your answers are still on this page.';
+    if (errorText) errorText.textContent = failure + ' ' + tr('Your answers are still on this page.');
     errorBox && errorBox.classList.remove('d-none');
-    if (label) label.textContent = 'Try again';
+    if (label) label.textContent = tr('Try again');
     confirmBtn.disabled = false;
     if (modalEl && window.bootstrap) bootstrap.Modal.getOrCreateInstance(modalEl).show();
   }
@@ -1217,9 +1226,9 @@
     chatMode = mode;
     updateModeButtons();
 
-    var intent = mode === 'solution' ? 'Can you show me the full solution?'
-               : mode === 'concept'  ? 'Can you explain the concept behind this?'
-               :                       'Can you give me a hint?';
+    var intent = tr(mode === 'solution' ? 'Can you show me the full solution?'
+                  : mode === 'concept'  ? 'Can you explain the concept behind this?'
+                  :                       'Can you give me a hint?');
     streamTutorTurn(intent, true, mode === 'hint' ? 'hint' : 'mode');
   }
 
@@ -1418,8 +1427,8 @@
 
       if (!response.ok) {
         throw new Error(response.status === 429
-          ? 'Too many questions in a short time. Please wait a moment and try again.'
-          : 'The tutor is unavailable right now (' + response.status + ').');
+          ? tr('Too many questions in a short time. Please wait a moment and try again.')
+          : tr('The tutor is unavailable right now ({0}).', response.status));
       }
 
       // The raw text is accumulated untouched and re-rendered from scratch on every chunk,

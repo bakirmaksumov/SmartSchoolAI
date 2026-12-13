@@ -23,18 +23,18 @@
     <div class="work-item-meta">
       <span>@Model.ClassName</span>
       <span aria-hidden="true">·</span>
-      <span>@(Model.Assignment.Type == SmartSchoolAI.Models.AssignmentType.Homework ? "Homework" : "Classroom Practice")</span>
+      <span>@T[Model.Assignment.Type == SmartSchoolAI.Models.AssignmentType.Homework ? "Homework" : "Classroom Practice"]</span>
     </div>
     <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
       <span class="badge bg-label-@tone work-status" data-status><i class="bx @icon me-1" aria-hidden="true"></i>@Model.StatusText</span>
       @if (Model.State is StudentWorkState.Submitted or StudentWorkState.Feedback && Model.LatestSubmitted is { } sub)
       {
-        <span class="small text-muted" data-submitted-at><i class="bx bx-check me-1" aria-hidden="true"></i>Handed in @SchoolTime.Show(sub.SubmittedAt, "dd MMM · HH:mm")</span>
+        <span class="small text-muted" data-submitted-at><i class="bx bx-check me-1" aria-hidden="true"></i>@T["Handed in {0}", SchoolTime.Show(sub.SubmittedAt, "dd MMM · HH:mm")]</span>
       }
       else if (Model.State != StudentWorkState.NotOpenYet)
       {
         <span class="small @(Model.Overdue ? "text-danger fw-semibold" : "text-muted")" data-due title="@SchoolTime.Label">
-          <i class="bx bx-calendar me-1" aria-hidden="true"></i>@(Model.PersonalDue ? "Your deadline: " : "")@StudentWork.DueText(Model.Due, now)@(Model.Due.HasValue ? $" ({SchoolTime.Label})" : "")
+          <i class="bx bx-calendar me-1" aria-hidden="true"></i>@(Model.PersonalDue ? T["Your deadline:"] + " " : "")@StudentWork.DueText(Model.Due, now)@(Model.Due.HasValue ? $" ({SchoolTime.Label})" : "")
         </span>
       }
       @if (score is not null && Model.State == StudentWorkState.Feedback)

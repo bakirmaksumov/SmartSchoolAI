@@ -1,0 +1,238 @@
+{
+ "glossary": {
+  "completing the square": {
+   "uz": "to‘la kvadrat ajratish",
+   "ru": "выделение полного квадрата"
+  },
+  "tangent (to a curve)": {
+   "uz": "urinma",
+   "ru": "касательная"
+  },
+  "tangent (tan)": {
+   "uz": "tangens",
+   "ru": "тангенс"
+  },
+  "discriminant": {
+   "uz": "diskriminant",
+   "ru": "дискриминант"
+  },
+  "substitution": {
+   "uz": "o‘rniga qo‘yish",
+   "ru": "подстановка"
+  },
+  "coefficient": {
+   "uz": "koeffitsiyent",
+   "ru": "коэффициент"
+  },
+  "coordinates": {
+   "uz": "koordinatalar",
+   "ru": "координаты"
+  },
+  "expression": {
+   "uz": "ifoda",
+   "ru": "выражение"
+  },
+  "reflection": {
+   "uz": "simmetrik aks ettirish",
+   "ru": "отражение"
+  },
+  "factorise": {
+   "uz": "ko‘paytuvchilarga ajratmoq",
+   "ru": "разложить на множители"
+  },
+  "intercept": {
+   "uz": "o‘q bilan kesishish nuqtasi",
+   "ru": "точка пересечения с осью"
+  },
+  "equation": {
+   "uz": "tenglama",
+   "ru": "уравнение"
+  },
+  "constant": {
+   "uz": "o‘zgarmas",
+   "ru": "постоянная"
+  },
+  "interval": {
+   "uz": "oraliq",
+   "ru": "промежуток"
+  },
+  "distance": {
+   "uz": "masofa",
+   "ru": "расстояние"
+  },
+  "at least": {
+   "uz": "kamida",
+   "ru": "не менее"
+  },
+  "at most": {
+   "uz": "ko‘pi bilan",
+   "ru": "не более"
+  },
+  "expand": {
+   "uz": "qavslarni ochmoq",
+   "ru": "раскрыть скобки"
+  },
+  "solve": {
+   "uz": "yechmoq",
+   "ru": "решить"
+  },
+  "prove": {
+   "uz": "isbotlang",
+   "ru": "докажите"
+  },
+  "curve": {
+   "uz": "egri chiziq",
+   "ru": "кривая"
+  },
+  "trial": {
+   "uz": "sinov",
+   "ru": "испытание"
+  },
+  "root": {
+   "uz": "ildiz",
+   "ru": "корень"
+  },
+  "area": {
+   "uz": "yuza",
+   "ru": "площадь"
+  },
+  "term": {
+   "uz": "had",
+   "ru": "член"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t09650": "Set the two expressions for y equal.",
+  "t09651": "Solve the resulting quadratic for x.",
+  "t09652": "Substitute each x to find its y-coordinate.",
+  "t09653": "You need an equation in a single unknown before you can solve for x. Coordinates come last.",
+  "t09654": "Equating, solving and substituting gives both coordinates for each crossing.",
+  "t09655": "Equate the two expressions to get ⟦0⟧.",
+  "t09656": "Rearrange and factorise: ⟦0⟧, giving ⟦1⟧ or ⟦2⟧.",
+  "t09657": "Use ⟦0⟧ to find the points ⟦1⟧ and ⟦2⟧.",
+  "t09658": "Equations by substitution",
+  "t09659": "Which cart speeds are possible?",
+  "t09660": "A test track uses signed velocity v in metres per second. Negative means left and positive means right. A calibration model requires v⁴ − 10v² + 9 = 0. Use u = v² to recover every velocity the model allows.",
+  "t09661": "Calibration console",
+  "t09662": "Select a trial value of u. Each branch gives a candidate signed velocity.",
+  "t09663": "Store the two values of u",
+  "t09664": "Store this value",
+  "t09665": "Factorise u² − 10u + 9. The two roots have sum 10 and product 9.",
+  "t09666": "Select all signed velocities that pass calibration, in m/s.",
+  "t09667": "For each stored positive u, include both square roots. A velocity of 9 gives u = 81.",
+  "t09668": "Each positive u contributes two velocities. The sign records the direction of travel.",
+  "t09669": "Substitute ⟦0⟧ to obtain ⟦1⟧.",
+  "t09670": "For ⟦0⟧, solve ⟦1⟧ to get ⟦2⟧.",
+  "t09671": "For ⟦0⟧, solve ⟦1⟧ to get ⟦2⟧. All four satisfy the original equation.",
+  "t09672": "Maximum and minimum values",
+  "t09673": "Set a ticket price for the concert",
+  "t09674": "The concert team predicts that at a price of p pounds it will sell 100 − 5p tickets. Choose a whole-pound price between £2 and £18 that gives the largest revenue.",
+  "t09675": "Box office forecast",
+  "t09676": "Each bar is a possible price. Its height gives the money raised, before costs.",
+  "t09677": "Quote a ticket price",
+  "t09678": "Submit this quote",
+  "t09679": "Compare prices on either side of the tallest bar. Revenue is price multiplied by tickets sold.",
+  "t09680": "The treasurer writes ⟦0⟧. Which part proves £500 is the greatest possible revenue?",
+  "t09681": "The squared term is at least zero and is subtracted.",
+  "t09682": "More expensive tickets always raise more money.",
+  "t09683": "The graph crosses the price axis twice.",
+  "t09684": "Yes. The deduction is smallest when p = 10, where it is zero.",
+  "t09685": "Sales fall as the price rises. Try £10 and £14 on the forecast.",
+  "t09686": "The intercepts give zero revenue. The sign of the squared term determines the maximum.",
+  "t09687": "Revenue is ⟦0⟧.",
+  "t09688": "Completing the square gives ⟦0⟧.",
+  "t09689": "At £10 per ticket, 50 people attend and revenue reaches £500.",
+  "t09690": "Quadratic inequalities",
+  "t09691": "Mark the safe passage",
+  "t09692": "Across a canal, the underside of an arch has height h(x) = 9 − (x − 4)² metres, for 1 ≤ x ≤ 7. A boat needs at least 5 m of clearance. Mark the whole interval where this requirement is met.",
+  "t09693": "Bridge cross-section",
+  "t09694": "The horizontal line is the required clearance. Your selected passage appears beneath the arch.",
+  "t09695": "Set the passage limits",
+  "t09696": "Inspect the passage",
+  "t09697": "Measure the two positions where the arch meets the 5 m line. The arch is higher between them.",
+  "t09698": "Do the two boundary positions belong to the safe interval?",
+  "t09699": "Neither boundary belongs.",
+  "t09700": "Only the boundary on the rising side belongs.",
+  "t09701": "Both boundaries belong.",
+  "t09702": "The requirement allows exactly 5 m. Check the wording “at least”.",
+  "t09703": "Both ends have the same clearance. The slope has no part in the stated requirement.",
+  "t09704": "At either boundary the clearance is exactly 5 m, which meets the stated requirement.",
+  "t09705": "Write ⟦0⟧, then rearrange to ⟦1⟧.",
+  "t09706": "The distance from x to 4 must be at most 2, so ⟦0⟧.",
+  "t09707": "The full passage is ⟦0⟧, including both boundary positions.",
+  "t09708": "Predict the sensor readings",
+  "t09709": "A bowl has cross-section y = (x − 3)² + 1. A horizontal laser scans at three heights. For each height, predict how many distinct points on the bowl will reflect the beam, then fire it.",
+  "t09710": "Laser cross-section",
+  "t09711": "After each scan, the dots show the positions where the beam meets the bowl.",
+  "t09712": "Predict each scan",
+  "t09713": "Fire the laser",
+  "t09714": "Compare the laser height with the lowest point of the bowl. A beam just touching the bottom produces one reading.",
+  "t09715": "At laser height L the quadratic is ⟦0⟧. Enter the discriminant when L = 3.",
+  "t09716": "Discriminant",
+  "t09717": "Use b² − 4ac with a = 1, b = −6 and c = 10 − 3.",
+  "t09718": "The discriminant is 8. Its positive sign predicts two distinct reflections.",
+  "t09719": "Expand the bowl equation and set it equal to L, giving ⟦0⟧.",
+  "t09720": "The discriminant is ⟦0⟧.",
+  "t09721": "Its sign is negative below 1, zero at 1 and positive above 1. The numbers of distinct points are 0, 1 and 2.",
+  "t09722": "Line and curve intersections",
+  "t09723": "Fit a tangent guide rail",
+  "t09724": "A machining tool follows y = x². Its straight guide rail must keep slope 2 and touch the curve at exactly one point. Adjust the intercept of y = 2x + b until the rail fits.",
+  "t09725": "Rail alignment",
+  "t09726": "Contact points move as the straight rail is raised or lowered.",
+  "t09727": "Align the rail",
+  "t09728": "Test the alignment",
+  "t09729": "Move the line from two contacts towards none. Tangency is the boundary case.",
+  "t09730": "At what x-coordinate should the engineer mark the contact?",
+  "t09731": "x-coordinate",
+  "t09732": "Set x² = 2x − 1 and factorise x² − 2x + 1.",
+  "t09733": "The double root x = 1 gives the single point of contact (1, 1).",
+  "t09734": "At a contact, ⟦0⟧.",
+  "t09735": "For tangency its discriminant is zero, so ⟦0⟧ and ⟦1⟧.",
+  "t09736": "The contact equation becomes ⟦0⟧. The rail touches the tool path at ⟦1⟧.",
+  "t09737": "Final challenge",
+  "t09738": "Will the fountain clear the wall?",
+  "t09739": "A fountain jet follows h(x) = 4x − ½x² from its nozzle to the pond, with both distances in metres. A 5 m wall stands 6 m from the nozzle. Place the inspection marker at the wall, then report the clearance to the engineer.",
+  "t09740": "Fountain profile",
+  "t09741": "The highlighted point follows the jet. The vertical wall stays at x = 6 m.",
+  "t09742": "Measure at the wall",
+  "t09743": "Read the gauge",
+  "t09744": "The wall is six metres horizontally from the nozzle. Compare the jet height there with the top of the wall.",
+  "t09745": "By how many metres does the water clear the top of the wall?",
+  "t09746": "Clearance (m)",
+  "t09747": "Distinguish the height of the water above the ground from its height above the wall. Subtract 5 m from your reading.",
+  "t09748": "The jet is 6 m above the ground at the wall, giving exactly 1 m of clearance.",
+  "t09749": "Substitute the wall position: ⟦0⟧.",
+  "t09750": "The vertical clearance is ⟦0⟧ metre.",
+  "t09751": "As a check, ⟦0⟧, so at x = 6 the jet is 2 m below its 8 m peak.",
+  "t09752": "How factors locate the roots",
+  "t09753": "From an expression to an equation",
+  "t09754": "Expanding ⟦0⟧ gives ⟦1⟧. To reverse the expansion, find two numbers whose sum gives the middle coefficient and whose product gives the constant.",
+  "t09755": "Why set each bracket to zero?",
+  "t09756": "If both factors were non-zero, their product would also be non-zero. Once the product equals zero, solving each bracket gives all the possible roots. On the graph these are the horizontal coordinates of the intercepts.",
+  "t09757": "Factorise a quadratic with leading coefficient 3",
+  "t09758": "Solve ⟦0⟧ and check the fractional root.",
+  "t09759": "Look for a pair with product −12 and sum −11. The numbers −12 and 1 allow the middle term to split.",
+  "t09760": "Rewrite −11x as −12x + x, then take a common factor from each pair.",
+  "t09761": "The shared bracket x − 4 can itself be factored out.",
+  "t09762": "For the fractional root the original left side becomes 1/3 + 11/3 − 4 = 0.",
+  "t09763": "Find both zeroes of ⟦0⟧.",
+  "t09764": "One root",
+  "t09765": "Other root",
+  "t09766": "Seek a pair with sum 1 and product −20.",
+  "t09767": "⟦0⟧ gives −5 and 4.",
+  "t09768": "One root of ⟦0⟧ is 3. Find k.",
+  "t09769": "Substitute the known root.",
+  "t09770": "⟦0⟧, so ⟦1⟧.",
+  "t09771": "A rectangle has area 48 m² and is 2 m longer than it is wide. Find its dimensions.",
+  "t09772": "Width (m)",
+  "t09773": "Length (m)",
+  "t09774": "Write the area using one unknown.",
+  "t09775": "⟦0⟧ gives ⟦1⟧. Only the positive width fits the rectangle.",
+  "t09776": "Construct an equation with roots −1/2 and 3 and leading coefficient 2.",
+  "t09777": "Start with one factor for each root."
+ }
+}

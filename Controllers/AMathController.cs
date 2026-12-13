@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using SmartSchoolAI.Services.I18n;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Authorization;
@@ -26,11 +27,13 @@ public class AMathController : Controller
     private readonly AMathProgressService _progress;
     private readonly ExitTestService _exits;
     private readonly ExerciseProgressService _practice;
+    private readonly MaterialText _text;
 
     public AMathController(AppDbContext db, AMathCatalog catalog, AMathProgressService progress, ExitTestService exits,
-        ExerciseProgressService practice)
+        ExerciseProgressService practice, MaterialText text)
     {
         _db = db;
+        _text = text;
         _practice = practice;
         _catalog = catalog;
         _progress = progress;
@@ -109,7 +112,7 @@ public class AMathController : Controller
         if (chapter?.Exercise(id) is not { } exercise) return NotFound();
         if (!await _db.Classes.AccessibleBy(CurrentUserId).AnyAsync(c => c.Id == classId))
         {
-            TempData["Error"] = "Choose one of your classes.";
+            TempData["Error"] = UiText.L("Choose one of your classes.");
             return Redirect(exercise.Path);
         }
 
@@ -129,7 +132,7 @@ public class AMathController : Controller
         Services.ActivityLog.Record(env, "AssignmentCreated", "Teacher", CurrentUserId,
             $"assignment={assignment.Id} class={classId} exercise={chapter.BookKey}/{exercise.Id}");
 
-        TempData["Success"] = $"Exercise {exercise.Id} is ready as a draft homework. Set the deadline and the students, then publish it.";
+        TempData["Success"] = UiText.L("Exercise {0} is ready as a draft homework. Set the deadline and the students, then publish it.", exercise.Id);
         return Redirect($"/Assignments/Edit/{assignment.Id}");
     }
 
@@ -144,7 +147,7 @@ public class AMathController : Controller
     {
         var chapter = _catalog.ByBookAndSlug(book, slug);
         if (chapter?.Exercise(id) is not { } exercise) return NotFound();
-        if (body?.Part is null || exercise.Test.Part(body.Part) is not { } part) return BadRequest(new { ok = false, error = "No such part." });
+        if (body?.Part is null || exercise.Test.Part(body.Part) is not { } part) return BadRequest(new { ok = false, error = UiText.L("No such part.") });
         var given = body.Answers ?? new JsonObject();
         var results = part.Inputs.Count == 0 ? new Dictionary<string, bool>() : ExitTest.Check(part, given);
         var correct = results.Count > 0 && results.Values.All(v => v);
@@ -160,8 +163,8 @@ public class AMathController : Controller
         return Ok(new
         {
             ok = true, results, correct, solved, total = ExerciseProgressService.Checkable(exercise),
-            answer = body.Reveal ? (string?)source["answer"] ?? "" : null,
-            note = body.Reveal ? (string?)source["note"] : null
+            answer = body.Reveal ? _text.Text((string?)source["answer"]) : null,
+            note = body.Reveal && (string?)source["note"] is { } note ? _text.Text(note) : null
         });
     }
 
@@ -181,13 +184,20 @@ public class AMathController : Controller
     /// <summary>The exit test as the page needs it: the questions (no keys), the draft, and the attempts with what may be shown.</summary>
     private async Task<JsonObject> ExitStateAsync(AMathChapter chapter, ExitTest test)
     {
-        var state = new JsonObject { ["test"] = JsonNode.Parse(test.PublicJson), ["max"] = test.MaxScore };
+        var state = new JsonObject { ["test"] = JsonNode.Parse(_text.Json(test.PublicJson)), ["max"] = test.MaxScore };
         if (!IsStudent) { state["attempts"] = new JsonArray(); return state; }
         var draft = await _exits.DraftAsync(CurrentUserId, test);
         state["draft"] = draft is not null && draft.TestVersion == test.Version ? JsonNode.Parse(draft.Answers) : new JsonObject();
         var attempts = await _exits.AttemptsAsync(CurrentUserId, chapter.Key);
-        state["attempts"] = new JsonArray(attempts.Select(a => (JsonNode)ExitTestService.View(a, test)).ToArray());
+        state["attempts"] = new JsonArray(attempts.Select(a => (JsonNode)InLanguage(ExitTestService.View(a, test))).ToArray());
         return state;
+    }
+
+    /// <summary>An attempt as the page shows it, its solutions in the page's language (the student's answers as given).</summary>
+    private JsonObject InLanguage(JsonObject attempt)
+    {
+        _text.Swap(attempt["keys"]);
+        return attempt;
     }
 
     // ── Progress ───────────────────────────────────────────────────────────
@@ -210,11 +220,11 @@ public class AMathController : Controller
     private async Task<IActionResult> Save(AMathChapter? found, SaveProgressBody? body)
     {
         if (found is null) return NotFound();
-        if (body is null) return BadRequest(new { ok = false, error = "No progress was sent." });
+        if (body is null) return BadRequest(new { ok = false, error = UiText.L("No progress was sent.") });
         // The page was opened by another account (someone signed in as a different student in another tab of this
         // browser): never save one student's lesson into another's progress.
         if (body.UserId != CurrentUserId)
-            return Conflict(new { ok = false, error = "You are signed in as a different student. Reload the page." });
+            return Conflict(new { ok = false, error = UiText.L("You are signed in as a different student. Reload the page.") });
 
         var result = await _progress.SaveAsync(CurrentUserId, found,
             new AMathProgressService.SaveRequest(body.SessionId, body.Sequence, body.Slide, body.State));
@@ -237,8 +247,8 @@ public class AMathController : Controller
     public async Task<IActionResult> SaveExitDraft(string chapterKey, [FromBody] ExitBody? body)
     {
         if (_catalog.ByKey(chapterKey)?.Exit is not { } test) return NotFound();
-        if (body?.Answers is not { } answers) return BadRequest(new { ok = false, error = "No answers were sent." });
-        if (body.UserId != CurrentUserId) return Conflict(new { ok = false, error = "You are signed in as a different student. Reload the page." });
+        if (body?.Answers is not { } answers) return BadRequest(new { ok = false, error = UiText.L("No answers were sent.") });
+        if (body.UserId != CurrentUserId) return Conflict(new { ok = false, error = UiText.L("You are signed in as a different student. Reload the page.") });
         var (ok, error) = await _exits.SaveDraftAsync(CurrentUserId, test, answers);
         return ok ? Ok(new { ok = true }) : BadRequest(new { ok = false, error });
     }
@@ -251,11 +261,11 @@ public class AMathController : Controller
     public async Task<IActionResult> SubmitExit(string chapterKey, [FromBody] ExitBody? body)
     {
         if (_catalog.ByKey(chapterKey)?.Exit is not { } test) return NotFound();
-        if (body is null) return BadRequest(new { ok = false, error = "Nothing was sent." });
-        if (body.UserId != CurrentUserId) return Conflict(new { ok = false, error = "You are signed in as a different student. Reload the page." });
+        if (body is null) return BadRequest(new { ok = false, error = UiText.L("Nothing was sent.") });
+        if (body.UserId != CurrentUserId) return Conflict(new { ok = false, error = UiText.L("You are signed in as a different student. Reload the page.") });
         var attempt = await _exits.SubmitAsync(CurrentUserId, test, body.Answers);
-        if (attempt is null) return BadRequest(new { ok = false, error = "The answers could not be read." });
-        return Ok(new { ok = true, attempt = ExitTestService.View(attempt, test) });
+        if (attempt is null) return BadRequest(new { ok = false, error = UiText.L("The answers could not be read.") });
+        return Ok(new { ok = true, attempt = InLanguage(ExitTestService.View(attempt, test)) });
     }
 
     // POST /AMath/exit/{chapterKey}/check — a teacher's preview: the answers marked and the solutions shown; nothing is saved.
@@ -266,10 +276,10 @@ public class AMathController : Controller
     public IActionResult CheckExitPreview(string chapterKey, [FromBody] ExitBody? body)
     {
         if (_catalog.ByKey(chapterKey)?.Exit is not { } test) return NotFound();
-        if (body?.Answers is not { } raw) return BadRequest(new { ok = false, error = "No answers were sent." });
+        if (body?.Answers is not { } raw) return BadRequest(new { ok = false, error = UiText.L("No answers were sent.") });
         var answers = ExitTestService.Normalise(test, raw, out var error);
         if (answers is null) return BadRequest(new { ok = false, error });
-        return Ok(new { ok = true, attempt = ExitTestService.PreviewCheck(test, answers) });
+        return Ok(new { ok = true, attempt = InLanguage(ExitTestService.PreviewCheck(test, answers)) });
     }
 
     // ── The teacher's review ───────────────────────────────────────────────

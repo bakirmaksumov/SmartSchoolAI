@@ -22,12 +22,18 @@
             </a>
           </div>
 
-          <p class="mb-4 text-muted">Sign in to access your school workspace & AI tutoring</p>
+          <p class="mb-4 text-muted">@T["Sign in to access your school workspace & AI tutoring"]</p>
 
           @if (!string.IsNullOrEmpty(ViewBag.Error))
           {
             <div class="alert alert-danger">
               <i class="bx bx-error-circle me-1"></i> @ViewBag.Error
+            </div>
+          }
+          else if (TempData["Success"] is string done && done.Length > 0)
+          {
+            <div class="alert alert-success">
+              <i class="bx bx-check-circle me-1"></i> @done
             </div>
           }
 
@@ -47,15 +53,15 @@
             }
 
             <div class="mb-3">
-              <label class="form-label" for="email">Email</label>
+              <label class="form-label" for="email">@T["Email"]</label>
               <input type="email" class="form-control" id="email" name="email"
-                     placeholder="Enter your email" autofocus required />
+                     placeholder="@T["Enter your email"]" autofocus required />
             </div>
 
             <div class="mb-3 form-password-toggle">
               <div class="d-flex justify-content-between">
-                <label class="form-label" for="password">Password</label>
-                <a href="/Auth/ForgotPassword"><small>Forgot Password?</small></a>
+                <label class="form-label" for="password">@T["Password"]</label>
+                <a href="/Auth/ForgotPassword"><small>@T["Forgot Password?"]</small></a>
               </div>
               <div class="input-group input-group-merge">
                 <input type="password" id="password" class="form-control" name="password"
@@ -69,7 +75,7 @@
             <div class="mb-3">
               <div class="form-check">
                 <input class="form-check-input" type="checkbox" name="rememberMe" value="true" id="rememberMe" />
-                <label class="form-check-label" for="rememberMe">Remember Me</label>
+                <label class="form-check-label" for="rememberMe">@T["Remember Me"]</label>
               </div>
             </div>
 
@@ -81,18 +87,18 @@
 
             <button class="btn btn-primary d-grid w-100 py-2 fw-semibold shadow-sm" type="submit" id="signInButton">
               <span class="d-flex align-items-center justify-content-center">
-                <i class="bx bx-log-in-circle me-2 fs-5"></i> Sign in
+                <i class="bx bx-log-in-circle me-2 fs-5"></i> @T["Sign in"]
               </span>
             </button>
           </form>
 
           <p class="text-center mt-3">
-            <span>New student?</span>
-            <a href="/Auth/StudentRegister"> Join with invite code</a>
+            <span>@T["New student?"]</span>
+            <a href="/Auth/StudentRegister"> @T["Join with invite code"]</a>
           </p>
           <p class="text-center mt-1">
-            <span>New teacher?</span>
-            <a href="/Auth/Register"> Create teacher account</a>
+            <span>@T["New teacher?"]</span>
+            <a href="/Auth/Register"> @T["Create teacher account"]</a>
           </p>
 
         </div>

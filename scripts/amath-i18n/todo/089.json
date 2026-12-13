@@ -1,0 +1,255 @@
+{
+ "glossary": {
+  "completing the square": {
+   "uz": "to‘la kvadrat ajratish",
+   "ru": "выделение полного квадрата"
+  },
+  "range (of data)": {
+   "uz": "variatsiya kengligi",
+   "ru": "размах"
+  },
+  "discriminant": {
+   "uz": "diskriminant",
+   "ru": "дискриминант"
+  },
+  "substitution": {
+   "uz": "o‘rniga qo‘yish",
+   "ru": "подстановка"
+  },
+  "coefficient": {
+   "uz": "koeffitsiyent",
+   "ru": "коэффициент"
+  },
+  "exact value": {
+   "uz": "aniq qiymat",
+   "ru": "точное значение"
+  },
+  "in terms of": {
+   "uz": "orqali ifodalang",
+   "ru": "через (выразите через)"
+  },
+  "coordinates": {
+   "uz": "koordinatalar",
+   "ru": "координаты"
+  },
+  "expression": {
+   "uz": "ifoda",
+   "ru": "выражение"
+  },
+  "real roots": {
+   "uz": "haqiqiy ildizlar",
+   "ru": "действительные корни"
+  },
+  "factorise": {
+   "uz": "ko‘paytuvchilarga ajratmoq",
+   "ru": "разложить на множители"
+  },
+  "intercept": {
+   "uz": "o‘q bilan kesishish nuqtasi",
+   "ru": "точка пересечения с осью"
+  },
+  "equation": {
+   "uz": "tenglama",
+   "ru": "уравнение"
+  },
+  "variable": {
+   "uz": "o‘zgaruvchi",
+   "ru": "переменная"
+  },
+  "constant": {
+   "uz": "o‘zgarmas",
+   "ru": "постоянная"
+  },
+  "simplify": {
+   "uz": "soddalashtirmoq",
+   "ru": "упростить"
+  },
+  "parabola": {
+   "uz": "parabola",
+   "ru": "парабола"
+  },
+  "midpoint": {
+   "uz": "o‘rta nuqta",
+   "ru": "середина отрезка"
+  },
+  "at least": {
+   "uz": "kamida",
+   "ru": "не менее"
+  },
+  "integer": {
+   "uz": "butun son",
+   "ru": "целое число"
+  },
+  "expand": {
+   "uz": "qavslarni ochmoq",
+   "ru": "раскрыть скобки"
+  },
+  "circle": {
+   "uz": "aylana",
+   "ru": "окружность"
+  },
+  "solve": {
+   "uz": "yechmoq",
+   "ru": "решить"
+  },
+  "range": {
+   "uz": "qiymatlar sohasi",
+   "ru": "множество значений"
+  },
+  "curve": {
+   "uz": "egri chiziq",
+   "ru": "кривая"
+  },
+  "root": {
+   "uz": "ildiz",
+   "ru": "корень"
+  },
+  "term": {
+   "uz": "had",
+   "ru": "член"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t09778": "Expanding ⟦0⟧ gives the required leading coefficient and both required zeroes.",
+  "t09779": "A missing intercept",
+  "t09780": "“I divided ⟦0⟧ by x. The only solution is 7.”",
+  "t09781": "What does that division assume?",
+  "t09782": "x is positive.",
+  "t09783": "x is non-zero.",
+  "t09784": "x is an integer.",
+  "t09785": "Think about when division by x is defined.",
+  "t09786": "Dividing by x excludes zero. Factoring gives ⟦0⟧, so both 0 and 7 satisfy the equation.",
+  "t09787": "Solve ⟦0⟧.",
+  "t09788": "Split the middle term as 4x − 3x.",
+  "t09789": "⟦0⟧, so the roots are 3/2 and −2.",
+  "t09790": "Where the extra square comes from",
+  "t09791": "Halve the linear coefficient",
+  "t09792": "Expanding ⟦0⟧ gives ⟦1⟧. Choosing p as half the coefficient of x matches the linear term. Subtract the extra square to preserve the original expression.",
+  "t09793": "Start with a common factor",
+  "t09794": "For ⟦0⟧, first take a out of the quadratic and linear terms. Halve the coefficient inside that bracket. The outside factor multiplies the correction as well as the square.",
+  "t09795": "Keep track of the outside multiplier",
+  "t09796": "Write ⟦0⟧ in the form ⟦1⟧.",
+  "t09797": "Taking 2 outside leaves −6 as the coefficient to halve.",
+  "t09798": "Expanding the square adds 9, which must be removed.",
+  "t09799": "The 2 doubles the correction. At x = 3 the square vanishes, giving a quick check of the constant −7.",
+  "t09800": "Complete ⟦0⟧.",
+  "t09801": "Halve 10 and compare the constants.",
+  "t09802": "⟦0⟧ contains 25. Subtract 18 to leave 7.",
+  "t09803": "For ⟦0⟧, find k.",
+  "t09804": "The square contributes 12 to the constant once multiplied by 3.",
+  "t09805": "⟦0⟧, so ⟦1⟧.",
+  "t09806": "Use a completed square to solve ⟦0⟧.",
+  "t09807": "Move the correction to the other side.",
+  "t09808": "⟦0⟧. Taking both square roots gives ⟦1⟧.",
+  "t09809": "A calibration curve has ⟦0⟧. Keep the constants exact.",
+  "t09810": "Halve the coefficient even when the result is fractional.",
+  "t09811": "The square adds 9/4. Subtracting 5/4 leaves the original constant 1.",
+  "t09812": "A correction in the wrong place",
+  "t09813": "“⟦0⟧ because I added 1 inside the bracket.”",
+  "t09814": "Which constant should replace 8?",
+  "t09815": "Constant",
+  "t09816": "Expand the proposed square including its outside factor.",
+  "t09817": "⟦0⟧ contributes 4 to the constant. Another 5 gives the required 9.",
+  "t09818": "Write ⟦0⟧.",
+  "t09819": "First factor 2 from the terms involving x.",
+  "t09820": "One formula for every quadratic",
+  "t09821": "Choose the coefficients",
+  "t09822": "Move every term to one side first. In ⟦0⟧ the coefficients are 2, −3 and −1. Keep these signs when substituting and put negative values in brackets before squaring.",
+  "t09823": "Keep both branches",
+  "t09824": "Completing the square in the general equation gives ⟦0⟧. Taking both square roots explains the ± sign. For real roots the quantity under the square root must be at least zero.",
+  "t09825": "Keep an irrational answer exact",
+  "t09826": "Solve ⟦0⟧. Give exact roots, then estimate their size.",
+  "t09827": "The minus sign belongs to b. Squaring it gives a positive 36.",
+  "t09828": "The positive discriminant means both branches give real answers.",
+  "t09829": "Simplify the radical before rounding. Both numerator terms are divided by 4.",
+  "t09830": "The midpoint is 1.5, which agrees with the symmetry line x = −b/(2a).",
+  "t09831": "For ⟦0⟧, what is the discriminant?",
+  "t09832": "Move all terms to the left first.",
+  "t09833": "⟦0⟧, giving ⟦1⟧.",
+  "t09834": "Which exact expression gives the roots of ⟦0⟧?",
+  "t09835": "Simplify √12 before dividing by 2.",
+  "t09836": "A sensor records zero when ⟦0⟧. Give both times in seconds.",
+  "t09837": "Use b = −5 and denominator 4.",
+  "t09838": "The two times are ⟦0⟧, giving 0.5 s and 2 s.",
+  "t09839": "Two roots both round to 1.4 at one decimal place. What would establish that they are exactly equal?",
+  "t09840": "The two rounded answers have the same units.",
+  "t09841": "The discriminant is exactly zero.",
+  "t09842": "Their average rounds to 1.4.",
+  "t09843": "Rounding can hide a small gap between distinct numbers.",
+  "t09844": "Only D = 0 makes the plus and minus branches coincide for a quadratic. Compare exact values before rounding.",
+  "t09845": "Read the fraction bar",
+  "t09846": "“For ⟦0⟧, I entered ⟦1⟧ as the larger root.”",
+  "t09847": "Which calculator entry matches the formula?",
+  "t09848": "Trace the full numerator before the division.",
+  "t09849": "The fraction bar covers both 5 and the radical. Parentheses make the calculator divide their sum by 4.",
+  "t09850": "Give the exact roots of ⟦0⟧.",
+  "t09851": "The discriminant is 24 and the denominator is 4.",
+  "t09852": "Two equations, one point",
+  "t09853": "Eliminate a variable",
+  "t09854": "A simultaneous solution satisfies both equations at once. If each gives y in terms of x, equating the right sides removes y. Otherwise rearrange the linear equation for whichever variable is easiest to substitute.",
+  "t09855": "Pair the coordinates",
+  "t09856": "A root of the new equation gives one coordinate. Substitute it back to find the other and keep the two as an ordered pair. Each pair should satisfy both original equations.",
+  "t09857": "Find points where a line meets a circle",
+  "t09858": "Find all common points of ⟦0⟧ and ⟦1⟧.",
+  "t09859": "Replace y by the entire expression x + 1 before squaring.",
+  "t09860": "Expanding the square gives x² + 2x + 1. Collect like terms.",
+  "t09861": "Divide by 2. The two possible x-coordinates are −4 and 3.",
+  "t09862": "Use y = x + 1 for each x. Both points have x² + y² = 25.",
+  "t09863": "Find the x-coordinates common to ⟦0⟧ and ⟦1⟧.",
+  "t09864": "Equate the two expressions for y.",
+  "t09865": "A point satisfies ⟦0⟧ and ⟦1⟧, with x greater than y. Give the ordered pair.",
+  "t09866": "Replace y by 7 − x.",
+  "t09867": "⟦0⟧ has roots 2 and 5. The stated order selects (5,2).",
+  "t09868": "A line lies strictly below the minimum of a parabola opening upwards and is horizontal. How many common points are there?",
+  "t09869": "Compare the possible y-values.",
+  "t09870": "Every point of the parabola is above the horizontal line, so they share no point.",
+  "t09871": "For ⟦0⟧ and ⟦1⟧, which equation correctly eliminates y?",
+  "t09872": "Isolate y, then square the complete replacement expression.",
+  "t09873": "The line gives ⟦0⟧. Squaring the full bracket preserves the cross-product term.",
+  "t09874": "A point with mixed coordinates",
+  "t09875": "“I found the crossings (−2,4) and (3,9) on ⟦0⟧. Therefore (−2,9) also works.”",
+  "t09876": "What is the only y-coordinate allowed when x = −2?",
+  "t09877": "Substitute −2 into the curve.",
+  "t09878": "⟦0⟧. Each x must stay paired with the y it produces.",
+  "t09879": "Find the common point of ⟦0⟧ and ⟦1⟧ that has negative x.",
+  "t09880": "Factorise the difference of the two expressions.",
+  "t09881": "⟦0⟧. The negative x is −2, so y is 4.",
+  "t09882": "Spot a quadratic hiding inside an equation",
+  "t09883": "Look for a repeated expression",
+  "t09884": "In ⟦0⟧, x⁴ is the square of x². Let u = x² to make the pattern visible. A square root, a reciprocal or a whole bracket can also play the role of u.",
+  "t09885": "Return to the original variable",
+  "t09886": "Record the range of u. If u = x², negative u has no real preimage and positive u has two. If u = √x, u itself must be non-negative. Check the final x-values in the original equation.",
+  "t09887": "Solve an equation containing a square root",
+  "t09888": "Find all real solutions of ⟦0⟧.",
+  "t09889": "The square root already denotes the non-negative square root.",
+  "t09890": "Solve the quadratic for the substitute. Its algebraic roots are 4 and −1.",
+  "t09891": "The range condition removes −1. Substitution gives ⟦0⟧.",
+  "t09892": "What substitution converts ⟦0⟧ into a quadratic?",
+  "t09893": "Which expression, squared, produces the highest power?",
+  "t09894": "⟦0⟧, giving ⟦1⟧.",
+  "t09895": "How many distinct real roots does ⟦0⟧ have?",
+  "t09896": "Number of roots",
+  "t09897": "Check the possible signs of x².",
+  "t09898": "Only ⟦0⟧ has real solutions, giving −3 and 3.",
+  "t09899": "Solve ⟦0⟧.",
+  "t09900": "Use u = √x, then square each allowed value.",
+  "t09901": "⟦0⟧. Both are non-negative and give ⟦1⟧.",
+  "t09902": "Solve ⟦0⟧ using a reciprocal substitution.",
+  "t09903": "The original equation requires x to be non-zero. Substitute u = 1/x.",
+  "t09904": "The quadratic is ⟦0⟧. Taking reciprocals gives x = 1 or x = 1/2.",
+  "t09905": "The second substitution",
+  "t09906": "“For ⟦0⟧ I got ⟦1⟧, so the answers are ⟦2⟧.”",
+  "t09907": "Which set contains every real solution?",
+  "t09908": "1 and 4",
+  "t09909": "−4, −1, 1 and 4",
+  "t09910": "−2, −1, 1 and 2",
+  "t09911": "Undo u = x² for each value separately.",
+  "t09912": "Taking both square roots of 1 and of 4 gives the four listed values.",
+  "t09913": "How many distinct real roots satisfy ⟦0⟧?",
+  "t09914": "Treat zero separately when taking square roots."
+ }
+}

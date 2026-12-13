@@ -1,0 +1,133 @@
+{
+ "glossary": {
+  "significant figures": {
+   "uz": "qiymatli raqamlar",
+   "ru": "значащие цифры"
+  },
+  "normal (to a curve)": {
+   "uz": "normal",
+   "ru": "нормаль"
+  },
+  "normal distribution": {
+   "uz": "normal taqsimot",
+   "ru": "нормальное распределение"
+  },
+  "standard deviation": {
+   "uz": "standart chetlanish",
+   "ru": "стандартное отклонение"
+  },
+  "random variable": {
+   "uz": "tasodifiy miqdor",
+   "ru": "случайная величина"
+  },
+  "probability": {
+   "uz": "ehtimollik",
+   "ru": "вероятность"
+  },
+  "population": {
+   "uz": "bosh to‘plam",
+   "ru": "генеральная совокупность (генеральное множество)"
+  },
+  "show that": {
+   "uz": "ko‘rsating",
+   "ru": "покажите, что"
+  },
+  "deviation": {
+   "uz": "chetlanish",
+   "ru": "отклонение"
+  },
+  "variable": {
+   "uz": "o‘zgaruvchi",
+   "ru": "переменная"
+  },
+  "interval": {
+   "uz": "oraliq",
+   "ru": "промежуток"
+  },
+  "variance": {
+   "uz": "dispersiya",
+   "ru": "дисперсия"
+  },
+  "working": {
+   "uz": "yechim jarayoni",
+   "ru": "ход решения"
+  },
+  "sample": {
+   "uz": "tanlanma",
+   "ru": "выборка"
+  },
+  "state": {
+   "uz": "yozing (ko‘rsating)",
+   "ru": "укажите"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t08743": "B1 two-tailed hypotheses ⟦0⟧, ⟦1⟧. B1 assumption: variance unchanged.",
+  "t08744": "⟦0⟧, ⟦1⟧. ⟦2⟧: reject ⟦3⟧. Assume the variance is unchanged (the masses are normal, as given).",
+  "t08745": "An employer who is being sued for the wrongful dismissal of an employee is advised that any award paid out will be based on national average earnings for employees of a similar age. A random sample of 120 people is found to have a mean income of ⟦0⟧ with standard error ⟦1⟧.",
+  "t08746": "Find a 95% confidence interval for the award.",
+  "t08747": "dollars, to 3 s.f.",
+  "t08748": "The employer wants to know the upper limit of the award that is very unlikely to be exceeded. The employer defines ‘unlikely’ as a probability of 0.001. Explain why the required size of the confidence interval is 99.8%.",
+  "t08749": "B1 ⟦0⟧ (symmetric interval, 0.001 in each tail).",
+  "t08750": "0.001 in each tail: ⟦0⟧.",
+  "t08751": "Work out the unlikely upper limit of the award, giving your answer to the nearest dollar.",
+  "t08752": "upper limit (dollars) =",
+  "t08753": "nearest dollar",
+  "t08754": "⟦0⟧ dollars.",
+  "t08755": "The volume, ⟦0⟧ ml, of liquid dispensed by a vending machine for a random sample of 60 hot drinks is summarised as follows: ⟦1⟧ and ⟦2⟧.",
+  "t08756": "Find unbiased estimates of the population mean and variance.",
+  "t08757": "Work out a 90% confidence interval for the population mean.",
+  "t08758": "The manufacturer of a certain smartphone advertises that the average charging time for the battery is 80 minutes with standard deviation 2.6 minutes. Owners of these smartphones suggest that the time is longer. A random sample of the phones were charged from 0 to 100% and their times, in minutes, are as follows: 88 85 82 77 86 75 80 79",
+  "t08759": "Investigate at the 5% level of significance whether or not the manufacturer’s claim is justified, stating any assumption(s) you have made.",
+  "t08760": "sample mean =",
+  "t08761": "Reject H₀: charging takes longer than 80 minutes",
+  "t08762": "Accept H₀: insufficient evidence to reject the claim",
+  "t08763": "B1 one-tailed hypotheses. B1 assumptions: s.d. unchanged and times normal.",
+  "t08764": "⟦0⟧, ⟦1⟧. ⟦2⟧; ⟦3⟧: accept ⟦4⟧; the claim is justified. Assume the standard deviation is unchanged and charging times are normally distributed.",
+  "t08765": "The given length of time a charged smartphone battery will last is normally distributed with mean 24 hours. The variance of the length of time taken, in hours squared, for the battery to last is 1. Sami tests a random sample of five batteries; the sample mean time is 23.2 hours. Investigate at the 5% level of significance whether the time batteries last is less than the time given, stating any assumption(s) you make.",
+  "t08766": "Reject H₀: batteries last less than 24 hours",
+  "t08767": "Accept H₀: no evidence that batteries last less",
+  "t08768": "B1 one-tailed hypotheses ⟦0⟧, ⟦1⟧. B1 assumption: variance unchanged.",
+  "t08769": "⟦0⟧, ⟦1⟧. ⟦2⟧: reject ⟦3⟧. Assume the variance is unchanged.",
+  "t08770": "In a single sample, determine how long the battery could last for, if a Type I error occurs.",
+  "t08771": "Your answer with working…",
+  "t08772": "B1 a critical value with a correct method: the book gives 26.0 h; accept 23.3 h (one-tailed, ⟦0⟧ of five) or 22.4 h (one battery) with working.",
+  "t08773": "A Type I error means rejecting ⟦0⟧ when it is true. The book’s answer is 26.0 h (⟦1⟧, a two-tailed 5% bound for one battery); for the one-tailed test in part b, ⟦2⟧ is rejected when ⟦3⟧ h.",
+  "t08774": "The manufacturer of a tablet computer claims that the mean battery life is 11 hours. A consumer organisation wished to test whether the mean is actually greater than 11 hours. They invited a random sample of members to report the battery life of their tablets. They then calculated the sample mean. Unfortunately a fire destroyed the records of this test except for the following partial document: the sample size ⟦0⟧ is lost; sample mean (hours) 11.8; is the result significant at the 5% level? Yes; is the result significant at the 2.5% level? No. Given that the population of battery lives is normally distributed with standard deviation 1.6 hours, find the set of possible values of the sample size, ⟦1⟧.",
+  "t08775": "possible n =",
+  "t08776": "list them, separated by commas",
+  "t08777": "⟦0⟧: ⟦1⟧, so ⟦2⟧.",
+  "t08778": "Parcels arriving at a certain office have weights ⟦0⟧ kg, where the random variable ⟦1⟧ has mean ⟦2⟧ and standard deviation 0.2. The value of ⟦3⟧ used to be 2.60, but there is a suspicion that this may no longer be true. In order to test at the 5% significance level whether the value of ⟦4⟧ has increased, a random sample of 75 parcels is chosen. You may assume that the standard deviation of ⟦5⟧ is unchanged.",
+  "t08779": "The mean weight of the 75 parcels is found to be 2.64 kg. Carry out the test.",
+  "t08780": "Reject H₀: the mean has increased",
+  "t08781": "Accept H₀: no evidence that the mean has increased",
+  "t08782": "⟦0⟧, ⟦1⟧. ⟦2⟧: reject ⟦3⟧.",
+  "t08783": "Later another test of the same hypotheses at the 5% significance level, with another random sample of 75 parcels, is carried out. Given that the value of ⟦0⟧ is now 2.68, calculate the probability of a Type II error.",
+  "t08784": "P(Type II) =",
+  "t08785": "Reject when ⟦0⟧. ⟦1⟧.",
+  "t08786": "Last year Samir found that the time for his journey to work had mean 45.7 minutes and standard deviation 3.2 minutes. Samir wishes to test whether his average journey time has increased this year. He notes the times, in minutes, for a random sample of 8 journeys this year with the following results: 46.2 41.7 49.2 47.1 47.2 48.4 53.7 45.5. It may be assumed that the population of this year’s journey times is normally distributed with standard deviation 3.2 minutes.",
+  "t08787": "State, with a reason, whether Samir should use a one-tail or a two-tail test.",
+  "t08788": "Samir should use",
+  "t08789": "a two-tail test",
+  "t08790": "a one-tail test",
+  "t08791": "B1 one-tail. B1 he is testing for an increase only.",
+  "t08792": "One-tailed, as the test refers to a possible increase.",
+  "t08793": "Show that there is no evidence at the 5% significance level that Samir’s mean journey time has increased.",
+  "t08794": "Accept H₀: no evidence of an increase",
+  "t08795": "⟦0⟧; ⟦1⟧, so there is no evidence of an increase. (The book accepts 1.481 to 1.503.)",
+  "t08796": "State, with a reason, which one of the errors, Type I or Type II, might have been made in carrying out the test in part ii.",
+  "t08797": "error",
+  "t08798": "Type I",
+  "t08799": "Type II",
+  "t08800": "B1 Type II. B1 because ⟦0⟧ was accepted (not rejected).",
+  "t08801": "Type II is possible, as ⟦0⟧ was not rejected.",
+  "t08802": "The management of a factory thinks that the mean time required to complete a particular task is 22 minutes. The times, in minutes, taken by employees to complete this task have a normal distribution with mean ⟦0⟧ and standard deviation 3.5. An employee claims that 22 minutes is not long enough for the task. In order to investigate this claim, the times for a random sample of 12 employees are used to test the null hypothesis ⟦1⟧ against the alternative hypothesis ⟦2⟧ at the 5% significance level.",
+  "t08803": "Show that the null hypothesis is rejected in favour of the alternative hypothesis if ⟦0⟧ (correct to 3 significant figures), where ⟦1⟧ is the sample mean.",
+  "t08804": "M1 standardising with ⟦0⟧. M1 compared with 1.645. A1 ⟦1⟧.",
+  "t08805": "Find the probability of a Type II error given that the actual mean time is 25.8 minutes."
+ }
+}

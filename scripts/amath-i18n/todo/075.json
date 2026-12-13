@@ -1,0 +1,266 @@
+{
+ "glossary": {
+  "cumulative frequency graph": {
+   "uz": "jamlangan chastota grafigi",
+   "ru": "график накопленных частот"
+  },
+  "continuous random variable": {
+   "uz": "uzluksiz tasodifiy miqdor",
+   "ru": "непрерывная случайная величина"
+  },
+  "box-and-whisker diagram": {
+   "uz": "quti va mo‘ylov diagrammasi",
+   "ru": "диаграмма размаха («ящик с усами»)"
+  },
+  "cumulative frequency": {
+   "uz": "jamlangan chastota",
+   "ru": "накопленная частота"
+  },
+  "interquartile range": {
+   "uz": "kvartillararo kenglik",
+   "ru": "межквартильный размах"
+  },
+  "standard deviation": {
+   "uz": "standart chetlanish",
+   "ru": "стандартное отклонение"
+  },
+  "measure of spread": {
+   "uz": "tarqoqlik ko‘rsatkichi",
+   "ru": "мера разброса"
+  },
+  "fair (coin, die)": {
+   "uz": "simmetrik (tanga, kubik)",
+   "ru": "правильный (монета, кубик)"
+  },
+  "frequency table": {
+   "uz": "chastotalar jadvali",
+   "ru": "таблица частот"
+  },
+  "range (of data)": {
+   "uz": "variatsiya kengligi",
+   "ru": "размах"
+  },
+  "random variable": {
+   "uz": "tasodifiy miqdor",
+   "ru": "случайная величина"
+  },
+  "lower quartile": {
+   "uz": "quyi kvartil",
+   "ru": "нижний квартиль"
+  },
+  "upper quartile": {
+   "uz": "yuqori kvartil",
+   "ru": "верхний квартиль"
+  },
+  "grouped data": {
+   "uz": "guruhlangan ma’lumotlar",
+   "ru": "сгруппированные данные"
+  },
+  "percentile": {
+   "uz": "protsentil",
+   "ru": "процентиль"
+  },
+  "show that": {
+   "uz": "ko‘rsating",
+   "ru": "покажите, что"
+  },
+  "perimeter": {
+   "uz": "perimetr",
+   "ru": "периметр"
+  },
+  "frequency": {
+   "uz": "chastota",
+   "ru": "частота"
+  },
+  "deviation": {
+   "uz": "chetlanish",
+   "ru": "отклонение"
+  },
+  "more than": {
+   "uz": "dan ko‘p",
+   "ru": "больше"
+  },
+  "exit test": {
+   "uz": "yakuniy test",
+   "ru": "итоговый тест"
+  },
+  "variable": {
+   "uz": "o‘zgaruvchi",
+   "ru": "переменная"
+  },
+  "constant": {
+   "uz": "o‘zgarmas",
+   "ru": "постоянная"
+  },
+  "distance": {
+   "uz": "masofa",
+   "ru": "расстояние"
+  },
+  "raw data": {
+   "uz": "boshlang‘ich ma’lumotlar",
+   "ru": "исходные данные"
+  },
+  "quartile": {
+   "uz": "kvartil",
+   "ru": "квартиль"
+  },
+  "variance": {
+   "uz": "dispersiya",
+   "ru": "дисперсия"
+  },
+  "outlier": {
+   "uz": "chetga chiqqan qiymat",
+   "ru": "выброс"
+  },
+  "expand": {
+   "uz": "qavslarni ochmoq",
+   "ru": "раскрыть скобки"
+  },
+  "median": {
+   "uz": "mediana",
+   "ru": "медиана"
+  },
+  "skewed": {
+   "uz": "asimmetrik",
+   "ru": "асимметричный"
+  },
+  "range": {
+   "uz": "qiymatlar sohasi",
+   "ru": "множество значений"
+  },
+  "root": {
+   "uz": "ildiz",
+   "ru": "корень"
+  },
+  "data": {
+   "uz": "ma’lumotlar",
+   "ru": "данные"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t08423": "A shop has in its stock 80 rectangular celebrity posters. All of these posters have a width to height ratio of ⟦0⟧, and their mean perimeter is 231.8 cm. Given that the sum of the squares of the widths is 200 120 cm², find the standard deviation of the widths of the posters.",
+  "t08424": "Mean width ⟦0⟧; SD ⟦1⟧ cm.",
+  "t08425": "At a village fair, visitors were asked to guess how many sweets are in a glass jar. The best six guesses were 180, 211, 230, 199, 214 and 166.",
+  "t08426": "Show that the mean of these guesses is 200, and use ⟦0⟧ to calculate the standard deviation.",
+  "t08427": "Sum 1200, mean 200; ⟦0⟧: SD 21.5.",
+  "t08428": "The jar actually contained 202 sweets. Without further calculation, write down the mean and the standard deviation of the errors made by these six visitors. Explain why no further calculations are required to do this.",
+  "t08429": "mean error =",
+  "t08430": "B1 mean ⟦0⟧. B1 SD 21.5. B1 B1 subtracting 202 changes the mean by ⟦1⟧ and leaves the SD unchanged.",
+  "t08431": "Errors ⟦0⟧: mean ⟦1⟧, SD 21.5 — subtracting a constant shifts the mean only.",
+  "t08432": "The number of women in senior management positions at a number of companies was investigated. The number of women at each of the 25 service companies and at each of the 16 industrial companies are denoted by ⟦0⟧ and ⟦1⟧, respectively. The findings are summarised by the totals: ⟦2⟧, ⟦3⟧, ⟦4⟧ and ⟦5⟧.",
+  "t08433": "Show that there are, on average, more than twice as many women in senior management positions at the service companies than at the industrial companies.",
+  "t08434": "M1 A1 both means. A1 ⟦0⟧.",
+  "t08435": "Means ⟦0⟧ and ⟦1⟧; ⟦2⟧.",
+  "t08436": "Show that ⟦0⟧ and that ⟦1⟧.",
+  "t08437": "M1 expands ⟦0⟧. A1 ⟦1⟧, ⟦2⟧. A1 ⟦3⟧, ⟦4⟧. A1 A1 compares with the squares of the totals.",
+  "t08438": "Find the standard deviation of the number of women in senior management positions at all of these service and industrial companies together.",
+  "t08439": "⟦0⟧, ⟦1⟧, ⟦2⟧: SD 1.63.",
+  "t08440": "The ages, ⟦0⟧ years, of the five members of the boy-band AlphaArise are such that ⟦1⟧ and ⟦2⟧. The ages, ⟦3⟧ years, of the seven members of the boy-band BetaBeat are such that ⟦4⟧ and ⟦5⟧.",
+  "t08441": "Show that the difference between the mean ages of the boys in the two bands is 1.8 years.",
+  "t08442": "M1 A1 both means. A1 difference 1.8.",
+  "t08443": "Means ⟦0⟧ and 18: difference 1.8.",
+  "t08444": "Find the variance of the ages of the 12 members of these two bands.",
+  "t08445": "The range, quartiles, interquartile range and percentiles, box-and-whisker diagrams, and the variance and standard deviation from raw data, frequency tables, totals and coded totals.",
+  "t08446": "Two data sets can share the same average and still be very different: one tightly clustered, the other spread out. Measures of variation describe that spread — the range and interquartile range from ordered values, the variance and standard deviation from every value.",
+  "t08447": "find the range, quartiles, interquartile range and percentiles",
+  "t08448": "draw and interpret box-and-whisker diagrams, including skew",
+  "t08449": "calculate the variance and standard deviation from data, tables and totals",
+  "t08450": "use coded totals ⟦0⟧ and ⟦1⟧",
+  "t08451": "combine two data sets and choose a suitable measure of spread",
+  "t08452": "Two distributions with the same mean 0: a tall narrow one (small standard deviation) and a low wide one (large standard deviation)",
+  "t08453": "SD 1",
+  "t08454": "SD 2",
+  "t08455": "Same mean, different spread.",
+  "t08456": "largest − smallest",
+  "t08457": "The simplest spread, but it depends on two extreme values.",
+  "t08458": "Quartiles",
+  "t08459": "The values a quarter, half and three-quarters of the way through the ordered data.",
+  "t08460": "Interquartile range",
+  "t08461": "The spread of the middle half; not affected by outliers.",
+  "t08462": "The mean squared distance from the mean.",
+  "t08463": "Spread in the same units as the data.",
+  "t08464": "Box-and-whisker diagram",
+  "t08465": "min, ⟦0⟧, ⟦1⟧, ⟦2⟧, max",
+  "t08466": "A picture of the five-number summary.",
+  "t08467": "Means and squares.",
+  "t08468": "Find the mean of 2, 4, 9.",
+  "t08469": "Find ⟦0⟧ for 2, 4, 9.",
+  "t08470": "Find the median of 45, 47, 49, 50, 52, 53, 55.",
+  "t08471": "The 4th value.",
+  "t08472": "The range",
+  "t08473": "The range is quick to find, but a single extreme value can make it misleading.",
+  "t08474": "Outliers",
+  "t08475": "Darts scores 45 to 61 plus one 180: range 135 although most scores are within 16.",
+  "t08476": "Only an estimate: from the lowest lower boundary to the highest upper boundary.",
+  "t08477": "Same units",
+  "t08478": "The range is measured in the units of the data.",
+  "t08479": "Comparing",
+  "t08480": "Use it only alongside other measures.",
+  "t08481": "A range distorted by one value",
+  "t08482": "Scores: 45, 47, 49, 50, 52, 53, 55, 58, 60, 61, 180. Find the range.",
+  "t08483": "Largest minus smallest.",
+  "t08484": "Without 180 it would be 16",
+  "t08485": "One value dominates.",
+  "t08486": "Find the range of 3.2, 5.8, 1.9, 4.4, 2.7.",
+  "t08487": "The interquartile range and percentiles",
+  "t08488": "Quartiles split ordered data into four equal parts. The interquartile range measures the spread of the middle half, so outliers hardly affect it.",
+  "t08489": "Positions",
+  "t08490": "For ⟦0⟧ listed values here: ⟦1⟧ is the ⟦2⟧th value and ⟦3⟧ the ⟦4⟧th (average neighbours if not whole).",
+  "t08491": "Read quartiles and percentiles from a cumulative frequency graph at ⟦0⟧, ⟦1⟧, ⟦2⟧.",
+  "t08492": "Box plots",
+  "t08493": "Whiskers to the extremes, box from ⟦0⟧ to ⟦1⟧, line at the median.",
+  "t08494": "Skew from a box plot",
+  "t08495": "Median nearer ⟦0⟧ (long right whisker): positive skew; nearer ⟦1⟧: negative skew.",
+  "t08496": "score (%)",
+  "t08497": "Box plot of scores: whiskers from 30 to 70, box from 45 to 62, median 55 — negatively skewed",
+  "t08498": "median 55",
+  "t08499": "The median is nearer ⟦0⟧: negative skew.",
+  "t08500": "Quartiles of eleven values",
+  "t08501": "Find the IQR of 45, 47, 49, 50, 52, 53, 55, 58, 60, 61, 180.",
+  "t08502": "⟦0⟧: 3rd value ⟦1⟧; ⟦2⟧: 9th value ⟦3⟧",
+  "t08503": "Unaffected by 180.",
+  "t08504": "Find the IQR of 83, 85, 86, 92, 94, 95, 98, 99, 101, 103, 106, 110, 114, 117, 121.",
+  "t08505": "4th and 12th values.",
+  "t08506": "A box plot has ⟦0⟧, median 66, ⟦1⟧. The skew is:",
+  "t08507": "negative",
+  "t08508": "none",
+  "t08509": "Median nearer ⟦0⟧.",
+  "t08510": "Variance and standard deviation",
+  "t08511": "The variance averages the squared distances from the mean; its square root, the standard deviation, uses every value and is in the data’s units.",
+  "t08512": "Coding",
+  "t08513": "Adding a constant to every value leaves the standard deviation unchanged; multiplying scales it.",
+  "t08514": "From mean and SD",
+  "t08515": "⟦0⟧ — use this to combine groups or remove a value.",
+  "t08516": "Use mid-class values; the result is an estimate.",
+  "t08517": "Sensitivity",
+  "t08518": "Squaring makes the SD very sensitive to outliers.",
+  "t08519": "Removing a value",
+  "t08520": "30 heights have mean 168.4 cm and SD 5.12 cm. A person of height 158.2 cm leaves. Find the new mean and SD.",
+  "t08521": "Totals.",
+  "t08522": "New: ⟦0⟧, ⟦1⟧, ⟦2⟧",
+  "t08523": "Subtract the person.",
+  "t08524": "Recompute.",
+  "t08525": "Find the standard deviation of 4 values of 1.5 and 6 values of 3.5, to 3 s.f.",
+  "t08526": "Mean 2.7; ⟦0⟧.",
+  "t08527": "For 40 values, ⟦0⟧ and ⟦1⟧. Find the standard deviation, to 3 s.f.",
+  "t08528": "Forgetting to subtract the mean squared",
+  "t08529": "Variance of 2, 4, 9 is ⟦0⟧.",
+  "t08530": "Subtract ⟦0⟧: variance ⟦1⟧.",
+  "t08531": "What is the variance of 2, 4, 9?",
+  "t08532": "Mean of squares minus square of mean.",
+  "t08533": "IQR",
+  "t08534": "Coded variance",
+  "t08535": "From summary",
+  "t08536": "Interquartile range ⟦0⟧ upper quartile ⟦1⟧ lower quartile or ⟦2⟧.",
+  "t08537": "For grouped data with total frequency ⟦0⟧, the positions of the quartiles are shown in the following table.\n⟦1⟧",
+  "t08538": "For ungrouped data:\nStandard deviation ⟦0⟧, where ⟦1⟧.\nFor grouped data:\nStandard deviation ⟦2⟧, where ⟦3⟧.",
+  "t08539": "The mean of ⟦0⟧ and ⟦1⟧ combined is ⟦2⟧.\nThe variance of ⟦3⟧ and ⟦4⟧ combined is ⟦5⟧.",
+  "t08540": "For ungrouped data: ⟦0⟧\nFor grouped data: ⟦1⟧\nThese formulae can be summarised by writing ⟦2⟧.",
+  "t08541": "For ungrouped data: ⟦0⟧\nFor grouped data: ⟦1⟧\nThese formulae can be summarised by writing ⟦2⟧ or ⟦3⟧.",
+  "t08542": "Exit test · Continuous random variables"
+ }
+}

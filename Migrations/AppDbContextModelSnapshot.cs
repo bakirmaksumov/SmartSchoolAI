@@ -968,6 +968,37 @@ namespace SmartSchoolAI.Migrations
                     b.ToTable("ContentItems");
                 });
 
+            modelBuilder.Entity("SmartSchoolAI.Models.ContentTranslation", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Language")
+                        .IsRequired()
+                        .HasMaxLength(5)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SourceHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Language", "SourceHash")
+                        .IsUnique();
+
+                    b.ToTable("ContentTranslations");
+                });
+
             modelBuilder.Entity("SmartSchoolAI.Models.LateJoinRequest", b =>
                 {
                     b.Property<Guid>("Id")
@@ -1696,6 +1727,9 @@ namespace SmartSchoolAI.Migrations
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("INTEGER");
+
+                    b.Property<string>("Language")
+                        .HasColumnType("TEXT");
 
                     b.Property<DateTime?>("LastLoginAt")
                         .HasColumnType("TEXT");

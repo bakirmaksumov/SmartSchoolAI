@@ -25,7 +25,7 @@
           </div>
           <div class="flex-grow-1">
             <span class="fw-semibold d-block">@fullName</span>
-            <small class="text-muted">@role</small>
+            <small class="text-muted">@T[role]</small>
           </div>
         </div>
       </a>
@@ -34,7 +34,7 @@
     <li>
       <a class="dropdown-item" href="/Profile">
         <i class="bx bx-user me-2"></i>
-        <span class="align-middle">My Profile</span>
+        <span class="align-middle">@T["My Profile"]</span>
       </a>
     </li>
     <li>
@@ -43,9 +43,9 @@
         @Html.AntiForgeryToken()
         <input type="hidden" name="returnUrl" value="@here" />
         <input type="file" name="photo" id="navPhotoInput" class="d-none" accept="image/jpeg,image/png,image/gif,image/webp"
-               onchange="if (this.files.length) { if (this.files[0].size > 2*1024*1024) { alert('The image must be smaller than 2 MB.'); this.value=''; } else this.form.submit(); }" />
+               onchange="if (this.files.length) { if (this.files[0].size > 2*1024*1024) { alert(t('The image must be smaller than 2 MB.')); this.value=''; } else this.form.submit(); }" />
         <button type="button" class="dropdown-item" id="navChangePhoto" onclick="document.getElementById('navPhotoInput').click()">
-          <i class="bx bx-camera me-2"></i><span class="align-middle">Change photo</span>
+          <i class="bx bx-camera me-2"></i><span class="align-middle">@T["Change photo"]</span>
         </button>
       </form>
     </li>
@@ -55,7 +55,7 @@
         <form method="post" action="/Profile/RemovePhoto" id="navRemovePhotoForm">
           @Html.AntiForgeryToken()
           <input type="hidden" name="returnUrl" value="@here" />
-          <button type="submit" class="dropdown-item" id="navRemovePhoto"><i class="bx bx-trash me-2"></i><span class="align-middle">Remove photo</span></button>
+          <button type="submit" class="dropdown-item" id="navRemovePhoto"><i class="bx bx-trash me-2"></i><span class="align-middle">@T["Remove photo"]</span></button>
         </form>
       </li>
     }
@@ -63,7 +63,7 @@
     <li>
       <a class="dropdown-item" href="/Auth/Logout">
         <i class="bx bx-power-off me-2"></i>
-        <span class="align-middle">Log Out</span>
+        <span class="align-middle">@T["Log Out"]</span>
       </a>
     </li>
   </ul>

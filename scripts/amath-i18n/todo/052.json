@@ -1,0 +1,131 @@
+{
+ "glossary": {
+  "interquartile range": {
+   "uz": "kvartillararo kenglik",
+   "ru": "межквартильный размах"
+  },
+  "standard deviation": {
+   "uz": "standart chetlanish",
+   "ru": "стандартное отклонение"
+  },
+  "range (of data)": {
+   "uz": "variatsiya kengligi",
+   "ru": "размах"
+  },
+  "decimal places": {
+   "uz": "verguldan keyingi xonalar",
+   "ru": "знаки после запятой"
+  },
+  "in terms of": {
+   "uz": "orqali ifodalang",
+   "ru": "через (выразите через)"
+  },
+  "show that": {
+   "uz": "ko‘rsating",
+   "ru": "покажите, что"
+  },
+  "deviation": {
+   "uz": "chetlanish",
+   "ru": "отклонение"
+  },
+  "constant": {
+   "uz": "o‘zgarmas",
+   "ru": "постоянная"
+  },
+  "distance": {
+   "uz": "masofa",
+   "ru": "расстояние"
+  },
+  "variance": {
+   "uz": "dispersiya",
+   "ru": "дисперсия"
+  },
+  "centre": {
+   "uz": "markaz",
+   "ru": "центр"
+  },
+  "period": {
+   "uz": "davr",
+   "ru": "период"
+  },
+  "median": {
+   "uz": "mediana",
+   "ru": "медиана"
+  },
+  "prove": {
+   "uz": "isbotlang",
+   "ru": "докажите"
+  },
+  "range": {
+   "uz": "qiymatlar sohasi",
+   "ru": "множество значений"
+  },
+  "term": {
+   "uz": "had",
+   "ru": "член"
+  },
+  "data": {
+   "uz": "ma’lumotlar",
+   "ru": "данные"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t06385": "Kristina plans to raise money for charity. Her plan is to walk ⟦0⟧ in ⟦1⟧ days so that she walks ⟦2⟧ on the ⟦3⟧th day. Find the standard deviation of the daily distances she plans to walk, and compare this with the interquartile range.",
+  "t06386": "The mass of waste produced by a school during its three ⟦0⟧-week terms is given in tonnes, correct to 2 decimal places, in the following table.\n\n⟦1⟧",
+  "t06387": "Calculate estimates of the mean and standard deviation of the mass of waste produced per week, giving both answers correct to 2 decimal places",
+  "t06388": "No waste is produced in the ⟦0⟧ weeks of the year that the school is closed. If this additional data is included in the calculations, what effect does it have on the mean and on the standard deviation?",
+  "t06389": "Mean decreases to ⟦0⟧; SD increases to ⟦1⟧.",
+  "t06390": "The ages, in whole numbers of years, of a hotel's ⟦0⟧ staff are given in the following table. Calculated estimates of the mean and variance are ⟦1⟧ and ⟦2⟧, respectively.\n\n⟦3⟧\n\nExactly 1 year after these calculations were made, Gudrun became the 51st staff member and the mean age became exactly ⟦4⟧ years. Find Gudrun's age on the day of her recruitment, and determine what effect this had on the variance of the staff's ages. What assumptions must be made to justify your answers?",
+  "t06391": "⟦0⟧\nGudrun is ⟦1⟧.\nVariance increases from ⟦2⟧ to ⟦3⟧.\nNone of the original ⟦4⟧ staff have been replaced.",
+  "t06392": "Gudrun's age =",
+  "t06393": "Refer to the following diagram. In position 1, a ⟦0⟧-metre rod is placed ⟦1⟧ metres from a fixed point, ⟦2⟧. Six small discs, ⟦3⟧ to ⟦4⟧, are evenly spaced along the length of the rod. The rod is rotated anti-clockwise about its centre by ⟦5⟧ to position 2. The distances from ⟦6⟧ to the discs are denoted by ⟦7⟧.",
+  "t06394": "Diagram showing a rod in two positions.",
+  "t06395": "What effect does the ⟦0⟧ rotation have on values of ⟦1⟧? Investigate this by first considering the effect on the average distance from ⟦2⟧ to the discs.",
+  "t06396": "Mean decreases by ⟦0⟧.\nMedian decreases by ⟦1⟧.",
+  "t06397": "Find two values that can be used as measures of the change in the variation of ⟦0⟧ caused by the rotation.",
+  "t06398": "SD increases by ⟦0⟧.\nIQR increases by ⟦1⟧.\n(Range increases by ⟦2⟧.)",
+  "t06399": "Use the values obtained in parts a and b to summarise the changes in the distances from ⟦0⟧ to the discs caused by the rotation.",
+  "t06400": "Discs get closer to ⟦0⟧, but distances become more varied.",
+  "t06401": "Can you prove that ⟦0⟧ is constant for all values of ⟦1⟧? (Hint: to do this, you need only to show that ⟦2⟧ is constant for ⟦3⟧).",
+  "t06402": "⟦0⟧, ⟦1⟧ and ⟦2⟧, find the variance of ⟦3⟧.",
+  "t06403": "⟦0⟧, ⟦1⟧ and ⟦2⟧, find the standard deviation of ⟦3⟧.",
+  "t06404": "Standard deviation =",
+  "t06405": "⟦0⟧, ⟦1⟧ and the standard deviation of ⟦2⟧ is ⟦3⟧, find ⟦4⟧.",
+  "t06406": "⟦0⟧, ⟦1⟧ and the variance of ⟦2⟧ is ⟦3⟧, find ⟦4⟧.",
+  "t06407": "⟦0⟧, ⟦1⟧ and that the standard deviation of ⟦2⟧ is ⟦3⟧, find the number of data values of ⟦4⟧.",
+  "t06408": "Number of values =",
+  "t06409": "A building is occupied by ⟦0⟧ companies. The number of people employed by these companies is denoted by ⟦1⟧. Find the mean number of employees, given that ⟦2⟧, ⟦3⟧ and that the standard deviation of ⟦4⟧ is ⟦5⟧.",
+  "t06410": "Twenty-five values of ⟦0⟧ are such that ⟦1⟧ and ⟦2⟧, and ⟦3⟧ values of ⟦4⟧ are such that ⟦5⟧ and ⟦6⟧. Calculate the variance of the ⟦7⟧ values of ⟦8⟧ and ⟦9⟧ together.",
+  "t06411": "In a class of ⟦0⟧ students, the mean mass of the ⟦1⟧ boys is ⟦2⟧ and the mean mass of the girls is ⟦3⟧. Calculate the mean and standard deviation of the masses of all the students together, given that the sums of the squares of the masses of the boys and girls are ⟦4⟧ and ⟦5⟧, respectively.",
+  "t06412": "The following table shows the front tyre pressure, in psi, of five 4-wheeled vehicles, A to E.\n⟦0⟧",
+  "t06413": "Show that the variance of the pressure in all of these front tyres is ⟦0⟧.",
+  "t06414": "Rear tyre pressures for these five vehicles are denoted by ⟦0⟧. Given that ⟦1⟧ and that the variance of the pressures in all of the front and rear tyres on these five vehicles together is ⟦2⟧, find the mean pressure in all the rear tyres.",
+  "t06415": "27.2 psi",
+  "t06416": "The totals ⟦0⟧, ⟦1⟧ and ⟦2⟧ are given by ⟦3⟧ values of ⟦4⟧ and ⟦5⟧ values of ⟦6⟧. All the values of ⟦7⟧ and ⟦8⟧ together have a variance of ⟦9⟧.",
+  "t06417": "Express ⟦0⟧ in terms of ⟦1⟧.",
+  "t06418": "Find the value of ⟦0⟧ for which ⟦1⟧.",
+  "t06419": "The five values in a dataset have a sum of ⟦0⟧ and standard deviation of ⟦1⟧. A sixth value is added to the dataset, such that the mean is now ⟦2⟧. Find the variance of the six values in the dataset.",
+  "t06420": "A group of ⟦0⟧ friends played a mini-golf competition. Eight of the friends tied for second place, each with a score of ⟦1⟧, and the other two friends tied for first place. Find the winning score, given that the standard deviation of the scores of all ⟦2⟧ friends was ⟦3⟧ and that the lowest score in golf wins.",
+  "t06421": "Winning score =",
+  "t06422": "An author has written ⟦0⟧ children's books. The first eight books that she wrote contained between ⟦1⟧ and ⟦2⟧ pages each. The next six books contained between ⟦3⟧ and ⟦4⟧ pages each. Correct to ⟦5⟧ decimal place, the standard deviation of the number of pages in the ⟦6⟧ books together is ⟦7⟧.",
+  "t06423": "Show that it is not possible to determine a specific calculated estimate of the number of pages in the author's 15th book.",
+  "t06424": "A set of ⟦0⟧ pieces of data has mean ⟦1⟧ and standard deviation ⟦2⟧.\nAnother set of ⟦3⟧ pieces of data has mean ⟦4⟧ and standard deviation ⟦5⟧.\nFind the standard deviation of all these pieces of data together in terms of ⟦6⟧.",
+  "t06425": "⟦0⟧ or ⟦1⟧",
+  "t06426": "Two years ago, the standard deviation of the masses of a group of men and a group of women were ⟦0⟧ and ⟦1⟧, respectively. Today, all the men are ⟦2⟧ heavier and all the women are ⟦3⟧ lighter. Find the standard deviation for each group today.",
+  "t06427": "Men ⟦0⟧; women ⟦1⟧",
+  "t06428": "Men =",
+  "t06429": "Women =",
+  "t06430": "Twenty readings of ⟦0⟧ are summarised by the totals ⟦1⟧ and ⟦2⟧. Find the standard deviation of ⟦3⟧.",
+  "t06431": "The amounts of rainfall, ⟦0⟧, at a certain location were recorded on ⟦1⟧ consecutive days and are summarised by ⟦2⟧ and ⟦3⟧. Calculate the mean daily rainfall and the value of ⟦4⟧.",
+  "t06432": "⟦0⟧ and ⟦1⟧",
+  "t06433": "Exactly ⟦0⟧ years ago, the mean age of a group of boys was ⟦1⟧ years and the sum of the squares of their ages was ⟦2⟧. If the sum of the squares of their ages has increased by ⟦3⟧ in this ⟦4⟧-year period, find the number of boys in the group.",
+  "t06434": "Readings from a device, denoted by ⟦0⟧, are such that ⟦1⟧, ⟦2⟧ and the standard deviation of ⟦3⟧ is ⟦4⟧. Find the number of readings that were taken.",
+  "t06435": "Mei measured the heights of her classmates and, after correctly analysing her data, she found the mean and standard deviation to be ⟦0⟧ and ⟦1⟧. Decide whether or not these measures are valid, given the fact that Mei measured all the heights from the end of the tape measure, which is exactly ⟦2⟧ from the zero mark.\n\nExplain your answers.",
+  "t06436": "Mean is not valid (it is ⟦0⟧); standard deviation is valid.",
+  "t06437": "A transport company runs ⟦0⟧ coaches between two cities every week. In the past, the mean and variance of the journey times were ⟦1⟧ hours ⟦2⟧ minutes and ⟦3⟧.\n\nWhat would be the mean and standard deviation of the times if all the coaches departed ⟦4⟧ minutes later and arrived ⟦5⟧ minutes earlier than in the past?\n\nAre there any situations in which achieving this might actually be possible?"
+ }
+}

@@ -17,6 +17,8 @@ public class User : BaseEntity
     public string? Bio                { get; set; }
     /// <summary>When the user last opened the notifications bell: anything newer counts as unread.</summary>
     public DateTime? NotificationsSeenAt { get; set; }
+    /// <summary>The interface language the user chose: "en", "uz" or "ru"; null until they choose (English).</summary>
+    public string? Language { get; set; }
 
     // FK
     public Guid RoleId { get; set; }

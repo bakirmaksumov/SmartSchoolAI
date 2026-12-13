@@ -1,0 +1,150 @@
+{
+ "glossary": {
+  "next to each other": {
+   "uz": "yonma-yon",
+   "ru": "рядом друг с другом"
+  },
+  "in terms of": {
+   "uz": "orqali ifodalang",
+   "ru": "через (выразите через)"
+  },
+  "permutation": {
+   "uz": "o‘rin almashtirish",
+   "ru": "перестановка"
+  },
+  "arrangement": {
+   "uz": "o‘rinlashtirish",
+   "ru": "размещение"
+  },
+  "expression": {
+   "uz": "ifoda",
+   "ru": "выражение"
+  },
+  "identical": {
+   "uz": "bir xil",
+   "ru": "одинаковые"
+  },
+  "more than": {
+   "uz": "dan ko‘p",
+   "ru": "больше"
+  },
+  "in a row": {
+   "uz": "bir qatorda",
+   "ru": "в ряд"
+  },
+  "at least": {
+   "uz": "kamida",
+   "ru": "не менее"
+  },
+  "integer": {
+   "uz": "butun son",
+   "ru": "целое число"
+  },
+  "at most": {
+   "uz": "ko‘pi bilan",
+   "ru": "не более"
+  },
+  "term": {
+   "uz": "had",
+   "ru": "член"
+  }
+ },
+ "texts": {
+  "t06824": "There are ⟦0⟧ possible arrangements of all the letters in a particular seven-letter word. Give a description of the letters in this word.",
+  "t06825": "One letter appears three times; another appears twice, and two other letters appear once each (e.g. pontoon, feeless, seekers, orderer).",
+  "t06826": "Find the number of distinct five-letter arrangements that can be made from:",
+  "t06827": "two As and three Bs",
+  "t06828": "two identical vowels and three Bs",
+  "t06829": "two identical vowels and any three identical consonants.",
+  "t06830": "Find how many five-digit numbers can be made using the digits 2, 3, 4, 5 and 6 once each if:",
+  "t06831": "there are no restrictions",
+  "t06832": "ways =",
+  "t06833": "the five-digit number must be: odd",
+  "t06834": "even",
+  "t06835": "odd and less than 40 000.",
+  "t06836": "Find how many ways four men and two women can stand in a line if:",
+  "t06837": "the two women must be at the front",
+  "t06838": "there must be a woman at the front and a man at the back",
+  "t06839": "the two women must be separated",
+  "t06840": "the four men must not be separated",
+  "t06841": "no two men may stand next to each other.",
+  "t06842": "Find the ratio of odd-to-even six-digit numbers that can be made using the digits 1, 2, 3, 4, 5 and 7.",
+  "t06843": "Find how many ways 10 books can be arranged in a row on a shelf if:",
+  "t06844": "the two oldest books must be in the middle two positions",
+  "t06845": "the three newest books must not be separated.",
+  "t06846": "Five cows and one set of twin calves can be housed separately in a row of seven stalls in ⟦0⟧ ways. Find in how many of these arrangements:",
+  "t06847": "the two calves are not in adjacent stalls",
+  "t06848": "the two calves and their mother, who is one of the 5 cows, are in adjacent stalls",
+  "t06849": "each calf is in a stall adjacent to its mother.",
+  "t06850": "Find how many of the six-digit numbers that can be made from 1, 2, 2, 3, 3 and 3:",
+  "t06851": "begin with a 2",
+  "t06852": "numbers =",
+  "t06853": "are not divisible by 2.",
+  "t06854": "Find the number of distinct arrangements that can be made from all the letters in the word THEATRE when the arrangement:",
+  "t06855": "begins with two Ts and ends with two Es",
+  "t06856": "arrangements =",
+  "t06857": "has H as its middle letter",
+  "t06858": "ends with the three vowels E, A and E.",
+  "t06859": "The following diagram shows a row of post boxes with the owners' names beneath.\n\nFive parcels, one for the owner of each box, have arrived at the post office. If one parcel is randomly placed in each box, find the number of ways in which:",
+  "t06860": "A row of 5 red post boxes, labelled Mr A, Ms B, Mr C, Ms D, Mrs E.",
+  "t06861": "the five parcels can all be placed in the correct boxes",
+  "t06862": "exactly one parcel can be placed in the wrong box",
+  "t06863": "the correct parcels can be placed in Mr A's and one other person's box only",
+  "t06864": "exactly two parcels can be placed in the correct boxes.",
+  "t06865": "There are ⟦0⟧ boys and ⟦1⟧ girls to be arranged in a line. Find the relationship between ⟦2⟧ and ⟦3⟧ if it is not possible to separate all the boys.",
+  "t06866": "⟦0⟧ or ⟦1⟧ or equivalent",
+  "t06867": "Find how many permutations there are of:",
+  "t06868": "five from seven distinct objects",
+  "t06869": "four from nine distinct objects.",
+  "t06870": "From ⟦0⟧ books, how many ways are there to select and arrange exactly half of them in a row on a shelf?",
+  "t06871": "In how many ways can gold, silver and bronze medals be awarded for first, second and third places in a race between ⟦0⟧ athletes? You may assume that no two athletes tie in these positions.",
+  "t06872": "Find the number of ways in which Alvaro can paint his back door and his front door in a different colour if he has ⟦0⟧ colours of paint to choose from.",
+  "t06873": "In how many ways could Alvaro do this if he also considered painting them the same colour?",
+  "t06874": "Find how many of the arrangements of four letters from A, B, C, D, E and F:",
+  "t06875": "begin with the letter A",
+  "t06876": "contain the letter A.",
+  "t06877": "From a group of ⟦0⟧ boys and seven girls, two are to be chosen to act as the hero and the villain in the school play. Find in how many ways this can be done if these two roles are to be played by:",
+  "t06878": "any of the children",
+  "t06879": "two girls or two boys",
+  "t06880": "a boy and a girl.",
+  "t06881": "From a set of ⟦0⟧ rings, a jeweller wishes to display seven of them in their shop window. The formation of the display is shown in the diagram opposite.\nFind the number of possible displays if, from the set of ⟦1⟧:",
+  "t06882": "Seven rings arranged in an inverted V shape",
+  "t06883": "the ring with the largest diamond must go at the top of the display",
+  "t06884": "the most expensive ring must go at the top with the two least expensive rings adjacent to it.",
+  "t06885": "Using each digit not more than once, how many even four-digit numbers can be made from the digits ⟦0⟧, ⟦1⟧, ⟦2⟧, ⟦3⟧, ⟦4⟧, ⟦5⟧ and ⟦6⟧?",
+  "t06886": "Find how many three-digit numbers can be made from the digits ⟦0⟧, ⟦1⟧, ⟦2⟧, ⟦3⟧ and ⟦4⟧, used at most once each, if the three-digit number:",
+  "t06887": "must be a multiple of ⟦0⟧",
+  "t06888": "cannot begin with zero.",
+  "t06889": "Give an example of a practical situation where the calculation ⟦0⟧ might arise.",
+  "t06890": "⟦0⟧ ways for ⟦1⟧ passengers to sit in ⟦2⟧ empty seats on a train, or use of ⟦3⟧, ⟦4⟧, or ⟦5⟧.",
+  "t06891": "Under what condition is ⟦0⟧?",
+  "t06892": "Given that ⟦0⟧, find an expression for ⟦1⟧ in terms of ⟦2⟧ and ⟦3⟧.",
+  "t06893": "Five playing cards are randomly selected from a standard deck of ⟦0⟧ cards. These five cards are shuffled, and then the top three cards are placed in a row on a table. How many different arrangements of three of the ⟦1⟧ cards are possible?",
+  "t06894": "Seven chairs, A to G, are arranged as shown.\nIn how many ways can the chairs be occupied by ⟦0⟧ of a group of ⟦1⟧ people if three particular people are asked to sit on chairs B, D and F, in any order?",
+  "t06895": "Seven chairs labeled A to G, arranged in a U-shape around a table",
+  "t06896": "A minibus has ⟦0⟧ passenger seats. There are six seats in a row on the sunny side and five seats in a row on the shady side, as shown in the following diagram.\nFind how many ways eight passengers can be arranged in these seats if:",
+  "t06897": "Layout of minibus seats: a row of 6 on the sunny side and a row of 5 on the shady side",
+  "t06898": "one particular passenger refuses to sit on the sunny side",
+  "t06899": "two particular passengers refuse to sit in seats that are either next to each other or one directly in front of the other.",
+  "t06900": "Find the number of ways in which five apples can be selected from:",
+  "t06901": "eight apples",
+  "t06902": "nine apples and ⟦0⟧ oranges.",
+  "t06903": "From seven men and eight women, find how many ways there are to select:",
+  "t06904": "four men and five women",
+  "t06905": "three men and six women",
+  "t06906": "at least ⟦0⟧ people.",
+  "t06907": "How many different hands of five cards can be dealt from a standard deck of 52 playing cards?",
+  "t06908": "hands =",
+  "t06909": "How many of the hands in part (a) consist of three of the 26 red cards and two of the 26 black cards?",
+  "t06910": "From the 26 letters of the English alphabet, find how many ways there are to choose six different letters.",
+  "t06911": "From the 26 letters of the English alphabet, find how many ways there are to choose ⟦0⟧ different letters.",
+  "t06912": "Use your results from part (a) to find the condition under which ⟦0⟧, where ⟦1⟧ is a positive integer.",
+  "t06913": "In a classroom there are four lights, each operated by a switch that has an *on* and an *off* position. How many possible lighting arrangements are there in the classroom?",
+  "t06914": "From six boys and seven girls, find how many ways there are to select a group of three children that consists of more girls than boys.",
+  "t06915": "A bag contains six red fuses, five blue fuses and four yellow fuses. Find how many ways there are to select:",
+  "t06916": "three fuses of different colours",
+  "t06917": "three fuses of the same colour",
+  "t06918": "⟦0⟧ fuses in exactly two colours",
+  "t06919": "nine fuses in exactly two colours."
+ }
+}

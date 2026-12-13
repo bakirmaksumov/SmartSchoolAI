@@ -11,6 +11,7 @@
 (function () {
   'use strict';
   const M = () => window.AMathMath;
+  const tr = (s, ...a) => window.t ? window.t(s, ...a) : s.replace(/\{(\d+)\}/g, (_, i) => a[i]);
   const TOOLS = [
     ['point', 'Point', 'Click to place a point.'],
     ['segment', 'Segment', 'Click the two ends of a line segment.'],
@@ -22,7 +23,7 @@
     ['label', 'Label', 'Type the label text, then click where it goes.'],
     ['shade', 'Shade', 'Click the corners of the region; click the first corner again (or Finish) to close it.'],
     ['erase', 'Erase', 'Click an object to remove it.']
-  ];
+  ].map(([k, label, help]) => [k, tr(label), tr(help)]);
   let counter = 0;
 
   function mount(host, o) {
@@ -35,15 +36,15 @@
 
     host.classList.add('am-editor');
     host.innerHTML = `
-      ${readOnly ? '' : `<div class="am-editor-tools" role="toolbar" aria-label="Drawing tools">
+      ${readOnly ? '' : `<div class="am-editor-tools" role="toolbar" aria-label="${tr('Drawing tools')}">
         ${tools.map(([k, label], i) => `<button type="button" class="am-tool" data-tool="${k}" aria-pressed="${k === tool}" title="${label} (${i + 1})">${label}</button>`).join('')}
         <span class="am-tool-sep" aria-hidden="true"></span>
-        <button type="button" class="am-tool" data-act="undo" title="Undo (Ctrl+Z)" aria-label="Undo">↶ Undo</button>
-        <button type="button" class="am-tool" data-act="redo" title="Redo (Ctrl+Y)" aria-label="Redo">↷ Redo</button>
-        <button type="button" class="am-tool" data-act="clear" title="Remove everything (Undo brings it back)">Clear</button>
-        <button type="button" class="am-tool am-tool-finish" data-act="finish" hidden>Finish</button>
-        <label class="am-snap"><input type="checkbox" data-act="snap" checked> Snap to grid</label>
-        <label class="am-label-text" hidden>Label <input type="text" maxlength="40" data-act="label-text" value="A"></label>
+        <button type="button" class="am-tool" data-act="undo" title="${tr('Undo')} (Ctrl+Z)" aria-label="${tr('Undo')}">↶ ${tr('Undo')}</button>
+        <button type="button" class="am-tool" data-act="redo" title="${tr('Redo')} (Ctrl+Y)" aria-label="${tr('Redo')}">↷ ${tr('Redo')}</button>
+        <button type="button" class="am-tool" data-act="clear" title="${tr('Remove everything (Undo brings it back)')}">${tr('Clear')}</button>
+        <button type="button" class="am-tool am-tool-finish" data-act="finish" hidden>${tr('Finish')}</button>
+        <label class="am-snap"><input type="checkbox" data-act="snap" checked> ${tr('Snap to grid')}</label>
+        <label class="am-label-text" hidden>${tr('Label')} <input type="text" maxlength="40" data-act="label-text" value="A"></label>
       </div>
       <p class="am-editor-help" id="${id}-help"></p>`}
       <div class="am-editor-canvas"></div>
@@ -98,7 +99,7 @@
         + (pending.length ? shape({ type: tool === 'shade' || tool === 'smooth' ? 'curve' : tool === 'circle' ? 'point' : tool === 'asymptote' ? 'line' : tool, dashed: tool === 'asymptote', points: pending }, 'am-s-pending') + pending.map(p => shape({ type: 'point', points: [p] }, 'am-s-pending')).join('') : '');
       const cur = readOnly ? '' : `<g class="am-cursor" aria-hidden="true"><line x1="${f.X(cursor[0]) - 9}" y1="${f.Y(cursor[1])}" x2="${f.X(cursor[0]) + 9}" y2="${f.Y(cursor[1])}"/><line x1="${f.X(cursor[0])}" y1="${f.Y(cursor[1]) - 9}" x2="${f.X(cursor[0])}" y2="${f.Y(cursor[1]) + 9}"/></g>`;
       canvas.innerHTML = m.plot(spec.base === false ? { ...spec, curves: [], points: [], segments: [], lines: [], labels: [] } : spec, {
-        className: 'am-editor-svg', attrs: readOnly ? '' : `tabindex="0" role="application" aria-roledescription="drawing area" aria-describedby="${id}-help" aria-label="Drawing area: ${m.esc(o.label || 'your answer')}. Arrow keys move the cursor, Enter places."`,
+        className: 'am-editor-svg', attrs: readOnly ? '' : `tabindex="0" role="application" aria-roledescription="drawing area" aria-describedby="${id}-help" aria-label="${m.esc(tr('Drawing area: {0}. Arrow keys move the cursor, Enter places.', o.label || tr('your answer')))}"`,
         inner: `<defs><pattern id="${id}-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" class="am-hatch"/></pattern></defs>`
           + `<g class="am-student" style="--am-hatch:url(#${id}-hatch)">${layer}</g>${cur}`
       });
@@ -109,7 +110,7 @@
         host.querySelector('[data-act="finish"]').hidden = !((tool === 'shade' && pending.length >= 3) || ((tool === 'curve' || tool === 'smooth') && pending.length >= 2));
         host.querySelector('[data-act="clear"]').disabled = !objects.length;
         host.querySelector('.am-label-text').hidden = tool !== 'label';
-        help.textContent = TOOLS.find(t => t[0] === tool)[2] + ' Arrow keys move the cursor; Enter places; Ctrl+Z undoes.';
+        help.textContent = TOOLS.find(t => t[0] === tool)[2] + ' ' + tr('Arrow keys move the cursor; Enter places; Ctrl+Z undoes.');
         readout.textContent = `x = ${fmt(cursor[0])}, y = ${fmt(cursor[1])}`;
       }
     }
@@ -122,13 +123,13 @@
       render(); say(message);
       o.onChange && o.onChange({ objects: JSON.parse(JSON.stringify(objects)) });
     }
-    const add = ob => commit(objects.concat([ob]), describe(ob) + ' added.');
+    const add = ob => commit(objects.concat([ob]), tr('{0} added.', describe(ob)));
     function describe(ob) {
       const p = q => `(${fmt(q[0])}, ${fmt(q[1])})`;
-      return { point: () => 'Point ' + p(ob.points[0]), segment: () => `Segment from ${p(ob.points[0])} to ${p(ob.points[1])}`,
-        line: () => `${ob.dashed ? 'Asymptote' : 'Line'} through ${p(ob.points[0])} and ${p(ob.points[1])}`, curve: () => `Curve from ${p(ob.points[0])} to ${p(ob.points[ob.points.length - 1])}`,
-        circle: () => `Circle centre ${p(ob.points[0])}, radius ${fmt(ob.r)}`, label: () => `Label “${ob.text}” at ${p(ob.points[0])}`,
-        shade: () => `Shaded region with ${ob.points.length} corners` }[ob.type]();
+      return { point: () => tr('Point {0}', p(ob.points[0])), segment: () => tr('Segment from {0} to {1}', p(ob.points[0]), p(ob.points[1])),
+        line: () => tr(ob.dashed ? 'Asymptote through {0} and {1}' : 'Line through {0} and {1}', p(ob.points[0]), p(ob.points[1])), curve: () => tr('Curve from {0} to {1}', p(ob.points[0]), p(ob.points[ob.points.length - 1])),
+        circle: () => tr('Circle centre {0}, radius {1}', p(ob.points[0]), fmt(ob.r)), label: () => tr('Label “{0}” at {1}', ob.text, p(ob.points[0])),
+        shade: () => tr('Shaded region with {0} corners', ob.points.length) }[ob.type]();
     }
     function place(pt) {
       if (readOnly) return;
@@ -148,13 +149,13 @@
       }
       if (tool === 'shade') {
         if (pending.length >= 3 && Math.hypot(f.X(q[0]) - f.X(pending[0][0]), f.Y(q[1]) - f.Y(pending[0][1])) < 10) return finish();
-        pending.push(q); render(); return say(`Corner ${pending.length} at (${fmt(q[0])}, ${fmt(q[1])}).`);
+        pending.push(q); render(); return say(tr('Corner {0} at ({1}, {2}).', pending.length, fmt(q[0]), fmt(q[1])));
       }
-      if (tool === 'curve') { pending.push(q); render(); return say(`Curve point ${pending.length}.`); }
+      if (tool === 'curve') { pending.push(q); render(); return say(tr('Curve point {0}.', pending.length)); }
       if (tool === 'smooth') {
         const last = pending[pending.length - 1];
         if (pending.length >= 2 && Math.hypot(f.X(q[0]) - f.X(last[0]), f.Y(q[1]) - f.Y(last[1])) < 8) return finish();
-        pending.push(q); render(); return say(`Curve point ${pending.length} at (${fmt(q[0])}, ${fmt(q[1])}).${pending.length >= 2 ? ' Click it again or Finish to end.' : ''}`);
+        pending.push(q); render(); return say(tr('Curve point {0} at ({1}, {2}).', pending.length, fmt(q[0]), fmt(q[1])) + (pending.length >= 2 ? ' ' + tr('Click it again or Finish to end.') : ''));
       }
     }
     function finish() {
@@ -183,15 +184,15 @@
     function erase(q) {
       let best = -1, d = 14;
       objects.forEach((ob, i) => { const k = distance(ob, q); if (k < d) { d = k; best = i; } });
-      if (best < 0) return say('Nothing to erase there.');
+      if (best < 0) return say(tr('Nothing to erase there.'));
       const gone = objects[best];
-      commit(objects.filter((_, i) => i !== best), describe(gone) + ' removed.');
+      commit(objects.filter((_, i) => i !== best), tr('{0} removed.', describe(gone)));
     }
     function step(dir) {
       if (dir === 'undo' && undo.length) { redo.push(JSON.stringify(objects)); objects = JSON.parse(undo.pop()); }
       else if (dir === 'redo' && redo.length) { undo.push(JSON.stringify(objects)); objects = JSON.parse(redo.pop()); }
       else return;
-      pending = []; drawing = null; render(); say(dir === 'undo' ? 'Undone.' : 'Redone.');
+      pending = []; drawing = null; render(); say(dir === 'undo' ? tr('Undone.') : tr('Redone.'));
       o.onChange && o.onChange({ objects: JSON.parse(JSON.stringify(objects)) });
     }
 
@@ -237,7 +238,7 @@
           render(); canvas.querySelector('svg').focus(); return;
         }
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); place(cursor); canvas.querySelector('svg').focus(); }
-        if (e.key === 'Escape' && (pending.length || drawing)) { e.preventDefault(); pending = []; drawing = null; render(); say('Cancelled.'); canvas.querySelector('svg').focus(); }
+        if (e.key === 'Escape' && (pending.length || drawing)) { e.preventDefault(); pending = []; drawing = null; render(); say(tr('Cancelled.')); canvas.querySelector('svg').focus(); }
       });
       host.addEventListener('keydown', e => {
         if ((e.ctrlKey || e.metaKey) && (e.key === 'z' || e.key === 'Z')) { e.preventDefault(); step(e.shiftKey ? 'redo' : 'undo'); }
@@ -249,14 +250,14 @@
       const choose = k => {
         tool = k; pending = []; drawing = null;
         host.querySelectorAll('[data-tool]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tool === k)));
-        render(); say(TOOLS.find(t => t[0] === k)[1] + ' tool.');
+        render(); say(tr('{0} tool.', TOOLS.find(t => t[0] === k)[1]));
       };
       host.querySelector('.am-editor-tools').addEventListener('click', e => {
         const b = e.target.closest('button'); if (!b) return;
         if (b.dataset.tool) choose(b.dataset.tool);
         else if (b.dataset.act === 'undo' || b.dataset.act === 'redo') step(b.dataset.act);
         else if (b.dataset.act === 'finish') finish();
-        else if (b.dataset.act === 'clear' && objects.length) commit([], 'Everything removed (Undo brings it back).');
+        else if (b.dataset.act === 'clear' && objects.length) commit([], tr('Everything removed (Undo brings it back).'));
       });
       host.querySelector('[data-act="snap"]').addEventListener('change', e => { snap = e.target.checked; });
     }

@@ -7,6 +7,10 @@
 (function () {
   'use strict';
 
+  // tr('Step {0}:', 2): the text in the user's language (window.t, set by the layout), English otherwise.
+  function tr(s) { var a = arguments; return window.t ? window.t.apply(null, a) : String(s).replace(/\{(\d+)\}/g, function (m, i) { return a[+i + 1]; }); }
+  var isEnglish = (document.documentElement.lang || 'en') === 'en';
+
   // ── State ──────────────────────────────────────────────────────────────────
   let assignmentId  = '';
   let questionIndex = 0;
@@ -120,15 +124,15 @@
     const div = document.createElement('div');
     div.className = 'hw-insert-offer border rounded p-2 mt-2 mb-2 small';
     div.innerHTML =
-      '<div class="text-muted mb-1">Your answer box is empty. The last line of your working reads:</div>' +
+      '<div class="text-muted mb-1">' + tr('Your answer box is empty. The last line of your working reads:') + '</div>' +
       '<div class="mb-2" data-hw-insert-text>' + escapeHtml(readable(line).text) + '</div>' +
       '<button type="button" class="btn btn-sm btn-outline-primary" data-hw-insert>' +
-        '<i class="bx bx-down-arrow-alt me-1"></i>Insert into answer</button>';
+        '<i class="bx bx-down-arrow-alt me-1"></i>' + tr('Insert into answer') + '</button>';
     div.querySelector('[data-hw-insert]').addEventListener('click', function () {
       if (String(box.value || '').trim()) { div.remove(); return; }   // typed meanwhile: what the student typed stays
       box.value = line.replace(/^[$]+|[$]+$/g, '').trim();
       box.dispatchEvent(new Event('input', { bubbles: true }));
-      div.innerHTML = '<span class="text-success"><i class="bx bx-check me-1"></i>Inserted into your answer.</span>';
+      div.innerHTML = '<span class="text-success"><i class="bx bx-check me-1"></i>' + tr('Inserted into your answer.') + '</span>';
     });
     el.appendChild(div);
     return el;
@@ -358,9 +362,9 @@
       const cell = document.createElement('div');
       cell.className = 'hw-thumb';
       cell.innerHTML =
-        '<img alt="page ' + (i + 1) + '" />' +
+        '<img alt="' + tr('page {0}', i + 1) + '" />' +
         '<span class="hw-thumb-page">' + (i + 1) + '</span>' +
-        '<button type="button" class="hw-thumb-del" title="Remove">&times;</button>';
+        '<button type="button" class="hw-thumb-del" title="' + tr('Remove') + '">&times;</button>';
       const img = cell.querySelector('img');
       img.src = url;
       img.onload = function () { URL.revokeObjectURL(url); };
@@ -391,7 +395,7 @@
       $('hwCamStart').classList.add('d-none');
       $('hwCamCapture').classList.remove('d-none');
     } catch (err) {
-      alert('Could not access camera: ' + (err.message || err.name));
+      alert(tr('Could not access camera: {0}', err.message || err.name));
     }
   }
 
@@ -445,7 +449,7 @@
     const gen = generation;
     const uploadQi = questionIndex;
     showStage('loading');
-    startProgress('AI is reading your solution…');
+    startProgress(tr('AI is reading your solution…'));
     if (window.PhotoStatus) PhotoStatus.uploading(uploadQi);
 
     const fd = new FormData();
@@ -458,7 +462,7 @@
       const res  = await fetch('/Student/AnalyzeHandwritten', { method: 'POST', body: fd });
       const data = await res.json();
       if (gen !== generation) return;   // the dialog was closed or the photo replaced meanwhile
-      if (!data.success) throw new Error(data.error || 'Analysis failed.');
+      if (!data.success) throw new Error(data.error || tr('Analysis failed.'));
 
       finishProgress();
       imagePaths = data.imagePaths || [];
@@ -468,7 +472,7 @@
       showStage('edit');
     } catch (err) {
       // A lost connection lands here too: the error stays next to the question with a way to try again.
-      const message = (err && err.name === 'TypeError') ? 'The upload was interrupted — check your connection.' : err.message;
+      const message = (err && err.name === 'TypeError') ? tr('The upload was interrupted — check your connection.') : err.message;
       if (window.PhotoStatus) PhotoStatus.failed(uploadQi, message);
       if (gen !== generation) return;
       stopProgress();
@@ -479,7 +483,7 @@
 
   async function submit() {
     const steps = collectSteps();
-    if (steps.length === 0) { alert('Please add at least one step.'); return; }
+    if (steps.length === 0) { alert(tr('Please add at least one step.')); return; }
 
     const gen = generation;
     const qi  = questionIndex;
@@ -487,7 +491,7 @@
     const savedPaths = imagePaths.slice();
     showStage('loading');
     if (window.PhotoStatus && savedPaths.length) PhotoStatus.saving(qi);
-    startProgress('AI is checking your steps…');
+    startProgress(tr('AI is checking your steps…'));
 
     const fd = new FormData();
     fd.append('assignmentId', assignmentId);
@@ -500,14 +504,14 @@
     try {
       const res  = await fetch('/Student/SubmitHandwritten', { method: 'POST', body: fd });
       const data = await res.json();
-      if (!data.success) throw new Error(data.error || 'Evaluation failed.');
+      if (!data.success) throw new Error(data.error || tr('Evaluation failed.'));
 
       // Grading runs in the background now (several AI calls); poll until it's done.
       // The local progress ticker keeps the bar moving; the poll decides completion.
       pollGrading(data.jobId, qi, gen, photoKey);
     } catch (err) {
       if (window.PhotoStatus && savedPaths.length)
-        PhotoStatus.failed(qi, (err && err.name === 'TypeError') ? 'The connection was lost before the photo was saved.' : err.message);
+        PhotoStatus.failed(qi, (err && err.name === 'TypeError') ? tr('The connection was lost before the photo was saved.') : err.message);
       if (gen !== generation) return;
       stopProgress();
       alert(err.message);
@@ -518,7 +522,7 @@
   // Polls the background grading job for a photo/typed-step submission and shows
   // the result when it lands. Shared by the handwritten and (future) typed paths.
   function pollGrading(jobId, qi, gen, token) {
-    if (!window.GradePoll) { stopProgress(); alert('Could not start grading.'); showStage('edit'); return; }
+    if (!window.GradePoll) { stopProgress(); alert(tr('Could not start grading.')); showStage('edit'); return; }
     GradePoll.start(jobId, {
       onDone: function (result) {
         clearDraft(qi);   // evaluated and saved server-side — that question's draft is done
@@ -537,7 +541,7 @@
         // The marking did not finish, but the server kept the photo with the question ("Your work is saved").
         var keptPaths = (token || '').indexOf('/uploads/') >= 0 ? token.split('|') : [];
         if (window.PhotoStatus && keptPaths.length) {
-          if (/work is saved/i.test(msg || '')) PhotoStatus.saved(qi, keptPaths, 'marking will finish later');
+          if (/work is saved/i.test(msg || '')) PhotoStatus.saved(qi, keptPaths, tr('marking will finish later'));
           else PhotoStatus.failed(qi, msg);
         }
         if (gen !== generation) return;
@@ -650,11 +654,13 @@
     // that question's own score.
     const fmt = function (n) { return String(Math.round(n * 100) / 100); };
     const marks = (typeof data.marks === 'number' && typeof data.maxMarks === 'number')
-      ? ' <span class="fw-normal hw-marks">· ' + fmt(data.marks) + ' of ' + fmt(data.maxMarks) + ' mark' + (data.maxMarks === 1 ? '' : 's') + '</span>'
+      ? ' <span class="fw-normal hw-marks">· ' + (isEnglish
+          ? fmt(data.marks) + ' of ' + fmt(data.maxMarks) + ' mark' + (data.maxMarks === 1 ? '' : 's')
+          : tr('{0} of {1} marks', fmt(data.marks), fmt(data.maxMarks))) + '</span>'
       : '';
     let html =
       '<div class="alert alert-' + (correct ? 'success' : 'warning') + ' py-2 px-3">' +
-        '<strong>' + (correct ? '✅ Correct' : partial ? '◐ Partly correct' : '❌ Not correct') + marks + '</strong>' +
+        '<strong>' + (correct ? '✅ ' + tr('Correct') : partial ? '◐ ' + tr('Partly correct') : '❌ ' + tr('Not correct')) + marks + '</strong>' +
         (data.summary ? '<div class="small mt-1">' + escapeHtml(readable(data.summary).text) + '</div>' : '') +
       '</div>';
 
@@ -663,21 +669,21 @@
       const ok = (s.status || '').toLowerCase() === 'correct';
       // The reason sits directly under the step as ordinary text, so it reads on a phone;
       // the first wrong step is marked as the place to start.
-      const badge = (!ok && firstMistake) ? ' <span class="badge bg-label-danger hw-first-mistake">First mistake</span>' : '';
+      const badge = (!ok && firstMistake) ? ' <span class="badge bg-label-danger hw-first-mistake">' + tr('First mistake') + '</span>' : '';
       if (!ok) firstMistake = false;
       html +=
         '<div class="hw-result-step ' + (ok ? 'correct' : 'incorrect') + '">' +
-          '<div class="hw-step-text">' + (ok ? '✅' : '❌') + ' Step ' + s.number + ': ' + escapeHtml(readable(s.text).text) + badge + '</div>' +
+          '<div class="hw-step-text">' + (ok ? '✅' : '❌') + ' ' + tr('Step {0}:', s.number) + ' ' + escapeHtml(readable(s.text).text) + badge + '</div>' +
           (!ok && s.explanation ? '<div class="hw-step-reason">' + escapeHtml(readable(s.explanation).text) + '</div>' : '') +
         '</div>';
     });
 
     html += '<div class="d-flex gap-2 mt-2">' +
               '<button type="button" class="btn btn-sm btn-primary" data-bs-dismiss="modal">' +
-                '<i class="bx bx-edit me-1"></i>Continue quiz</button>' +
+                '<i class="bx bx-edit me-1"></i>' + tr('Continue quiz') + '</button>' +
               '<a href="/Student/AssignmentResult?assignmentId=' + assignmentId +
                 '&resultId=' + data.resultId + '" class="btn btn-sm btn-outline-primary">' +
-                '<i class="bx bx-list-check me-1"></i>View full result</a>' +
+                '<i class="bx bx-list-check me-1"></i>' + tr('View full result') + '</a>' +
             '</div>';
 
     wrap.innerHTML = html;

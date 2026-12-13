@@ -37,6 +37,7 @@ public static class LibraryToAssignment
                     {
                         id = groupId, title = q.Stem ?? "", type = 0, difficulty = q.Difficulty.ToString(),
                         answerKey = "", options = Array.Empty<string>(), imagePath = image, sourceGroup = groupKey,
+                        pastPaper = q.SourceKey is not null,
                     }));
                 }
             }
@@ -56,6 +57,7 @@ public static class LibraryToAssignment
                 requireWork = q.SourceKey is not null && !q.RequireDrawing,   // exam questions are marked on the working
                 requireDrawing = q.RequireDrawing,          // answered on the sketch pad over the shared figure
                 syllabusTopicId = q.SyllabusTopicId,        // the teacher's "Aligned to Cambridge" link travels with the question
+                pastPaper   = q.SourceKey is not null,      // a past-paper question stays in English for every student
             });
             // Keep a group's parts together, right after the shared question and its other parts.
             var at = groupId is null ? -1 : list.FindLastIndex(e => Id(e) == groupId || GroupOf(e) == groupId);

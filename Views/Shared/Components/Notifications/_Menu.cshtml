@@ -4,25 +4,25 @@
     string Ago(DateTime at)
     {
         var d = DateTime.UtcNow - at;
-        if (d.TotalMinutes < 1) return "just now";
-        if (d.TotalMinutes < 60) return $"{(int)d.TotalMinutes} min ago";
-        if (d.TotalHours < 24) return $"{(int)d.TotalHours} h ago";
-        if (d.TotalDays < 2) return "yesterday";
-        return $"{(int)d.TotalDays} days ago";
+        if (d.TotalMinutes < 1) return T["just now"];
+        if (d.TotalMinutes < 60) return T["{0} min ago", (int)d.TotalMinutes];
+        if (d.TotalHours < 24) return T["{0} h ago", (int)d.TotalHours];
+        if (d.TotalDays < 2) return T["yesterday"];
+        return T["{0} days ago", (int)d.TotalDays];
     }
 }
 <li class="dropdown-menu-header border-bottom">
   <div class="dropdown-header d-flex align-items-center py-3">
-    <h6 class="mb-0 me-auto fw-bold text-primary">Notifications</h6>
+    <h6 class="mb-0 me-auto fw-bold text-primary">@T["Notifications"]</h6>
     @if (Model.Unread > 0)
-    { <span class="badge bg-label-primary rounded-pill" id="notificationsNewCount">@Model.Unread new</span> }
+    { <span class="badge bg-label-primary rounded-pill" id="notificationsNewCount">@T["{0} new", Model.Unread]</span> }
   </div>
 </li>
 <li class="dropdown-notifications-list scrollable-container" style="max-height: 420px; overflow-y: auto;">
   @if (Model.Items.Count == 0)
   {
     <div class="text-center text-muted small py-4 px-3" id="notificationsEmpty">
-      <i class="bx bx-bell-off d-block fs-3 mb-1" aria-hidden="true"></i>Nothing new. Updates about assignments and checked work appear here.
+      <i class="bx bx-bell-off d-block fs-3 mb-1" aria-hidden="true"></i>@T["Nothing new. Updates about assignments and checked work appear here."]
     </div>
   }
   else
@@ -39,11 +39,11 @@
               </div>
             </div>
             <div class="flex-grow-1 min-w-0">
-              <h6 class="mb-1 small fw-semibold">@n.Title</h6>
+              <h6 class="mb-1 small fw-semibold">@T[n.Title]</h6>
               @if (n.Detail is not null) { <p class="mb-0 small text-muted text-truncate">@n.Detail</p> }
               <small class="text-muted" title="@n.At.ToString("u")">@Ago(n.At)</small>
             </div>
-            @if (isNew) { <span class="flex-shrink-0 ms-2 mt-1 rounded-circle bg-primary" style="width:8px;height:8px;" aria-label="new"></span> }
+            @if (isNew) { <span class="flex-shrink-0 ms-2 mt-1 rounded-circle bg-primary" style="width:8px;height:8px;" aria-label="@T["new"]"></span> }
           </a>
         </li>
       }

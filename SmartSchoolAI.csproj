@@ -27,6 +27,8 @@
     <Content Update="Data\Seed\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <!-- A* Math chapters: lesson content and the rules of their investigations (AMathCatalog). -->
     <Content Update="Data\AMath\**\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- Interface translations (UiText) and the maths glossary (EN → UZ → RU) used when content is translated. -->
+    <Content Update="Data\I18n\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

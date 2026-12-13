@@ -5,6 +5,7 @@
 const Study = (() => {
   const data=JSON.parse(document.getElementById('study-data').textContent);
   const $=id=>document.getElementById(id);
+  const tr=(s,...a)=>window.t?window.t(s,...a):s.replace(/\{(\d+)\}/g,(_,i)=>a[i]);
   let state={answers:{},steps:{},notes:{}}, notify=()=>{};
   // The saved lesson state (shared with the investigations) and the function told about each change:
   // "now" when something is checked or revealed, "soft" for typing and choosing.
@@ -64,14 +65,14 @@ const Study = (() => {
   function panel(title,body){return `<section class="reading-card"><h2>${title}</h2><p>${body}</p></section>`;}
   function quizScore(){
     const attempts=data.units.map((_,i)=>record('exam-'+i).first).filter(x=>x!==null);
-    return `First-attempt score ${attempts.filter(Boolean).length} / 9 · ${attempts.length} of 9 answered`;
+    return tr('First-attempt score {0} / 9 · {1} of 9 answered',attempts.filter(Boolean).length,attempts.length);
   }
   function question(id,num){
     const q=answers.get(id),r=record(id),locked=id.startsWith('exam-')&&r.first===null;
     const fields=q.options?`<div class="picks">${q.options.map((t,i)=>`<button type="button" class="pick" data-study-pick="${i}" aria-pressed="${r.pick===i}"><span class="letter">${String.fromCharCode(65+i)}</span>${t}</button>`).join('')}</div>`:
       `<div class="study-inputs">${q.labels.map((label,i)=>`<label>${label}<input type="text" maxlength="32" autocomplete="off" spellcheck="false" data-field="${i}" value="${esc(r.inputs[i])}"></label>`).join('')}</div>`;
-    const feedback=r.status==='ok'?'Correct. '+q.solution:r.status==='wrong'?'Try again. '+q.hint:q.options?'Choose an answer first.':'Enter a number or fraction in every box.';
-    return `<form data-study-question="${id}" class="study-question"><h3>${num?num+'. ':''}${q.prompt}</h3>${fields}<div class="actions"><button type="submit" class="secondary">Check answer</button>${locked?'':`<button type="button" class="text-button" data-study-solution aria-expanded="${r.show}">${r.show?'Hide solution':'Show solution'}</button>`}</div><p class="feedback ${r.status==='ok'?'good':''}" role="status" ${r.status?'':'hidden'}>${r.status?feedback:''}</p>${r.show&&!locked?`<p class="study-solution">${q.solution}</p>`:''}</form>`;
+    const feedback=r.status==='ok'?tr('Correct.')+' '+q.solution:r.status==='wrong'?tr('Try again.')+' '+q.hint:q.options?tr('Choose an answer first.'):tr('Enter a number or fraction in every box.');
+    return `<form data-study-question="${id}" class="study-question"><h3>${num?num+'. ':''}${q.prompt}</h3>${fields}<div class="actions"><button type="submit" class="secondary">${tr('Check answer')}</button>${locked?'':`<button type="button" class="text-button" data-study-solution aria-expanded="${r.show}">${r.show?tr('Hide solution'):tr('Show solution')}</button>`}</div><p class="feedback ${r.status==='ok'?'good':''}" role="status" ${r.status?'':'hidden'}>${r.status?feedback:''}</p>${r.show&&!locked?`<p class="study-solution">${q.solution}</p>`:''}</form>`;
   }
   function topicLinks(cases){
     return `<div class="topic-menu">${cases.slice(0,9).map((c,i)=>pageLink(unitStart(i),'§1.'+(i+1)+' · '+c.topic)).join('')}</div>`;
@@ -83,30 +84,30 @@ const Study = (() => {
     for(let y=-1;y<=4;y++){grid+=`<path d="M38 ${Y(y)}H356"/>`;grid+=`<text x="22" y="${Y(y)+4}">${y}</text>`;}
     for(let i=0;i<=72;i++){const x=-.25+i/16;curve+=(i?'L':'M')+X(x).toFixed(1)+' '+Y((x-2)**2-1).toFixed(1)+' ';}
     const pts=[[[0,3]],[[1,0],[3,0]],[[2,-1]]][form];
-    return `<svg class="overview-graph" viewBox="0 0 385 222" role="img" aria-label="Parabola with highlighted ${['vertical intercept','roots','vertex'][form]}"><g class="grid">${grid}</g><path class="axes" d="M38 ${Y(0)}H356 M${X(0)} 16V192"/><text x="363" y="${Y(0)+4}">x</text><text x="${X(0)+8}" y="18">y</text><path class="curve" d="${curve}"/>${pts.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="6"/>`).join('')}</svg>`;
+    return `<svg class="overview-graph" viewBox="0 0 385 222" role="img" aria-label="${tr(['Parabola with highlighted vertical intercept','Parabola with highlighted roots','Parabola with highlighted vertex'][form])}"><g class="grid">${grid}</g><path class="axes" d="M38 ${Y(0)}H356 M${X(0)} 16V192"/><text x="363" y="${Y(0)+4}">x</text><text x="${X(0)+8}" y="18">y</text><path class="curve" d="${curve}"/>${pts.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="6"/>`).join('')}</svg>`;
   }
   function forms(){
     const n=Number.isInteger(state.form)&&state.form>=0&&state.form<3?state.form:0;
     const f=data.forms[n];
-    return `<div class="opening-model"><div><h2>One parabola, three forms</h2><div class="actions">${data.forms.map((v,i)=>`<button class="pick" type="button" data-form="${i}" aria-pressed="${i===n}">${v[0]}</button>`).join('')}</div><p class="rule">${f[1]}</p><p>${f[2]}</p></div>${illustration(n)}</div>`;
+    return `<div class="opening-model"><div><h2>${tr('One parabola, three forms')}</h2><div class="actions">${data.forms.map((v,i)=>`<button class="pick" type="button" data-form="${i}" aria-pressed="${i===n}">${v[0]}</button>`).join('')}</div><p class="rule">${f[1]}</p><p>${f[2]}</p></div>${illustration(n)}</div>`;
   }
   function work(unit){
     const u=data.units[unit],count=Math.min(u.steps.length,Math.max(0,Number(state.steps[unit])||0));
-    return `<section class="reading-card"><p class="eyebrow">Question</p><h2>${u.problem}</h2><ol class="worked-list">${u.steps.slice(0,count).map(([step,why])=>`<li><div class="equation">${step}</div><p>${why}</p></li>`).join('')}</ol><div class="actions"><button class="primary" type="button" data-step="one" ${count===u.steps.length?'disabled':''}>${count===u.steps.length?'Solution complete':(count?'Reveal next step':'Reveal first step')}</button><button class="text-button" data-step="all" ${count===u.steps.length?'disabled':''}>Show all steps</button>${count?`<button class="text-button" data-step="reset">Start again</button>`:''}</div></section>`;
+    return `<section class="reading-card"><p class="eyebrow">${tr('Question')}</p><h2>${u.problem}</h2><ol class="worked-list">${u.steps.slice(0,count).map(([step,why])=>`<li><div class="equation">${step}</div><p>${why}</p></li>`).join('')}</ol><div class="actions"><button class="primary" type="button" data-step="one" ${count===u.steps.length?'disabled':''}>${count===u.steps.length?tr('Solution complete'):(count?tr('Reveal next step'):tr('Reveal first step'))}</button><button class="text-button" data-step="all" ${count===u.steps.length?'disabled':''}>${tr('Show all steps')}</button>${count?`<button class="text-button" data-step="reset">${tr('Start again')}</button>`:''}</div></section>`;
   }
   function render(s,cases,labCount){
-    const i=s.unit,u=data.units[i],c=cases[i],prefix=c?'Pure Mathematics 1 · §1.'+(i+1)+' / ':'Pure Mathematics 1 / ';
+    const i=s.unit,u=data.units[i],c=cases[i],prefix=c?tr('Pure Mathematics 1')+' · §1.'+(i+1)+' / ':tr('Pure Mathematics 1')+' / ';
     switch(s.kind){
-      case 'intro':return heading('Pure Mathematics 1 · Chapter 1','Quadratics','A quadratic can describe the shape of a water jet, the width of a safe passage or the price that maximises ticket revenue. Explore how the same equation reveals different information when you change its form.')+`<div id="opening">${forms()}</div><section class="reading-card"><h2>Explore the nine topics</h2>${topicLinks(cases)}</section>`;
-      case 'vocab':return heading(prefix+'Vocabulary','Speak the language of quadratics','Read the mathematical example on each card. Explain the term in your own words, then open the card to compare.')+`<div class="readgrid">${data.vocab.map(([term,ex,definition])=>`<details class="reading-card"><summary><strong>${term}</strong><span class="vocab-equation">${ex}</span></summary><p>${definition}</p></details>`).join('')}</div>`;
-      case 'warmup':return heading(prefix+'Before you start','Three checks before solving','Expansion, signed arithmetic and factor pairs will appear throughout the chapter.')+data.warmup.map((_,j)=>question('warm-'+j,j+1)).join('');
-      case 'theory':return heading(prefix+'Theory',u.concept,c.topic)+`<div class="rule">${u.rule}</div><div class="readgrid">${u.ideas.map(([t,b])=>panel(t,b)).join('')}</div>`;
-      case 'worked':return heading(prefix+'Worked example',u.worked,'Write your first line before revealing the solution. Each step explains the choice behind it.')+`<div id="worked-content">${work(i)}</div>`;
-      case 'homework':return heading(prefix+'Homework',c.topic,'Solve the question, then check your answer.')+question('hw-'+i);
-      case 'practice':return heading(prefix+'Independent practice',c.topic,'Solve on paper, then submit each answer. For a pair of roots, either order is accepted.')+u.practice.map((_,j)=>question('p-'+i+'-'+j,j+1)).join('');
-      case 'error':return heading(prefix+'Error analysis',u.error[0],'Read this piece of student reasoning. Find the step that needs to change.')+`<blockquote class="student-work">${u.error[1]}</blockquote>`+question('e-'+i)+`<label class="reading-card reflection">Explain the correction in your own words<textarea id="study-note" maxlength="2000" placeholder="My correction is…">${esc(state.notes[i])}</textarea><small>Your notes are saved with your progress.</small></label>`;
-      case 'reference':return heading(prefix+'Revision','Choose the right method','Use the form of the equation and the information you need to choose a starting point.')+window.AMathMath.keyPoints(data.keyPoints,data.keyPointsSource)+`<div class="readgrid">${data.units.map((v,j)=>`<section class="reading-card"><h2>${cases[j].topic}</h2><div class="equation">${v.rule}</div>${pageLink(unitStart(j),'Revisit the theory →')}</section>`).join('')}</div>`;
-      case 'quiz':return heading(prefix+'Chapter exit test','Apply the nine methods','Try one fresh question from each topic. The score records the first submitted answer. After an attempt, you can review the solution and retry.')+`<div class="quiz-score" role="status" id="quiz-count">${quizScore()}</div><p class="minor-note">Investigations completed: ${labCount} / 10</p>`+data.units.map((_,j)=>question('exam-'+j,j+1)).join('');
+      case 'intro':return heading(tr('Pure Mathematics 1')+' · '+tr('Chapter {0}',1),tr('Quadratics'),tr('A quadratic can describe the shape of a water jet, the width of a safe passage or the price that maximises ticket revenue. Explore how the same equation reveals different information when you change its form.'))+`<div id="opening">${forms()}</div><section class="reading-card"><h2>${tr('Explore the nine topics')}</h2>${topicLinks(cases)}</section>`;
+      case 'vocab':return heading(prefix+tr('Vocabulary'),tr('Speak the language of quadratics'),tr('Read the mathematical example on each card. Explain the term in your own words, then open the card to compare.'))+`<div class="readgrid">${data.vocab.map(([term,ex,definition])=>`<details class="reading-card"><summary><strong>${term}</strong><span class="vocab-equation">${ex}</span></summary><p>${definition}</p></details>`).join('')}</div>`;
+      case 'warmup':return heading(prefix+tr('Before you start'),tr('Three checks before solving'),tr('Expansion, signed arithmetic and factor pairs will appear throughout the chapter.'))+data.warmup.map((_,j)=>question('warm-'+j,j+1)).join('');
+      case 'theory':return heading(prefix+tr('Theory'),u.concept,c.topic)+`<div class="rule">${u.rule}</div><div class="readgrid">${u.ideas.map(([t,b])=>panel(t,b)).join('')}</div>`;
+      case 'worked':return heading(prefix+tr('Worked example'),u.worked,tr('Write your first line before revealing the solution. Each step explains the choice behind it.'))+`<div id="worked-content">${work(i)}</div>`;
+      case 'homework':return heading(prefix+tr('Homework'),c.topic,tr('Solve the question, then check your answer.'))+question('hw-'+i);
+      case 'practice':return heading(prefix+tr('Independent practice'),c.topic,tr('Solve on paper, then submit each answer. For a pair of roots, either order is accepted.'))+u.practice.map((_,j)=>question('p-'+i+'-'+j,j+1)).join('');
+      case 'error':return heading(prefix+tr('Error analysis'),u.error[0],tr('Read this piece of student reasoning. Find the step that needs to change.'))+`<blockquote class="student-work">${u.error[1]}</blockquote>`+question('e-'+i)+`<label class="reading-card reflection">${tr('Explain the correction in your own words')}<textarea id="study-note" maxlength="2000" placeholder="${tr('My correction is…')}">${esc(state.notes[i])}</textarea><small>${tr('Your notes are saved with your progress.')}</small></label>`;
+      case 'reference':return heading(prefix+tr('Revision'),tr('Choose the right method'),tr('Use the form of the equation and the information you need to choose a starting point.'))+window.AMathMath.keyPoints(data.keyPoints,data.keyPointsSource)+`<div class="readgrid">${data.units.map((v,j)=>`<section class="reading-card"><h2>${cases[j].topic}</h2><div class="equation">${v.rule}</div>${pageLink(unitStart(j),tr('Revisit the theory →'))}</section>`).join('')}</div>`;
+      case 'quiz':return heading(prefix+tr('Chapter exit test'),tr('Apply the nine methods'),tr('Try one fresh question from each topic. The score records the first submitted answer. After an attempt, you can review the solution and retry.'))+`<div class="quiz-score" role="status" id="quiz-count">${quizScore()}</div><p class="minor-note">${tr('Investigations completed: {0} / 10',labCount)}</p>`+data.units.map((_,j)=>question('exam-'+j,j+1)).join('');
     }
   }
   function bind(container,currentSlide) {

@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
+using SmartSchoolAI.Services.I18n;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
@@ -227,9 +228,9 @@ public class StudentController : Controller
         var (success, error) = await _authService.JoinClassAsync(CurrentStudentId, inviteCode);
 
         if (!success)
-            TempData["Error"] = error;
+            TempData["Error"] = UiText.L(error ?? "");
         else
-            TempData["Success"] = "You have successfully joined the class!";
+            TempData["Success"] = UiText.L("You have successfully joined the class!");
 
         return RedirectToAction(nameof(Index));
     }
@@ -279,13 +280,13 @@ public class StudentController : Controller
 
         if (GradingService.IsBeforeStart(assignment, enrollment))
         {
-            TempData["Error"] = "This assignment isn't available to you yet.";
+            TempData["Error"] = UiText.L("This assignment isn't available to you yet.");
             return RedirectToAction(nameof(Assignments), new { classId = assignment.ClassId });
         }
 
         if (GradingService.IsPastDeadline(assignment, enrollment))
         {
-            TempData["Error"] = "This assignment deadline has passed.";
+            TempData["Error"] = UiText.L("This assignment deadline has passed.");
             return RedirectToAction(nameof(Assignments), new { classId = assignment.ClassId });
         }
 
@@ -296,7 +297,7 @@ public class StudentController : Controller
 
         if (!assignment.AllowsUnlimitedAttempts && submittedCount >= assignment.MaxAttempts)
         {
-            TempData["Error"] = "You have used all your attempts for this assignment.";
+            TempData["Error"] = UiText.L("You have used all your attempts for this assignment.");
             return RedirectToAction(nameof(AssignmentResult),
                 new { assignmentId, resultId = (await _db.StudentResults
                     .Where(r => r.AssignmentId == assignmentId && r.StudentId == studentId && r.IsSubmitted)
@@ -334,6 +335,9 @@ public class StudentController : Controller
         }
         ViewBag.ServerDraft = serverDraft;
         ViewBag.SavedPhotos = photos;
+        // The questions in the student's language (not past-paper questions); the English stays one click away.
+        ViewBag.ShownText = await HttpContext.RequestServices.GetRequiredService<SmartSchoolAI.Services.I18n.ContentTranslator>()
+            .ForQuestionsAsync(questions, SmartSchoolAI.Services.I18n.UiText.Current, HttpContext.RequestAborted);
 
         return View(questions);
     }
@@ -356,11 +360,11 @@ public class StudentController : Controller
             .FirstOrDefaultAsync(x => x.AssignmentId == assignmentId && x.StudentId == studentId);
         if (assignment is null || enrollment is null) return NotFound(new { ok = false });
         if (GradingService.IsBeforeStart(assignment, enrollment) || GradingService.IsPastDeadline(assignment, enrollment))
-            return Conflict(new { ok = false, error = "This assignment is not open for changes." });
+            return Conflict(new { ok = false, error = UiText.L("This assignment is not open for changes.") });
 
         var submittedCount = await _db.StudentResults.CountAsync(r => r.AssignmentId == assignmentId && r.StudentId == studentId && r.IsSubmitted);
         if (attempt != submittedCount + 1 || (!assignment.AllowsUnlimitedAttempts && submittedCount >= assignment.MaxAttempts))
-            return Conflict(new { ok = false, stale = true, error = "This attempt was already handed in. Reload the page." });
+            return Conflict(new { ok = false, stale = true, error = UiText.L("This attempt was already handed in. Reload the page.") });
 
         var questions = JsonSerializer.Deserialize<List<QuestionDto>>(assignment.Questions) ?? new();
         var result = await _grader.GetOrCreateSavedResultAsync(assignmentId, studentId);
@@ -421,7 +425,7 @@ public class StudentController : Controller
         var wantsJson = Request.Headers["X-Requested-With"] == "fetch";
 
         if (!formData.TryGetValue("assignmentId", out var assignmentIdStr) || !Guid.TryParse(assignmentIdStr, out var assignmentId))
-            return wantsJson ? BadRequest(new { ok = false, error = "Invalid assignment." }) : BadRequest("Invalid assignment ID.");
+            return wantsJson ? BadRequest(new { ok = false, error = UiText.L("Invalid assignment.") }) : BadRequest("Invalid assignment ID.");
 
         // A page from before the key existed (or without script) still submits, with a key made here.
         var key = formData.TryGetValue("submissionKey", out var k) && Guid.TryParse(k, out var parsed) ? parsed : Guid.NewGuid();
@@ -437,7 +441,7 @@ public class StudentController : Controller
         {
             _logger.LogError(ex, "Submission failed for assignment {AssignmentId}, student {StudentId}", assignmentId, studentId);
             ActivityLog.Record(_env, "SubmitFailed", "Student", studentId, $"assignment={assignmentId} key={key} error={ex.GetType().Name}");
-            const string message = "Your work could not be saved. Nothing was handed in yet — your answers are still on this page. Please try again.";
+            var message = UiText.L("Your work could not be saved. Nothing was handed in yet — your answers are still on this page. Please try again.");
             if (wantsJson) return StatusCode(StatusCodes.Status500InternalServerError, new { ok = false, retry = true, error = message });
             TempData["Error"] = message;
             return RedirectToAction(nameof(TakeAssignment), new { assignmentId });
@@ -446,8 +450,8 @@ public class StudentController : Controller
         if (!outcome.IsSaved)
         {
             ActivityLog.Record(_env, "SubmitRejected", "Student", studentId, $"assignment={assignmentId} key={key} reason={outcome.Status}");
-            if (wantsJson) return StatusCode(StatusCodes.Status409Conflict, new { ok = false, retry = false, error = outcome.Message });
-            TempData["Error"] = outcome.Message;
+            if (wantsJson) return StatusCode(StatusCodes.Status409Conflict, new { ok = false, retry = false, error = UiText.L(outcome.Message ?? "") });
+            TempData["Error"] = UiText.L(outcome.Message ?? "");
             return outcome.Status == SubmissionService.SubmitStatus.NotFound
                 ? RedirectToAction(nameof(Index))
                 : RedirectToAction(nameof(Assignments), new { classId = outcome.ClassId });
@@ -505,10 +509,10 @@ public class StudentController : Controller
             return Json(new { success = false, error = accessError });
 
         if (!assignment!.ShowsInstantFeedback)
-            return Json(new { success = false, error = "Instant feedback is turned off for this assignment." });
+            return Json(new { success = false, error = UiText.L("Instant feedback is turned off for this assignment.") });
 
         if (string.IsNullOrWhiteSpace(answer))
-            return Json(new { success = false, error = "Answer this question first." });
+            return Json(new { success = false, error = UiText.L("Answer this question first.") });
 
         var isCorrect = _grader.EvaluateTypedAnswer(question!, answer);
 
@@ -554,7 +558,7 @@ public class StudentController : Controller
             catch (Exception ex)
             {
                 _logger.LogError(ex, "CheckAnswer AI grading failed for assignment {AssignmentId} q{QuestionIndex}", assignmentId, questionIndex);
-                job.Error  = "Couldn't check that right now. Please try again.";
+                job.Error  = UiText.L("Couldn't check that right now. Please try again.");
                 job.Status = "error";
             }
         });
@@ -577,7 +581,7 @@ public class StudentController : Controller
         var studentId = CurrentStudentId;
 
         if (string.IsNullOrWhiteSpace(text))
-            return Json(new { success = false, error = "Nothing to translate." });
+            return Json(new { success = false, error = UiText.L("Nothing to translate.") });
 
         var assignment = await _db.Assignments
             .Include(a => a.Class)
@@ -589,16 +593,16 @@ public class StudentController : Controller
         if (!isAssigned) return Forbid();
 
         if (!assignment.Class.TranslationEnabled)
-            return Json(new { success = false, error = "Translation isn't enabled for this class." });
+            return Json(new { success = false, error = UiText.L("Translation isn't enabled for this class.") });
 
         if (!ClassesController.SupportedLanguages.TryGetValue(languageCode, out var languageName))
-            return Json(new { success = false, error = "Unsupported language." });
+            return Json(new { success = false, error = UiText.L("Unsupported language.") });
 
         var enabledLanguages = JsonSerializer.Deserialize<List<string>>(
             string.IsNullOrWhiteSpace(assignment.Class.EnabledLanguages) ? "[]" : assignment.Class.EnabledLanguages)
             ?? new List<string>();
         if (!enabledLanguages.Contains(languageCode))
-            return Json(new { success = false, error = "That language isn't enabled for this class." });
+            return Json(new { success = false, error = UiText.L("That language isn't enabled for this class.") });
 
         try
         {
@@ -608,7 +612,7 @@ public class StudentController : Controller
         catch (Exception ex)
         {
             _logger.LogWarning(ex, "Translation failed for assignment {AssignmentId}", assignmentId);
-            return Json(new { success = false, error = "Couldn't translate that right now. Please try again." });
+            return Json(new { success = false, error = UiText.L("Couldn't translate that right now. Please try again.") });
         }
     }
 
@@ -618,11 +622,11 @@ public class StudentController : Controller
     /// job's result once — and only for the student the job belongs to.
     /// </summary>
     [HttpGet]
-    public IActionResult GradeProgress(Guid id)
+    public async Task<IActionResult> GradeProgress(Guid id)
     {
         var job = _jobs.Get(id);
         if (job is null || job.OwnerId != CurrentStudentId)
-            return Json(new { status = "error", error = "This check has expired. Please try again." });
+            return Json(new { status = "error", error = UiText.L("This check has expired. Please try again.") });
 
         if (job.Status == "running")
             return Json(new { status = "running", percent = job.PercentComplete() });
@@ -630,9 +634,42 @@ public class StudentController : Controller
         _jobs.Remove(id);
 
         if (job.Status == "error")
-            return Json(new { status = "error", error = job.Error ?? "Something went wrong." });
+            return Json(new { status = "error", error = job.Error ?? UiText.L("Something went wrong.") });
 
+        // The AI's words (feedback, the reason a step is wrong) in the student's language; the maths and marks stay.
+        if (UiText.Current != UiText.English && job.Result is not null)
+            return Json(new { status = "done", result = await InStudentLanguageAsync(job.Result) });
         return Json(new { status = "done", result = job.Result });
+    }
+
+    private static readonly HashSet<string> FeedbackFields = new(StringComparer.OrdinalIgnoreCase)
+        { "feedback", "summary", "explanation", "firstError", "reason", "hint" };
+
+    /// <summary>A check's result with its feedback texts translated (one batch, kept for next time).</summary>
+    private async Task<System.Text.Json.Nodes.JsonNode?> InStudentLanguageAsync(object result)
+    {
+        var web = new JsonSerializerOptions(JsonSerializerDefaults.Web);
+        var node = JsonSerializer.SerializeToNode(result, result.GetType(), web);
+        var found = new List<(System.Text.Json.Nodes.JsonObject Owner, string Key, string Text)>();
+        void Walk(System.Text.Json.Nodes.JsonNode? n)
+        {
+            if (n is System.Text.Json.Nodes.JsonObject o)
+                foreach (var (k, v) in o.ToList())
+                {
+                    if (FeedbackFields.Contains(k) && v is System.Text.Json.Nodes.JsonValue val && val.TryGetValue<string>(out var text) && !string.IsNullOrWhiteSpace(text))
+                        found.Add((o, k, text));
+                    else Walk(v);
+                }
+            else if (n is System.Text.Json.Nodes.JsonArray arr)
+                foreach (var item in arr) Walk(item);
+        }
+        Walk(node);
+        if (found.Count == 0) return node;
+        var shown = await HttpContext.RequestServices.GetRequiredService<ContentTranslator>()
+            .TranslateAsync(found.Select(f => f.Text), UiText.Current, HttpContext.RequestAborted);
+        foreach (var (owner, key, text) in found)
+            if (shown.TryGetValue(text, out var t)) owner[key] = t;
+        return node;
     }
 
     /// <summary>
@@ -650,7 +687,7 @@ public class StudentController : Controller
             return Json(new { success = false, error = accessError });
 
         if (string.IsNullOrWhiteSpace(message))
-            return Json(new { success = false, error = "Please describe the problem." });
+            return Json(new { success = false, error = UiText.L("Please describe the problem.") });
 
         // A double click, or reopening the modal to add more detail, shouldn't
         // pile up duplicate rows for the same still-open report — update it in
@@ -696,10 +733,10 @@ public class StudentController : Controller
     public async Task<IActionResult> AnalyzeHandwritten(Guid assignmentId, int questionIndex, List<IFormFile>? images)
     {
         if (images is null || images.Count == 0)
-            return Json(new { success = false, error = "No image uploaded." });
+            return Json(new { success = false, error = UiText.L("No image uploaded.") });
 
         if (images.Count > MaxHandwrittenPages)
-            return Json(new { success = false, error = $"Please upload at most {MaxHandwrittenPages} photos." });
+            return Json(new { success = false, error = UiText.L("Please upload at most {0} photos.", MaxHandwrittenPages) });
 
         var studentId = CurrentStudentId;
         var (_, question, accessError) = await _grader.LoadAssignedQuestionAsync(assignmentId, questionIndex, studentId);
@@ -727,7 +764,7 @@ public class StudentController : Controller
                 }
 
                 if (!FileSignature.IsSupportedImage(bytes))
-                    return Json(new { success = false, error = "File is not a valid image." });
+                    return Json(new { success = false, error = UiText.L("File is not a valid image.") });
 
                 var ext = Path.GetExtension(image.FileName).ToLowerInvariant();
                 paths.Add(await SaveImageBytesAsync(bytes, ext, studentId));
@@ -735,7 +772,7 @@ public class StudentController : Controller
             }
 
             if (pages.Count == 0)
-                return Json(new { success = false, error = "No valid images uploaded." });
+                return Json(new { success = false, error = UiText.L("No valid images uploaded.") });
 
             // Read by the recognition model once per photo: the same photo again (a second click, a reload, a retry)
             // reuses the stored reading at no cost; a new photo is read anew.
@@ -760,7 +797,7 @@ public class StudentController : Controller
         {
             _logger.LogWarning("AnalyzeHandwritten failed for assignment {AssignmentId} q{QuestionIndex}: {Kind}", assignmentId, questionIndex,
                                (ex as AiCallException)?.Kind ?? ex.GetType().Name);
-            return Json(new { success = false, retry = true, error = "Reading the photo did not finish. Your photo is saved — please try again." });
+            return Json(new { success = false, retry = true, error = UiText.L("Reading the photo did not finish. Your photo is saved — please try again.") });
         }
     }
 
@@ -786,7 +823,7 @@ public class StudentController : Controller
         var expectedPrefix = $"{SubmissionStorage.WebPrefix}/{studentId}/";
         if (imagePaths.Count == 0 ||
             imagePaths.Any(p => string.IsNullOrEmpty(p) || !p.StartsWith(expectedPrefix, StringComparison.Ordinal)))
-            return Json(new { success = false, error = "Invalid image reference." });
+            return Json(new { success = false, error = UiText.L("Invalid image reference.") });
 
         return EnqueueStepGrading(assignmentId, questionIndex, studentId, stepsJson, JsonSerializer.Serialize(imagePaths), selectedAnswer);
     }
@@ -860,7 +897,7 @@ public class StudentController : Controller
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Step grading failed for assignment {AssignmentId} q{QuestionIndex}", assignmentId, questionIndex);
-                job.Error  = "Evaluation failed. Please try again.";
+                job.Error  = UiText.L("Evaluation failed. Please try again.");
                 job.Status = "error";
             }
         });
@@ -887,7 +924,7 @@ public class StudentController : Controller
         // An attempt still in progress has no result yet: never show it as if it were handed in.
         if (!result.IsSubmitted)
         {
-            TempData["Error"] = "This attempt has not been submitted yet. Finish it and press Submit.";
+            TempData["Error"] = UiText.L("This attempt has not been submitted yet. Finish it and press Submit.");
             return RedirectToAction(nameof(TakeAssignment), new { assignmentId = result.AssignmentId });
         }
 
@@ -895,6 +932,9 @@ public class StudentController : Controller
                         ?? new List<QuestionDto>();
 
         ViewBag.Questions = questions;
+        // The questions in the student's language (past-paper questions stay as they are).
+        ViewBag.ShownText = await HttpContext.RequestServices.GetRequiredService<SmartSchoolAI.Services.I18n.ContentTranslator>()
+            .ForQuestionsAsync(questions, SmartSchoolAI.Services.I18n.UiText.Current, HttpContext.RequestAborted);
 
         // Handing in and marking are two events. Right after Submit (and whenever the result is not available yet —
         // still being marked, or an answer waits for the teacher) the student sees "Work submitted" with their own
@@ -905,6 +945,12 @@ public class StudentController : Controller
             ViewBag.FeedbackReady = ready;
             return View("WorkSubmitted", result);
         }
+        // The AI's feedback in the student's language (kept in English for the teacher; translated once, then stored).
+        ViewBag.AiText = await HttpContext.RequestServices.GetRequiredService<ContentTranslator>().TranslateAsync(
+            new[] { result.AiSummary }
+                .Concat(result.StudentAnswers.Select(a => a.AiSummary))
+                .Concat(result.StepResults.Where(s => s.Status != ResultStatus.Correct).Select(s => s.Explanation)),
+            UiText.Current, HttpContext.RequestAborted);
         return View(result);
     }
 
@@ -923,7 +969,7 @@ public class StudentController : Controller
         if (result is null) return NotFound();
         if (!result.Assignment.AllowAiTutor)
         {
-            TempData["Error"] = "The AI Tutor is switched off for this assignment.";
+            TempData["Error"] = UiText.L("The AI Tutor is switched off for this assignment.");
             return RedirectToAction(nameof(AssignmentResult), new { assignmentId = result.AssignmentId, resultId });
         }
 
@@ -964,7 +1010,7 @@ public class StudentController : Controller
 
         if (session is null) return NotFound();
         if (!session.StudentResult.Assignment.AllowAiTutor)
-            return StatusCode(StatusCodes.Status403Forbidden, new { error = "The AI Tutor is switched off for this assignment." });
+            return StatusCode(StatusCodes.Status403Forbidden, new { error = UiText.L("The AI Tutor is switched off for this assignment.") });
 
         var messages = JsonSerializer.Deserialize<List<ChatMessageDto>>(session.Messages)
                        ?? new List<ChatMessageDto>();
@@ -981,6 +1027,10 @@ public class StudentController : Controller
         var chatMessages = new List<object> { new { role = "system", content = systemPrompt } };
         if (!string.IsNullOrEmpty(context))
             chatMessages.Add(new { role = "system", content = context });
+        // In the student's language, with the textbooks' terms.
+        if (AiLanguage.Instruction(UiText.Current, HttpContext.RequestServices.GetRequiredService<MathGlossary>(),
+                messages.Select(m => m.Content).Append(context)) is { } languageNote)
+            chatMessages.Add(new { role = "system", content = languageNote });
         // The full conversation is kept in session.Messages for the student to scroll
         // back through — only what's sent to the model is capped.
         foreach (var m in TrimHistory(messages))
@@ -1336,7 +1386,7 @@ public class StudentController : Controller
         if (assignment is { AllowAiTutor: false })
         {
             Response.StatusCode = StatusCodes.Status403Forbidden;
-            await WriteSseAsync("The AI Tutor is switched off for this assignment.");
+            await WriteSseAsync(UiText.L("The AI Tutor is switched off for this assignment."));
             return;
         }
 
@@ -1357,6 +1407,11 @@ public class StudentController : Controller
 
         if (!string.IsNullOrEmpty(activeContext))
             messages.Add(new { role = "system", content = activeContext });
+
+        // In the student's language, with the textbooks' terms.
+        if (AiLanguage.Instruction(UiText.Current, HttpContext.RequestServices.GetRequiredService<MathGlossary>(),
+                new[] { questionContext, activeContext, request.Message }.Concat(request.History?.Select(h => h.Content) ?? Enumerable.Empty<string?>())) is { } languageNote)
+            messages.Add(new { role = "system", content = languageNote });
 
         if (request.History != null)
         {
@@ -1509,14 +1564,14 @@ public class StudentController : Controller
         var ext = Path.GetExtension(image.FileName).ToLowerInvariant();
         if (!AllowedImageExt.Contains(ext))
         {
-            error = "Only image files are supported (JPG, PNG, WEBP, HEIC, etc.).";
+            error = UiText.L("Only image files are supported (JPG, PNG, WEBP, HEIC, etc.).");
             return false;
         }
 
         const long maxBytes = 20 * 1024 * 1024; // 20 MB
         if (image.Length > maxBytes)
         {
-            error = "File is too large (max 20 MB).";
+            error = UiText.L("File is too large (max 20 MB).");
             return false;
         }
 

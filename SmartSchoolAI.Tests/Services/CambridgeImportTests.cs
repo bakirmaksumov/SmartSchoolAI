@@ -195,6 +195,41 @@ public class CambridgeImportTests : IDisposable
         Assert.Equal(new[] { 1, 2, 3 }, parts.Select(p => p.Order));
     }
 
+    [Theory]
+    // Row breaks written correctly are kept as they are.
+    [InlineData(@"$$\begin{array}{|c|c|}\hline x & 1 \\ \hline P & 0.2 \\ \hline\end{array}$$",
+                @"$$\begin{array}{|c|c|}\hline x & 1 \\ \hline P & 0.2 \\ \hline\end{array}$$")]
+    [InlineData(@"$$\begin{array}{cc} x & 1 \\\hline P & 0.2 \end{array}$$",
+                @"$$\begin{array}{cc} x & 1 \\\hline P & 0.2 \end{array}$$")]
+    // A row break that lost one backslash (JSON escaping) is repaired: before a space, before \hline and at the end.
+    [InlineData(@"$$\begin{array}{|c|c|}\hline x & 1 \ \hline P & 0.2 \ \hline\end{array}$$",
+                @"$$\begin{array}{|c|c|}\hline x & 1 \\ \hline P & 0.2 \\ \hline\end{array}$$")]
+    [InlineData(@"$$\begin{array}{cc} x & 1 \\hline P & 0.2 \end{array}$$",
+                @"$$\begin{array}{cc} x & 1 \\\hline P & 0.2 \end{array}$$")]
+    [InlineData(@"$$\begin{array}{cc} x & 1 \ P & 0.2 \end{array}$$",
+                @"$$\begin{array}{cc} x & 1 \\ P & 0.2 \end{array}$$")]
+    // Text without a table is left alone, a lone backslash outside an array too.
+    [InlineData(@"Find $\frac{1}{2} \ x$.", @"Find $\frac{1}{2} \ x$.")]
+    public void A_table_typed_as_an_array_keeps_its_rows(string read, string expected) =>
+        Assert.Equal(expected, CambridgeImportLogic.FixArrays(read));
+
+    [Fact]
+    public void A_table_in_the_stem_or_text_is_kept_with_its_rows_on_every_part()
+    {
+        // As the JSON arrives when the model wrote one backslash too few for each row break.
+        var reading = CambridgeImportLogic.ParsePaper("""
+        {"questions":[{"number":4,"stem":"The random variable X has this distribution.\n$$\\begin{array}{|c|c|c|}\\hline x & 1 & 2 \\ \\hline P(X = x) & 0.4 & 0.6 \\ \\hline\\end{array}$$","figure":null,"parts":[
+          {"label":"(a)","text":"Find E(X).","marks":2},
+          {"label":"(b)","text":"Find Var(X).","marks":2}]}]}
+        """);
+        var parts = CambridgeImportLogic.BuildParts(reading, new List<CambridgeImportLogic.TopicRef>());
+        Assert.All(parts, p =>
+        {
+            Assert.Contains(@"x & 1 & 2 \\ \hline P(X = x) & 0.4 & 0.6 \\ \hline\end{array}$$", p.Stem);
+            Assert.Null(p.FigureKey);
+        });
+    }
+
     // ── Step 1 ───────────────────────────────────────────────────────────────────────────────────────────────────
     [Fact]
     public async Task Paper_is_read_once_into_nested_parts_with_shared_stem_figure_and_suggested_topics()

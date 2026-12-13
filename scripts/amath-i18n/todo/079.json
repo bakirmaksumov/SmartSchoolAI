@@ -1,0 +1,202 @@
+{
+ "glossary": {
+  "normal approximation": {
+   "uz": "normal yaqinlashish",
+   "ru": "нормальное приближение"
+  },
+  "normal (to a curve)": {
+   "uz": "normal",
+   "ru": "нормаль"
+  },
+  "normal distribution": {
+   "uz": "normal taqsimot",
+   "ru": "нормальное распределение"
+  },
+  "standard deviation": {
+   "uz": "standart chetlanish",
+   "ru": "стандартное отклонение"
+  },
+  "probability": {
+   "uz": "ehtimollik",
+   "ru": "вероятность"
+  },
+  "standardise": {
+   "uz": "standartlashtirmoq",
+   "ru": "стандартизировать"
+  },
+  "population": {
+   "uz": "bosh to‘plam",
+   "ru": "генеральная совокупность (генеральное множество)"
+  },
+  "deviation": {
+   "uz": "chetlanish",
+   "ru": "отклонение"
+  },
+  "variable": {
+   "uz": "o‘zgaruvchi",
+   "ru": "переменная"
+  },
+  "interval": {
+   "uz": "oraliq",
+   "ru": "промежуток"
+  },
+  "midpoint": {
+   "uz": "o‘rta nuqta",
+   "ru": "середина отрезка"
+  },
+  "variance": {
+   "uz": "dispersiya",
+   "ru": "дисперсия"
+  },
+  "at least": {
+   "uz": "kamida",
+   "ru": "не менее"
+  },
+  "centre": {
+   "uz": "markaz",
+   "ru": "центр"
+  },
+  "sample": {
+   "uz": "tanlanma",
+   "ru": "выборка"
+  },
+  "hence": {
+   "uz": "bundan foydalanib",
+   "ru": "отсюда"
+  },
+  "curve": {
+   "uz": "egri chiziq",
+   "ru": "кривая"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t08806": "A doctor wishes to investigate the mean fat content in low-fat burgers. He takes a random sample of 15 burgers and sends them to a laboratory where the mass, in grams, of fat in each burger is determined. The results are as follows: 9 7 8 9 6 11 7 9 8 9 8 10 7 9 9. Assume that the mass, in grams, of fat in low-fat burgers is normally distributed with mean ⟦0⟧ and that the population standard deviation is 1.3.",
+  "t08807": "Calculate a 99% confidence interval for ⟦0⟧.",
+  "t08808": "Explain whether it was necessary to use the Central Limit Theorem in the calculation in part i.",
+  "t08809": "Was it necessary?",
+  "t08810": "B1 No. B1 the population is normal, so ⟦0⟧ is normal for any ⟦1⟧.",
+  "t08811": "No, since the distribution of the population is normal.",
+  "t08812": "The manufacturer claims that the mean mass of fat in burgers of this type is 8 g. Use your answer to part i to comment on this claim.",
+  "t08813": "The claim",
+  "t08814": "is supported: 8 g lies within the interval",
+  "t08815": "is not supported: 8 g lies outside the interval",
+  "t08816": "8 g lies within the confidence interval, so the claim is justified.",
+  "t08817": "The masses of sweets produced by a machine are normally distributed with mean ⟦0⟧ grams and standard deviation 1.0 grams. A random sample of 65 sweets produced by the machine has a mean mass of 29.6 grams.",
+  "t08818": "Find a 99% confidence interval for ⟦0⟧.",
+  "t08819": "The manufacturer claims that the machine produces sweets with a mean mass of 30 grams. Use the confidence interval found in part i to draw a conclusion about this claim.",
+  "t08820": "is supported: 30 g lies within the interval",
+  "t08821": "is not supported: 30 g lies outside the interval",
+  "t08822": "30 g lies outside the confidence interval, so the claim is not supported.",
+  "t08823": "Another random sample of 65 sweets produced by the machine is taken. This sample gives a 99% confidence interval that leads to a different conclusion from that found in part ii. Assuming that the value of ⟦0⟧ has not changed, explain how this can be possible.",
+  "t08824": "B1 the interval varies from sample to sample (sample means differ).",
+  "t08825": "The confidence interval is a variable: different samples give different intervals.",
+  "t08826": "A random sample of ⟦0⟧ people were questioned about their internet use. 87 of them had a high-speed internet connection. A confidence interval for the population proportion having a high-speed internet connection is ⟦1⟧.",
+  "t08827": "Write down the mid-point of this confidence interval and hence find the value of ⟦0⟧.",
+  "t08828": "mid-point =",
+  "t08829": "This interval is an ⟦0⟧% confidence interval. Find ⟦1⟧.",
+  "t08830": "⟦0⟧: ⟦1⟧, ⟦2⟧, so ⟦3⟧.",
+  "t08831": "The masses of packets of cornflakes are normally distributed with standard deviation 11 g. A random sample of 20 packets was weighed and found to have a mean mass of 746 g.",
+  "t08832": "Test at the 4% significance level whether there is enough evidence to conclude that the population mean mass is less than 750 g.",
+  "t08833": "Reject H₀: the mean is less than 750 g",
+  "t08834": "Accept H₀: insufficient evidence that the mean is less than 750 g",
+  "t08835": "⟦0⟧, ⟦1⟧. ⟦2⟧: insufficient evidence.",
+  "t08836": "Given that the population mean mass actually is 750 g, find the smallest possible sample size, ⟦0⟧, for which it is at least 97% certain that the mean mass of the sample exceeds 745 g.",
+  "t08837": "⟦0⟧: ⟦1⟧, ⟦2⟧, so ⟦3⟧.",
+  "t08838": "Unbiased estimates of the population mean and variance, tests of a population mean using the normal distribution, and confidence intervals for a mean and for a proportion.",
+  "t08839": "A sample gives estimates of the population mean and variance. With the distribution of the sample mean we can test a claimed mean and build an interval that captures the true value in a chosen proportion of samples — a confidence interval.",
+  "t08840": "calculate unbiased estimates ⟦0⟧ and ⟦1⟧",
+  "t08841": "test a population mean using ⟦0⟧",
+  "t08842": "find critical values and the probability of a Type II error",
+  "t08843": "build and interpret a confidence interval for a mean",
+  "t08844": "build a confidence interval for a proportion and work backwards from one",
+  "t08845": "The standard normal curve with the central 95% between z = −1.96 and z = 1.96 marked",
+  "t08846": "A 95% interval: ⟦0⟧.",
+  "t08847": "Unbiased estimate",
+  "t08848": "Estimates whose average over all samples equals the population value.",
+  "t08849": "Divisor ⟦0⟧",
+  "t08850": "Dividing by ⟦0⟧ would underestimate the variance.",
+  "t08851": "Standard error",
+  "t08852": "The standard deviation of the sample mean.",
+  "t08853": "Confidence interval",
+  "t08854": "An interval that contains the true mean in the stated percentage of samples.",
+  "t08855": "Proportion interval",
+  "t08856": "For a large sample.",
+  "t08857": "Normal percentage points and the variance formula.",
+  "t08858": "Find ⟦0⟧ with ⟦1⟧.",
+  "t08859": "Table of critical values.",
+  "t08860": "Find ⟦0⟧ with ⟦1⟧.",
+  "t08861": "Find ⟦0⟧ to 3 s.f.",
+  "t08862": "Calculator.",
+  "t08863": "Unbiased estimates of population mean and variance",
+  "t08864": "The sample mean estimates the population mean without bias. For the variance, divide by ⟦0⟧ rather than ⟦1⟧.",
+  "t08865": "From the sample variance",
+  "t08866": "⟦0⟧ (variance with divisor ⟦1⟧).",
+  "t08867": "Find estimates for ⟦0⟧, then add ⟦1⟧ to the mean; the variance is unchanged.",
+  "t08868": "Large samples",
+  "t08869": "⟦0⟧ can stand in for an unknown ⟦1⟧.",
+  "t08870": "Deviations from ⟦0⟧ are smaller on average than from ⟦1⟧.",
+  "t08871": "Volumes of drinks",
+  "t08872": "For 50 drinks, ⟦0⟧ and ⟦1⟧. Find unbiased estimates of the mean and variance.",
+  "t08873": "Divide by 50.",
+  "t08874": "Divisor 49.",
+  "t08875": "For 10 values, ⟦0⟧ and ⟦1⟧. Find the unbiased estimate of the variance.",
+  "t08876": "Hypothesis testing of the population mean",
+  "t08877": "Under ⟦0⟧, the sample mean is ⟦1⟧. Standardise and compare with the critical value — or find the critical value of ⟦2⟧ itself.",
+  "t08878": "One or two tails",
+  "t08879": "“Increased” or “less” gives one tail; “changed” gives two.",
+  "t08880": "Critical values",
+  "t08881": "5% one tail: 1.645; 5% two tails: 1.96; 1% one tail: 2.326.",
+  "t08882": "Type II error",
+  "t08883": "With a true mean ⟦0⟧, find ⟦1⟧ not in the rejection region⟦2⟧.",
+  "t08884": "Assumptions",
+  "t08885": "Normal population, or a large sample (central limit theorem); ⟦0⟧ known or estimated.",
+  "t08886": "Charging times",
+  "t08887": "A claim says the mean is 60 minutes with SD 3.1. Eight phones average 62.5 minutes. Test at 5% whether the mean is longer.",
+  "t08888": "One tail.",
+  "t08889": "Reject ⟦0⟧: evidence that charging takes longer",
+  "t08890": "In context.",
+  "t08891": "⟦0⟧, ⟦1⟧, ⟦2⟧, ⟦3⟧, 5% level. Find the critical value of ⟦4⟧.",
+  "t08892": "Using σ instead of the standard error",
+  "t08893": "⟦0⟧, not significant.",
+  "t08894": "A sample mean has SD ⟦0⟧: ⟦1⟧.",
+  "t08895": "The denominator of ⟦0⟧ for a sample mean is",
+  "t08896": "Standard error.",
+  "t08897": "Confidence intervals for population mean",
+  "t08898": "Turn the distribution of ⟦0⟧ round: in 95% of samples the true mean lies within ⟦1⟧ standard errors of ⟦2⟧.",
+  "t08899": "Unknown ⟦0⟧",
+  "t08900": "For a large sample use ⟦0⟧ (central limit theorem).",
+  "t08901": "Reading a claim",
+  "t08902": "A claimed mean outside the interval is doubted; inside, it is supported.",
+  "t08903": "Different samples",
+  "t08904": "Different samples give different intervals; some miss ⟦0⟧.",
+  "t08905": "One-sided limits",
+  "t08906": "An upper limit unlikely to be exceeded uses a one-tail point.",
+  "t08907": "Masses of sweets",
+  "t08908": "⟦0⟧ g, ⟦1⟧, ⟦2⟧ g. Find a 99% interval.",
+  "t08909": "Half-width.",
+  "t08910": "Interval.",
+  "t08911": "Does the interval ⟦0⟧ support a claimed mean of 45.8 g?",
+  "t08912": "No — 45.8 lies outside the interval",
+  "t08913": "Is 45.8 inside?",
+  "t08914": "No.",
+  "t08915": "Confidence intervals for population proportion",
+  "t08916": "For a large sample the sample proportion is approximately normal, with variance estimated from ⟦0⟧.",
+  "t08917": "Midpoint",
+  "t08918": "The centre of a proportion interval is ⟦0⟧.",
+  "t08919": "Half-width",
+  "t08920": "Half the width divided by the standard error gives ⟦0⟧, hence the confidence level.",
+  "t08921": "Finding ⟦0⟧",
+  "t08922": "⟦0⟧ when the count ⟦1⟧ is known.",
+  "t08923": "Large sample",
+  "t08924": "Needed for the normal approximation.",
+  "t08925": "108 of ⟦0⟧ people say yes; the interval is ⟦1⟧. Find ⟦2⟧ and the confidence level.",
+  "t08926": "Midpoint.",
+  "t08927": "Half-width over standard error.",
+  "t08928": "⟦0⟧: a 94% interval",
+  "t08929": "In 250 people, 30 are left-handed. Find the lower end of a 95% interval for the proportion, to 3 d.p."
+ }
+}

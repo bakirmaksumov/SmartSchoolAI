@@ -1,0 +1,160 @@
+{
+ "glossary": {
+  "normal (to a curve)": {
+   "uz": "normal",
+   "ru": "нормаль"
+  },
+  "normal distribution": {
+   "uz": "normal taqsimot",
+   "ru": "нормальное распределение"
+  },
+  "standard deviation": {
+   "uz": "standart chetlanish",
+   "ru": "стандартное отклонение"
+  },
+  "fair (coin, die)": {
+   "uz": "simmetrik (tanga, kubik)",
+   "ru": "правильный (монета, кубик)"
+  },
+  "random variable": {
+   "uz": "tasodifiy miqdor",
+   "ru": "случайная величина"
+  },
+  "probability": {
+   "uz": "ehtimollik",
+   "ru": "вероятность"
+  },
+  "population": {
+   "uz": "bosh to‘plam",
+   "ru": "генеральная совокупность (генеральное множество)"
+  },
+  "deviation": {
+   "uz": "chetlanish",
+   "ru": "отклонение"
+  },
+  "at random": {
+   "uz": "tasodifiy ravishda",
+   "ru": "случайным образом"
+  },
+  "parameter": {
+   "uz": "parametr",
+   "ru": "параметр"
+  },
+  "variable": {
+   "uz": "o‘zgaruvchi",
+   "ru": "переменная"
+  },
+  "function": {
+   "uz": "funksiya",
+   "ru": "функция"
+  },
+  "sequence": {
+   "uz": "ketma-ketlik",
+   "ru": "последовательность"
+  },
+  "variance": {
+   "uz": "dispersiya",
+   "ru": "дисперсия"
+  },
+  "spinner": {
+   "uz": "aylanuvchi strelka (spinner)",
+   "ru": "вертушка (спиннер)"
+  },
+  "biased": {
+   "uz": "nosimmetrik",
+   "ru": "несимметричный"
+  },
+  "sample": {
+   "uz": "tanlanma",
+   "ru": "выборка"
+  },
+  "solve": {
+   "uz": "yechmoq",
+   "ru": "решить"
+  },
+  "state": {
+   "uz": "yozing (ko‘rsating)",
+   "ru": "укажите"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t09466": "The spinner is spun 100 times and each score noted. Let ⟦0⟧ be the random variable for the sum of 100 observations. Write down the approximate distribution of ⟦1⟧.",
+  "t09467": "S ~ N( mean =",
+  "t09468": "Use a normal distribution to work out the probability that the sum of the 100 observations is less than 350. Explain why you can use the normal distribution in this situation.",
+  "t09469": "B1 central limit theorem: ⟦0⟧ is large, so ⟦1⟧ is approximately normal.",
+  "t09470": "Scores are whole numbers, so use 349.5: ⟦0⟧. The central limit theorem means ⟦1⟧ is approximately normal (⟦2⟧ is large).",
+  "t09471": "The burn time, in minutes, for a certain brand of candle can be modelled by a normal distribution with mean 90 and standard deviation 15.6. Find the probability that a random sample of five candles, each one lit immediately after another burns out, will burn for a total of 500 minutes or less.",
+  "t09472": "Total ⟦0⟧: ⟦1⟧.",
+  "t09473": "A random sample of 35 observations is to be taken from a normal distribution with mean 15 and variance 9. If ⟦0⟧ is the sample mean, find:",
+  "t09474": "the value of ⟦0⟧, where ⟦1⟧.",
+  "t09475": "There are 12 equally talented children at a sports club. Jamil wishes to choose one child at random from these children to represent the club. The children are numbered 1, 2, 3 and so on up to 12. Jamil then throws two ordinary fair dice, each numbered 1 to 6, and he finds the sum of the scores. He chooses the child whose number is the same as the sum of the scores.",
+  "t09476": "Explain why this is a biased method of choosing a child.",
+  "t09477": "B1 child 1 cannot be chosen / sums are not equally likely. B1 e.g. 7 has probability ⟦0⟧ but 2 has ⟦1⟧.",
+  "t09478": "Not all sums of scores have the same probability (child 1 can never be chosen; 7 is the most likely).",
+  "t09479": "Describe briefly an unbiased method of choosing a child.",
+  "t09480": "B1 a method giving each child probability ⟦0⟧. B1 described clearly (e.g. how numbers outside 1–12 are ignored).",
+  "t09481": "Any valid method: random number tables, numbered pieces of paper drawn from a hat, a calculator or spreadsheet random number function, etc.",
+  "t09482": "Dominic wishes to choose a random sample of five students from the 150 students in his year. He numbers the students from 1 to 150. Then he uses his calculator to generate five random numbers between 0 and 1. He multiplies each random number by 150 and rounds up to the next whole number to give a student number.",
+  "t09483": "Dominic’s first random number is 0.392. Find the student number that is produced by this random number.",
+  "t09484": "student number =",
+  "t09485": "⟦0⟧, rounded up: 59.",
+  "t09486": "Dominic’s second student number is 104. Find a possible random number that would produce this student number.",
+  "t09487": "random number =",
+  "t09488": "Any value from 0.687 to 0.693 (3 s.f.): ⟦0⟧.",
+  "t09489": "Explain briefly why five random numbers may not be enough to produce a sample of five student numbers.",
+  "t09490": "B1 the same student number may come up twice.",
+  "t09491": "Repeats may occur, so another random number would have to be chosen.",
+  "t09492": "It is known that the number, ⟦0⟧, of words contained in the leading article each day in a certain newspaper can be modelled by a normal distribution with mean 352 and variance 29. A researcher takes a random sample of 10 leading articles and finds the sample mean, ⟦1⟧, of ⟦2⟧.",
+  "t09493": "State the distribution of ⟦0⟧, giving the values of any parameters.",
+  "t09494": "N̄ ~ N( mean =",
+  "t09495": "Find ⟦0⟧.",
+  "t09496": "Jyothi wishes to choose a representative sample of 5 students from the 82 members of her school year.",
+  "t09497": "She considers going into the canteen and choosing a table with five students from her year sitting at it, and using these five people as her sample. Give two reasons why this method is unsatisfactory.",
+  "t09498": "Two reasons…",
+  "t09499": "B1 students at one table are likely to be friends / similar. B1 only students who use the canteen can be chosen.",
+  "t09500": "They are likely to be friends if sitting at the same table; it only considers people who use the canteen.",
+  "t09501": "Jyothi decides to use another method. She numbers all the students in her year from 1 to 82. Then she uses her calculator and generates the following random numbers: 231492 762305 346280. From these numbers, she obtains the student numbers 23, 14, 76, 5, 34 and 62. Explain how Jyothi obtained these student numbers from the list of random numbers.",
+  "t09502": "B1 split into 2-digit numbers. B1 ignore numbers over 82 (and 00). B1 ignore repeats.",
+  "t09503": "She took 2-digit numbers in order, ignored numbers greater than 82 and ignored repeats.",
+  "t09504": "The editor of a magazine wishes to obtain the views of a random sample of readers about the future of the magazine.",
+  "t09505": "A sub-editor proposes that they include in one issue of the magazine a questionnaire for readers to complete and return. Give two reasons why the readers who return the questionnaire would not form a random sample.",
+  "t09506": "B1 only readers of that one issue. B1 only those who choose to reply (self-selected).",
+  "t09507": "The sample includes only readers of that issue; it includes only readers who care sufficiently to complete and return the questionnaire.",
+  "t09508": "The editor decides to use a table of random numbers to select a random sample of 50 readers from the 7302 regular readers. These regular readers are numbered from 1 to 7302. The first few random numbers which the editor obtains from the table are as follows: 49757 80239 52038 60882. Use these random numbers to select the first three members in the sample.",
+  "t09509": "Three reader numbers…",
+  "t09510": "B1 4-digit numbers in sequence, ignoring those over 7302. B1 4975, 3952, 386 (or 4975, 5203, 6088).",
+  "t09511": "Taking 4-digit numbers in order: 4975, 3952, (0)386 — or, using the first four digits of each block: 4975, 5203, 6088.",
+  "t09512": "The lengths of time people take to complete a certain type of puzzle are normally distributed with mean 48.8 minutes and standard deviation 15.6 minutes. The random variable ⟦0⟧ represents the time taken, in minutes, by a randomly chosen person to solve this type of puzzle. The times taken by random samples of 5 people are noted. The mean time ⟦1⟧ is calculated for each sample.",
+  "t09513": "State the distribution of ⟦0⟧, giving the values of any parameters.",
+  "t09514": "X̄ ~ N( mean =",
+  "t09515": "Find ⟦0⟧.",
+  "t09516": "Populations and samples, random sampling methods and bias, and the distribution of the sample mean, including the central limit theorem.",
+  "t09517": "We rarely measure a whole population. A random sample, chosen so that every member has the same chance, lets us infer about the population — and the sample mean has a predictable distribution, centred on the population mean, less spread out the larger the sample.",
+  "t09518": "distinguish populations, samples, parameters and statistics",
+  "t09519": "recognise biased methods and use random numbers to choose a random sample",
+  "t09520": "use ⟦0⟧ for normal populations",
+  "t09521": "use the central limit theorem for large samples from any population",
+  "t09522": "find probabilities for sample means and sums",
+  "t09523": "The distribution of one visit time (wide) and of the mean of 50 visit times (narrow), both centred at 2.4",
+  "t09524": "one visit",
+  "t09525": "mean of 50",
+  "t09526": "Both centred on ⟦0⟧; the sample mean has SD ⟦1⟧.",
+  "t09527": "Population",
+  "t09528": "all the members",
+  "t09529": "The whole group of interest.",
+  "t09530": "Sample",
+  "t09531": "a selected subset",
+  "t09532": "The members actually studied.",
+  "t09533": "Random sample",
+  "t09534": "equal chance for every member",
+  "t09535": "Each possible sample of size ⟦0⟧ is equally likely.",
+  "t09536": "Bias",
+  "t09537": "systematic over- or under-representation",
+  "t09538": "A method that favours some members.",
+  "t09539": "Sample mean"
+ }
+}

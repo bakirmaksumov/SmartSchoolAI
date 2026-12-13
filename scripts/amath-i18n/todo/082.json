@@ -1,0 +1,175 @@
+{
+ "glossary": {
+  "significant figures": {
+   "uz": "qiymatli raqamlar",
+   "ru": "значащие цифры"
+  },
+  "normal (to a curve)": {
+   "uz": "normal",
+   "ru": "нормаль"
+  },
+  "standard deviation": {
+   "uz": "standart chetlanish",
+   "ru": "стандартное отклонение"
+  },
+  "fair (coin, die)": {
+   "uz": "simmetrik (tanga, kubik)",
+   "ru": "правильный (монета, кубик)"
+  },
+  "range (of data)": {
+   "uz": "variatsiya kengligi",
+   "ru": "размах"
+  },
+  "random variable": {
+   "uz": "tasodifiy miqdor",
+   "ru": "случайная величина"
+  },
+  "in terms of": {
+   "uz": "orqali ifodalang",
+   "ru": "через (выразите через)"
+  },
+  "combination": {
+   "uz": "guruhlash",
+   "ru": "сочетание"
+  },
+  "probability": {
+   "uz": "ehtimollik",
+   "ru": "вероятность"
+  },
+  "die (dice)": {
+   "uz": "o‘yin kubigi",
+   "ru": "игральная кость"
+  },
+  "deviation": {
+   "uz": "chetlanish",
+   "ru": "отклонение"
+  },
+  "parameter": {
+   "uz": "parametr",
+   "ru": "параметр"
+  },
+  "more than": {
+   "uz": "dan ko‘p",
+   "ru": "больше"
+  },
+  "exit test": {
+   "uz": "yakuniy test",
+   "ru": "итоговый тест"
+  },
+  "variable": {
+   "uz": "o‘zgaruvchi",
+   "ru": "переменная"
+  },
+  "variance": {
+   "uz": "dispersiya",
+   "ru": "дисперсия"
+  },
+  "at least": {
+   "uz": "kamida",
+   "ru": "не менее"
+  },
+  "exercise": {
+   "uz": "mashq",
+   "ru": "упражнение"
+  },
+  "degree": {
+   "uz": "gradus",
+   "ru": "градус"
+  },
+  "period": {
+   "uz": "davr",
+   "ru": "период"
+  },
+  "biased": {
+   "uz": "nosimmetrik",
+   "ru": "несимметричный"
+  },
+  "sample": {
+   "uz": "tanlanma",
+   "ru": "выборка"
+  },
+  "range": {
+   "uz": "qiymatlar sohasi",
+   "ru": "множество значений"
+  },
+  "area": {
+   "uz": "yuza",
+   "ru": "площадь"
+  },
+  "term": {
+   "uz": "had",
+   "ru": "член"
+  },
+  "data": {
+   "uz": "ma’lumotlar",
+   "ru": "данные"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t09083": "At the 2.5% level (lower tail), is that significant?",
+  "t09084": "Yes — −2.0 < −1.96",
+  "t09085": "Critical value −1.96.",
+  "t09086": "Yes.",
+  "t09087": "Type I and Type II errors",
+  "t09088": "Every test can go wrong in two ways. Their probabilities come from the critical region: under ⟦0⟧ for Type I, under the true value for Type II.",
+  "t09089": "Discrete tests",
+  "t09090": "The actual significance level is ⟦0⟧, usually below the nominal level.",
+  "t09091": "Trade-off",
+  "t09092": "A smaller critical region lowers Type I risk but raises Type II risk.",
+  "t09093": "Type II: “concluding the die is fair when it is biased”.",
+  "t09094": "Need a value",
+  "t09095": "Type II probabilities need a specific true parameter.",
+  "t09096": "Both errors",
+  "t09097": "A die is thrown 12 times; it is declared biased towards 1 if at least 5 ones appear. Find P(Type I) and, if ⟦0⟧, P(Type II).",
+  "t09098": "Type I.",
+  "t09099": "Type II.",
+  "t09100": "Predicting winners among 6 horses (⟦0⟧) in 12 races; a claim is accepted with 4 or more correct. Find P(Type I error), to 3 s.f.",
+  "t09101": "Mixing up the errors",
+  "t09102": "A Type I error is accepting ⟦0⟧ when it is false.",
+  "t09103": "That is Type II. Type I is rejecting ⟦0⟧ when it is true.",
+  "t09104": "Which is a Type I error?",
+  "t09105": "Rejecting a true H₀",
+  "t09106": "Accepting a false H₀",
+  "t09107": "I: reject wrongly.",
+  "t09108": "Rejecting a true ⟦0⟧.",
+  "t09109": "Decision",
+  "t09110": "reject ⟦0⟧ if ⟦1⟧",
+  "t09111": "Mean test",
+  "t09112": "Errors",
+  "t09113": "Type I: reject true ⟦0⟧; Type II: accept false ⟦1⟧",
+  "t09114": "The significance level is the probability of rejecting a claim. A claim cannot be proven by scientific testing and analysis, but if the probability of it occurring by chance is very small it is said that there is sufficient evidence to reject the claim.\nThe range of values at which you reject the claim is the critical region or rejection region.\nThe value at which you change from accepting to rejecting the claim is the critical value.",
+  "t09115": "In a hypothesis test, the claim is called the **null hypothesis**, abbreviated to ⟦0⟧.\nIf you are not going to accept the null hypothesis, then you must have an **alternative hypothesis** to accept; the alternative hypothesis abbreviation is ⟦1⟧.\nBoth the null and alternative hypotheses are expressed in terms of a parameter, such as a probability or a mean value.",
+  "t09116": "When you investigate a claim using a hypothesis test, you are not interested in the probability of an exact number occurring, but the probability of a range of values up to and including that number occurring. In effect that is the probability of a region. The test statistic is the calculated region using sample data in a hypothesis test.\nThe range of values for which you reject the null hypothesis is the critical region or **rejection region**.\nThe value at which you change from accepting the null hypothesis to rejecting it is the critical value.",
+  "t09117": "To carry out a hypothesis test:\n• Define the random variable and its parameters.\n• Define the null and alternative hypotheses.\n• Determine the critical region.\n• Calculate the test statistic.\n• Compare the test statistic with the critical region.\n• Write your conclusion in context.",
+  "t09118": "The lower the percentage significance level, the smaller the rejection region and the more confident you can be of the result.",
+  "t09119": "If a claim is for neither an increase nor a decrease, just a different value of the parameter, then the hypothesis test is two-tailed.\nIn a two-tailed test use ⟦0⟧ to express the alternative hypothesis and share the significance level percentage between the two tails; that is, between the two critical regions.",
+  "t09120": "Exit test · Linear combinations of random variables",
+  "t09121": "The End-of-chapter review exercise of the coursebook. Give answers to 3 significant figures; small differences from normal tables are accepted.",
+  "t09122": "Over a long period, it has been found that the average temperature in an area of California is 17.6 °C. The standard deviation in temperature is 4 °C. Using the conversion F = 1.8C + 32, where F is the temperature in degrees Fahrenheit (°F) and C is the temperature in degrees Celsius (°C), work out the average temperature and standard deviation in temperature in degrees Fahrenheit.",
+  "t09123": "Mean ⟦0⟧ °F; SD ⟦1⟧ °F (the book prints 3.6).",
+  "t09124": "The independent random variables ⟦0⟧ and ⟦1⟧ have the distributions N(6.5, 14) and N(7.4, 15), respectively. Find ⟦2⟧.",
+  "t09125": "Large eggs have mean mass 68 g and standard deviation 1.7 g. The packaging for a box of six eggs has mean mass 36 g and standard deviation 4 g. Given that the masses of eggs are independent, find the probability that a randomly chosen box of six eggs has mass greater than 450 g.",
+  "t09126": "Total ⟦0⟧: ⟦1⟧.",
+  "t09127": "Porridge oats are packed in two different-sized bags, large and small. The masses, in grams, of the large and small bags are given by ⟦0⟧ and ⟦1⟧, respectively, where ⟦2⟧ and ⟦3⟧. Assuming that ⟦4⟧ and ⟦5⟧ are independent, find the probability that the mass of a randomly chosen large bag is more than twice the mass of a randomly chosen small bag.",
+  "t09128": "In an ‘eight’ rowing boat there are eight rowers and a coxswain, who gives instructions to the rowers. The distribution of masses, in kg, of rowers is given by ⟦0⟧. The distribution of the mass, in kg, of the coxswain is given by ⟦1⟧. Assuming that the masses of the rowers are independent, find the probability that in a randomly chosen ‘eight’ rowing boat the total mass of the rowers and coxswain is less than 800 kg.",
+  "t09129": "Total ⟦0⟧: ⟦1⟧.",
+  "t09130": "A men’s triathlon consists of three parts: swimming, cycling and running. Competitors’ times, in minutes, for the three parts can be modelled by three independent normal variables with means 34.0, 87.1 and 56.9, and standard deviations 3.2, 4.1 and 3.8, respectively. For each competitor, the total of his three times is called the race time. Find the probability that the mean race time of a random sample of 15 competitors is less than 175 minutes.",
+  "t09131": "Race time ⟦0⟧; mean of 15: variance 2.766; ⟦1⟧.",
+  "t09132": "Kieran and Andreas are long-jumpers. They model the lengths, in metres, that they jump by the independent random variables ⟦0⟧ and ⟦1⟧, respectively. They each make a jump and measure the length. Find the probability that:",
+  "t09133": "the sum of the lengths of their jumps is less than 11 m",
+  "t09134": "Kieran jumps more than 1.2 times as far as Andreas.",
+  "t09135": "The mean and variance of the random variable ⟦0⟧ are 5.8 and 3.1, respectively. The random variable ⟦1⟧ is the sum of three independent values of ⟦2⟧. The independent random variable ⟦3⟧ is defined by ⟦4⟧.",
+  "t09136": "Find the variance of ⟦0⟧.",
+  "t09137": "Find the variance of ⟦0⟧.",
+  "t09138": "Find the mean and variance of ⟦0⟧.",
+  "t09139": "The cost of hiring a bicycle consists of a fixed charge of 500 cents together with a charge of 3 cents per minute. The number of minutes for which people hire a bicycle has mean 142 and standard deviation 35.",
+  "t09140": "Find the mean and standard deviation of the amount people pay when hiring a bicycle.",
+  "t09141": "cents",
+  "t09142": "Six people hire bicycles independently. Find the mean and standard deviation of the total amount paid by all six people.",
+  "t09143": "The masses, in milligrams, of three minerals found in 1 tonne of a certain kind of rock are modelled by three independent random variables ⟦0⟧, ⟦1⟧ and ⟦2⟧, where ⟦3⟧, ⟦4⟧ and ⟦5⟧. The total value of the minerals found in 1 tonne of rock is modelled by the random variable ⟦6⟧, where ⟦7⟧. Use the model to find the probability of finding minerals with a value of at least 93 in a randomly chosen tonne of rock."
+ }
+}

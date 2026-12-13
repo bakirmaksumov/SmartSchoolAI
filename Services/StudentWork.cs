@@ -1,3 +1,5 @@
+using System.Globalization;
+using SmartSchoolAI.Services.I18n;
 using Microsoft.EntityFrameworkCore;
 using SmartSchoolAI.Data;
 using SmartSchoolAI.Models;
@@ -60,12 +62,12 @@ public sealed class StudentWorkItem
 
     public string StatusText => State switch
     {
-        StudentWorkState.NotOpenYet => $"Opens {SchoolTime.Show(Opens, "dd MMM · HH:mm")}",
-        StudentWorkState.ToStart    => SubmittedCount > 0 ? "Another attempt available" : Overdue ? "Overdue" : "Not started",
-        StudentWorkState.InProgress => Overdue ? "In progress · overdue" : "In progress",
-        StudentWorkState.Submitted  => Waiting == "marking" ? "Submitted · being marked" : "Submitted · awaiting review",
-        StudentWorkState.Feedback   => "Feedback ready",
-        _                           => Assignment.Status == AssignmentStatus.Active ? "Deadline passed" : "Closed"
+        StudentWorkState.NotOpenYet => UiText.L("Opens {0}", SchoolTime.Show(Opens, "dd MMM · HH:mm")),
+        StudentWorkState.ToStart    => UiText.L(SubmittedCount > 0 ? "Another attempt available" : Overdue ? "Overdue" : "Not started"),
+        StudentWorkState.InProgress => UiText.L(Overdue ? "In progress · overdue" : "In progress"),
+        StudentWorkState.Submitted  => UiText.L(Waiting == "marking" ? "Submitted · being marked" : "Submitted · awaiting review"),
+        StudentWorkState.Feedback   => UiText.L("Feedback ready"),
+        _                           => UiText.L(Assignment.Status == AssignmentStatus.Active ? "Deadline passed" : "Closed")
     };
 }
 
@@ -115,25 +117,25 @@ public static class StudentWork
         {
             state = StudentWorkState.InProgress;
             var n = submitted.Count + 1;
-            primary = new(submitted.Count > 0 ? $"Continue attempt {n}" : "Continue assignment", Take(), "bx-edit");
-            if (latest is not null) secondary = new($"View submitted attempt {latest.AttemptNumber}", Result(latest), "bx-show");
+            primary = new(submitted.Count > 0 ? UiText.L("Continue attempt {0}", n) : UiText.L("Continue assignment"), Take(), "bx-edit");
+            if (latest is not null) secondary = new(UiText.L("View submitted attempt {0}", latest.AttemptNumber), Result(latest), "bx-show");
         }
         else if (latest is not null)
         {
             if (feedback is not null && feedback.Id == latest.Id)
             {
                 state = StudentWorkState.Feedback;
-                primary = new("View feedback", Result(latest), "bx-message-square-check");
+                primary = new(UiText.L("View feedback"), Result(latest), "bx-message-square-check");
             }
             else
             {
                 state = StudentWorkState.Submitted;
                 waiting = latest.GradingPending ? "marking" : "review";
-                primary = new("View submission", Result(latest), "bx-file");
-                if (feedback is not null) secondary = new($"Feedback for attempt {feedback.AttemptNumber}", Result(feedback), "bx-message-square-check");
+                primary = new(UiText.L("View submission"), Result(latest), "bx-file");
+                if (feedback is not null) secondary = new(UiText.L("Feedback for attempt {0}", feedback.AttemptNumber), Result(feedback), "bx-message-square-check");
             }
             if (secondary is null && !blocked && attemptsLeft)
-                secondary = new($"Start attempt {submitted.Count + 1}", Take(), "bx-refresh");
+                secondary = new(UiText.L("Start attempt {0}", submitted.Count + 1), Take(), "bx-refresh");
         }
         else if (blocked)
         {
@@ -142,7 +144,7 @@ public static class StudentWork
         else
         {
             state = StudentWorkState.ToStart;
-            primary = new("Start assignment", Take(), "bx-play");
+            primary = new(UiText.L("Start assignment"), Take(), "bx-play");
         }
 
         return new StudentWorkItem
@@ -198,11 +200,13 @@ public static class StudentWork
     /// <summary>"Due today, 18:00", "Due tomorrow, 09:00", "Due 27 Nov, 18:00" in school time; "No due date".</summary>
     public static string DueText(DateTime? dueUtc, DateTime nowUtc)
     {
-        if (dueUtc is not { } due) return "No due date";
+        if (dueUtc is not { } due) return UiText.L("No due date");
         var d = SchoolTime.ToSchool(due);
         var today = SchoolTime.ToSchool(nowUtc).Date;
-        var day = d.Date == today ? "today" : d.Date == today.AddDays(1) ? "tomorrow" : d.Date == today.AddDays(-1) ? "yesterday"
-                : d.ToString(d.Year == today.Year ? "dd MMM" : "dd MMM yyyy");
-        return $"Due {day}, {d:HH:mm}";
+        var time = d.ToString("HH:mm", CultureInfo.InvariantCulture);
+        if (d.Date == today) return UiText.L("Due today, {0}", time);
+        if (d.Date == today.AddDays(1)) return UiText.L("Due tomorrow, {0}", time);
+        if (d.Date == today.AddDays(-1)) return UiText.L("Due yesterday, {0}", time);
+        return UiText.L("Due {0}, {1}", d.ToString(d.Year == today.Year ? "dd MMM" : "dd MMM yyyy", UiText.DateCulture), time);
     }
 }

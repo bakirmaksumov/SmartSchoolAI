@@ -11,6 +11,9 @@
 (function () {
   'use strict';
 
+  // tr('Your turn'): the text in the user's language (window.t, set by the layout), English otherwise.
+  function tr(s) { var a = arguments; return window.t ? window.t.apply(null, a) : String(s).replace(/\{(\d+)\}/g, function (m, i) { return a[+i + 1]; }); }
+
   var WIDTH = 800;            // internal canvas width; the canvas is scaled down with CSS
   var GRID  = 25;
   var ERASE_RADIUS = 12;
@@ -201,7 +204,7 @@
     });
 
     widget.querySelector('.sketch-clear').addEventListener('click', function () {
-      if (!strokes.length || !confirm('Clear your whole drawing?')) return;
+      if (!strokes.length || !confirm(tr('Clear your whole drawing?'))) return;
       remember();
       strokes = [];
       redraw();

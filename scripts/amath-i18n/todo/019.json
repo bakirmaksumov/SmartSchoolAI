@@ -1,0 +1,306 @@
+{
+ "glossary": {
+  "completing the square": {
+   "uz": "to‘la kvadrat ajratish",
+   "ru": "выделение полного квадрата"
+  },
+  "composite function": {
+   "uz": "murakkab funksiya",
+   "ru": "сложная функция (композиция)"
+  },
+  "key (of a diagram)": {
+   "uz": "shartli belgi (kalit)",
+   "ru": "ключ (условное обозначение)"
+  },
+  "one-one function": {
+   "uz": "o‘zaro bir qiymatli funksiya",
+   "ru": "взаимно однозначная функция"
+  },
+  "inverse function": {
+   "uz": "teskari funksiya",
+   "ru": "обратная функция"
+  },
+  "range (of data)": {
+   "uz": "variatsiya kengligi",
+   "ru": "размах"
+  },
+  "transformation": {
+   "uz": "almashtirish",
+   "ru": "преобразование"
+  },
+  "turning point": {
+   "uz": "burilish nuqtasi",
+   "ru": "точка поворота"
+  },
+  "straight line": {
+   "uz": "to‘g‘ri chiziq",
+   "ru": "прямая"
+  },
+  "translation": {
+   "uz": "parallel ko‘chirish",
+   "ru": "параллельный перенос"
+  },
+  "coordinates": {
+   "uz": "koordinatalar",
+   "ru": "координаты"
+  },
+  "expression": {
+   "uz": "ifoda",
+   "ru": "выражение"
+  },
+  "reflection": {
+   "uz": "simmetrik aks ettirish",
+   "ru": "отражение"
+  },
+  "asymptote": {
+   "uz": "asimptota",
+   "ru": "асимптота"
+  },
+  "intercept": {
+   "uz": "o‘q bilan kesishish nuqtasi",
+   "ru": "точка пересечения с осью"
+  },
+  "equation": {
+   "uz": "tenglama",
+   "ru": "уравнение"
+  },
+  "function": {
+   "uz": "funksiya",
+   "ru": "функция"
+  },
+  "gradient": {
+   "uz": "burchak koeffitsiyenti",
+   "ru": "угловой коэффициент"
+  },
+  "parallel": {
+   "uz": "parallel",
+   "ru": "параллельный"
+  },
+  "stretch": {
+   "uz": "cho‘zish",
+   "ru": "растяжение"
+  },
+  "expand": {
+   "uz": "qavslarni ochmoq",
+   "ru": "раскрыть скобки"
+  },
+  "sketch": {
+   "uz": "eskizini yasang",
+   "ru": "постройте эскиз"
+  },
+  "vertex": {
+   "uz": "uch (parabola uchi)",
+   "ru": "вершина"
+  },
+  "domain": {
+   "uz": "aniqlanish sohasi",
+   "ru": "область определения"
+  },
+  "x-axis": {
+   "uz": "Ox o‘qi (abssissalar o‘qi)",
+   "ru": "ось Ox (ось абсцисс)"
+  },
+  "y-axis": {
+   "uz": "Oy o‘qi (ordinatalar o‘qi)",
+   "ru": "ось Oy (ось ординат)"
+  },
+  "solve": {
+   "uz": "yechmoq",
+   "ru": "решить"
+  },
+  "state": {
+   "uz": "yozing (ko‘rsating)",
+   "ru": "укажите"
+  },
+  "range": {
+   "uz": "qiymatlar sohasi",
+   "ru": "множество значений"
+  },
+  "curve": {
+   "uz": "egri chiziq",
+   "ru": "кривая"
+  },
+  "root": {
+   "uz": "ildiz",
+   "ru": "корень"
+  },
+  "term": {
+   "uz": "had",
+   "ru": "член"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t02136": "The domain is part of the function",
+  "t02137": "⟦0⟧ for ⟦1⟧ and ⟦2⟧ for ⟦3⟧ are different functions: the second one is one-one.",
+  "t02138": "Finding the range",
+  "t02139": "Sketch the graph over the domain only and read off the lowest and highest ⟦0⟧-values. For a quadratic, completing the square gives the vertex, which is often an end of the range.",
+  "t02140": "Watch the end points",
+  "t02141": "If the domain is ⟦0⟧, check ⟦1⟧, ⟦2⟧ and any turning point between them — the range uses the smallest and the largest of these.",
+  "t02142": "y = (x − 1)² − 1 drawn only for −1 ≤ x ≤ 3; its range is −1 ≤ y ≤ 3",
+  "t02143": "vertex (1, −1)",
+  "t02144": "Range: ⟦0⟧ — the vertex gives the lowest value, the end points the highest.",
+  "t02145": "The range of a quadratic on a restricted domain",
+  "t02146": "⟦0⟧ for ⟦1⟧. Find the range of ⟦2⟧.",
+  "t02147": "Complete the square to find the vertex ⟦0⟧.",
+  "t02148": "⟦0⟧ lies in ⟦1⟧",
+  "t02149": "So the minimum value ⟦0⟧ is reached inside the domain.",
+  "t02150": "Check both ends of the domain.",
+  "t02151": "The range runs from the smallest value to the largest.",
+  "t02152": "⟦0⟧ for ⟦1⟧. State the range of ⟦2⟧.",
+  "t02153": "smallest value",
+  "t02154": "largest value",
+  "t02155": "A straight line with positive gradient: use the ends of the domain.",
+  "t02156": "⟦0⟧ and ⟦1⟧, so ⟦2⟧.",
+  "t02157": "⟦0⟧ for ⟦1⟧. State the least value in the range of ⟦2⟧.",
+  "t02158": "A square is never negative.",
+  "t02159": "⟦0⟧, so ⟦1⟧.",
+  "t02160": "Using only the end points",
+  "t02161": "⟦0⟧ for ⟦1⟧.<br>⟦2⟧, so the range is ⟦3⟧.",
+  "t02162": "The vertex ⟦0⟧ lies inside the domain, so the curve goes down to ⟦1⟧ between the end points. The range is ⟦2⟧.",
+  "t02163": "What is the correct range?",
+  "t02164": "Complete the square: where is the vertex?",
+  "t02165": "⟦0⟧ has its minimum ⟦1⟧ at ⟦2⟧, inside the domain.",
+  "t02166": "Composite functions",
+  "t02167": "Feeding one function into another.",
+  "t02168": "Read from the right",
+  "t02169": "In ⟦0⟧ the function next to ⟦1⟧ acts first. ⟦2⟧ means ⟦3⟧, not ⟦4⟧.",
+  "t02170": "Order matters",
+  "t02171": "Usually ⟦0⟧: with ⟦1⟧ and ⟦2⟧, ⟦3⟧ but ⟦4⟧.",
+  "t02172": "When does ⟦0⟧ exist?",
+  "t02173": "Every output of ⟦0⟧ must be an allowed input of ⟦1⟧: the range of ⟦2⟧ must lie within the domain of ⟦3⟧.",
+  "t02174": "Solving ⟦0⟧",
+  "t02175": "Either form ⟦0⟧ and solve, or work backwards: solve ⟦1⟧, then ⟦2⟧.",
+  "t02176": "Forming and solving a composite",
+  "t02177": "⟦0⟧ and ⟦1⟧. Find ⟦2⟧ and solve ⟦3⟧.",
+  "t02178": "Put the whole of ⟦0⟧ into ⟦1⟧.",
+  "t02179": "Subtract 3.",
+  "t02180": "Take both square roots.",
+  "t02181": "⟦0⟧ or ⟦1⟧",
+  "t02182": "Both values are in the domain ⟦0⟧.",
+  "t02183": "⟦0⟧ and ⟦1⟧. Find ⟦2⟧.",
+  "t02184": "Square first, then apply ⟦0⟧.",
+  "t02185": "With the same ⟦0⟧ and ⟦1⟧, solve ⟦2⟧.",
+  "t02186": "both values, e.g. 1, −2",
+  "t02187": "⟦0⟧ or ⟦1⟧.",
+  "t02188": "Composing in the wrong order",
+  "t02189": "⟦0⟧ applies ⟦1⟧ first: ⟦2⟧. The student found ⟦3⟧.",
+  "t02190": "Which is ⟦0⟧?",
+  "t02191": "⟦0⟧ first.",
+  "t02192": "⟦0⟧, then ⟦1⟧.",
+  "t02193": "Inverse functions",
+  "t02194": "Undoing a function — and when that is possible.",
+  "t02195": "Only one-one functions have inverses",
+  "t02196": "If two inputs give the same output, the inverse could not know which to return. Restricting the domain (e.g. ⟦0⟧ for a quadratic with vertex at ⟦1⟧) can make a function one-one.",
+  "t02197": "The method",
+  "t02198": "Write ⟦0⟧, make ⟦1⟧ the subject, then swap the letters: ⟦2⟧ is that expression in ⟦3⟧.",
+  "t02199": "Choosing the square root",
+  "t02200": "With a restricted quadratic, keep the root whose sign matches the domain: for ⟦0⟧ take ⟦1⟧.",
+  "t02201": "State the domain",
+  "t02202": "The domain of ⟦0⟧ is the range of ⟦1⟧ — always write it.",
+  "t02203": "The inverse of a restricted quadratic",
+  "t02204": "⟦0⟧ for ⟦1⟧. Find ⟦2⟧ and state its domain.",
+  "t02205": "Start from ⟦0⟧.",
+  "t02206": "Isolate the square.",
+  "t02207": "⟦0⟧, so ⟦1⟧: take the positive root.",
+  "t02208": "Swap letters; the domain is the range of ⟦0⟧, ⟦1⟧.",
+  "t02209": "⟦0⟧. Find ⟦1⟧.",
+  "t02210": "⟦0⟧; make ⟦1⟧ the subject.",
+  "t02211": "⟦0⟧, so ⟦1⟧.",
+  "t02212": "⟦0⟧ for ⟦1⟧. Find ⟦2⟧.",
+  "t02213": "The domain is ⟦0⟧: which root?",
+  "t02214": "⟦0⟧ and ⟦1⟧, so ⟦2⟧, for ⟦3⟧.",
+  "t02215": "The wrong square root",
+  "t02216": "⟦0⟧ for ⟦1⟧.<br>⟦2⟧",
+  "t02217": "The domain ⟦0⟧ means ⟦1⟧, so ⟦2⟧: ⟦3⟧. Check: ⟦4⟧ must be ⟦5⟧ (since ⟦6⟧), and ⟦7⟧ is not even in the domain of ⟦8⟧.",
+  "t02218": "Which is ⟦0⟧?",
+  "t02219": "Which input ⟦0⟧ gives ⟦1⟧?",
+  "t02220": "⟦0⟧, so ⟦1⟧.",
+  "t02221": "The graph of a function and its inverse",
+  "t02222": "Swapping ⟦0⟧ and ⟦1⟧ reflects the graph.",
+  "t02223": "Why a reflection",
+  "t02224": "If ⟦0⟧ is on ⟦1⟧ then ⟦2⟧, so ⟦3⟧ is on ⟦4⟧. Swapping coordinates is reflecting in ⟦5⟧.",
+  "t02225": "Use equal scales",
+  "t02226": "Draw both axes to the same scale, or the reflection will not look like one.",
+  "t02227": "Where they meet",
+  "t02228": "When ⟦0⟧ is increasing, the graphs of ⟦1⟧ and ⟦2⟧ meet only on ⟦3⟧: solve ⟦4⟧.",
+  "t02229": "End points swap too",
+  "t02230": "If ⟦0⟧ starts at ⟦1⟧, then ⟦2⟧ starts at ⟦3⟧.",
+  "t02231": "y = 2x − 1, its inverse (x + 1)/2 and the mirror line y = x; corresponding points (2, 3) and (3, 2)",
+  "t02232": "Each point of one graph has its mirror image in ⟦0⟧ on the other.",
+  "t02233": "Where a function meets its inverse",
+  "t02234": "⟦0⟧ for ⟦1⟧. Find where the graphs of ⟦2⟧ and ⟦3⟧ meet.",
+  "t02235": "⟦0⟧ is increasing for ⟦1⟧",
+  "t02236": "So the graphs meet on the line ⟦0⟧.",
+  "t02237": "Solve ⟦0⟧.",
+  "t02238": "⟦0⟧ is outside the domain ⟦1⟧.",
+  "t02239": "y = x² − 2 (x ≥ 0) and its inverse meeting at (2, 2) on y = x",
+  "t02240": "The point ⟦0⟧ lies on ⟦1⟧. Which point must lie on ⟦2⟧? Give its ⟦3⟧- and ⟦4⟧-coordinates.",
+  "t02241": "Swap the coordinates.",
+  "t02242": "⟦0⟧. Find the point where ⟦1⟧ and ⟦2⟧ meet: give its ⟦3⟧-coordinate.",
+  "t02243": "⟦0⟧; the point is ⟦1⟧.",
+  "t02244": "Transformations of functions",
+  "t02245": "Translations: changes outside the bracket move the graph up or down, changes inside move it sideways — the opposite way to the sign.",
+  "t02246": "Outside: up and down",
+  "t02247": "Adding ⟦0⟧ to the output lifts every point by ⟦1⟧.",
+  "t02248": "Inside: left and right",
+  "t02249": "⟦0⟧ reaches the old value of ⟦1⟧ when ⟦2⟧ is ⟦3⟧ smaller, so the graph moves ⟦4⟧ to the left.",
+  "t02250": "Write the vector",
+  "t02251": "A translation is described by a vector ⟦0⟧: ⟦1⟧.",
+  "t02252": "Key points move with it",
+  "t02253": "Vertex, intercepts and asymptotes all move by the same vector — track them when you sketch.",
+  "t02254": "y = x² and the translated curve y = (x − 2)² + 1",
+  "t02255": "⟦0⟧ is ⟦1⟧ translated by ⟦2⟧.",
+  "t02256": "Finding the equation after a translation",
+  "t02257": "The curve ⟦0⟧ is translated by ⟦1⟧. Find the new equation in the form ⟦2⟧.",
+  "t02258": "Right 1: replace ⟦0⟧ by ⟦1⟧; down 2: subtract 2.",
+  "t02259": "Substitute.",
+  "t02260": "Expand.",
+  "t02261": "Collect terms.",
+  "t02262": "⟦0⟧ is translated by ⟦1⟧. Give the new equation.",
+  "t02263": "Left 3: replace ⟦0⟧ by ⟦1⟧.",
+  "t02264": "Which vector maps ⟦0⟧ onto ⟦1⟧? Give its components.",
+  "t02265": "x-component",
+  "t02266": "y-component",
+  "t02267": "⟦0⟧ inside means 5 to the right.",
+  "t02268": "Moving the wrong way",
+  "t02269": "⟦0⟧ is ⟦1⟧ moved 4 units to the right.",
+  "t02270": "⟦0⟧ is zero at ⟦1⟧: the vertex moved from ⟦2⟧ to ⟦3⟧, i.e. 4 units to the left. The translation is ⟦4⟧.",
+  "t02271": "Where is the vertex of ⟦0⟧?",
+  "t02272": "Where is the bracket zero?",
+  "t02273": "At ⟦0⟧, ⟦1⟧.",
+  "t02274": "Reflections",
+  "t02275": "A minus sign outside reflects in the ⟦0⟧-axis; inside, in the ⟦1⟧-axis.",
+  "t02276": "Every output changes sign: ⟦0⟧. Points on the ⟦1⟧-axis stay put.",
+  "t02277": "The value that was at ⟦0⟧ is now at ⟦1⟧: ⟦2⟧. Points on the ⟦3⟧-axis stay put.",
+  "t02278": "Even and odd",
+  "t02279": "If ⟦0⟧ the graph is its own reflection in the ⟦1⟧-axis (e.g. ⟦2⟧).",
+  "t02280": "Describe fully",
+  "t02281": "Always name the mirror line: “a reflection in the ⟦0⟧-axis”.",
+  "t02282": "y = √(x + 1) + 1 reflected in the x-axis and in the y-axis",
+  "t02283": "Equations of reflected graphs",
+  "t02284": "⟦0⟧. Find, in expanded form, the equation of ⟦1⟧ and of ⟦2⟧.",
+  "t02285": "Replace each ⟦0⟧ by ⟦1⟧.",
+  "t02286": "Reflection in the ⟦0⟧-axis: the vertex moves from ⟦1⟧ to ⟦2⟧.",
+  "t02287": "Change the sign of the whole output.",
+  "t02288": "Reflection in the ⟦0⟧-axis: the vertex moves to ⟦1⟧.",
+  "t02289": "⟦0⟧. Write ⟦1⟧ in expanded form.",
+  "t02290": "The point ⟦0⟧ lies on ⟦1⟧. Which point lies on ⟦2⟧?",
+  "t02291": "Both reflections: both coordinates change sign.",
+  "t02292": "Stretches",
+  "t02293": "Multiplying outside stretches vertically; multiplying inside stretches horizontally by the reciprocal.",
+  "t02294": "Vertical stretch",
+  "t02295": "⟦0⟧. Roots (on the ⟦1⟧-axis) do not move.",
+  "t02296": "Horizontal stretch",
+  "t02297": "⟦0⟧ reaches the old value at ⟦1⟧ divided by ⟦2⟧: ⟦3⟧. The ⟦4⟧-intercept does not move.",
+  "t02298": "Factor less than 1",
+  "t02299": "A stretch with factor ⟦0⟧ squashes the graph to half its size in that direction.",
+  "t02300": "Say “a stretch, stretch factor 3, parallel to the ⟦0⟧-axis”.",
+  "t02301": "y = x(4 − x), the vertical stretch y = 2x(4 − x) and the horizontal stretch y = (x/2)(4 − x/2)",
+  "t02302": "Which stretch?",
+  "t02303": "Describe the transformation that maps ⟦0⟧ onto ⟦1⟧."
+ }
+}

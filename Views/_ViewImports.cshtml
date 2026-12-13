@@ -1,4 +1,7 @@
 ﻿@using SmartSchoolAI
 @using SmartSchoolAI.Models
 @using SmartSchoolAI.ViewModels
+@using SmartSchoolAI.Services.I18n
 @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@* T["English text"]: the text in the user's language (Data/I18n), English when not translated yet. *@
+@inject SmartSchoolAI.Services.I18n.UiText T

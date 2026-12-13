@@ -112,6 +112,20 @@ public class QuestionDto
     /// <see cref="Question.SourceGroupKey"/>), so further parts of it join it instead of repeating the stem.</summary>
     [JsonPropertyName("sourceGroup")]
     public string? SourceGroup { get; set; }
+
+    /// <summary>A question from a past exam paper (imported from a Cambridge paper): shown in English as printed, never
+    /// translated. See <see cref="IsPastPaper"/> for assignments saved before this flag existed.</summary>
+    [JsonPropertyName("pastPaper")]
+    public bool PastPaper { get; set; }
+
+    /// <summary>Whether a question of the list is from a past paper: its own flag, or — for assignments saved before
+    /// the flag — a shared question added from a paper (its source group is a paper's, not "library:…"), or a part of one.</summary>
+    public static bool IsPastPaper(IReadOnlyList<QuestionDto> all, QuestionDto q)
+    {
+        static bool Paper(QuestionDto x) => x.PastPaper || (x.SourceGroup is { } g && !g.StartsWith("library:", StringComparison.Ordinal));
+        if (Paper(q)) return true;
+        return q.GroupId is { } parent && all.FirstOrDefault(x => x.Id == parent) is { } p && Paper(p);
+    }
 }
 
 /// <summary>

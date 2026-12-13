@@ -53,7 +53,7 @@ public static class SchoolTime
 
     /// <summary>A stored UTC time as text on the school's clock.</summary>
     public static string Show(DateTime? utc, string format = "dd MMM yyyy HH:mm", string empty = "—")
-        => utc is { } t ? ToSchool(t).ToString(format, CultureInfo.InvariantCulture) : empty;
+        => utc is { } t ? ToSchool(t).ToString(format, SmartSchoolAI.Services.I18n.UiText.DateCulture) : empty;
 
     /// <summary>e.g. "Tashkent time (UTC+05:00)" — shown next to date fields so the clock is never in doubt.</summary>
     public static string Label
@@ -62,7 +62,7 @@ public static class SchoolTime
         {
             var offset = Zone.GetUtcOffset(DateTime.UtcNow);
             var city   = ZoneId.Contains('/') ? ZoneId[(ZoneId.LastIndexOf('/') + 1)..].Replace('_', ' ') : ZoneId;
-            return $"{city} time (UTC{(offset < TimeSpan.Zero ? "-" : "+")}{offset:hh\\:mm})";
+            return SmartSchoolAI.Services.I18n.UiText.L("{0} time (UTC{1})", SmartSchoolAI.Services.I18n.UiText.L(city), $"{(offset < TimeSpan.Zero ? "-" : "+")}{offset:hh\\:mm}");
         }
     }
 }

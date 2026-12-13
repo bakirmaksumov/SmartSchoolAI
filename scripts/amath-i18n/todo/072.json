@@ -1,0 +1,240 @@
+{
+ "glossary": {
+  "cumulative frequency graph": {
+   "uz": "jamlangan chastota grafigi",
+   "ru": "график накопленных частот"
+  },
+  "mutually exclusive events": {
+   "uz": "birgalikda bo‘lmagan (birgalikdamas) hodisalar",
+   "ru": "несовместные события"
+  },
+  "conditional probability": {
+   "uz": "shartli ehtimollik",
+   "ru": "условная вероятность"
+  },
+  "segment (of a circle)": {
+   "uz": "segment",
+   "ru": "сегмент"
+  },
+  "stem-and-leaf diagram": {
+   "uz": "poya va barg diagrammasi",
+   "ru": "диаграмма «ствол и листья»"
+  },
+  "cumulative frequency": {
+   "uz": "jamlangan chastota",
+   "ru": "накопленная частота"
+  },
+  "without replacement": {
+   "uz": "qaytarmasdan",
+   "ru": "без возвращения"
+  },
+  "key (of a diagram)": {
+   "uz": "shartli belgi (kalit)",
+   "ru": "ключ (условное обозначение)"
+  },
+  "next to each other": {
+   "uz": "yonma-yon",
+   "ru": "рядом друг с другом"
+  },
+  "independent events": {
+   "uz": "erkli (bog‘liq bo‘lmagan) hodisalar",
+   "ru": "независимые события"
+  },
+  "frequency density": {
+   "uz": "chastota zichligi",
+   "ru": "плотность частоты"
+  },
+  "class boundaries": {
+   "uz": "interval chegaralari",
+   "ru": "границы интервала"
+  },
+  "decimal places": {
+   "uz": "verguldan keyingi xonalar",
+   "ru": "знаки после запятой"
+  },
+  "tree diagram": {
+   "uz": "daraxt diagrammasi",
+   "ru": "дерево вероятностей"
+  },
+  "class width": {
+   "uz": "interval kengligi",
+   "ru": "ширина интервала"
+  },
+  "probability": {
+   "uz": "ehtimollik",
+   "ru": "вероятность"
+  },
+  "frequency": {
+   "uz": "chastota",
+   "ru": "частота"
+  },
+  "mid-value": {
+   "uz": "interval o‘rtasi",
+   "ru": "середина интервала"
+  },
+  "histogram": {
+   "uz": "gistogramma",
+   "ru": "гистограмма"
+  },
+  "more than": {
+   "uz": "dan ko‘p",
+   "ru": "больше"
+  },
+  "exit test": {
+   "uz": "yakuniy test",
+   "ru": "итоговый тест"
+  },
+  "equation": {
+   "uz": "tenglama",
+   "ru": "уравнение"
+  },
+  "sequence": {
+   "uz": "ketma-ketlik",
+   "ru": "последовательность"
+  },
+  "exercise": {
+   "uz": "mashq",
+   "ru": "упражнение"
+  },
+  "integer": {
+   "uz": "butun son",
+   "ru": "целое число"
+  },
+  "outcome": {
+   "uz": "elementar hodisa",
+   "ru": "элементарное событие (исход)"
+  },
+  "period": {
+   "uz": "davr",
+   "ru": "период"
+  },
+  "state": {
+   "uz": "yozing (ko‘rsating)",
+   "ru": "укажите"
+  },
+  "curve": {
+   "uz": "egri chiziq",
+   "ru": "кривая"
+  },
+  "event": {
+   "uz": "hodisa",
+   "ru": "событие"
+  },
+  "trial": {
+   "uz": "sinov",
+   "ru": "испытание"
+  },
+  "area": {
+   "uz": "yuza",
+   "ru": "площадь"
+  },
+  "data": {
+   "uz": "ma’lumotlar",
+   "ru": "данные"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t08082": "Dependent events and conditional probability",
+  "t08083": "A tree diagram shows events in sequence. Multiply along branches for “and”, add the end results for “or”, and divide for “given that” — reasoning backwards when needed.",
+  "t08084": "Without replacement",
+  "t08085": "Second-stage probabilities change: ⟦0⟧ then ⟦1⟧.",
+  "t08086": "Reverse conditioning",
+  "t08087": "Given the second outcome, find the first: divide the relevant path by the total of all paths ending that way.",
+  "t08088": "Unknown branches",
+  "t08089": "Form equations from given totals, e.g. ⟦0⟧.",
+  "t08090": "Branches from each point add to 1.",
+  "t08091": "A tree diagram: toast 0.75 or roll 0.25, then jam or no jam with probabilities 0.6/0.4 and 0.3/0.7",
+  "t08092": "toast",
+  "t08093": "roll",
+  "t08094": "jam",
+  "t08095": "no jam",
+  "t08096": "Reasoning backwards",
+  "t08097": "Using the tree, find P(toast | no jam).",
+  "t08098": "Both paths.",
+  "t08099": "Toast path ÷ total.",
+  "t08100": "A bag has 3 black and 5 white pieces. Two are taken without replacement. Find P(both black).",
+  "t08101": "Confusing P(A | B) with P(B | A)",
+  "t08102": "P(toast | no jam) is the branch “no jam after toast”, 0.4.",
+  "t08103": "0.4 is P(no jam | toast). Reversing the condition needs ⟦0⟧.",
+  "t08104": "What is P(no jam | toast)?",
+  "t08105": "Read the branch.",
+  "t08106": "Addition law",
+  "t08107": "Independence",
+  "t08108": "When one object is randomly selected from ⟦0⟧ objects, P(selecting any particular object) ⟦1⟧.",
+  "t08109": "⟦0⟧\nor\n⟦1⟧",
+  "t08110": "In ⟦0⟧ trials, event ⟦1⟧ is expected to occur ⟦2⟧ times.",
+  "t08111": "The addition law for mutually exclusive events is ⟦0⟧.\nThis can be extended for any number of mutually exclusive events:\n⟦1⟧",
+  "t08112": "Using set notation, the addition law for two mutually exclusive events is ⟦0⟧.\n⟦1⟧ and ⟦2⟧ are mutually exclusive when ⟦3⟧; that is, when ⟦4⟧ (⟦5⟧ means the empty set).",
+  "t08113": "For any two events, ⟦0⟧ and ⟦1⟧, ⟦2⟧.",
+  "t08114": "The multiplication law for independent events is ⟦0⟧.\nThis can be extended for any number of independent events:\n⟦1⟧",
+  "t08115": "⟦0⟧ and ⟦1⟧, where ⟦2⟧.",
+  "t08116": "Exit test · Representation of data",
+  "t08117": "The End-of-chapter review exercise of the coursebook. Typed answers are marked when you hand in; graphs and explanations are marked by your teacher. Draw histograms with Segment and Shade; draw cumulative frequency graphs with Point and Smooth curve.",
+  "t08118": "The weights of 220 sausages are summarised in the following table.",
+  "t08119": "State how many sausages weighed between 50 g and 60 g.",
+  "t08120": "On graph paper, draw a histogram to represent the weights of the sausages.",
+  "t08121": "Weight (g)",
+  "t08122": "B1 frequencies 20, 30, 50, 60, 50, 10. M1 frequency density = frequency ÷ class width. A1 heights proportional to 2, 3, 10, 12, 5, 1. B1 bars at boundaries 20, 30, 40, 45, 50, 60, 70 with no gaps, axes labelled.",
+  "t08123": "Class boundaries 20, 30, 40, 45, 50, 60, 70 g; frequency densities 2, 3, 10, 12, 5, 1 (per gram).",
+  "t08124": "The lengths of children’s feet, in centimetres, are classified as 14–16, 17–19, 20–22 and so on. State the lower class boundary, the class width and the class mid-value for the lengths given as 17–19.",
+  "t08125": "lower boundary =",
+  "t08126": "class width =",
+  "t08127": "mid-value =",
+  "t08128": "The class 17–19 covers ⟦0⟧: boundary 16.5, width 3, mid-value 18.",
+  "t08129": "The capacities of ten engines, in litres, are given rounded to 2 decimal places, as follows: 1.86, 2.07, 1.74, 1.08, 1.99, 1.96, 1.83, 1.45, 1.28 and 2.19. These capacities are to be grouped in three classes as 1.0–1.4, 1.5–2.0 and 2.1–2.2.",
+  "t08130": "Find the frequency of the class 1.5–2.0 litres.",
+  "t08131": "frequency =",
+  "t08132": "The class 1.5–2.0 has boundaries 1.45 and 2.05: 1.86, 1.74, 1.99, 1.96, 1.83 and 1.45 — 6 engines.",
+  "t08133": "Write down two words that describe the type of data given about the engines.",
+  "t08134": "quantitative and continuous",
+  "t08135": "quantitative and discrete",
+  "t08136": "qualitative and continuous",
+  "t08137": "qualitative and discrete",
+  "t08138": "Capacities are measured: quantitative and continuous.",
+  "t08139": "Over a 10-day period, Alina recorded the number of text messages she received each day. The following stem-and-leaf diagram shows her results.",
+  "t08140": "Key: 1 | 5 represents 15 messages",
+  "t08141": "On how many days did she receive more than 10 but not more than 15 messages?",
+  "t08142": "days =",
+  "t08143": "13, 14, 14, 15, 15, 15: 6 days.",
+  "t08144": "How many more rows would need to be added to the stem-and-leaf diagram if Alina included data for two extra days on which she received 4 and 36 messages? Explain your answer.",
+  "t08145": "extra rows =",
+  "t08146": "B1 5 rows. B1 the rows 0–4, 20–24, 25–29, 30–34, 35–39 (stems split in fives).",
+  "t08147": "Five rows: 0–4, 20–24, 25–29, 30–34, 35–39.",
+  "t08148": "The following stem-and-leaf diagram shows eight randomly selected numbers between 2 and 4. Given that ⟦0⟧ and that the sum of the eight numbers correct to the nearest integer is 24, find the value of ⟦1⟧ and of ⟦2⟧.",
+  "t08149": "Key: 2 | 1 represents 2.1",
+  "t08150": "Find the value of ⟦0⟧ and of ⟦1⟧.",
+  "t08151": "Sum ⟦0⟧ with ⟦1⟧; it rounds to 24 when ⟦2⟧, and ⟦3⟧ forces ⟦4⟧: ⟦5⟧.",
+  "t08152": "Eighty people downloaded a particular application and recorded the time taken for the download to complete. The times are given in the following table.",
+  "t08153": "Find the number of downloads that completed in 5 to 6 minutes.",
+  "t08154": "On a histogram, the download times from 5 to 6 minutes are represented by a column of height 9.6 cm. Find the height of the column that represents the download times of 6 to 10 minutes.",
+  "t08155": "height =",
+  "t08156": "Densities 48 per minute → 9.6 cm; 14 in 4 minutes = 3.5 per minute → ⟦0⟧ cm.",
+  "t08157": "A histogram is drawn with three columns whose widths are in the ratio 1 : 2 : 4. The frequency densities of these classes are in the ratio 16 : 12 : 3, respectively.",
+  "t08158": "Given that the total frequency of the data is 390, find the frequency of each class.",
+  "t08159": "first class =",
+  "t08160": "second class =",
+  "t08161": "third class =",
+  "t08162": "Frequencies in the ratio ⟦0⟧, i.e. ⟦1⟧: 120, 180, 90.",
+  "t08163": "The classes with the two highest frequencies are to be merged and a new histogram drawn. Given that the height of the column representing the merged classes is to be 30 cm, find the correct height for the remaining column.",
+  "t08164": "Merged: 300 over width 3 → density 100 ↔ 30 cm; remaining: 90 over width 4 → 22.5 ↔ 6.75 cm.",
+  "t08165": "Explain what problems you would encounter if asked to construct a histogram in which the classes with the two lowest frequencies are to be merged.",
+  "t08166": "B1 the two classes are not adjacent (a class lies between them), so they cannot form one continuous class.",
+  "t08167": "The first and third classes are not next to each other: there is a class between them.",
+  "t08168": "The histograms below illustrate the number of hours of sunshine during August in two regions, A and B. Neither region had more than 8 hours of sunshine per day.",
+  "t08169": "Two histograms of hours of sunshine per day in August. Region A: 6, 6, 6, 5, 3, 2, 1, 1 days per hour for 0–1 … 7–8 hours. Region B: 3, 0, 3, 4, 3, 6, 6, 6.",
+  "t08170": "Region A",
+  "t08171": "Region B",
+  "t08172": "Hours of sunshine",
+  "t08173": "Days per hour",
+  "t08174": "Explain how you know that some information for one of the regions has been omitted.",
+  "t08175": "M1 finds the totals from the areas: 30 days (A) and 31 days (B). A1 August has 31 days, so region A is missing one day.",
+  "t08176": "The areas give 30 days for region A and 31 days for region B; August has 31 days, so a day is missing for A.",
+  "t08177": "After studying the histograms, two students make the following statements. Bindu: There was more sunshine in region A than in region B during the first 2 weeks of August. Janet: In August there was less sunshine in region A than in region B. Discuss these statements and decide whether or not you agree with each of them. In each case, explain your reasoning.",
+  "t08178": "Your reasoning…",
+  "t08179": "B1 Bindu cannot be checked: the histograms give no information about particular days. M1 maximum total for A (106 h) and minimum for B (138 h). A1 Janet is right."
+ }
+}

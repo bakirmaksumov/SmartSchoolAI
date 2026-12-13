@@ -16,22 +16,22 @@
 <li class="menu-item @(onMath ? "active open" : "")" data-menu="amath">
   <a href="javascript:void(0);" class="menu-link menu-toggle">
     <i class="menu-icon tf-icons bx bx-calculator"></i>
-    <div>Math materials</div>
+    <div>@T["Math materials"]</div>
   </a>
   <ul class="menu-sub">
     @foreach (var (key, title) in books)
     {
       <li class="menu-item @(onMath && !onReview && !onProgress && book == key ? "active" : "")" data-menu="amath-@key">
-        <a href="/AMath?book=@key" class="menu-link"><div>@title</div></a>
+        <a href="/AMath?book=@key" class="menu-link"><div>@T[title]</div></a>
       </li>
     }
     @if (includeReview)
     {
       <li class="menu-item @(onReview ? "active" : "")" data-menu="amath-review">
-        <a href="/AMath/Review" class="menu-link"><div>Tests to mark</div></a>
+        <a href="/AMath/Review" class="menu-link"><div>@T["Tests to mark"]</div></a>
       </li>
       <li class="menu-item @(onProgress ? "active" : "")" data-menu="amath-progress">
-        <a href="/AMath/Progress" class="menu-link"><div>Class progress</div></a>
+        <a href="/AMath/Progress" class="menu-link"><div>@T["Class progress"]</div></a>
       </li>
     }
   </ul>

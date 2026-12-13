@@ -17,13 +17,13 @@
 @if (Model.TotalPages > 1)
 {
   <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 px-3 py-3 border-top list-pager">
-    <span class="text-muted small" data-pager-summary>Showing @Model.From–@Model.To of @Model.Total</span>
-    <nav aria-label="Pages">
+    <span class="text-muted small" data-pager-summary>@T["Showing {0}–{1} of {2}", Model.From, Model.To, Model.Total]</span>
+    <nav aria-label="@T["Pages"]">
       <ul class="pagination pagination-sm mb-0">
         <li class="page-item @(Model.HasPrevious ? "" : "disabled")">
           @if (Model.HasPrevious)
           {
-            <a class="page-link" href="@Link(Model.Page - 1)" aria-label="Previous page" rel="prev"><i class="bx bx-chevron-left"></i></a>
+            <a class="page-link" href="@Link(Model.Page - 1)" aria-label="@T["Previous page"]" rel="prev"><i class="bx bx-chevron-left"></i></a>
           }
           else
           {
@@ -48,7 +48,7 @@
         <li class="page-item @(Model.HasNext ? "" : "disabled")">
           @if (Model.HasNext)
           {
-            <a class="page-link" href="@Link(Model.Page + 1)" aria-label="Next page" rel="next"><i class="bx bx-chevron-right"></i></a>
+            <a class="page-link" href="@Link(Model.Page + 1)" aria-label="@T["Next page"]" rel="next"><i class="bx bx-chevron-right"></i></a>
           }
           else
           {

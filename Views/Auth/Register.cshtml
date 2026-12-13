@@ -21,8 +21,8 @@
             </a>
           </div>
 
-          <h4 class="mb-2">Create Teacher Account 🎓</h4>
-          <p class="mb-4 text-muted">Register to start managing your classes</p>
+          <h4 class="mb-2">@T["Create Teacher Account 🎓"]</h4>
+          <p class="mb-4 text-muted">@T["Register to start managing your classes"]</p>
 
           @if (!string.IsNullOrEmpty(ViewBag.Error?.ToString()))
           {
@@ -35,22 +35,22 @@
             @Html.AntiForgeryToken()
 
             <div class="mb-3">
-              <label class="form-label">Full Name</label>
+              <label class="form-label">@T["Full Name"]</label>
               <input type="text" class="form-control" name="fullName"
-                     placeholder="Your full name" required autofocus />
+                     placeholder="@T["Your full name"]" required autofocus />
             </div>
 
             <div class="mb-3">
-              <label class="form-label">Email</label>
+              <label class="form-label">@T["Email"]</label>
               <input type="email" class="form-control" name="email"
                      placeholder="your@email.com" required />
             </div>
 
             <div class="mb-3">
-              <label class="form-label">Password</label>
+              <label class="form-label">@T["Password"]</label>
               <div class="input-group input-group-merge">
                 <input type="password" class="form-control" name="password"
-                       placeholder="Min 8 characters" required />
+                       placeholder="@T["Min 8 characters"]" required />
                 <span class="input-group-text cursor-pointer">
                   <i class="bx bx-hide"></i>
                 </span>
@@ -58,10 +58,10 @@
             </div>
 
             <div class="mb-4">
-              <label class="form-label">Confirm Password</label>
+              <label class="form-label">@T["Confirm Password"]</label>
               <div class="input-group input-group-merge">
                 <input type="password" class="form-control" name="confirmPassword"
-                       placeholder="Repeat password" required />
+                       placeholder="@T["Repeat password"]" required />
                 <span class="input-group-text cursor-pointer">
                   <i class="bx bx-hide"></i>
                 </span>
@@ -69,13 +69,13 @@
             </div>
 
             <button class="btn btn-primary d-grid w-100" type="submit">
-              Create Account
+              @T["Create Account"]
             </button>
           </form>
 
           <p class="text-center mt-3">
-            <span>Already have an account?</span>
-            <a href="/Auth/Login"> Sign in</a>
+            <span>@T["Already have an account?"]</span>
+            <a href="/Auth/Login"> @T["Sign in"]</a>
           </p>
 
         </div>

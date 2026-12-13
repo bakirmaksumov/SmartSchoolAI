@@ -1,0 +1,289 @@
+{
+ "glossary": {
+  "segment (of a circle)": {
+   "uz": "segment",
+   "ru": "сегмент"
+  },
+  "significant figures": {
+   "uz": "qiymatli raqamlar",
+   "ru": "значащие цифры"
+  },
+  "stationary point": {
+   "uz": "statsionar (kritik) nuqta",
+   "ru": "стационарная (критическая) точка"
+  },
+  "decimal places": {
+   "uz": "verguldan keyingi xonalar",
+   "ru": "знаки после запятой"
+  },
+  "substitution": {
+   "uz": "o‘rniga qo‘yish",
+   "ru": "подстановка"
+  },
+  "exact value": {
+   "uz": "aniq qiymat",
+   "ru": "точное значение"
+  },
+  "in terms of": {
+   "uz": "orqali ifodalang",
+   "ru": "через (выразите через)"
+  },
+  "integration": {
+   "uz": "integrallash",
+   "ru": "интегрирование"
+  },
+  "show that": {
+   "uz": "ko‘rsating",
+   "ru": "покажите, что"
+  },
+  "asymptote": {
+   "uz": "asimptota",
+   "ru": "асимптота"
+  },
+  "equation": {
+   "uz": "tenglama",
+   "ru": "уравнение"
+  },
+  "identity": {
+   "uz": "ayniyat",
+   "ru": "тождество"
+  },
+  "constant": {
+   "uz": "o‘zgarmas",
+   "ru": "постоянная"
+  },
+  "simplify": {
+   "uz": "soddalashtirmoq",
+   "ru": "упростить"
+  },
+  "interval": {
+   "uz": "oraliq",
+   "ru": "промежуток"
+  },
+  "function": {
+   "uz": "funksiya",
+   "ru": "функция"
+  },
+  "exercise": {
+   "uz": "mashq",
+   "ru": "упражнение"
+  },
+  "integer": {
+   "uz": "butun son",
+   "ru": "целое число"
+  },
+  "expand": {
+   "uz": "qavslarni ochmoq",
+   "ru": "раскрыть скобки"
+  },
+  "sketch": {
+   "uz": "eskizini yasang",
+   "ru": "постройте эскиз"
+  },
+  "circle": {
+   "uz": "aylana",
+   "ru": "окружность"
+  },
+  "radian": {
+   "uz": "radian",
+   "ru": "радиан"
+  },
+  "degree": {
+   "uz": "gradus",
+   "ru": "градус"
+  },
+  "sector": {
+   "uz": "sektor",
+   "ru": "сектор"
+  },
+  "solve": {
+   "uz": "yechmoq",
+   "ru": "решить"
+  },
+  "prove": {
+   "uz": "isbotlang",
+   "ru": "докажите"
+  },
+  "hence": {
+   "uz": "bundan foydalanib",
+   "ru": "отсюда"
+  },
+  "state": {
+   "uz": "yozing (ko‘rsating)",
+   "ru": "укажите"
+  },
+  "curve": {
+   "uz": "egri chiziq",
+   "ru": "кривая"
+  },
+  "root": {
+   "uz": "ildiz",
+   "ru": "корень"
+  },
+  "area": {
+   "uz": "yuza",
+   "ru": "площадь"
+  },
+  "term": {
+   "uz": "had",
+   "ru": "член"
+  },
+  "mode": {
+   "uz": "moda",
+   "ru": "мода"
+  }
+ },
+ "texts": {
+  "t04960": "Using the substitution ⟦0⟧, find ⟦1⟧. Hence show that ⟦2⟧.",
+  "t04961": "M1 ⟦0⟧ and ⟦1⟧. A1 ⟦2⟧. M1 limits ⟦3⟧ and ⟦4⟧. A1 ⟦5⟧. M1 sets ⟦6⟧. A1 the given form.",
+  "t04962": "Use the iterative formula ⟦0⟧ with ⟦1⟧, to find the value of ⟦2⟧ correct to 3 significant figures. Give the result of each iteration to 5 significant figures.",
+  "t04963": "It is given that ⟦0⟧, where ⟦1⟧ is a constant greater than 1.",
+  "t04964": "Show that ⟦0⟧.",
+  "t04965": "M1 integration by parts. A1 ⟦0⟧. M1 limits. A1 ⟦1⟧. A1 rearranges.",
+  "t04966": "Use an iterative formula based on the equation in part a to find the value of ⟦0⟧ correct to 3 decimal places. Use an initial value of 5 and give the result of each iteration to 5 decimal places.",
+  "t04967": "Locating roots by a change of sign or by sketching graphs, and finding them to any accuracy by iteration.",
+  "t04968": "Most equations — ⟦0⟧, ⟦1⟧ — cannot be solved exactly. Instead, first locate a root between two values, then repeat a formula ⟦2⟧ whose results close in on it.",
+  "t04969": "locate a root by sketching two graphs or by a change of sign",
+  "t04970": "rearrange an equation into the form ⟦0⟧",
+  "t04971": "use an iterative formula to find a root to a given accuracy",
+  "t04972": "state the equation satisfied by the limit of an iteration",
+  "t04973": "set up and solve equations arising from calculus and geometry by iteration",
+  "t04974": "A cobweb diagram for x(n+1) = cos x(n) spiralling in to the point where y = cos x meets y = x",
+  "t04975": "Each step goes up to the curve, then across to ⟦0⟧: the iterates spiral in to ⟦1⟧.",
+  "t04976": "Root",
+  "t04977": "A value of ⟦0⟧ that satisfies the equation.",
+  "t04978": "Change of sign",
+  "t04979": "For a continuous ⟦0⟧, a root lies between ⟦1⟧ and ⟦2⟧.",
+  "t04980": "Iterative formula",
+  "t04981": "A rule that produces each approximation from the one before.",
+  "t04982": "Converge",
+  "t04983": "The iterates settle on a limit.",
+  "t04984": "Rearrangement",
+  "t04985": "The equation rewritten as ⟦0⟧.",
+  "t04986": "Cobweb and staircase",
+  "t04987": "Diagrams of an iteration: spiralling in (cobweb) or stepping in (staircase).",
+  "t04988": "Evaluating functions and reading signs.",
+  "t04989": "For ⟦0⟧, find ⟦1⟧.",
+  "t04990": "Find ⟦0⟧ for the same ⟦1⟧.",
+  "t04991": "Solve ⟦0⟧.",
+  "t04992": "Square: ⟦0⟧; keep the positive root.",
+  "t04993": "Finding a starting point",
+  "t04994": "Before computing, locate the root: a sketch shows how many roots there are and roughly where; a change of sign pins one between two values.",
+  "t04995": "Two graphs",
+  "t04996": "Write the equation as ⟦0⟧ and sketch both: each crossing is a root.",
+  "t04997": "Sign change",
+  "t04998": "Rearrange to ⟦0⟧ and evaluate ⟦1⟧ at the two ends.",
+  "t04999": "Continuity matters",
+  "t05000": "⟦0⟧ changes sign between ⟦1⟧ and ⟦2⟧ but has no root — it jumps across an asymptote.",
+  "t05001": "Checking accuracy",
+  "t05002": "⟦0⟧ to 2 d.p. if ⟦1⟧ and ⟦2⟧ have opposite signs.",
+  "t05003": "y = x³ and y = 5 − x crossing once, between x = 1 and x = 2",
+  "t05004": "Locating a root",
+  "t05005": "Show that ⟦0⟧ has a root between ⟦1⟧ and ⟦2⟧.",
+  "t05006": "Negative.",
+  "t05007": "Positive.",
+  "t05008": "⟦0⟧ is continuous and changes sign, so a root lies in ⟦1⟧",
+  "t05009": "Conclude.",
+  "t05010": "⟦0⟧ has a root between consecutive integers ⟦1⟧ and ⟦2⟧, with ⟦3⟧. Find ⟦4⟧.",
+  "t05011": "How many roots has ⟦0⟧?",
+  "t05012": "Sketch ⟦0⟧ (increasing) and ⟦1⟧ (decreasing).",
+  "t05013": "One.",
+  "t05014": "A sign change across an asymptote",
+  "t05015": "⟦0⟧: ⟦1⟧, ⟦2⟧, so ⟦3⟧ has a root between ⟦4⟧ and ⟦5⟧.",
+  "t05016": "⟦0⟧ is not continuous at ⟦1⟧; it jumps from ⟦2⟧ to ⟦3⟧ and never equals ⟦4⟧.",
+  "t05017": "Does ⟦0⟧ have a root between ⟦1⟧ and ⟦2⟧?",
+  "t05018": "Is ⟦0⟧ continuous there?",
+  "t05019": "No: the sign change is caused by the asymptote.",
+  "t05020": "Improving your solution",
+  "t05021": "Rearrange ⟦0⟧ as ⟦1⟧ and repeat ⟦2⟧. If the iterates converge, their limit ⟦3⟧ satisfies ⟦4⟧, and so solves the original equation.",
+  "t05022": "Calculator",
+  "t05023": "Type the start value, press =, then type ⟦0⟧ and press = repeatedly.",
+  "t05024": "When to stop",
+  "t05025": "When two iterates agree to the required accuracy — then check with a sign change.",
+  "t05026": "Not every rearrangement works",
+  "t05027": "If ⟦0⟧ the iterates move away from ⟦1⟧.",
+  "t05028": "Equation of the limit",
+  "t05029": "Put ⟦0⟧ and simplify.",
+  "t05030": "Iterating to a root",
+  "t05031": "Use ⟦0⟧ with ⟦1⟧ to find the root of ⟦2⟧ to 3 decimal places.",
+  "t05032": "Iterates.",
+  "t05033": "They agree to 3 d.p.",
+  "t05034": "The limit solves the equation.",
+  "t05035": "Use ⟦0⟧ with ⟦1⟧ to find the limit to 3 decimal places.",
+  "t05036": "⟦0⟧ — the positive root of ⟦1⟧.",
+  "t05037": "Use ⟦0⟧ with ⟦1⟧ to find the root of ⟦2⟧ to 2 decimal places.",
+  "t05038": "The iterates swing above and below.",
+  "t05039": "Stopping too early",
+  "t05040": "For 3 d.p.: ⟦0⟧, ⟦1⟧ — both round to ⟦2⟧, so stop: ⟦3⟧.",
+  "t05041": "For 3 d.p. continue until two iterates agree to 3 d.p.: ⟦0⟧ give ⟦1⟧.",
+  "t05042": "When can you stop iterating for an answer to 3 d.p.?",
+  "t05043": "When two iterates agree to 2 d.p.",
+  "t05044": "When two iterates agree to 3 d.p.",
+  "t05045": "After three iterations",
+  "t05046": "Match the required accuracy.",
+  "t05047": "When successive iterates agree to 3 d.p.",
+  "t05048": "Using iterative processes to solve problems involving other areas of mathematics",
+  "t05049": "Iteration finishes problems from other topics whose last step is an equation with no exact solution.",
+  "t05050": "Calculus",
+  "t05051": "A stationary point gives ⟦0⟧; an area gives ⟦1⟧.",
+  "t05052": "Segment and sector areas lead to ⟦0⟧.",
+  "t05053": "The given form",
+  "t05054": "Questions usually supply the rearrangement — show the equation leads to it.",
+  "t05055": "Trigonometric iterations need radian mode.",
+  "t05056": "A segment of a circle",
+  "t05057": "A segment has angle ⟦0⟧ with ⟦1⟧. Use ⟦2⟧, ⟦3⟧, to find ⟦4⟧ to 2 decimal places.",
+  "t05058": "Iterates (radians).",
+  "t05059": "Stable to 2 d.p.",
+  "t05060": "⟦0⟧ leads to ⟦1⟧. Iterate from ⟦2⟧ to find ⟦3⟧ to 3 decimal places.",
+  "t05061": "The stationary point of ⟦0⟧ with ⟦1⟧ satisfies ⟦2⟧. Iterate from ⟦3⟧ to find it to 2 decimal places.",
+  "t05062": "⟦0⟧, ⟦1⟧ continuous ⟦2⟧ root in ⟦3⟧",
+  "t05063": "Iteration",
+  "t05064": "Limit",
+  "t05065": "The End-of-chapter review exercise of the coursebook. Typed answers are marked when you hand in; sketches and proofs are marked by your teacher. Angles in degrees to 1 decimal place unless the question asks for 2; exact values where asked.",
+  "t05066": "Sketch the graph of ⟦0⟧ for ⟦1⟧.",
+  "t05067": "Axes from 0° to 180° for your sketch",
+  "t05068": "B1 asymptotes at ⟦0⟧. B1 ∪ branch on ⟦1⟧ with minimum ⟦2⟧. B1 ∩ branch on ⟦3⟧ with maximum ⟦4⟧.",
+  "t05069": "Two branches: a ∪ from the asymptote ⟦0⟧ down to a minimum at ⟦1⟧ and up to ⟦2⟧; a ∩ from ⟦3⟧ up to a maximum at ⟦4⟧ and down towards ⟦5⟧.",
+  "t05070": "By expressing the equation ⟦0⟧ in terms of ⟦1⟧ only, solve the equation for ⟦2⟧.",
+  "t05071": "⟦0⟧: ⟦1⟧ (⟦2⟧ gives ⟦3⟧): ⟦4⟧.",
+  "t05072": "Given that ⟦0⟧, where ⟦1⟧, find the exact value of ⟦2⟧.",
+  "t05073": "sin 2A =",
+  "t05074": "exact, e.g. −√7/4",
+  "t05075": "Solve the equation ⟦0⟧ for ⟦1⟧.",
+  "t05076": "⟦0⟧: ⟦1⟧ or ⟦2⟧: ⟦3⟧.",
+  "t05077": "Solve the equation ⟦0⟧ for ⟦1⟧.",
+  "t05078": "⟦0⟧: ⟦1⟧ or ⟦2⟧: ⟦3⟧.",
+  "t05079": "Prove that ⟦0⟧.",
+  "t05080": "M1 expands both compound angles. A1 exact values. A1 simplifies to ⟦0⟧.",
+  "t05081": "Expand: ⟦0⟧.",
+  "t05082": "Hence solve the equation ⟦0⟧ for ⟦1⟧.",
+  "t05083": "Prove that ⟦0⟧.",
+  "t05084": "Expand: ⟦0⟧.",
+  "t05085": "Hence solve the equation ⟦0⟧ for ⟦1⟧.",
+  "t05086": "Show that the equation ⟦0⟧ can be written in the form ⟦1⟧.",
+  "t05087": "M1 uses ⟦0⟧ with ⟦1⟧. M1 multiplies out. A1 the given form.",
+  "t05088": "Hence solve the equation ⟦0⟧, for ⟦1⟧.",
+  "t05089": "⟦0⟧ or ⟦1⟧: ⟦2⟧.",
+  "t05090": "Prove that ⟦0⟧.",
+  "t05091": "M1 expands both. M1 common denominator ⟦0⟧. A1 numerator ⟦1⟧. A1 ⟦2⟧.",
+  "t05092": "Hence solve the equation ⟦0⟧ for ⟦1⟧.",
+  "t05093": "Express ⟦0⟧ in the form ⟦1⟧, where ⟦2⟧ and ⟦3⟧, giving the exact value of ⟦4⟧ and the value of ⟦5⟧ correct to 2 decimal places.",
+  "t05094": "exact, e.g. √13",
+  "t05095": "Hence solve the equation ⟦0⟧, giving all solutions in the interval ⟦1⟧.",
+  "t05096": "Prove that ⟦0⟧.",
+  "t05097": "M1 expands both. A1 exact values (⟦0⟧, ⟦1⟧). A1 ⟦2⟧.",
+  "t05098": "Hence find the exact value of ⟦0⟧.",
+  "t05099": "exact",
+  "t05100": "With ⟦0⟧: ⟦1⟧.",
+  "t05101": "Hence solve the equation ⟦0⟧ for ⟦1⟧.",
+  "t05102": "Prove the identity ⟦0⟧.",
+  "t05103": "M1 ⟦0⟧. M1 ⟦1⟧. A1 divides by ⟦2⟧.",
+  "t05104": "⟦0⟧, using ⟦1⟧.",
+  "t05105": "Express ⟦0⟧ in the form ⟦1⟧, where ⟦2⟧ and ⟦3⟧. Give the exact value of ⟦4⟧ and the value of ⟦5⟧ correct to 2 decimal places.",
+  "t05106": "⟦0⟧, ⟦1⟧: ⟦2⟧ (0.98 rad).",
+  "t05107": "Write down the greatest value of ⟦0⟧.",
+  "t05108": "greatest value =",
+  "t05109": "Express ⟦0⟧ in the form ⟦1⟧, where ⟦2⟧ and ⟦3⟧. Give the exact value of ⟦4⟧ and the value of ⟦5⟧ correct to 2 decimal places.",
+  "t05110": "Solve the equation ⟦0⟧ for ⟦1⟧."
+ }
+}

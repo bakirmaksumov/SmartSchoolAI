@@ -9,7 +9,7 @@
 <div class="row mb-4">
   <div class="col">
     <h4 class="fw-bold py-3 mb-0">
-      <span class="text-muted fw-light">SmartSchool AI /</span> My Profile
+      <span class="text-muted fw-light">SmartSchool AI /</span> @T["My Profile"]
     </h4>
   </div>
 </div>
@@ -44,8 +44,8 @@
           <img id="avatarPreview" src="@avatarSrc"
                class="rounded-circle border"
                style="width:100px;height:100px;object-fit:cover;cursor:pointer;"
-               alt="Profile photo"
-               title="Click to change photo"
+               alt="@T["Profile photo"]"
+               title="@T["Click to change photo"]"
                onclick="document.getElementById('photoInput').click()" />
           <span class="position-absolute bottom-0 end-0 badge rounded-circle bg-primary p-1"
                 style="cursor:pointer;" onclick="document.getElementById('photoInput').click()">
@@ -54,7 +54,7 @@
         </div>
 
         <h5 class="mb-0" id="displayName">@Model.FullName</h5>
-        <small class="text-muted">@Model.Role</small>
+        <small class="text-muted">@T[Model.Role ?? ""]</small>
         @if (!string.IsNullOrEmpty(Model.School))
         {
           <p class="text-muted small mt-1 mb-0"><i class="bx bx-building-house me-1"></i>@Model.School</p>
@@ -69,10 +69,10 @@
                  class="d-none" onchange="previewAndSubmit(this)" />
           <button type="button" class="btn btn-outline-primary btn-sm"
                   onclick="document.getElementById('photoInput').click()">
-            <i class="bx bx-camera me-1"></i> Change Photo
+            <i class="bx bx-camera me-1"></i> @T["Change Photo"]
           </button>
         </form>
-        <small class="text-muted d-block mt-1">JPG, PNG or WEBP · max 2 MB</small>
+        <small class="text-muted d-block mt-1">@T["JPG, PNG or WEBP · max 2 MB"]</small>
 
       </div>
     </div>
@@ -81,7 +81,7 @@
     <div class="card card-hover mt-4">
       <div class="card-header border-bottom py-3">
         <h5 class="mb-0 fw-bold text-primary">
-          <i class="bx bx-award me-1 text-danger"></i> EduSchool Academic Achievements
+          <i class="bx bx-award me-1 text-danger"></i> @T["EduSchool Academic Achievements"]
         </h5>
       </div>
       <div class="card-body py-3">
@@ -90,8 +90,8 @@
             <i class="bx bx-award fs-3 text-primary"></i>
           </div>
           <div>
-            <h6 class="mb-0 fw-bold">EduSchool Scholar</h6>
-            <small class="text-muted">Completed 5+ assignments with high accuracy</small>
+            <h6 class="mb-0 fw-bold">@T["EduSchool Scholar"]</h6>
+            <small class="text-muted">@T["Completed 5+ assignments with high accuracy"]</small>
           </div>
         </div>
         <div class="d-flex align-items-center mb-3">
@@ -99,8 +99,8 @@
             <i class="bx bx-target-lock fs-3 text-danger"></i>
           </div>
           <div>
-            <h6 class="mb-0 fw-bold">Math Master</h6>
-            <small class="text-muted">Achieved 100% on Math Quizzes</small>
+            <h6 class="mb-0 fw-bold">@T["Math Master"]</h6>
+            <small class="text-muted">@T["Achieved 100% on Math Quizzes"]</small>
           </div>
         </div>
         <div class="d-flex align-items-center">
@@ -108,8 +108,8 @@
             <i class="bx bx-time-five fs-3" style="color:var(--wiut-gold);"></i>
           </div>
           <div>
-            <h6 class="mb-0 fw-bold">Early Bird</h6>
-            <small class="text-muted">Submitted assignment 24h before deadline</small>
+            <h6 class="mb-0 fw-bold">@T["Early Bird"]</h6>
+            <small class="text-muted">@T["Submitted assignment 24h before deadline"]</small>
           </div>
         </div>
       </div>
@@ -120,9 +120,9 @@
   <div class="col-md-8 mb-4">
     <div class="card">
       <div class="card-header d-flex justify-content-between align-items-center">
-        <h5 class="mb-0">Profile Details</h5>
+        <h5 class="mb-0">@T["Profile Details"]</h5>
         <button type="button" class="btn btn-primary btn-sm" id="editBtn" onclick="enableEdit()">
-          <i class="bx bx-edit me-1"></i> Edit Profile
+          <i class="bx bx-edit me-1"></i> @T["Edit Profile"]
         </button>
       </div>
       <div class="card-body">
@@ -132,43 +132,43 @@
 
           <div class="row mb-3">
             <div class="col-md-6">
-              <label class="form-label">First Name</label>
+              <label class="form-label">@T["First Name"]</label>
               <input type="text" class="form-control" name="firstName"
                      value="@Model.FirstName" id="inp_firstName" readonly />
             </div>
             <div class="col-md-6">
-              <label class="form-label">Last Name</label>
+              <label class="form-label">@T["Last Name"]</label>
               <input type="text" class="form-control" name="lastName"
                      value="@Model.LastName" id="inp_lastName" readonly />
             </div>
           </div>
 
           <div class="mb-3">
-            <label class="form-label">Email</label>
+            <label class="form-label">@T["Email"]</label>
             <input type="email" class="form-control" name="email"
                    value="@Model.Email" id="inp_email" readonly />
           </div>
 
           <div class="mb-3">
-            <label class="form-label">School</label>
+            <label class="form-label">@T["School"]</label>
             <input type="text" class="form-control" name="school"
                    value="@Model.School" id="inp_school"
-                   placeholder="Your school or institution" readonly />
+                   placeholder="@T["Your school or institution"]" readonly />
           </div>
 
           <div class="mb-4">
-            <label class="form-label">Bio <span class="text-muted small">(optional)</span></label>
+            <label class="form-label">@T["Bio"] <span class="text-muted small">@T["(optional)"]</span></label>
             <textarea class="form-control" name="bio" id="inp_bio" rows="3"
-                      placeholder="A short description about yourself..." readonly>@Model.Bio</textarea>
+                      placeholder="@T["A short description about yourself..."]" readonly>@Model.Bio</textarea>
           </div>
 
           @* Action buttons — hidden until Edit is clicked *@
           <div id="formActions" class="d-none d-flex gap-2">
             <button type="submit" class="btn btn-primary">
-              <i class="bx bx-save me-1"></i> Save Changes
+              <i class="bx bx-save me-1"></i> @T["Save Changes"]
             </button>
             <button type="button" class="btn btn-outline-secondary" onclick="cancelEdit()">
-              Cancel
+              @T["Cancel"]
             </button>
           </div>
         </form>

@@ -1,0 +1,265 @@
+{
+ "glossary": {
+  "cumulative frequency graph": {
+   "uz": "jamlangan chastota grafigi",
+   "ru": "график накопленных частот"
+  },
+  "stem-and-leaf diagram": {
+   "uz": "poya va barg diagrammasi",
+   "ru": "диаграмма «ствол и листья»"
+  },
+  "cumulative frequency": {
+   "uz": "jamlangan chastota",
+   "ru": "накопленная частота"
+  },
+  "key (of a diagram)": {
+   "uz": "shartli belgi (kalit)",
+   "ru": "ключ (условное обозначение)"
+  },
+  "frequency density": {
+   "uz": "chastota zichligi",
+   "ru": "плотность частоты"
+  },
+  "class boundaries": {
+   "uz": "interval chegaralari",
+   "ru": "границы интервала"
+  },
+  "range (of data)": {
+   "uz": "variatsiya kengligi",
+   "ru": "размах"
+  },
+  "upper quartile": {
+   "uz": "yuqori kvartil",
+   "ru": "верхний квартиль"
+  },
+  "straight line": {
+   "uz": "to‘g‘ri chiziq",
+   "ru": "прямая"
+  },
+  "exact value": {
+   "uz": "aniq qiymat",
+   "ru": "точное значение"
+  },
+  "class width": {
+   "uz": "interval kengligi",
+   "ru": "ширина интервала"
+  },
+  "percentile": {
+   "uz": "protsentil",
+   "ru": "процентиль"
+  },
+  "frequency": {
+   "uz": "chastota",
+   "ru": "частота"
+  },
+  "mid-value": {
+   "uz": "interval o‘rtasi",
+   "ru": "середина интервала"
+  },
+  "histogram": {
+   "uz": "gistogramma",
+   "ru": "гистограмма"
+  },
+  "more than": {
+   "uz": "dan ko‘p",
+   "ru": "больше"
+  },
+  "midpoint": {
+   "uz": "o‘rta nuqta",
+   "ru": "середина отрезка"
+  },
+  "quartile": {
+   "uz": "kvartil",
+   "ru": "квартиль"
+  },
+  "at least": {
+   "uz": "kamida",
+   "ru": "не менее"
+  },
+  "at most": {
+   "uz": "ko‘pi bilan",
+   "ru": "не более"
+  },
+  "period": {
+   "uz": "davr",
+   "ru": "период"
+  },
+  "median": {
+   "uz": "mediana",
+   "ru": "медиана"
+  },
+  "range": {
+   "uz": "qiymatlar sohasi",
+   "ru": "множество значений"
+  },
+  "curve": {
+   "uz": "egri chiziq",
+   "ru": "кривая"
+  },
+  "area": {
+   "uz": "yuza",
+   "ru": "площадь"
+  },
+  "data": {
+   "uz": "ma’lumotlar",
+   "ru": "данные"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t08180": "Bindu: we cannot tell — the histograms do not show which days had the sunshine. Janet: true — region A had at most 106 hours, region B at least 138 hours.",
+  "t08181": "A hotel has 90 rooms. The table summarises information about the number of rooms occupied each day for a period of 200 days.",
+  "t08182": "Draw a cumulative frequency graph on graph paper to illustrate this information.",
+  "t08183": "Your cumulative frequency graph",
+  "t08184": "Rooms occupied",
+  "t08185": "Cumulative frequency",
+  "t08186": "Axes for your cumulative frequency graph",
+  "t08187": "M1 cumulative frequencies 10, 42, 104, 154, 182, 200. M1 plotted at the upper class boundaries (20.5, 40.5, …). A1 all points correct. A1 joined, axes labelled.",
+  "t08188": "Plot (20.5, 10), (40.5, 42), (50.5, 104), (60.5, 154), (70.5, 182), (90.5, 200) and join with a smooth curve or straight lines.",
+  "t08189": "Estimate the number of days when more than 30 rooms were occupied.",
+  "t08190": "About ⟦0⟧ (174 to 180).",
+  "t08191": "On 75% of the days at most ⟦0⟧ rooms were occupied. Estimate the value of ⟦1⟧.",
+  "t08192": "At cumulative frequency 150: ⟦0⟧ (58 to 60).",
+  "t08193": "Types of data; stem-and-leaf diagrams; histograms with frequency density; cumulative frequency graphs; choosing and comparing representations.",
+  "t08194": "Before calculating anything, look at the data. A stem-and-leaf diagram keeps every value; a histogram shows the shape of grouped continuous data, with area standing for frequency; a cumulative frequency graph lets you read off medians, quartiles and “how many more than”.",
+  "t08195": "classify data as qualitative or quantitative, discrete or continuous",
+  "t08196": "draw and read stem-and-leaf diagrams, including back-to-back ones",
+  "t08197": "use class boundaries and frequency density to draw histograms",
+  "t08198": "draw cumulative frequency graphs and estimate from them",
+  "t08199": "choose a suitable representation and compare data sets",
+  "t08200": "mass (g)",
+  "t08201": "frequency density",
+  "t08202": "A histogram with unequal class widths: 20–30, 30–40, 40–45, 45–50, 50–60 and 60–70 grams",
+  "t08203": "Height is frequency density, so the area of each bar is its frequency: the narrow 40–45 g class holds ⟦0⟧ items.",
+  "t08204": "Qualitative / quantitative",
+  "t08205": "colour / mass",
+  "t08206": "Descriptive categories, or numerical values.",
+  "t08207": "Discrete / continuous",
+  "t08208": "goals scored / time",
+  "t08209": "Separate values, or any value in a range.",
+  "t08210": "Class boundaries",
+  "t08211": "⟦0⟧ to ⟦1⟧",
+  "t08212": "Where one class ends and the next begins, allowing for rounding.",
+  "t08213": "The height of a histogram bar.",
+  "t08214": "number of values ⟦0⟧ each upper boundary",
+  "t08215": "A running total, plotted at upper class boundaries.",
+  "t08216": "Stem-and-leaf diagram",
+  "t08217": "Each value split into a stem and a leaf, with a key.",
+  "t08218": "Totals and rates from tables.",
+  "t08219": "A class contains 24 values and has width 4. What is its frequency density?",
+  "t08220": "Cumulative frequencies are 12 (below 20) and 42 (below 40). How many values lie between 20 and 40?",
+  "t08221": "What is the midpoint of the class ⟦0⟧?",
+  "t08222": "Average of the boundaries.",
+  "t08223": "Types of data",
+  "t08224": "The type of data decides which diagrams and calculations make sense.",
+  "t08225": "Discrete",
+  "t08226": "Counts: number of cars, shoe sizes.",
+  "t08227": "Continuous",
+  "t08228": "Measurements: lengths, times, masses — always rounded when recorded.",
+  "t08229": "“1.86 litres to 2 d.p.” means ⟦0⟧.",
+  "t08230": "Grouping",
+  "t08231": "Large data sets are grouped into classes, losing individual values.",
+  "t08232": "Lengths are recorded to the nearest cm in classes ⟦0⟧, ⟦1⟧, …. Find the boundaries, width and mid-value of ⟦2⟧.",
+  "t08233": "Boundaries ⟦0⟧ and ⟦1⟧",
+  "t08234": "Halfway between classes.",
+  "t08235": "Width ⟦0⟧, mid-value ⟦1⟧",
+  "t08236": "Difference and average.",
+  "t08237": "Times are recorded to the nearest second in classes ⟦0⟧, ⟦1⟧, …. Find the upper boundary of ⟦2⟧.",
+  "t08238": "Halfway to the next class.",
+  "t08239": "The number of pupils in a class is:",
+  "t08240": "Qualitative",
+  "t08241": "Discrete quantitative",
+  "t08242": "Continuous quantitative",
+  "t08243": "A count.",
+  "t08244": "Discrete.",
+  "t08245": "Representation of discrete data: stem-and-leaf diagrams",
+  "t08246": "A stem-and-leaf diagram is an ordered list drawn sideways: it shows the shape and keeps every value.",
+  "t08247": "Always a key",
+  "t08248": "Without it, ⟦0⟧ could mean 21, 2.1 or 210.",
+  "t08249": "Ordered leaves",
+  "t08250": "Leaves increase away from the stem.",
+  "t08251": "Split stems",
+  "t08252": "Rows for leaves 0–4 and 5–9 spread out crowded data; empty rows must still be shown.",
+  "t08253": "Back-to-back",
+  "t08254": "Two data sets share one stem, leaves going left and right.",
+  "t08255": "Reading a diagram",
+  "t08256": "⟦0⟧; ⟦1⟧; ⟦2⟧; ⟦3⟧ (Key ⟦4⟧ = 15). How many values are more than 10 but at most 15?",
+  "t08257": "Read along the rows.",
+  "t08258": "⟦0⟧ values",
+  "t08259": "Count.",
+  "t08260": "In that diagram, what is the largest value?",
+  "t08261": "Last leaf of the last row.",
+  "t08262": "How many values are in the diagram?",
+  "t08263": "Count the leaves.",
+  "t08264": "Representation of continuous data: histograms",
+  "t08265": "In a histogram the area of each bar represents frequency. With unequal class widths, the height must be the frequency density.",
+  "t08266": "Use boundaries",
+  "t08267": "Bars run between class boundaries with no gaps.",
+  "t08268": "Scale problems",
+  "t08269": "If a bar of height ⟦0⟧ represents a known frequency, find the cm per unit of frequency density.",
+  "t08270": "From cumulative data",
+  "t08271": "Subtract consecutive cumulative frequencies first.",
+  "t08272": "Histograms show skew and spread at a glance.",
+  "t08273": "Frequency densities",
+  "t08274": "Classes ⟦0⟧ g (40 items) and ⟦1⟧ g (40 items). Find their frequency densities.",
+  "t08275": "⟦0⟧ and ⟦1⟧",
+  "t08276": "The narrow class is twice as tall.",
+  "t08277": "A class ⟦0⟧ has frequency 12. On a histogram the class ⟦1⟧ (frequency 40) has height 8 cm. Find the height for ⟦2⟧.",
+  "t08278": "height (cm) =",
+  "t08279": "Densities 40 and 4.",
+  "t08280": "⟦0⟧ cm.",
+  "t08281": "A bar of width 5 and height 3.2 (frequency density). What frequency does it represent?",
+  "t08282": "Area.",
+  "t08283": "Plotting frequency instead of frequency density",
+  "t08284": "Classes 0–10 (frequency 20) and 10–40 (frequency 30): bars of heights 20 and 30.",
+  "t08285": "The wide bar then looks far bigger than it is. Heights should be ⟦0⟧ and ⟦1⟧, so that areas are 20 and 30.",
+  "t08286": "What height should the class 10–40 (frequency 30) have?",
+  "t08287": "Representation of continuous data: cumulative frequency graphs",
+  "t08288": "Plot cumulative frequency against upper class boundaries and join with a smooth curve (or straight lines). Read across from a frequency to estimate a value, or up from a value to estimate a count.",
+  "t08289": "Start at zero",
+  "t08290": "Plot ⟦0⟧.",
+  "t08291": "“More than”",
+  "t08292": "Subtract the reading from the total.",
+  "t08293": "Percentiles",
+  "t08294": "The 75th percentile is read at ⟦0⟧.",
+  "t08295": "Estimates",
+  "t08296": "Readings assume values spread evenly within classes.",
+  "t08297": "rooms occupied",
+  "t08298": "cumulative frequency",
+  "t08299": "A cumulative frequency curve for 200 days, rising steeply between 40 and 60 rooms",
+  "t08300": "Reading a quartile",
+  "t08301": "Cumulative frequencies at upper boundaries ⟦0⟧ and ⟦1⟧ are ⟦2⟧ and ⟦3⟧ (out of 200). Estimate the upper quartile.",
+  "t08302": "⟦0⟧ at ⟦1⟧",
+  "t08303": "Interpolate in the class.",
+  "t08304": "With cumulative frequencies 12 at 20.5 and 42 at 40.5 (out of 200), estimate how many values exceed 30.5.",
+  "t08305": "About 27 are below 30.5.",
+  "t08306": "For 80 values, at which cumulative frequency do you read the median?",
+  "t08307": "Comparing different data representations",
+  "t08308": "Each diagram suits some questions and hides others.",
+  "t08309": "Small data sets",
+  "t08310": "Stem-and-leaf diagrams keep exact values.",
+  "t08311": "Histograms and cumulative frequency graphs lose individual values.",
+  "t08312": "What a diagram cannot show",
+  "t08313": "A histogram of daily sunshine cannot tell you which days were sunny.",
+  "t08314": "Totals",
+  "t08315": "Compare the areas (or final cumulative frequencies) to check nothing is missing.",
+  "t08316": "Checking a histogram",
+  "t08317": "A histogram for August (31 days) has bars of width 2 and densities 1, 2, 4, 7. Is any data missing?",
+  "t08318": "Area ⟦0⟧",
+  "t08319": "Frequencies.",
+  "t08320": "⟦0⟧: three days are missing",
+  "t08321": "Compare with the total.",
+  "t08322": "Which representation lets you find the exact median of 15 values?",
+  "t08323": "Histogram",
+  "t08324": "Cumulative frequency graph",
+  "t08325": "Which keeps every value?",
+  "t08326": "Stem-and-leaf.",
+  "t08327": "bar area ⟦0⟧ frequency",
+  "t08328": "Quartiles from cf",
+  "t08329": "⟦0⟧ at ⟦1⟧",
+  "t08330": "Discrete data can take only certain values.\nContinuous data can take any value, possibly within a limited range."
+ }
+}

@@ -214,7 +214,10 @@
         g.indeterminate = n > 0 && n < mine.length;
       });
     };
-    boxes.forEach(b => { b.checked = chosen.has(b.value); b.addEventListener("change", update); });
+    // A box ticked before this script ran (a quick click while the page was still loading) stays ticked.
+    if (all?.checked) boxes.forEach(b => b.checked = true);
+    groups.filter(g => g.checked).forEach(g => inGroup(g).forEach(b => b.checked = true));
+    boxes.forEach(b => { b.checked = b.checked || chosen.has(b.value); b.addEventListener("change", update); });
     all?.addEventListener("change", e => { boxes.forEach(b => b.checked = e.target.checked); update(); });
     // A question's checkbox selects all its matched parts at once.
     groups.forEach(g => g.addEventListener("change", () => { inGroup(g).forEach(b => b.checked = g.checked); update(); }));

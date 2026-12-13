@@ -1,0 +1,335 @@
+{
+ "glossary": {
+  "tangent (to a curve)": {
+   "uz": "urinma",
+   "ru": "касательная"
+  },
+  "significant figures": {
+   "uz": "qiymatli raqamlar",
+   "ru": "значащие цифры"
+  },
+  "indefinite integral": {
+   "uz": "aniqmas integral",
+   "ru": "неопределённый интеграл"
+  },
+  "decimal places": {
+   "uz": "verguldan keyingi xonalar",
+   "ru": "знаки после запятой"
+  },
+  "shaded region": {
+   "uz": "bo‘yalgan soha",
+   "ru": "заштрихованная область"
+  },
+  "tangent (tan)": {
+   "uz": "tangens",
+   "ru": "тангенс"
+  },
+  "differentiate": {
+   "uz": "hosilasini toping",
+   "ru": "найдите производную"
+  },
+  "maximum point": {
+   "uz": "maksimum nuqtasi",
+   "ru": "точка максимума"
+  },
+  "minimum point": {
+   "uz": "minimum nuqtasi",
+   "ru": "точка минимума"
+  },
+  "substitution": {
+   "uz": "o‘rniga qo‘yish",
+   "ru": "подстановка"
+  },
+  "scale factor": {
+   "uz": "cho‘zish koeffitsiyenti",
+   "ru": "коэффициент растяжения"
+  },
+  "coefficient": {
+   "uz": "koeffitsiyent",
+   "ru": "коэффициент"
+  },
+  "exact value": {
+   "uz": "aniq qiymat",
+   "ru": "точное значение"
+  },
+  "in terms of": {
+   "uz": "orqali ifodalang",
+   "ru": "через (выразите через)"
+  },
+  "coordinates": {
+   "uz": "koordinatalar",
+   "ru": "координаты"
+  },
+  "integration": {
+   "uz": "integrallash",
+   "ru": "интегрирование"
+  },
+  "derivative": {
+   "uz": "hosila",
+   "ru": "производная"
+  },
+  "chain rule": {
+   "uz": "murakkab funksiya hosilasi qoidasi",
+   "ru": "правило дифференцирования сложной функции"
+  },
+  "show that": {
+   "uz": "ko‘rsating",
+   "ru": "покажите, что"
+  },
+  "asymptote": {
+   "uz": "asimptota",
+   "ru": "асимптота"
+  },
+  "identity": {
+   "uz": "ayniyat",
+   "ru": "тождество"
+  },
+  "variable": {
+   "uz": "o‘zgaruvchi",
+   "ru": "переменная"
+  },
+  "constant": {
+   "uz": "o‘zgarmas",
+   "ru": "постоянная"
+  },
+  "simplify": {
+   "uz": "soddalashtirmoq",
+   "ru": "упростить"
+  },
+  "interval": {
+   "uz": "oraliq",
+   "ru": "промежуток"
+  },
+  "function": {
+   "uz": "funksiya",
+   "ru": "функция"
+  },
+  "gradient": {
+   "uz": "burchak koeffitsiyenti",
+   "ru": "угловой коэффициент"
+  },
+  "integral": {
+   "uz": "integral",
+   "ru": "интеграл"
+  },
+  "exercise": {
+   "uz": "mashq",
+   "ru": "упражнение"
+  },
+  "integer": {
+   "uz": "butun son",
+   "ru": "целое число"
+  },
+  "expand": {
+   "uz": "qavslarni ochmoq",
+   "ru": "раскрыть скобки"
+  },
+  "x-axis": {
+   "uz": "Ox o‘qi (abssissalar o‘qi)",
+   "ru": "ось Ox (ось абсцисс)"
+  },
+  "radian": {
+   "uz": "radian",
+   "ru": "радиан"
+  },
+  "degree": {
+   "uz": "gradus",
+   "ru": "градус"
+  },
+  "hence": {
+   "uz": "bundan foydalanib",
+   "ru": "отсюда"
+  },
+  "state": {
+   "uz": "yozing (ko‘rsating)",
+   "ru": "укажите"
+  },
+  "curve": {
+   "uz": "egri chiziq",
+   "ru": "кривая"
+  },
+  "area": {
+   "uz": "yuza",
+   "ru": "площадь"
+  },
+  "term": {
+   "uz": "had",
+   "ru": "член"
+  }
+ },
+ "texts": {
+  "t04350": "B1 divides: ⟦0⟧. M1 A1 A1 partial fractions. M1 A1 A1 integrates. M1 limits. M1 log laws. A1 ⟦1⟧.",
+  "t04351": "The diagram shows the curve ⟦0⟧ and its minimum point ⟦1⟧.",
+  "t04352": "The curve y = x³ ln x with its minimum point M below the x-axis; the region between the curve, the x-axis and x = 2 is shaded",
+  "t04353": "Find the exact coordinates of ⟦0⟧.",
+  "t04354": "Find the exact area of the shaded region bounded by the curve, the ⟦0⟧-axis and the line ⟦1⟧.",
+  "t04355": "The diagram shows the curve ⟦0⟧ for ⟦1⟧, and its maximum point ⟦2⟧. The shaded region ⟦3⟧ is enclosed by the curve, the ⟦4⟧-axis and the lines ⟦5⟧ and ⟦6⟧.",
+  "t04356": "The curve y = x²/(1 + x³) for x ≥ 0 with its maximum point M; the region R under the curve from x = 1 to x = p is shaded",
+  "t04357": "Find the exact value of the ⟦0⟧-coordinate of ⟦1⟧.",
+  "t04358": "Calculate the value of ⟦0⟧ for which the area of ⟦1⟧ is equal to 1. Give your answer correct to 3 significant figures.",
+  "t04359": "The derivative of tan⁻¹ x and the integral of 1/(x² + a²); integrals of the form k f′(x)/f(x); integration by substitution, by partial fractions and by parts.",
+  "t04360": "This chapter completes the integration toolkit for Paper 3: recognising ⟦0⟧, substituting to simplify, splitting into partial fractions, and integrating products by parts. The skill is choosing the right method.",
+  "t04361": "differentiate ⟦0⟧ and integrate ⟦1⟧",
+  "t04362": "integrate ⟦0⟧ as ⟦1⟧",
+  "t04363": "use a given substitution, changing the limits",
+  "t04364": "integrate rational functions using partial fractions",
+  "t04365": "integrate by parts, including ⟦0⟧ and repeated use",
+  "t04366": "y = tan⁻¹ x, increasing between the asymptotes y = −π/2 and y = π/2",
+  "t04367": "y = tan⁻¹ x",
+  "t04368": "Its gradient ⟦0⟧ is largest at ⟦1⟧ and tends to ⟦2⟧ far out.",
+  "t04369": "Inverse tangent",
+  "t04370": "The derivative that makes ⟦0⟧ possible.",
+  "t04371": "Log form",
+  "t04372": "When the numerator is (a multiple of) the derivative of the denominator.",
+  "t04373": "Substitution",
+  "t04374": "Changing the variable to simplify an integral.",
+  "t04375": "Integration by parts",
+  "t04376": "The reverse of the product rule.",
+  "t04377": "Change of limits",
+  "t04378": "With a substitution, the limits must be converted too.",
+  "t04379": "Derivatives and partial fractions from earlier chapters.",
+  "t04380": "Differentiate ⟦0⟧.",
+  "t04381": "Differentiate ⟦0⟧.",
+  "t04382": "Write ⟦0⟧ as ⟦1⟧. Find ⟦2⟧.",
+  "t04383": "⟦0⟧ (and ⟦1⟧).",
+  "t04384": "Derivative of tan⁻¹ x",
+  "t04385": "If ⟦0⟧ then ⟦1⟧; differentiating implicitly gives ⟦2⟧.",
+  "t04386": "⟦0⟧, in radians.",
+  "t04387": "Typing",
+  "t04388": "Answers can use arctan or tan^-1.",
+  "t04389": "A chain-rule example",
+  "t04390": "Differentiate ⟦0⟧.",
+  "t04391": "Outside, then inside.",
+  "t04392": "Find the gradient of ⟦0⟧ at ⟦1⟧.",
+  "t04393": "Differentiate ⟦0⟧.",
+  "t04394": "Integration of 1/(x² + a²)",
+  "t04395": "Reading the last result backwards, with a scale factor ⟦0⟧.",
+  "t04396": "Spot ⟦0⟧",
+  "t04397": "⟦0⟧ has ⟦1⟧.",
+  "t04398": "Coefficient of ⟦0⟧",
+  "t04399": "⟦0⟧: take it out first.",
+  "t04400": "Not a logarithm",
+  "t04401": "⟦0⟧: the numerator is not the derivative of the denominator.",
+  "t04402": "The area under y = 1/(1 + x²) from 0 to √3, equal to π/3",
+  "t04403": "An inverse-tangent integral",
+  "t04404": "Evaluate ⟦0⟧.",
+  "t04405": "Evaluate ⟦0⟧.",
+  "t04406": "Evaluate ⟦0⟧.",
+  "t04407": "Integration of k f′(x)/f(x)",
+  "t04408": "When the numerator is a multiple of the derivative of the denominator, the integral is a logarithm.",
+  "t04409": "Adjust the constant",
+  "t04410": "Trigonometric cases",
+  "t04411": "⟦0⟧, so ⟦1⟧.",
+  "t04412": "Check first",
+  "t04413": "If the numerator is not a multiple of ⟦0⟧, another method is needed.",
+  "t04414": "The integral of tan",
+  "t04415": "Evaluate ⟦0⟧.",
+  "t04416": "⟦0⟧ is the derivative of ⟦1⟧.",
+  "t04417": "Find the exact value of ⟦0⟧, to 3 decimal places.",
+  "t04418": "Evaluate ⟦0⟧, to 3 decimal places.",
+  "t04419": "Logs where they don’t belong",
+  "t04420": "The derivative of ⟦0⟧ is ⟦1⟧, not ⟦2⟧. This one is ⟦3⟧.",
+  "t04421": "Which integral equals ⟦0⟧?",
+  "t04422": "Numerator = derivative of denominator.",
+  "t04423": "Integration by substitution",
+  "t04424": "Replace an awkward part by a new variable ⟦0⟧, rewrite every ⟦1⟧ and ⟦2⟧, and change the limits.",
+  "t04425": "Three replacements",
+  "t04426": "The function, ⟦0⟧ (from ⟦1⟧), and the limits.",
+  "t04427": "No ⟦0⟧ left",
+  "t04428": "After substituting, the integral must be in ⟦0⟧ only.",
+  "t04429": "Trigonometric substitutions",
+  "t04430": "⟦0⟧ removes ⟦1⟧.",
+  "t04431": "Given substitution",
+  "t04432": "Exam questions usually name the substitution.",
+  "t04433": "A polynomial substitution",
+  "t04434": "Use ⟦0⟧ to evaluate ⟦1⟧.",
+  "t04435": "Replace.",
+  "t04436": "Integrate in ⟦0⟧.",
+  "t04437": "Use ⟦0⟧ to find the exact value of ⟦1⟧.",
+  "t04438": "Use ⟦0⟧ to evaluate ⟦1⟧.",
+  "t04439": "⟦0⟧; limits ⟦1⟧.",
+  "t04440": "The use of partial fractions in integration",
+  "t04441": "Split a rational function into partial fractions; each piece integrates to a logarithm or a power.",
+  "t04442": "Improper first",
+  "t04443": "Divide before splitting if the degree of the top is not lower.",
+  "t04444": "Repeated factors",
+  "t04445": "Combine logs",
+  "t04446": "Use the laws of logarithms to give a single exact answer.",
+  "t04447": "Linear coefficient",
+  "t04448": "Splitting then integrating",
+  "t04449": "Evaluate ⟦0⟧.",
+  "t04450": "Evaluate ⟦0⟧ exactly.",
+  "t04451": "For a product, integrate one factor and differentiate the other, so that the new integral is simpler.",
+  "t04452": "Choose ⟦0⟧",
+  "t04453": "Make ⟦0⟧ the factor that gets simpler when differentiated: a power of ⟦1⟧, or ⟦2⟧.",
+  "t04454": "⟦0⟧ alone",
+  "t04455": "Write ⟦0⟧ with ⟦1⟧, ⟦2⟧.",
+  "t04456": "Twice",
+  "t04457": "⟦0⟧ needs parts twice.",
+  "t04458": "Definite",
+  "t04459": "Two classic examples",
+  "t04460": "Evaluate ⟦0⟧ and ⟦1⟧.",
+  "t04461": "Evaluate ⟦0⟧.",
+  "t04462": "Find the exact value of ⟦0⟧.",
+  "t04463": "The wrong choice of u",
+  "t04464": "For ⟦0⟧, take ⟦1⟧, ⟦2⟧: then ⟦3⟧ appears.",
+  "t04465": "The new integral is harder. Take ⟦0⟧, so that ⟦1⟧ and the power disappears.",
+  "t04466": "For ⟦0⟧, which is ⟦1⟧?",
+  "t04467": "Which is easy to differentiate but hard to integrate?",
+  "t04468": "Further integration",
+  "t04469": "Before integrating, decide which method fits.",
+  "t04470": "Recognition",
+  "t04471": "⟦0⟧: the derivative of ⟦1⟧ is there, so ⟦2⟧.",
+  "t04472": "Use trigonometric identities to reach a standard form.",
+  "t04473": "Rational functions",
+  "t04474": "Partial fractions, or ⟦0⟧, or ⟦1⟧.",
+  "t04475": "Parts — unless one factor is the derivative of the inside of the other.",
+  "t04476": "Evaluate ⟦0⟧.",
+  "t04477": "Reverse chain rule.",
+  "t04478": "Which method suits ⟦0⟧?",
+  "t04479": "⟦0⟧ form",
+  "t04480": "A rational function with linear factors.",
+  "t04481": "Which method suits ⟦0⟧?",
+  "t04482": "Substitution ⟦0⟧",
+  "t04483": "Integration by parts with ⟦0⟧",
+  "t04484": "A product including ⟦0⟧.",
+  "t04485": "By parts, ⟦0⟧.",
+  "t04486": "Standard integral",
+  "t04487": "By parts",
+  "t04488": "⟦0⟧\nThis can be extended to:\n⟦1⟧",
+  "t04489": "⟦0⟧\nThis can be extended to:\n⟦1⟧",
+  "t04490": "The End-of-chapter review exercise of the coursebook. Typed answers are marked when you hand in; “show that” answers are marked by your teacher. Exact answers where asked; for an indefinite integral “+ c” may be written or left out.",
+  "t04491": "Show that ⟦0⟧.",
+  "t04492": "M1 uses ⟦0⟧. A1 integrates to ⟦1⟧. M1 substitutes the limits. A1 the given exact value.",
+  "t04493": "Find the exact value of ⟦0⟧, giving your answer in the form ⟦1⟧, where ⟦2⟧, ⟦3⟧ and ⟦4⟧ are integers.",
+  "t04494": "the fraction inside the logarithm",
+  "t04495": "The diagram shows part of the curve ⟦0⟧. The shaded region ⟦1⟧ is bounded by the curve and by the lines ⟦2⟧, ⟦3⟧ and ⟦4⟧.",
+  "t04496": "The curve y = 2 − x² ln(x + 1) falling from (0, 2); the region R under it from x = 0 to x = 1 is shaded",
+  "t04497": "Use the trapezium rule with 4 intervals to estimate the area of ⟦0⟧ giving your answer correct to 2 decimal places. State, with a reason, whether the trapezium rule gives an under-estimate or an over-estimate of the true value of the area of ⟦1⟧.",
+  "t04498": "area ≈",
+  "t04499": "The estimate is",
+  "t04500": "an under-estimate: the tops of the strips lie below the curve",
+  "t04501": "an over-estimate: the tops of the strips lie above the curve",
+  "t04502": "⟦0⟧; the curve bends downwards, so the trapezia lie under it: an under-estimate.",
+  "t04503": "Find the exact value of ⟦0⟧.",
+  "t04504": "Show that ⟦0⟧.",
+  "t04505": "M1 expands. A1 A1 integrates each term. M1 limits. A1 the given value.",
+  "t04506": "Find ⟦0⟧, where ⟦1⟧ is a positive constant.",
+  "t04507": "in terms of k",
+  "t04508": "Hence find the exact value of ⟦0⟧.",
+  "t04509": "As ⟦0⟧: ⟦1⟧.",
+  "t04510": "Show that ⟦0⟧.",
+  "t04511": "M1 ⟦0⟧. A1 ⟦1⟧. M1 limits. M1 ⟦2⟧. A1 the result.",
+  "t04512": "Find the value of the constant ⟦0⟧ such that ⟦1⟧.",
+  "t04513": "Hence show that ⟦0⟧.",
+  "t04514": "M1 integrates ⟦0⟧. A1 ⟦1⟧. M1 limits. M1 log law. A1 the result.",
+  "t04515": "Show that ⟦0⟧.",
+  "t04516": "M1 ⟦0⟧. M1 ⟦1⟧. A1 the identity.",
+  "t04517": "Hence show that ⟦0⟧.",
+  "t04518": "M1 integrates. M1 limits with exact values. A1 the result.",
+  "t04519": "Find ⟦0⟧.",
+  "t04520": "Show that ⟦0⟧.",
+  "t04521": "M1 ⟦0⟧. A1 ⟦1⟧. M1 limits. A1 the result.",
+  "t04522": "Show that ⟦0⟧ can be written in the form ⟦1⟧."
+ }
+}

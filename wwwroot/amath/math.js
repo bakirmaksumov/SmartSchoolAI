@@ -270,9 +270,9 @@
     const line = l => esc(l).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
     const body = t => t.split(/\r?\n/).map(l => l.startsWith('• ') ? `<li>${line(l.slice(2))}</li>` : `<p>${line(l)}</p>`).join('')
       .replace(/(<li>.*?<\/li>)+/g, s => `<ul>${s}</ul>`);
-    return `<section class="am-keypoints" data-keypoints aria-labelledby="kp-title"><h2 id="kp-title">Key points from the coursebook</h2>`
+    return `<section class="am-keypoints" data-keypoints aria-labelledby="kp-title"><h2 id="kp-title">${window.t ? window.t('Key points from the coursebook') : 'Key points from the coursebook'}</h2>`
       + (book ? `<p class="am-citation">${esc(book)}</p>` : '')
-      + list.map(k => `<div class="am-keypoint" data-keypoint="${esc(k.n)}"><div class="am-keypoint-head">KEY POINT ${esc(k.n)}</div><div class="am-keypoint-body">${body(k.text)}</div></div>`).join('')
+      + list.map(k => `<div class="am-keypoint" data-keypoint="${esc(k.n)}"><div class="am-keypoint-head">${window.t ? window.t('KEY POINT {0}', esc(k.n)) : 'KEY POINT ' + esc(k.n)}</div><div class="am-keypoint-body">${body(k.text)}</div></div>`).join('')
       + '</section>';
   }
 

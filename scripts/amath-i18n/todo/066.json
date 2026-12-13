@@ -1,0 +1,233 @@
+{
+ "glossary": {
+  "continuous random variable": {
+   "uz": "uzluksiz tasodifiy miqdor",
+   "ru": "непрерывная случайная величина"
+  },
+  "binomial distribution": {
+   "uz": "binomial taqsimot",
+   "ru": "биномиальное распределение"
+  },
+  "continuity correction": {
+   "uz": "uzluksizlik tuzatmasi",
+   "ru": "поправка на непрерывность"
+  },
+  "normal approximation": {
+   "uz": "normal yaqinlashish",
+   "ru": "нормальное приближение"
+  },
+  "normal (to a curve)": {
+   "uz": "normal",
+   "ru": "нормаль"
+  },
+  "normal distribution": {
+   "uz": "normal taqsimot",
+   "ru": "нормальное распределение"
+  },
+  "standard deviation": {
+   "uz": "standart chetlanish",
+   "ru": "стандартное отклонение"
+  },
+  "bell-shaped curve": {
+   "uz": "qo‘ng‘iroqsimon egri chiziq",
+   "ru": "колоколообразная кривая"
+  },
+  "range (of data)": {
+   "uz": "variatsiya kengligi",
+   "ru": "размах"
+  },
+  "random variable": {
+   "uz": "tasodifiy miqdor",
+   "ru": "случайная величина"
+  },
+  "probability": {
+   "uz": "ehtimollik",
+   "ru": "вероятность"
+  },
+  "standardise": {
+   "uz": "standartlashtirmoq",
+   "ru": "стандартизировать"
+  },
+  "fewer than": {
+   "uz": "dan kam",
+   "ru": "меньше"
+  },
+  "deviation": {
+   "uz": "chetlanish",
+   "ru": "отклонение"
+  },
+  "at random": {
+   "uz": "tasodifiy ravishda",
+   "ru": "случайным образом"
+  },
+  "parameter": {
+   "uz": "parametr",
+   "ru": "параметр"
+  },
+  "more than": {
+   "uz": "dan ko‘p",
+   "ru": "больше"
+  },
+  "equation": {
+   "uz": "tenglama",
+   "ru": "уравнение"
+  },
+  "variable": {
+   "uz": "o‘zgaruvchi",
+   "ru": "переменная"
+  },
+  "variance": {
+   "uz": "dispersiya",
+   "ru": "дисперсия"
+  },
+  "at most": {
+   "uz": "ko‘pi bilan",
+   "ru": "не более"
+  },
+  "period": {
+   "uz": "davr",
+   "ru": "период"
+  },
+  "sample": {
+   "uz": "tanlanma",
+   "ru": "выборка"
+  },
+  "range": {
+   "uz": "qiymatlar sohasi",
+   "ru": "множество значений"
+  },
+  "curve": {
+   "uz": "egri chiziq",
+   "ru": "кривая"
+  },
+  "trial": {
+   "uz": "sinov",
+   "ru": "испытание"
+  },
+  "area": {
+   "uz": "yuza",
+   "ru": "площадь"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t07451": "A petrol station finds that its daily sales, in litres, are normally distributed with mean 4520 and standard deviation 560. Find on how many days of the year (365 days) the daily sales can be expected to exceed 3900 litres.",
+  "t07452": "days ≈",
+  "t07453": "⟦0⟧: about 315 or 316 days.",
+  "t07454": "The daily sales at another petrol station are ⟦0⟧ litres, where ⟦1⟧ is normally distributed with mean ⟦2⟧ and standard deviation 560. It is given that ⟦3⟧. Find the value of ⟦4⟧.",
+  "t07455": "Find the probability that daily sales at this petrol station exceed 8000 litres on fewer than 2 of 6 randomly chosen days.",
+  "t07456": "The random variable ⟦0⟧ is normally distributed with mean ⟦1⟧ and standard deviation ⟦2⟧. Given that ⟦3⟧, find the probability that a random value of ⟦4⟧ is less than ⟦5⟧.",
+  "t07457": "⟦0⟧ and ⟦1⟧ are continuous random variables. ⟦2⟧ and ⟦3⟧. Find the value of ⟦4⟧, given that ⟦5⟧.",
+  "t07458": "The masses, in kilograms, of ‘giant Botswana cabbages’ have a normal distribution with mean ⟦0⟧ and standard deviation 0.75. It is given that 35.2% of the cabbages have a mass of less than 3 kg. Find the value of ⟦1⟧ and the percentage of cabbages with masses of less than 3.5 kg.",
+  "t07459": "percentage ≈",
+  "t07460": "The ages of the vehicles owned by a large fleet-hire company are normally distributed with mean 43 months and standard deviation ⟦0⟧. The probability that a randomly chosen vehicle is more than ⟦1⟧ years old is 0.28. Find what percentage of the company’s vehicles are less than two years old.",
+  "t07461": "The weights, ⟦0⟧ grams, of bars of soap are normally distributed with mean 125 grams and standard deviation 4.2 grams.",
+  "t07462": "Find the probability that a randomly chosen bar of soap weighs more than 128 grams.",
+  "t07463": "Find the value of ⟦0⟧ such that ⟦1⟧.",
+  "t07464": "Five bars of soap are chosen at random. Find the probability that more than two of the bars each weigh more than 128 grams.",
+  "t07465": "Crates of tea should contain 200 kg, but it is known that 1 out of 45 crates, on average, is underweight. A sample of 630 crates is selected at random.",
+  "t07466": "Find the probability that more than 12 but fewer than 17 crates are underweight.",
+  "t07467": "Given that more than 12 but fewer than 17 crates are underweight, find the probability that more than 14 crates are underweight.",
+  "t07468": "Once a week, Haziq rows his boat from the island where he lives to the mainland. The journey time, ⟦0⟧ minutes, is normally distributed with mean ⟦1⟧ and variance ⟦2⟧.",
+  "t07469": "Given that ⟦0⟧ and that ⟦1⟧, find the values of ⟦2⟧ and ⟦3⟧.",
+  "t07470": "The time taken for Haziq to row back home, ⟦0⟧ minutes, is normally distributed and ⟦1⟧. Given that the variances of ⟦2⟧ and ⟦3⟧ are equal, calculate the mean time taken by Haziq to row back home",
+  "t07471": "min",
+  "t07472": "⟦0⟧: 17.0 min.",
+  "t07473": "the expected number of days over a period of five years (each of 52 weeks) on which Haziq takes more than 25 minutes to row back home.",
+  "t07474": "expected days ≈",
+  "t07475": "⟦0⟧ (about 38 days).",
+  "t07476": "The time taken, ⟦0⟧ seconds, to open a graphics programme on a computer is normally distributed with mean 20 and standard deviation ⟦1⟧. Given that ⟦2⟧, find the value of:",
+  "t07477": "With ⟦0⟧: ⟦1⟧, ⟦2⟧, ⟦3⟧: ⟦4⟧.",
+  "t07478": "⟦0⟧ for which ⟦1⟧.",
+  "t07479": "A law firm has found that their assistants make, on average, one error on every 36 pages that they type. A random sample of 90 typed documents, with a mean of 62 pages per document, is selected. Given that there are more than 140 typing errors in these documents, find an estimate of the probability that there are fewer than 175 typing errors.",
+  "t07480": "5580 pages: ⟦0⟧; ⟦1⟧.",
+  "t07481": "Continuous random variables, the normal distribution and standardising, finding unknown means and standard deviations, modelling, and the normal approximation to the binomial with a continuity correction.",
+  "t07482": "Many measured quantities — heights, masses, times — follow a symmetric bell-shaped curve. The normal distribution ⟦0⟧ describes it; standardising with ⟦1⟧ lets one table of ⟦2⟧ answer every question.",
+  "t07483": "understand probability as area under a density curve",
+  "t07484": "standardise and use ⟦0⟧ to find probabilities",
+  "t07485": "use inverse normal values to find unknown ⟦0⟧, ⟦1⟧ or boundaries",
+  "t07486": "model real situations with the normal distribution",
+  "t07487": "approximate ⟦0⟧ by ⟦1⟧ with a continuity correction",
+  "t07488": "The standard normal curve, with the area to the left of z = 1 shaded by a vertical line",
+  "t07489": "⟦0⟧ is the area to the left of ⟦1⟧.",
+  "t07490": "Continuous random variable",
+  "t07491": "probability = area",
+  "t07492": "A variable taking any value in a range; ⟦0⟧.",
+  "t07493": "Normal distribution",
+  "t07494": "A symmetric bell-shaped distribution with mean ⟦0⟧ and variance ⟦1⟧.",
+  "t07495": "Standardising",
+  "t07496": "Converting to the standard normal ⟦0⟧.",
+  "t07497": "Cumulative probability from the table.",
+  "t07498": "Continuity correction",
+  "t07499": "Using half-units when a continuous distribution approximates a discrete one.",
+  "t07500": "Reading the normal table.",
+  "t07501": "Given ⟦0⟧, find ⟦1⟧.",
+  "t07502": "Given ⟦0⟧, find ⟦1⟧.",
+  "t07503": "Symmetry.",
+  "t07504": "⟦0⟧. Standardise ⟦1⟧.",
+  "t07505": "For a continuous variable, probabilities are areas under a density curve, and the total area is 1.",
+  "t07506": "⟦0⟧ for a continuous variable.",
+  "t07507": "Rounded values",
+  "t07508": "“Rounds to 72” means ⟦0⟧.",
+  "t07509": "Shape",
+  "t07510": "The curve shows where values are concentrated.",
+  "t07511": "Discrete versus continuous",
+  "t07512": "Counts are discrete; measurements are continuous.",
+  "t07513": "A rounded value",
+  "t07514": "⟦0⟧. Find P(X rounds to 72).",
+  "t07515": "Standardise both ends.",
+  "t07516": "Table.",
+  "t07517": "For a continuous ⟦0⟧, ⟦1⟧. What is ⟦2⟧?",
+  "t07518": "Every normal curve is the standard one stretched and shifted, so one table serves all.",
+  "t07519": "Between two values",
+  "t07520": "Given a probability, read ⟦0⟧ backwards, then ⟦1⟧.",
+  "t07521": "Unknown ⟦0⟧ and ⟦1⟧",
+  "t07522": "Two probabilities give two equations ⟦0⟧.",
+  "t07523": "An unknown standard deviation",
+  "t07524": "⟦0⟧ and ⟦1⟧. Find ⟦2⟧ and ⟦3⟧.",
+  "t07525": "Inverse table.",
+  "t07526": "Standardise 11.5.",
+  "t07527": "⟦0⟧. Find ⟦1⟧.",
+  "t07528": "⟦0⟧ and ⟦1⟧. Find ⟦2⟧ to 3 s.f.",
+  "t07529": "Using the variance as σ",
+  "t07530": "The second parameter is the variance: ⟦0⟧, so ⟦1⟧.",
+  "t07531": "For ⟦0⟧, what is ⟦1⟧?",
+  "t07532": "Modelling with the normal distribution",
+  "t07533": "A normal model turns a real question into a probability; expected numbers follow by multiplying by the number of trials.",
+  "t07534": "Combined models",
+  "t07535": "P(more than 2 of 5 bars are heavy) uses a normal probability inside a binomial.",
+  "t07536": "Conditional",
+  "t07537": "Convert years to months, or minutes to seconds, before standardising.",
+  "t07538": "Suitability",
+  "t07539": "A normal model can give impossible negative values if ⟦0⟧ is small compared with ⟦1⟧.",
+  "t07540": "Expected number of days",
+  "t07541": "Daily sales are ⟦0⟧ litres. On how many of 365 days are sales expected to exceed 3200 litres?",
+  "t07542": "Standardise.",
+  "t07543": "⟦0⟧ days",
+  "t07544": "Expected number.",
+  "t07545": "Vehicle ages are ⟦0⟧ months and 20% are over 48 months. Find ⟦1⟧ to 3 s.f.",
+  "t07546": "The normal approximation to the binomial distribution",
+  "t07547": "When ⟦0⟧ is large and ⟦1⟧ not too near 0 or 1, ⟦2⟧ looks normal. Match the mean and variance and correct for continuity.",
+  "t07548": "Between",
+  "t07549": "Why the conditions",
+  "t07550": "They make the binomial roughly symmetric.",
+  "t07551": "Approximate answers",
+  "t07552": "The result is an estimate of the exact binomial probability.",
+  "t07553": "Fewer than 20 rainy days",
+  "t07554": "Each of 30 days is rainy with probability 0.75, independently. Estimate P(fewer than 20 rainy days).",
+  "t07555": "Both conditions hold: ⟦0⟧.",
+  "t07556": "Continuity correction.",
+  "t07557": "1 in 8 customers uses a voucher. Estimate P(at most 7 of 80 customers use one).",
+  "t07558": "No continuity correction",
+  "t07559": "The bar for 7 runs from 6.5 to 7.5: use ⟦0⟧.",
+  "t07560": "Which normal probability approximates ⟦0⟧?",
+  "t07561": "Include the whole bar for 30.",
+  "t07562": "Approximation",
+  "t07563": "⟦0⟧, ⟦1⟧, continuity correction",
+  "t07564": "⟦0⟧ describes a normally distributed random variable.\nWe read this as ‘⟦1⟧ has a normal distribution with mean ⟦2⟧ and variance ⟦3⟧’",
+  "t07565": "The standard normal variable is ⟦0⟧"
+ }
+}

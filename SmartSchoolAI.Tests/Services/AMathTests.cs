@@ -182,7 +182,7 @@ public class AMathTests : IDisposable
     public async Task Controller_RefusesASaveForAnotherAccount_AndOnlyStudentsMaySave()
     {
         var (svc, s) = await StudentAsync();
-        var controller = new AMathController(_db.NewContext(), Catalog, svc, new ExitTestService(_db.NewContext()), new ExerciseProgressService(_db.NewContext()));
+        var controller = new AMathController(_db.NewContext(), Catalog, svc, new ExitTestService(_db.NewContext()), new ExerciseProgressService(_db.NewContext()), new SmartSchoolAI.Services.I18n.MaterialText(Path.GetTempPath()));
         ControllerTestContext.SignIn(controller, s.Id, "s@example.test", "Student");
         var body = new AMathController.SaveProgressBody(Guid.NewGuid(), Guid.NewGuid(), 1, "intro", Json("{}"));   // opened for someone else
         Assert.IsType<ConflictObjectResult>(await controller.SaveProgress("Quadratics", body));

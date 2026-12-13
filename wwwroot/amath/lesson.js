@@ -7,6 +7,8 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
+  // The page's language (window.t, from the layout); {0}, {1} … filled in.
+  const tr = (s, ...a) => window.t ? window.t(s, ...a) : s.replace(/\{(\d+)\}/g, (_, i) => a[i]);
   const m = window.AMathMath, esc = m.esc;
   const config = JSON.parse($('amath-config').textContent);
   const lesson = JSON.parse($('lesson-data').textContent);
@@ -29,11 +31,11 @@
     if (!statusBox) return;
     statusBox.dataset.state = s;
     statusBox.innerHTML = {
-      preview: '<i class="bx bx-show" aria-hidden="true"></i>Preview · progress is not saved', idle: '',
-      saving: '<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>Saving…',
-      saved: '<i class="bx bxs-check-circle" aria-hidden="true"></i>Saved',
-      error: '<i class="bx bx-error-circle" aria-hidden="true"></i>Couldn’t save · <button type="button" id="save-retry">Retry</button>',
-      conflict: '<i class="bx bx-error-circle" aria-hidden="true"></i>Signed in as another student · <a href="">Reload</a>'
+      preview: '<i class="bx bx-show" aria-hidden="true"></i>' + tr('Preview · progress is not saved'), idle: '',
+      saving: '<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>' + tr('Saving…'),
+      saved: '<i class="bx bxs-check-circle" aria-hidden="true"></i>' + tr('Saved'),
+      error: '<i class="bx bx-error-circle" aria-hidden="true"></i>' + tr('Couldn’t save') + ' · <button type="button" id="save-retry">' + tr('Retry') + '</button>',
+      conflict: '<i class="bx bx-error-circle" aria-hidden="true"></i>' + tr('Signed in as another student') + ' · <a href="">' + tr('Reload') + '</a>'
     }[s] ?? '';
     $('save-retry')?.addEventListener('click', () => store.retry());
   }
@@ -67,16 +69,16 @@
     const boxes = q.inputs.map((input, j) => input.kind === 'choice'
       ? `<div class="picks">${input.options.map((t, i) => `<button type="button" class="pick" data-pick="${i}" aria-pressed="${r.pick === i}"><span class="letter">${String.fromCharCode(65 + i)}</span>${t}</button>`).join('')}</div>`
       : `<label>${input.label || ''}<input type="text" maxlength="32" autocomplete="off" spellcheck="false" data-field="${j}" value="${esc(r.inputs[j])}" ${input.placeholder ? `placeholder="${esc(input.placeholder)}"` : ''}></label>`).join('');
-    const feedback = r.status === 'ok' ? 'Correct. ' + q.solution : r.status === 'wrong' ? 'Try again. ' + q.hint : 'Answer every box first.';
+    const feedback = r.status === 'ok' ? tr('Correct.') + ' ' + q.solution : r.status === 'wrong' ? tr('Try again.') + ' ' + q.hint : tr('Answer every box first.');
     return `<form data-question="${id}" class="study-question"><h3>${num ? num + '. ' : ''}${q.prompt}</h3>
       ${q.figure ? `<figure class="am-figure">${m.plot(q.figure)}</figure>` : ''}<div class="study-inputs">${boxes}</div>
-      <div class="actions"><button type="submit" class="secondary">Check answer</button><button type="button" class="text-button" data-solution aria-expanded="${r.show}">${r.show ? 'Hide solution' : 'Show solution'}</button></div>
+      <div class="actions"><button type="submit" class="secondary">${tr('Check answer')}</button><button type="button" class="text-button" data-solution aria-expanded="${r.show}">${r.show ? tr('Hide solution') : tr('Show solution')}</button></div>
       <p class="feedback ${r.status === 'ok' ? 'good' : ''}" role="status" ${r.status ? '' : 'hidden'}>${r.status ? feedback : ''}</p>
       ${r.show ? `<div class="study-solution">${q.solution}</div>` : ''}</form>`;
   }
 
   // ── Slides ───────────────────────────────────────────────────────────────────────────────────────────────────
-  const kicker = s => `${esc(config.course)} · Chapter ${config.number}${s.unit != null ? ' · ' + esc(sections[s.unit].id) : ''}`;
+  const kicker = s => `${esc(config.course)} · ${tr('Chapter {0}', config.number)}${s.unit != null ? ' · ' + esc(sections[s.unit].id) : ''}`;
   const head = (s, title, brief) => `<header><p class="kicker">${kicker(s)} / ${esc(s.label.split(' / ').pop())}</p><h1 id="title" tabindex="-1">${title}</h1>${brief ? `<p class="brief">${brief}</p>` : ''}</header>`;
   const figures = list => (list || []).map(f => `<figure class="am-figure">${m.plot(f)}${f.caption ? `<figcaption>${f.caption}</figcaption>` : ''}</figure>`).join('');
   const linkTo = key => { const n = slides.findIndex(x => x.key === key); return n >= 0 ? '#' + slides[n].hash : '#'; };
@@ -86,16 +88,16 @@
     let html = '';
     switch (s.kind) {
       case 'intro':
-        html = `<header><p class="kicker">${esc(config.course)} · Chapter ${config.number}</p><h1 id="title" tabindex="-1">${esc(lesson.title)}</h1><p class="brief">${lesson.overview.lead}</p></header>
-          <div class="opening-model"><div><h2>In this chapter you will</h2><ul class="am-goals">${lesson.overview.goals.map(g => `<li>${g}</li>`).join('')}</ul></div>${figures(lesson.overview.figures)}</div>
-          <section class="reading-card"><h2>Explore the sections</h2><div class="topic-menu">${sections.map(x => `<a class="study-link" href="${linkTo(`s${x.id.replace('.', '-')}-theory`)}">§${esc(x.id)} · ${esc(x.title)}</a>`).join('')}</div></section>`;
+        html = `<header><p class="kicker">${esc(config.course)} · ${tr('Chapter {0}', config.number)}</p><h1 id="title" tabindex="-1">${esc(lesson.title)}</h1><p class="brief">${lesson.overview.lead}</p></header>
+          <div class="opening-model"><div><h2>${tr('In this chapter you will')}</h2><ul class="am-goals">${lesson.overview.goals.map(g => `<li>${g}</li>`).join('')}</ul></div>${figures(lesson.overview.figures)}</div>
+          <section class="reading-card"><h2>${tr('Explore the sections')}</h2><div class="topic-menu">${sections.map(x => `<a class="study-link" href="${linkTo(`s${x.id.replace('.', '-')}-theory`)}">§${esc(x.id)} · ${esc(x.title)}</a>`).join('')}</div></section>`;
         break;
       case 'vocab':
-        html = head(s, 'Speak the language of ' + esc(lesson.title.toLowerCase()), 'Read the example on each card and explain the term in your own words, then open the card to compare.')
+        html = head(s, tr('Speak the language of {0}', esc(lesson.title.toLowerCase())), tr('Read the example on each card and explain the term in your own words, then open the card to compare.'))
           + `<div class="readgrid">${lesson.vocab.map(([t, ex, d]) => `<details class="reading-card"><summary><strong>${t}</strong><span class="vocab-equation">${ex}</span></summary><p>${d}</p></details>`).join('')}</div>`;
         break;
       case 'warmup':
-        html = head(s, 'Before you start', lesson.warmupBrief || 'Three quick checks of what this chapter builds on.') + lesson.warmup.map((_, j) => question('w-' + j, j + 1)).join('');
+        html = head(s, tr('Before you start'), lesson.warmupBrief || tr('Three quick checks of what this chapter builds on.')) + lesson.warmup.map((_, j) => question('w-' + j, j + 1)).join('');
         break;
       case 'theory':
         html = head(s, esc(sec.title), sec.theory.lead) + (sec.theory.rule ? `<div class="rule">${sec.theory.rule}</div>` : '')
@@ -103,41 +105,41 @@
         break;
       case 'worked': {
         const w = sec.worked, max = w.steps.length, count = Math.min(max, Math.max(0, Number(state.steps[s.unit]) || 0));
-        html = head(s, esc(w.title), 'Write your own first line before you reveal the solution. Each step says why.')
-          + `<section class="reading-card" id="worked"><p class="eyebrow">Question</p><h2>${w.problem}</h2>${figures(w.figures)}<ol class="worked-list">${w.steps.slice(0, count).map(([step, why]) => `<li><div class="equation">${step}</div><p>${why}</p></li>`).join('')}</ol>
-            <div class="actions"><button class="primary" type="button" data-step="one" ${count === max ? 'disabled' : ''}>${count === max ? 'Solution complete' : count ? 'Reveal next step' : 'Reveal first step'}</button>
-            <button class="text-button" type="button" data-step="all" ${count === max ? 'disabled' : ''}>Show all steps</button>${count ? '<button class="text-button" type="button" data-step="reset">Start again</button>' : ''}</div></section>`;
+        html = head(s, esc(w.title), tr('Write your own first line before you reveal the solution. Each step says why.'))
+          + `<section class="reading-card" id="worked"><p class="eyebrow">${tr('Question')}</p><h2>${w.problem}</h2>${figures(w.figures)}<ol class="worked-list">${w.steps.slice(0, count).map(([step, why]) => `<li><div class="equation">${step}</div><p>${why}</p></li>`).join('')}</ol>
+            <div class="actions"><button class="primary" type="button" data-step="one" ${count === max ? 'disabled' : ''}>${count === max ? tr('Solution complete') : count ? tr('Reveal next step') : tr('Reveal first step')}</button>
+            <button class="text-button" type="button" data-step="all" ${count === max ? 'disabled' : ''}>${tr('Show all steps')}</button>${count ? `<button class="text-button" type="button" data-step="reset">${tr('Start again')}</button>` : ''}</div></section>`;
         break;
       }
       case 'practice':
-        html = head(s, esc(sec.title), 'Solve on paper, then check each answer. Fractions, surds (√) and π can be typed.') + sec.practice.map((_, j) => question(`p-${s.unit}-${j}`, j + 1)).join('');
+        html = head(s, esc(sec.title), tr('Solve on paper, then check each answer. Fractions, surds (√) and π can be typed.')) + sec.practice.map((_, j) => question(`p-${s.unit}-${j}`, j + 1)).join('');
         break;
       case 'error': {
         const mk = sec.mistake;
-        html = head(s, esc(mk.title), 'Read this student’s working. Find the step that goes wrong.') + `<blockquote class="student-work">${mk.work}</blockquote>`
-          + (mk.question ? question('e-' + s.unit, 0) : '') + `<details class="method"><summary>Why it goes wrong</summary><p>${mk.fix}</p></details>`
-          + `<label class="reading-card reflection">Explain the correction in your own words<textarea id="study-note" maxlength="2000" placeholder="The mistake is…">${esc(state.notes[s.unit] || '')}</textarea><small>Your notes are saved with your progress.</small></label>`;
+        html = head(s, esc(mk.title), tr('Read this student’s working. Find the step that goes wrong.')) + `<blockquote class="student-work">${mk.work}</blockquote>`
+          + (mk.question ? question('e-' + s.unit, 0) : '') + `<details class="method"><summary>${tr('Why it goes wrong')}</summary><p>${mk.fix}</p></details>`
+          + `<label class="reading-card reflection">${tr('Explain the correction in your own words')}<textarea id="study-note" maxlength="2000" placeholder="${tr('The mistake is…')}">${esc(state.notes[s.unit] || '')}</textarea><small>${tr('Your notes are saved with your progress.')}</small></label>`;
         break;
       }
       case 'reference':
-        html = head(s, 'Formula sheet', 'The Key Points of the coursebook chapter, then the results of each section. Open a section to revisit it.')
+        html = head(s, tr('Formula sheet'), tr('The Key Points of the coursebook chapter, then the results of each section. Open a section to revisit it.'))
           + m.keyPoints(lesson.keyPoints, lesson.keyPointsSource)
-          + `<div class="readgrid">${lesson.formulas.map(([t, f, sec2]) => `<section class="reading-card"><h2>${t}</h2><div class="equation">${f}</div>${sec2 ? `<a class="study-link" href="${linkTo(`s${sec2.replace('.', '-')}-theory`)}">Revisit §${esc(sec2)} →</a>` : ''}</section>`).join('')}</div>`;
+          + `<div class="readgrid">${lesson.formulas.map(([t, f, sec2]) => `<section class="reading-card"><h2>${t}</h2><div class="equation">${f}</div>${sec2 ? `<a class="study-link" href="${linkTo(`s${sec2.replace('.', '-')}-theory`)}">${tr('Revisit §{0} →', esc(sec2))}</a>` : ''}</section>`).join('')}</div>`;
         break;
       case 'quiz':
         $('case').innerHTML = '<div id="exit-root"></div>';
         window.AMathExitTest.mount($('exit-root'), {
           state: config.exit, preview: config.preview, userId: config.userId, token: store && document.querySelector('#amath-token input[name="__RequestVerificationToken"]')?.value,
-          urls: config.exitUrls, kicker: `${config.course} · Chapter ${config.number} / Exit test`,
+          urls: config.exitUrls, kicker: `${config.course} · ${tr('Chapter {0}', config.number)} / ${tr('Exit test')}`,
           onSubmitted: () => { config.progress.completed = (config.progress.completed || []).concat(['exit']); progressLine(); markDone(); }
         });
-        nav(); document.title = `Exit test · ${lesson.title} · Cambridge Mathematics 9709`;
+        nav(); document.title = `${tr('Exit test')} · ${lesson.title} · ${tr('Cambridge Mathematics 9709')}`;
         if (focus) { $('title')?.focus({ preventScroll: true }); window.scrollTo(0, 0); }
         return;
     }
     $('case').innerHTML = html;
     m.tex($('case'));
-    nav(); document.title = `${s.label} · ${lesson.title} · Cambridge Mathematics 9709`;
+    nav(); document.title = `${s.label} · ${lesson.title} · ${tr('Cambridge Mathematics 9709')}`;
     if (focus) { $('title')?.focus({ preventScroll: true }); window.scrollTo(0, 0); }
   }
 
@@ -156,7 +158,7 @@
   }
   function progressLine() {
     const done = completedSet(), n = config.activities.filter(a => done.has(a)).length;
-    $('done-count').textContent = `${n} of ${config.activities.length} activities completed`;
+    $('done-count').textContent = tr('{0} of {1} activities completed', n, config.activities.length);
   }
   function markDone() {
     const done = completedSet();
@@ -188,7 +190,7 @@
   }
   document.querySelectorAll('[data-contents]').forEach(el => { el.innerHTML = contents(); });
   function nav() {
-    $('position').textContent = 'Slide ' + (index + 1) + ' of ' + slides.length;
+    $('position').textContent = tr('Slide {0} of {1}', index + 1, slides.length);
     const meter = $('position-meter');
     meter.style.width = ((index + 1) / slides.length * 100) + '%';
     meter.parentElement.setAttribute('aria-valuenow', String(index + 1));
@@ -197,7 +199,7 @@
     });
     document.querySelectorAll('[data-contents] details').forEach(d => { if (Number(d.dataset.unit) === slide().unit) d.open = true; });
     $('previous').disabled = index === 0;
-    $('next').innerHTML = index === slides.length - 1 ? 'Chapter overview <i class="bx bx-chevron-right" aria-hidden="true"></i>' : 'Next slide <i class="bx bx-chevron-right" aria-hidden="true"></i>';
+    $('next').innerHTML = index === slides.length - 1 ? tr('Chapter overview') + ' <i class="bx bx-chevron-right" aria-hidden="true"></i>' : tr('Next slide') + ' <i class="bx bx-chevron-right" aria-hidden="true"></i>';
     progressLine(); markDone();
   }
   const hashOf = n => '#' + slides[n].hash;

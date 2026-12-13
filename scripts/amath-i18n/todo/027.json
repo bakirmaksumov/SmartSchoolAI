@@ -1,0 +1,258 @@
+{
+ "glossary": {
+  "trigonometric equation": {
+   "uz": "trigonometrik tenglama",
+   "ru": "тригонометрическое уравнение"
+  },
+  "significant figures": {
+   "uz": "qiymatli raqamlar",
+   "ru": "значащие цифры"
+  },
+  "range (of data)": {
+   "uz": "variatsiya kengligi",
+   "ru": "размах"
+  },
+  "discriminant": {
+   "uz": "diskriminant",
+   "ru": "дискриминант"
+  },
+  "coefficient": {
+   "uz": "koeffitsiyent",
+   "ru": "коэффициент"
+  },
+  "exact value": {
+   "uz": "aniq qiymat",
+   "ru": "точное значение"
+  },
+  "acute angle": {
+   "uz": "o‘tkir burchak",
+   "ru": "острый угол"
+  },
+  "inequality": {
+   "uz": "tengsizlik",
+   "ru": "неравенство"
+  },
+  "factorise": {
+   "uz": "ko‘paytuvchilarga ajratmoq",
+   "ru": "разложить на множители"
+  },
+  "show that": {
+   "uz": "ko‘rsating",
+   "ru": "покажите, что"
+  },
+  "exit test": {
+   "uz": "yakuniy test",
+   "ru": "итоговый тест"
+  },
+  "equation": {
+   "uz": "tenglama",
+   "ru": "уравнение"
+  },
+  "identity": {
+   "uz": "ayniyat",
+   "ru": "тождество"
+  },
+  "constant": {
+   "uz": "o‘zgarmas",
+   "ru": "постоянная"
+  },
+  "simplify": {
+   "uz": "soddalashtirmoq",
+   "ru": "упростить"
+  },
+  "interval": {
+   "uz": "oraliq",
+   "ru": "промежуток"
+  },
+  "function": {
+   "uz": "funksiya",
+   "ru": "функция"
+  },
+  "exercise": {
+   "uz": "mashq",
+   "ru": "упражнение"
+  },
+  "modulus": {
+   "uz": "modul",
+   "ru": "модуль"
+  },
+  "verify": {
+   "uz": "tekshiring",
+   "ru": "проверьте"
+  },
+  "sketch": {
+   "uz": "eskizini yasang",
+   "ru": "постройте эскиз"
+  },
+  "x-axis": {
+   "uz": "Ox o‘qi (abssissalar o‘qi)",
+   "ru": "ось Ox (ось абсцисс)"
+  },
+  "solve": {
+   "uz": "yechmoq",
+   "ru": "решить"
+  },
+  "prove": {
+   "uz": "isbotlang",
+   "ru": "докажите"
+  },
+  "hence": {
+   "uz": "bundan foydalanib",
+   "ru": "отсюда"
+  },
+  "range": {
+   "uz": "qiymatlar sohasi",
+   "ru": "множество значений"
+  },
+  "root": {
+   "uz": "ildiz",
+   "ru": "корень"
+  }
+ },
+ "texts": {
+  "t03254": "Missing solutions of a multiple angle",
+  "t03255": "⟦0⟧ for ⟦1⟧: ⟦2⟧ or ⟦3⟧, so ⟦4⟧ or ⟦5⟧.",
+  "t03256": "⟦0⟧ runs up to ⟦1⟧: also ⟦2⟧ and ⟦3⟧, giving ⟦4⟧ and ⟦5⟧. There are four solutions.",
+  "t03257": "How many solutions has ⟦0⟧ for ⟦1⟧?",
+  "t03258": "Two cycles of ⟦0⟧.",
+  "t03259": "Four: ⟦0⟧.",
+  "t03260": "Trigonometric identities",
+  "t03261": "Two identities do most of the work.",
+  "t03262": "Proving an identity",
+  "t03263": "Start from one side (usually the more complicated) and transform it into the other; do not work on both sides at once.",
+  "t03264": "Common moves",
+  "t03265": "Write tan as sin over cos, combine fractions, replace ⟦0⟧ by ⟦1⟧, factorise a difference of squares.",
+  "t03266": "Useful forms",
+  "t03267": "Use ≡",
+  "t03268": "An identity is true for every allowed value: write ⟦0⟧.",
+  "t03269": "Prove that ⟦0⟧.",
+  "t03270": "Replace the numerator.",
+  "t03271": "Cancel ⟦0⟧.",
+  "t03272": "Simplify ⟦0⟧ to a single function.",
+  "t03273": "Given ⟦0⟧ for an acute angle, find ⟦1⟧.",
+  "t03274": "cos²θ =",
+  "t03275": "Further trigonometric equations",
+  "t03276": "Turn the equation into a quadratic in one ratio.",
+  "t03277": "One ratio only",
+  "t03278": "Use ⟦0⟧ to write everything in sin or everything in cos, then solve the quadratic.",
+  "t03279": "Reject impossible roots",
+  "t03280": "⟦0⟧ has no solutions: discard roots outside ⟦1⟧.",
+  "t03281": "Do not divide by zero",
+  "t03282": "Factorise rather than divide by ⟦0⟧ or ⟦1⟧ — you might lose solutions.",
+  "t03283": "Check the interval",
+  "t03284": "List every solution in the interval and nothing more.",
+  "t03285": "A quadratic in sin",
+  "t03286": "Solve ⟦0⟧ for ⟦1⟧.",
+  "t03287": "Use the identity.",
+  "t03288": "A quadratic in ⟦0⟧.",
+  "t03289": "First root.",
+  "t03290": "Second root.",
+  "t03291": "Solve ⟦0⟧ for ⟦1⟧.",
+  "t03292": "⟦0⟧ — do not divide by ⟦1⟧.",
+  "t03293": "Solve ⟦0⟧ for ⟦1⟧, to 1 decimal place.",
+  "t03294": "Exact values",
+  "t03295": "Signs",
+  "t03296": "Inverse ranges",
+  "t03297": "Identities",
+  "t03298": "⟦0⟧, ⟦1⟧, ⟦2⟧, when ⟦3⟧",
+  "t03299": "⟦0⟧ for all ⟦1⟧ with ⟦2⟧.",
+  "t03300": "⟦0⟧ for all ⟦1⟧.",
+  "t03301": "Exit test · Algebra",
+  "t03302": "The End-of-chapter review exercise of the coursebook. Typed answers are marked when you hand in; “show that” answers are marked by your teacher. Exact answers or 3 significant figures; when asked to factorise, type the product of factors.",
+  "t03303": "Solve the equation ⟦0⟧.",
+  "t03304": "⟦0⟧: ⟦1⟧ or ⟦2⟧.",
+  "t03305": "Solve the inequality ⟦0⟧.",
+  "t03306": "⟦0⟧ or ⟦1⟧: ⟦2⟧ or ⟦3⟧.",
+  "t03307": "Solve the inequality ⟦0⟧.",
+  "t03308": "Solve the equation ⟦0⟧.",
+  "t03309": "⟦0⟧ or ⟦1⟧: ⟦2⟧.",
+  "t03310": "The polynomial ⟦0⟧, where ⟦1⟧ is a constant, is denoted by ⟦2⟧.",
+  "t03311": "Given that ⟦0⟧ is a factor of ⟦1⟧, find the value of ⟦2⟧.",
+  "t03312": "When ⟦0⟧ has this value, factorise ⟦1⟧ completely.",
+  "t03313": "as a product of factors",
+  "t03314": "The polynomial ⟦0⟧ is denoted by ⟦1⟧.",
+  "t03315": "Show that ⟦0⟧ is a factor of ⟦1⟧ and hence factorise ⟦2⟧ completely.",
+  "t03316": "Write down the roots of ⟦0⟧.",
+  "t03317": "⟦0⟧ or ⟦1⟧ (⟦2⟧ is impossible): ⟦3⟧.",
+  "t03318": "The polynomial ⟦0⟧ is denoted by ⟦1⟧. It is given that ⟦2⟧ is a factor of ⟦3⟧ and that when ⟦4⟧ is divided by ⟦5⟧ the remainder is ⟦6⟧. Find the value of ⟦7⟧ and the value of ⟦8⟧.",
+  "t03319": "⟦0⟧ and ⟦1⟧: ⟦2⟧, ⟦3⟧.",
+  "t03320": "The polynomial ⟦0⟧ is denoted by ⟦1⟧.",
+  "t03321": "Find the quotient and remainder when ⟦0⟧ is divided by ⟦1⟧.",
+  "t03322": "quotient =",
+  "t03323": "remainder =",
+  "t03324": "Quotient ⟦0⟧, remainder ⟦1⟧.",
+  "t03325": "Use the factor theorem to show that ⟦0⟧ is a factor of ⟦1⟧.",
+  "t03326": "M1 evaluates ⟦0⟧. A1 ⟦1⟧, so ⟦2⟧ is a factor.",
+  "t03327": "The polynomial ⟦0⟧ is denoted by ⟦1⟧.",
+  "t03328": "Find the quotient and remainder when ⟦0⟧ is divided by ⟦1⟧.",
+  "t03329": "Quotient ⟦0⟧, remainder 5.",
+  "t03330": "Hence solve the equation ⟦0⟧.",
+  "t03331": "The polynomial ⟦0⟧ is denoted by ⟦1⟧.",
+  "t03332": "Find the value of the constant ⟦0⟧ for which ⟦1⟧.",
+  "t03333": "Expanding: ⟦0⟧: ⟦1⟧.",
+  "t03334": "Hence solve the equation ⟦0⟧. Give your answers in exact form.",
+  "t03335": "exact, e.g. (3 + √5)/2",
+  "t03336": "⟦0⟧ or ⟦1⟧: ⟦2⟧, ⟦3⟧.",
+  "t03337": "The polynomial ⟦0⟧ is denoted by ⟦1⟧.",
+  "t03338": "Given that ⟦0⟧ is a factor of ⟦1⟧, find the value of ⟦2⟧.",
+  "t03339": "When ⟦0⟧ has this value, verify that ⟦1⟧ is also a factor of ⟦2⟧ and hence factorise ⟦3⟧ completely.",
+  "t03340": "The polynomial ⟦0⟧ is denoted by ⟦1⟧.",
+  "t03341": "Given that ⟦0⟧ is a factor of ⟦1⟧, find the value of ⟦2⟧.",
+  "t03342": "When ⟦0⟧ has this value, solve the equation ⟦1⟧.",
+  "t03343": "The polynomial ⟦0⟧ is denoted by ⟦1⟧.",
+  "t03344": "Find the remainder when ⟦0⟧ is divided by ⟦1⟧.",
+  "t03345": "Find the quotient and remainder when ⟦0⟧ is divided by ⟦1⟧.",
+  "t03346": "Quotient ⟦0⟧, remainder ⟦1⟧.",
+  "t03347": "The polynomial ⟦0⟧ is denoted by ⟦1⟧.",
+  "t03348": "Given that ⟦0⟧ and ⟦1⟧ are factors of ⟦2⟧, find the value of ⟦3⟧ and the value of ⟦4⟧.",
+  "t03349": "⟦0⟧ and ⟦1⟧: ⟦2⟧, ⟦3⟧.",
+  "t03350": "When ⟦0⟧ and ⟦1⟧ take these values, find the other linear factor of ⟦2⟧.",
+  "t03351": "factor:",
+  "t03352": "The polynomial ⟦0⟧, where ⟦1⟧ is a constant, is denoted by ⟦2⟧. It is given that when ⟦3⟧ is divided by ⟦4⟧ the remainder is ⟦5⟧.",
+  "t03353": "Find the value of ⟦0⟧ and hence verify that ⟦1⟧ is a factor of ⟦2⟧.",
+  "t03354": "When ⟦0⟧ has this value, solve the equation ⟦1⟧.",
+  "t03355": "The polynomial ⟦0⟧ is denoted by ⟦1⟧.",
+  "t03356": "Given that ⟦0⟧ and ⟦1⟧ are factors of ⟦2⟧, find the value of ⟦3⟧ and the value of ⟦4⟧.",
+  "t03357": "⟦0⟧ and ⟦1⟧: ⟦2⟧, ⟦3⟧.",
+  "t03358": "When ⟦0⟧ and ⟦1⟧ take these values, factorise ⟦2⟧ completely.",
+  "t03359": "The polynomials ⟦0⟧ and ⟦1⟧ are defined as: ⟦2⟧ and ⟦3⟧. It is given that ⟦4⟧ is a factor of ⟦5⟧ and that when ⟦6⟧ is divided by ⟦7⟧ the remainder is ⟦8⟧.",
+  "t03360": "⟦0⟧ and ⟦1⟧: ⟦2⟧, ⟦3⟧.",
+  "t03361": "When ⟦0⟧ and ⟦1⟧ take these values, find the least possible value of ⟦2⟧ as ⟦3⟧ varies.",
+  "t03362": "The polynomial ⟦0⟧ is denoted by ⟦1⟧.",
+  "t03363": "Find the quotient when ⟦0⟧ is divided by ⟦1⟧, and show that the remainder is 2.",
+  "t03364": "Quotient ⟦0⟧; ⟦1⟧.",
+  "t03365": "Hence show that the polynomial ⟦0⟧ has exactly one real root.",
+  "t03366": "M1 writes the polynomial as ⟦0⟧. M1 discriminant of the quadratic ⟦1⟧. A1 so ⟦2⟧ is the only real root.",
+  "t03367": "⟦0⟧ and ⟦1⟧ has discriminant ⟦2⟧.",
+  "t03368": "The polynomial ⟦0⟧ is denoted by ⟦1⟧.",
+  "t03369": "Given that ⟦0⟧ is a factor of ⟦1⟧, find the value of ⟦2⟧.",
+  "t03370": "When ⟦0⟧ has this value, solve the equation ⟦1⟧.",
+  "t03371": "Write down the roots of ⟦0⟧.",
+  "t03372": "⟦0⟧ or ⟦1⟧: ⟦2⟧.",
+  "t03373": "The polynomial ⟦0⟧, where ⟦1⟧ and ⟦2⟧ are constants, is denoted by ⟦3⟧. It is given that when ⟦4⟧ is divided by ⟦5⟧ the remainder is 8 and that when ⟦6⟧ is divided by ⟦7⟧ the remainder is 50.",
+  "t03374": "⟦0⟧ and ⟦1⟧: ⟦2⟧, ⟦3⟧.",
+  "t03375": "When ⟦0⟧ and ⟦1⟧ have these values, find the quotient and remainder when ⟦2⟧ is divided by ⟦3⟧.",
+  "t03376": "Quotient ⟦0⟧, remainder ⟦1⟧.",
+  "t03377": "The polynomial ⟦0⟧, where ⟦1⟧ and ⟦2⟧ are constants, is denoted by ⟦3⟧. It is given that ⟦4⟧ is a factor of ⟦5⟧, and that when ⟦6⟧ is divided by ⟦7⟧ the remainder is 30.",
+  "t03378": "⟦0⟧ and ⟦1⟧: ⟦2⟧, ⟦3⟧.",
+  "t03379": "When ⟦0⟧ and ⟦1⟧ have these values, solve the equation ⟦2⟧.",
+  "t03380": "The polynomial ⟦0⟧ is denoted by ⟦1⟧.",
+  "t03381": "Find the quotient and remainder when ⟦0⟧ is divided by ⟦1⟧.",
+  "t03382": "Quotient ⟦0⟧, remainder ⟦1⟧.",
+  "t03383": "Use the factor theorem to show that ⟦0⟧ is a factor of ⟦1⟧.",
+  "t03384": "M1 evaluates ⟦0⟧. A1 ⟦1⟧, so ⟦2⟧ is a factor.",
+  "t03385": "The polynomial ⟦0⟧, where ⟦1⟧ is a constant, is denoted by ⟦2⟧. It is given that when ⟦3⟧ is divided by ⟦4⟧ the remainder is 10.",
+  "t03386": "Find the value of ⟦0⟧ and hence verify that ⟦1⟧ is a factor of ⟦2⟧.",
+  "t03387": "The polynomial ⟦0⟧, where ⟦1⟧ and ⟦2⟧ are constants, is denoted by ⟦3⟧. It is given that ⟦4⟧ is a factor of ⟦5⟧, and that when ⟦6⟧ is divided by ⟦7⟧ the remainder is 8.",
+  "t03388": "⟦0⟧ and ⟦1⟧: ⟦2⟧, ⟦3⟧.",
+  "t03389": "When ⟦0⟧ and ⟦1⟧ have these values, factorise ⟦2⟧ completely.",
+  "t03390": "The modulus function, its graphs, equations and inequalities; dividing polynomials; the factor and remainder theorems.",
+  "t03391": "Two toolkits for Papers 2 and 3. The modulus ⟦0⟧ measures size without sign, which turns one equation or inequality into two cases. Polynomial division, with the factor and remainder theorems, lets you factorise cubics and quartics and find unknown coefficients.",
+  "t03392": "understand ⟦0⟧ and sketch graphs of ⟦1⟧",
+  "t03393": "solve equations and inequalities involving the modulus",
+  "t03394": "divide a polynomial by a linear or quadratic polynomial",
+  "t03395": "use the factor theorem to find factors and factorise",
+  "t03396": "use the remainder theorem to find remainders and unknown coefficients",
+  "t03397": "y = 2x − 3 and y = |2x − 3|: the part below the x-axis reflected upwards"
+ }
+}

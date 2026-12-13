@@ -4,20 +4,20 @@
     ViewData["Title"] = "My work";
     var isSimulator = ViewBag.IsSimulator is true;
     var next = Model.Next;
-    var sections = new[] { ("todo", "To do"), ("submitted", "Submitted"), ("feedback", "Feedback") };
+    var sections = new[] { ("todo", T["To do"]), ("submitted", T["Submitted"]), ("feedback", T["Feedback"]) };
     var classFilterName = Model.Classes.FirstOrDefault(c => c.Id == Model.ClassId)?.Name;
 }
 
 <div class="my-work" id="myWork" data-query="@Context.Request.QueryString" data-simulator="@isSimulator.ToString().ToLowerInvariant()">
 
 <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-  <h4 class="fw-bold mb-0 me-auto">My work</h4>
+  <h4 class="fw-bold mb-0 me-auto">@T["My work"]</h4>
   @if (!isSimulator)
   {
     <partial name="_StudentSimulatorLaunchButton" model="@("my-work")" />
   }
   <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#joinClassModal" id="joinClassButton">
-    <i class="bx bx-plus me-1" aria-hidden="true"></i>Join a class
+    <i class="bx bx-plus me-1" aria-hidden="true"></i>@T["Join a class"]
   </button>
 </div>
 
@@ -26,10 +26,10 @@
   <div class="card" id="noClasses">
     <div class="card-body text-center py-5">
       <i class="bx bx-book-open text-primary" style="font-size:3rem;" aria-hidden="true"></i>
-      <h5 class="mt-3 fw-bold">Join a class to get started</h5>
-      <p class="text-muted">Ask your teacher for the 6-character invite code.</p>
+      <h5 class="mt-3 fw-bold">@T["Join a class to get started"]</h5>
+      <p class="text-muted">@T["Ask your teacher for the 6-character invite code."]</p>
       <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#joinClassModal">
-        <i class="bx bx-log-in me-1" aria-hidden="true"></i>Join a class
+        <i class="bx bx-log-in me-1" aria-hidden="true"></i>@T["Join a class"]
       </button>
     </div>
   </div>
@@ -41,7 +41,7 @@ else
       <!-- Next up: the one thing to do now -->
       <section class="card next-up mb-3" id="nextUp" aria-labelledby="nextUpTitle">
         <div class="card-body">
-          <h2 class="next-up-label" id="nextUpTitle">Next up</h2>
+          <h2 class="next-up-label" id="nextUpTitle">@T["Next up"]</h2>
           @if (next is not null)
           {
             <div class="next-up-title">@next.Assignment.Title</div>
@@ -51,7 +51,7 @@ else
                 <i class="bx @(next.State == StudentWorkState.InProgress ? "bx-edit" : "bx-circle") me-1" aria-hidden="true"></i>@next.StatusText
               </span>
               <span class="@(next.Overdue ? "text-danger fw-semibold" : "")" data-due title="@SchoolTime.Label">
-                <i class="bx bx-calendar me-1" aria-hidden="true"></i>@(next.PersonalDue ? "Your deadline: " : "")@StudentWork.DueText(next.Due, Model.Now)@(next.Due.HasValue ? $" ({SchoolTime.Label})" : "")
+                <i class="bx bx-calendar me-1" aria-hidden="true"></i>@(next.PersonalDue ? T["Your deadline:"] + " " : "")@StudentWork.DueText(next.Due, Model.Now)@(next.Due.HasValue ? $" ({SchoolTime.Label})" : "")
               </span>
             </div>
             <div class="d-flex flex-wrap gap-2">
@@ -66,21 +66,21 @@ else
           }
           else if (!Model.Work.Any())
           {
-            <div class="next-up-title">No assignments for you yet</div>
+            <div class="next-up-title">@T["No assignments for you yet"]</div>
             <p class="text-muted mb-0" id="noWorkYet">
-              You are in @string.Join(", ", Model.Classes.Select(c => c.Name)). Work your teacher gives you will appear here.
+              @T["You are in {0}. Work your teacher gives you will appear here.", string.Join(", ", Model.Classes.Select(c => c.Name))]
             </p>
           }
           else
           {
-            <div class="next-up-title">You're all caught up</div>
-            <p class="text-muted mb-0">Nothing to start or continue right now@(classFilterName is null ? "" : $" in {classFilterName}").</p>
+            <div class="next-up-title">@T["You're all caught up"]</div>
+            <p class="text-muted mb-0">@(classFilterName is null ? T["Nothing to start or continue right now."] : T["Nothing to start or continue right now in {0}.", classFilterName])</p>
           }
         </div>
       </section>
 
       <!-- To do / Submitted / Feedback, for all classes or one -->
-      <section class="card" aria-label="My work list">
+      <section class="card" aria-label="@T["My work list"]">
         <div class="card-header d-flex flex-wrap align-items-center gap-2 pb-0">
           <ul class="nav nav-tabs work-tabs me-auto" role="tablist" id="workTabs">
             @foreach (var (key, label) in sections)
@@ -96,15 +96,15 @@ else
           </ul>
           <form method="get" action="/Student" class="mb-2">
             <input type="hidden" name="section" value="@Model.Section" />
-            <label class="visually-hidden" for="classFilter">Class</label>
+            <label class="visually-hidden" for="classFilter">@T["Class"]</label>
             <select class="form-select form-select-sm" id="classFilter" name="classId" onchange="this.form.submit()">
-              <option value="">All classes</option>
+              <option value="">@T["All classes"]</option>
               @foreach (var c in Model.Classes)
               {
                 <option value="@c.Id" selected="@(c.Id == Model.ClassId)">@c.Name</option>
               }
             </select>
-            <noscript><button class="btn btn-sm btn-outline-primary mt-1">Show</button></noscript>
+            <noscript><button class="btn btn-sm btn-outline-primary mt-1">@T["Show"]</button></noscript>
           </form>
         </div>
         <div class="card-body pt-2" id="workList" data-section="@Model.Section">
@@ -113,9 +113,9 @@ else
             <p class="text-muted my-4 text-center" id="sectionEmpty">
               @(Model.Section switch
               {
-                  "submitted" => "Nothing is waiting for a mark.",
-                  "feedback"  => "No feedback yet.",
-                  _           => Model.Work.Any() ? "Nothing to do here — well done." : "No assignments for you yet."
+                  "submitted" => T["Nothing is waiting for a mark."],
+                  "feedback"  => T["No feedback yet."],
+                  _           => Model.Work.Any() ? T["Nothing to do here — well done."] : T["No assignments for you yet."]
               })
             </p>
           }
@@ -127,7 +127,7 @@ else
             }
             @if (!Model.ShowAll && Model.InSection.Count > MyWorkViewModel.ShortList)
             {
-              <a class="btn btn-link px-0 mt-2" id="viewAllWork" href="@Model.Link(all: true)">View all work (@Model.InSection.Count)</a>
+              <a class="btn btn-link px-0 mt-2" id="viewAllWork" href="@Model.Link(all: true)">@T["View all work ({0})", Model.InSection.Count]</a>
             }
           }
         </div>
@@ -138,10 +138,10 @@ else
       <!-- Results the student may see -->
       <section class="card mb-3" id="recentFeedback" aria-labelledby="recentFeedbackTitle">
         <div class="card-body">
-          <h2 class="h6 fw-bold mb-3" id="recentFeedbackTitle">Recent feedback</h2>
+          <h2 class="h6 fw-bold mb-3" id="recentFeedbackTitle">@T["Recent feedback"]</h2>
           @if (!Model.RecentFeedback.Any())
           {
-            <p class="text-muted mb-0" id="noGrades">No grades yet</p>
+            <p class="text-muted mb-0" id="noGrades">@T["No grades yet"]</p>
           }
           else
           {
@@ -155,8 +155,8 @@ else
                 </li>
               }
             </ul>
-            <div class="small text-muted" id="averageScore" title="Average of the results you can see (newest attempt of each assignment).">
-              Average: <strong class="text-body">@Model.Average%</strong> · @AnalyticsService.Plural(Model.GradedCount, "graded assignment")
+            <div class="small text-muted" id="averageScore" title="@T["Average of the results you can see (newest attempt of each assignment)."]">
+              @T["Average:"] <strong class="text-body">@Model.Average%</strong> · @(UiText.Current == UiText.English ? AnalyticsService.Plural(Model.GradedCount, "graded assignment") : T["Graded assignments: {0}", Model.GradedCount])
             </div>
           }
         </div>
@@ -165,7 +165,7 @@ else
       <!-- Classes -->
       <section class="card" id="myClasses" aria-labelledby="myClassesTitle">
         <div class="card-body">
-          <h2 class="h6 fw-bold mb-3" id="myClassesTitle">My classes</h2>
+          <h2 class="h6 fw-bold mb-3" id="myClassesTitle">@T["My classes"]</h2>
           <ul class="list-unstyled mb-0">
             @foreach (var c in Model.Classes)
             {

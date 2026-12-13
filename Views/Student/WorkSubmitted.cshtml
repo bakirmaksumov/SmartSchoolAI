@@ -14,38 +14,40 @@
     var waitingTeacher = Model.StudentAnswers.Any(a => a.NeedsReview || GradingService.IsUnfinished(a));
     var resultUrl = $"/Student/AssignmentResult?assignmentId={Model.AssignmentId}&resultId={Model.Id}";
     var photos    = Model.StudentAnswers.Count(a => !string.IsNullOrEmpty(a.ImagePath));
+    var shownText = ViewBag.ShownText as IReadOnlyDictionary<int, (string? Title, string? Explanation)>
+                    ?? new Dictionary<int, (string? Title, string? Explanation)>();
 }
 
 <div class="work-submitted mx-auto" id="workSubmitted" style="max-width: 880px;">
   <div class="text-center mb-3">
     <i class="bx bxs-check-circle text-success" style="font-size:3.5rem;" aria-hidden="true"></i>
-    <h4 class="fw-bold mt-2 mb-0">Work submitted</h4>
+    <h4 class="fw-bold mt-2 mb-0">@T["Work submitted"]</h4>
   </div>
 
   <div class="card mb-3">
     <div class="card-body">
       <h5 class="fw-bold mb-1" id="submittedTitle">@Model.Assignment.Title</h5>
-      <div class="text-muted mb-2">@Model.Assignment.Class?.Name · Attempt @Model.AttemptNumber</div>
+      <div class="text-muted mb-2">@Model.Assignment.Class?.Name · @T["Attempt {0}", Model.AttemptNumber]</div>
 
       <!-- The hand-in is confirmed by the server: this page only exists for a saved submission. -->
       <div class="d-flex align-items-center gap-2 mb-3" id="submittedConfirmation" role="status">
         <i class="bx bx-calendar-check fs-5" aria-hidden="true"></i>
-        <span><strong>Submitted.</strong> Received @SchoolTime.Show(Model.SubmittedAt, "dd MMM yyyy · HH:mm") (@SchoolTime.Label)</span>
+        <span><strong>@T["Submitted."]</strong> @T["Received {0}", SchoolTime.Show(Model.SubmittedAt, "dd MMM yyyy · HH:mm")] (@SchoolTime.Label)</span>
       </div>
 
       @if (ready)
       {
         <div class="alert alert-success d-flex flex-wrap align-items-center gap-2 mb-0" id="feedbackReady">
           <i class="bx bx-message-square-check fs-4" aria-hidden="true"></i>
-          <span class="me-auto"><strong>Your result is ready:</strong> <span data-score>@Model.Assignment.FormatGrade(Model.Score)</span></span>
-          <a class="btn btn-success btn-sm" href="@resultUrl" id="viewFeedback"><i class="bx bx-show me-1" aria-hidden="true"></i>View feedback</a>
+          <span class="me-auto"><strong>@T["Your result is ready:"]</strong> <span data-score>@Model.Assignment.FormatGrade(Model.Score)</span></span>
+          <a class="btn btn-success btn-sm" href="@resultUrl" id="viewFeedback"><i class="bx bx-show me-1" aria-hidden="true"></i>@T["View feedback"]</a>
         </div>
       }
       else if (Model.GradingPending)
       {
         <div class="alert alert-info d-flex align-items-center gap-2 mb-0" id="markingPending">
           <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
-          <span><strong>Being marked.</strong> Your work is saved; this page updates by itself.</span>
+          <span><strong>@T["Being marked."]</strong> @T["Your work is saved; this page updates by itself."]</span>
         </div>
         <script>setTimeout(function () { location.reload(); }, 8000);</script>
       }
@@ -53,7 +55,7 @@
       {
         <div class="alert alert-info d-flex align-items-center gap-2 mb-0" id="awaitingReview">
           <i class="bx bx-time-five fs-4" aria-hidden="true"></i>
-          <span><strong>Awaiting review.</strong> Your teacher will check your work. Your marks will appear here when they are ready.</span>
+          <span><strong>@T["Awaiting review."]</strong> @T["Your teacher will check your work. Your marks will appear here when they are ready."]</span>
         </div>
       }
     </div>
@@ -62,8 +64,16 @@
   <!-- What was handed in -->
   <div class="card mb-3">
     <div class="card-header pb-2">
-      <h5 class="card-title mb-0">What you handed in</h5>
-      <small class="text-muted">@AnalyticsService.Plural(Model.StudentAnswers.Count(a => !string.IsNullOrWhiteSpace(a.AnswerValue) || !string.IsNullOrEmpty(a.ImagePath) || !string.IsNullOrEmpty(a.SketchPath)), "answer")@(photos > 0 ? $" · {AnalyticsService.Plural(photos, "photo")}" : "")</small>
+      <h5 class="card-title mb-0">@T["What you handed in"]</h5>
+      @{ var answered = Model.StudentAnswers.Count(a => !string.IsNullOrWhiteSpace(a.AnswerValue) || !string.IsNullOrEmpty(a.ImagePath) || !string.IsNullOrEmpty(a.SketchPath)); }
+      @if (UiText.Current == UiText.English)
+      {
+        <small class="text-muted">@AnalyticsService.Plural(answered, "answer")@(photos > 0 ? $" · {AnalyticsService.Plural(photos, "photo")}" : "")</small>
+      }
+      else
+      {
+        <small class="text-muted">@T["Answers: {0}", answered]@(photos > 0 ? " · " + T["Photos: {0}", photos] : "")</small>
+      }
     </div>
     <ul class="list-group list-group-flush">
       @for (var i = 0; i < questions.Count; i++)
@@ -72,10 +82,10 @@
         var q = questions[i];
         var a = Model.StudentAnswers.FirstOrDefault(x => x.QuestionIndex == i);
         <li class="list-group-item py-3" data-submitted-question="@i">
-          <div class="fw-semibold mb-1">Question @layout.Labels[i]: <span class="math-render fw-normal">@q.Title</span></div>
+          <div class="fw-semibold mb-1">@T["Question {0}:", layout.Labels[i]] <span class="math-render fw-normal">@(shownText.TryGetValue(i, out var st) && st.Title is not null ? st.Title : q.Title)</span></div>
           @if (a is null || (string.IsNullOrWhiteSpace(a.AnswerValue) && string.IsNullOrEmpty(a.ImagePath) && string.IsNullOrEmpty(a.SketchPath) && string.IsNullOrWhiteSpace(a.WorkText)))
           {
-            <div class="text-muted small">Not answered</div>
+            <div class="text-muted small">@T["Not answered"]</div>
           }
           else
           {
@@ -85,12 +95,12 @@
                 @foreach (var p in SubmissionMedia.Paths(a.ImagePath))
                 {
                   <a href="@p" target="_blank" rel="noopener" class="submitted-photo" data-submitted-photo>
-                    <img src="@p" alt="Your photo for question @layout.Labels[i]" loading="lazy" />
+                    <img src="@p" alt="@T["Your photo for question {0}", layout.Labels[i]]" loading="lazy" />
                   </a>
                 }
               </div>
               <a class="btn btn-outline-primary btn-sm" href="@SubmissionMedia.Paths(a.ImagePath).First()" target="_blank" rel="noopener" data-view-photo>
-                <i class="bx bx-image me-1" aria-hidden="true"></i>View submitted photo
+                <i class="bx bx-image me-1" aria-hidden="true"></i>@T["View submitted photo"]
               </a>
             }
             else if (!string.IsNullOrWhiteSpace(a.AnswerValue))
@@ -99,12 +109,12 @@
             }
             @if (!string.IsNullOrWhiteSpace(a.WorkText) && string.IsNullOrEmpty(a.ImagePath))
             {
-              <div class="small text-muted mt-1">Your working:</div>
+              <div class="small text-muted mt-1">@T["Your working:"]</div>
               <div class="math-text math-block small">@a.WorkText</div>
             }
             @if (!string.IsNullOrEmpty(a.SketchPath))
             {
-              <a href="@a.SketchPath" target="_blank" rel="noopener" class="submitted-photo d-inline-block mt-1"><img src="@a.SketchPath" alt="Your drawing for question @layout.Labels[i]" loading="lazy" /></a>
+              <a href="@a.SketchPath" target="_blank" rel="noopener" class="submitted-photo d-inline-block mt-1"><img src="@a.SketchPath" alt="@T["Your drawing for question {0}", layout.Labels[i]]" loading="lazy" /></a>
             }
           }
         </li>
@@ -113,10 +123,10 @@
   </div>
 
   <div class="d-flex flex-wrap gap-2 mb-4">
-    <a class="btn btn-primary" href="/Student" id="backToMyWork"><i class="bx bx-arrow-back me-1" aria-hidden="true"></i>Back to my work</a>
+    <a class="btn btn-primary" href="/Student" id="backToMyWork"><i class="bx bx-arrow-back me-1" aria-hidden="true"></i>@T["Back to my work"]</a>
     @if (ready)
     {
-      <a class="btn btn-outline-success" href="@resultUrl">View feedback</a>
+      <a class="btn btn-outline-success" href="@resultUrl">@T["View feedback"]</a>
     }
   </div>
 </div>

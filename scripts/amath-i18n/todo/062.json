@@ -1,0 +1,207 @@
+{
+ "glossary": {
+  "probability distribution table": {
+   "uz": "taqsimot jadvali",
+   "ru": "таблица распределения"
+  },
+  "discrete random variable": {
+   "uz": "diskret tasodifiy miqdor",
+   "ru": "дискретная случайная величина"
+  },
+  "probability distribution": {
+   "uz": "ehtimolliklar taqsimoti",
+   "ru": "распределение вероятностей"
+  },
+  "geometric distribution": {
+   "uz": "geometrik taqsimot",
+   "ru": "геометрическое распределение"
+  },
+  "binomial distribution": {
+   "uz": "binomial taqsimot",
+   "ru": "биномиальное распределение"
+  },
+  "significant figures": {
+   "uz": "qiymatli raqamlar",
+   "ru": "значащие цифры"
+  },
+  "key (of a diagram)": {
+   "uz": "shartli belgi (kalit)",
+   "ru": "ключ (условное обозначение)"
+  },
+  "standard deviation": {
+   "uz": "standart chetlanish",
+   "ru": "стандартное отклонение"
+  },
+  "fair (coin, die)": {
+   "uz": "simmetrik (tanga, kubik)",
+   "ru": "правильный (монета, кубик)"
+  },
+  "random variable": {
+   "uz": "tasodifiy miqdor",
+   "ru": "случайная величина"
+  },
+  "probability": {
+   "uz": "ehtimollik",
+   "ru": "вероятность"
+  },
+  "expectation": {
+   "uz": "matematik kutilma",
+   "ru": "математическое ожидание"
+  },
+  "show that": {
+   "uz": "ko‘rsating",
+   "ru": "покажите, что"
+  },
+  "deviation": {
+   "uz": "chetlanish",
+   "ru": "отклонение"
+  },
+  "selection": {
+   "uz": "tanlash",
+   "ru": "выбор"
+  },
+  "identical": {
+   "uz": "bir xil",
+   "ru": "одинаковые"
+  },
+  "at random": {
+   "uz": "tasodifiy ravishda",
+   "ru": "случайным образом"
+  },
+  "parameter": {
+   "uz": "parametr",
+   "ru": "параметр"
+  },
+  "more than": {
+   "uz": "dan ko‘p",
+   "ru": "больше"
+  },
+  "variable": {
+   "uz": "o‘zgaruvchi",
+   "ru": "переменная"
+  },
+  "constant": {
+   "uz": "o‘zgarmas",
+   "ru": "постоянная"
+  },
+  "variance": {
+   "uz": "dispersiya",
+   "ru": "дисперсия"
+  },
+  "at least": {
+   "uz": "kamida",
+   "ru": "не менее"
+  },
+  "stretch": {
+   "uz": "cho‘zish",
+   "ru": "растяжение"
+  },
+  "outcome": {
+   "uz": "elementar hodisa",
+   "ru": "элементарное событие (исход)"
+  },
+  "spinner": {
+   "uz": "aylanuvchi strelka (spinner)",
+   "ru": "вертушка (спиннер)"
+  },
+  "success": {
+   "uz": "muvaffaqiyat",
+   "ru": "успех"
+  },
+  "at most": {
+   "uz": "ko‘pi bilan",
+   "ru": "не более"
+  },
+  "sample": {
+   "uz": "tanlanma",
+   "ru": "выборка"
+  },
+  "trial": {
+   "uz": "sinov",
+   "ru": "испытание"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t07147": "The probability of more than ⟦0⟧ of rainfall in any given month in the monsoon season is unlikely to be constant or Whether one month has more than ⟦1⟧ of rainfall is unlikely to be independent of whether another has.",
+  "t07148": "In a particular country, ⟦0⟧ of both females and males drink tea. Of those who drink tea, ⟦1⟧ of the females and ⟦2⟧ of the males drink it with sugar. Find the probability that in a random selection of two females and two males:",
+  "t07149": "all four people drink tea",
+  "t07150": "an equal number of females and males drink tea with sugar.",
+  "t07151": "It is estimated that ⟦0⟧ of all left-handed people and ⟦1⟧ of all right-handed people suffer from some form of colour-blindness. A random sample of ⟦2⟧ left-handed and ⟦3⟧ right-handed people is taken. Find the probability that there is exactly one person in the sample that suffers from colour-blindness.",
+  "t07152": "Calculate the expectation, variance and standard deviation of each of the following discrete random variables. Give non-exact answers correct to 3 significant figures.",
+  "t07153": "⟦0⟧ and ⟦1⟧",
+  "t07154": "⟦0⟧ and ⟦1⟧",
+  "t07155": "⟦0⟧ and ⟦1⟧",
+  "t07156": "⟦0⟧ and ⟦1⟧",
+  "t07157": "Var(Y) =",
+  "t07158": "Given that ⟦0⟧, calculate:",
+  "t07159": "⟦0⟧ and ⟦1⟧",
+  "t07160": "⟦0⟧ and ⟦1⟧",
+  "t07161": "Given that ⟦0⟧, calculate:",
+  "t07162": "Given that ⟦0⟧, ⟦1⟧ and ⟦2⟧, find:",
+  "t07163": "the value of ⟦0⟧ and of ⟦1⟧",
+  "t07164": "Given that ⟦0⟧, ⟦1⟧ and ⟦2⟧, find:",
+  "t07165": "the parameters of the distribution of ⟦0⟧",
+  "t07166": "⟦0⟧ has a binomial distribution, where ⟦1⟧ and ⟦2⟧. Find the values of ⟦3⟧ and ⟦4⟧ and use them to draw up the probability distribution table for ⟦5⟧.",
+  "t07167": "Give a reason why a binomial distribution would not be a suitable model for the distribution of ⟦0⟧ in each of the following situations.",
+  "t07168": "⟦0⟧ is the height of the tallest person selected when three people are randomly chosen from a group of 10.",
+  "t07169": "E.g. ⟦0⟧ is not a discrete variable or there are more than two possible outcomes.",
+  "t07170": "⟦0⟧ is the number of girls selected when two children are chosen at random from a group containing one girl and three boys.",
+  "t07171": "E.g. Selections are not independent.",
+  "t07172": "⟦0⟧ is the number of motorbikes selected when four vehicles are randomly picked from a car park containing 134 cars, 17 buses and nine bicycles.",
+  "t07173": "E.g. ⟦0⟧ can only take the value ⟦1⟧ or ⟦2⟧ is not a variable.",
+  "t07174": "The variable ⟦0⟧, and its standard deviation is one-third of its mean. Calculate the non-zero value of ⟦1⟧ and find ⟦2⟧.",
+  "t07175": "The random variable ⟦0⟧, and ⟦1⟧ is 24 times the standard deviation of ⟦2⟧. Calculate the value of ⟦3⟧ and find the value of ⟦4⟧, given that ⟦5⟧.",
+  "t07176": "It is estimated that ⟦0⟧ of the matches produced at a factory are damaged in some way. A household box contains 462 matches.",
+  "t07177": "Calculate the expected number of damaged matches in a household box.",
+  "t07178": "Find the variance of the number of damaged matches and the variance of the number of undamaged matches in a household box.",
+  "t07179": "⟦0⟧ and ⟦1⟧",
+  "t07180": "Variance (damaged) =",
+  "t07181": "Variance (undamaged) =",
+  "t07182": "Show that approximately ⟦0⟧ of the household boxes are expected to contain exactly eight damaged matches.",
+  "t07183": "Calculate the probability that at least one from a sample of two household boxes contains exactly eight damaged matches.",
+  "t07184": "On average, ⟦0⟧ of the candidates sitting an examination are awarded a merit. Groups of 50 candidates are selected at random.",
+  "t07185": "How many candidates in each group are not expected to be awarded a merit?",
+  "t07186": "Calculate the variance of the number of merits in the groups of 50.",
+  "t07187": "Find the probability that:\n\n⟦0⟧ three, four or five candidates in a group of 50 are awarded merits\n\n⟦1⟧ three, four or five candidates in both of two groups of 50 are awarded merits.",
+  "t07188": "Given the discrete random variable ⟦0⟧, find:",
+  "t07189": "Given that ⟦0⟧, find:",
+  "t07190": "The probability that Mike is shown a yellow card in any football match that he plays is ⟦0⟧. Find the probability that Mike is next shown a yellow card:",
+  "t07191": "in the third match that he plays",
+  "t07192": "before the fourth match that he plays.",
+  "t07193": "On average, Diya concedes one penalty in every six hockey matches that she plays. Find the probability that Diya next concedes a penalty:",
+  "t07194": "in the eighth match that she plays",
+  "t07195": "after the fourth match that she plays.",
+  "t07196": "The sides of a fair 5-sided spinner are marked 1, 1, 2, 3 and 4. It is spun until the first score of 1 is obtained. Find the probability that it is spun:",
+  "t07197": "exactly twice",
+  "t07198": "at most five times",
+  "t07199": "at least eight times.",
+  "t07200": "It is known that 80% of the customers at a DIY store own a discount card. Customers queuing at a checkout are asked if they own a discount card.",
+  "t07201": "Find the probability that the first customer who owns a discount card is: the third customer asked",
+  "t07202": "Find the probability that the first customer who owns a discount card is: not one of the first four customers asked.",
+  "t07203": "Given that 10% of the customers with discount cards forget to bring them to the store, find the probability that the first customer who owns a discount card and remembered to bring it to the store is the second customer asked.",
+  "t07204": "In a manufacturing process, the probability that an item is faulty is 0.07. Items from those produced are selected at random and tested.",
+  "t07205": "Find the probability that the first faulty item is: the 12th item tested",
+  "t07206": "Find the probability that the first faulty item is: not one of the first 10 items tested",
+  "t07207": "Find the probability that the first faulty item is: one of the first eight items tested.",
+  "t07208": "What assumptions have you made about the occurrence of faults in the items so that you can calculate the probabilities in part a?",
+  "t07209": "Faults occur independently and at random.",
+  "t07210": "Two independent random variables are ⟦0⟧ and ⟦1⟧. Find:",
+  "t07211": "P(X=1 and Y=1) =",
+  "t07212": "On average, 14% of the vehicles being driven along a stretch of road are heavy goods vehicles (HGVs). A girl stands on a footbridge above the road and counts the number of vehicles, up to and including the first HGV that passes. Find the probability that she counts:",
+  "t07213": "at most three vehicles",
+  "t07214": "at least five vehicles.",
+  "t07215": "The probability that a woman can connect to her home Wi-Fi at each attempt is 0.44. Find the probability that she fails to connect until her fifth attempt.",
+  "t07216": "Decide whether or not it would be appropriate to model the distribution of ⟦0⟧ by a geometric distribution in the following situations. In those cases for which it is not appropriate, give a reason.",
+  "t07217": "A bag contains two red sweets and many more green sweets. A child selects a sweet at random and eats it, selects another and eats it, and so on. ⟦0⟧ is the number of sweets selected and eaten, up to and including the first red sweet.",
+  "t07218": "Not suitable; trials not identical (⟦0⟧ not constant).",
+  "t07219": "A monkey sits in front of a laptop with a blank word processing document on its screen. ⟦0⟧ is the number of keys pressed by the monkey, up to and including the first key pressed that completes a row of three letters that form a meaningful three-letter word.",
+  "t07220": "Not suitable; success dependent on previous two letters typed or ⟦0⟧ cannot be equal to 1 or 2 or ⟦1⟧ is not constant.",
+  "t07221": "⟦0⟧ is the number of times that a grain of rice is dropped from a height of 2 metres onto a chessboard, up to and including the first time that it comes to rest on a white square.",
+  "t07222": "It is suitable.",
+  "t07223": "⟦0⟧ is the number of races in which an athlete competes during a year, up to and including the first race that he wins."
+ }
+}

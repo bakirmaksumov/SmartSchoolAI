@@ -1,0 +1,264 @@
+{
+ "glossary": {
+  "probability distribution table": {
+   "uz": "taqsimot jadvali",
+   "ru": "таблица распределения"
+  },
+  "discrete random variable": {
+   "uz": "diskret tasodifiy miqdor",
+   "ru": "дискретная случайная величина"
+  },
+  "probability distribution": {
+   "uz": "ehtimolliklar taqsimoti",
+   "ru": "распределение вероятностей"
+  },
+  "significant figures": {
+   "uz": "qiymatli raqamlar",
+   "ru": "значащие цифры"
+  },
+  "without replacement": {
+   "uz": "qaytarmasdan",
+   "ru": "без возвращения"
+  },
+  "random variable": {
+   "uz": "tasodifiy miqdor",
+   "ru": "случайная величина"
+  },
+  "decimal places": {
+   "uz": "verguldan keyingi xonalar",
+   "ru": "знаки после запятой"
+  },
+  "permutation": {
+   "uz": "o‘rin almashtirish",
+   "ru": "перестановка"
+  },
+  "arrangement": {
+   "uz": "o‘rinlashtirish",
+   "ru": "размещение"
+  },
+  "combination": {
+   "uz": "guruhlash",
+   "ru": "сочетание"
+  },
+  "probability": {
+   "uz": "ehtimollik",
+   "ru": "вероятность"
+  },
+  "die (dice)": {
+   "uz": "o‘yin kubigi",
+   "ru": "игральная кость"
+  },
+  "show that": {
+   "uz": "ko‘rsating",
+   "ru": "покажите, что"
+  },
+  "selection": {
+   "uz": "tanlash",
+   "ru": "выбор"
+  },
+  "factorial": {
+   "uz": "faktorial",
+   "ru": "факториал"
+  },
+  "identical": {
+   "uz": "bir xil",
+   "ru": "одинаковые"
+  },
+  "committee": {
+   "uz": "qo‘mita",
+   "ru": "комитет"
+  },
+  "at random": {
+   "uz": "tasodifiy ravishda",
+   "ru": "случайным образом"
+  },
+  "exit test": {
+   "uz": "yakuniy test",
+   "ru": "итоговый тест"
+  },
+  "equation": {
+   "uz": "tenglama",
+   "ru": "уравнение"
+  },
+  "variable": {
+   "uz": "o‘zgaruvchi",
+   "ru": "переменная"
+  },
+  "function": {
+   "uz": "funksiya",
+   "ru": "функция"
+  },
+  "variance": {
+   "uz": "dispersiya",
+   "ru": "дисперсия"
+  },
+  "at least": {
+   "uz": "kamida",
+   "ru": "не менее"
+  },
+  "exercise": {
+   "uz": "mashq",
+   "ru": "упражнение"
+  },
+  "integer": {
+   "uz": "butun son",
+   "ru": "целое число"
+  },
+  "outcome": {
+   "uz": "elementar hodisa",
+   "ru": "элементарное событие (исход)"
+  },
+  "at most": {
+   "uz": "ko‘pi bilan",
+   "ru": "не более"
+  },
+  "period": {
+   "uz": "davr",
+   "ru": "период"
+  },
+  "biased": {
+   "uz": "nosimmetrik",
+   "ru": "несимметричный"
+  },
+  "solve": {
+   "uz": "yechmoq",
+   "ru": "решить"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t07637": "Cola block: ⟦0⟧, minus tea together ⟦1⟧: 18.",
+  "t07638": "The factorial function, arrangements (permutations) with repeated items and restrictions, selections (combinations), and counting to find probabilities.",
+  "t07639": "Many probabilities are “favourable outcomes ÷ all outcomes”, and the outcomes are too many to list. Counting rules do it for you: arrangements, where order matters, and selections, where it does not.",
+  "t07640": "use ⟦0⟧ and the number of arrangements of ⟦1⟧ items with repeats",
+  "t07641": "count arrangements with restrictions: items together, apart, or in fixed places",
+  "t07642": "use ⟦0⟧ and ⟦1⟧",
+  "t07643": "count selections with conditions, by cases or by complements",
+  "t07644": "find probabilities by counting",
+  "t07645": "The numbers of selections of r items from 10, rising to 252 at r = 5 and falling symmetrically",
+  "t07646": "⟦0⟧: choosing 4 to take is choosing 6 to leave.",
+  "t07647": "Factorial",
+  "t07648": "The number of arrangements of ⟦0⟧ different items.",
+  "t07649": "Repeated items",
+  "t07650": "Arrangements when some items are identical.",
+  "t07651": "Permutation",
+  "t07652": "Ordered arrangements of ⟦0⟧ items from ⟦1⟧.",
+  "t07653": "Combination",
+  "t07654": "Unordered selections of ⟦0⟧ items from ⟦1⟧.",
+  "t07655": "Complement counting",
+  "t07656": "total − unwanted",
+  "t07657": "Often quicker for “at least” or “not together”.",
+  "t07658": "Factorials and products.",
+  "t07659": "Evaluate ⟦0⟧.",
+  "t07660": "Evaluate ⟦0⟧.",
+  "t07661": "How many 3-digit codes use the digits 0–9 with repeats allowed?",
+  "t07662": "The factorial function",
+  "t07663": "There are ⟦0⟧ choices for the first place, ⟦1⟧ for the next, and so on: ⟦2⟧ arrangements of ⟦3⟧ different items.",
+  "t07664": "Repeats",
+  "t07665": "Divide by the factorial of each repeat count: BANANAS has ⟦0⟧ arrangements.",
+  "t07666": "Cancelling",
+  "t07667": "Fixed blocks",
+  "t07668": "If the three As must come first, only the other four letters are arranged: ⟦0⟧.",
+  "t07669": "⟦0⟧ — listing is hopeless.",
+  "t07670": "Arrangements with repeats",
+  "t07671": "How many arrangements of the letters of TOFFEES begin and end with the same letter?",
+  "t07672": "Ends F…F: arrange T, O, E, E, S: ⟦0⟧",
+  "t07673": "Fix the ends.",
+  "t07674": "Ends E…E: also 60; total 120",
+  "t07675": "Add the cases.",
+  "t07676": "How many arrangements are there of the letters of ENGINEERING?",
+  "t07677": "E, N three times each; G, I twice.",
+  "t07678": "11 books, 4 of height 10 cm, 4 of 15 cm and 3 of 20 cm (all different), stand so that no book is shorter than the one to its right. How many arrangements?",
+  "t07679": "Height groups are in a fixed order; arrange within each.",
+  "t07680": "Permutations",
+  "t07681": "When only ⟦0⟧ of ⟦1⟧ items are arranged, stop the product after ⟦2⟧ factors.",
+  "t07682": "Together",
+  "t07683": "Glue the items into one block, arrange the blocks, then arrange inside the block.",
+  "t07684": "Apart",
+  "t07685": "Arrange the others, then place the separated items in the gaps: ⟦0⟧.",
+  "t07686": "Not all together",
+  "t07687": "Total minus “all together”.",
+  "t07688": "Digits",
+  "t07689": "Deal with restricted places (first digit not 0, last digit even) first.",
+  "t07690": "People apart",
+  "t07691": "4 men, 3 children and 2 women queue. In how many ways can the children all be separated?",
+  "t07692": "Arrange the other 6: ⟦0⟧",
+  "t07693": "Others first.",
+  "t07694": "Choose 3 of the 7 gaps, in order: ⟦0⟧",
+  "t07695": "One child per gap.",
+  "t07696": "In the same queue, in how many ways are the two women separated?",
+  "t07697": "How many even four-digit numbers can be made from 0, 1, 3, 4, 6, 8, each used at most once, not starting with 0?",
+  "t07698": "Split by last digit 0, or last digit 4, 6, 8.",
+  "t07699": "Ending 0: ⟦0⟧; ending 4/6/8: ⟦1⟧; total 204.",
+  "t07700": "Forgetting to arrange inside the block",
+  "t07701": "Arrangements of A, B, C, D, E with A and B together: treat AB as one item, ⟦0⟧.",
+  "t07702": "The block can be AB or BA: ⟦0⟧.",
+  "t07703": "How many arrangements of A, B, C, D, E have A and B together?",
+  "t07704": "Two orders inside the block.",
+  "t07705": "Combinations",
+  "t07706": "If order does not matter, each selection of ⟦0⟧ items has been counted ⟦1⟧ times among the permutations.",
+  "t07707": "Several groups",
+  "t07708": "Choose from each group and multiply: ⟦0⟧.",
+  "t07709": "Cases",
+  "t07710": "“At least two of each” — list the possible splits and add.",
+  "t07711": "Refusing together",
+  "t07712": "Total minus selections containing both.",
+  "t07713": "Equal groups",
+  "t07714": "Dividing 12 into three unlabelled groups of 4: divide by ⟦0⟧.",
+  "t07715": "Two people who refuse to serve together",
+  "t07716": "A committee of 4 is chosen from 10 people; two of them refuse to serve together. How many committees are possible?",
+  "t07717": "All: ⟦0⟧",
+  "t07718": "No restriction.",
+  "t07719": "With both: ⟦0⟧",
+  "t07720": "Choose the other two.",
+  "t07721": "Subtract.",
+  "t07722": "In how many ways can 12 children be split into three groups of four?",
+  "t07723": "A bunch of 8 flowers has at least 2 of each of roses (5 available), tulips (6) and daffodils (4), all different. How many bunches?",
+  "t07724": "Splits (2,2,4), (2,3,3), (2,4,2), (3,2,3), (3,3,2), (4,2,2).",
+  "t07725": "Sum of ⟦0⟧ over the splits: 4100.",
+  "t07726": "Problem solving with permutations and combinations",
+  "t07727": "Count the favourable outcomes and all outcomes the same way — both ordered or both unordered — and divide.",
+  "t07728": "Selections",
+  "t07729": "P(at least two red in four from 10 flowers with 4 red) ⟦0⟧.",
+  "t07730": "Arrangements",
+  "t07731": "P(TOFFEES starts and ends alike) ⟦0⟧.",
+  "t07732": "Sharing out",
+  "t07733": "Different objects to people: multinomial counts ⟦0⟧ for each split.",
+  "t07734": "Check small cases",
+  "t07735": "Enumerate a smaller version to test the method.",
+  "t07736": "A probability by counting",
+  "t07737": "4 flowers are picked at random from 3 pink, 3 yellow and 4 red. Find P(at least two red).",
+  "t07738": "No red: ⟦0⟧; one red: ⟦1⟧",
+  "t07739": "Unwanted.",
+  "t07740": "Find P(a random arrangement of TOFFEES begins and ends with the same letter).",
+  "t07741": "⟦0⟧, for any integer ⟦1⟧. ⟦2⟧",
+  "t07742": "The number of permutations of ⟦0⟧ distinct objects is ⟦1⟧, for any integer ⟦2⟧.",
+  "t07743": "The number of permutations of ⟦0⟧ objects, of which ⟦1⟧ are of one type, ⟦2⟧ are of another type, ⟦3⟧ are of another type, and so on, is ⟦4⟧, where ⟦5⟧.",
+  "t07744": "There are ⟦0⟧ permutations of ⟦1⟧ objects from ⟦2⟧ distinct objects.",
+  "t07745": "There are ⟦0⟧ combinations of ⟦1⟧ objects from ⟦2⟧ distinct objects.",
+  "t07746": "Exit test · Probability distributions",
+  "t07747": "The End-of-chapter review exercise of the coursebook. Probabilities may be typed as exact fractions or to 3 significant figures; a probability distribution is entered value by value. “Show that” answers are marked by your teacher.",
+  "t07748": "Find the mean and the variance of the discrete random variable ⟦0⟧, whose probability distribution is given in the following table.",
+  "t07749": "Find the mean and the variance of ⟦0⟧.",
+  "t07750": "Probabilities sum to 1: ⟦0⟧; ⟦1⟧, ⟦2⟧.",
+  "t07751": "The following table shows the probability distribution for the random variable ⟦0⟧.",
+  "t07752": "Given that ⟦0⟧, show that ⟦1⟧ and solve this equation.",
+  "t07753": "⟦0⟧ simplifies to ⟦1⟧: ⟦2⟧ or ⟦3⟧.",
+  "t07754": "Find the greatest possible value of ⟦0⟧.",
+  "t07755": "greatest E(Y) =",
+  "t07756": "An investment company has produced the following table, which shows the probabilities of various percentage profits on money invested over a period of 3 years.",
+  "t07757": "Calculate the expected profit on an investment of ⟦0⟧.",
+  "t07758": "expected profit =",
+  "t07759": "Expected profit 13.35%: ⟦0⟧.",
+  "t07760": "A woman considers investing ⟦0⟧ with the company, but decides that her money is likely to earn more when invested over the same period in a savings account that pays ⟦1⟧ compound interest per annum. Calculate, correct to 2 decimal places, the least possible value of ⟦2⟧.",
+  "t07761": "⟦0⟧: ⟦1⟧, least value 4.27.",
+  "t07762": "A chef wishes to decorate each of four cupcakes with one randomly selected sweet. They choose the sweets at random from eight toffees, three chocolates and one jelly. Find the variance of the number of cupcakes that will be decorated with a chocolate sweet.",
+  "t07763": "Distribution of the number of chocolates (without replacement): 0 to 3; variance ⟦0⟧.",
+  "t07764": "The faces of a biased die are numbered 1, 2, 3, 4, 5 and 6. The random variable ⟦0⟧ is the score when the die is thrown. The probability distribution table for ⟦1⟧ is given.",
+  "t07765": "The die is thrown 3 times. Find the probability that the score is at least 4 on at least 1 of the 3 throws.",
+  "t07766": "⟦0⟧; P(at least 4) ⟦1⟧: ⟦2⟧."
+ }
+}

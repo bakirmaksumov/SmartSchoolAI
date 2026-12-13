@@ -107,9 +107,17 @@ public class OpenRouterCambridgeReader : ICambridgeAiReader
           inverse functions f^{-1}(x), sets \mathbb{R}). Keep every sign and symbol exactly.
         - "marks": the number in square brackets after the subpart, e.g. [4] → 4; null when none is printed.
         - "page": the 1-based PDF page where the subpart is printed.
-        - "figure": when the question has a diagram, graph or table printed on the paper, give its 1-based "page" and
+        - "figure": when the question has a diagram or graph printed on the paper, give its 1-based "page" and
           "box" [left, top, right, bottom] as fractions (0–1) of the page width and height, generously including
           labels, and a one-sentence "description". Otherwise null. Parts that refer to the figure set "usesFigure".
+        - A plain table of values (a grid of cells: a frequency table, a probability distribution x / P(X = x), a
+          table of x and y values, a two-way table) is NOT a figure: type it into "stem" or "text" where it is printed,
+          on its own line, as display maths with a LaTeX array, every cell exactly as printed, e.g.
+          $$\begin{array}{|c|c|c|c|}\hline x & 1 & 2 & 3 \\ \hline P(X = x) & 0.2 & 0.5 & 0.3 \\ \hline\end{array}$$
+          Rows end with "\\" (written "\\\\" in the JSON string), cells are separated by "&"; words in a cell go in
+          \text{…}. Use "figure" instead for anything that is a picture rather than a grid of cells: stem-and-leaf
+          diagrams, box-and-whisker plots, histograms, cumulative frequency graphs, tree diagrams, Venn diagrams, and
+          any table you cannot copy cell by cell with certainty.
         - "kind": "OpenText" for show that / prove / sketch / describe / explain; otherwise "ShortAnswer".
           "needsDrawing": true only when the STUDENT must answer by drawing ("Sketch the graph …", "On the diagram,
           draw …", "Shade the region …", "Plot …"). A diagram or graph printed in the question for the student to use

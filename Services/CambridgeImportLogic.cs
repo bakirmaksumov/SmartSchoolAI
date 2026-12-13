@@ -145,8 +145,8 @@ public static class CambridgeImportLogic
                     QuestionNumber = q.Number,
                     Number = number,
                     Order = ++order,
-                    Stem = onlyOne ? null : Blank(q.Stem),
-                    Text = (onlyOne && string.IsNullOrWhiteSpace(p.Text) ? q.Stem : p.Text)?.Trim() ?? "",
+                    Stem = onlyOne ? null : FixArrays(Blank(q.Stem)),
+                    Text = FixArrays((onlyOne && string.IsNullOrWhiteSpace(p.Text) ? q.Stem : p.Text)?.Trim()) ?? "",
                     Marks = p.Marks is > 0 ? p.Marks : null,
                     PaperPage = p.Page ?? figure?.Page,
                     Kind = string.Equals(p.Kind, "OpenText", StringComparison.OrdinalIgnoreCase) ? "OpenText" : "ShortAnswer",
@@ -178,6 +178,20 @@ public static class CambridgeImportLogic
     }
 
     private static string? Blank(string? s) => string.IsNullOrWhiteSpace(s) ? null : s.Trim();
+
+    private static readonly Regex ArrayBlock = new(@"\\begin\{array\}([\s\S]*?)\\end\{array\}", RegexOptions.Compiled);
+    private static readonly Regex LoneBackslash = new(@"(^|[^\\])\\(?=\s|\\hline|$)", RegexOptions.Compiled);
+
+    /// <summary>
+    /// A table typed by the reader as a LaTeX array, with its row breaks repaired: a model often writes the row break
+    /// "\\" as a single "\" (lost to JSON escaping), which would show the whole table as one row. Inside an array a
+    /// lone backslash before a space, before "\hline" or at the end is a row break. Text without an array is unchanged.
+    /// </summary>
+    public static string? FixArrays(string? text)
+    {
+        if (text is null || !text.Contains(@"\begin{array}", StringComparison.Ordinal)) return text;
+        return ArrayBlock.Replace(text, m => @"\begin{array}" + LoneBackslash.Replace(m.Groups[1].Value, @"$1\\") + @"\end{array}");
+    }
 
     // ── Topics ───────────────────────────────────────────────────────────────────────────────────────────────────
     /// <summary>A topic of the chosen syllabus edition and component, as offered to the model.</summary>

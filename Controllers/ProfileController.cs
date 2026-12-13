@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
+using SmartSchoolAI.Services.I18n;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SmartSchoolAI.Data;
@@ -46,7 +47,7 @@ public class ProfileController : Controller
             var taken = await _db.Users.AnyAsync(u => u.Email == normalised && u.Id != user.Id);
             if (taken)
             {
-                TempData["Error"] = "That email address is already in use.";
+                TempData["Error"] = UiText.L("That email address is already in use.");
                 return RedirectToAction(nameof(Index));
             }
         }
@@ -59,7 +60,7 @@ public class ProfileController : Controller
 
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = "Profile updated successfully!";
+        TempData["Success"] = UiText.L("Profile updated successfully!");
         return RedirectToAction(nameof(Index));
     }
 
@@ -74,7 +75,7 @@ public class ProfileController : Controller
 
         if (photo is null || photo.Length == 0)
         {
-            TempData["Error"] = "Please select a valid image file.";
+            TempData["Error"] = UiText.L("Please select a valid image file.");
             return Back();
         }
 
@@ -83,13 +84,13 @@ public class ProfileController : Controller
 
         if (!allowed.Contains(ext))
         {
-            TempData["Error"] = "Only JPG, PNG, GIF or WEBP images are accepted.";
+            TempData["Error"] = UiText.L("Only JPG, PNG, GIF or WEBP images are accepted.");
             return Back();
         }
 
         if (photo.Length > 2 * 1024 * 1024)
         {
-            TempData["Error"] = "Image must be smaller than 2 MB.";
+            TempData["Error"] = UiText.L("Image must be smaller than 2 MB.");
             return Back();
         }
 
@@ -103,7 +104,7 @@ public class ProfileController : Controller
 
         if (!FileSignature.IsSupportedImage(bytes))
         {
-            TempData["Error"] = "File is not a valid image.";
+            TempData["Error"] = UiText.L("File is not a valid image.");
             return Back();
         }
 
@@ -115,7 +116,7 @@ public class ProfileController : Controller
 
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = "Profile photo updated!";
+        TempData["Success"] = UiText.L("Profile photo updated!");
         return Back();
     }
 
@@ -133,7 +134,7 @@ public class ProfileController : Controller
             user.AvatarUrl = null;
             user.UpdatedAt = DateTime.UtcNow;
             await _db.SaveChangesAsync();
-            TempData["Success"] = "Profile photo removed.";
+            TempData["Success"] = UiText.L("Profile photo removed.");
         }
         return Url.IsLocalUrl(returnUrl) ? LocalRedirect(returnUrl!) : RedirectToAction(nameof(Index));
     }

@@ -9,6 +9,7 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
+  const tr = (s, ...a) => window.t ? window.t(s, ...a) : s.replace(/\{(\d+)\}/g, (_, i) => a[i]);
   const config = JSON.parse($('amath-config').textContent);
   const cases = JSON.parse($('case-data').textContent);
   const slides = config.slides;                          // from the server: the same order as Study.outline()
@@ -47,12 +48,12 @@
     if (!statusBox) return;
     statusBox.dataset.state = s;
     statusBox.innerHTML = {
-      preview: '<i class="bx bx-show" aria-hidden="true"></i>Preview · progress is not saved',
+      preview: '<i class="bx bx-show" aria-hidden="true"></i>' + tr('Preview · progress is not saved'),
       idle: '',
-      saving: '<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>Saving…',
-      saved: '<i class="bx bxs-check-circle" aria-hidden="true"></i>Saved',
-      error: '<i class="bx bx-error-circle" aria-hidden="true"></i>Couldn’t save · <button type="button" id="save-retry">Retry</button>',
-      conflict: '<i class="bx bx-error-circle" aria-hidden="true"></i>Signed in as another student · <a href="">Reload</a>'
+      saving: '<span class="spinner-border spinner-border-sm" aria-hidden="true"></span>' + tr('Saving…'),
+      saved: '<i class="bx bxs-check-circle" aria-hidden="true"></i>' + tr('Saved'),
+      error: '<i class="bx bx-error-circle" aria-hidden="true"></i>' + tr('Couldn’t save') + ' · <button type="button" id="save-retry">' + tr('Retry') + '</button>',
+      conflict: '<i class="bx bx-error-circle" aria-hidden="true"></i>' + tr('Signed in as another student') + ' · <a href="">' + tr('Reload') + '</a>'
     }[s] ?? '';
     $('save-retry')?.addEventListener('click', () => store.retry());
   }
@@ -80,7 +81,7 @@
   function progressLine() {
     const done = completedSet();
     const n = activities.filter(a => done.has(a)).length;
-    $('done-count').textContent = `${n} of ${activities.length} activities completed`;
+    $('done-count').textContent = tr('{0} of {1} activities completed', n, activities.length);
   }
   function markDone() {
     const done = completedSet();
@@ -128,7 +129,7 @@
   document.querySelectorAll('[data-contents]').forEach(el => { el.innerHTML = contents(); });
 
   function nav() {
-    $('position').textContent = 'Slide ' + (index + 1) + ' of ' + slides.length;
+    $('position').textContent = tr('Slide {0} of {1}', index + 1, slides.length);
     const meter = $('position-meter');
     meter.style.width = ((index + 1) / slides.length * 100) + '%';
     meter.parentElement.setAttribute('aria-valuenow', String(index + 1));
@@ -138,7 +139,7 @@
     });
     document.querySelectorAll('[data-contents] details').forEach(d => { if (Number(d.dataset.unit) === slide().unit) d.open = true; });
     $('previous').disabled = index === 0;
-    $('next').innerHTML = index === slides.length - 1 ? 'Chapter overview <i class="bx bx-chevron-right" aria-hidden="true"></i>' : 'Next slide <i class="bx bx-chevron-right" aria-hidden="true"></i>';
+    $('next').innerHTML = index === slides.length - 1 ? tr('Chapter overview') + ' <i class="bx bx-chevron-right" aria-hidden="true"></i>' : tr('Next slide') + ' <i class="bx bx-chevron-right" aria-hidden="true"></i>';
     progressLine(); markDone();
   }
 
@@ -171,19 +172,19 @@
     }
     document.querySelectorAll('[data-set]').forEach(b => b.setAttribute('aria-pressed', String(d[b.dataset.set] === Number(b.dataset.value))));
     let found = [];
-    if (c.id === 'tracks') found = d.found.map(v => `Pin (${v}, ${v * v})`);
-    if (c.id === 'speed') found = d.found.map(v => 'Stored u = ' + v);
-    if (c.id === 'sensor') found = d.found.map(v => 'Scanned ' + [0, 1, 5][v] + ' m');
+    if (c.id === 'tracks') found = d.found.map(v => tr('Pin ({0}, {1})', v, v * v));
+    if (c.id === 'speed') found = d.found.map(v => tr('Stored u = {0}', v));
+    if (c.id === 'sensor') found = d.found.map(v => tr('Scanned {0} m', [0, 1, 5][v]));
     $('found').innerHTML = found.map(value => `<span class="found">${value}</span>`).join('');
     message('model-feedback', r.notice, r.noticeGood);
-    $('model-earned').textContent = r.experiment ? 'Experiment complete' : 'Experiment';
+    $('model-earned').textContent = r.experiment ? tr('Experiment complete') : tr('Experiment');
     $('reasonbox').hidden = !r.experiment;
     $('to-reason').hidden = !r.experiment;
   }
   function explainStatus() {
     const c = item(), r = rec();
     if (!r.status) return '';
-    if (r.status === 'empty') return c.numeric !== undefined ? 'Enter a number, then check it.' : c.order ? 'Choose all three steps before checking the order.' : 'Select at least one velocity.';
+    if (r.status === 'empty') return tr(c.numeric !== undefined ? 'Enter a number, then check it.' : c.order ? 'Choose all three steps before checking the order.' : 'Select at least one velocity.');
     if (c.options) return c.responses[r.picks[0]] || '';
     return r.status === 'right' ? c.success : c.retry;
   }
@@ -194,14 +195,14 @@
       return `<button type="button" class="pick" data-pick="${i}" aria-pressed="${active}" ${mode === 'order' && active ? 'disabled' : ''}>${prefix ? `<span class="letter" aria-hidden="true">${prefix}</span>` : ''}${options[i]}</button>`;
     }).join('');
     if (c.options) return '<div class="picks">' + picks(c.options, c.options.map((_, i) => i), 'option') + '</div>';
-    if (c.multi) return `<div class="chips">${picks(c.multi, c.multi.map((_, i) => i), 'multi')}</div><button class="secondary" type="button" data-grade>Check velocities</button>`;
-    if (c.order) return `<div class="picks">${picks(c.order, c.layout, 'order')}</div><ol class="orderlist" aria-label="Your sequence">${r.picks.map((v, i) => `<li>${i + 1}. ${c.order[v]}</li>`).join('')}</ol><div class="actions"><button class="secondary" data-grade>Check sequence</button><button class="text-button" type="button" id="undo" ${r.picks.length ? '' : 'disabled'}>Undo last step</button></div>`;
-    return `<form class="numeric" id="number-form"><label for="numeric-answer">${c.unit}<input id="numeric-answer" inputmode="text" spellcheck="false" autocomplete="off" maxlength="24" value="${escape(r.answer)}"></label><button type="submit" class="secondary">Check answer</button></form>`;
+    if (c.multi) return `<div class="chips">${picks(c.multi, c.multi.map((_, i) => i), 'multi')}</div><button class="secondary" type="button" data-grade>${tr('Check velocities')}</button>`;
+    if (c.order) return `<div class="picks">${picks(c.order, c.layout, 'order')}</div><ol class="orderlist" aria-label="${tr('Your sequence')}">${r.picks.map((v, i) => `<li>${i + 1}. ${c.order[v]}</li>`).join('')}</ol><div class="actions"><button class="secondary" data-grade>${tr('Check sequence')}</button><button class="text-button" type="button" id="undo" ${r.picks.length ? '' : 'disabled'}>${tr('Undo last step')}</button></div>`;
+    return `<form class="numeric" id="number-form"><label for="numeric-answer">${c.unit}<input id="numeric-answer" inputmode="text" spellcheck="false" autocomplete="off" maxlength="24" value="${escape(r.answer)}"></label><button type="submit" class="secondary">${tr('Check answer')}</button></form>`;
   }
   function reasonUpdates(redraw = false) {
     if (redraw) $('response').innerHTML = responseArea();
     message('reason-feedback', explainStatus(), rec().status === 'right');
-    $('reason-earned').textContent = rec().reason ? 'Reasoning complete' : 'Explain your result';
+    $('reason-earned').textContent = rec().reason ? tr('Reasoning complete') : tr('Explain your result');
   }
   function numericValue(raw) {
     const s = raw.trim().replaceAll('−', '-').replace(',', '.');
@@ -222,7 +223,7 @@
   }
   function stopFlight() {
     cancelAnimationFrame(animation); animation = 0; animating = false;
-    if ($('play-flight')) $('play-flight').textContent = '▷ Watch the flight';
+    if ($('play-flight')) $('play-flight').textContent = '▷ ' + tr('Watch the flight');
   }
   // A control moved: the drawing, the readings and the hint follow at once; the save waits (no request per movement).
   function change(k, value) {
@@ -239,7 +240,7 @@
   function playFlight() {
     if (animating) { stopFlight(); return; }
     animating = true;
-    $('play-flight').textContent = 'Ⅱ Pause flight';
+    $('play-flight').textContent = 'Ⅱ ' + tr('Pause flight');
     const start = performance.now();
     const frame = now => {
       const tick = Math.min(29, Math.floor((now - start) / 100));
@@ -257,18 +258,18 @@
     const rows = study.units.map((u, i) => ({ q: u.exit, a: (state.answers || {})['exam-' + i] })).filter(x => x.a && typeof x.a.first === 'boolean');
     if (!rows.length) return '';
     const right = rows.filter(x => x.a.first).length;
-    return `<details class="reading-card" id="exit-v1"><summary><strong>Your earlier exit test (version 1)</strong> · first-attempt score ${right} / 9 · ${rows.length} of 9 answered</summary>
-      <ol class="am-v1">${rows.map(({ q, a }) => `<li><div>${q.prompt}</div><div class="minor-note">Your answer: ${q.options ? (a.pick >= 0 ? q.options[a.pick] : '—') : a.inputs.map(v => escape(v || '—')).join(', ')} · first attempt ${a.first ? 'correct' : 'not correct'}</div></li>`).join('')}</ol></details>`;
+    return `<details class="reading-card" id="exit-v1"><summary><strong>${tr('Your earlier exit test (version 1)')}</strong> · ${tr('first-attempt score {0} / 9 · {1} of 9 answered', right, rows.length)}</summary>
+      <ol class="am-v1">${rows.map(({ q, a }) => `<li><div>${q.prompt}</div><div class="minor-note">${tr('Your answer:')} ${q.options ? (a.pick >= 0 ? q.options[a.pick] : '—') : a.inputs.map(v => escape(v || '—')).join(', ')} · ${a.first ? tr('first attempt correct') : tr('first attempt not correct')}</div></li>`).join('')}</ol></details>`;
   }
   function renderExit(focus) {
     $('case').innerHTML = '<div id="exit-root"></div>' + earlierExit();
     if (config.exit) window.AMathExitTest.mount($('exit-root'), {
       state: config.exit, preview: config.preview, userId: config.userId,
       token: document.querySelector('#amath-token input[name="__RequestVerificationToken"]')?.value || '',
-      urls: config.exitUrls, kicker: 'Pure Mathematics 1 / Chapter exit test',
+      urls: config.exitUrls, kicker: tr('Pure Mathematics 1') + ' / ' + tr('Chapter exit test'),
       onSubmitted: () => { config.progress.completed = (config.progress.completed || []).concat(['exit']); nav(); }
     });
-    nav(); document.title = 'Exit test · Quadratics · Cambridge Mathematics 9709';
+    nav(); document.title = [tr('Exit test'), tr('Quadratics'), tr('Cambridge Mathematics 9709')].join(' · ');
     if (focus) { $('title')?.focus({ preventScroll: true }); window.scrollTo(0, 0); }
   }
 
@@ -283,15 +284,15 @@
       return;
     }
     const c = item(), r = rec();
-    $('case').innerHTML = `<header><p class="kicker">Investigation · ${slide().unit < 9 ? 'Pure Mathematics 1 · §1.' + (slide().unit + 1) : 'Pure Mathematics 1'} / ${c.topic}</p><h1 tabindex="-1" id="title">${c.title}</h1><p class="brief">${c.brief}</p></header>
-      <div class="labgrid"><section class="taskcard"><p class="eyebrow" id="model-earned"></p><h2>${c.task}</h2><div class="controls">${FieldLab.controls(c.id, r.model)}</div><div class="statbar" id="readings"></div><div class="actions"><button class="primary" type="button" id="test">${c.action}</button><button class="text-button" type="button" id="hint" aria-expanded="${r.hint}" aria-controls="hint-text">Hint</button></div>
-      <p class="hint" id="hint-text" ${r.hint ? '' : 'hidden'}>${c.hint}</p><div id="found"></div><p class="feedback" id="model-feedback" role="status" hidden></p><button class="text-button onward" id="to-reason" type="button" hidden>Explain your result ↓</button></section>
+    $('case').innerHTML = `<header><p class="kicker">${tr('Investigation')} · ${slide().unit < 9 ? tr('Pure Mathematics 1') + ' · §1.' + (slide().unit + 1) : tr('Pure Mathematics 1')} / ${c.topic}</p><h1 tabindex="-1" id="title">${c.title}</h1><p class="brief">${c.brief}</p></header>
+      <div class="labgrid"><section class="taskcard"><p class="eyebrow" id="model-earned"></p><h2>${c.task}</h2><div class="controls">${FieldLab.controls(c.id, r.model)}</div><div class="statbar" id="readings"></div><div class="actions"><button class="primary" type="button" id="test">${c.action}</button><button class="text-button" type="button" id="hint" aria-expanded="${r.hint}" aria-controls="hint-text">${tr('Hint')}</button></div>
+      <p class="hint" id="hint-text" ${r.hint ? '' : 'hidden'}>${c.hint}</p><div id="found"></div><p class="feedback" id="model-feedback" role="status" hidden></p><button class="text-button onward" id="to-reason" type="button" hidden>${tr('Explain your result')} ↓</button></section>
       <figure class="figurecard"><div class="figure-head"><figcaption>${c.figure}</figcaption></div><div class="figure-wrap" id="picture"></div><div class="figure-wrap" id="picture-graph" hidden></div><p class="caption">${c.caption}</p></figure></div>
       <section class="reasonbox" id="reasonbox" hidden><p class="eyebrow" id="reason-earned"></p><h2 id="reason-title" tabindex="-1">${c.question}</h2><div id="response">${responseArea()}</div><p class="feedback" id="reason-feedback" role="status" hidden></p></section>
-      <details class="method" id="method" ${r.method ? 'open' : ''}><summary>Worked solution</summary><ol>${c.steps.map(step => `<li>${step}</li>`).join('')}</ol></details>`;
+      <details class="method" id="method" ${r.method ? 'open' : ''}><summary>${tr('Worked solution')}</summary><ol>${c.steps.map(step => `<li>${step}</li>`).join('')}</ol></details>`;
     $('method').addEventListener('toggle', e => { r.method = e.target.open; persist('soft'); });
     updateBench(); reasonUpdates(); nav();
-    document.title = c.title + ' · Quadratics · A* Math · SmartSchoolAI';
+    document.title = c.title + ' · ' + tr('Quadratics') + ' · A* Math · SmartSchoolAI';
     if (focus) { $('title').focus({ preventScroll: true }); window.scrollTo(0, 0); }
   }
 
