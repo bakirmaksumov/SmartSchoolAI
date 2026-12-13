@@ -25,7 +25,7 @@
   },
   "t08986": {
     "uz": "Mashina 1 dan 5 gacha bo‘lgan raqamlarni tasodifiy hosil qilish uchun mo‘ljallangan. Har bir raqamning chiqish ehtimolligi boshqalariniki bilan bir xil bo‘lishi kerak, ammo Maks 5 raqami kerak bo‘lganidan kamroq chiqmoqda deb da’vo qiladi. Bu da’voni tekshirish uchun ishlab chiqaruvchi mashinada 25 ta raqam hosil qiladi va ulardan aynan 1 tasi 5 ekanini aniqlaydi.",
-    "ru": "Машина предназначена для генерации случайных цифр от 1 до 5 включительно. Предполагается, что каждая цифра появляется с одинаковой вероятностью, однако Макс утверждает, что цифра 5 появляется реже, чем должна. Чтобы проверить это утверждение, производитель использует машину для генерации 25 цифр и обнаруживает, что ровно одна из них — цифра 5."
+    "ru": "Машина предназначена для генерации случайных цифр от 1 до 5 включительно. Предполагается, что каждая цифра появляется с одинаковой вероятностью, однако Макс утверждает, что цифра 5 появляется реже, чем должна. Чтобы проверить это утверждение, производитель использует машину для генерации 25 цифр и обнаруживает, что ровно 1 из них — цифра 5."
   },
   "t08987": {
     "uz": "Maksning da’vosini 2.5% ahamiyatlilik darajasida tekshiring.",
@@ -69,11 +69,11 @@
   },
   "t08997": {
     "uz": "B1 mashina to‘g‘ri ishlayapti deb xulosa qilish (⟦0⟧ ni qabul qilish), aslida esa 5 kamroq chiqayotgan bo‘lsa.",
-    "ru": "B1 заключение о том, что машина работает правильно (принятие ⟦0⟧), когда на самом деле пятёрка выпадает реже."
+    "ru": "B1 заключение о том, что машина работает правильно (принятие ⟦0⟧), когда на самом деле цифра 5 выпадает реже."
   },
   "t08998": {
-    "uz": "Aslida mashina 5 larni to‘g‘ri miqdorda chiqarmayotgan bo‘lsa-da, u to‘g‘ri miqdorda 5 larni chiqaradi deb qabul qilish.",
-    "ru": "Принятие утверждения о том, что машина выдаёт правильное число пятёрок, когда на самом деле это не так."
+    "uz": "Aslida bunday bo‘lmasa ham, mashina 5 raqamini kutilgan chastotada chiqaradi deb hisoblash.",
+    "ru": "Принятие утверждения о том, что машина выдаёт цифру 5 с ожидаемой частотой, когда на самом деле это не так."
   },
   "t08999": {
     "uz": "Yorma ishlab chiqaruvchi 25% yorma qadoqlarida bepul sovg‘a borligini da’vo qilmoqda. Lola haqiqiy ulush 25% dan kam deb gumon qilmoqda. Ishlab chiqaruvchining da’vosini 5% ahamiyatlilik darajasida tekshirish uchun u tasodifiy tanlangan 20 ta qadoqni tekshiradi.",
@@ -108,7 +108,7 @@
     "ru": "Не отклонять утверждение: 2 не входит в критическую область"
   },
   "t09007": {
-    "uz": "2 kritik sohaga kirmaydi: da’voni rad etish uchun dalil yetarli emas.",
+    "uz": "Ikki soni kritik sohaga kirmaydi: da’voni rad etish uchun dalil yetarli emas.",
     "ru": "Два не входит в критическую область: недостаточно оснований для отклонения утверждения."
   },
   "t09008": {
@@ -312,7 +312,7 @@
     "ru": "Односторонний биномиальный критерий"
   },
   "t09058": {
-    "uz": "O‘rtacha hisobda 20 ta kosadan 3 tasi nuqsonli bo‘ladi. Yangi loy ishlatilganda 20 ta kosaning hech biri nuqsonli bo‘lmadi. Yangi loy yaxshiroq ekanini 5% darajada tekshiring.",
+    "uz": "O‘rtacha hisobda 20 ta kosadan 3 tasi nuqsonli bo‘ladi. Yangi loy ishlatilganda 20 ta kosadan nuqsonlilari soni 0 ga teng bo‘ldi. Yangi loy yaxshiroq ekanini 5% darajada tekshiring.",
     "ru": "В среднем 3 чаши из 20 имеют дефекты. При использовании новой глины дефектных чаш оказалось 0 из 20. Проверьте на уровне значимости 5%, лучше ли новая глина."
   },
   "t09059": {
