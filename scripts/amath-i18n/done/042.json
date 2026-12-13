@@ -1,0 +1,502 @@
+{
+  "t05544": {
+    "uz": "Bijoux restoranida mijozlarning 13% i taomni ‘yomon’, 22% i ‘qoniqarli’ va 65% i ‘yaxshi’ deb baholagan. Bijoux restoranida ovqatlangan 12 ta mijozdan iborat tasodifiy tanlanma olindi.",
+    "ru": "В ресторане Bijoux 13% клиентов оценили еду как «плохую», 22% клиентов оценили её как «удовлетворительную» и 65% — как «хорошую». Была взята случайная выборка из 12 клиентов, которые обедали в ресторане Bijoux."
+  },
+  "t05545": {
+    "uz": "Ulardan 2 tadan ko‘p va 12 tadan kamrog‘i taomni ‘yaxshi’ deb baholash ehtimolligini toping.",
+    "ru": "Найдите вероятность того, что больше 2 и меньше 12 из них оценили еду как «хорошую»."
+  },
+  "t05546": {
+    "uz": "⟦0⟧ uchun ⟦1⟧: 0.993.",
+    "ru": "⟦0⟧ для ⟦1⟧: 0.993."
+  },
+  "t05547": {
+    "uz": "Boshqa bir safar restoranda ovqatlangan ⟦0⟧ ta mijozdan iborat tasodifiy tanlanma olindi. Taomni ‘yomon’ deb baholaydigan kamida 1 kishi bo‘lish ehtimolligi 0.95 dan katta bo‘ladigan ⟦1⟧ ning eng kichik qiymatini toping.",
+    "ru": "В другой раз была взята случайная выборка из ⟦0⟧ клиентов, которые обедали в ресторане. Найдите наименьшее значение ⟦1⟧, при котором вероятность того, что не менее 1 человека оценит еду как «плохую», больше 0.95."
+  },
+  "t05548": {
+    "uz": "⟦0⟧: ⟦1⟧, demak 22.",
+    "ru": "⟦0⟧: ⟦1⟧, поэтому 22."
+  },
+  "t05549": {
+    "uz": "Nosimmetrik tanga gerb tomoni bilan tushishi raqam tomoni bilan tushishiga qaraganda to‘rt marta ehtimoliroq. Tanga ⟦0⟧ marta tashlanadi; bunda uning kamida bir marta raqam tomoni bilan tushish ehtimolligi 99% dan katta bo‘lishi kerak. ⟦1⟧ ning mumkin bo‘lgan eng kichik qiymatini toping.",
+    "ru": "Вероятность того, что несимметричная монета выпадет орлом, в четыре раза больше вероятности того, что она выпадет решкой. Монету подбрасывают ⟦0⟧ раз так, чтобы вероятность выпадения решки хотя бы один раз была больше 99%. Найдите наименьшее возможное значение ⟦1⟧."
+  },
+  "t05550": {
+    "uz": "P(raqam tomoni) ⟦0⟧: ⟦1⟧, ⟦2⟧: 21.",
+    "ru": "P(решка) ⟦0⟧: ⟦1⟧, ⟦2⟧: 21."
+  },
+  "t05551": {
+    "uz": "⟦0⟧ va ⟦1⟧ ekanligi berilgan. ⟦2⟧ o‘zgarmasni ⟦3⟧ orqali ifodalang va ⟦5⟧ bo‘ladigan ⟦4⟧ ning eng kichik qiymatini toping.",
+    "ru": "Учитывая, что ⟦0⟧ и что ⟦1⟧, выразите постоянную ⟦2⟧ через ⟦3⟧ и найдите наименьшее значение ⟦4⟧, при котором ⟦5⟧."
+  },
+  "t05552": {
+    "uz": "eng kichik n =",
+    "ru": "наименьшее n ="
+  },
+  "t05553": {
+    "uz": "Kitob nashriyoti o‘rtacha hisobda sakkiz sahifadan birida kamida bitta imlo xatosi, besh sahifadan birida esa kamida bitta tinish belgisi xatosi borligini qayd etdi. Bu xatolar bir-biridan mustaqil va tasodifiy ravishda yuz beradi. Nashriyot turli kitoblardan tasodifiy ravishda tanlangan 480 sahifani xatolar bor-yo‘qligini tekshirish uchun ko‘rib chiqadi.",
+    "ru": "Издательство книг отметило, что в среднем на одной странице из восьми есть хотя бы одна орфографическая ошибка, на одной странице из пяти — хотя бы одна пунктуационная ошибка, и что эти ошибки возникают независимо и случайным образом. Издательство проверяет 480 случайно выбранных страниц из разных книг на наличие ошибок."
+  },
+  "t05554": {
+    "uz": "Har ikkala turdagi xatodan ham kamida bittasi bo‘lishi kutilayotgan sahifalar soni nechta?",
+    "ru": "На скольких страницах ожидается наличие хотя бы одной ошибки каждого из двух типов?"
+  },
+  "t05555": {
+    "uz": "Kutilayotgan qiymat =",
+    "ru": "Математическое ожидание ="
+  },
+  "t05556": {
+    "uz": "Birinchi imlo xatosi 10-betdan keyin sodir bo‘lish ehtimolligini toping",
+    "ru": "Найдите вероятность того, что первая орфографическая ошибка встретится после 10-й страницы"
+  },
+  "t05557": {
+    "uz": "Birinchi tinish belgisi xatosi 10-betdan oldin sodir bo‘ladi",
+    "ru": "первая пунктуационная ошибка встретится до 10-й страницы"
+  },
+  "t05558": {
+    "uz": "10-betda har ikkala turdagi xato birinchi marta uchraydi.",
+    "ru": "на 10-й странице впервые встретятся ошибки обоих типов."
+  },
+  "t05559": {
+    "uz": "Robert kalkulyatoridan foydalanib, 1 dan 9 gacha (1 va 9 ham qo‘shilgan) 5 ta tasodifiy butun son hosil qiladi. Bu 5 ta butun sonning kamida 2 tasi 4 dan kichik yoki unga teng bo‘lish ehtimolligini toping.",
+    "ru": "Роберт с помощью калькулятора генерирует 5 случайных целых чисел от 1 до 9 включительно. Найдите вероятность того, что не менее 2 из этих 5 целых чисел будут меньше или равны 4."
+  },
+  "t05560": {
+    "uz": "Robert endi 1 dan 9 gacha bo‘lgan ⟦0⟧ ta tasodifiy butun son hosil qiladi. ⟦1⟧ tasodifiy miqdor — ushbu ⟦2⟧ ta butun sonning 1 dan 9 gacha bo‘lgan muayyan ⟦3⟧ butun sondan kichik yoki unga teng bo‘lganlari soni. ⟦4⟧ ning o‘rta qiymati 96 va ⟦5⟧ ning dispersiyasi 32 ekani berilgan. ⟦6⟧ va ⟦7⟧ ning qiymatlarini toping.",
+    "ru": "Теперь Роберт генерирует ⟦0⟧ случайных целых чисел от 1 до 9 включительно. Случайная величина ⟦1⟧ — это число таких ⟦2⟧ целых чисел, которые меньше или равны некоторому целому числу ⟦3⟧ от 1 до 9 включительно. Известно, что среднее значение ⟦4⟧ равно 96, а дисперсия ⟦5⟧ равна 32. Найдите значения ⟦6⟧ и ⟦7⟧."
+  },
+  "t05561": {
+    "uz": "Anna, Bel va Chay oddiy simmetrik o‘yin kubigini shu tartibda navbatma-navbat tashlaydilar. 6 tushirgan birinchi kishi o‘yinda g‘olib bo‘ladi.",
+    "ru": "Анна, Бел и Чай по очереди, именно в этом порядке, бросают обычную правильную игральную кость. Первый, кто выбросит 6, выигрывает игру."
+  },
+  "t05562": {
+    "uz": "P(Anna yutadi) : P(Bel yutadi) : P(Chay yutadi) nisbatini toping. Javobingizni eng sodda ko‘rinishda bering.",
+    "ru": "Найдите отношение P(Анна выигрывает) : P(Бел выигрывает) : P(Чай выигрывает), представив ответ в простейшем виде."
+  },
+  "t05563": {
+    "uz": "Anna:",
+    "ru": "Анна :"
+  },
+  "t05564": {
+    "uz": "Bel:",
+    "ru": "Бел :"
+  },
+  "t05565": {
+    "uz": "Chay:",
+    "ru": "Чай :"
+  },
+  "t05566": {
+    "uz": "Har bir o‘yinchining yutish ehtimoli undan oldingi o‘yinchinikining ⟦0⟧ qismiga teng: ⟦1⟧.",
+    "ru": "Вероятность выигрыша каждого следующего игрока составляет ⟦0⟧ от вероятности выигрыша предыдущего: ⟦1⟧."
+  },
+  "t05567": {
+    "uz": "Soni belgilangan mustaqil sinovlardagi muvaffaqiyatlar sonini ifodalovchi B(n, p) binomial taqsimoti va birinchi muvaffaqiyat yuz beradigan sinovni ifodalovchi Geo(p) geometrik taqsimot.",
+    "ru": "Биномиальное распределение B(n, p) описывает число успехов в фиксированном числе независимых испытаний, а геометрическое распределение Geo(p) — номер испытания, в котором происходит первый успех."
+  },
+  "t05568": {
+    "uz": "Bir xil ⟦0⟧ ehtimollik bilan muvaffaqiyatli yakunlanadigan takroriy mustaqil sinovlar ikkita standart modelga olib keladi. ⟦1⟧ ta sinovdagi muvaffaqiyatlarni sanasangiz, binomial tasodifiy miqdorga ega bo‘lasiz; birinchi muvaffaqiyatni kutib, geometrik tasodifiy miqdorga ega bo‘lasiz.",
+    "ru": "Повторяющиеся независимые испытания, каждое из которых завершается успехом с одной и той же вероятностью ⟦0⟧, приводят к двум стандартным моделям. Подсчитайте число успехов в ⟦1⟧ испытаниях — и получите биномиальную случайную величину; дождитесь первого успеха — и получите геометрическую случайную величину."
+  },
+  "t05569": {
+    "uz": "⟦0⟧ mos model ekanini aniqlash",
+    "ru": "распознавать, когда ⟦0⟧ является подходящей моделью"
+  },
+  "t05570": {
+    "uz": "⟦0⟧ dan, ⟦1⟧ bilan foydalanish",
+    "ru": "использовать ⟦0⟧ с ⟦1⟧"
+  },
+  "t05571": {
+    "uz": "⟦0⟧ va ⟦1⟧ dan foydalaning",
+    "ru": "используйте ⟦0⟧ и ⟦1⟧"
+  },
+  "t05572": {
+    "uz": "⟦0⟧ dan foydalanish: ⟦1⟧, ⟦2⟧, ⟦3⟧",
+    "ru": "использовать ⟦0⟧: ⟦1⟧, ⟦2⟧, ⟦3⟧"
+  },
+  "t05573": {
+    "uz": "Berilgan ehtimollikka erishish uchun sinovlarning eng kam sonini toping",
+    "ru": "находить наименьшее число испытаний для заданной вероятности"
+  },
+  "t05574": {
+    "uz": "X ~ B(10, 0.6) taqsimoti, r = 6 da eng yuqori qiymatga erishadi",
+    "ru": "Распределение X ~ B(10, 0.6) с максимумом при r = 6"
+  },
+  "t05575": {
+    "uz": "⟦0⟧: o‘rta qiymat ⟦1⟧.",
+    "ru": "⟦0⟧: среднее значение ⟦1⟧."
+  },
+  "t05576": {
+    "uz": "Bernulli sinovi",
+    "ru": "Испытание Бернулли"
+  },
+  "t05577": {
+    "uz": "muvaffaqiyat yoki muvaffaqiyatsizlik",
+    "ru": "успех или неудача"
+  },
+  "t05578": {
+    "uz": "Ikkita natijaga ega bo‘lgan bitta sinov.",
+    "ru": "Одно испытание с двумя исходами."
+  },
+  "t05579": {
+    "uz": "Binomial taqsimot",
+    "ru": "Биномиальное распределение"
+  },
+  "t05580": {
+    "uz": "⟦0⟧ ta mustaqil sinovdagi muvaffaqiyatlar soni, bunda ⟦1⟧ o‘zgarmas.",
+    "ru": "Число успехов в ⟦0⟧ независимых испытаниях с постоянной вероятностью ⟦1⟧."
+  },
+  "t05581": {
+    "uz": "Geometrik taqsimot",
+    "ru": "Геометрическое распределение"
+  },
+  "t05582": {
+    "uz": "Birinchi muvaffaqiyat yuz beradigan sinovning tartib raqami.",
+    "ru": "Номер испытания, в котором происходит первый успех."
+  },
+  "t05583": {
+    "uz": "O‘rta qiymat va dispersiya",
+    "ru": "Среднее значение и дисперсия"
+  },
+  "t05584": {
+    "uz": "⟦0⟧ uchun.",
+    "ru": "Для ⟦0⟧."
+  },
+  "t05585": {
+    "uz": "Geometrik taqsimotning o‘rta qiymati",
+    "ru": "Среднее значение геометрического распределения"
+  },
+  "t05586": {
+    "uz": "Birinchi muvaffaqiyatni kutishning kutilayotgan davomiyligi.",
+    "ru": "Ожидаемое число испытаний до первого успеха."
+  },
+  "t05587": {
+    "uz": "Guruhlashlar va darajalar.",
+    "ru": "Сочетания и степени."
+  },
+  "t05588": {
+    "uz": "⟦0⟧ ni hisoblang.",
+    "ru": "Вычислите ⟦0⟧."
+  },
+  "t05589": {
+    "uz": "⟦0⟧ ni hisoblang.",
+    "ru": "Вычислите ⟦0⟧."
+  },
+  "t05590": {
+    "uz": "Ko‘paytiring.",
+    "ru": "Умножьте."
+  },
+  "t05591": {
+    "uz": "⟦0⟧ tenglamani ⟦1⟧ ning eng kichik butun qiymatini topish uchun yeching.",
+    "ru": "Найдите наименьшее целое число ⟦1⟧, при котором выполняется ⟦0⟧."
+  },
+  "t05592": {
+    "uz": "Binomial taqsimot",
+    "ru": "Биномиальное распределение"
+  },
+  "t05593": {
+    "uz": "⟦0⟧ ta mustaqil sinovning har birida muvaffaqiyat ehtimolligi ⟦1⟧ ga teng. ⟦2⟧ ta muvaffaqiyatning har bir o‘rinlashtirilish ehtimolligi ⟦3⟧ ga teng va bunday o‘rinlashtirishlar soni ⟦4⟧ ga teng.",
+    "ru": "При ⟦0⟧ независимых испытаниях, каждое из которых завершается успехом с вероятностью ⟦1⟧, каждое размещение ⟦2⟧ успехов имеет вероятность ⟦3⟧, и существует ⟦4⟧ таких размещений."
+  },
+  "t05594": {
+    "uz": "Shartlar",
+    "ru": "Условия"
+  },
+  "t05595": {
+    "uz": "Sinovlar soni o‘zgarmas, ikkita elementar hodisa, ⟦0⟧ o‘zgarmas, mustaqillik.",
+    "ru": "Фиксированное число испытаний, два исхода, постоянная вероятность ⟦0⟧, независимость."
+  },
+  "t05596": {
+    "uz": "Oraliqlar",
+    "ru": "Множества значений"
+  },
+  "t05597": {
+    "uz": "“3 dan ko‘p va 10 dan kam” sharti ⟦0⟧: yig‘indini hisoblang yoki to‘ldiruvchidan foydalaning.",
+    "ru": "«Больше 3 и меньше 10» — это ⟦0⟧: сложите вероятности или используйте дополнения."
+  },
+  "t05598": {
+    "uz": "Kamida bitta",
+    "ru": "Не менее одного"
+  },
+  "t05599": {
+    "uz": "⟦0⟧; uni berilgan chegaradan oshirish uchun logarifmlardan foydalanib yeching va yuqoriga qarab yaxlitlang.",
+    "ru": "⟦0⟧; чтобы оно превысило заданное значение, решите с помощью логарифмов и округлите в большую сторону."
+  },
+  "t05600": {
+    "uz": "O‘rta qiymat va dispersiyadan",
+    "ru": "По среднему значению и дисперсии"
+  },
+  "t05601": {
+    "uz": "⟦0⟧ va ⟦1⟧ ⟦2⟧ ni beradi.",
+    "ru": "⟦0⟧ и ⟦1⟧ дают ⟦2⟧."
+  },
+  "t05602": {
+    "uz": "Binomial taqsimotdagi oraliq",
+    "ru": "Множество значений биномиального распределения"
+  },
+  "t05603": {
+    "uz": "⟦0⟧. ⟦1⟧ ni toping.",
+    "ru": "⟦0⟧. Найдите ⟦1⟧."
+  },
+  "t05604": {
+    "uz": "To‘ldiruvchi hodisa.",
+    "ru": "Дополнение."
+  },
+  "t05605": {
+    "uz": "⟦0⟧. ⟦1⟧ ni 3 ta ahamiyatli raqamgacha aniqlikda toping.",
+    "ru": "⟦0⟧. Найдите ⟦1⟧ с точностью до 3 значащих цифр."
+  },
+  "t05606": {
+    "uz": "⟦0⟧ ning o‘rta qiymati 60 va dispersiyasi 40. ⟦1⟧ ni toping.",
+    "ru": "⟦0⟧ имеет среднее значение 60 и дисперсию 40. Найдите ⟦1⟧."
+  },
+  "t05607": {
+    "uz": "O‘rinlashtirishlarni unutish",
+    "ru": "Не учитывая размещения"
+  },
+  "t05608": {
+    "uz": "Bu bitta tartib. ⟦0⟧ ta tartib bor: ⟦1⟧.",
+    "ru": "Это один порядок. Всего имеется ⟦0⟧ порядков: ⟦1⟧."
+  },
+  "t05609": {
+    "uz": "⟦1⟧ uchun ⟦0⟧ nima?",
+    "ru": "Чему равно ⟦0⟧ при ⟦1⟧?"
+  },
+  "t05610": {
+    "uz": "⟦0⟧ ga ko‘paytiring.",
+    "ru": "Умножьте на ⟦0⟧."
+  },
+  "t05611": {
+    "uz": "Geometrik taqsimot",
+    "ru": "Геометрическое распределение"
+  },
+  "t05612": {
+    "uz": "Birinchi muvaffaqiyat ⟦0⟧-sinovda yuz berishi uchun avval ⟦1⟧ ta muvaffaqiyatsizlik, so‘ng muvaffaqiyat bo‘lishi kerak.",
+    "ru": "Для первого успеха при испытании ⟦0⟧ нужны ⟦1⟧ неудач, а затем успех."
+  },
+  "t05613": {
+    "uz": "“⟦0⟧-sinovdan keyin”",
+    "ru": "«После ⟦0⟧-го испытания»"
+  },
+  "t05614": {
+    "uz": "⟦0⟧: dastlabki ⟦1⟧ ta sinovning barchasi muvaffaqiyatsiz tugaydi.",
+    "ru": "⟦0⟧: первые ⟦1⟧ испытаний заканчиваются неудачей."
+  },
+  "t05615": {
+    "uz": "“⟦0⟧-sinovdan oldin”",
+    "ru": "«До ⟦0⟧-го испытания»"
+  },
+  "t05616": {
+    "uz": "Bloklar",
+    "ru": "Блоки"
+  },
+  "t05617": {
+    "uz": "To‘rt raqamdan iborat uchinchi blokdagi birinchi 5: 8 ta 5 bo‘lmagan raqam, so‘ng keyingi to‘rtta raqamning kamida bittasi 5 bo‘ladi.",
+    "ru": "Первое появление цифры 5 в третьем блоке из четырёх цифр: 8 цифр, не равных 5, затем не менее одной 5 в следующих четырёх."
+  },
+  "t05618": {
+    "uz": "Navbat bilan yurish",
+    "ru": "По очереди"
+  },
+  "t05619": {
+    "uz": "Uch o‘yinchi bo‘lganda birinchi bo‘lib yuradigan o‘yinchining yutish ehtimoli ⟦0⟧ ga teng.",
+    "ru": "Вероятность победы игрока, который ходит первым, при трёх игроках равна ⟦0⟧."
+  },
+  "t05620": {
+    "uz": "Yomg‘irni kutish",
+    "ru": "Ожидание дождя"
+  },
+  "t05621": {
+    "uz": "Bir kunda yomg‘ir yog‘ish ehtimoli 0.25, kunlar esa o‘zaro mustaqil. Yomg‘ir birinchi marta 4-kuni yog‘ishi ehtimolini va dastlabki 10 kun yomg‘ir yog‘masligi ehtimolini toping.",
+    "ru": "Дождь выпадает в любой день с вероятностью 0.25 независимо от других дней. Найдите P(первый дождь выпадает на 4-й день) и P(в первые 10 дней дождя нет)."
+  },
+  "t05622": {
+    "uz": "Uch kun yomg‘ir yog‘maydi, so‘ng yomg‘ir yog‘adi.",
+    "ru": "Три дня без дождя, затем дождь."
+  },
+  "t05623": {
+    "uz": "O‘n kun yomg‘ir yog‘maydi.",
+    "ru": "Десять дней без дождя."
+  },
+  "t05624": {
+    "uz": "⟦0⟧. ⟦1⟧ ni toping.",
+    "ru": "⟦0⟧. Найдите ⟦1⟧."
+  },
+  "t05625": {
+    "uz": "⟦0⟧. ⟦1⟧ ni toping.",
+    "ru": "⟦0⟧. Найдите ⟦1⟧."
+  },
+  "t05626": {
+    "uz": "Binomial taqsimotning o‘rta qiymati va dispersiyasi",
+    "ru": "Среднее значение и дисперсия биномиального распределения"
+  },
+  "t05627": {
+    "uz": "Geometrik taqsimot",
+    "ru": "Геометрическое распределение"
+  },
+  "t05628": {
+    "uz": "Agar ⟦0⟧ bo‘lsa, ⟦1⟧ ta muvaffaqiyat ehtimolligi ⟦2⟧ ga teng.",
+    "ru": "Если ⟦0⟧, то вероятность ⟦1⟧ успехов равна ⟦2⟧."
+  },
+  "t05629": {
+    "uz": "⟦0⟧ ning o‘rta qiymati va dispersiyasi mos ravishda ⟦1⟧ va ⟦2⟧ bilan beriladi.",
+    "ru": "Среднее значение и дисперсия ⟦0⟧ задаются формулами ⟦1⟧ и ⟦2⟧."
+  },
+  "t05630": {
+    "uz": "Geometrik taqsimotga ega bo‘lgan ⟦0⟧ tasodifiy miqdor ⟦1⟧ deb belgilanadi va birinchi muvaffaqiyat ⟦2⟧-sinovda yuz berish ehtimolligi\n⟦3⟧ ga teng, bunda ⟦4⟧",
+    "ru": "Случайная величина ⟦0⟧, имеющая геометрическое распределение, обозначается ⟦1⟧, а вероятность того, что первый успех произойдёт при ⟦2⟧-м испытании, равна\n⟦3⟧ при ⟦4⟧"
+  },
+  "t05631": {
+    "uz": "⟦0⟧ va ⟦1⟧ bo‘lganda, u holda\n• ⟦2⟧\n• ⟦3⟧",
+    "ru": "Когда ⟦0⟧ и ⟦1⟧, тогда\n• ⟦2⟧\n• ⟦3⟧"
+  },
+  "t05632": {
+    "uz": "Barcha geometrik taqsimotlarning modasi 1 ga teng.",
+    "ru": "Мода всех геометрических распределений равна 1."
+  },
+  "t05633": {
+    "uz": "Agar ⟦0⟧ bo‘lsa, ⟦1⟧.",
+    "ru": "Если ⟦0⟧, то ⟦1⟧."
+  },
+  "t05634": {
+    "uz": "Yakuniy test · Markaziy tendensiya ko‘rsatkichlari",
+    "ru": "Итоговый тест · Меры центральной тенденции"
+  },
+  "t05635": {
+    "uz": "Darslikdagi bob oxiridagi takrorlash mashqi. Topshirilgan yozma javoblar tekshiriladi; izohlar, gistogrammalar va eskizlar o‘qituvchingiz tomonidan tekshiriladi.",
+    "ru": "Итоговое упражнение для повторения в конце главы учебника. Ответы, введённые с помощью клавиатуры, проверяются при сдаче; объяснения, гистограммы и эскизы проверяет ваш учитель."
+  },
+  "t05636": {
+    "uz": "Quyidagi ma’lumotlar to‘plamlarining har biri uchun o‘rta qiymat mediana va modadan kichik, ularga teng yoki ulardan katta bo‘lishini aniqlang.",
+    "ru": "Для каждого из следующих наборов данных решите, будет ли среднее значение меньше медианы и моды, равно им или больше них."
+  },
+  "t05637": {
+    "uz": "Shifoxonada uzoq muddatli parvarish olayotgan bemorlarning yoshi.",
+    "ru": "Возраст пациентов, проходящих длительное лечение в больнице."
+  },
+  "t05638": {
+    "uz": "o‘rta qiymat",
+    "ru": "среднее значение"
+  },
+  "t05639": {
+    "uz": "mediana va modadan kichik",
+    "ru": "меньше медианы и моды"
+  },
+  "t05640": {
+    "uz": "mediana va modaga teng",
+    "ru": "равно медиане и моде"
+  },
+  "t05641": {
+    "uz": "mediana va modadan katta",
+    "ru": "больше медианы и моды"
+  },
+  "t05642": {
+    "uz": "Bemorlarning aksariyati keksa, yoshroqlari esa ozchilikni tashkil qiladi (manfiy qiyshayish): o‘rta qiymat < mediana va moda.",
+    "ru": "Преимущественно пожилые пациенты и небольшая группа более молодых (отрицательная асимметрия): среднее значение < медиана и мода."
+  },
+  "t05643": {
+    "uz": "Futbol o‘yinlarida urilgan gollar soni.",
+    "ru": "Количество голов, забитых в футбольных матчах."
+  },
+  "t05644": {
+    "uz": "Asosan kam golli natijalar, bir nechta yuqori natijalar (musbat qiyshayish): o‘rta qiymat > mediana va moda.",
+    "ru": "Преимущественно низкие результаты и несколько высоких (положительная асимметрия): среднее значение > медиана и мода."
+  },
+  "t05645": {
+    "uz": "Muayyan shaharda yashovchi kattalarning bo‘yi.",
+    "ru": "Рост взрослых жителей определённого города."
+  },
+  "t05646": {
+    "uz": "Taxminan simmetrik: o‘rta qiymat = mediana = moda.",
+    "ru": "Приблизительно симметричное распределение: среднее значение = медиана = мода."
+  },
+  "t05647": {
+    "uz": "13 ta darslik massasining o‘rta qiymati 875 gramm, ⟦0⟧ ta romanning umumiy massasi 13 706 gramm. Darsliklar va romanlarning umumiy massasining o‘rta qiymati 716.6 gramm ekanini bilib, bitta romanning massasining o‘rta qiymatini toping.",
+    "ru": "Средняя масса 13 учебников составляет 875 граммов, а ⟦0⟧ романов имеют общую массу 13 706 граммов. Найдите среднюю массу одного романа, если средняя масса учебников и романов вместе составляет 716.6 грамма."
+  },
+  "t05648": {
+    "uz": "bitta romanning massasi o‘rta qiymati =",
+    "ru": "средняя масса одного романа ="
+  },
+  "t05649": {
+    "uz": "⟦0⟧: ⟦1⟧, o‘rta qiymat ⟦2⟧ g.",
+    "ru": "⟦0⟧: ⟦1⟧, среднее значение ⟦2⟧ g."
+  },
+  "t05650": {
+    "uz": "To‘qqizta qiymat: 7, 13, 28, 36, 13, 29, 31, 13 va ⟦0⟧.",
+    "ru": "Девять значений равны 7, 13, 28, 36, 13, 29, 31, 13 и ⟦0⟧."
+  },
+  "t05651": {
+    "uz": "⟦0⟧ qiymatini bilmasdan topish mumkin bo‘lgan markaziy tendensiya ko‘rsatkichining nomi va qiymatini yozing.",
+    "ru": "Запишите название и значение меры центральной тенденции, которую можно определить, не зная значения ⟦0⟧."
+  },
+  "t05652": {
+    "uz": "ko‘rsatkich:",
+    "ru": "мера:"
+  },
+  "t05653": {
+    "uz": "moda",
+    "ru": "мода"
+  },
+  "t05654": {
+    "uz": "mediana",
+    "ru": "медиана"
+  },
+  "t05655": {
+    "uz": "o‘rta qiymat",
+    "ru": "среднее значение"
+  },
+  "t05656": {
+    "uz": "Moda = 13.",
+    "ru": "Мода = 13."
+  },
+  "t05657": {
+    "uz": "Agar ⟦0⟧ 40 dan katta ekani ma’lum bo‘lsa, yana qaysi markaziy tendensiya ko‘rsatkichini topish mumkin va uning qiymati qancha?",
+    "ru": "Если известно, что ⟦0⟧ больше 40, какую ещё меру центральной тенденции можно определить и чему она равна?"
+  },
+  "t05658": {
+    "uz": "Mediana = 28 (7, 13, 13, 13, 28, 29, 31, 36, x qiymatlarining 5-chisi).",
+    "ru": "Медиана = 28 (5-й член ряда 7, 13, 13, 13, 28, 29, 31, 36, x)."
+  },
+  "t05659": {
+    "uz": "Agar qolgan markaziy tendensiya ko‘rsatkichi 25 ga teng bo‘lsa, ⟦0⟧ qiymatini toping.",
+    "ru": "Если оставшаяся мера центральной тенденции равна 25, найдите значение ⟦0⟧."
+  },
+  "t05660": {
+    "uz": "Quyidagi jadvalda ko‘rsatilgan ma’lumotlar to‘plamining ⟦0⟧ qiymati 7.15 ga teng.",
+    "ru": "Для данных, представленных в следующей таблице, среднее значение ⟦0⟧ равно 7.15."
+  },
+  "t05661": {
+    "uz": "Quyidagi jadvalda berilgan ⟦0⟧ ning o‘rta qiymatini toping.",
+    "ru": "Найдите среднее значение ⟦0⟧, представленного в следующей таблице."
+  },
+  "t05662": {
+    "uz": "y ning o‘rta qiymati =",
+    "ru": "среднее значение y ="
+  },
+  "t05663": {
+    "uz": "Quyidagi jadvalda berilgan ⟦0⟧ ning hisoblab topilgan taxminiy o‘rta qiymatini toping.",
+    "ru": "Найдите расчётную оценку среднего значения ⟦0⟧, представленного в следующей таблице."
+  },
+  "t05664": {
+    "uz": "z ning o‘rta qiymati ≈",
+    "ru": "среднее значение z ≈"
+  },
+  "t05665": {
+    "uz": "Interval o‘rtalari 5, 11, 19, 29 ⟦0⟧: ⟦1⟧.",
+    "ru": "Середины интервалов 5, 11, 19, 29 ⟦0⟧: ⟦1⟧."
+  },
+  "t05666": {
+    "uz": "Quyidagi jadvalda bir guruh bolalarning o‘tgan oyda o‘qigan kitoblari soni ko‘rsatilgan.",
+    "ru": "В следующей таблице указано количество книг, прочитанных группой детей в прошлом месяце."
+  },
+  "t05667": {
+    "uz": "O‘qilgan kitoblar sonining o‘rta qiymati aniq 3.75 ga teng bo‘lsa, ⟦0⟧ qiymatini toping.",
+    "ru": "Если среднее количество прочитанных книг равно ровно 3.75, найдите значение ⟦0⟧."
+  },
+  "t05668": {
+    "uz": "O‘qilgan kitoblar sonining modasi 4 bo‘lsa, ⟦0⟧ ning mumkin bo‘lgan eng katta qiymatini toping.",
+    "ru": "Найдите наибольшее возможное значение ⟦0⟧, если модальное количество прочитанных книг равно 4"
+  }
+}
