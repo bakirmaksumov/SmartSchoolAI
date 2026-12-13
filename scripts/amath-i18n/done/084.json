@@ -1,0 +1,330 @@
+{
+  "t09268": {
+    "uz": "Onlayn ma’lumotlarni o‘g‘irlashga qaratilgan tahdidlarni IT xavfsizligi firmasi kuniga beshta tezlik bilan, bir-biridan mustaqil va tasodifiy ravishda aniqlaydi. Zarur bo‘lganda mos yaqinlashuvchi taqsimotdan foydalaning va quyidagi hodisalar ehtimolligini toping.",
+    "ru": "Угрозы хищения данных в интернете обнаруживаются фирмой по обеспечению информационной безопасности независимо и случайным образом со скоростью пять в день. При необходимости используйте подходящее приближённое распределение и найдите вероятность следующих событий."
+  },
+  "t09269": {
+    "uz": "5 kunlik davrda aynan 25 ta tahdid aniqlanadi.",
+    "ru": "Ровно 25 угроз обнаруживаются за период в 5 дней."
+  },
+  "t09270": {
+    "uz": "Po(25): 0.0796.",
+    "ru": "Po(25): 0.0796."
+  },
+  "t09271": {
+    "uz": "10 kunlik davrda 60 tadan ko‘p tahdid aniqlanadi.",
+    "ru": "Больше 60 угроз обнаруживаются за период в 10 дней."
+  },
+  "t09272": {
+    "uz": "30 kunlik davrda 140 tadan 152 tagacha (ikkalasi ham qo‘shilgan holda) tahdid aniqlanadi.",
+    "ru": "За период в 30 дней обнаруживаются от 140 до 152 угроз включительно."
+  },
+  "t09273": {
+    "uz": "Fabrikada ishlab chiqarilgan jinsi shimlar juftlarining o‘rtacha har 100 tasidan bittasida nuqson borligi aniqlangan. Nuqsonlar bir-biridan mustaqil va tasodifiy ravishda yuzaga keladi. Yangi xodim ishlab chiqargan 300 juft jinsi shimning beshtasida nuqson borligi aniqlandi. 5% ahamiyatlilik darajasida yangi xodim ishlab chiqargan jinsi shimlarda kutilganidan ko‘p nuqson yo‘qligini ko‘rsating.",
+    "ru": "Установлено, что в среднем одна из каждых 100 пар джинсов, изготовленных на фабрике, имеет дефекты. Дефекты возникают независимо и случайным образом. В партии из 300 пар джинсов, изготовленных новым работником, обнаружено пять пар с дефектами. Покажите, что на уровне значимости 5% пары джинсов, изготовленные новым работником, не имеют больше дефектов, чем ожидалось."
+  },
+  "t09274": {
+    "uz": "H₀ ni qabul qiling: nuqsonlar ko‘proq ekaniga dalil yo‘q",
+    "ru": "Принять H₀: нет оснований считать, что дефектов больше"
+  },
+  "t09275": {
+    "uz": "H₀ ni rad eting: nuqsonlar kutilganidan ko‘p",
+    "ru": "Отклонить H₀: дефектов больше, чем ожидалось"
+  },
+  "t09276": {
+    "uz": "⟦0⟧, ⟦1⟧; ⟦2⟧: ⟦3⟧ ni qabul qiling.",
+    "ru": "⟦0⟧, ⟦1⟧; ⟦2⟧: принять ⟦3⟧."
+  },
+  "t09277": {
+    "uz": "Aviakompaniya uzoq yillik tajribasidan shuni aniqlaganki, reysga joy band qilgan, ammo reysga chiqish uchun aeroportga kelmaydigan yo‘lovchilar soni har bir reys uchun o‘rtacha 2% tezlik bilan Puasson taqsimotiga bo‘ysunadi. 146 ta o‘rindiqli reys uchun 150 ta o‘rindiq sotiladi. Reysga chiqish uchun kelgan barcha yo‘lovchilarga o‘rindiq yetishi ehtimolligini topish uchun mos yaqinlashuvchi taqsimotdan foydalaning.",
+    "ru": "На основании многолетнего опыта авиакомпании известно, что количество пассажиров, забронировавших места на рейс, но не прибывших в аэропорт, подчиняется распределению Пуассона со средней частотой 2% на рейс. На рейсе доступно 146 мест, продано 150 билетов. Используйте подходящее приближённое распределение и найдите вероятность того, что мест хватит всем пассажирам, прибывшим на посадку."
+  },
+  "t09278": {
+    "uz": "Reysga kelmaydiganlar soni Po(3); kamida 4 kishi kelmasligi kerak: ⟦0⟧.",
+    "ru": "Неявившиеся пассажиры: Po(3); не должны прибыть не менее 4 пассажиров: ⟦0⟧."
+  },
+  "t09279": {
+    "uz": "Muayyan do‘konda fenlarga bo‘lgan talab haftasiga o‘rtacha 3.4 ta bo‘lib, Puasson taqsimotiga bo‘ysunadi.",
+    "ru": "В определённом магазине спрос на фены подчиняется распределению Пуассона со средним значением 3.4 в неделю."
+  },
+  "t09280": {
+    "uz": "Tasodifiy ravishda tanlangan ikki haftalik davrda aynan 5 ta fen talab qilinish ehtimolligini toping.",
+    "ru": "Найдите вероятность того, что спрос на фены составит ровно 5 штук за случайно выбранный двухнедельный период."
+  },
+  "t09281": {
+    "uz": "Po(6.8): 0.135.",
+    "ru": "Po(6.8): 0.135."
+  },
+  "t09282": {
+    "uz": "Hafta boshida do‘konda sotish uchun ma’lum miqdorda fen bor. Agar do‘konda 4 ta fen bo‘lsa, do‘konda haftalik talabni qondirish uchun yetarli fen bo‘lish ehtimolligini toping",
+    "ru": "В начале недели в магазине имеется некоторое количество фенов для продажи. Найдите вероятность того, что фенов хватит для удовлетворения спроса за неделю, если в магазине есть 4 фена"
+  },
+  "t09283": {
+    "uz": "agar do‘konda 5 ta fen bo‘lsa.",
+    "ru": "в магазине есть 5 фенов."
+  },
+  "t09284": {
+    "uz": "Hafta boshida do‘konda bo‘lishi kerak bo‘lgan fenlarning eng kam sonini toping; bunda o‘sha hafta talabni qondira olish ehtimolligi kamida 0.9 bo‘lishi kerak.",
+    "ru": "Найдите наименьшее количество фенов, которое должно быть в магазине в начале недели, чтобы вероятность удовлетворить спрос за эту неделю была не менее 0.9."
+  },
+  "t09285": {
+    "uz": "Yo‘qolgan buyumlar bo‘limi haftasiga 7 kun ochiq. Buyumlar bo‘limga tasodifiy ravishda, bittadan va bir-biridan mustaqil holda topshiriladi deb faraz qilish mumkin.",
+    "ru": "Бюро находок открыто 7 дней в неделю. Можно считать, что вещи приносят в бюро случайным образом, по одной и независимо друг от друга."
+  },
+  "t09286": {
+    "uz": "Topshirilgan buyumlar sonining Puasson taqsimotiga bo‘ysunishi uchun yana bir shartni yozing.",
+    "ru": "Укажите ещё одно условие, при котором количество вещей, принесённых в бюро, имеет распределение Пуассона."
+  },
+  "t09287": {
+    "uz": "Buyumlar o‘zgarmas o‘rtacha tezlikda topshiriladi",
+    "ru": "Вещи приносят с постоянной средней частотой"
+  },
+  "t09288": {
+    "uz": "Har kuni ko‘pi bilan bitta buyum topshiriladi",
+    "ru": "Не более одной вещи приносят каждый день"
+  },
+  "t09289": {
+    "uz": "Buyumlar faqat ish kunlari topshiriladi",
+    "ru": "Вещи приносят только по будням"
+  },
+  "t09290": {
+    "uz": "O‘zgarmas o‘rtacha tezlik.",
+    "ru": "Постоянная средняя частота."
+  },
+  "t09291": {
+    "uz": "Endi haftasiga topshiriladigan buyumlar soni Po(4.0) taqsimotiga bo‘ysunishi ma’lum. Muayyan kunda aynan 2 ta buyum topshirilish ehtimolligini toping.",
+    "ru": "Теперь известно, что количество вещей, приносимых за неделю, имеет распределение Po(4.0). Найдите вероятность того, что в определённый день принесут ровно 2 вещи."
+  },
+  "t09292": {
+    "uz": "Po⟦0⟧: 0.0922.",
+    "ru": "Po⟦0⟧: 0.0922."
+  },
+  "t09293": {
+    "uz": "10 kunlik davrda kamida 4 ta buyum topshirilish ehtimolligini toping.",
+    "ru": "Найдите вероятность того, что за период в 10 дней принесут не менее 4 вещей."
+  },
+  "t09294": {
+    "uz": "Po⟦0⟧: ⟦1⟧.",
+    "ru": "Po⟦0⟧: ⟦1⟧."
+  },
+  "t09295": {
+    "uz": "Muayyan bir hafta davomida jami 5 ta buyum topshirilgan, ammo haftaning birinchi kunida hech qanday buyum topshirilmagan bo‘lish ehtimolligini toping.",
+    "ru": "Найдите вероятность того, что за определённую неделю принесут в общей сложности 5 вещей, но в первый день недели не принесут ни одной вещи."
+  },
+  "t09296": {
+    "uz": "Muayyan materialdan har 150 minutlik davrda ajralib chiqadigan radioaktiv zarrachalar soni o‘rta qiymati 0.7 ga teng bo‘lgan Puasson taqsimotiga bo‘ysunadi.",
+    "ru": "Количество радиоактивных частиц, испускаемых некоторым веществом за период в 150 минут, подчиняется распределению Пуассона со средним значением 0.7."
+  },
+  "t09297": {
+    "uz": "Tasodifiy ravishda tanlangan 10 soatlik davrda ko‘pi bilan 2 ta zarracha ajralib chiqish ehtimolligini toping.",
+    "ru": "Найдите вероятность того, что за случайно выбранный период в 10 часов будет испущено не более 2 частиц."
+  },
+  "t09298": {
+    "uz": "Po(2.8): 0.469.",
+    "ru": "Po(2.8): 0.469."
+  },
+  "t09299": {
+    "uz": "Zarrachalar chiqmasligi ehtimolligi kamida 0.99 bo‘ladigan eng uzun davrni minutlarda toping.",
+    "ru": "Найдите в минутах наибольший промежуток времени, в течение которого вероятность того, что ни одна частица не будет испущена, составляет не менее 0,99."
+  },
+  "t09300": {
+    "uz": "⟦0⟧: ⟦1⟧ minut.",
+    "ru": "⟦0⟧: ⟦1⟧ минут."
+  },
+  "t09301": {
+    "uz": "Mijozlar ma’lumot olish bo‘limiga har 5 minutda o‘rtacha 1 tadan keladi; bu o‘zgarmas tezlikdir.",
+    "ru": "Клиенты приходят к справочной стойке с постоянной средней интенсивностью 1 клиент за 5 минут."
+  },
+  "t09302": {
+    "uz": "Berilgan davr ichida keladigan mijozlar sonini Puasson taqsimoti bilan modellashtirish uchun bitta shartni yozing.",
+    "ru": "Укажите одно условие, при котором количество клиентов, приходящих за данный период времени, можно моделировать распределением Пуассона."
+  },
+  "t09303": {
+    "uz": "Mijozlar bir-biridan mustaqil ravishda keladi",
+    "ru": "Клиенты приходят независимо друг от друга"
+  },
+  "t09304": {
+    "uz": "Mijozlar guruh bo‘lib keladi",
+    "ru": "Клиенты приходят группами"
+  },
+  "t09305": {
+    "uz": "Bo‘lim aynan 5 minut ochiq bo‘ladi",
+    "ru": "Стойка работает ровно 5 минут"
+  },
+  "t09306": {
+    "uz": "Mijozlar bir-biridan mustaqil ravishda keladi.",
+    "ru": "Клиенты приходят независимо друг от друга."
+  },
+  "t09307": {
+    "uz": "Endi Puasson taqsimoti mos model deb faraz qiling. Tasodifiy ravishda tanlangan 30 minutlik davr ichida aynan 5 ta mijoz kelish ehtimolligini toping.",
+    "ru": "Теперь предположим, что распределение Пуассона является подходящей моделью. Найдите вероятность того, что за 30-минутный период, выбранный случайным образом, придут ровно 5 клиентов."
+  },
+  "t09308": {
+    "uz": "Po(6): 0.161.",
+    "ru": "Po(6): 0.161."
+  },
+  "t09309": {
+    "uz": "Tasodifiy ravishda tanlangan 12 minutlik davr ichida 3 tadan kam mijoz kelish ehtimolligini toping.",
+    "ru": "Найдите вероятность того, что за 12-минутный период, выбранный случайным образом, придут меньше 3 клиентов."
+  },
+  "t09310": {
+    "uz": "Po(2.4): ⟦0⟧.",
+    "ru": "Po(2.4): ⟦0⟧."
+  },
+  "t09311": {
+    "uz": "Tasodifiy ravishda tanlangan 2 soatlik davr ichida 30 tadan kam mijoz kelish ehtimolligining taqribiy qiymatini toping.",
+    "ru": "Найдите оценку вероятности того, что за 2-часовой период, выбранный случайным образом, придут меньше 30 клиентов."
+  },
+  "t09312": {
+    "uz": "Everly Rovers jamoasining har bir o‘yinda urgan gollari soni o‘rta qiymati 1.8 bo‘lgan ⟦0⟧ tasodifiy miqdor bilan ifodalanadi.",
+    "ru": "Количество голов, забитых командой Everly Rovers за матч, представлено случайной величиной ⟦0⟧, среднее значение которой равно 1.8."
+  },
+  "t09313": {
+    "uz": "⟦0⟧ ni Puasson taqsimoti bilan modellashtirish uchun ikkita shartni yozing.",
+    "ru": "Укажите два условия, при которых ⟦0⟧ можно моделировать распределением Пуассона."
+  },
+  "t09314": {
+    "uz": "Ikkita shart…",
+    "ru": "Два условия…"
+  },
+  "t09315": {
+    "uz": "B1 o‘zgarmas o‘rtacha tezlik. B1 gollar bir-biridan mustaqil ravishda (birma-bir, tasodifiy ravishda) uriladi.",
+    "ru": "B1 постоянная средняя интенсивность. B1 голы забиваются независимо друг от друга (по одному, случайным образом)."
+  },
+  "t09316": {
+    "uz": "Gollar o‘zgarmas o‘rtacha tezlikda va bir-biridan mustaqil ravishda uriladi.",
+    "ru": "Голы забиваются с постоянной средней интенсивностью и независимо друг от друга."
+  },
+  "t09317": {
+    "uz": "Endi ⟦0⟧ deb faraz qiling. ⟦1⟧ ni toping.",
+    "ru": "Теперь предположим, что ⟦0⟧. Найдите ⟦1⟧."
+  },
+  "t09318": {
+    "uz": "Menejer keyingi 10 ta o‘yinning har birida kamida 1 ta gol urishsa, jamoaga mukofot berishni va’da qiladi. Mukofotni yutish ehtimolligini toping.",
+    "ru": "Менеджер обещает команде премию, если она забьёт не менее 1 гола в каждом из следующих 10 матчей. Найдите вероятность того, что команда получит премию."
+  },
+  "t09319": {
+    "uz": "Ilgari qurilish kompaniyasining haftasiga yakunlangan uy-joy savdolari soni Po(0.8) taqsimotiga ega bo‘lgan tasodifiy miqdor bilan modellashtirilgan. Reklama kampaniyasidan so‘ng quruvchilar haftalik sotuvlar sonining o‘rta qiymati oshishiga umid qilmoqda. Bu hol shunday ekanini 5% ahamiyatlilik darajasida tekshirish uchun kampaniyadan keyingi dastlabki 3 hafta davomida jami sotuvlar soni qayd etiladi. Puasson modeli hamon mos deb faraz qilinadi.",
+    "ru": "В прошлом количество продаж домов, совершённых строительной компанией за неделю, моделировалось случайной величиной, имеющей распределение Po(0.8). После рекламной кампании строительная компания надеется, что среднее значение числа продаж в неделю увеличится. Чтобы проверить на уровне значимости 5%, так ли это, регистрируется общее число продаж за первые 3 недели после кампании. Предполагается, что модель Пуассона по-прежнему подходит."
+  },
+  "t09320": {
+    "uz": "3 hafta davomida jami sotuvlar soni 5 ga teng ekanligi berilgan. Testni bajaring.",
+    "ru": "Учитывая, что общее число продаж за 3 недели равно 5, проведите проверку."
+  },
+  "t09321": {
+    "uz": "H₀ ni rad eting: sotuvlar sonining o‘rta qiymati oshgan",
+    "ru": "Отклонить H₀: среднее значение числа продаж увеличилось"
+  },
+  "t09322": {
+    "uz": "H₀ ni qabul qiling: sotuvlar sonining o‘rta qiymati oshganiga dalil yetarli emas",
+    "ru": "Принять H₀: недостаточно оснований считать, что среднее значение числа продаж увеличилось"
+  },
+  "t09323": {
+    "uz": "Po(2.4): ⟦0⟧: dalil yetarli emas.",
+    "ru": "Po(2.4): ⟦0⟧: недостаточно оснований."
+  },
+  "t09324": {
+    "uz": "Keyingi 3 hafta davomida xuddi shu test yana o‘tkaziladi va ayni ahamiyatlilik darajasi qo‘llanadi. I tur xato ehtimolligini toping.",
+    "ru": "В течение следующих 3 недель та же проверка проводится снова с использованием того же уровня значимости. Найдите вероятность ошибки первого рода."
+  },
+  "t09325": {
+    "uz": "Kritik soha ⟦0⟧: ⟦1⟧.",
+    "ru": "Критическая область ⟦0⟧: ⟦1⟧."
+  },
+  "t09326": {
+    "uz": "Bu vaziyatda I tur xato nimani anglatishini tushuntiring.",
+    "ru": "Объясните, что в данном контексте означает ошибка первого рода."
+  },
+  "t09327": {
+    "uz": "Sotuvlar sonining o‘rta qiymati haftasiga 0.8 bo‘lib qolganida, u oshgan degan xulosaga kelish",
+    "ru": "Заключить, что среднее значение числа продаж увеличилось, хотя оно по-прежнему составляет 0,8 в неделю"
+  },
+  "t09328": {
+    "uz": "Sotuvlar sonining o‘rta qiymati oshgan bo‘lsa-da, u oshmagan degan xulosaga kelish",
+    "ru": "Заключить, что среднее значение числа продаж не увеличилось, хотя оно увеличилось"
+  },
+  "t09329": {
+    "uz": "Sotuvlar sonini noto‘g‘ri qayd etish",
+    "ru": "Неправильно зарегистрировать число продаж"
+  },
+  "t09330": {
+    "uz": "Sotuvlar sonining o‘rta qiymati hamon haftasiga 0.8, ammo 3 haftada 6 ta yoki undan ko‘p sotuv bo‘lsa, bu gipotezani rad etishga olib keladi.",
+    "ru": "Среднее значение числа продаж по-прежнему составляет 0,8 в неделю, но 6 или более продаж за 3 недели приводят к отклонению нулевой гипотезы."
+  },
+  "t09331": {
+    "uz": "II tur xato ehtimolligini topish uchun yana qanday ma’lumot kerak bo‘lishini yozing.",
+    "ru": "Укажите, какие дополнительные сведения потребуются, чтобы найти вероятность ошибки второго рода."
+  },
+  "t09332": {
+    "uz": "Yangi o‘rta qiymatning qiymati",
+    "ru": "Значение нового среднего значения"
+  },
+  "t09333": {
+    "uz": "Sotuvga qo‘yilgan uylar soni",
+    "ru": "Количество домов на продажу"
+  },
+  "t09334": {
+    "uz": "Ahamiyatlilik darajasi",
+    "ru": "Уровень значимости"
+  },
+  "t09335": {
+    "uz": "Yangi o‘rta qiymatning qiymati.",
+    "ru": "Значение нового среднего значения."
+  },
+  "t09336": {
+    "uz": "Shifoxonadagi bemorning oq qon hujayralari soni Puasson taqsimotiga ega. Davolanishdan oldin bemordagi oq qon hujayralari sonining o‘rta qiymati 5.2 edi. Davolanishdan so‘ng bemorning oq qon hujayralari soni tasodifiy ravishda o‘lchanadi va bu o‘lchovdan oq qon hujayralari sonining o‘rta qiymati kamaygan-kamaymaganini 10% ahamiyatlilik darajasida tekshirish uchun foydalaniladi.",
+    "ru": "Количество лейкоцитов у пациента больницы имеет распределение Пуассона. До лечения среднее значение числа лейкоцитов у пациента составляло 5.2. После лечения случайным образом измеряют число лейкоцитов пациента и используют это измерение для проверки на уровне значимости 10%, уменьшилось ли среднее значение числа лейкоцитов."
+  },
+  "t09337": {
+    "uz": "Savol mazmunida I tur xato nimani anglatishini yozing va test natijasida I tur xato yuz berish ehtimolligini toping.",
+    "ru": "Укажите, что в контексте задачи означает ошибка первого рода, и найдите вероятность того, что результат проверки приведёт к ошибке первого рода."
+  },
+  "t09338": {
+    "uz": "I tur xato — bu",
+    "ru": "Ошибка первого рода — это"
+  },
+  "t09339": {
+    "uz": "miqdor kamaymagan bo‘lsa ham, kamaygan deb xulosa qilish",
+    "ru": "сделать вывод, что количество не уменьшилось, хотя оно уменьшилось"
+  },
+  "t09340": {
+    "uz": "miqdor kamaygan bo‘lsa ham, kamaymagan deb xulosa qilish",
+    "ru": "сделать вывод, что количество уменьшилось, хотя оно не уменьшилось"
+  },
+  "t09341": {
+    "uz": "miqdorni noto‘g‘ri o‘lchash",
+    "ru": "неверно измерить количество"
+  },
+  "t09342": {
+    "uz": "Kritik soha ⟦0⟧: ⟦1⟧.",
+    "ru": "Критическая область ⟦0⟧: ⟦1⟧."
+  },
+  "t09343": {
+    "uz": "Davolanishdan keyin oq qon hujayralari miqdorining o‘lchangan qiymati 2 ekanligini hisobga olib, testni o‘tkazing.",
+    "ru": "Учитывая, что измеренное значение количества лейкоцитов после лечения равно 2, проведите проверку."
+  },
+  "t09344": {
+    "uz": "H₀ ni rad eting: miqdor kamaygan",
+    "ru": "Отклонить H₀: количество уменьшилось"
+  },
+  "t09345": {
+    "uz": "H₀ ni qabul qiling: kamayganligiga dalillar yetarli emas",
+    "ru": "Принять H₀: недостаточно данных, чтобы утверждать, что количество уменьшилось"
+  },
+  "t09346": {
+    "uz": "2 kritik sohada emas: dalillar yetarli emas.",
+    "ru": "2 не входит в критическую область: недостаточно данных."
+  },
+  "t09347": {
+    "uz": "Agar davolanishdan keyin oq qon hujayralari miqdorining o‘rta qiymati aslida 4.1 bo‘lsa, II tur xatolik ehtimolligini toping.",
+    "ru": "Найдите вероятность ошибки II рода, если среднее значение количества лейкоцитов после лечения на самом деле равно 4.1."
+  },
+  "t09348": {
+    "uz": "Katta qor ko‘chkilarini tasodifiy yuz beradigan hodisalar deb hisoblash mumkin. Ular yiliga o‘rtacha 8 ta bir xil tezlikda sodir bo‘ladi.",
+    "ru": "Крупные лавины можно считать случайными событиями. Они происходят со средней интенсивностью 8 в год."
+  },
+  "t09349": {
+    "uz": "3 oylik davr ichida 3 tadan ko‘p katta qor ko‘chkisi sodir bo‘lish ehtimolligini toping.",
+    "ru": "Найдите вероятность того, что за период в 3 месяца произойдёт больше 3 крупных лавин."
+  }
+}

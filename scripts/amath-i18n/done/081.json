@@ -1,0 +1,414 @@
+{
+  "t08980": {
+    "uz": "Mari mahalliy ot poygalarida g‘olib otni oldindan ayta olishini da’vo qiladi. Har bir poygada sakkizta ot qatnashadi. Nadine Mari shunchaki taxmin qilyapti deb o‘ylaydi va shuning uchun test taklif qiladi. U Maridan keyingi o‘nta poygada g‘oliblarni oldindan aytishni so‘raydi va agar Mari kamida uchta g‘olibni to‘g‘ri topsa, Nadine uning da’vosini qabul qiladi.",
+    "ru": "Мари утверждает, что умеет предсказывать победившую лошадь на местных скачках. В каждом забеге участвуют восемь лошадей. Надин считает, что Мари просто угадывает, поэтому предлагает провести проверку. Она просит Мари предсказать победителей следующих десяти забегов и обещает принять утверждение Мари, если та угадает три раза или больше."
+  },
+  "t08981": {
+    "uz": "Mos nol va muqobil gipotezalarni yozing.",
+    "ru": "Укажите подходящие нулевую и альтернативную гипотезы."
+  },
+  "t08982": {
+    "uz": "I turdagi xato ehtimolligini hisoblang.",
+    "ru": "Вычислите вероятность ошибки первого рода."
+  },
+  "t08983": {
+    "uz": "⟦0⟧, ⟦1⟧ uchun.",
+    "ru": "⟦0⟧ для ⟦1⟧."
+  },
+  "t08984": {
+    "uz": "Testning ahamiyatlilik darajasini yozing.",
+    "ru": "Укажите уровень значимости проверки."
+  },
+  "t08985": {
+    "uz": "ahamiyatlilik darajasi =",
+    "ru": "уровень значимости ="
+  },
+  "t08986": {
+    "uz": "Mashina 1 dan 5 gacha bo‘lgan raqamlarni tasodifiy hosil qilish uchun mo‘ljallangan. Har bir raqamning chiqish ehtimolligi boshqalariniki bilan bir xil bo‘lishi kerak, ammo Maks 5 raqami kerak bo‘lganidan kamroq chiqmoqda deb da’vo qiladi. Bu da’voni tekshirish uchun ishlab chiqaruvchi mashinada 25 ta raqam hosil qiladi va ulardan aynan 1 tasi 5 ekanini aniqlaydi.",
+    "ru": "Машина предназначена для генерации случайных цифр от 1 до 5 включительно. Предполагается, что каждая цифра появляется с одинаковой вероятностью, однако Макс утверждает, что цифра 5 появляется реже, чем должна. Чтобы проверить это утверждение, производитель использует машину для генерации 25 цифр и обнаруживает, что ровно одна из них — цифра 5."
+  },
+  "t08987": {
+    "uz": "Maksning da’vosini 2.5% ahamiyatlilik darajasida tekshiring.",
+    "ru": "Проведите проверку утверждения Макса при уровне значимости 2.5%."
+  },
+  "t08988": {
+    "uz": "H₀ ni rad eting: 5 raqami kamroq chiqadi",
+    "ru": "Отвергнуть H₀: цифра 5 появляется реже"
+  },
+  "t08989": {
+    "uz": "H₀ ni qabul qiling: da’voni tasdiqlash uchun yetarli dalil yo‘q",
+    "ru": "Принять H₀: недостаточно оснований в поддержку утверждения"
+  },
+  "t08990": {
+    "uz": "⟦0⟧: ⟦1⟧: yetarli dalil yo‘q.",
+    "ru": "⟦0⟧: ⟦1⟧: недостаточно оснований."
+  },
+  "t08991": {
+    "uz": "Maks 1 dan 5 gacha bo‘lgan 1000 ta raqamni hosil qilib, shunga o‘xshash gipoteza testini o‘tkazdi. 5 raqami 180 marta chiqdi. Testni o‘tkazmasdan, Maks foydalanishi kerak bo‘lgan taqsimotni hamda uning parametrlarining qiymatlarini yozing.",
+    "ru": "Макс провёл аналогичную проверку гипотезы, сгенерировав 1000 цифр от 1 до 5 включительно. Цифра 5 появилась 180 раз. Не проводя проверку, укажите распределение, которое следует использовать Максу, включая значения всех параметров."
+  },
+  "t08992": {
+    "uz": "taqsimot:",
+    "ru": "распределение:"
+  },
+  "t08993": {
+    "uz": "Puasson taqsimoti",
+    "ru": "распределение Пуассона"
+  },
+  "t08994": {
+    "uz": "n = 25 bo‘lgan binomial taqsimot",
+    "ru": "Биномиальное распределение с n = 25"
+  },
+  "t08995": {
+    "uz": "Normal, ⟦0⟧, ⟦1⟧.",
+    "ru": "Нормальное распределение, ⟦0⟧, ⟦1⟧."
+  },
+  "t08996": {
+    "uz": "Bu vaziyatda II turdagi xato nimani anglatishini yozing.",
+    "ru": "Укажите, что в данном контексте понимается под ошибкой второго рода."
+  },
+  "t08997": {
+    "uz": "B1 mashina to‘g‘ri ishlayapti deb xulosa qilish (⟦0⟧ ni qabul qilish), aslida esa 5 kamroq chiqayotgan bo‘lsa.",
+    "ru": "B1 заключение о том, что машина работает правильно (принятие ⟦0⟧), когда на самом деле пятёрка выпадает реже."
+  },
+  "t08998": {
+    "uz": "Aslida mashina 5 larni to‘g‘ri miqdorda chiqarmayotgan bo‘lsa-da, u to‘g‘ri miqdorda 5 larni chiqaradi deb qabul qilish.",
+    "ru": "Принятие утверждения о том, что машина выдаёт правильное число пятёрок, когда на самом деле это не так."
+  },
+  "t08999": {
+    "uz": "Yorma ishlab chiqaruvchi 25% yorma qadoqlarida bepul sovg‘a borligini da’vo qilmoqda. Lola haqiqiy ulush 25% dan kam deb gumon qilmoqda. Ishlab chiqaruvchining da’vosini 5% ahamiyatlilik darajasida tekshirish uchun u tasodifiy tanlangan 20 ta qadoqni tekshiradi.",
+    "ru": "Производитель хлопьев утверждает, что 25% упаковок хлопьев содержат бесплатный подарок. Лола подозревает, что истинная доля меньше 25%. Чтобы проверить утверждение производителя на уровне значимости 5%, она проверяет случайную выборку из 20 упаковок."
+  },
+  "t09000": {
+    "uz": "Test uchun kritik sohani toping.",
+    "ru": "Найдите критическую область для этого критерия."
+  },
+  "t09001": {
+    "uz": "kritik soha: X ≤",
+    "ru": "критическая область: X ≤"
+  },
+  "t09002": {
+    "uz": "⟦0⟧, ⟦1⟧: ⟦2⟧ (2 ta qadoqdan kam).",
+    "ru": "⟦0⟧, ⟦1⟧: ⟦2⟧ (меньше 2 упаковок)."
+  },
+  "t09003": {
+    "uz": "Bundan foydalanib, I turdagi xato ehtimolini toping.",
+    "ru": "Отсюда найдите вероятность ошибки первого рода."
+  },
+  "t09004": {
+    "uz": "Lola tanlanmasidagi ikkita qadoqda bepul sovg‘a borligini aniqladi. Qanday xulosa chiqarishi kerakligini sabab bilan birga yozing.",
+    "ru": "Лола обнаружила, что в двух упаковках из её выборки есть бесплатный подарок. Укажите с обоснованием, какой вывод ей следует сделать."
+  },
+  "t09005": {
+    "uz": "Da’voni rad eting: 2 kritik sohaga kiradi",
+    "ru": "Отклонить утверждение: 2 входит в критическую область"
+  },
+  "t09006": {
+    "uz": "Da’voni rad etmang: 2 kritik sohaga kirmaydi",
+    "ru": "Не отклонять утверждение: 2 не входит в критическую область"
+  },
+  "t09007": {
+    "uz": "2 kritik sohaga kirmaydi: da’voni rad etish uchun dalil yetarli emas.",
+    "ru": "Два не входит в критическую область: недостаточно оснований для отклонения утверждения."
+  },
+  "t09008": {
+    "uz": "Muhandislik bo‘yicha test 100 ta ko‘p tanlovli savoldan iborat. Har bir savolda beshta javob varianti berilgan va ulardan faqat bittasi to‘g‘ri. Ashok muhandislik haqida hech narsa bilmaydi, ammo umumiy bilimlari shunchaki taxmin qilish bilan erishilganidan ko‘proq savolga to‘g‘ri javob berishiga imkon berishini da’vo qilmoqda. Ashok aslida 27 ta savolga to‘g‘ri javob berdi. Uning da’vosi asosli yoki asosli emasligini 5% ahamiyatlilik darajasida tekshirish uchun mos yaqinlashuvchi taqsimotdan foydalaning.",
+    "ru": "Инженерный тест состоит из 100 вопросов с выбором ответа. Для каждого вопроса предложено пять вариантов ответа, только один из которых правильный. Ашок ничего не знает об инженерном деле, но утверждает, что его общие знания позволяют ему правильно ответить на большее число вопросов, чем при простом угадывании. На самом деле Ашок правильно ответил на 27 вопросов. Используя подходящее приближающее распределение, проверьте на уровне значимости 5%, обосновано ли его утверждение."
+  },
+  "t09009": {
+    "uz": "H₀ ni rad eting: uning da’vosi asosli",
+    "ru": "Отклонить H₀: его утверждение обосновано"
+  },
+  "t09010": {
+    "uz": "H₀ ni qabul qiling: uning da’vosini tasdiqlash uchun dalil yetarli emas",
+    "ru": "Принять H₀: недостаточно оснований для подтверждения его утверждения"
+  },
+  "t09011": {
+    "uz": "⟦0⟧: ⟦1⟧: yetarli dalil yo‘q.",
+    "ru": "⟦0⟧: ⟦1⟧: недостаточно оснований."
+  },
+  "t09012": {
+    "uz": "Jeevan olti yoqli o‘yin kubigi olti tushishiga moyil deb o‘ylaydi. Buni tekshirish uchun u o‘yin kubigini 10 marta tashlaydi. Agar 10 ta tashlashdan kamida 4 tasida olti tushsa, u o‘z fikri to‘g‘ri degan xulosaga keladi.",
+    "ru": "Дживан считает, что игральная кость с шестью гранями несимметрична в пользу выпадения шестёрки. Чтобы это проверить, Дживан бросает игральную кость 10 раз. Если шестёрка выпадет не менее чем в 4 бросках из 10, она решит, что права."
+  },
+  "t09013": {
+    "uz": "Mos nol va muqobil gipotezalarni yozing.",
+    "ru": "Укажите подходящие нулевую и альтернативную гипотезы."
+  },
+  "t09014": {
+    "uz": "⟦0⟧, ⟦1⟧ uchun.",
+    "ru": "⟦0⟧ для ⟦1⟧."
+  },
+  "t09015": {
+    "uz": "Bu vaziyatda II turdagi xato nimani anglatishini tushuntiring.",
+    "ru": "Объясните, что в данной ситуации понимается под ошибкой второго рода."
+  },
+  "t09016": {
+    "uz": "B1 o‘yin kubigi nosimmetrik, ammo 4 tadan kam olti tushadi, shuning uchun nosimmetriklik aniqlanmaydi.",
+    "ru": "B1 игральная кость несимметрична, но шестёрка выпадает меньше 4 раз, поэтому несимметричность не обнаруживается."
+  },
+  "t09017": {
+    "uz": "O‘yin kubigi olti tushishiga moyil, ammo 4 tadan kam olti tushadi, shuning uchun nosimmetriklik bor degan xulosaga kelinmaydi.",
+    "ru": "Игральная кость несимметрична в пользу выпадения шестёрки, но шестёрка выпадает меньше 4 раз, поэтому делается вывод, что несимметричности нет."
+  },
+  "t09018": {
+    "uz": "Agar o‘yin kubigi aslida olti tushish ehtimoli ⟦0⟧ bo‘ladigan tarzda nosimmetrik bo‘lsa, II turdagi xato ehtimolini hisoblang.",
+    "ru": "Если игральная кость на самом деле несимметрична так, что вероятность выпадения шестёрки равна ⟦0⟧, вычислите вероятность ошибки второго рода."
+  },
+  "t09019": {
+    "uz": "⟦0⟧, ⟦1⟧ uchun.",
+    "ru": "⟦0⟧ для ⟦1⟧."
+  },
+  "t09020": {
+    "uz": "Yevropada ayollar uzuklarining diametri o‘rtacha 18.5 mm ga teng. Tadqiqotchilar Jakartadagi ayollarning barmoqlari Yevropadagi ayollarnikidan ingichkaroq deb da’vo qilmoqdalar. Tadqiqotchilar Jakartadagi 20 nafar ayoldan tasodifiy tanlanma olib, ularning uzuklari diametrini o‘lchadilar. O‘rta diametr 18.1 mm ekani aniqlandi. Jakartadagi ayollar uzuklarining diametri standart chetlanishi 1.1 mm bo‘lgan normal taqsimotga ega deb hisoblab, tadqiqotchilarning da’vosi asosli yoki asosli emasligini aniqlash uchun 2.5% darajada gipotezani tekshiring.",
+    "ru": "В Европе среднее значение диаметров женских колец составляет 18.5 mm. Исследователи утверждают, что пальцы женщин в Джакарте тоньше, чем пальцы женщин в Европе. Исследователи взяли случайную выборку из 20 женщин в Джакарте и измерили диаметры их колец. Средний диаметр оказался равен 18.1 mm. Предполагая, что диаметры женских колец в Джакарте имеют нормальное распределение со стандартным отклонением 1.1 mm, проведите проверку гипотезы на уровне значимости 2.5%, чтобы определить, обосновано ли утверждение исследователей."
+  },
+  "t09021": {
+    "uz": "H₀ ni rad eting: Jakartadagi ayollarning barmoqlari ingichkaroq",
+    "ru": "Отклонить H₀: у женщин в Джакарте пальцы тоньше"
+  },
+  "t09022": {
+    "uz": "⟦0⟧: dalil yetarli emas.",
+    "ru": "⟦0⟧: недостаточно оснований."
+  },
+  "t09023": {
+    "uz": "Nol va muqobil gipotezalar, ahamiyatlilik darajalari va p-qiymatlar, binomial va normal taqsimotlardan foydalanib bir va ikki tomonlama testlar, kritik sohalar hamda I va II turdagi xatolar.",
+    "ru": "Нулевая и альтернативная гипотезы, уровни значимости и p-значения, односторонние и двусторонние критерии с использованием биномиального и нормального распределений, критические области, а также ошибки первого и второго рода."
+  },
+  "t09024": {
+    "uz": "Gipoteza testi da’vo to‘g‘ri bo‘lsa, ma’lumotlar hayratlanarli bo‘ladimi, degan savolga javob beradi. Da’voni (nol gipotezani) to‘g‘ri deb faraz qiling, kuzatilgan natijadan kamida shunchalik chetlangan natijaning ehtimolini hisoblang va da’voni faqat shu ehtimollik ahamiyatlilik darajasidan past bo‘lsagina rad eting.",
+    "ru": "Проверка гипотезы позволяет определить, насколько неожиданными являются данные, если утверждение верно. Предположите, что утверждение (нулевая гипотеза) верно, вычислите вероятность получения результата, не менее экстремального, чем наблюдаемый, и отклоняйте утверждение только в том случае, если эта вероятность ниже уровня значимости."
+  },
+  "t09025": {
+    "uz": "nol va muqobil gipotezalarni parametr orqali ifodalab yozing",
+    "ru": "укажите нулевую и альтернативную гипотезы через параметр"
+  },
+  "t09026": {
+    "uz": "binomial va normal taqsimotlardan foydalanib bir va ikki tomonlama testlarni bajaring",
+    "ru": "проведите односторонние и двусторонние проверки с использованием биномиального и нормального распределений"
+  },
+  "t09027": {
+    "uz": "kritik sohalar va kritik qiymatlarni toping",
+    "ru": "найдите критические области и критические значения"
+  },
+  "t09028": {
+    "uz": "katta tanlanmalar uchun normal yaqinlashishdan foydalaning",
+    "ru": "используйте нормальное приближение для больших выборок"
+  },
+  "t09029": {
+    "uz": "I va II turdagi xatolar ehtimollarini tushuntiring va hisoblang",
+    "ru": "объясните и вычислите вероятности ошибок первого и второго рода"
+  },
+  "t09030": {
+    "uz": "Quyi 5% dum qismi ko‘rsatilgan standart normal egri chiziq; z = −1.645 dan naridagi soha kritik soha sifatida belgilangan",
+    "ru": "Кривая стандартного нормального распределения с отмеченным нижним хвостом в 5% за z = −1.645, который является критической областью"
+  },
+  "t09031": {
+    "uz": "5% li kritik soha",
+    "ru": "критическая область 5%"
+  },
+  "t09032": {
+    "uz": "5% li bir tomonlama test: test statistikasi bo‘yalgan dum sohasiga tushsa, ⟦0⟧ ni rad eting.",
+    "ru": "Односторонний критерий на уровне значимости 5%: отклоните ⟦0⟧, если значение статистики критерия попадает в заштрихованный хвост."
+  },
+  "t09033": {
+    "uz": "Nol gipoteza",
+    "ru": "Нулевая гипотеза"
+  },
+  "t09034": {
+    "uz": "Ma’lumotlar unga qarshi kuchli dalil bermaguncha to‘g‘ri deb faraz qilinadigan da’vo.",
+    "ru": "Утверждение, которое считается верным, если только данные не дают убедительных оснований против него."
+  },
+  "t09035": {
+    "uz": "Muqobil gipoteza",
+    "ru": "Альтернативная гипотеза"
+  },
+  "t09036": {
+    "uz": "Test nimaning to‘g‘riligiga dalil izlaydi.",
+    "ru": "В пользу чего проверка ищет подтверждения."
+  },
+  "t09037": {
+    "uz": "Ahamiyatlilik darajasi",
+    "ru": "Уровень значимости"
+  },
+  "t09038": {
+    "uz": "⟦0⟧ ni rad etish uchun chegaraviy ehtimollik.",
+    "ru": "Пороговая вероятность для отклонения ⟦0⟧."
+  },
+  "t09039": {
+    "uz": "Kritik soha",
+    "ru": "Критическая область"
+  },
+  "t09040": {
+    "uz": "⟦0⟧ rad etiladigan test statistikasi qiymatlari.",
+    "ru": "Значения статистики критерия, при которых ⟦0⟧ отвергается."
+  },
+  "t09041": {
+    "uz": "I tur xatolik",
+    "ru": "Ошибка первого рода"
+  },
+  "t09042": {
+    "uz": "to‘g‘ri ⟦0⟧ ni rad etish",
+    "ru": "отвергнуть истинную ⟦0⟧"
+  },
+  "t09043": {
+    "uz": "Uning ehtimolligi haqiqiy ahamiyatlilik darajasiga teng.",
+    "ru": "Её вероятность равна фактическому уровню значимости."
+  },
+  "t09044": {
+    "uz": "noto‘g‘ri ⟦0⟧ ni qabul qilish",
+    "ru": "принять ложную ⟦0⟧"
+  },
+  "t09045": {
+    "uz": "Uning ehtimolligi parametrning haqiqiy qiymatiga bog‘liq.",
+    "ru": "Её вероятность зависит от истинного значения параметра."
+  },
+  "t09046": {
+    "uz": "PS1 dan binomial va normal taqsimot ehtimolliklari.",
+    "ru": "Биномиальные вероятности и вероятности для нормального распределения из PS1."
+  },
+  "t09047": {
+    "uz": "⟦0⟧. ⟦1⟧ ni 3 ta ahamiyatli raqamgacha toping.",
+    "ru": "⟦0⟧. Найдите ⟦1⟧ с точностью до 3 значащих цифр."
+  },
+  "t09048": {
+    "uz": "⟦0⟧: yaqinlashtiruvchi normal taqsimotning o‘rta qiymati va dispersiyasini toping. Dispersiyani yozing.",
+    "ru": "Для ⟦0⟧ найдите среднее значение и дисперсию аппроксимирующего нормального распределения. Укажите дисперсию."
+  },
+  "t09049": {
+    "uz": "Gipotezalarni tekshirishga kirish",
+    "ru": "Введение в проверку гипотез"
+  },
+  "t09050": {
+    "uz": "Kuzatilgan natija ⟦0⟧ ostida qanchalik hayratlanarli ekanini baholang: natijaning kamida shunchalik ekstremal bo‘lish ehtimolligini toping. Agar u ahamiyatlilik darajasidan kichik bo‘lsa, ⟦1⟧ ni rad eting.",
+    "ru": "Оцените, насколько неожиданным является наблюдаемый результат при ⟦0⟧: найдите вероятность результата не менее экстремального. Если она меньше уровня значимости, отвергните ⟦1⟧."
+  },
+  "t09051": {
+    "uz": "Gipotezalarda parametr ishlatiladi",
+    "ru": "Гипотезы формулируются относительно параметра"
+  },
+  "t09052": {
+    "uz": "⟦0⟧, “loy yaxshiroq emas” emas.",
+    "ru": "⟦0⟧, а не «глина не лучше»."
+  },
+  "t09053": {
+    "uz": "So‘z bilan xulosa qiling: “yangi loy nuqsonlarni kamaytirishiga dalil bor”.",
+    "ru": "Сформулируйте вывод словами: «есть свидетельства того, что новая глина даёт меньше дефектов»."
+  },
+  "t09054": {
+    "uz": "Isbot emas",
+    "ru": "Не доказательство"
+  },
+  "t09055": {
+    "uz": "⟦0⟧ ni rad etmaslik uning to‘g‘ri ekanini ko‘rsatmaydi.",
+    "ru": "Если не отвергнуть ⟦0⟧, это не доказывает, что она верна."
+  },
+  "t09056": {
+    "uz": "⟦0⟧ ni uzluksizlik tuzatmasi bilan ishlating.",
+    "ru": "Используйте ⟦0⟧ с поправкой на непрерывность."
+  },
+  "t09057": {
+    "uz": "Bir tomonlama binomial test",
+    "ru": "Односторонний биномиальный критерий"
+  },
+  "t09058": {
+    "uz": "O‘rtacha hisobda 20 ta kosadan 3 tasi nuqsonli bo‘ladi. Yangi loy ishlatilganda 20 ta kosaning hech biri nuqsonli bo‘lmadi. Yangi loy yaxshiroq ekanini 5% darajada tekshiring.",
+    "ru": "В среднем 3 чаши из 20 имеют дефекты. При использовании новой глины дефектных чаш оказалось 0 из 20. Проверьте на уровне значимости 5%, лучше ли новая глина."
+  },
+  "t09059": {
+    "uz": "Gipotezalar.",
+    "ru": "Гипотезы."
+  },
+  "t09060": {
+    "uz": "⟦0⟧ ostida.",
+    "ru": "При условии ⟦0⟧."
+  },
+  "t09061": {
+    "uz": "⟦0⟧: ⟦1⟧ ni rad etish",
+    "ru": "⟦0⟧: отвергнуть ⟦1⟧"
+  },
+  "t09062": {
+    "uz": "Yangi loy yaxshiroq ekaniga dalil.",
+    "ru": "Свидетельство того, что новая глина лучше."
+  },
+  "t09063": {
+    "uz": "To‘rtta javob variantli 80 ta savolda taxmin qilish orqali ⟦0⟧ olinadi; bir o‘quvchi 27 tasiga to‘g‘ri javob berdi. Normal yaqinlashishdan foydalanib, taxmin qilish orqali kamida 27 ta to‘g‘ri javob olish ehtimolini 3 ta ahamiyatli raqamgacha toping.",
+    "ru": "В тесте 80 вопросов с четырьмя вариантами ответа; при угадывании вероятность правильного ответа равна ⟦0⟧. Ученик правильно отвечает на 27 вопросов. Используя нормальное приближение, найдите вероятность того, что при угадывании будет дано 27 или более правильных ответов, с точностью до 3 значащих цифр."
+  },
+  "t09064": {
+    "uz": "Bu 5% darajada ahamiyatlimi?",
+    "ru": "Является ли этот результат значимым на уровне 5%?"
+  },
+  "t09065": {
+    "uz": "Ha — H₀ ni rad eting",
+    "ru": "Да — отвергнуть H₀"
+  },
+  "t09066": {
+    "uz": "Yo‘q — H₀ ni rad etmang",
+    "ru": "Нет — не отвергать H₀"
+  },
+  "t09067": {
+    "uz": "0.05 bilan taqqoslang.",
+    "ru": "Сравните с 0.05."
+  },
+  "t09068": {
+    "uz": "Bir va ikki tomonlama gipoteza testlari",
+    "ru": "Односторонние и двусторонние проверки гипотез"
+  },
+  "t09069": {
+    "uz": "Bir tomonlama test o‘zgarishni ko‘rsatilgan bir yo‘nalishda izlaydi; ikki tomonlama test esa istalgan yo‘nalishdagi o‘zgarishni izlaydi va ahamiyatlilik darajasini ikki dumga taqsimlaydi.",
+    "ru": "Односторонняя проверка выявляет изменение в одном заданном направлении; двусторонняя — любое изменение, при этом уровень значимости делится между двумя хвостами распределения."
+  },
+  "t09070": {
+    "uz": "⟦0⟧ uchun, ⟦2⟧ bo‘lganda eng katta ⟦1⟧.",
+    "ru": "Для ⟦0⟧ наибольшее ⟦1⟧ при ⟦2⟧."
+  },
+  "t09071": {
+    "uz": "Kritik qiymat",
+    "ru": "Критическое значение"
+  },
+  "t09072": {
+    "uz": "Kritik sohaning chegarasi.",
+    "ru": "Граница критической области."
+  },
+  "t09073": {
+    "uz": "Normal taqsimotning o‘rta qiymati",
+    "ru": "Среднее значение нормального распределения"
+  },
+  "t09074": {
+    "uz": "Tanlanma o‘rta qiymati ⟦0⟧: ⟦1⟧.",
+    "ru": "Выборочное среднее значение ⟦0⟧: ⟦1⟧."
+  },
+  "t09075": {
+    "uz": "Qaysi dumni tanlash",
+    "ru": "Выбор хвоста"
+  },
+  "t09076": {
+    "uz": "Matndagi iboralarga e’tibor bering: “tez-tezroq”, “...dan kam”, “o‘zgargan”.",
+    "ru": "Обратите внимание на формулировку: «чаще», «меньше чем», «изменилось»."
+  },
+  "t09077": {
+    "uz": "Kritik soha",
+    "ru": "Критическая область"
+  },
+  "t09078": {
+    "uz": "⟦0⟧, ⟦1⟧, ⟦2⟧, 5% daraja. Kritik sohani toping.",
+    "ru": "⟦0⟧, ⟦1⟧, ⟦2⟧, уровень значимости 5%. Найдите критическую область."
+  },
+  "t09079": {
+    "uz": "Yig‘indi ehtimolliklar.",
+    "ru": "Накопленные вероятности."
+  },
+  "t09080": {
+    "uz": "Kritik soha ⟦0⟧",
+    "ru": "Критическая область ⟦0⟧"
+  },
+  "t09081": {
+    "uz": "Ehtimolligi ko‘pi bilan 0.05 bo‘lgan eng katta soha.",
+    "ru": "Наибольшая область, вероятность которой не превышает 0.05."
+  },
+  "t09082": {
+    "uz": "Bir shahardagi 25 nafar ayolning uzuk diametrining o‘rta qiymati 18.8 mm; boshqa joyda ⟦0⟧, ⟦1⟧. Test statistikasini ⟦2⟧ toping.",
+    "ru": "В городе средний диаметр колец у 25 женщин равен 18.8 mm; в другом месте ⟦0⟧, ⟦1⟧. Найдите статистику критерия ⟦2⟧."
+  }
+}
