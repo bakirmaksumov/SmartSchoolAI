@@ -6245,6 +6245,103 @@ Sync означает синхронизацию данных.
 
 Термин глоссария для нормального приближения — normal yaqinlashish.
 
+
+**ui · uz · Not saved to your account yet — kept on this device.**
+
+Было: Hali hisobingizga saqlanmadi — shu qurilmada saqlab turibdi.
+
+Стало: Hozircha ishingiz faqat shu qurilmada saqlanmoqda.
+
+Исправлена незавершённая конструкция saqlab turibdi.
+
+**ui · uz · No progress was sent.**
+
+Было: Natija yuborilmadi.
+
+Стало: O‘zlashtirish jarayoni haqida maʼlumot yuborilmadi.
+
+Сервер ожидает сведения о ходе работы, включая текущую позицию.
+
+**ui · uz · Invalid assignment.**
+
+Было: Topshiriq topilmadi.
+
+Стало: Topshiriq identifikatori noto‘g‘ri.
+
+В StudentController проверяется идентификатор задания.
+
+**ui · ru · Invalid assignment.**
+
+Было: Задание не найдено.
+
+Стало: Неверный идентификатор задания.
+
+В StudentController проверяется идентификатор задания.
+
+**ui · uz · This check has expired. Please try again.**
+
+Было: Bu tekshiruv eskirgan. Iltimos, qayta urinib ko‘ring.
+
+Стало: Bu tekshiruvning amal qilish muddati tugagan. Iltimos, qayta urinib ko‘ring.
+
+Истёк срок действия проверки.
+
+**ui · ru · This check has expired. Please try again.**
+
+Было: Эта проверка устарела. Попробуйте ещё раз.
+
+Стало: Срок действия проверки истёк. Попробуйте ещё раз.
+
+Истёк срок действия проверки.
+
+**ui · uz · Invalid image reference.**
+
+Было: Rasm topilmadi.
+
+Стало: Rasmga havola noto‘g‘ri.
+
+StudentController проверяет переданный путь.
+
+**ui · ru · Invalid image reference.**
+
+Было: Изображение не найдено.
+
+Стало: Некорректная ссылка на изображение.
+
+StudentController проверяет переданный путь.
+
+**ui · uz · There's no automatic email reset yet — ask whoever manages your account directly.**
+
+Было: Hozircha parolni pochta orqali tiklash imkoni yo‘q — hisobingizni boshqaradigan odamga murojaat qiling.
+
+Стало: Hozircha parolni elektron pochta orqali avtomatik tiklab bo‘lmaydi. Hisobingizni boshqaradigan kishiga bevosita murojaat qiling.
+
+Сохранено уточнение automatic.
+
+**ui · uz · Completed 5+ assignments with high accuracy**
+
+Было: 5 tadan ortiq topshiriqni yuqori aniqlik bilan bajardi
+
+Стало: Kamida 5 ta topshiriqni yuqori aniqlik bilan bajardi
+
+5+ включает ровно пять.
+
+**ui · uz · The syllabus papers this chapter is for**
+
+Было: Ushbu bob mo‘ljallangan imtihon qog‘ozlari
+
+Стало: Ushbu bob qamrab oladigan imtihon ishlari
+
+Papers — экзаменационные работы.
+
+**ui · ru · {0} of {1} solved, {2} tried**
+
+Было: Решено {0} из {1}, попыток: {2}
+
+Стало: Решено частей: {0} из {1}. Пробовали решить: {2}.
+
+В Progress.cshtml учитываются разные части упражнения, а не количество попыток.
+
 ## Где остановились
 
-Проверены по смыслу первые 370 ключей интерфейса, до «AI is checking your steps…» включительно. Следующий ключ: Evaluation failed.. Автоматическая проверка напрямую по четырём словарям охватила 26 780 переводов. Построчная смысловая сверка остальной части интерфейса и всех четырёх книг остаётся незавершённой.
+Построчно проверены первые 640 ключей интерфейса на обоих языках. Последний — `View`. Следующий — `Mark: {0}`. Сквозная автоматическая проверка охватила все 26 780 переводов. Смысловая проверка остальных строк остаётся открытой.
