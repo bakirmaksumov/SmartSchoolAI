@@ -6374,6 +6374,230 @@ Papers — экзаменационные работы.
 
 Речь о ходе обучения, включая незавершённую работу.
 
+**ui · uz · Three quick checks of what this chapter builds on.**
+
+Было: Bu bob tayanadigan bilimlarni uchta tezkor tekshirish.
+
+Стало: Ushbu bob uchun zarur bilimlaringizni uchta qisqa topshiriq yordamida tekshiring.
+
+После uchta требуется счётное существительное.
+
+**ui · ru · Write your own first line before you reveal the solution. Each step says why.**
+
+Было: Прежде чем открыть решение, напишите первую строку сами. Каждый шаг объясняет, почему.
+
+Стало: Прежде чем открыть решение, напишите первую строку сами. К каждому шагу дано пояснение, почему его выполняют.
+
+В русском предложении оборван вопрос «почему».
+
+**ui · uz · Write your own first line before you reveal the solution. Each step says why.**
+
+Было: Yechimni ochishdan oldin birinchi qatorni o‘zingiz yozing. Har bir qadam nima uchunligini tushuntiradi.
+
+Стало: Yechimni ochishdan oldin birinchi qatorni o‘zingiz yozing. Har bir qadam nima uchun kerakligi tushuntirilgan.
+
+Уточнено, что объясняется причина шага.
+
+**ui · ru · Finish**
+
+Было: Завершение
+
+Стало: Завершить
+
+На кнопке Finish обозначает действие.
+
+**ui · ru · Drag to draw a curve freehand (keyboard: Enter adds points, Finish ends the curve).**
+
+Было: Ведите, чтобы нарисовать кривую от руки (клавиатура: Enter добавляет точки, «Готово» завершает кривую).
+
+Стало: Ведите указатель, чтобы нарисовать кривую от руки. На клавиатуре Enter добавляет точки, а «Завершить» заканчивает кривую.
+
+Названо действие и указана верная кнопка.
+
+**ui · uz · Drag to draw a curve freehand (keyboard: Enter adds points, Finish ends the curve).**
+
+Было: Egri chiziqni erkin chizish uchun torting (klaviatura: Enter nuqta qo‘shadi, «Tugatish» chiziqni yakunlaydi).
+
+Стало: Egri chiziqni qo‘lda chizish uchun ko‘rsatkichni suring. Klaviaturada Enter bilan nuqtalar qo‘shing, so‘ng «Yakunlash»ni bosing.
+
+Инструкция должна называть кнопку Yakunlash.
+
+**ui · ru · Click points along the graph — a smooth curve goes through them. Click the last point again (or Finish) to end.**
+
+Было: Щёлкайте по точкам вдоль графика — через них пройдёт плавная кривая. Чтобы закончить, щёлкните последнюю точку ещё раз (или «Готово»).
+
+Стало: Щёлкайте по точкам вдоль графика — через них пройдёт плавная кривая. Чтобы закончить, щёлкните по последней точке ещё раз или нажмите «Завершить».
+
+Неверная подпись кнопки.
+
+**ui · uz · Click points along the graph — a smooth curve goes through them. Click the last point again (or Finish) to end.**
+
+Было: Grafik bo‘ylab nuqtalarni bosing — silliq egri chiziq ular orqali o‘tadi. Yakunlash uchun oxirgi nuqtani yana bosing (yoki «Tugatish»).
+
+Стало: Grafik bo‘ylab nuqtalarni bosing — silliq egri chiziq ular orqali o‘tadi. Yakunlash uchun oxirgi nuqtani yana bosing yoki «Yakunlash»ni bosing.
+
+Неверная подпись кнопки.
+
+**ui · ru · Click the corners of the region; click the first corner again (or Finish) to close it.**
+
+Было: Щёлкайте по углам области; чтобы замкнуть её, щёлкните первый угол ещё раз (или «Готово»).
+
+Стало: Щёлкайте по углам области. Чтобы замкнуть её, щёлкните по первому углу ещё раз или нажмите «Завершить».
+
+Неверная подпись кнопки.
+
+**ui · uz · Click the corners of the region; click the first corner again (or Finish) to close it.**
+
+Было: Soha burchaklarini bosing; yopish uchun birinchi burchakni yana bosing (yoki «Tugatish»).
+
+Стало: Soha burchaklarini bosing. Sohani yopish uchun birinchi burchakni yana bosing yoki «Yakunlash»ni bosing.
+
+Неверная подпись кнопки.
+
+**ui · ru · Click it again or Finish to end.**
+
+Было: Чтобы закончить, щёлкните по ней ещё раз или нажмите «Готово».
+
+Стало: Чтобы закончить, щёлкните по ней ещё раз или нажмите «Завершить».
+
+Неверная подпись кнопки.
+
+**ui · uz · Click it again or Finish to end.**
+
+Было: Yakunlash uchun uni yana bosing yoki «Tugatish»ni bosing.
+
+Стало: Yakunlash uchun uni yana bosing yoki «Yakunlash»ni bosing.
+
+Неверная подпись кнопки.
+
+**ui · ru · Pause flight**
+
+Было: Остановить полёт
+
+Стало: Приостановить полёт
+
+Pause означает временную остановку.
+
+**ui · uz · Pause flight**
+
+Было: Uchishni to‘xtatish
+
+Стало: Parvozni vaqtincha to‘xtatish
+
+Передан временный характер паузы.
+
+**ui · ru · Expansion, signed arithmetic and factor pairs will appear throughout the chapter.**
+
+Было: Раскрытие скобок, действия со знаками и пары множителей встречаются на протяжении всей главы.
+
+Стало: Во всей главе вам понадобятся раскрытие скобок, действия с положительными и отрицательными числами и пары множителей.
+
+Действия выполняют с числами.
+
+**ui · uz · Expansion, signed arithmetic and factor pairs will appear throughout the chapter.**
+
+Было: Qavslarni ochish, ishorali hisoblash va ko‘paytuvchilar juftlari butun bob davomida uchraydi.
+
+Стало: Bob davomida qavslarni ochish, musbat va manfiy sonlar bilan amallar bajarish hamda ko‘paytuvchilar juftlarini topish kerak bo‘ladi.
+
+Уточнён смысл signed arithmetic.
+
+**ui · uz · Solve the question, then check your answer.**
+
+Было: Savolni yeching, so‘ng javobingizni tekshiring.
+
+Стало: Masalani yeching, so‘ng javobingizni tekshiring.
+
+По-узбекски решают задачу, на вопрос отвечают.
+
+**ui · ru · Rail intercept b**
+
+Было: Пересечение рельса b
+
+Стало: Ордината b точки пересечения рельса с осью y
+
+В уравнении прямой b обозначает ординату.
+
+**ui · uz · Rail intercept b**
+
+Было: Relsning kesishish nuqtasi b
+
+Стало: Relsning y o‘qi bilan kesishish nuqtasi ordinatasi b
+
+Величина b — ордината.
+
+**ui · uz · A squared velocity splits into two possible signs**
+
+Было: Kvadratga oshirilgan tezlik ikkita mumkin bo‘lgan ishoraga ajraladi
+
+Стало: Tezlikning kvadrati berilganda tezlikning o‘zi ikki xil ishorali bo‘lishi mumkin.
+
+Два знака возможны у исходной скорости.
+
+**ui · ru · A squared velocity splits into two possible signs**
+
+Было: Квадрат скорости даёт два возможных знака
+
+Стало: По квадрату скорости можно получить два значения скорости с разными знаками.
+
+Знак относится к скорости до возведения в квадрат.
+
+**ui · uz · Left clearance**
+
+Было: Chapdagi balandlik zaxirasi
+
+Стало: Chap chetdagi o‘tish balandligi
+
+Показана полная высота прохода, а не запас.
+
+**ui · uz · Right clearance**
+
+Было: O‘ngdagi balandlik zaxirasi
+
+Стало: O‘ng chetdagi o‘tish balandligi
+
+Показана полная высота прохода, а не запас.
+
+**ui · uz · Bowl cross-section and laser scan**
+
+Было: Idishning kesimi va lazer skaneri
+
+Стало: Idishning kesimi va uni lazer bilan tekshirish
+
+Перепутаны прибор и действие.
+
+**ui · ru · Line and curve with their contact points**
+
+Было: Прямая и кривая с точками касания
+
+Стало: Прямая, кривая и их общие точки
+
+Два пересечения тоже входят в число общих точек.
+
+**ui · ru · Contact points**
+
+Было: Точки касания
+
+Стало: Общие точки
+
+Прямая может пересекать кривую в двух точках.
+
+**ui · ru · The square gives 25 m². Make the sides slightly less equal.**
+
+Было: Квадрат даёт 25 м². Сделайте стороны чуть менее равными.
+
+Стало: Площадь квадрата равна 25 m². Сделайте длины сторон немного разными.
+
+Стороны могут быть разной длины, но не «менее равными».
+
+**ui · uz · Three scans confirmed. A beam below, at and above the vertex gives 0, 1 and 2 reflections.**
+
+Было: Uchta skaner tasdiqlandi. Uchidan pastda, uchida va uchidan yuqorida o‘tgan nur 0, 1 va 2 ta qaytish beradi.
+
+Стало: Uchta tekshiruv natijasi tasdiqlandi. Nur parabola uchidan pastda, uchi bilan bir balandlikda va uchidan yuqorida o‘tganda mos ravishda 0, 1 va 2 ta qaytish kuzatiladi.
+
+Подтверждены результаты трёх проверок, а не три прибора.
+
 ## Где остановились
 
-Построчно проверены первые 720 ключей интерфейса на обоих языках. Последний — `Before you start`. Следующий — `Three quick checks of what this chapter builds on.`. Последовательная смысловая проверка оставшегося интерфейса и математики открыта.
+Проверены ключи интерфейса 1–920 на обоих языках. Последний — `The gauge reads 6 m at the wall. Compare that with the 5 m wall height.`. Следующий — `Your gauge is at x = {0} m. Move it to the wall at x = 6 m.`.
