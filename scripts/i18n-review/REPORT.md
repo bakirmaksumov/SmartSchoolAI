@@ -6063,6 +6063,145 @@ Nol gipotezani qabul qilishdan uni rad etishga o‘tadigan qiymat kritik qiymat 
 
 AI Tutor — в узбекском интерфейсе встречаются SI repetitori и AI repetitor. Выбрано SI repetitori с нужным падежным окончанием.
 
+
+## Продолжение проверки интерфейса
+
+**uz · Feedback ready**
+
+Было: Natija tayyor
+
+Стало: Fikr-mulohazalar tayyor
+
+Feedback обозначает обратную связь по работе. Результат и оценка обозначены отдельно.
+
+**ru · Feedback ready**
+
+Было: Результат готов
+
+Стало: Комментарии готовы
+
+Feedback обозначает обратную связь по работе. Результат и оценка обозначены отдельно.
+
+**uz · View feedback**
+
+Было: Natijani ko‘rish
+
+Стало: Fikr-mulohazalarni ko‘rish
+
+Feedback обозначает обратную связь по работе. Результат и оценка обозначены отдельно.
+
+**ru · View feedback**
+
+Было: Посмотреть результат
+
+Стало: Посмотреть комментарии
+
+Feedback обозначает обратную связь по работе. Результат и оценка обозначены отдельно.
+
+**uz · Feedback for attempt {0}**
+
+Было: {0}-urinish natijasi
+
+Стало: {0}-urinish bo‘yicha fikr-mulohazalar
+
+Feedback обозначает обратную связь по работе. Результат и оценка обозначены отдельно.
+
+**ru · Feedback for attempt {0}**
+
+Было: Результат попытки {0}
+
+Стало: Комментарии к попытке {0}
+
+Feedback обозначает обратную связь по работе. Результат и оценка обозначены отдельно.
+
+**uz · Feedback**
+
+Было: Natijalar
+
+Стало: Fikr-mulohazalar
+
+Feedback обозначает обратную связь по работе. Результат и оценка обозначены отдельно.
+
+**ru · Feedback**
+
+Было: Результаты
+
+Стало: Комментарии
+
+Feedback обозначает обратную связь по работе. Результат и оценка обозначены отдельно.
+
+**uz · No feedback yet.**
+
+Было: Hali natijalar yo‘q.
+
+Стало: Hozircha fikr-mulohaza yo‘q.
+
+Feedback обозначает обратную связь по работе. Результат и оценка обозначены отдельно.
+
+**ru · No feedback yet.**
+
+Было: Результатов пока нет.
+
+Стало: Комментариев пока нет.
+
+Feedback обозначает обратную связь по работе. Результат и оценка обозначены отдельно.
+
+**uz · Recent feedback**
+
+Было: So‘nggi natijalar
+
+Стало: So‘nggi fikr-mulohazalar
+
+Feedback обозначает обратную связь по работе. Результат и оценка обозначены отдельно.
+
+**ru · Recent feedback**
+
+Было: Последние результаты
+
+Стало: Последние комментарии
+
+Feedback обозначает обратную связь по работе. Результат и оценка обозначены отдельно.
+
+**uz · Ask your instructor for an invite code to join your first class.**
+
+Было: Birinchi sinfingizga qo‘shilish uchun o‘qituvchingizdan taklif kodini so‘rang.
+
+Стало: Birinchi guruhingizga qo‘shilish uchun o‘qituvchingizdan sinfga taklif kodini so‘rang.
+
+Исходная фраза относится к первому присоединению ученика, а не к первому году обучения.
+
+**ru · Ask your instructor for an invite code to join your first class.**
+
+Было: Попросите у преподавателя код приглашения, чтобы вступить в первый класс.
+
+Стало: Чтобы впервые присоединиться к классу, попросите у преподавателя код приглашения.
+
+Исходная фраза относится к первому присоединению ученика, а не к первому году обучения.
+
+**ru · Ask your teacher for the 6-character invite code.**
+
+Было: Попросите у учителя 6-значный код приглашения.
+
+Стало: Попросите у учителя код приглашения из 6 символов.
+
+Код может содержать буквы.
+
+**uz · This assignment is also open in another tab. Answering in both at once can overwrite each other's work.**
+
+Было: Bu topshiriq boshqa oynada ham ochiq. Ikkalasida bir vaqtda javob bersangiz, javoblar bir-birining ustiga yozilishi mumkin.
+
+Стало: Bu topshiriq brauzerning boshqa varag‘ida ham ochiq. Ikkalasida bir vaqtda javob bersangiz, bir varaqdagi javoblar ikkinchisidagilar ustiga yozilishi mumkin.
+
+Tab обозначает вкладку браузера.
+
+**uz · Reload to sync**
+
+Было: Moslashtirish uchun qayta yuklash
+
+Стало: Sinxronlash uchun sahifani qayta yuklash
+
+Sync означает синхронизацию данных.
+
 ## Где остановились
 
-Оба языка интерфейса проверены по порядку ключей uz.json до `In progress` включительно (85 ключей). Остальная смысловая проверка интерфейса и построчная проверка математических глав впереди. Орфографический проход по четырём файлам завершён. Общие ключи отнесены к первой книге с точным совпадением.
+Проверены по смыслу строки 1–240 обоих словарей интерфейса в порядке uz.json. Последний ключ — Preview mode — this is exactly what students see. Answering and submitting are disabled here.. Следующий — Practice — keep trying until you get it. Полный проход шаблонов по четырём файлам не выявил расхождений в числовых заполнителях вне строк с формулами. Проверка check_quality.py --dicts охватила 21 100 переводов и отметила 175 кандидатов. Флаги не считаются подтверждёнными ошибками. Сплошная смысловая проверка остальных строк и четырёх математических книг ещё не завершена.
