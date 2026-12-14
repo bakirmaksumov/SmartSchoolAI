@@ -1,7 +1,7 @@
 import { expect, test, type Browser, type Page } from "@playwright/test";
 import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
-import { assignTo, createClass, createDraftAssignment, signIn, submitAssignment, unique } from "./helpers";
+import { assignTo, createClass, createDraftAssignment, mathEditorOf, setMathText, signIn, submitAssignment, unique } from "./helpers";
 
 // Two checks of "Import Cambridge Paper", end to end in the browser:
 //  1. an incomplete answer key — a part whose mark scheme requires two separate results (shaped like 1(a) of the
@@ -199,9 +199,12 @@ test("an incomplete key: 1(a) needs review, names the missing result, and can be
   // The list shows each part's question, and the question itself can be corrected here, not only the key.
   await expect(row(teacher, "1(a)").locator("[data-row-text]")).toContainText("Complete the table");
   await teacher.locator("#editKey summary").click();
-  await teacher.locator("#editText").fill("Complete the table to show the gradients of $CE$ and $DE$, correct to 1 decimal place.");
-  await expect(teacher.locator('[data-preview-of="#editText"] [data-preview-body]')).toContainText("gradients of CE and DE, correct to 1 decimal place");
-  await teacher.locator("#editAnswerKey").fill("Gradient of $CE = 2.5$; Gradient of $DE = 2.1$");
+  await setMathText(teacher.locator("#editText"), "Complete the table to show the gradients of $CE$ and $DE$, correct to 1 decimal place.");
+  // The teacher sees the words and the formulas, never the LaTeX.
+  await expect(mathEditorOf(teacher, "editText")).toContainText("correct to 1 decimal place");
+  await expect(mathEditorOf(teacher, "editText").locator(".mx-chip")).toHaveCount(2);
+  expect(await mathEditorOf(teacher, "editText").innerText()).not.toContain("$");
+  await setMathText(teacher.locator("#editAnswerKey"), "Gradient of $CE = 2.5$; Gradient of $DE = 2.1$");
   await teacher.locator("#saveKey").click();
   await expect(teacher.locator("#detailText")).toContainText("correct to 1 decimal place");
   await expect(teacher.locator("#confirmPart")).toBeEnabled();

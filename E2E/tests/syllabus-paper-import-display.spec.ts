@@ -1,7 +1,7 @@
 import { expect, test, type Browser, type Page } from "@playwright/test";
 import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
-import { assignTo, createClass, createDraftAssignment, signIn, signInAs, unique } from "./helpers";
+import { assignTo, createClass, createDraftAssignment, mathEditorOf, setMathText, signIn, signInAs, unique } from "./helpers";
 
 // "Import Cambridge Paper" in the Content Library, end to end through the browser: a teacher reads a Question Paper,
 // fixes a topic, leaves and comes back, gets a mismatching mark scheme refused, survives an AI failure, reviews and
@@ -291,7 +291,7 @@ test("step 3: nested part, shared figure, alternative method and a disputed row;
   expect(ms.headers()["content-type"]).toContain("application/pdf");
   await shot(teacher, "cambridge-step3-review", false);   // the screen as the teacher sees it, action bar at the bottom
   await teacher.locator("#editKey summary").click();
-  await teacher.locator("#editCriteria").fill("M1 A1  $\\frac{dy}{dx} = 3x^{2} - 8x + 4 = 0$\nA1  $b = \\frac{2}{3}$\nB1  reject $x = 2$ (the minimum)");
+  await setMathText(teacher.locator("#editCriteria"), "M1 A1  $\\frac{dy}{dx} = 3x^{2} - 8x + 4 = 0$\nA1  $b = \\frac{2}{3}$\nB1  reject $x = 2$ (the minimum)");
   await teacher.locator("#saveKey").click();
   await expect(teacher.locator("#partDetail")).toContainText("Answer key (edited)");
   await teacher.locator("#confirmPart").click();
@@ -331,8 +331,8 @@ test("later: the rest is finished without duplicates; a second save and another 
   await row(teacher, "12(c)").locator("a").click();
   await expect(teacher.locator("#reviewReason")).toContainText("No mark scheme row for 12(c).");
   await teacher.locator("#editKey summary").click();
-  await teacher.locator("#editAnswerKey").fill("$\\frac{4}{3}$");
-  await teacher.locator("#editCriteria").fill("M1 integrate $x^{3} - 4x^{2} + 4x$\nA1 $\\frac{4}{3}$");
+  await setMathText(teacher.locator("#editAnswerKey"), "$\\frac{4}{3}$");
+  await setMathText(teacher.locator("#editCriteria"), "M1 integrate $x^{3} - 4x^{2} + 4x$\nA1 $\\frac{4}{3}$");
   await teacher.locator("#saveKey").click();
   await teacher.locator("#confirmPart").click();
   await teacher.locator("#saveConfirmed").click();
@@ -552,23 +552,40 @@ test("imported maths is shown as maths in the library list and previewed on the 
   ]);
   await shot(teacher, "cambridge-library-maths");
 
-  // The edit page: the source stays editable as written, and the preview shows what students see.
+  // The edit page: the teacher sees the words and the formulas (as chips), never LaTeX.
   const row = teacher.locator("table tbody tr").filter({ hasText: "Calculate the value of" });
   await row.locator('a[href*="/ContentLibrary/Edit/"]').first().click();
-  await expect(teacher.locator("#questionEditor")).toContainText("$b$");
-  await expect(teacher.locator("#titlePreview")).toBeVisible();
-  expect(await teacher.locator("#titlePreview [data-preview-body]").innerText()).not.toContain("$");
-  await expect(teacher.locator("#stemPreview")).toBeVisible();
-  await expect(teacher.locator("#markSchemePreview")).toBeVisible();
-  expect(await teacher.locator("#markSchemePreview [data-preview-body]").innerText()).not.toMatch(/\\frac/);
-  await expect(teacher.locator("#answerKeyPreview")).toBeVisible();
-  // Typing updates the preview.
-  await teacher.locator("#answerKeyInput").fill("$b = \\frac{2}{3}$, reject $x < 0$");
-  await expect(teacher.locator("#answerKeyPreview [data-preview-body]")).toContainText("reject x < 0");   // updated
-  await expect(teacher.locator("#answerKeyPreview [data-preview-body]")).toContainText("b = 2/3");
-  expect(await teacher.locator("#answerKeyPreview [data-preview-body]").innerText()).not.toMatch(/\$|\\frac|rac/);
+  await expect(teacher.locator('#questionEditor .eq-chip[data-latex="b"]')).toHaveCount(1);
+  expect(await teacher.locator("#questionEditor").innerText()).not.toContain("$");
+  for (const id of ["examStem", "examMarkScheme", "answerKeyInput"]) {
+    await expect(mathEditorOf(teacher, id).locator(".mx-chip").first()).toBeVisible();
+    expect(await mathEditorOf(teacher, id).innerText(), id).not.toMatch(/\$|\\frac/);
+  }
+  // A formula is written in the formula window: buttons and the keyboard, no LaTeX. It goes where the caret is.
+  await setMathText(teacher.locator("#answerKeyInput"), "$b = \\frac{2}{3}$, reject");
+  const answer = mathEditorOf(teacher, "answerKeyInput");
+  await answer.click();
+  await teacher.keyboard.press("End");
+  await teacher.keyboard.type(" ");
+  await teacher.locator(".mx-wrap:has(+ #answerKeyInput) .mx-tools button").click();
+  const formula = teacher.locator(".mx-modal math-field");
+  await expect(formula).toBeVisible();
+  await teacher.locator('.mx-modal button[title="Less or equal"]').click();
+  await teacher.keyboard.type("0");
+  await expect.poll(() => formula.evaluate((f: any) => f.value)).toMatch(/^\\le(qslant)?\s*0$/);   // ≤ then 0, typeset
+  await formula.evaluate((f: any) => { f.value = "x<0"; });           // the same formula, as typed from the start
+  await teacher.locator(".mx-modal [data-save]").click();
+  await expect(teacher.locator(".mx-modal")).toBeHidden();
+  await expect(answer.locator(".mx-chip")).toHaveCount(2);
+  await expect(teacher.locator("#answerKeyInput")).toHaveValue("$b = \\frac{2}{3}$, reject $x<0$");
+  // A click on a formula opens it again; Remove takes it out.
+  await answer.locator(".mx-chip").last().click();
+  await expect(formula).toHaveJSProperty("value", "x<0");
+  await teacher.locator(".mx-modal [data-remove]").click();
+  await expect(teacher.locator("#answerKeyInput")).toHaveValue("$b = \\frac{2}{3}$, reject ");
+  await setMathText(teacher.locator("#answerKeyInput"), "$b = \\frac{2}{3}$, reject $x < 0$");
   await shot(teacher, "cambridge-edit-preview");
-  await teacher.getByRole("button", { name: /Save/ }).last().click();
+  await teacher.getByRole("button", { name: "Save Changes" }).click();
   await expect(teacher).toHaveURL(/\/ContentLibrary/);
   // A "<" in a saved answer or title is kept as text, not read as markup, when the question is opened again.
   await teacher.goto(`/ContentLibrary?cambridgeImport=${importId}`);

@@ -1,4 +1,15 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
+
+/** Sets the text of a field that teachers edit through the formula editor (math-editor.js), as the page would:
+ *  the field keeps the text with its $…$, the editor in front of it shows the words and the formulas as chips. */
+export async function setMathText(field: Locator, text: string): Promise<void> {
+  await field.evaluate((el, v) => {
+    (el as HTMLTextAreaElement).value = v;
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+  }, text);
+}
+/** The visual editor in front of a field (the field itself is hidden). */
+export const mathEditorOf = (page: Page, id: string): Locator => page.locator(`.mx-wrap:has(+ #${id}) .mx-editor`);
 
 function requiredEnvironmentVariable(name: string): string {
   const value = process.env[name];

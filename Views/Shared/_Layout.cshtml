@@ -49,6 +49,14 @@
       .math-preview-label { font-size: .75rem; color: #8592a3; margin-bottom: .25rem; }
       /* One element of a Cambridge "B2,1,0" mark: {Stretch} {factor 3} {in y-direction} */
       .ms-element { display: inline-block; border: 1px solid #d9dee3; border-radius: .25rem; padding: 0 .3rem; margin: 0 .1rem; background: #fff; line-height: 1.4; }
+      /* The formula editor for teachers (math-editor.js): words typed as usual, every formula a typeset chip */
+      .mx-tools { margin-bottom: .35rem; }
+      .mx-editor { white-space: pre-wrap; overflow-wrap: anywhere; height: auto; cursor: text; line-height: 1.7; }
+      .mx-editor.mx-single { white-space: normal; }
+      .mx-editor.mx-empty::before { content: attr(data-placeholder); color: #a1acb8; pointer-events: none; }
+      .mx-chip { display: inline-block; padding: 0 .25rem; margin: 0 .05rem; border-radius: .3rem; background: rgba(105, 108, 255, .08); cursor: pointer; white-space: nowrap; }
+      .mx-chip:hover, .mx-chip:focus { outline: 2px solid #696cff; outline-offset: 1px; }
+      .mx-math-field { display: block; width: 100%; min-height: 3.2rem; font-size: 1.5rem; }
       .dropdown-notifications-item.notification-new { background: rgba(105, 108, 255, .06); }
     </style>
 

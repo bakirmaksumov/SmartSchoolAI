@@ -939,7 +939,7 @@
             <label class="form-label fw-semibold">@T["Question text"] <span class="text-danger">*</span></label>
 
             <!-- Math insert toolbar -->
-            <div class="d-flex flex-wrap gap-1 mb-2" id="mathToolbar">
+            <div class="d-none flex-wrap gap-1 mb-2" id="mathToolbar">
                 <button type="button" class="btn btn-sm btn-outline-secondary" title="@T["Square root"]"  onclick="mathInsert('\\sqrt{', '}')">√</button>
                 <button type="button" class="btn btn-sm btn-outline-secondary" title="@T["nth root"]"      onclick="mathInsert('\\sqrt[3]{', '}')">ⁿ√</button>
                 <button type="button" class="btn btn-sm btn-outline-secondary" title="@T["Fraction"]"      onclick="mathInsert('\\frac{', '}{}')">a⁄b</button>
@@ -955,12 +955,12 @@
                 <button type="button" class="btn btn-sm btn-outline-primary"   title="@T["Wrap in math $…$"]" onclick="mathWrap()">$…$</button>
             </div>
 
-            <textarea id="eq_title" class="form-control" rows="3"
-                      placeholder="@T["Enter the question… use the buttons above or $…$ for math"]"
+            <textarea id="eq_title" class="form-control" rows="3" data-math-editor
+                      placeholder="@T["Type your question here…"]"
                       oninput="mathPreview()"></textarea>
 
-            <div class="mt-1 small text-muted">@T["Preview:"]</div>
-            <div class="border rounded p-2 bg-light math-render" id="eq_preview" style="min-height:40px;"></div>
+            @* The question is edited with its formulas shown (math-editor.js), so it needs no separate preview. *@
+            <div class="border rounded p-2 bg-light math-render d-none" id="eq_preview" style="min-height:40px;"></div>
         </div>
 
         <!-- Diagram attachment -->
@@ -1036,7 +1036,7 @@
         <!-- Answer key -->
         <div class="mb-4" id="eq_answerSection">
             <label class="form-label fw-semibold">@T["Answer key"] <span class="text-muted fw-normal small">@T["(optional)"]</span></label>
-            <input type="text" id="eq_answerKey" class="form-control" placeholder="@T["Correct answer or option letter…"]" />
+            <input type="text" id="eq_answerKey" class="form-control" data-math-editor placeholder="@T["Correct answer or option letter…"]" />
 
             <div class="mt-2">
                 <label class="form-label small text-muted mb-1">@T["Or attach a reference solution image"] <span class="text-muted">@T["(used to visually compare a student's photographed work)"]</span></label>
@@ -1055,7 +1055,7 @@
         <!-- Mark scheme for the AI marker -->
         <div class="mb-4">
             <label class="form-label fw-semibold" for="eq_markScheme">@T["Mark scheme"] <span class="text-muted fw-normal small">@T["(optional, used by the AI marker)"]</span></label>
-            <textarea id="eq_markScheme" class="form-control" rows="2" placeholder="@T["e.g. M1 correct method (expands the brackets); A1 x = 3"]"></textarea>
+            <textarea id="eq_markScheme" class="form-control" rows="2" data-math-editor placeholder="@T["e.g. M1 correct method (expands the brackets); A1 x = 3"]"></textarea>
             <div class="form-text">@T["One mark point per item. Without it the AI gives method marks for a correct method and accuracy marks for correct results."]</div>
         </div>
 
@@ -1094,6 +1094,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
+<script src="~/js/math-text.js" asp-append-version="true"></script>
+<script src="~/js/math-editor.js" asp-append-version="true"></script>
 @if (a.Status == SmartSchoolAI.Models.AssignmentStatus.Draft)
 {
     <!-- ══ ASSIGN MODAL ══════════════════════════════════════════════════════ -->

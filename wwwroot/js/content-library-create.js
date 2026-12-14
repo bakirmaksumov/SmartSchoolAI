@@ -15,8 +15,8 @@ document.getElementById('questionForm').addEventListener('submit', () => {
 // rich content (equations, tables, images). This prevents pasted inline styling
 // (font/color/span) from leaking into the saved question title.
 function extractEditorTitle() {
-  const hasRich = editor.querySelector('.eq-chip, table, img');
-  return hasRich ? editor.innerHTML.trim() : editor.textContent.trim();
+  if (editor.querySelector('table, img')) return editor.innerHTML.trim();
+  return MathEditor.textOf(editor).trim();
 }
 
 // Paste as plain text — strips source formatting (font/color/span) so the
@@ -781,47 +781,29 @@ function updateEqPreview() {
   }
 }
 
+// The formula window (math-editor.js): the teacher builds the formula with buttons and the keyboard, no LaTeX.
+// The caret in the question is kept while the window is open, and the formula goes in there.
+function eqCaret() {
+  const sel = window.getSelection();
+  if (sel.rangeCount && editor.contains(sel.getRangeAt(0).commonAncestorContainer)) return sel.getRangeAt(0).cloneRange();
+  const r = document.createRange(); r.selectNodeContents(editor); r.collapse(false); return r;
+}
 function openEqModal() {
-  document.getElementById('eqInput').value = '';
-  updateEqPreview();
-  new bootstrap.Modal(document.getElementById('eqModal')).show();
+  const at = eqCaret();
+  MathEditor.formula('', latex => {
+    if (!latex) return;
+    editor.focus();
+    const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(at);
+    document.execCommand('insertHTML', false, MathEditor.eqChipHtml(latex));
+  });
 }
+function insertEquation() { openEqModal(); }
 
-function insertEquation() {
-  const raw = document.getElementById('eqInput').value.trim();
-  if (!raw) return;
-  let rendered = '';
-  try {
-    rendered = katex.renderToString(raw, { throwOnError: false, displayMode: false });
-  } catch(e) { rendered = raw; }
-  // contenteditable=false makes the chip atomic — treated as one unit by the browser
-  const chip = `<span class="eq-chip" contenteditable="false" data-latex="${raw.replace(/"/g,"&quot;")}"
-    onclick="editEquation(this)" title="${tr('Click to edit')}">${rendered}</span>`;
-  editor.focus();
-  document.execCommand('insertHTML', false, chip);
-  bootstrap.Modal.getInstance(document.getElementById('eqModal')).hide();
-}
-
-// Re-open equation for editing when user clicks on it
+// Click a formula in the question to change or remove it.
 function editEquation(chip) {
-  const latex = chip.dataset.latex;
-  document.getElementById('eqInput').value = latex;
-  updateEqPreview();
-  const modal = new bootstrap.Modal(document.getElementById('eqModal'));
-  // On save — replace chip instead of inserting new
-  document.querySelector('#eqModal .btn-primary').onclick = () => {
-    const newLatex = document.getElementById('eqInput').value.trim();
-    if (!newLatex) return;
-    let rendered = '';
-    try { rendered = katex.renderToString(newLatex, { throwOnError: false, displayMode: false }); }
-    catch(e) { rendered = newLatex; }
-    chip.dataset.latex = newLatex;
-    chip.innerHTML = rendered;
-    chip.setAttribute('contenteditable', 'false');
-    modal.hide();
-    document.querySelector('#eqModal .btn-primary').onclick = insertEquation;
-  };
-  modal.show();
+  MathEditor.formula(chip.dataset.latex, latex => {
+    if (!latex) chip.remove(); else { chip.dataset.latex = latex; MathEditor.paint(chip); }
+  });
 }
 
 // ════════════════════════════════════════════

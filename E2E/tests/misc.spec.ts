@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { createClass, joinClass, signInAs, unique } from "./helpers";
+import { createClass, joinClass, mathEditorOf, signInAs, unique } from "./helpers";
 
 test("teacher creates, filters, edits and deletes a library question", async ({ page }) => {
   await signInAs(page, "teacher");
@@ -18,7 +18,9 @@ test("teacher creates, filters, edits and deletes a library question", async ({ 
 
   await page.locator('a[href*="/ContentLibrary/Edit/"]').first().click();
   await expect(page.locator("#questionEditor")).toContainText(text);
-  await page.locator('input[name="answerKey"]').fill("43");
+  // On the edit page the answer key is typed in the formula editor in front of the field.
+  await mathEditorOf(page, "answerKeyInput").fill("43");
+  await expect(page.locator('input[name="answerKey"]')).toHaveValue("43");
   await page.getByRole("button", { name: /Save/ }).first().click();
   await expect(page).toHaveURL(/\/ContentLibrary\/?(\?.*)?$/);
 

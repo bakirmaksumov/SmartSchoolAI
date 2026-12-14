@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
-import { createClass, createDraftAssignment, publishAndAssignAll, signIn, submitAssignment, unique } from "./helpers";
+import { createClass, createDraftAssignment, publishAndAssignAll, setMathText, signIn, submitAssignment, unique } from "./helpers";
 
 // Marks per question ("[4]" on exam papers) and questions the student answers by drawing on a sketch pad.
 // The model's verdicts come from the mock AI (scripts/mock-ai.mjs); the application around it is real.
@@ -292,7 +292,7 @@ test("a question with parts can be added in one step and needs no shared text", 
   // The parent saves with no text; each part gets its own wording and marks.
   const edit = async (index: number, title: string, marks?: string) => {
     await teacher.locator(`.question-card[data-index="${index}"] button[title="Edit"]`).click();
-    await teacher.locator("#eq_title").fill(title);
+    await setMathText(teacher.locator("#eq_title"), title);
     if (marks) await teacher.locator("#eq_marks").fill(marks);
     await teacher.locator("#editPanel .btn-primary").click();
     await teacher.waitForLoadState("load");

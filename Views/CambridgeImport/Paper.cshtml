@@ -154,7 +154,7 @@ else if (Model.PaperStage == ImportStage.Failed)
             { <img class="ci-figure" src="/CambridgeImport/@Model.Id/Figure/@first.FigureKey" alt="@T["Figure for question {0}: {1}", g.Key, first.FigureDescription]" /> }
             else
             { <canvas class="ci-figure" data-crop data-import="@Model.Id" data-key="@first.FigureKey" data-box="@first.FigureBox" aria-label="@T["Figure for question {0}", g.Key]"></canvas> }
-            <figcaption class="small text-muted">@first.FigureDescription · @T["shared by every part of this question"]</figcaption>
+            <figcaption class="small text-muted"><span class="math-text">@first.FigureDescription</span> · @T["shared by every part of this question"]</figcaption>
           </figure>
         }
         @foreach (var p in g)

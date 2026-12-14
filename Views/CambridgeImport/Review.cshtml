@@ -229,20 +229,20 @@
             <form method="post" action="/CambridgeImport/@Model.Id/Edit" class="mt-2">
               @Html.AntiForgeryToken()
               <input type="hidden" name="partId" value="@part.Id" /><input type="hidden" name="filter" value="@filter" />
-              <label class="form-label small" for="editText">@T["Question text (LaTeX in $…$)"]</label>
-              <textarea class="form-control mb-1" id="editText" name="text" rows="3" required>@part.Text</textarea>
+              <label class="form-label small" for="editText">@T["Question text"]</label>
+              <textarea class="form-control mb-1" id="editText" name="text" rows="3" required data-math-editor>@part.Text</textarea>
               <div class="math-preview mb-2" data-preview-of="#editText" hidden><div class="math-preview-label">@T["How students see it"]</div><div class="math-block" data-preview-body></div></div>
               @if (part.Stem is not null || Model.Parts.Count(x => x.QuestionNumber == part.QuestionNumber) > 1)
               {
                 <label class="form-label small" for="editStem">@T["Shared question text (stem) — for every part of question {0}", part.QuestionNumber]</label>
-                <textarea class="form-control mb-1" id="editStem" name="stem" rows="2">@part.Stem</textarea>
+                <textarea class="form-control mb-1" id="editStem" name="stem" rows="2" data-math-editor>@part.Stem</textarea>
                 <div class="math-preview mb-2" data-preview-of="#editStem" hidden><div class="math-preview-label">@T["How students see it"]</div><div class="math-block" data-preview-body></div></div>
               }
-              <label class="form-label small" for="editAnswerKey">@T["Answer key (LaTeX in $…$)"]</label>
-              <textarea class="form-control mb-1" id="editAnswerKey" name="answerKey" rows="2">@part.AnswerKey</textarea>
+              <label class="form-label small" for="editAnswerKey">@T["Answer key"]</label>
+              <textarea class="form-control mb-1" id="editAnswerKey" name="answerKey" rows="2" data-math-editor>@part.AnswerKey</textarea>
               <div class="math-preview mb-2" data-preview-of="#editAnswerKey" hidden><div class="math-preview-label">@T["How students see it"]</div><div class="math-block" data-preview-body></div></div>
               <label class="form-label small" for="editCriteria">@T["Marking criteria"]</label>
-              <textarea class="form-control mb-1" id="editCriteria" name="criteria" rows="6">@part.Criteria</textarea>
+              <textarea class="form-control mb-1" id="editCriteria" name="criteria" rows="6" data-math-editor>@part.Criteria</textarea>
               <div class="math-preview mb-2" data-preview-of="#editCriteria" data-criteria hidden><div class="math-preview-label">@T["How it reads"]</div><div class="math-block" data-preview-body></div></div>
               <div class="d-flex flex-wrap gap-2 align-items-end">
                 <div><label class="form-label small" for="editMarks">@T["Marks"]</label>
