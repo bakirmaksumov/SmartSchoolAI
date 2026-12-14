@@ -6784,6 +6784,46 @@ Pause означает временную остановку.
 
 Система не установила последовательность двух событий.
 
+**ui · ru · Edit student**
+
+Было: Изменить ученика
+
+Стало: Изменить данные ученика
+
+Редактируются данные ученика.
+
+**ui · ru · Archiving hides the class from your active list and from students. Nothing is deleted — assignments and submitted work are kept.**
+
+Было: Архивирование скрывает класс из вашего активного списка и от учеников. Ничего не удаляется — задания и сданные работы сохраняются.
+
+Стало: Если перенести класс в архив, он исчезнет из списка активных классов и ученики перестанут его видеть. Все задания и сданные работы сохранятся.
+
+Исправлено управление глагола «скрывать».
+
+**ui · ru · Archive this class? It will be hidden from your active list and from students, but nothing is deleted.**
+
+Было: Архивировать этот класс? Он будет скрыт из вашего активного списка и от учеников, но ничего не удалится.
+
+Стало: Перенести класс в архив? Он исчезнет из списка активных классов и ученики перестанут его видеть. Все данные сохранятся.
+
+Исправлено сочетание «скрыт из списка».
+
+**ui · uz · {0}'s account is deactivated. Their open sessions end at their next request; their records are kept.**
+
+Было: {0} hisobi o‘chirildi. Ochiq seanslari keyingi so‘rovda tugaydi; yozuvlari saqlanib qoladi.
+
+Стало: {0} ning hisobi vaqtincha yopildi. U keyingi amalni bajarganda ochiq seanslari tugaydi. Uning maʼlumotlari saqlanadi.
+
+Отключение ошибочно названо удалением.
+
+**ui · uz · {0}'s account is active again.**
+
+Было: {0} hisobi yana faol.
+
+Стало: {0} ning hisobi yana faol.
+
+Имя владельца требует родительного падежа.
+
 ## Где остановились
 
-Проверены ключи интерфейса 1–1389 на обоих языках. Последний — `New students who joined after work was given to the whole class: {0}. Choose who gets which assignment.`. Следующий — `Select all`.
+Проверены ключи интерфейса 1–1589 на обоих языках. Последний — `This file does not look like a Cambridge syllabus:`. Следующий — `"{0}" has questions linked to it, so it stays in the library. Correct its title instead.`.
