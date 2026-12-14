@@ -20,7 +20,8 @@ The PDFs are not in the repository. Set `AMATH_BOOKS` to the folder that holds t
 | `build.py <book> <chapter>` | writes `Data/AMath/<book>/examples/<chapter>.json` from `raw/`, figures to `wwwroot/amath/examples/<book>/` |
 | `index.py` | rebuilds `index.json` from the books' text (`pdftotext -layout`) |
 
-Done: ps1 chapter 3 (15 examples). Still to do: everything else in `index.json`.
+Done: ps1 chapter 3 (15 examples). Still to do: everything else in `index.json`. The task for an assistant that
+transcribes from page images is in `TASK.md`.
 
 ## The raw format (one file per example)
 
