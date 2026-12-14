@@ -15,7 +15,7 @@
       { "xMin": -3.8, "xMax": 3.8, "yMin": -0.02, "yMax": 0.45, "yStep": 0.1, "xLabel": "z", "yLabel": "", "alt": "The standard normal curve with the lower 5% tail, beyond z = −1.645, marked as the critical region",
         "curves": [ { "fn": "exp(-x^2/2)/sqrt(2pi)", "from": -3.8, "to": 3.8, "accent": true } ],
         "lines": [ { "x": -1.645, "label": "z = −1.645" } ],
-        "labels": [ { "x": -2.9, "y": 0.08, "text": "5% critical region" } ],
+        "labels": [ { "x": -3.28, "y": 0.09, "text": "5% critical region" } ],
         "caption": "One-tailed test at 5%: reject $H_0$ if the test statistic falls in the shaded tail." }
     ]
   },

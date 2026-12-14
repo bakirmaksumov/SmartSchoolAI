@@ -16,7 +16,9 @@ for book, name in BOOKS.items():
     for pno, page in enumerate(pages, 1):
         for line in page.splitlines():
             flat = re.sub(r"\s+", " ", line.strip())
-            hit = next((k for k in known[book] if pno >= 15 and flat.lower().startswith(k.lower())), None)
+            # a long heading wraps onto a second line, so its first line is only the start of the title
+            hit = next((k for k in known[book] if pno >= 15 and (flat.lower().startswith(k.lower())
+                        or (len(flat) >= 25 and k.lower().startswith(flat.lower())))), None)
             if hit:
                 sec = hit.split(" ")[0]
             m = re.search(r"WORKED EXAMPLE (\d{1,2}\.\d{1,2})", line)

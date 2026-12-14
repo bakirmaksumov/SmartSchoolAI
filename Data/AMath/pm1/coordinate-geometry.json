@@ -14,9 +14,9 @@
     "figures": [
       { "xMin": -3, "xMax": 9, "yMin": -4, "yMax": 7, "alt": "The circle with centre (3, 1) and radius 4, a chord and its perpendicular bisector through the centre",
         "curves": [ { "fn": "1+sqrt(16-(x-3)^2)", "from": -1, "to": 7 }, { "fn": "1-sqrt(16-(x-3)^2)", "from": -1, "to": 7 },
-                    { "fn": "x-2", "from": -1, "to": 7, "accent": true, "label": { "x": 6.2, "y": 3.4, "text": "chord" } },
-                    { "fn": "4-x", "dashed": true, "label": { "x": -2.6, "y": 6.2, "text": "perpendicular bisector" } } ],
-        "points": [ { "x": 3, "y": 1, "label": "centre (3, 1)" } ] }
+                    { "points": [ [ 3, 5 ], [ 7, 1 ] ], "accent": true, "label": { "x": 6.3, "y": 3.9, "text": "chord" } },
+                    { "fn": "x-2", "from": -1.5, "to": 8.5, "dashed": true, "label": { "x": 4.4, "y": 6.2, "text": "perpendicular bisector" } } ],
+        "points": [ { "x": 3, "y": 1, "label": "centre (3, 1)", "dx": 10, "dy": 14 }, { "x": 5, "y": 3, "label": "M", "dx": -22, "dy": 1 } ] }
     ]
   },
   "vocab": [
@@ -118,7 +118,7 @@
         ],
         "figures": [ { "xMin": -2, "xMax": 8, "yMin": -2, "yMax": 8, "alt": "The segment from (0, 2) to (4, 6) and its perpendicular bisector y = 6 − x",
           "segments": [ [ 0, 2, 4, 6 ] ], "curves": [ { "fn": "6-x", "accent": true, "label": { "x": 5.4, "y": 1.4, "text": "y = 6 − x" } } ],
-          "points": [ { "x": 0, "y": 2, "label": "(0, 2)" }, { "x": 4, "y": 6, "label": "(4, 6)" }, { "x": 2, "y": 4, "label": "M(2, 4)", "dx": -46 } ] } ]
+          "points": [ { "x": 0, "y": 2, "label": "(0, 2)", "dx": 13, "dy": -1 }, { "x": 4, "y": 6, "label": "(4, 6)" }, { "x": 2, "y": 4, "label": "M(2, 4)", "dx": -48, "dy": 1 } ] } ]
       },
       "worked": {
         "title": "The perpendicular bisector of a segment",
@@ -187,8 +187,8 @@
           [ "Two circles", "Compare the distance between centres with the sum and difference of the radii." ]
         ],
         "figures": [ { "xMin": -6, "xMax": 6, "yMin": -6, "yMax": 6, "alt": "The circle x² + y² = 25 with the line y = x + 1 cutting it at (3, 4) and (−4, −3)",
-          "curves": [ { "fn": "sqrt(25-x^2)", "from": -5, "to": 5 }, { "fn": "-sqrt(25-x^2)", "from": -5, "to": 5 }, { "fn": "x+1", "accent": true, "label": { "x": 3.8, "y": 5.4, "text": "y = x + 1" } } ],
-          "points": [ { "x": 3, "y": 4, "label": "(3, 4)" }, { "x": -4, "y": -3, "label": "(−4, −3)", "dy": 16 } ] } ]
+          "curves": [ { "fn": "sqrt(25-x^2)", "from": -5, "to": 5 }, { "fn": "-sqrt(25-x^2)", "from": -5, "to": 5 }, { "fn": "x+1", "accent": true, "label": { "x": 3.35, "y": 5.66, "text": "y = x + 1" } } ],
+          "points": [ { "x": 3, "y": 4, "label": "(3, 4)", "dx": 13, "dy": -1 }, { "x": -4, "y": -3, "label": "(−4, −3)", "dy": 8, "dx": 9 } ] } ]
       },
       "worked": {
         "title": "Where a line meets a circle",

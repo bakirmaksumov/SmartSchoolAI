@@ -15,7 +15,7 @@
       { "xMin": -3.8, "xMax": 3.8, "yMin": -0.02, "yMax": 0.45, "yStep": 0.1, "xLabel": "z", "yLabel": "", "alt": "The standard normal curve, with the area to the left of z = 1 shaded by a vertical line",
         "curves": [ { "fn": "exp(-x^2/2)/sqrt(2pi)", "from": -3.8, "to": 3.8, "accent": true } ],
         "segments": [ [ 1, 0, 1, 0.242 ] ],
-        "labels": [ { "x": -0.6, "y": 0.12, "text": "Φ(1) = 0.8413", "anchor": "middle" } ],
+        "labels": [ { "x": -0.63, "y": 0.12, "text": "Φ(1) = 0.8413", "anchor": "middle" } ],
         "caption": "$\\Phi(z) = P(Z < z)$ is the area to the left of $z$." }
     ]
   },

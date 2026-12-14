@@ -7,7 +7,7 @@
   "chapter": 3,
   "reproduction": "book"
  },
- "notes": "The coursebook's worked examples as printed (used with the school's permission): transcribed from the page images by google/gemini-3.1-pro-preview, then read against the pages. Figures are cropped from the pages.",
+ "notes": "The coursebook's worked examples as printed (used with the school's permission): transcribed from the page images, then read line by line against the pages. Figures are cropped from the pages.",
  "examples": [
   {
    "id": "3.1",
@@ -164,11 +164,8 @@
    ],
    "answer": [
     {
-     "text": "$Q_2$ is at the $\\left(\\dfrac{13+1}{2}\\right)\\text{th} = 7\\text{th}$ value,",
+     "text": "$Q_2$ is at the $\\left(\\dfrac{13+1}{2}\\right)\\text{th} = 7\\text{th}$ value, which is $\\boxed{153}$.",
      "note": "We identify the median as $153$, which we now discard. This leaves a lower half ($142$ to $151$) and an upper half ($155$ to $168$), with six values in each."
-    },
-    {
-     "text": "which is $\\boxed{153}$."
     },
     {
      "text": "$Q_1 = \\dfrac{144 + 148}{2} = 146$",

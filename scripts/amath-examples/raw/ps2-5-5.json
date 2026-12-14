@@ -58,10 +58,10 @@
       "text": "$X \\sim \\mathrm{Po}(8540) \\approx \\mathrm{N}(8540, 8540)$"
     },
     {
-      "text": "$\\mathrm{P}(X < 8600) = \\Phi\\left(\\dfrac{8599.5 - 8540}{\\sqrt{8540}}\\right)$"
+      "text": "$\\mathrm{P}(X < 8600) \\approx \\Phi\\left(\\dfrac{8599.5 - 8540}{\\sqrt{8540}}\\right)$"
     },
     {
-      "text": "$= \\Phi(0.644) = 0.74$"
+      "text": "$= \\Phi(0.644) \\approx 0.74$"
     },
     {
       "text": "In the first method, we found $\\mathrm{P}(\\bar{T} < 86)$, whereas in the second method we found",

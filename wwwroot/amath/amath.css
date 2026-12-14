@@ -220,6 +220,7 @@ html.dark-style .amath {
 .amath .am-curve.am-dashed, .amath .am-asymptote { stroke-dasharray: 6 5; }
 .amath .am-asymptote { stroke: #8a97a8; stroke-width: 1.4; }
 .amath .am-curve-label, .amath .am-point-label { fill: #233446; font-size: 12px; }
+.amath .am-curve-label, .amath .am-point-label, .amath .am-tick { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
 .amath .am-point { fill: #9E1B32; stroke: #fff; stroke-width: 1.5; }
 .amath .am-point.am-open { fill: #fff; stroke: #9E1B32; stroke-width: 2; }
 .amath .am-figure { margin: .75rem 0; max-width: 560px; }

@@ -1,0 +1,172 @@
+{
+ "glossary": {
+  "probability distribution table": {
+   "uz": "taqsimot jadvali",
+   "ru": "таблица распределения"
+  },
+  "continuous random variable": {
+   "uz": "uzluksiz tasodifiy miqdor",
+   "ru": "непрерывная случайная величина"
+  },
+  "discrete random variable": {
+   "uz": "diskret tasodifiy miqdor",
+   "ru": "дискретная случайная величина"
+  },
+  "probability distribution": {
+   "uz": "ehtimolliklar taqsimoti",
+   "ru": "распределение вероятностей"
+  },
+  "continuity correction": {
+   "uz": "uzluksizlik tuzatmasi",
+   "ru": "поправка на непрерывность"
+  },
+  "normal (to a curve)": {
+   "uz": "normal",
+   "ru": "нормаль"
+  },
+  "normal distribution": {
+   "uz": "normal taqsimot",
+   "ru": "нормальное распределение"
+  },
+  "standard deviation": {
+   "uz": "standart chetlanish",
+   "ru": "стандартное отклонение"
+  },
+  "fair (coin, die)": {
+   "uz": "simmetrik (tanga, kubik)",
+   "ru": "правильный (монета, кубик)"
+  },
+  "random variable": {
+   "uz": "tasodifiy miqdor",
+   "ru": "случайная величина"
+  },
+  "probability": {
+   "uz": "ehtimollik",
+   "ru": "вероятность"
+  },
+  "expectation": {
+   "uz": "matematik kutilma",
+   "ru": "математическое ожидание"
+  },
+  "die (dice)": {
+   "uz": "o‘yin kubigi",
+   "ru": "игральная кость"
+  },
+  "population": {
+   "uz": "bosh to‘plam",
+   "ru": "генеральная совокупность (генеральное множество)"
+  },
+  "show that": {
+   "uz": "ko‘rsating",
+   "ru": "покажите, что"
+  },
+  "deviation": {
+   "uz": "chetlanish",
+   "ru": "отклонение"
+  },
+  "at random": {
+   "uz": "tasodifiy ravishda",
+   "ru": "случайным образом"
+  },
+  "more than": {
+   "uz": "dan ko‘p",
+   "ru": "больше"
+  },
+  "variable": {
+   "uz": "o‘zgaruvchi",
+   "ru": "переменная"
+  },
+  "interval": {
+   "uz": "oraliq",
+   "ru": "промежуток"
+  },
+  "variance": {
+   "uz": "dispersiya",
+   "ru": "дисперсия"
+  },
+  "exercise": {
+   "uz": "mashq",
+   "ru": "упражнение"
+  },
+  "stretch": {
+   "uz": "cho‘zish",
+   "ru": "растяжение"
+  },
+  "working": {
+   "uz": "yechim jarayoni",
+   "ru": "ход решения"
+  },
+  "period": {
+   "uz": "davr",
+   "ru": "период"
+  },
+  "sample": {
+   "uz": "tanlanma",
+   "ru": "выборка"
+  },
+  "hence": {
+   "uz": "bundan foydalanib",
+   "ru": "отсюда"
+  },
+  "state": {
+   "uz": "yozing (ko‘rsating)",
+   "ru": "укажите"
+  },
+  "data": {
+   "uz": "ma’lumotlar",
+   "ru": "данные"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t10503": "Records show that 1% of the population has a positive reaction to a test for a particular allergy. In a village, 120 people are tested and four people have a positive reaction. Test at the 5% level of significance if there is any evidence of an increase in the population with a positive reaction for this particular allergy.",
+  "t10504": "State the distribution; ⟦0⟧ is large and ⟦1⟧ so approximate to Poisson.\nState the null and alternative hypotheses.\nState the significance level of the test and whether one- or two-tailed.\nCalculate the probability.\nCompare the probability with the significance level.\nInterpret the result.",
+  "t10505": "5% significance level one-tailed test",
+  "t10506": "As ⟦0⟧, reject the null hypothesis.",
+  "t10507": "There is evidence at the 5% level of significance to suggest that in this village there has been an increase in the population who react positively to a test for this particular allergy.",
+  "t10508": "Accidents on a stretch of road occur at the rate of seven each month. New traffic measures are put in place to reduce the number of accidents. In the following month, there are only two accidents.",
+  "t10509": "Test at the 5% level of significance if there is evidence that the new traffic measures have significantly reduced the number of accidents.",
+  "t10510": "Over a period of 6 months, there are 32 accidents. It is claimed the new traffic measures are no longer reducing the number of accidents.",
+  "t10511": "Test this claim at the 5% level of significance.",
+  "t10512": "What would your conclusion be if you tested the claim at the 10% level of significance?",
+  "t10513": "State the distribution.\nState the null and alternative hypotheses.\nState the significance level of the test and whether one- or two-tailed.\nCalculate the probability.\nCompare the probability with the significance level.\nInterpret the result.",
+  "t10514": "5% level one-tailed test",
+  "t10515": "As ⟦0⟧, reject the null hypothesis.",
+  "t10516": "There is evidence to suggest the new traffic measures reduce the number of accidents.",
+  "t10517": "State the distribution and the approximating distribution.\nState the null and alternative hypotheses; since we are approximating to the normal distribution, use ⟦0⟧ and not ⟦1⟧.\nState the significance level of the test and whether one- or two-tailed.\nCalculate the probability. Remember to use the continuity correction.\nCompare the probability with the significance level.\nInterpret the result.",
+  "t10518": "As ⟦0⟧, accept the null hypothesis.",
+  "t10519": "There is insufficient evidence to suggest the new traffic measures have reduced the number of accidents.",
+  "t10520": "Show the relevant comparison; there is no need to carry out an additional calculation.\nInterpret the result.",
+  "t10521": "There is evidence at the 10% significance level that the new traffic measures reduce the number of accidents.",
+  "t10522": "Show that for samples of size 1 drawn from a fair six-sided die numbered 1, 2, 3, 4, 5 and 6, ⟦0⟧ and ⟦1⟧.",
+  "t10523": "Work out ⟦0⟧ and ⟦1⟧.",
+  "t10524": "You may choose to draw a probability distribution table.",
+  "t10525": "You can use expectation algebra, as you have found ⟦0⟧ and ⟦1⟧.",
+  "t10526": "The masses of a variety of pears are normally distributed with mean 45 g and variance ⟦0⟧. The pears are packed in bags of six. Find the percentage of bags of pears with a total mass of more than 300 g.",
+  "t10527": "Sample mean ⟦0⟧. In a bag with total mass 300 g, each will have an average mass of ⟦1⟧. Use normal tables to calculate the probability and, hence, the percentage.",
+  "t10528": "An alternative is to find the distribution for the bag of pears, and multiply the mean and variance by the number of pears in the bag. Then:\n⟦0⟧\nUse the normal tables, as before.",
+  "t10529": "During an exercise session, women will drink, on average, 500 ml of water with a standard deviation of 50 ml. 25 women are taking part in the exercise session. You have available 13 litres of water. What is the probability you will have sufficient water?",
+  "t10530": "The situation described has ⟦0⟧ and ⟦1⟧.",
+  "t10531": "You do not know if the situation follows a normal distribution.\nHowever, the distribution of sample means is normal, and its mean is the same as the population.\nUse normal tables to calculate the probability.",
+  "t10532": "The probability of sufficient water implies less than 13000 ml will be needed by the group of women.",
+  "t10533": "There will be sufficient water if each woman drinks, on average, less than ⟦0⟧ ml.",
+  "t10534": "A continuous random variable, ⟦0⟧, has probability density given by:",
+  "t10535": "Calculate the probability that the mean, ⟦0⟧, of a random sample of 50 observations of ⟦1⟧ is less than ⟦2⟧.",
+  "t10536": "Mean ⟦0⟧",
+  "t10537": "First find the mean and variance of ⟦0⟧.\nUse the CLT to define the distribution of ⟦1⟧.\nUse normal tables to calculate the probability.",
+  "t10538": "Variance ⟦0⟧",
+  "t10539": "An IT security firm detects threats to steal online data at the rate of 12.2 per day. The threats occur singly and at random. A random sample of 100 weeks is chosen. Find the probability that the average weekly number of threats detected is less than 86.",
+  "t10540": "Let the random variable ⟦0⟧ be the total number of threats detected in one week. Then ⟦1⟧.",
+  "t10541": "First define the distribution.\nUse the CLT to define the distribution of ⟦0⟧.\nThe continuity correction is ⟦1⟧.",
+  "t10542": "When working with discrete random variables, the continuity correction is ⟦0⟧ not ⟦1⟧.",
+  "t10543": "To explain why, for this example we can find the required probability using an alternative method.",
+  "t10544": "Let the random variable ⟦0⟧ be the number of threats over 100 weeks. Then:",
+  "t10545": "This time, we are using mean over the whole interval of 100 weeks. To calculate the probability using this method, we use the usual continuity correction ⟦0⟧, depending on the situation. And we get the same answer as before.",
+  "t10546": "In the first method, we found ⟦0⟧, whereas in the second method we found ⟦1⟧; 86 is 100 times smaller than 8600, and the continuity correction ⟦2⟧ is 100 times smaller than ⟦3⟧.",
+  "t10547": "The random variable ⟦0⟧. The random variable ⟦1⟧ is the mean of a random sample of 50 observations of ⟦2⟧. Find ⟦3⟧.",
+  "t10548": "Mean ⟦0⟧.\nVariance ⟦1⟧.\nUse continuity correction ⟦2⟧."
+ }
+}

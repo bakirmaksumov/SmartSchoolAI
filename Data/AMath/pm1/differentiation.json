@@ -15,7 +15,7 @@
         "curves": [ { "fn": "x^2", "from": -2, "to": 2.1, "label": { "x": -1.7, "y": 3.6, "text": "y = x²" } },
           { "fn": "2x-1", "from": -0.2, "to": 2.5, "accent": true, "label": { "x": 2.25, "y": 2.4, "text": "tangent" } },
           { "fn": "1.5-x/2", "from": -2, "to": 3, "dashed": true, "label": { "x": -1.6, "y": 2.8, "text": "normal" } } ],
-        "points": [ { "x": 1, "y": 1, "label": "(1, 1)", "dx": 8, "dy": 14 } ],
+        "points": [ { "x": 1, "y": 1, "label": "(1, 1)", "dx": 11, "dy": 2 } ],
         "caption": "At $(1, 1)$ the tangent has gradient $2$ and the normal $-\\tfrac12$." }
     ]
   },
@@ -125,10 +125,10 @@
           [ "Given a gradient", "To find where the gradient is $k$, solve $\\dfrac{dy}{dx} = k$." ]
         ],
         "figures": [ { "xMin": -3, "xMax": 4, "yMin": -4, "yMax": 6, "alt": "The curve y = x³ − 3x with its tangent y = 9x − 16 and normal at (2, 2)",
-          "curves": [ { "fn": "x^3-3x", "from": -2.3, "to": 2.55, "label": { "x": -2.4, "y": -3.3, "text": "y = x³ − 3x" } },
+          "curves": [ { "fn": "x^3-3x", "from": -2.3, "to": 2.55, "label": { "x": -2.06, "y": -3.3, "text": "y = x³ − 3x" } },
             { "fn": "9x-16", "from": 1.35, "to": 2.45, "accent": true, "label": { "x": 2.6, "y": 5.4, "text": "tangent" } },
             { "fn": "(20-x)/9", "from": -3, "to": 4, "dashed": true, "label": { "x": -2.3, "y": 3, "text": "normal" } } ],
-          "points": [ { "x": 2, "y": 2, "label": "(2, 2)", "dx": 10, "dy": 12 } ] } ]
+          "points": [ { "x": 2, "y": 2, "label": "(2, 2)", "dx": 11, "dy": 16 } ] } ]
       },
       "worked": {
         "title": "Tangent and normal at a point",

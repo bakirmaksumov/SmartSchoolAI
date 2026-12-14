@@ -14,7 +14,7 @@
     "figures": [
       { "xMin": -0.5, "xMax": 6.5, "yMin": -0.5, "yMax": 5, "alt": "Position vectors a and b from O to A and B, with the vector AB = b − a joining A to B",
         "segments": [ [ 0, 0, 5, 1 ], [ 0, 0, 2, 4 ], [ 5, 1, 2, 4 ] ],
-        "points": [ { "x": 0, "y": 0, "label": "O", "dx": -14, "dy": 14 }, { "x": 5, "y": 1, "label": "A", "dx": 6, "dy": 4 }, { "x": 2, "y": 4, "label": "B", "dx": -4, "dy": -8 } ],
+        "points": [ { "x": 0, "y": 0 }, { "x": 5, "y": 1, "label": "A", "dx": 8, "dy": 4 }, { "x": 2, "y": 4, "label": "B", "dx": -4, "dy": -8 } ],
         "labels": [ { "x": 2.6, "y": 0.2, "text": "a" }, { "x": 0.7, "y": 2.3, "text": "b" }, { "x": 3.8, "y": 2.8, "text": "AB = b − a" } ],
         "caption": "To go from $A$ to $B$, go back along $\\mathbf a$ and out along $\\mathbf b$." }
     ]
@@ -138,9 +138,9 @@
           [ "Foot of a perpendicular", "Write a general point $P$ on the line and solve $\\overrightarrow{QP} \\cdot \\mathbf d = 0$." ]
         ],
         "figures": [ { "xMin": -2, "xMax": 8, "yMin": -1, "yMax": 5, "alt": "In two dimensions, the line r = (1, 1) + λ(2, 1) with the points for λ = −1, 0, 1, 2",
-          "curves": [ { "fn": "1+(x-1)/2", "from": -2, "to": 8, "accent": true, "label": { "x": 5.6, "y": 3.9, "text": "r = (1, 1) + λ(2, 1)" } } ],
+          "curves": [ { "fn": "1+(x-1)/2", "from": -2, "to": 8, "accent": true, "label": { "x": 5.29, "y": 4.21, "text": "r = (1, 1) + λ(2, 1)" } } ],
           "segments": [ [ 1, 1, 3, 2 ] ],
-          "points": [ { "x": -1, "y": 0, "label": "λ = −1", "dy": 16 }, { "x": 1, "y": 1, "label": "λ = 0", "dy": 16 }, { "x": 3, "y": 2, "label": "λ = 1", "dy": 16 }, { "x": 5, "y": 3, "label": "λ = 2", "dy": 16 } ],
+          "points": [ { "x": -1, "y": 0, "label": "λ = −1", "dy": 30, "dx": 7 }, { "x": 1, "y": 1, "label": "λ = 0", "dy": 16 }, { "x": 3, "y": 2, "label": "λ = 1", "dy": 16 }, { "x": 5, "y": 3, "label": "λ = 2", "dy": 16 } ],
           "caption": "Each step of $\\lambda$ moves one direction vector $(2, 1)$ along the line." } ]
       },
       "worked": {

@@ -15,7 +15,7 @@
       { "xMin": -0.1, "xMax": 1.2, "yMin": -0.1, "yMax": 1.15, "xStep": 0.2, "yStep": 0.2, "alt": "A cobweb diagram for x(n+1) = cos x(n) spiralling in to the point where y = cos x meets y = x",
         "curves": [ { "fn": "cos(x)", "from": 0, "to": 1.2, "accent": true, "label": { "x": 0.05, "y": 1.06, "text": "y = cos x" } }, { "fn": "x", "from": 0, "to": 1.15, "dashed": true, "label": { "x": 1.0, "y": 1.1, "text": "y = x" } } ],
         "segments": [ [ 0, 0, 0, 1 ], [ 0, 1, 1, 1 ], [ 1, 1, 1, 0.5403 ], [ 1, 0.5403, 0.5403, 0.5403 ], [ 0.5403, 0.5403, 0.5403, 0.8576 ], [ 0.5403, 0.8576, 0.8576, 0.8576 ], [ 0.8576, 0.8576, 0.8576, 0.6543 ], [ 0.8576, 0.6543, 0.6543, 0.6543 ], [ 0.6543, 0.6543, 0.6543, 0.7935 ], [ 0.6543, 0.7935, 0.7935, 0.7935 ] ],
-        "points": [ { "x": 0.7391, "y": 0.7391, "label": "α ≈ 0.739", "dx": 8, "dy": 16 } ],
+        "points": [ { "x": 0.7391, "y": 0.7391, "label": "α ≈ 0.739", "dx": -8, "dy": 44 } ],
         "caption": "Each step goes up to the curve, then across to $y = x$: the iterates spiral in to $\\alpha$." }
     ]
   },
@@ -49,7 +49,7 @@
           [ "Checking accuracy", "$\\alpha = 1.52$ to 2 d.p. if $f(1.515)$ and $f(1.525)$ have opposite signs." ]
         ],
         "figures": [ { "xMin": -1, "xMax": 3, "yMin": -2, "yMax": 7, "alt": "y = x³ and y = 5 − x crossing once, between x = 1 and x = 2",
-          "curves": [ { "fn": "x^3", "from": -1, "to": 1.9, "accent": true, "label": { "x": 1.95, "y": 6.4, "text": "y = x³" } }, { "fn": "5-x", "from": -1, "to": 3, "label": { "x": -0.6, "y": 5.3, "text": "y = 5 − x" } } ],
+          "curves": [ { "fn": "x^3", "from": -1, "to": 1.9, "accent": true, "label": { "x": 1.95, "y": 6.4, "text": "y = x³" } }, { "fn": "5-x", "from": -1, "to": 3, "label": { "x": -0.57, "y": 5.66, "text": "y = 5 − x" } } ],
           "points": [ { "x": 1.516, "y": 3.484, "label": "α", "dx": 8, "dy": -4 } ] } ]
       },
       "worked": {

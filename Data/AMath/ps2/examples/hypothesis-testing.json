@@ -1,0 +1,665 @@
+{
+ "chapter": "ps2-hypothesis-testing",
+ "version": 1,
+ "source": {
+  "book": "ps2",
+  "bookTitle": "Probability & Statistics 2 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 1,
+  "reproduction": "book"
+ },
+ "notes": "The coursebook's worked examples as printed (used with the school's permission): transcribed from the page images, then read line by line against the pages. Figures are cropped from the pages.",
+ "examples": [
+  {
+   "id": "1.1",
+   "section": "1.1",
+   "source": {
+    "printed": [
+     6
+    ],
+    "pdf": [
+     18
+    ]
+   },
+   "problem": [
+    {
+     "text": "Experience has shown that drivers on a Formula 1 racetrack simulator crash 40% of the time. Zander decides to run a simulator training programme to reduce the number of crashes. To evaluate the effectiveness of the training programme, Zander allows 20 drivers, one by one, to use the simulator. Zander counts how many of the drivers crash."
+    },
+    {
+     "text": "Four drivers crash. Test the effectiveness of Zander’s simulation training programme at the 5% level of significance."
+    }
+   ],
+   "answer": [
+    {
+     "text": "Let $X$ be ‘the number of drivers that crash’.",
+     "note": "Define a random variable and its parameters. Define the null and alternative hypotheses.\nThe null hypothesis is the current value of $p$; the alternative hypothesis is training is effective, so $p$ is smaller than 0.4.\nThe null hypothesis, $\\mathrm{H}_0$, is the assumption that there is no difference between the usual outcome and what you are testing. The usual outcome is crashing 40% of the time; that is, $p = 0.4$. The alternative hypothesis, $\\mathrm{H}_1$, is $p < 0.4$ since Zander’s training programme aims to reduce the probability of crashes."
+    },
+    {
+     "text": "Then $X \\sim \\mathrm{B}(20, 0.4)$."
+    },
+    {
+     "text": "$\\mathrm{H}_0$: $p = 0.4$",
+     "gap": true
+    },
+    {
+     "text": "$\\mathrm{H}_1$: $p < 0.4$"
+    },
+    {
+     "text": "Four drivers crash; you calculate the test statistic, the region $\\mathrm{P}(X \\leqslant 4)$:",
+     "note": "The test statistic is the calculated probability using sample data in a hypothesis test.\nYou compare your calculated test statistic with what is the expected outcome from the null hypothesis.",
+     "gap": true
+    },
+    {
+     "text": "$\\mathrm{P}(X \\leqslant 4) = \\binom{20}{0}0.4^0 0.6^{20} + \\binom{20}{1}0.4^1 0.6^{19}$"
+    },
+    {
+     "text": "$+ \\binom{20}{2}0.4^2 0.6^{18} + \\binom{20}{3}0.4^3 0.6^{17} + \\binom{20}{4}0.4^4 0.6^{16}$"
+    },
+    {
+     "text": "$= 0.050952 = 5.10\\%$"
+    },
+    {
+     "text": "$\\mathrm{P}(X \\leqslant 4) > 5\\%$, so 4 is not a critical value.",
+     "note": "Compare the calculated probability with the percentage significance level. Decide to accept or reject the null hypothesis and comment in context.\nIn this case, the calculated probability must be less than the percentage significance level to say there is sufficient evidence to reject the null hypothesis.\nYour conclusion should be in context of the original question.",
+     "gap": true
+    },
+    {
+     "text": "Therefore, accept $\\mathrm{H}_0$. There is insufficient evidence at the 5% significance level to suggest that the proportion of drivers crashing their simulators has decreased."
+    },
+    {
+     "text": "Consider this alternative scenario: suppose only three of the 20 drivers crashed after attending Zander’s simulator training programme. At the 5% level of significance, what would you conclude?",
+     "gap": true
+    },
+    {
+     "text": "Answer",
+     "gap": true
+    },
+    {
+     "text": "$\\mathrm{P}(X \\leqslant 3) = \\binom{20}{0}0.4^0 0.6^{20} + \\binom{20}{1}0.4^1 0.6^{19}$",
+     "note": "This is less than the percentage significance level.\nAt the 5% level of significance there is sufficient evidence to reject $\\mathrm{H}_0$ and accept $\\mathrm{H}_1$.\nThe evidence suggests that the proportion of drivers that crash has decreased and the simulator training programme is effective."
+    },
+    {
+     "text": "$+ \\binom{20}{2}0.4^2 0.6^{18} + \\binom{20}{3}0.4^3 0.6^{17} = 0.01596$"
+    },
+    {
+     "text": "$\\mathrm{P}(X \\leqslant 3) = 1.6\\% < 5\\%$",
+     "gap": true
+    },
+    {
+     "text": "Consider this alternative scenario: suppose four drivers crashed and you were testing the effectiveness of Zander’s simulator training programme at the 10% level of significance.",
+     "gap": true
+    },
+    {
+     "text": "Answer",
+     "gap": true
+    },
+    {
+     "text": "$\\mathrm{P}(X \\leqslant 4) = 5.10\\% < 10\\%$",
+     "note": "As this is less than the percentage significance level, you reject $\\mathrm{H}_0$ and accept $\\mathrm{H}_1$. At the 10% significance level you can conclude that there is sufficient evidence to say the simulator training programme is effective."
+    }
+   ]
+  },
+  {
+   "id": "1.2",
+   "section": "1.1",
+   "source": {
+    "printed": [
+     8
+    ],
+    "pdf": [
+     20
+    ]
+   },
+   "problem": [
+    {
+     "text": "Studies suggest that 10% of the world’s population is left-handed. Bailin suspects that being left-handed is less common amongst basketball players and plans to test this by asking a random sample of 50 basketball players if they are left-handed."
+    },
+    {
+     "part": "a",
+     "text": "Find the rejection region at the 5% significance level and state the critical value."
+    },
+    {
+     "part": "b",
+     "text": "If the critical value is 2, what would be the least integer percentage significance level for you to conclude that Bailin’s suspicion is correct?"
+    }
+   ],
+   "answer": [
+    {
+     "text": "Let $X$ be the random variable ‘number of basketball players’ and $p$ be the probability of being left-handed; then $X \\sim \\mathrm{B}(50, 0.1)$.",
+     "note": "Define the distribution and its parameters; this is a binomial distribution as there is a fixed number of trials and only two outcomes.\nState $\\mathrm{H}_0$, $\\mathrm{H}_1$ and the significance level of the test."
+    },
+    {
+     "part": "a",
+     "text": "$\\mathrm{H}_0$: $p = 0.1$"
+    },
+    {
+     "text": "$\\mathrm{H}_1$: $p < 0.1$"
+    },
+    {
+     "text": "Significance level: 5%"
+    },
+    {
+     "text": "The rejection region is $X \\leqslant k$ such that $\\mathrm{P}(X \\leqslant k) \\leqslant 5\\%$ and $\\mathrm{P}(X \\leqslant k + 1) > 5\\%$."
+    },
+    {
+     "rows": [
+      [
+       "$k$",
+       "0",
+       "1",
+       "2"
+      ],
+      [
+       "$\\mathrm{P}(X = k)$",
+       "0.0052",
+       "0.0286",
+       "0.0779"
+      ]
+     ],
+     "head": "col"
+    },
+    {
+     "text": "$\\mathrm{P}(X \\leqslant 1) = 0.0338 = 3.38\\% < 5\\%$",
+     "note": "It can be helpful to show the probabilities in a table.\nTo calculate the probabilities, use $\\mathrm{P}(X = r) = \\binom{50}{r}0.1^r 0.9^{50-r}$.\nEnsure that the question is answered fully.\nFor Bailin to reject the null hypothesis the probability of the region must be less than the significance level."
+    },
+    {
+     "text": "$\\mathrm{P}(X \\leqslant 2) = 0.1117 = 11.17\\% > 5\\%$"
+    },
+    {
+     "text": "The rejection region is $X \\leqslant 1$; the critical value is 1."
+    },
+    {
+     "part": "b",
+     "text": "$\\mathrm{P}(X \\leqslant 2) = 11.17\\% < 12\\%$, so with a critical value of 2 the significance level needs to be 12% to reject the null hypothesis."
+    }
+   ]
+  },
+  {
+   "id": "1.3",
+   "section": "1.1",
+   "source": {
+    "printed": [
+     9
+    ],
+    "pdf": [
+     21
+    ]
+   },
+   "problem": [
+    {
+     "text": "A regular pentagonal spinner is spun ten times. It lands on the red five times."
+    },
+    {
+     "text": "Test at the 4% level of significance if the spinner is biased towards red."
+    },
+    {
+     "image": "/amath/examples/ps2/ps2-1-3-1.png",
+     "alt": "Pentagonal spinner with red, blue, black, orange and green sectors"
+    }
+   ],
+   "answer": [
+    {
+     "text": "Let random variable $X$ be ‘number of spins landing on red’. Then $X \\sim \\mathrm{B}(10, 0.2)$."
+    },
+    {
+     "text": "$\\mathrm{H}_0$: $p = 0.2$."
+    },
+    {
+     "text": "$\\mathrm{H}_1$: $p > 0.2$"
+    },
+    {
+     "text": "4% significance level"
+    },
+    {
+     "text": "$\\mathrm{P}(X \\geqslant 5) = 1 - \\mathrm{P}(X \\leqslant 4)$",
+     "note": "Define the random variable and its parameters.\nDefine the null and alternative hypotheses.\nYou are looking for a region with probability less than 0.04.\nCalculate the test statistic.\nCompare with the significance level.\nInterpret the result in the context of the problem."
+    },
+    {
+     "text": "$= 1 - \\biggl(\\binom{10}{0}0.8^{10} + \\binom{10}{1}0.2\\,0.8^9 + \\binom{10}{2}0.2^2 0.8^8$"
+    },
+    {
+     "text": "$+ \\binom{10}{3}0.2^3 0.8^7 + \\binom{10}{4}0.2^4 0.8^6\\biggr)$"
+    },
+    {
+     "text": "$= 0.0328 = 3.28\\%$"
+    },
+    {
+     "text": "$3.28\\% < 4\\%$"
+    },
+    {
+     "text": "Therefore, reject the null hypothesis. There is evidence to show the spinner is biased towards red."
+    },
+    {
+     "text": "The graph shows the distribution of the spinner landing on red when it is spun ten times.",
+     "gap": true
+    },
+    {
+     "image": "/amath/examples/ps2/ps2-1-3-2.png",
+     "alt": "Distribution of red spins with the rejection region marked"
+    },
+    {
+     "text": "The probability 0.328 or 3.28% is completely in the 4% tail of the graph; that is, the critical, or rejection, region; the null hypothesis is rejected and the alternative hypothesis is accepted."
+    },
+    {
+     "text": "Note that if the spinner had landed on red four times in ten spins, then $\\mathrm{P}(X \\geqslant 4) = 0.121 = 12.1\\% > 4\\%$ and the null hypothesis would be accepted; there would not be enough evidence to say the spinner is biased."
+    }
+   ]
+  },
+  {
+   "id": "1.4",
+   "section": "1.1",
+   "source": {
+    "printed": [
+     10
+    ],
+    "pdf": [
+     22
+    ]
+   },
+   "problem": [
+    {
+     "text": "Arra is elected club president with the support of 52% of the club members. One year later, the club members claim that Arra does not have as much support any more. In a survey of 200 club members, 91 said they would vote for Arra. Using a suitable approximating distribution, test this claim at the 5% significance level."
+    }
+   ],
+   "answer": [
+    {
+     "text": "Let $X$ be ‘the number of people who would vote for Arra’. Then $X \\sim \\mathrm{B}(200, 0.52)$."
+    },
+    {
+     "text": "$\\mu = np = 200 \\times 0.52 = 104$",
+     "note": "The conditions for the binomial are suitable to approximate to a normal distribution.\nWhen stating the null and alternative hypotheses you can use either the parameter $p$ or $\\mu$ but you must be consistent for both $\\mathrm{H}_0$ and $\\mathrm{H}_1$."
+    },
+    {
+     "text": "$\\sigma^2 = npq = 200 \\times 0.52 \\times (1 - 0.52) = 49.92$"
+    },
+    {
+     "text": "$X \\sim \\mathrm{N}(104, 49.92)$"
+    },
+    {
+     "text": "$\\mathrm{H}_0$: $p = 0.52$ or $\\mathrm{H}_0$: $\\mu = 104$"
+    },
+    {
+     "text": "$\\mathrm{H}_1$: $p < 0.52$ or $\\mathrm{H}_1$: $\\mu < 104$"
+    },
+    {
+     "text": "Significance level: 5%"
+    },
+    {
+     "text": "$\\mathrm{P}(X \\leqslant 91) = \\Phi\\left(\\dfrac{91.5 - 104}{\\sqrt{49.92}}\\right)$",
+     "note": "The test statistic is $\\mathrm{P}(X \\leqslant 91) \\sim \\mathrm{P}(X < 91.5)$.\nUse normal tables to find the probability.\nCompare with the significance level.\nInterpret the result.\nYou may want to use a sketch to check your model and conclusions.",
+     "gap": true
+    },
+    {
+     "text": "$= \\Phi(-1.769) = 1 - 0.9616$"
+    },
+    {
+     "text": "$= 0.0384 = 3.84\\%$"
+    },
+    {
+     "text": "$3.84\\% < 5\\%$"
+    },
+    {
+     "text": "Therefore, reject the null hypothesis. There is some evidence to suggest that Arra does not have as much support as he used to.",
+     "gap": true
+    },
+    {
+     "image": "/amath/examples/ps2/ps2-1-4-1.png",
+     "alt": "Normal curve with a shaded left rejection region"
+    }
+   ]
+  },
+  {
+   "id": "1.5",
+   "section": "1.1",
+   "source": {
+    "printed": [
+     11
+    ],
+    "pdf": [
+     23
+    ]
+   },
+   "problem": [
+    {
+     "text": "Past records show that 60% of the population react positively to a cream to treat a skin condition. The manufacturers of a new cream to treat this condition claim that more of the population will react positively to the new cream. A random sample of 120 people is tested and 79 people are found to react positively."
+    },
+    {
+     "part": "a",
+     "text": "Does this provide evidence at the 5% significance level of an increase in the percentage of the population that react positively to this new treatment?"
+    },
+    {
+     "part": "b",
+     "text": "Find the critical value."
+    }
+   ],
+   "answer": [
+    {
+     "part": "a",
+     "text": "Let $X$ be ‘the number of people who react positively to the new cream’. Then $X \\sim \\mathrm{B}(120, 0.6)$.",
+     "note": "The conditions for the binomial are suitable to approximate to a normal distribution.\nYou can use $p$ or $\\mu$ but you must be consistent for both $\\mathrm{H}_0$ and $\\mathrm{H}_1$.\nRemember to use a continuity correction when approximating a binomial by a normal.\nThe test statistic is $\\mathrm{P}(X \\geqslant 79) \\sim \\mathrm{P}(X > 78.5)$.\nUse normal tables to find the probability.\nCompare with the significance level.\nInterpret the result.\nYou may want to use a sketch to check your model and conclusions."
+    },
+    {
+     "text": "$np = 120 \\times 0.6 = 72$"
+    },
+    {
+     "text": "$npq = 120 \\times 0.6 \\times (1 - 0.6) = 28.8$"
+    },
+    {
+     "text": "$X \\sim \\mathrm{N}(72, 28.8)$"
+    },
+    {
+     "text": "$\\mathrm{H}_0$: $p = 0.6$ or $\\mathrm{H}_0$: $\\mu = 72$"
+    },
+    {
+     "text": "$\\mathrm{H}_1$: $p > 0.6$ or $\\mathrm{H}_1$: $\\mu > 72$"
+    },
+    {
+     "text": "Significance level: 5%"
+    },
+    {
+     "text": "$\\mathrm{P}(X \\geqslant 79) = 1 - \\Phi\\left(\\dfrac{78.5 - 72}{\\sqrt{28.8}}\\right)$"
+    },
+    {
+     "text": "$= 1 - \\Phi(1.211) = 1 - 0.8871$"
+    },
+    {
+     "text": "$= 0.1129 = 11.3\\%$"
+    },
+    {
+     "text": "$11.3\\% > 5\\%$"
+    },
+    {
+     "text": "Therefore, accept null hypothesis. There is insufficient evidence to support the manufacturer’s claim."
+    },
+    {
+     "image": "/amath/examples/ps2/ps2-1-5-1.png",
+     "alt": "Normal curve marking acceptance and rejection regions"
+    },
+    {
+     "part": "b",
+     "text": "If $x$ is the critical value, then:",
+     "note": "The critical value at 5% significance occurs where the probability is less than 5%, or 0.05.\nRearrange to solve for $x$.\nUse normal tables in reverse."
+    },
+    {
+     "text": "$1 - \\Phi\\left(\\dfrac{x - 72}{\\sqrt{28.8}}\\right) < 0.05$"
+    },
+    {
+     "text": "$\\Phi\\left(\\dfrac{x - 72}{\\sqrt{28.8}}\\right) > 0.95$"
+    },
+    {
+     "text": "$\\dfrac{x - 72}{\\sqrt{28.8}} > 1.645$"
+    },
+    {
+     "text": "$x > 80.8$, so $x = 81$ is the critical value."
+    }
+   ]
+  },
+  {
+   "id": "1.6",
+   "section": "1.2",
+   "source": {
+    "printed": [
+     15
+    ],
+    "pdf": [
+     27
+    ]
+   },
+   "problem": [
+    {
+     "text": "In a particular coastal area, on average, 35% of the rocks contain fossils. Jamila selects 12 rocks at random from this area and breaks them open. She finds fossils in two of the rocks."
+    },
+    {
+     "part": "a",
+     "text": "Test at the 10% level of significance if there is evidence to show the average of 35% is incorrect."
+    },
+    {
+     "part": "b",
+     "text": "In how many of the 12 rocks would Jamila need to find fossils to reject the null hypothesis?"
+    },
+    {
+     "part": "c",
+     "text": "Would Jamila’s conclusion be different if the test was one-tailed?"
+    }
+   ],
+   "answer": [
+    {
+     "part": "a",
+     "text": "Let $X$ be the random variable ‘the proportion of rocks containing fossils’. Then $X \\sim \\mathrm{B}(12, 0.35)$."
+    },
+    {
+     "text": "$\\mathrm{H}_0$: $p = 0.35$",
+     "note": "Define the distribution and its parameters.\nDefine $\\mathrm{H}_0$, $\\mathrm{H}_1$, the significance level and if the test is one-tailed or two-tailed.\nShow your working for the test statistic.\nCompare with the significance level.\nInterpret the result.\nYou may use a sketch to check your conclusions.\nNotice the acceptance region between the two dotted lines."
+    },
+    {
+     "text": "$\\mathrm{H}_1$: $p \\neq 0.35$"
+    },
+    {
+     "text": "Significance level: 10%"
+    },
+    {
+     "text": "Two-tailed test"
+    },
+    {
+     "text": "$\\mathrm{P}(X \\leqslant 2) = \\binom{12}{0}0.65^{12} + \\binom{12}{1}0.35^1 0.65^{11}$"
+    },
+    {
+     "text": "$+ \\binom{12}{2}0.35^2 0.65^{10}$"
+    },
+    {
+     "text": "$= 0.151 = 15.1\\%$"
+    },
+    {
+     "text": "$15.1\\% > 5\\%$"
+    },
+    {
+     "text": "Therefore, accept the null hypothesis. Jamila must have been unlucky to find so few fossils. She expected to find about four fossils in 12 rocks $(12 \\times 0.35 = 4.2)$. She found only two fossils, yet this still was too many to provide sufficient evidence to reject the null hypothesis."
+    },
+    {
+     "image": "/amath/examples/ps2/ps2-1-6-1.png",
+     "alt": "Binomial distribution with two dashed critical boundaries"
+    },
+    {
+     "part": "b",
+     "text": "$X \\sim \\mathrm{B}(12, 0.35)$; $\\mathrm{P}(X \\leqslant 2) = 0.1513 = 15.13\\%$ and $\\mathrm{P}(X \\leqslant 1) = 0.0424 = 4.24\\%$.",
+     "note": "$X = 1$ is the critical value for the test."
+    },
+    {
+     "text": "Since $\\mathrm{P}(X \\leqslant 2)$ is greater than 5% and $\\mathrm{P}(X \\leqslant 1)$ is less than 5%, the critical value is 1."
+    },
+    {
+     "text": "$\\mathrm{P}(X \\geqslant 7) = 0.0846 = 8.46\\%$ and $\\mathrm{P}(X \\geqslant 8) = 0.0255 = 2.55\\%$",
+     "note": "In a two-tailed test there are two critical values."
+    },
+    {
+     "text": "Since $\\mathrm{P}(X \\geqslant 7)$ is greater than 5% and $\\mathrm{P}(X \\geqslant 8)$ is less than 5%, 8 is also a critical value."
+    },
+    {
+     "part": "c",
+     "text": "Since $\\mathrm{P}(X \\leqslant 2) = 15.1\\% > 10\\%$, the answer is still to accept the null hypothesis: there is insufficient evidence to show that the average number of fossils is incorrect.",
+     "note": "For a one-tailed test the question becomes ‘Is there any evidence at the 10% significance level to suspect that the percentage of rocks containing fossils is lower than 35%?’."
+    }
+   ]
+  },
+  {
+   "id": "1.7",
+   "section": "1.3",
+   "source": {
+    "printed": [
+     19
+    ],
+    "pdf": [
+     31
+    ]
+   },
+   "problem": [
+    {
+     "text": "A football referee uses the same coin for the coin toss at the start of every game he referees. Karam suspects the coin is biased towards heads. He decides to record the result of each coin toss for the next 16 matches, and carry out a hypothesis test at a 5% level of significance."
+    },
+    {
+     "part": "a",
+     "text": "Find the probability of a Type I error and state what is meant by a Type I error in this context."
+    },
+    {
+     "part": "b",
+     "text": "Explain why a Type II error is possible if there are 11 tails."
+    }
+   ],
+   "answer": [
+    {
+     "text": "Let $X$ be the random variable ‘getting a tail’. Then $X \\sim \\mathrm{B}(16, 0.5)$. $\\mathrm{H}_0$: $p = 0.5$    $\\mathrm{H}_1$: $p > 0.5$",
+     "note": "Define the random variable."
+    },
+    {
+     "text": "One tailed test at 5% level of significance."
+    },
+    {
+     "text": "The table shows the probabilities of possible outcomes.",
+     "gap": true
+    },
+    {
+     "rows": [
+      [
+       "Number of tails, $t$",
+       "16",
+       "15",
+       "14",
+       "13",
+       "12",
+       "11"
+      ],
+      [
+       "$\\mathrm{P}(X \\geqslant t)$",
+       "0.000015",
+       "0.0003",
+       "0.0021",
+       "0.0106",
+       "0.0384",
+       "0.1051"
+      ]
+     ],
+     "head": "col",
+     "note": "Next, calculate probabilities using $\\binom{n}{t}p^t(1 - p)^{n-t}$. You are looking at cumulative probabilities in the upper tail."
+    },
+    {
+     "part": "a",
+     "text": "$\\mathrm{P}(X \\geqslant 12) = 3.84\\%$ and $\\mathrm{P}(X \\geqslant 11) = 10.5\\%$.",
+     "note": "A Type I error assumes $\\mathrm{H}_0$ is true: you would reject $\\mathrm{H}_0$ where the probability is less than 5%.\nThe explanation must be given in the context of the question, without mentioning $\\mathrm{H}_0$ or $\\mathrm{H}_1$."
+    },
+    {
+     "text": "A Type I error occurs if there are 12 or more tails, the probability of which is 0.0384."
+    },
+    {
+     "text": "In this context, a Type I error means the evidence leads you to suspect the coin is biased when in fact it is not."
+    },
+    {
+     "part": "b",
+     "text": "$\\mathrm{P}(X \\geqslant 11) = 10.5\\%$",
+     "note": "Ensure you explicitly show results of calculations you are using in your conclusions.",
+     "gap": true
+    },
+    {
+     "text": "$\\mathrm{H}_0$ would be accepted if there were 11 tails, and if $\\mathrm{H}_0$ is false this would result in a Type II error."
+    }
+   ]
+  },
+  {
+   "id": "1.8",
+   "section": "1.3",
+   "source": {
+    "printed": [
+     20
+    ],
+    "pdf": [
+     32
+    ]
+   },
+   "problem": [
+    {
+     "text": "A blood test is used to determine the level, $X$, of a certain protein to determine if a patient has a specific condition. $X$ is abnormally high for people with this condition. Records kept over a long period show that for patients with this condition $X \\sim \\mathrm{N}(22, 7^2)$, whereas for people without this condition $X \\sim \\mathrm{N}(10, 3^2)$."
+    },
+    {
+     "part": "a",
+     "text": "In a screening test, a doctor decides that anyone with $X > 17$ has the condition. If the null hypothesis is a person tested does not have the condition, state the alternative hypothesis and the critical region, and find the probability of the occurrence of:"
+    },
+    {
+     "part": "i",
+     "text": "a Type I error"
+    },
+    {
+     "part": "ii",
+     "text": "a Type II error."
+    },
+    {
+     "part": "b",
+     "text": "Find the range of values of $X$ such that the probability that the test does not correctly identify a person who has the condition is less than 0.03."
+    },
+    {
+     "part": "c",
+     "text": "Find the value of $X$ where the probability of a Type I error is equal to the probability of a Type II error."
+    }
+   ],
+   "answer": [
+    {
+     "text": "If $\\mathrm{H}_0$: a person tested does not have the condition, then $\\mathrm{H}_1$: a person tested does have the condition.",
+     "note": "A two-tailed test is appropriate as people either do or do not have the condition."
+    },
+    {
+     "text": "Reject $\\mathrm{H}_0$ if $X > 17$."
+    },
+    {
+     "part": "a i",
+     "text": "If $\\mathrm{H}_0$ is true, then $X \\sim \\mathrm{N}(10, 3^2)$.",
+     "note": "Type I error: $\\mathrm{H}_0$ rejected when $\\mathrm{H}_0$ is true.",
+     "gap": true
+    },
+    {
+     "text": "P(Type I error) $= 1 - \\Phi\\left(\\dfrac{17 - 10}{3}\\right)$"
+    },
+    {
+     "text": "$= 1 - \\Phi(2.333) = 1 - 0.9902 = 0.0098$"
+    },
+    {
+     "part": "ii",
+     "text": "If $\\mathrm{H}_1$ is true, then $X \\sim \\mathrm{N}(22, 7^2)$.",
+     "note": "Type II error: $\\mathrm{H}_0$ accepted when $\\mathrm{H}_1$ is true.",
+     "gap": true
+    },
+    {
+     "text": "P(Type II error) $= \\Phi\\left(\\dfrac{17 - 22}{7}\\right)$"
+    },
+    {
+     "text": "$= \\Phi(-0.714) = 1 - 0.7623 = 0.238$"
+    },
+    {
+     "part": "b",
+     "text": "$\\mathrm{P}(X < a) < 0.03$",
+     "gap": true
+    },
+    {
+     "text": "$\\Phi\\left(\\dfrac{a - 22}{7}\\right) < 0.03$",
+     "note": "This is a Type II situation. Use $X \\sim \\mathrm{N}(22, 7^2)$ and normal tables to find $z$ value for $1 - 0.03$."
+    },
+    {
+     "text": "$\\dfrac{a - 22}{7} < -1.881$"
+    },
+    {
+     "text": "$a < 8.83$"
+    },
+    {
+     "part": "c",
+     "text": "Let the value be $x$. Then:",
+     "note": "For Type I error use $X \\sim \\mathrm{N}(10, 3^2)$.\nFor Type II error use $X \\sim \\mathrm{N}(22, 7^2)$.\n$1 - \\Phi\\left(\\dfrac{x - 10}{3}\\right) = \\Phi\\left(\\dfrac{10 - x}{3}\\right)$"
+    },
+    {
+     "text": "$1 - \\Phi\\left(\\dfrac{x - 10}{3}\\right) = \\Phi\\left(\\dfrac{x - 22}{7}\\right)$"
+    },
+    {
+     "text": "$\\Phi\\left(\\dfrac{10 - x}{3}\\right) = \\Phi\\left(\\dfrac{x - 22}{7}\\right)$"
+    },
+    {
+     "text": "$x = 13.6$"
+    }
+   ]
+  }
+ ]
+}

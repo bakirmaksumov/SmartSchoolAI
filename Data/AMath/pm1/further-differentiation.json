@@ -12,7 +12,7 @@
     ],
     "figures": [
       { "xMin": -1.5, "xMax": 3.5, "yMin": -5, "yMax": 2, "alt": "y = x³ − 3x² with a maximum at (0, 0) and a minimum at (2, −4)",
-        "curves": [ { "fn": "x^3-3x^2", "from": -1.1, "to": 3.25, "label": { "x": 2.7, "y": 1.2, "text": "y = x³ − 3x²" } } ],
+        "curves": [ { "fn": "x^3-3x^2", "from": -1.1, "to": 3.25, "label": { "x": 2.16, "y": 1.2, "text": "y = x³ − 3x²" } } ],
         "points": [ { "x": 0, "y": 0, "label": "max (0, 0)", "dx": 8, "dy": -8 }, { "x": 2, "y": -4, "label": "min (2, −4)", "dx": 8, "dy": 16 } ],
         "caption": "At both turning points the tangent is horizontal: $\\dfrac{dy}{dx} = 0$." }
     ]
@@ -50,7 +50,7 @@
         "figures": [ { "xMin": -1, "xMax": 4.5, "yMin": -1, "yMax": 6, "alt": "y = x³ − 6x² + 9x + 1 rising, falling between x = 1 and x = 3, then rising again",
           "curves": [ { "fn": "x^3-6x^2+9x+1", "from": -0.4, "to": 4.3 } ],
           "lines": [ { "x": 1 }, { "x": 3 } ],
-          "labels": [ { "x": -0.6, "y": 4.2, "text": "increasing" }, { "x": 1.5, "y": 5.4, "text": "decreasing" }, { "x": 3.3, "y": 0.4, "text": "increasing" } ] } ]
+          "labels": [ { "x": -0.85, "y": 4.15, "text": "increasing" }, { "x": 1.5, "y": 5.4, "text": "decreasing" }, { "x": 3.3, "y": 0.4, "text": "increasing" } ] } ]
       },
       "worked": {
         "title": "Where a cubic increases",

@@ -1,0 +1,272 @@
+{
+ "chapter": "ps2-sampling",
+ "version": 1,
+ "source": {
+  "book": "ps2",
+  "bookTitle": "Probability & Statistics 2 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 5,
+  "reproduction": "book"
+ },
+ "notes": "The coursebook's worked examples as printed (used with the school's permission): transcribed from the page images, then read line by line against the pages. Figures are cropped from the pages.",
+ "examples": [
+  {
+   "id": "5.1",
+   "section": "5.2",
+   "source": {
+    "printed": [
+     110
+    ],
+    "pdf": [
+     122
+    ]
+   },
+   "problem": [
+    {
+     "part": "a",
+     "text": "Show that for samples of size 1 drawn from a fair six-sided die numbered 1, 2, 3, 4, 5 and 6, $\\mathrm{E}(\\bar{X}(1)) = 3\\dfrac{1}{2}$ and $\\mathrm{Var}(\\bar{X}(1)) = \\dfrac{35}{12}$."
+    },
+    {
+     "part": "b",
+     "text": "Work out $\\mathrm{E}(\\bar{X}(2))$ and $\\mathrm{Var}(\\bar{X}(2))$."
+    }
+   ],
+   "answer": [
+    {
+     "part": "a",
+     "text": "$\\mathrm{E}(\\bar{X}(1)) = \\left(1 \\times \\dfrac{1}{6}\\right) + \\left(2 \\times \\dfrac{1}{6}\\right) + \\left(3 \\times \\dfrac{1}{6}\\right) + \\left(4 \\times \\dfrac{1}{6}\\right) + \\left(5 \\times \\dfrac{1}{6}\\right) + \\left(6 \\times \\dfrac{1}{6}\\right)$",
+     "note": "You may choose to draw a probability distribution table."
+    },
+    {
+     "text": "$= \\dfrac{21}{6} = 3\\dfrac{1}{2}$"
+    },
+    {
+     "text": "$\\mathrm{Var}(\\bar{X}(1)) = \\left(1^2 \\times \\dfrac{1}{6}\\right) + \\left(2^2 \\times \\dfrac{1}{6}\\right) + \\left(3^2 \\times \\dfrac{1}{6}\\right) + \\left(4^2 \\times \\dfrac{1}{6}\\right)$"
+    },
+    {
+     "text": "$+ \\left(5^2 \\times \\dfrac{1}{6}\\right) + \\left(6^2 \\times \\dfrac{1}{6}\\right) - \\left(3\\dfrac{1}{2}\\right)^2$"
+    },
+    {
+     "text": "$= \\dfrac{91}{6} - \\dfrac{49}{4} = \\dfrac{35}{12}$"
+    },
+    {
+     "part": "b",
+     "text": "$\\mathrm{E}(\\bar{X}(2)) = \\dfrac{1}{2}\\mathrm{E}(X) + \\dfrac{1}{2}\\mathrm{E}(X) = \\mathrm{E}(X) = 3\\dfrac{1}{2}$",
+     "note": "You can use expectation algebra, as you have found $\\mathrm{E}(X)$ and $\\mathrm{Var}(X)$.",
+     "gap": true
+    },
+    {
+     "text": "$\\mathrm{Var}(\\bar{X}(2)) = \\dfrac{1}{2^2}\\mathrm{Var}(X) + \\dfrac{1}{2^2}\\mathrm{Var}(X) = \\dfrac{1}{2}\\mathrm{Var}(X) = \\dfrac{1}{2} \\times \\dfrac{35}{12} = \\dfrac{35}{24}$"
+    }
+   ]
+  },
+  {
+   "id": "5.2",
+   "section": "5.2",
+   "source": {
+    "printed": [
+     113
+    ],
+    "pdf": [
+     125
+    ]
+   },
+   "problem": [
+    {
+     "text": "The masses of a variety of pears are normally distributed with mean 45 g and variance $52\\ \\mathrm{g}^2$. The pears are packed in bags of six. Find the percentage of bags of pears with a total mass of more than 300 g."
+    }
+   ],
+   "answer": [
+    {
+     "text": "Answer 1"
+    },
+    {
+     "text": "$1 - \\Phi\\left(\\dfrac{\\dfrac{300}{6} - 45}{\\sqrt{\\dfrac{52}{6}}}\\right) = 1 - \\Phi(1.698)$",
+     "note": "Sample mean $\\bar{X} \\sim \\mathrm{N}\\left(45, \\dfrac{52}{6}\\right)$. In a bag with total mass 300 g, each will have an average mass of $\\dfrac{300}{6}$. Use normal tables to calculate the probability and, hence, the percentage."
+    },
+    {
+     "text": "$= 1 - 0.9553 = 0.0447 = 4.47\\%$"
+    },
+    {
+     "text": "Answer 2",
+     "gap": true
+    },
+    {
+     "text": "$1 - \\Phi\\left(\\dfrac{300 - 270}{\\sqrt{312}}\\right) = 1 - \\Phi(1.698)$",
+     "note": "An alternative is to find the distribution for the bag of pears, and multiply the mean and variance by the number of pears in the bag. Then:\n$X \\sim \\mathrm{N}(270, 312)$\nUse the normal tables, as before."
+    },
+    {
+     "text": "$= 1 - 0.9553 = 0.0447 = 4.47\\%$"
+    }
+   ]
+  },
+  {
+   "id": "5.3",
+   "section": "5.2",
+   "source": {
+    "printed": [
+     114
+    ],
+    "pdf": [
+     126
+    ]
+   },
+   "problem": [
+    {
+     "text": "During an exercise session, women will drink, on average, 500 ml of water with a standard deviation of 50 ml. 25 women are taking part in the exercise session. You have available 13 litres of water. What is the probability you will have sufficient water?"
+    }
+   ],
+   "answer": [
+    {
+     "text": "The situation described has $\\mu = 500$ and $\\sigma = 50$.",
+     "note": "You do not know if the situation follows a normal distribution.\nHowever, the distribution of sample means is normal, and its mean is the same as the population.\nUse normal tables to calculate the probability."
+    },
+    {
+     "text": "The probability of sufficient water implies less than 13000 ml will be needed by the group of women."
+    },
+    {
+     "text": "There will be sufficient water if each woman drinks, on average, less than $\\dfrac{13000}{25} = 520$ ml."
+    },
+    {
+     "text": "$\\bar{X} \\sim \\mathrm{N}\\left(500, \\dfrac{50^2}{25}\\right)$"
+    },
+    {
+     "text": "$\\mathrm{P}(\\bar{X} < 520) = \\mathrm{P}\\left(Z < \\dfrac{520 - 500}{\\dfrac{50}{\\sqrt{25}}}\\right)$"
+    },
+    {
+     "text": "$= \\mathrm{P}(Z < 2) = 0.977$"
+    }
+   ]
+  },
+  {
+   "id": "5.4",
+   "section": "5.2",
+   "source": {
+    "printed": [
+     114
+    ],
+    "pdf": [
+     126
+    ]
+   },
+   "problem": [
+    {
+     "text": "A continuous random variable, $X$, has probability density given by:"
+    },
+    {
+     "text": "$\\mathrm{f}(x) = \\begin{cases}\\dfrac{x}{2}&0 \\leqslant x \\leqslant 2\\\\0&\\text{otherwise}\\end{cases}$"
+    },
+    {
+     "text": "Calculate the probability that the mean, $\\bar{X}$, of a random sample of 50 observations of $X$ is less than $\\dfrac{3}{2}$."
+    }
+   ],
+   "answer": [
+    {
+     "text": "Mean $= \\int_0^2 \\dfrac{x^2}{2}\\,\\mathrm{d}x = \\left[\\dfrac{x^3}{6}\\right]_0^2 = \\dfrac{4}{3}$",
+     "note": "First find the mean and variance of $X$.\nUse the CLT to define the distribution of $\\bar{X}$.\nUse normal tables to calculate the probability."
+    },
+    {
+     "text": "Variance $= \\int_0^2 \\dfrac{x^3}{2}\\,\\mathrm{d}x - \\left(\\dfrac{4}{3}\\right)^2$",
+     "gap": true
+    },
+    {
+     "text": "$= \\left[\\dfrac{x^4}{8}\\right]_0^2 - \\dfrac{16}{9} = \\dfrac{2}{9}$"
+    },
+    {
+     "text": "$\\bar{X} \\sim \\mathrm{N}\\left(\\dfrac{4}{3}, \\dfrac{2}{450}\\right)$",
+     "note": "$\\mathrm{Var}(X\\text{ bar}) = \\mathrm{Var}(X) \\div n$\n$= \\dfrac{2}{9} \\div 50$\n$= \\dfrac{2}{450}$",
+     "gap": true
+    },
+    {
+     "text": "$\\mathrm{P}\\left(\\bar{X} < \\dfrac{3}{2}\\right) \\approx \\Phi\\left(\\dfrac{\\dfrac{3}{2} - \\dfrac{4}{3}}{\\sqrt{\\dfrac{2}{450}}}\\right) = \\Phi(2.5) = 0.9938$"
+    }
+   ]
+  },
+  {
+   "id": "5.5",
+   "section": "5.2",
+   "source": {
+    "printed": [
+     115
+    ],
+    "pdf": [
+     127
+    ]
+   },
+   "problem": [
+    {
+     "text": "An IT security firm detects threats to steal online data at the rate of 12.2 per day. The threats occur singly and at random. A random sample of 100 weeks is chosen. Find the probability that the average weekly number of threats detected is less than 86."
+    }
+   ],
+   "answer": [
+    {
+     "text": "Answer 1"
+    },
+    {
+     "text": "Let the random variable $T$ be the total number of threats detected in one week. Then $T \\sim \\mathrm{Po}(85.4)$.",
+     "note": "First define the distribution.\nUse the CLT to define the distribution of $\\bar{T}$.\nThe continuity correction is $\\dfrac{1}{2n} = \\dfrac{1}{2 \\times 100}$."
+    },
+    {
+     "text": "$\\bar{T} \\sim \\mathrm{N}\\left(85.4, \\dfrac{85.4}{100}\\right)$"
+    },
+    {
+     "text": "$\\mathrm{P}(\\bar{T} < 86) = \\Phi\\left(\\dfrac{\\left(86 - \\dfrac{1}{200}\\right) - 85.4}{\\sqrt{\\dfrac{85.4}{100}}}\\right)$"
+    },
+    {
+     "text": "$= \\Phi(0.6439) = 0.74$"
+    },
+    {
+     "text": "When working with discrete random variables, the continuity correction is $\\pm \\dfrac{1}{2n}$ not $\\pm \\dfrac{1}{2}$."
+    },
+    {
+     "text": "To explain why, for this example we can find the required probability using an alternative method."
+    },
+    {
+     "text": "Answer 2"
+    },
+    {
+     "text": "Let the random variable $X$ be the number of threats over 100 weeks. Then:",
+     "note": "This time, we are using mean over the whole interval of 100 weeks. To calculate the probability using this method, we use the usual continuity correction $\\pm \\dfrac{1}{2}$, depending on the situation. And we get the same answer as before."
+    },
+    {
+     "text": "$X \\sim \\mathrm{Po}(8540) \\approx \\mathrm{N}(8540, 8540)$"
+    },
+    {
+     "text": "$\\mathrm{P}(X < 8600) \\approx \\Phi\\left(\\dfrac{8599.5 - 8540}{\\sqrt{8540}}\\right)$"
+    },
+    {
+     "text": "$= \\Phi(0.644) \\approx 0.74$"
+    },
+    {
+     "text": "In the first method, we found $\\mathrm{P}(\\bar{T} < 86)$, whereas in the second method we found $\\mathrm{P}(X < 8600)$; 86 is 100 times smaller than 8600, and the continuity correction $\\dfrac{1}{200}$ is 100 times smaller than $\\dfrac{1}{2}$.",
+     "gap": true
+    }
+   ]
+  },
+  {
+   "id": "5.6",
+   "section": "5.2",
+   "source": {
+    "printed": [
+     115
+    ],
+    "pdf": [
+     127
+    ]
+   },
+   "problem": [
+    {
+     "text": "The random variable $X \\sim \\mathrm{B}(60, 0.25)$. The random variable $\\bar{X}$ is the mean of a random sample of 50 observations of $X$. Find $\\mathrm{P}(\\bar{X} \\leqslant 16)$."
+    }
+   ],
+   "answer": [
+    {
+     "text": "$\\bar{X} \\sim \\mathrm{N}\\left(15, \\dfrac{11.25}{50}\\right)$",
+     "note": "Mean $np = 60 \\times 0.25 = 15$.\nVariance $np(1 - p) = 60 \\times 0.25 \\times 0.75 = 11.25$.\nUse continuity correction $\\dfrac{1}{2 \\times 50}$."
+    },
+    {
+     "text": "$\\mathrm{P}(\\bar{X} \\leqslant 16) = \\Phi\\left(\\dfrac{16 + \\dfrac{1}{100} - 15}{\\sqrt{\\dfrac{11.25}{50}}}\\right) = \\Phi(2.129) = 0.983$"
+    }
+   ]
+  }
+ ]
+}

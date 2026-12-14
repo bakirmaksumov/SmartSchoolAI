@@ -116,7 +116,7 @@
         ],
         "figures": [ { "xMin": 0, "xMax": 7, "yMin": 0, "yMax": 22, "yStep": 5, "alt": "The terms 5, 8, 11, 14, 17, 20 lying on a straight line",
           "curves": [ { "fn": "2+3x", "from": 0.5, "to": 6.5, "dashed": true } ],
-          "points": [ { "x": 1, "y": 5, "label": "5" }, { "x": 2, "y": 8, "label": "8" }, { "x": 3, "y": 11, "label": "11" }, { "x": 4, "y": 14, "label": "14" }, { "x": 5, "y": 17, "label": "17" }, { "x": 6, "y": 20, "label": "20" } ],
+          "points": [ { "x": 1, "y": 5, "label": "5", "dx": 4, "dy": -10 }, { "x": 2, "y": 8, "label": "8", "dx": 4, "dy": -10 }, { "x": 3, "y": 11, "label": "11", "dx": 1, "dy": -13 }, { "x": 4, "y": 14, "label": "14", "dx": 1, "dy": -13 }, { "x": 5, "y": 17, "label": "17", "dx": 1, "dy": -13 }, { "x": 6, "y": 20, "label": "20", "dx": 1, "dy": -13 } ],
           "caption": "An AP with $a = 5$, $d = 3$: the terms rise by the same step." } ]
       },
       "worked": {
@@ -157,7 +157,7 @@
         ],
         "figures": [ { "xMin": 0, "xMax": 6, "yMin": 0, "yMax": 56, "yStep": 10, "alt": "The terms 3, 6, 12, 24, 48 on an exponential curve",
           "curves": [ { "fn": "3*2^(x-1)", "from": 0.5, "to": 5.1, "dashed": true } ],
-          "points": [ { "x": 1, "y": 3, "label": "3" }, { "x": 2, "y": 6, "label": "6" }, { "x": 3, "y": 12, "label": "12" }, { "x": 4, "y": 24, "label": "24" }, { "x": 5, "y": 48, "label": "48", "dx": -24 } ],
+          "points": [ { "x": 1, "y": 3, "label": "3" }, { "x": 2, "y": 6, "label": "6" }, { "x": 3, "y": 12, "label": "12", "dx": 1, "dy": -13 }, { "x": 4, "y": 24, "label": "24", "dx": 13, "dy": -5 }, { "x": 5, "y": 48, "label": "48", "dx": -24 } ],
           "caption": "A GP with $a = 3$, $r = 2$: each term doubles." } ]
       },
       "worked": {

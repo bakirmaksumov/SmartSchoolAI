@@ -1,0 +1,170 @@
+{
+ "glossary": {
+  "significant figures": {
+   "uz": "qiymatli raqamlar",
+   "ru": "значащие цифры"
+  },
+  "normal (to a curve)": {
+   "uz": "normal",
+   "ru": "нормаль"
+  },
+  "key (of a diagram)": {
+   "uz": "shartli belgi (kalit)",
+   "ru": "ключ (условное обозначение)"
+  },
+  "random variable": {
+   "uz": "tasodifiy miqdor",
+   "ru": "случайная величина"
+  },
+  "probability": {
+   "uz": "ehtimollik",
+   "ru": "вероятность"
+  },
+  "expectation": {
+   "uz": "matematik kutilma",
+   "ru": "математическое ожидание"
+  },
+  "factorise": {
+   "uz": "ko‘paytuvchilarga ajratmoq",
+   "ru": "разложить на множители"
+  },
+  "show that": {
+   "uz": "ko‘rsating",
+   "ru": "покажите, что"
+  },
+  "at random": {
+   "uz": "tasodifiy ravishda",
+   "ru": "случайным образом"
+  },
+  "more than": {
+   "uz": "dan ko‘p",
+   "ru": "больше"
+  },
+  "variable": {
+   "uz": "o‘zgaruvchi",
+   "ru": "переменная"
+  },
+  "simplify": {
+   "uz": "soddalashtirmoq",
+   "ru": "упростить"
+  },
+  "interval": {
+   "uz": "oraliq",
+   "ru": "промежуток"
+  },
+  "variance": {
+   "uz": "dispersiya",
+   "ru": "дисперсия"
+  },
+  "at least": {
+   "uz": "kamida",
+   "ru": "не менее"
+  },
+  "integer": {
+   "uz": "butun son",
+   "ru": "целое число"
+  },
+  "at most": {
+   "uz": "ko‘pi bilan",
+   "ru": "не более"
+  },
+  "working": {
+   "uz": "yechim jarayoni",
+   "ru": "ход решения"
+  },
+  "period": {
+   "uz": "davr",
+   "ru": "период"
+  },
+  "state": {
+   "uz": "yozing (ko‘rsating)",
+   "ru": "укажите"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t10423": "If ⟦0⟧, then ⟦1⟧. So we need ⟦2⟧ to be greater than zero if the large bag is greater than three smaller bags.\nUse Key point 3.6 to find the mean and variance of ⟦3⟧.",
+  "t10424": "⟦0⟧ (to 3 significant figures)",
+  "t10425": "The lifetime, in months, of Conti batteries and Thrift batteries have the independent distributions ⟦0⟧ and ⟦1⟧, respectively.",
+  "t10426": "What is the expected total lifetime and variance of four randomly chosen Thrift batteries?",
+  "t10427": "Find the probability that the total lifetime of four randomly chosen Thrift batteries is longer than 30 months.",
+  "t10428": "What is the probability that the lifetime of a randomly chosen Conti battery is at least four times that of a Thrift battery?",
+  "t10429": "Let ⟦0⟧ represent the sum of the lifetimes of four independent Thrift batteries.",
+  "t10430": "In this question you have the sum of four independent observations of the random variable ⟦0⟧; look back at the Tip included in the section ‘When is ⟦1⟧?’.",
+  "t10431": "Remember to use normal tables.",
+  "t10432": "⟦0⟧ (to 3 s.f.)",
+  "t10433": "In this question you have four times the size of the random variable ⟦0⟧; look back at the Tip included in the section ‘When is ⟦1⟧?’.",
+  "t10434": "A melamine worktop is made by joining sheets of melamine and chipboard. The distribution of the thickness of the chipboard, ⟦0⟧, in mm, is ⟦1⟧ and the distribution of the thickness of the melamine, ⟦2⟧, in mm, is ⟦3⟧. Assuming the distributions are independent, find the mean and variance of the thickness of the worktop if the melamine sheet is added to:",
+  "t10435": "just the top surface of the chipboard",
+  "t10436": "both the top and bottom surfaces of the chipboard.",
+  "t10437": "Mean ⟦0⟧",
+  "t10438": "Use the result from Key point 3.5.",
+  "t10439": "Variance ⟦0⟧",
+  "t10440": "Mean ⟦0⟧",
+  "t10441": "Note that there are two layers of melamine and these are independent.",
+  "t10442": "Variance ⟦0⟧",
+  "t10443": "A gift package contains a set of three bars of soap. The mass, in grams, of each bar of soap is given by ⟦0⟧ and the packaging by ⟦1⟧. The gift package can be posted at a cheap rate if the mass is under 250 g. Assuming that ⟦2⟧ and ⟦3⟧ are independent, find the probability that a randomly chosen gift package can be posted at the cheap rate.",
+  "t10444": "The gift package comprises three bars of soap, ⟦0⟧, and the packaging, ⟦1⟧. So ⟦2⟧ is the random variable for the total mass of the gift package, mean ⟦3⟧.\n⟦4⟧\n⟦5⟧\n⟦6⟧\nTo complete the solution, find ⟦7⟧.",
+  "t10445": "Two brothers, Josh and Reuben, keep in touch with their parents by text. The numbers of text messages sent by Josh and Reuben are independent. The number of text messages sent each week by Josh has a Poisson distribution with mean 3.2. The number of text messages sent by Reuben each week has a Poisson distribution with mean 2.5.",
+  "t10446": "Write down the distribution for ⟦0⟧, where ⟦1⟧ is a random variable defined as ‘the number of text messages sent each week by Josh and Reuben’.",
+  "t10447": "Calculate ⟦0⟧.",
+  "t10448": "⟦0⟧. Write the distribution fully, do not write just ‘Poisson’ or ‘⟦1⟧’.",
+  "t10449": "Remember, the probability of ‘greater than’ is the same as the probability ‘1 – less than or equal to’.",
+  "t10450": "The independent random variables ⟦0⟧ and ⟦1⟧ are given by ⟦2⟧ and ⟦3⟧. The random variable ⟦4⟧. Work out the expectation and variance of ⟦5⟧. Explain why the random variable ⟦6⟧ does not follow a Poisson distribution.",
+  "t10451": "The random variable ⟦0⟧ does not follow a Poisson distribution because the mean and variance are not equal.",
+  "t10452": "For a random variable to follow a Poisson distribution the mean and variance have to be equal.",
+  "t10453": "The number of calls to a consumer hotline is modelled by a Poisson distribution with a mean call rate of six per minute. Calculate the probability that in a given minute there will be:",
+  "t10454": "nine calls",
+  "t10455": "three or fewer calls",
+  "t10456": "more than one call",
+  "t10457": "at least one call.",
+  "t10458": "Always state the random variable you are working with.",
+  "t10459": "Apply the formula.",
+  "t10460": "Note that ‘three or fewer’ includes three.\nFactorise out ⟦0⟧ to make the working more straightforward.",
+  "t10461": "Remember that the probability ‘greater than’ ⟦0⟧ probability ‘less than or equal to’.",
+  "t10462": "Remember that ⟦0⟧.",
+  "t10463": "A typesetter makes, on average, five errors per page of typing.",
+  "t10464": "State the assumptions made to model the average number of errors per page as a Poisson distribution.",
+  "t10465": "In a book with 200 pages, on how many pages would you expect to find, at most, two errors?",
+  "t10466": "Assumptions: errors occur independently, singly and at random.",
+  "t10467": "Clearly state your assumptions.",
+  "t10468": "First state the random variable. Remember that ‘at most’ means up to and including that value.",
+  "t10469": "⟦0⟧ or 25 pages",
+  "t10470": "People arrive at random and independently at a post office at an average rate of two people every 5 minutes.",
+  "t10471": "Work out the probability of:",
+  "t10472": "three people arriving in a 10-minute period",
+  "t10473": "more than four people arriving in a half-hour period",
+  "t10474": "five people arriving in a 4-minute period",
+  "t10475": "one person arriving in a 1-minute period.",
+  "t10476": "First find the value of ⟦0⟧; 10 minutes is double 5 minutes so ⟦1⟧ is ⟦2⟧.",
+  "t10477": "First find the value of ⟦0⟧; half-hour ⟦1⟧ minutes so ⟦2⟧ is ⟦3⟧.\nNote that ⟦4⟧ doesn’t include the value 4.",
+  "t10478": "⟦0⟧ or ⟦1⟧",
+  "t10479": "⟦0⟧ does not need to be either an exact multiple or an integer; here ⟦1⟧.",
+  "t10480": "First find the value of ⟦0⟧; 1 minute is one-fifth of 5 minutes so ⟦1⟧.\nThe time period can be smaller than the original period given.\nRemember the mean does not need to be a whole number.",
+  "t10481": "The number of breakages at a restaurant in a randomly chosen week can be modelled as a random variable having a Poisson distribution with mean 0.8.",
+  "t10482": "Work out the probability of the following.",
+  "t10483": "Exactly one breakage in 1 week.",
+  "t10484": "Exactly one breakage in a randomly chosen 3-week period.",
+  "t10485": "The manager offers staff a bonus if there are no breakages in 6 consecutive weeks. What is the probability that staff receive a bonus?",
+  "t10486": "Use the probability formula directly.",
+  "t10487": "A randomly chosen 3-week period is a multiple of the interval.",
+  "t10488": "The two approaches highlight why you can use multiples of an interval.\nCalculate the probability of no breakages in 1 week then raise to power 6 for 6 weeks.\nOr find the average rate for 6 weeks, ⟦0⟧, and use this average for a single 6-week interval.",
+  "t10489": "Or ⟦0⟧",
+  "t10490": "A company produces electrical components. Past records show that the proportion of faulty components is 0.4%. Hari buys a box of 1000 electrical components. Using a suitable approximation, work out the probability that more than five components are faulty.",
+  "t10491": "Let the random variable ⟦0⟧ be ‘the number of faulty components’. Then ⟦1⟧.",
+  "t10492": "The situation is binomial.\nProbability ⟦0⟧\nPoisson approximation is suitable as ⟦1⟧ is large, ⟦2⟧ is small and ⟦3⟧.\nFactorise out to simplify the working.",
+  "t10493": "Over the years, a biologist notes that a species of turtle lays on average 60 eggs in each nest. The number of eggs laid in each nest follows a Poisson distribution, and is independent of the number of eggs laid in other nests.",
+  "t10494": "Calculate the probability that in a randomly chosen nest there are:",
+  "t10495": "exactly 50 eggs",
+  "t10496": "over 74 eggs",
+  "t10497": "40 eggs or fewer.",
+  "t10498": "Let ⟦0⟧ be the random variable ‘number of eggs in a nest’.",
+  "t10499": "Always state the distribution you are using and any approximating distribution.",
+  "t10500": "Then ⟦0⟧.",
+  "t10501": "You could just use Poisson here; the question is included to highlight the process for a single value.",
+  "t10502": "You could have written ⟦0⟧.\n74.5 is the value you need to work with from writing either ⟦1⟧ or ⟦2⟧."
+ }
+}

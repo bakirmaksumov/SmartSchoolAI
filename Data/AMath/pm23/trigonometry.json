@@ -13,7 +13,7 @@
     ],
     "figures": [
       { "xMin": 0, "xMax": 370, "yMin": -4, "yMax": 4, "xStep": 90, "xLabel": "x°", "alt": "y = cos x and y = sec x for 0° to 360°, with asymptotes at 90° and 270°",
-        "curves": [ { "fn": "cos(x*pi/180)", "from": 0, "to": 360, "dashed": true, "label": { "x": 20, "y": 1.5, "text": "y = cos x" } },
+        "curves": [ { "fn": "cos(x*pi/180)", "from": 0, "to": 360, "dashed": true, "label": { "x": 11.92, "y": 1.64, "text": "y = cos x" } },
           { "fn": "1/cos(x*pi/180)", "from": 0, "to": 360, "accent": true, "label": { "x": 190, "y": -3.3, "text": "y = sec x" } } ],
         "lines": [ { "x": 90 }, { "x": 270 } ],
         "caption": "$\\sec x = \\dfrac{1}{\\cos x}$ is never between $-1$ and $1$, with asymptotes where $\\cos x = 0$." }

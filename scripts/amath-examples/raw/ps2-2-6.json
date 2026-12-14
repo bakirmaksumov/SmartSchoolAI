@@ -33,7 +33,7 @@
       "text": "Then $X \\sim \\mathrm{Po}(60) \\approx \\mathrm{N}(60, 60)$."
     },
     {
-      "text": "$\\mathrm{P}(X = 50) = \\mathrm{P}\\left(\\dfrac{50.5 - 60}{\\sqrt{60}} \\leqslant Z \\leqslant \\dfrac{49.5 - 60}{\\sqrt{60}}\\right)$",
+      "text": "$\\mathrm{P}(X = 50) \\approx \\mathrm{P}\\left(\\dfrac{50.5 - 60}{\\sqrt{60}} \\leqslant Z \\leqslant \\dfrac{49.5 - 60}{\\sqrt{60}}\\right)$",
       "part": "a",
       "note": "You could just use Poisson here; the question is included to highlight the process for a single value.",
       "gap": true
@@ -45,7 +45,7 @@
       "text": "$= (1 - 0.8899) - (1 - 0.9125) = 0.0226$"
     },
     {
-      "text": "$\\mathrm{P}(X > 74) = 1 - \\mathrm{P}(X < 75) = 1 - \\mathrm{P}\\left(Z \\leqslant \\dfrac{74.5 - 60}{\\sqrt{60}}\\right)$",
+      "text": "$\\mathrm{P}(X > 74) = 1 - \\mathrm{P}(X < 75) \\approx 1 - \\mathrm{P}\\left(Z \\leqslant \\dfrac{74.5 - 60}{\\sqrt{60}}\\right)$",
       "part": "b",
       "note": "You could have written $1 - \\mathrm{P}(X \\leqslant 74)$.\n74.5 is the value you need to work with from writing either $< 75$ or $\\leqslant 74$.",
       "gap": true
@@ -54,7 +54,7 @@
       "text": "$= 1 - \\Phi(1.872) = 1 - 0.9693 = 0.0307$"
     },
     {
-      "text": "$\\mathrm{P}(X \\leqslant 40) = \\mathrm{P}\\left(Z \\leqslant \\dfrac{40.5 - 60}{\\sqrt{60}}\\right)$",
+      "text": "$\\mathrm{P}(X \\leqslant 40) \\approx \\mathrm{P}\\left(Z \\leqslant \\dfrac{40.5 - 60}{\\sqrt{60}}\\right)$",
       "part": "c",
       "gap": true
     },

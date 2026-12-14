@@ -262,7 +262,7 @@
         ],
         "figures": [ { "xMin": -0.5, "xMax": 4, "yMin": -0.5, "yMax": 8, "yStep": 1, "xLabel": "ln x", "yLabel": "ln y", "alt": "A straight line of ln y against ln x through (0, 0.7) and (3, 6.7)",
           "curves": [ { "fn": "0.7+2x", "from": 0, "to": 3.6, "accent": true } ],
-          "points": [ { "x": 0, "y": 0.7, "label": "(0, 0.7)", "dx": 8, "dy": 4 }, { "x": 3, "y": 6.7, "label": "(3, 6.7)", "dx": 8 } ],
+          "points": [ { "x": 0, "y": 0.7, "label": "(0, 0.7)", "dx": 10, "dy": 4 }, { "x": 3, "y": 6.7, "label": "(3, 6.7)", "dx": 17, "dy": -2 } ],
           "caption": "Gradient $2 = n$; intercept $0.7 = \\ln k$, so $k = e^{0.7}$." } ]
       },
       "worked": {

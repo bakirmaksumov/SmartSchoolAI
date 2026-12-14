@@ -27,6 +27,30 @@ const chapters: Record<string, { url: string; sections: Record<string, string[]>
       "3.3": ["3.6", "3.7", "3.8", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15"],
     },
   },
+  "ps2-hypothesis-testing": {
+    url: "/AMath/ps2/HypothesisTesting",
+    sections: { "1.1": ["1.1", "1.2", "1.3", "1.4", "1.5"], "1.2": ["1.6"], "1.3": ["1.7", "1.8"] },
+  },
+  "ps2-poisson": {
+    url: "/AMath/ps2/PoissonDistribution",
+    sections: { "2.1": ["2.1", "2.2"], "2.2": ["2.3", "2.4"], "2.3": ["2.5"], "2.4": ["2.6"], "2.5": ["2.7", "2.8"] },
+  },
+  "ps2-linear-combinations": {
+    url: "/AMath/ps2/LinearCombinations",
+    sections: { "3.1": ["3.1", "3.2", "3.3"], "3.2": ["3.4", "3.5"], "3.3": ["3.6", "3.7", "3.8", "3.9"], "3.4": ["3.10", "3.11"] },
+  },
+  "ps2-continuous-random-variables": {
+    url: "/AMath/ps2/ContinuousRandomVariables",
+    sections: { "4.1": ["4.1", "4.2"], "4.2": ["4.3", "4.4", "4.5"], "4.3": ["4.6", "4.7"] },
+  },
+  "ps2-sampling": {
+    url: "/AMath/ps2/Sampling",
+    sections: { "5.2": ["5.1", "5.2", "5.3", "5.4", "5.5", "5.6"] },
+  },
+  "ps2-estimation": {
+    url: "/AMath/ps2/Estimation",
+    sections: { "6.1": ["6.1", "6.2"], "6.2": ["6.3", "6.4", "6.5"], "6.3": ["6.6", "6.7", "6.8"], "6.4": ["6.9", "6.10"] },
+  },
 };
 
 async function shot(page: Page, file: string, fullPage = true): Promise<void> {
@@ -67,14 +91,15 @@ test.beforeAll(async ({ browser }) => {
   await page.context().close();
 });
 
-test("each section shows the book's worked examples as printed, the answer behind Answer", async () => {
-  test.setTimeout(240_000);
+// One test per chapter, so each has its own time: every example is opened and photographed.
+for (const [key, chapter] of Object.entries(chapters)) test(`${key}: each section shows the book's worked examples as printed, the answer behind Answer`, async () => {
+  test.setTimeout(300_000);
   const page = await (await browserRef.newContext({ viewport: { width: 1360, height: 900 } })).newPage();
   const found: string[] = [];
   watch(page, found);
   await signIn(page, email, password);
   await language(page, "en", "/AMath");
-  for (const [key, chapter] of Object.entries(chapters)) {
+  {
     await page.goto(chapter.url + "#s-1");
     await expect(page.locator("#case h1")).not.toBeEmpty();
     for (const [section, ids] of Object.entries(chapter.sections)) {
@@ -91,8 +116,8 @@ test("each section shows the book's worked examples as printed, the answer behin
         await expect(page.locator("#case .am-we")).toHaveCount(1);
         await expect(page.locator("#case .am-we-tab")).toHaveText(`Worked example ${id}`);
         if (ids.length > 1) await expect(page.locator("#case .am-we-chip[aria-pressed=true]")).toHaveText(id);
-        // Typeset, and nothing left as $…$.
-        await expect(page.locator("#case .katex").first()).toBeVisible();
+        // Typeset (the question may have no formula: the first one can be in the closed answer), nothing left as $…$.
+        await expect(page.locator("#case .am-we .katex").first()).toBeAttached();
         await expect(page.locator("#case .katex-error")).toHaveCount(0);
         const leftover = await page.locator("#case .am-we").evaluateAll(els => els.flatMap(e => {
           const c = e.cloneNode(true) as HTMLElement;             // the text outside the typeset formulas
@@ -104,6 +129,7 @@ test("each section shows the book's worked examples as printed, the answer behin
         await expect(page.locator("#case details.am-we-answer")).not.toHaveAttribute("open");
         await page.locator("#case details.am-we-answer > summary").click();
         await expect(page.locator("#case .am-we-work").first()).toBeVisible();
+        await expect(page.locator("#case .am-we .katex").first()).toBeVisible();
         for (const img of await page.locator("#case img.am-we-figure").all()) {
           await img.scrollIntoViewIfNeeded();
           expect(await img.evaluate((im: HTMLImageElement) => im.complete && im.naturalWidth > 0), await img.getAttribute("src") ?? "").toBe(true);
@@ -114,7 +140,19 @@ test("each section shows the book's worked examples as printed, the answer behin
       if (ids.length > 1) await expect(page.locator("#case .am-we-nav button", { hasText: "Next example" })).toBeHidden();
     }
   }
+  expect(found).toEqual([]);
+  await page.context().close();
+});
+
+test("worked example 3.12 as printed: the totals, the answer 56.16 and the note beside the first line", async () => {
+  const page = await (await browserRef.newContext({ viewport: { width: 1360, height: 900 } })).newPage();
+  const found: string[] = [];
+  watch(page, found);
+  await signIn(page, email, password);
+  await language(page, "en", "/AMath");
   // Worked example 3.12 as printed: the totals, the answer 56.16 and the note beside the first line.
+  await page.goto(chapters["ps1-variation"].url + "#s-1");
+  await expect(page.locator("#case h1")).not.toBeEmpty();
   await page.goto(`${chapters["ps1-variation"].url}#s-${await slideOf(page, "s3-3-book")}`);
   await page.locator("#case .am-we-chip", { hasText: /^3\.12$/ }).click();
   const ex = page.locator("#we-3-12");
@@ -130,8 +168,15 @@ test("each section shows the book's worked examples as printed, the answer behin
   await page.context().close();
 });
 
+// Sections opened in uz and ru: the slide, how many examples it has, English sentences of its first example.
+const samples = [
+  { chapter: "ps1-variation", slide: "s3-3-book", chips: 10, english: ["For the set of five numbers", "We subtract the square"] },
+  { chapter: "ps2-hypothesis-testing", slide: "s1-1-book", chips: 5, english: ["Experience has shown", "Define a random variable", "There is insufficient evidence"] },
+  { chapter: "ps2-estimation", slide: "s6-2-book", chips: 3, english: ["The masses of cucumbers", "First set up the test", "One-tailed test"] },
+];
+
 test("in uz and ru, light, dark and on a phone", async () => {
-  test.setTimeout(300_000);
+  test.setTimeout(600_000);
   const modes = [
     { name: "1440-light", viewport: { width: 1440, height: 900 }, colorScheme: "light" as const },
     { name: "1440-dark", viewport: { width: 1440, height: 900 }, colorScheme: "dark" as const },
@@ -144,18 +189,19 @@ test("in uz and ru, light, dark and on a phone", async () => {
     await signIn(page, email, password);
     for (const lang of ["uz", "ru"]) {
       await language(page, lang, "/AMath");
-      const url = chapters["ps1-variation"].url;
-      await page.goto(url + "#s-1");
-      await page.goto(`${url}#s-${await slideOf(page, "s3-3-book")}`);
-      await expect(page.locator("#case .am-we-chip")).toHaveCount(10);
-      await expect(page.locator("#case .am-we")).toHaveCount(1);
-      await page.locator("#case details.am-we-answer > summary").click();
-      // The book's text in the language: no English sentence of example 3.6 left.
-      await expect(page.locator("#case .am-we")).not.toContainText("For the set of five numbers");
-      await expect(page.locator("#case .am-we")).not.toContainText("We subtract the square");
-      await expect(page.locator("#case .katex-error")).toHaveCount(0);
-      expect(await overflow(page), `${mode.name} ${lang}: ${await tooWide(page)}`).toBeLessThanOrEqual(1);
-      await shot(page, `book-examples-ps1-variation-3-3-${lang}-${mode.name}`);
+      for (const t of samples) {
+        const url = chapters[t.chapter].url;
+        await page.goto(url + "#s-1");
+        await page.goto(`${url}#s-${await slideOf(page, t.slide)}`);
+        await expect(page.locator("#case .am-we-chip")).toHaveCount(t.chips);
+        await expect(page.locator("#case .am-we")).toHaveCount(1);
+        await page.locator("#case details.am-we-answer > summary").click();
+        // The book's text in the language: no English sentence of the first example left.
+        for (const english of t.english) await expect(page.locator("#case .am-we")).not.toContainText(english);
+        await expect(page.locator("#case .katex-error")).toHaveCount(0);
+        expect(await overflow(page), `${t.chapter} ${mode.name} ${lang}: ${await tooWide(page)}`).toBeLessThanOrEqual(1);
+        await shot(page, `book-examples-${t.chapter}-${t.slide}-${lang}-${mode.name}`);
+      }
     }
     expect(found, mode.name).toEqual([]);
     await page.context().close();

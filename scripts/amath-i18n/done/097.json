@@ -1,0 +1,306 @@
+{
+ "t10347": {
+  "uz": "5% ahamiyatlilik darajasidagi kritik qiymat ehtimollik 5% dan, ya’ni 0.05 dan kichik bo‘ladigan joyda.\n⟦0⟧ ni topish uchun ifodani almashtiring.\nNormal taqsimot jadvallaridan teskari tartibda foydalaning.",
+  "ru": "Критическое значение при уровне значимости 5% находится там, где вероятность меньше 5%, или 0.05.\nПреобразуйте неравенство, чтобы найти ⟦0⟧.\nВоспользуйтесь таблицами нормального распределения в обратном порядке."
+ },
+ "t10348": {
+  "uz": "⟦0⟧, demak, ⟦1⟧ — kritik qiymat.",
+  "ru": "⟦0⟧, значит, ⟦1⟧ — критическое значение."
+ },
+ "t10349": {
+  "uz": "Ma’lum bir qirg‘oq hududida toshlarning o‘rtacha 35% ida qazilma qoldiqlari bor. Jamila bu hududdan tasodifiy ravishda 12 ta tosh tanlab, ularni sindiradi. U toshlarning ikkitasida qazilma qoldiqlari topadi.",
+  "ru": "В одной прибрежной местности в среднем 35% камней содержат окаменелости. Джамила случайным образом выбирает в этой местности 12 камней и раскалывает их. Окаменелости она находит в двух камнях."
+ },
+ "t10350": {
+  "uz": "O‘rtacha 35% noto‘g‘ri ekanini ko‘rsatuvchi dalil bor-yo‘qligini 10% ahamiyatlilik darajasida tekshiring.",
+  "ru": "Проверьте на уровне значимости 10%, есть ли основания считать, что среднее значение 35% неверно."
+ },
+ "t10351": {
+  "uz": "Nol gipotezani rad etish uchun Jamila 12 ta toshning nechtasida qazilma qoldiqlari topishi kerak?",
+  "ru": "Во скольких из 12 камней Джамиле нужно найти окаменелости, чтобы отклонить нулевую гипотезу?"
+ },
+ "t10352": {
+  "uz": "Agar test bir tomonlama bo‘lsa, Jamilaning xulosasi boshqacha bo‘larmidi?",
+  "ru": "Изменился бы вывод Джамилы, если бы критерий был односторонним?"
+ },
+ "t10353": {
+  "uz": "⟦0⟧ — «qazilma qoldiqlari bor toshlar ulushi» tasodifiy miqdori bo‘lsin. U holda ⟦1⟧.",
+  "ru": "Пусть ⟦0⟧ — случайная величина «доля камней, содержащих окаменелости». Тогда ⟦1⟧."
+ },
+ "t10354": {
+  "uz": "Taqsimotni va uning parametrlarini aniqlang.\n⟦0⟧, ⟦1⟧, ahamiyatlilik darajasini va test bir tomonlama yoki ikki tomonlama ekanini aniqlang.\nTest statistikasini hisoblash jarayonini ko‘rsating.\nAhamiyatlilik darajasi bilan solishtiring.\nNatijani izohlang.\nXulosalaringizni tekshirish uchun eskizdan foydalanishingiz mumkin.\nIkki punktir chiziq orasidagi qabul qilish sohasiga e’tibor bering.",
+  "ru": "Определите распределение и его параметры.\nЗапишите ⟦0⟧, ⟦1⟧, уровень значимости и укажите, односторонний критерий или двусторонний.\nПокажите вычисление статистики критерия.\nСравните с уровнем значимости.\nИстолкуйте результат.\nДля проверки выводов можно сделать эскиз.\nОбратите внимание на область принятия между двумя пунктирными линиями."
+ },
+ "t10355": {
+  "uz": "Ahamiyatlilik darajasi: 10%",
+  "ru": "Уровень значимости: 10%"
+ },
+ "t10356": {
+  "uz": "Ikki tomonlama test",
+  "ru": "Двусторонний критерий"
+ },
+ "t10357": {
+  "uz": "Demak, nol gipotezani qabul qilamiz. Jamilaga omad kulib boqmagan, shuning uchun u juda kam qazilma topgan. U 12 ta toshda to‘rttaga yaqin qazilma topishni kutgan edi ⟦0⟧. U faqat ikkita qazilma topdi, ammo bu ham nol gipotezani rad etishga yetarli dalil bo‘lishi uchun hali ko‘plik qiladi.",
+  "ru": "Следовательно, принимаем нулевую гипотезу. Джамиле, видимо, не повезло, раз она нашла так мало окаменелостей. Она ожидала найти около четырёх окаменелостей в 12 камнях ⟦0⟧. Она нашла только две, но и этого всё ещё слишком много, чтобы были достаточные основания отклонить нулевую гипотезу."
+ },
+ "t10358": {
+  "uz": "Ikkita shtrix kritik chegarali binomial taqsimot",
+  "ru": "Биномиальное распределение с двумя пунктирными критическими границами"
+ },
+ "t10359": {
+  "uz": "⟦0⟧; ⟦1⟧ va ⟦2⟧.",
+  "ru": "⟦0⟧; ⟦1⟧ и ⟦2⟧."
+ },
+ "t10360": {
+  "uz": "⟦0⟧ — test uchun kritik qiymat.",
+  "ru": "⟦0⟧ — критическое значение для этой проверки."
+ },
+ "t10361": {
+  "uz": "⟦0⟧ 5% dan katta, ⟦1⟧ esa 5% dan kichik bo‘lgani uchun kritik qiymat 1 ga teng.",
+  "ru": "Так как ⟦0⟧ больше 5%, а ⟦1⟧ меньше 5%, критическое значение равно 1."
+ },
+ "t10362": {
+  "uz": "⟦0⟧ va ⟦1⟧",
+  "ru": "⟦0⟧ и ⟦1⟧"
+ },
+ "t10363": {
+  "uz": "Ikki tomonlama testda ikkita kritik qiymat bo‘ladi.",
+  "ru": "В двустороннем критерии два критических значения."
+ },
+ "t10364": {
+  "uz": "⟦0⟧ 5% dan katta, ⟦1⟧ esa 5% dan kichik bo‘lgani uchun 8 ham kritik qiymat.",
+  "ru": "Так как ⟦0⟧ больше 5%, а ⟦1⟧ меньше 5%, 8 — тоже критическое значение."
+ },
+ "t10365": {
+  "uz": "⟦0⟧ bo‘lgani uchun javob baribir nol gipotezani qabul qilish: qazilma qoldiqlarining o‘rtacha soni noto‘g‘ri ekanini ko‘rsatish uchun dalillar yetarli emas.",
+  "ru": "Так как ⟦0⟧, ответ прежний — принять нулевую гипотезу: недостаточно оснований считать, что среднее число окаменелостей указано неверно."
+ },
+ "t10366": {
+  "uz": "Bir tomonlama test uchun savol quyidagicha bo‘ladi: «10% ahamiyatlilik darajasida qazilma qoldiqlari bor toshlar foizi 35% dan past, deb gumon qilish uchun biror dalil bormi?»",
+  "ru": "Для одностороннего критерия вопрос звучит так: «Есть ли на уровне значимости 10% основания подозревать, что процент камней с окаменелостями ниже 35%?»"
+ },
+ "t10367": {
+  "uz": "Futbol hakami o‘zi hakamlik qiladigan har bir o‘yin boshidagi qur’a uchun bir xil tangadan foydalanadi. Karam tanga gerb tushishiga moyil (nosimmetrik), deb gumon qiladi. U keyingi 16 ta o‘yinda har bir qur’a natijasini yozib borishga va 5% ahamiyatlilik darajasida gipotezani tekshirishga qaror qiladi.",
+  "ru": "Футбольный судья в начале каждой игры, которую он судит, бросает жребий одной и той же монетой. Карам подозревает, что монета несимметрична в пользу орла. Он решает записывать результат каждого броска монеты в следующих 16 матчах и провести проверку гипотезы на уровне значимости 5%."
+ },
+ "t10368": {
+  "uz": "I tur xatolik ehtimolligini toping va bu vaziyatda I tur xatolik nimani anglatishini yozing.",
+  "ru": "Найдите вероятность ошибки первого рода и укажите, что означает ошибка первого рода в данном контексте."
+ },
+ "t10369": {
+  "uz": "Agar 11 marta raqam tushsa, nima uchun II tur xatolik bo‘lishi mumkinligini tushuntiring.",
+  "ru": "Объясните, почему при 11 решках возможна ошибка второго рода."
+ },
+ "t10370": {
+  "uz": "⟦0⟧ — «raqam tushishi» tasodifiy miqdori bo‘lsin. U holda ⟦1⟧. ⟦2⟧: ⟦3⟧    ⟦4⟧: ⟦5⟧",
+  "ru": "Пусть ⟦0⟧ — случайная величина «выпадение решки». Тогда ⟦1⟧. ⟦2⟧: ⟦3⟧    ⟦4⟧: ⟦5⟧"
+ },
+ "t10371": {
+  "uz": "Tasodifiy miqdorni aniqlang.",
+  "ru": "Определите случайную величину."
+ },
+ "t10372": {
+  "uz": "5% ahamiyatlilik darajasidagi bir tomonlama test.",
+  "ru": "Односторонний критерий на уровне значимости 5%."
+ },
+ "t10373": {
+  "uz": "Jadvalda mumkin bo‘lgan natijalarning ehtimolliklari keltirilgan.",
+  "ru": "В таблице приведены вероятности возможных исходов."
+ },
+ "t10374": {
+  "uz": "Raqamlar soni, ⟦0⟧",
+  "ru": "Число решек, ⟦0⟧"
+ },
+ "t10375": {
+  "uz": "So‘ng ehtimolliklarni ⟦0⟧ yordamida hisoblang. Siz yuqori dumdagi jamlangan ehtimolliklarni ko‘ryapsiz.",
+  "ru": "Затем вычислите вероятности по формуле ⟦0⟧. Рассматриваются накопленные вероятности в верхнем хвосте."
+ },
+ "t10376": {
+  "uz": "⟦0⟧ va ⟦1⟧.",
+  "ru": "⟦0⟧ и ⟦1⟧."
+ },
+ "t10377": {
+  "uz": "I tur xatolikda ⟦0⟧ to‘g‘ri deb faraz qilinadi: ehtimollik 5% dan kichik bo‘lgan joyda ⟦1⟧ ni rad etgan bo‘lardingiz.\nTushuntirish ⟦2⟧ yoki ⟦3⟧ ni tilga olmasdan, savol mazmunida berilishi kerak.",
+  "ru": "Ошибка первого рода предполагает, что ⟦0⟧ верна: вы отклонили бы ⟦1⟧ там, где вероятность меньше 5%.\nОбъяснение нужно дать в контексте задачи, не упоминая ⟦2⟧ и ⟦3⟧."
+ },
+ "t10378": {
+  "uz": "I tur xatolik 12 yoki undan ko‘p marta raqam tushganda yuz beradi, buning ehtimolligi 0.0384.",
+  "ru": "Ошибка первого рода происходит, если выпадает 12 или больше решек; вероятность этого равна 0.0384."
+ },
+ "t10379": {
+  "uz": "Bu vaziyatda I tur xatolik shuni anglatadiki, aslida tanga simmetrik bo‘lsa ham, natijalar sizni uni nosimmetrik deb gumon qilishga olib keladi.",
+  "ru": "В данном контексте ошибка первого рода означает, что данные заставляют вас заподозрить несимметричность монеты, хотя на самом деле она симметрична."
+ },
+ "t10380": {
+  "uz": "Xulosalaringizda foydalanayotgan hisoblash natijalarini aniq ko‘rsatganingizga ishonch hosil qiling.",
+  "ru": "Обязательно явно покажите результаты вычислений, на которые опираются ваши выводы."
+ },
+ "t10381": {
+  "uz": "11 marta raqam tushganda ⟦0⟧ qabul qilinardi va agar ⟦1⟧ noto‘g‘ri bo‘lsa, bu II tur xatolikka olib kelardi.",
+  "ru": "При 11 решках ⟦0⟧ была бы принята, и если ⟦1⟧ неверна, это привело бы к ошибке второго рода."
+ },
+ "t10382": {
+  "uz": "Bemorda muayyan kasallik bor-yo‘qligini aniqlash uchun qon tahlili yordamida ma’lum bir oqsil miqdori ⟦0⟧ o‘lchanadi. Bu kasallikka chalinganlarda ⟦1⟧ g‘ayritabiiy darajada yuqori bo‘ladi. Uzoq vaqt yuritilgan qaydlar shuni ko‘rsatadiki, bu kasallikka chalingan bemorlar uchun ⟦2⟧, bu kasallik bo‘lmagan odamlar uchun esa ⟦3⟧.",
+  "ru": "Анализ крови используют для определения уровня ⟦0⟧ некоторого белка, чтобы выяснить, есть ли у пациента определённое заболевание. У людей с этим заболеванием ⟦1⟧ аномально высок. Записи, которые ведутся долгое время, показывают, что для пациентов с этим заболеванием ⟦2⟧, а для людей без этого заболевания ⟦3⟧."
+ },
+ "t10383": {
+  "uz": "Skrining tekshiruvida shifokor ⟦0⟧ bo‘lgan har bir kishida kasallik bor, deb hisoblashga qaror qiladi. Agar nol gipoteza «tekshirilayotgan odamda kasallik yo‘q» bo‘lsa, muqobil gipotezani va kritik sohani yozing hamda quyidagilar yuz berish ehtimolligini toping:",
+  "ru": "При скрининговом обследовании врач решает считать больным каждого, у кого ⟦0⟧. Если нулевая гипотеза — «у обследуемого нет заболевания», запишите альтернативную гипотезу и критическую область и найдите вероятность того, что произойдёт:"
+ },
+ "t10384": {
+  "uz": "I tur xatolik",
+  "ru": "ошибка первого рода"
+ },
+ "t10385": {
+  "uz": "II tur xatolik.",
+  "ru": "ошибка второго рода."
+ },
+ "t10386": {
+  "uz": "Test kasallikka chalingan odamni to‘g‘ri aniqlamasligi ehtimolligi 0.03 dan kichik bo‘ladigan ⟦0⟧ qiymatlari oralig‘ini toping.",
+  "ru": "Найдите промежуток значений ⟦0⟧, при которых вероятность того, что проверка не выявит больного человека, меньше 0.03."
+ },
+ "t10387": {
+  "uz": "I tur xatolik ehtimolligi II tur xatolik ehtimolligiga teng bo‘ladigan ⟦0⟧ qiymatini toping.",
+  "ru": "Найдите значение ⟦0⟧, при котором вероятность ошибки первого рода равна вероятности ошибки второго рода."
+ },
+ "t10388": {
+  "uz": "Agar ⟦0⟧: tekshirilayotgan odamda kasallik yo‘q bo‘lsa, u holda ⟦1⟧: tekshirilayotgan odamda kasallik bor.",
+  "ru": "Если ⟦0⟧: у обследуемого нет заболевания, то ⟦1⟧: у обследуемого есть заболевание."
+ },
+ "t10389": {
+  "uz": "Ikki tomonlama test mos keladi, chunki odamlarda kasallik yo bor, yo yo‘q.",
+  "ru": "Подходит двусторонний критерий, так как у человека заболевание либо есть, либо нет."
+ },
+ "t10390": {
+  "uz": "Agar ⟦1⟧ bo‘lsa, ⟦0⟧ ni rad etamiz.",
+  "ru": "Отклоняем ⟦0⟧, если ⟦1⟧."
+ },
+ "t10391": {
+  "uz": "Agar ⟦0⟧ to‘g‘ri bo‘lsa, u holda ⟦1⟧.",
+  "ru": "Если ⟦0⟧ верна, то ⟦1⟧."
+ },
+ "t10392": {
+  "uz": "I tur xatolik: ⟦1⟧ to‘g‘ri bo‘lganda ⟦0⟧ rad etiladi.",
+  "ru": "Ошибка первого рода: ⟦0⟧ отклоняется, когда ⟦1⟧ верна."
+ },
+ "t10393": {
+  "uz": "Agar ⟦0⟧ to‘g‘ri bo‘lsa, u holda ⟦1⟧.",
+  "ru": "Если ⟦0⟧ верна, то ⟦1⟧."
+ },
+ "t10394": {
+  "uz": "II tur xatolik: ⟦1⟧ to‘g‘ri bo‘lganda ⟦0⟧ qabul qilinadi.",
+  "ru": "Ошибка второго рода: ⟦0⟧ принимается, когда верна ⟦1⟧."
+ },
+ "t10395": {
+  "uz": "Bu II tur xatolik holati. ⟦2⟧ uchun ⟦1⟧ qiymatini topishda ⟦0⟧ dan va normal taqsimot jadvallaridan foydalaning.",
+  "ru": "Это ситуация ошибки второго рода. Используйте ⟦0⟧ и таблицы нормального распределения, чтобы найти значение ⟦1⟧ для ⟦2⟧."
+ },
+ "t10396": {
+  "uz": "Bu qiymat ⟦0⟧ bo‘lsin. U holda:",
+  "ru": "Пусть это значение равно ⟦0⟧. Тогда:"
+ },
+ "t10397": {
+  "uz": "I tur xatolik uchun ⟦0⟧ dan foydalaning.\nII tur xatolik uchun ⟦1⟧ dan foydalaning.\n⟦2⟧",
+  "ru": "Для ошибки первого рода используйте ⟦0⟧.\nДля ошибки второго рода используйте ⟦1⟧.\n⟦2⟧"
+ },
+ "t10398": {
+  "uz": "⟦0⟧ tasodifiy miqdor quyidagi jadvalda ko‘rsatilgan ehtimolliklar taqsimotiga ega ekani ma’lum bo‘lsa, toping:",
+  "ru": "Случайная величина ⟦0⟧ имеет распределение вероятностей, приведённое в таблице. Найдите:"
+ },
+ "t10399": {
+  "uz": "Avval ⟦0⟧ va ⟦1⟧ ni toping.",
+  "ru": "Сначала найдите ⟦0⟧ и ⟦1⟧."
+ },
+ "t10400": {
+  "uz": "⟦0⟧ matematik kutilmadan ⟦1⟧ umumiy natija bilan birga foydalaning.",
+  "ru": "Используйте математическое ожидание ⟦0⟧ и общий результат ⟦1⟧."
+ },
+ "t10401": {
+  "uz": "⟦0⟧ dispersiyadan ⟦1⟧ umumiy natija bilan birga foydalaning.",
+  "ru": "Используйте дисперсию ⟦0⟧ и общий результат ⟦1⟧."
+ },
+ "t10402": {
+  "uz": "⟦0⟧ tasodifiy miqdor — uchta simmetrik tanga tashlanganda tushgan raqamlar soni.",
+  "ru": "Случайная величина ⟦0⟧ — число решек при бросании трёх правильных монет."
+ },
+ "t10403": {
+  "uz": "⟦0⟧ ning taqsimot jadvalini tuzing hamda ⟦1⟧ va ⟦2⟧ ni toping.",
+  "ru": "Составьте таблицу распределения ⟦0⟧ и найдите ⟦1⟧ и ⟦2⟧."
+ },
+ "t10404": {
+  "uz": "⟦0⟧ matematik kutilmadan foydalaning.",
+  "ru": "Используйте математическое ожидание ⟦0⟧."
+ },
+ "t10405": {
+  "uz": "⟦0⟧ dispersiyadan foydalaning.",
+  "ru": "Используйте дисперсию ⟦0⟧."
+ },
+ "t10406": {
+  "uz": "⟦0⟧ tasodifiy miqdor berilgan; toping:",
+  "ru": "Дана случайная величина ⟦0⟧. Найдите:"
+ },
+ "t10407": {
+  "uz": "⟦0⟧ matematik kutilmadan foydalaning.",
+  "ru": "Используйте математическое ожидание ⟦0⟧."
+ },
+ "t10408": {
+  "uz": "⟦0⟧ dispersiyadan foydalaning.",
+  "ru": "Используйте дисперсию ⟦0⟧."
+ },
+ "t10409": {
+  "uz": "Quyidagi jadvallarda ikkita erkli ⟦0⟧ va ⟦1⟧ tasodifiy miqdorlarning ehtimolliklar taqsimotlari berilgan.",
+  "ru": "В следующих таблицах даны распределения вероятностей двух независимых случайных величин ⟦0⟧ и ⟦1⟧."
+ },
+ "t10410": {
+  "uz": "⟦1⟧ bo‘lgan ⟦0⟧ tasodifiy miqdorning taqsimot jadvalini tuzing hamda ⟦2⟧ va ⟦3⟧ ni toping.",
+  "ru": "Составьте таблицу распределения случайной величины ⟦0⟧, где ⟦1⟧, и найдите ⟦2⟧ и ⟦3⟧."
+ },
+ "t10411": {
+  "uz": "⟦1⟧ bo‘lgan ⟦0⟧ tasodifiy miqdorning taqsimot jadvalini tuzing hamda ⟦2⟧ va ⟦3⟧ ni toping.",
+  "ru": "Составьте таблицу распределения случайной величины ⟦0⟧, где ⟦1⟧, и найдите ⟦2⟧ и ⟦3⟧."
+ },
+ "t10412": {
+  "uz": "⟦0⟧, ⟦1⟧; ⟦2⟧, ⟦3⟧. Ikki erkli tasodifiy miqdor yig‘indisi va ayirmasining matematik kutilmasi va dispersiyasi bo‘yicha natijalaringizga izoh bering.",
+  "ru": "⟦0⟧, ⟦1⟧; ⟦2⟧, ⟦3⟧. Прокомментируйте полученные результаты для математического ожидания и дисперсии суммы и разности двух независимых случайных величин."
+ },
+ "t10413": {
+  "uz": "⟦0⟧ ning mumkin bo‘lgan qiymatlari jadvalini tuzing; so‘ng bu qiymatlarning ehtimolliklari ko‘rsatilgan ikkinchi jadvalni tuzing.\n⟦1⟧ ning taqsimot jadvali ikkala jadvaldagi ma’lumotlarni umumlashtiradi.",
+  "ru": "Составьте таблицу возможных значений ⟦0⟧, а затем вторую таблицу с вероятностями этих значений.\nТаблица распределения ⟦1⟧ обобщает данные обеих таблиц."
+ },
+ "t10414": {
+  "uz": "⟦0⟧ va ⟦1⟧ ni topish uchun Probability & Statistics Coursebook 1 dan olgan bilimlaringizdan foydalaning.",
+  "ru": "Чтобы найти ⟦0⟧ и ⟦1⟧, воспользуйтесь знаниями из учебника Probability & Statistics Coursebook 1."
+ },
+ "t10415": {
+  "uz": "⟦0⟧ ning mumkin bo‘lgan qiymatlari jadvalini tuzing; so‘ng bu qiymatlarning ehtimolliklari ko‘rsatilgan ikkinchi jadvalni tuzing.\n⟦1⟧ ning taqsimot jadvali ikkala jadvaldagi ma’lumotlarni umumlashtiradi.",
+  "ru": "Составьте таблицу возможных значений ⟦0⟧, а затем вторую таблицу с вероятностями этих значений.\nТаблица распределения ⟦1⟧ обобщает данные обеих таблиц."
+ },
+ "t10416": {
+  "uz": "Erkli tasodifiy miqdorlarning qiymatlarini qo‘shganimizda, matematik kutilmalar qo‘shiladi va dispersiyalar qo‘shiladi:",
+  "ru": "При сложении значений независимых случайных величин математические ожидания складываются и дисперсии складываются:"
+ },
+ "t10417": {
+  "uz": "Bu 3.3-tadqiqotning birinchi qismida topishingiz kerak bo‘lgan natija.",
+  "ru": "Этот результат вы должны были получить в первой части исследования 3.3."
+ },
+ "t10418": {
+  "uz": "⟦0⟧ tasodifiy miqdor va ⟦1⟧ tasodifiy miqdor berilgan.",
+  "ru": "Даны случайная величина ⟦0⟧ и случайная величина ⟦1⟧."
+ },
+ "t10419": {
+  "uz": "⟦0⟧ tasodifiy miqdor. ⟦1⟧ ning matematik kutilmasi va dispersiyasini toping.",
+  "ru": "Случайная величина ⟦0⟧. Найдите математическое ожидание и дисперсию ⟦1⟧."
+ },
+ "t10420": {
+  "uz": "⟦0⟧ va ⟦1⟧ ning matematik kutilmasi va dispersiyasini topish uchun Probability & Statistics 1 Coursebook va 2-bobdan olgan bilimlaringizdan foydalaning.",
+  "ru": "Чтобы найти математическое ожидание и дисперсию ⟦0⟧ и ⟦1⟧, воспользуйтесь знаниями из учебника Probability & Statistics 1 Coursebook и главы 2."
+ },
+ "t10421": {
+  "uz": "Oldingi yechilgan misoldagi maslahat ⟦0⟧ ning matematik kutilmasi va dispersiyasini topishga yordam beradi.",
+  "ru": "Совет из предыдущего разобранного примера поможет найти математическое ожидание и дисперсию ⟦0⟧."
+ },
+ "t10422": {
+  "uz": "Kichik va katta guruch qoplarining massalari (kilogrammda) mos ravishda ⟦0⟧ va ⟦1⟧ bilan belgilangan, bunda ⟦2⟧ va ⟦3⟧. Tasodifiy tanlangan katta qopning massasi tasodifiy tanlangan kichik qop massasining uch baravaridan katta bo‘lishi ehtimolligini toping.",
+  "ru": "Массы (в килограммах) малых и больших мешков риса обозначены ⟦0⟧ и ⟦1⟧ соответственно, где ⟦2⟧ и ⟦3⟧. Найдите вероятность того, что масса случайно выбранного большого мешка больше утроенной массы случайно выбранного малого мешка."
+ }
+}

@@ -172,13 +172,23 @@
   /** The geometry of a graph: its window, scale and the mapping between graph and picture coordinates. */
   function frame(spec) {
     if (spec.piTicks && !spec.xStep) spec = { ...spec, xStep: Math.PI / 2 };
-    const W = spec.width || 520, H = spec.height || 400, pad = { l: 44, r: 18, t: 18, b: 34 };
+    const pad = { l: 44, r: 18, t: 18, b: 34 };
     const x0 = spec.xMin ?? -5, x1 = spec.xMax ?? 5, y0 = spec.yMin ?? -5, y1 = spec.yMax ?? 5;
+    let W = spec.width || 520, H = spec.height || 400, narrow = false;
+    // One unit is the same length on both axes, as in the book: circles round, perpendiculars square, a sector its true
+    // shape. On by default when the window is near square (statistics graphs, 0 to 0.3 against 0 to 10, keep the
+    // stretched box); equal: true forces it, equal: false turns it off; a figure with its own width and height keeps them.
+    const gw = W - pad.l - pad.r, gh = H - pad.t - pad.b, ratio = (gw / (x1 - x0)) / (gh / (y1 - y0));
+    if (!spec.width && !spec.height && spec.equal !== false && (spec.equal || (ratio >= 0.6 && ratio <= 2.2))) {
+      const s = Math.min(gw / (x1 - x0), (520 - pad.t - pad.b) / (y1 - y0));
+      W = Math.round(pad.l + pad.r + (x1 - x0) * s); H = Math.round(pad.t + pad.b + (y1 - y0) * s);
+      narrow = W < 520;
+    }
     const X = x => pad.l + (x - x0) / (x1 - x0) * (W - pad.l - pad.r);
     const Y = y => H - pad.b - (y - y0) / (y1 - y0) * (H - pad.t - pad.b);
     const fromX = px => x0 + (px - pad.l) / (W - pad.l - pad.r) * (x1 - x0);
     const fromY = py => y0 + (H - pad.b - py) / (H - pad.t - pad.b) * (y1 - y0);
-    return { W, H, pad, x0, x1, y0, y1, X, Y, fromX, fromY, xStep: spec.xStep || 1, yStep: spec.yStep || 1 };
+    return { W, H, narrow, pad, x0, x1, y0, y1, X, Y, fromX, fromY, xStep: spec.xStep || 1, yStep: spec.yStep || 1 };
   }
   function axes(spec, f) {
     let g = '';
@@ -203,7 +213,8 @@
       return sign + (a % 2 === 0 ? (a / 2 === 1 ? 'π' : (a / 2) + 'π') : (a === 1 ? 'π/2' : a + 'π/2')); };
     if (nums) xs.forEach((x, n) => { if (x !== 0 && n % every === 0) g += `<text class="am-tick" x="${f.X(x)}" y="${f.Y(ax) + 15}" text-anchor="middle">${spec.piTicks ? piLabel(x) : fmt(x)}</text>`; });
     if (yAxis && nums) ys.forEach((y, n) => { if (y !== 0 && n % every === 0) g += `<text class="am-tick" x="${f.X(ay) - 6}" y="${f.Y(y) + 4}" text-anchor="end">${fmt(y)}</text>`; });
-    if (yAxis) g += `<text class="am-tick" x="${f.X(ay) - 6}" y="${f.Y(ax) + 15}" text-anchor="end">O</text>`;
+    // O only where the axes really cross at the origin (not where a window from 140 or 20 starts).
+    if (yAxis && ax === 0 && ay === 0) g += `<text class="am-tick" x="${f.X(ay) - 6}" y="${f.Y(ax) + 15}" text-anchor="end">O</text>`;
     g += `<text class="am-axis-name" x="${f.X(f.x1) - 2}" y="${f.Y(ax) - 8}" text-anchor="end">${esc(spec.xLabel || 'x')}</text>`;
     if (yAxis) g += `<text class="am-axis-name" x="${f.X(ay) + 8}" y="${f.Y(f.y1) + 12}">${esc(spec.yLabel || 'y')}</text>`;
     return g;
@@ -221,7 +232,8 @@
     return d;
   }
   function figure(spec, f) {
-    let g = '';
+    // Words go on top of every line (t, drawn last and not clipped), each with a white halo, so no line runs through a label.
+    let g = '', t = '';
     // fills: shaded regions [{ points: [[x, y], …] }], under everything else; dashes: dashed segments [x1, y1, x2, y2].
     for (const r of spec.fills || []) g += `<polygon class="am-fill" points="${r.points.map(p => f.X(p[0]).toFixed(1) + ',' + f.Y(p[1]).toFixed(1)).join(' ')}"/>`;
     for (const s of spec.dashes || []) g += `<line class="am-curve am-dashed" x1="${f.X(s[0])}" y1="${f.Y(s[1])}" x2="${f.X(s[2])}" y2="${f.Y(s[3])}"/>`;
@@ -229,20 +241,20 @@
       const d = c.points ? c.points.map((p, i) => (i ? 'L' : 'M') + f.X(p[0]).toFixed(1) + ' ' + f.Y(p[1]).toFixed(1)).join(' ')
                          : curvePath(c.fn, c.from ?? f.x0, c.to ?? f.x1, f);
       g += `<path class="am-curve${c.dashed ? ' am-dashed' : ''}${c.accent ? ' am-accent' : ''}" d="${d}"/>`;
-      if (c.label) g += `<text class="am-curve-label" x="${f.X(c.label.x)}" y="${f.Y(c.label.y)}">${esc(c.label.text)}</text>`;
+      if (c.label) t += `<text class="am-curve-label" x="${f.X(c.label.x)}" y="${f.Y(c.label.y)}">${esc(c.label.text)}</text>`;
     }
     for (const l of spec.lines || []) {
       if ('x' in l) g += `<line class="am-asymptote" x1="${f.X(l.x)}" y1="${f.Y(f.y0)}" x2="${f.X(l.x)}" y2="${f.Y(f.y1)}"/>`;
       else g += `<line class="am-asymptote" x1="${f.X(f.x0)}" y1="${f.Y(l.y)}" x2="${f.X(f.x1)}" y2="${f.Y(l.y)}"/>`;
-      if (l.label) g += `<text class="am-curve-label" x="${'x' in l ? f.X(l.x) + 4 : f.X(f.x1) - 4}" y="${'x' in l ? f.Y(f.y1) + 12 : f.Y(l.y) - 5}" text-anchor="${'x' in l ? 'start' : 'end'}">${esc(l.label)}</text>`;
+      if (l.label) t += `<text class="am-curve-label" x="${('x' in l ? f.X(l.x) + 4 : f.X(f.x1) - 4) + (l.dx || 0)}" y="${('x' in l ? f.Y(f.y1) + 12 : f.Y(l.y) - 5) + (l.dy || 0)}" text-anchor="${'x' in l ? 'start' : 'end'}">${esc(l.label)}</text>`;
     }
     for (const s of spec.segments || []) g += `<line class="am-curve" x1="${f.X(s[0])}" y1="${f.Y(s[1])}" x2="${f.X(s[2])}" y2="${f.Y(s[3])}"/>`;
     for (const p of spec.points || []) {
       g += `<circle class="am-point${p.open ? ' am-open' : ''}" cx="${f.X(p.x)}" cy="${f.Y(p.y)}" r="4.5"/>`;
-      if (p.label) g += `<text class="am-point-label" x="${f.X(p.x) + (p.dx ?? 7)}" y="${f.Y(p.y) + (p.dy ?? -7)}">${esc(p.label)}</text>`;
+      if (p.label) t += `<text class="am-point-label" x="${f.X(p.x) + (p.dx ?? 7)}" y="${f.Y(p.y) + (p.dy ?? -7)}">${esc(p.label)}</text>`;
     }
-    for (const t of spec.labels || []) g += `<text class="am-point-label" x="${f.X(t.x)}" y="${f.Y(t.y)}" text-anchor="${t.anchor || 'start'}">${esc(t.text)}</text>`;
-    return g;
+    for (const l of spec.labels || []) t += `<text class="am-point-label" x="${f.X(l.x)}" y="${f.Y(l.y)}" text-anchor="${l.anchor || 'start'}">${esc(l.text)}</text>`;
+    return [g, t];
   }
   /** A data table for a question: { head?: [..], rows: [[..]], caption? }. Cells may contain $TeX$; text is escaped. */
   function table(t) {
@@ -254,12 +266,12 @@
   }
   /** A graph as an SVG string; `inner` adds layers (the drawing editor's). */
   function plot(spec, extra = {}) {
-    const f = frame(spec);
+    const f = frame(spec), [lines, words] = figure(spec, f);
     const clip = 'am-clip-' + Math.random().toString(36).slice(2, 8);
-    return `<svg class="am-graph${extra.className ? ' ' + extra.className : ''}" viewBox="0 0 ${f.W} ${f.H}" role="img" aria-label="${esc(spec.alt || spec.title || 'Graph')}" ${extra.attrs || ''}>
+    return `<svg class="am-graph${extra.className ? ' ' + extra.className : ''}" viewBox="0 0 ${f.W} ${f.H}"${f.narrow ? ` style="max-width:${(f.W / 5.2).toFixed(1)}%;margin-inline:auto"` : ''} role="img" aria-label="${esc(spec.alt || spec.title || 'Graph')}" ${extra.attrs || ''}>
       <defs><marker id="am-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="am-arrowhead"/></marker>
       <clipPath id="${clip}"><rect x="${f.pad.l}" y="${f.pad.t}" width="${f.W - f.pad.l - f.pad.r}" height="${f.H - f.pad.t - f.pad.b}"/></clipPath></defs>
-      ${spec.title ? `<title>${esc(spec.title)}</title>` : ''}${axes(spec, f)}<g clip-path="url(#${clip})">${figure(spec, f)}</g>${extra.inner || ''}</svg>`;
+      ${spec.title ? `<title>${esc(spec.title)}</title>` : ''}${axes(spec, f)}<g clip-path="url(#${clip})">${lines}</g>${words}${extra.inner || ''}</svg>`;
   }
 
   // ── Key Points from the coursebook ─────────────────────────────────────────────────────────────────────────────

@@ -15,7 +15,7 @@
       { "xMin": -0.5, "xMax": 10, "yMin": -100, "yMax": 2300, "yStep": 500, "xLabel": "t", "yLabel": "x", "alt": "A logistic curve x = 2000/(1 + 4e^(−t/2)) rising from 400 towards 2000",
         "curves": [ { "fn": "2000/(1+4exp(-x/2))", "from": 0, "to": 10, "accent": true } ],
         "lines": [ { "y": 2000, "label": "x = 2000" } ],
-        "points": [ { "x": 0, "y": 400, "label": "(0, 400)", "dx": 8, "dy": 4 } ],
+        "points": [ { "x": 0, "y": 400, "label": "(0, 400)", "dx": 12, "dy": 5 } ],
         "caption": "$\\dfrac{dx}{dt} = \\dfrac{x(2000 - x)}{4000}$: growth slows as $x$ approaches $2000$." }
     ]
   },

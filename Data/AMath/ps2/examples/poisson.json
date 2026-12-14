@@ -1,0 +1,518 @@
+{
+ "chapter": "ps2-poisson",
+ "version": 1,
+ "source": {
+  "book": "ps2",
+  "bookTitle": "Probability & Statistics 2 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 2,
+  "reproduction": "book"
+ },
+ "notes": "The coursebook's worked examples as printed (used with the school's permission): transcribed from the page images, then read line by line against the pages. Figures are cropped from the pages.",
+ "examples": [
+  {
+   "id": "2.1",
+   "section": "2.1",
+   "source": {
+    "printed": [
+     30
+    ],
+    "pdf": [
+     42
+    ]
+   },
+   "problem": [
+    {
+     "text": "The number of calls to a consumer hotline is modelled by a Poisson distribution with a mean call rate of six per minute. Calculate the probability that in a given minute there will be:"
+    },
+    {
+     "part": "a",
+     "text": "nine calls"
+    },
+    {
+     "part": "b",
+     "text": "three or fewer calls"
+    },
+    {
+     "part": "c",
+     "text": "more than one call"
+    },
+    {
+     "part": "d",
+     "text": "at least one call."
+    }
+   ],
+   "answer": [
+    {
+     "text": "$X \\sim \\mathrm{Po}(6)$",
+     "note": "Always state the random variable you are working with."
+    },
+    {
+     "part": "a",
+     "text": "$\\mathrm{P}(X = 9) = \\mathrm{e}^{-6}\\dfrac{6^9}{9!} = 0.0688$",
+     "note": "Apply the formula.",
+     "gap": true
+    },
+    {
+     "part": "b",
+     "text": "$\\mathrm{P}(X \\leqslant 3) = \\mathrm{e}^{-6}\\dfrac{6^0}{0!} + \\mathrm{e}^{-6}\\dfrac{6^1}{1!} + \\mathrm{e}^{-6}\\dfrac{6^2}{2!} + \\mathrm{e}^{-6}\\dfrac{6^3}{3!}$",
+     "gap": true
+    },
+    {
+     "text": "$= \\mathrm{e}^{-6}\\left(1 + 6 + \\dfrac{6^2}{2} + \\dfrac{6^3}{3!}\\right)$",
+     "note": "Note that ‘three or fewer’ includes three.\nFactorise out $\\mathrm{e}^{-6}$ to make the working more straightforward."
+    },
+    {
+     "text": "$= 0.151$"
+    },
+    {
+     "part": "c",
+     "text": "$\\mathrm{P}(X > 1) = 1 - \\left(\\mathrm{e}^{-6}\\dfrac{6^0}{0!} + \\mathrm{e}^{-6}\\dfrac{6^1}{1!}\\right) = 1 - 0.0174$",
+     "note": "Remember that the probability ‘greater than’ $= 1 -$ probability ‘less than or equal to’.",
+     "gap": true
+    },
+    {
+     "text": "$= 0.983$"
+    },
+    {
+     "part": "d",
+     "text": "$\\mathrm{P}(X \\geqslant 1) = 1 - \\mathrm{P}(X = 0) = 1 - \\mathrm{e}^{-6}\\dfrac{6^0}{0!}$",
+     "note": "Remember that $\\mathrm{P}(X \\geqslant 1) = \\mathrm{P}(X > 0)$.",
+     "gap": true
+    },
+    {
+     "text": "$= 1 - 0.00248 = 0.998$"
+    }
+   ]
+  },
+  {
+   "id": "2.2",
+   "section": "2.1",
+   "source": {
+    "printed": [
+     31
+    ],
+    "pdf": [
+     43
+    ]
+   },
+   "problem": [
+    {
+     "text": "A typesetter makes, on average, five errors per page of typing."
+    },
+    {
+     "part": "a",
+     "text": "State the assumptions made to model the average number of errors per page as a Poisson distribution."
+    },
+    {
+     "part": "b",
+     "text": "In a book with 200 pages, on how many pages would you expect to find, at most, two errors?"
+    }
+   ],
+   "answer": [
+    {
+     "part": "a",
+     "text": "Assumptions: errors occur independently, singly and at random.",
+     "note": "Clearly state your assumptions."
+    },
+    {
+     "part": "b",
+     "text": "$X \\sim \\mathrm{Po}(5)$",
+     "note": "First state the random variable. Remember that ‘at most’ means up to and including that value."
+    },
+    {
+     "text": "$\\mathrm{P}(X \\leqslant 2) = \\mathrm{e}^{-5}\\left(1 + 5 + \\dfrac{5^2}{2!}\\right) = 0.124652019\\ldots$"
+    },
+    {
+     "text": "$200 \\times 0.124652019\\ldots = 24.9$ or 25 pages"
+    }
+   ]
+  },
+  {
+   "id": "2.3",
+   "section": "2.2",
+   "source": {
+    "printed": [
+     34
+    ],
+    "pdf": [
+     46
+    ]
+   },
+   "problem": [
+    {
+     "text": "People arrive at random and independently at a post office at an average rate of two people every 5 minutes."
+    },
+    {
+     "text": "Work out the probability of:"
+    },
+    {
+     "part": "a",
+     "text": "three people arriving in a 10-minute period"
+    },
+    {
+     "part": "b",
+     "text": "more than four people arriving in a half-hour period"
+    },
+    {
+     "part": "c",
+     "text": "five people arriving in a 4-minute period"
+    },
+    {
+     "part": "d",
+     "text": "one person arriving in a 1-minute period."
+    }
+   ],
+   "answer": [
+    {
+     "part": "a",
+     "text": "$X \\sim \\mathrm{Po}(4)$",
+     "note": "First find the value of $\\lambda$; 10 minutes is double 5 minutes so $\\lambda$ is $2 \\times 2$."
+    },
+    {
+     "text": "$\\mathrm{P}(X = 3) = \\mathrm{e}^{-4}\\dfrac{4^3}{3!} = 0.195$"
+    },
+    {
+     "part": "b",
+     "text": "$X \\sim \\mathrm{Po}(12)$",
+     "note": "First find the value of $\\lambda$; half-hour $= 6 \\times 5$ minutes so $\\lambda$ is $6 \\times 2$.\nNote that $> 4$ doesn’t include the value 4.",
+     "gap": true
+    },
+    {
+     "text": "$\\mathrm{P}(X > 4) = 1 - \\mathrm{P}(X \\leqslant 4)$"
+    },
+    {
+     "text": "$= 1 - \\mathrm{e}^{-12}\\left(1 + 12 + \\dfrac{12^2}{2!} + \\dfrac{12^3}{3!} + \\dfrac{12^4}{4!}\\right)$"
+    },
+    {
+     "text": "$= 1 - 0.0076 = 0.9924$ or $0.992$"
+    },
+    {
+     "part": "c",
+     "text": "$X \\sim \\mathrm{Po}(1.6)$",
+     "note": "$\\lambda$ does not need to be either an exact multiple or an integer; here $\\lambda = \\dfrac{4}{5} \\times 2 = 1.6$."
+    },
+    {
+     "text": "$\\mathrm{P}(X = 5) = \\mathrm{e}^{-1.6}\\dfrac{1.6^5}{5!} = 0.0176$"
+    },
+    {
+     "part": "d",
+     "text": "$X \\sim \\mathrm{Po}(0.4)$",
+     "note": "First find the value of $\\lambda$; 1 minute is one-fifth of 5 minutes so $\\lambda = \\dfrac{1}{5} \\times 2 = 0.4$.\nThe time period can be smaller than the original period given.\nRemember the mean does not need to be a whole number."
+    },
+    {
+     "text": "$\\mathrm{P}(X = 1) = \\mathrm{e}^{-0.4}\\dfrac{0.4^1}{1!}$"
+    },
+    {
+     "text": "$= 0.268$"
+    }
+   ]
+  },
+  {
+   "id": "2.4",
+   "section": "2.2",
+   "source": {
+    "printed": [
+     34
+    ],
+    "pdf": [
+     46
+    ]
+   },
+   "problem": [
+    {
+     "text": "The number of breakages at a restaurant in a randomly chosen week can be modelled as a random variable having a Poisson distribution with mean 0.8."
+    },
+    {
+     "part": "a",
+     "text": "Work out the probability of the following."
+    },
+    {
+     "part": "i",
+     "text": "Exactly one breakage in 1 week."
+    },
+    {
+     "part": "ii",
+     "text": "Exactly one breakage in a randomly chosen 3-week period."
+    },
+    {
+     "part": "b",
+     "text": "The manager offers staff a bonus if there are no breakages in 6 consecutive weeks. What is the probability that staff receive a bonus?"
+    }
+   ],
+   "answer": [
+    {
+     "part": "a i",
+     "text": "$X \\sim \\mathrm{Po}(0.8)$",
+     "note": "Use the probability formula directly."
+    },
+    {
+     "text": "$\\mathrm{P}(X = 1) = \\mathrm{e}^{-0.8}\\dfrac{0.8^1}{1!} = 0.359$"
+    },
+    {
+     "part": "ii",
+     "text": "$X \\sim \\mathrm{Po}(2.4)$",
+     "note": "A randomly chosen 3-week period is a multiple of the interval."
+    },
+    {
+     "text": "$\\mathrm{P}(X = 1) = \\mathrm{e}^{-2.4}\\dfrac{2.4^1}{1!} = 0.218$"
+    },
+    {
+     "part": "b",
+     "text": "$X \\sim \\mathrm{Po}(0.8)$",
+     "note": "The two approaches highlight why you can use multiples of an interval.\nCalculate the probability of no breakages in 1 week then raise to power 6 for 6 weeks.\nOr find the average rate for 6 weeks, $6 \\times 0.8$, and use this average for a single 6-week interval."
+    },
+    {
+     "text": "$\\mathrm{P}(X = 0) = \\left(\\mathrm{e}^{-0.8}\\dfrac{0.8^0}{0!}\\right)^6 = 0.00823$"
+    },
+    {
+     "text": "Or $X \\sim \\mathrm{Po}(4.8)$"
+    },
+    {
+     "text": "$\\mathrm{P}(X = 0) = \\mathrm{e}^{-4.8}\\dfrac{4.8^0}{0!} = 0.00823$"
+    }
+   ]
+  },
+  {
+   "id": "2.5",
+   "section": "2.3",
+   "source": {
+    "printed": [
+     38
+    ],
+    "pdf": [
+     50
+    ]
+   },
+   "problem": [
+    {
+     "text": "A company produces electrical components. Past records show that the proportion of faulty components is 0.4%. Hari buys a box of 1000 electrical components. Using a suitable approximation, work out the probability that more than five components are faulty."
+    }
+   ],
+   "answer": [
+    {
+     "text": "Let the random variable $X$ be ‘the number of faulty components’. Then $X \\sim \\mathrm{B}(1000, 0.004)$.",
+     "note": "The situation is binomial.\nProbability $0.4\\% = \\dfrac{0.4}{100} = 0.004$\nPoisson approximation is suitable as $n$ is large, $p$ is small and $np = 1000 \\times 0.004 = 4$.\nFactorise out to simplify the working."
+    },
+    {
+     "text": "$\\mathrm{B}(1000, 0.004) \\approx \\mathrm{Po}(4)$"
+    },
+    {
+     "text": "$\\mathrm{P}(X > 5) = 1 - \\mathrm{P}(X \\leqslant 5)$"
+    },
+    {
+     "text": "$= 1 - \\mathrm{e}^{-4}\\left(\\dfrac{4^0}{0!} + \\dfrac{4^1}{1!} + \\dfrac{4^2}{2!} + \\dfrac{4^3}{3!} + \\dfrac{4^4}{4!} + \\dfrac{4^5}{5!}\\right)$"
+    },
+    {
+     "text": "$= 1 - 0.7851$"
+    },
+    {
+     "text": "$= 0.2150$"
+    }
+   ]
+  },
+  {
+   "id": "2.6",
+   "section": "2.4",
+   "source": {
+    "printed": [
+     42
+    ],
+    "pdf": [
+     54
+    ]
+   },
+   "problem": [
+    {
+     "text": "Over the years, a biologist notes that a species of turtle lays on average 60 eggs in each nest. The number of eggs laid in each nest follows a Poisson distribution, and is independent of the number of eggs laid in other nests."
+    },
+    {
+     "text": "Calculate the probability that in a randomly chosen nest there are:"
+    },
+    {
+     "part": "a",
+     "text": "exactly 50 eggs"
+    },
+    {
+     "part": "b",
+     "text": "over 74 eggs"
+    },
+    {
+     "part": "c",
+     "text": "40 eggs or fewer."
+    }
+   ],
+   "answer": [
+    {
+     "text": "Let $X$ be the random variable ‘number of eggs in a nest’.",
+     "note": "Always state the distribution you are using and any approximating distribution."
+    },
+    {
+     "text": "Then $X \\sim \\mathrm{Po}(60) \\approx \\mathrm{N}(60, 60)$."
+    },
+    {
+     "part": "a",
+     "text": "$\\mathrm{P}(X = 50) \\approx \\mathrm{P}\\left(\\dfrac{50.5 - 60}{\\sqrt{60}} \\leqslant Z \\leqslant \\dfrac{49.5 - 60}{\\sqrt{60}}\\right)$",
+     "note": "You could just use Poisson here; the question is included to highlight the process for a single value.",
+     "gap": true
+    },
+    {
+     "text": "$= \\Phi(-1.226) - \\Phi(-1.356)$"
+    },
+    {
+     "text": "$= (1 - 0.8899) - (1 - 0.9125) = 0.0226$"
+    },
+    {
+     "part": "b",
+     "text": "$\\mathrm{P}(X > 74) = 1 - \\mathrm{P}(X < 75) \\approx 1 - \\mathrm{P}\\left(Z \\leqslant \\dfrac{74.5 - 60}{\\sqrt{60}}\\right)$",
+     "note": "You could have written $1 - \\mathrm{P}(X \\leqslant 74)$.\n74.5 is the value you need to work with from writing either $< 75$ or $\\leqslant 74$.",
+     "gap": true
+    },
+    {
+     "text": "$= 1 - \\Phi(1.872) = 1 - 0.9693 = 0.0307$"
+    },
+    {
+     "part": "c",
+     "text": "$\\mathrm{P}(X \\leqslant 40) \\approx \\mathrm{P}\\left(Z \\leqslant \\dfrac{40.5 - 60}{\\sqrt{60}}\\right)$",
+     "gap": true
+    },
+    {
+     "text": "$= \\Phi(-2.517) = 1 - 0.9941 = 0.0059$"
+    }
+   ]
+  },
+  {
+   "id": "2.7",
+   "section": "2.5",
+   "source": {
+    "printed": [
+     43
+    ],
+    "pdf": [
+     55
+    ]
+   },
+   "problem": [
+    {
+     "text": "Records show that 1% of the population has a positive reaction to a test for a particular allergy. In a village, 120 people are tested and four people have a positive reaction. Test at the 5% level of significance if there is any evidence of an increase in the population with a positive reaction for this particular allergy."
+    }
+   ],
+   "answer": [
+    {
+     "text": "$X \\sim \\mathrm{B}(120, 0.01) \\approx \\mathrm{Po}(1.2)$",
+     "note": "State the distribution; $n$ is large and $np < 5$ so approximate to Poisson.\nState the null and alternative hypotheses.\nState the significance level of the test and whether one- or two-tailed.\nCalculate the probability.\nCompare the probability with the significance level.\nInterpret the result."
+    },
+    {
+     "text": "$\\mathrm{H}_0$: $\\lambda = 1.2$; $\\mathrm{H}_1$: $\\lambda > 1.2$"
+    },
+    {
+     "text": "5% significance level one-tailed test"
+    },
+    {
+     "text": "$\\mathrm{P}(X \\geqslant 4) = 1 - \\mathrm{P}(X \\leqslant 3)$"
+    },
+    {
+     "text": "$= 1 - \\mathrm{e}^{-1.2}\\left(\\dfrac{1.2^0}{0!} + \\dfrac{1.2^1}{1!} + \\dfrac{1.2^2}{2!} + \\dfrac{1.2^3}{3!}\\right)$"
+    },
+    {
+     "text": "$= 1 - 0.9662 = 3.38\\%$"
+    },
+    {
+     "text": "As $3.38\\% < 5\\%$, reject the null hypothesis."
+    },
+    {
+     "text": "There is evidence at the 5% level of significance to suggest that in this village there has been an increase in the population who react positively to a test for this particular allergy."
+    }
+   ]
+  },
+  {
+   "id": "2.8",
+   "section": "2.5",
+   "source": {
+    "printed": [
+     44
+    ],
+    "pdf": [
+     56
+    ]
+   },
+   "problem": [
+    {
+     "text": "Accidents on a stretch of road occur at the rate of seven each month. New traffic measures are put in place to reduce the number of accidents. In the following month, there are only two accidents."
+    },
+    {
+     "part": "a",
+     "text": "Test at the 5% level of significance if there is evidence that the new traffic measures have significantly reduced the number of accidents."
+    },
+    {
+     "part": "b",
+     "text": "Over a period of 6 months, there are 32 accidents. It is claimed the new traffic measures are no longer reducing the number of accidents."
+    },
+    {
+     "part": "i",
+     "text": "Test this claim at the 5% level of significance."
+    },
+    {
+     "part": "ii",
+     "text": "What would your conclusion be if you tested the claim at the 10% level of significance?"
+    }
+   ],
+   "answer": [
+    {
+     "part": "a",
+     "text": "$X \\sim \\mathrm{Po}(7)$",
+     "note": "State the distribution.\nState the null and alternative hypotheses.\nState the significance level of the test and whether one- or two-tailed.\nCalculate the probability.\nCompare the probability with the significance level.\nInterpret the result."
+    },
+    {
+     "text": "$\\mathrm{H}_0$: $\\lambda = 7$; $\\mathrm{H}_1$: $\\lambda < 7$"
+    },
+    {
+     "text": "5% level one-tailed test"
+    },
+    {
+     "text": "$\\mathrm{P}(X \\leqslant 2) = \\mathrm{e}^{-7}\\left(\\dfrac{7^0}{0!} + \\dfrac{7^1}{1!} + \\dfrac{7^2}{2!}\\right)$"
+    },
+    {
+     "text": "$= 0.0296 = 2.96\\%$"
+    },
+    {
+     "text": "As $2.96\\% < 5\\%$, reject the null hypothesis."
+    },
+    {
+     "text": "There is evidence to suggest the new traffic measures reduce the number of accidents."
+    },
+    {
+     "part": "b i",
+     "text": "$X \\sim \\mathrm{Po}(42) \\approx \\mathrm{N}(42, 42)$",
+     "note": "State the distribution and the approximating distribution.\nState the null and alternative hypotheses; since we are approximating to the normal distribution, use $\\mu$ and not $\\lambda$.\nState the significance level of the test and whether one- or two-tailed.\nCalculate the probability. Remember to use the continuity correction.\nCompare the probability with the significance level.\nInterpret the result.",
+     "gap": true
+    },
+    {
+     "text": "$\\mathrm{H}_0$: $\\mu = 42$; $\\mathrm{H}_1$: $\\mu < 42$"
+    },
+    {
+     "text": "5% level one-tailed test"
+    },
+    {
+     "text": "$\\mathrm{P}(X \\leqslant 32) = \\mathrm{P}\\left(Z \\leqslant \\dfrac{32.5 - 42}{\\sqrt{42}}\\right)$"
+    },
+    {
+     "text": "$= \\Phi(-1.466) = 1 - 0.9287 = 0.0713$"
+    },
+    {
+     "text": "As $7.13\\% > 5\\%$, accept the null hypothesis."
+    },
+    {
+     "text": "There is insufficient evidence to suggest the new traffic measures have reduced the number of accidents."
+    },
+    {
+     "part": "ii",
+     "text": "$7.31\\% < 10\\%$",
+     "note": "Show the relevant comparison; there is no need to carry out an additional calculation.\nInterpret the result."
+    },
+    {
+     "text": "There is evidence at the 10% significance level that the new traffic measures reduce the number of accidents."
+    }
+   ]
+  }
+ ]
+}

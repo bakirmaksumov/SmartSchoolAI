@@ -15,12 +15,15 @@ The PDFs are not in the repository. Set `AMATH_BOOKS` to the folder that holds t
 |---|---|
 | `index.json` | every worked example: `book`, `example` ("3.12"), `pdf` (page where it starts), `section` ("3.3") |
 | `raw/<book>-<chapter>-<n>.json` | one example as transcribed from the page (format below) |
-| `figs/` | figures cropped from the pages by `transcribe.py` (not in git; `build.py` copies them to `wwwroot`) |
+| `figs/` | figures cropped from the pages by `transcribe.py` or `crop.py` (not in git; `build.py` copies them to `wwwroot`) |
+| `crop.py <book> [<chapter>-<n>]` | crops the figures of `raw/` files again from the PDFs into `figs/` (after a box was corrected) |
 | `transcribe.py` | sends the page images of each example to a model (OpenRouter, paid) and writes `raw/` and `figs/` |
 | `build.py <book> <chapter>` | writes `Data/AMath/<book>/examples/<chapter>.json` from `raw/`, figures to `wwwroot/amath/examples/<book>/` |
-| `index.py` | rebuilds `index.json` from the books' text (`pdftotext -layout`) |
+| `index.py` | rebuilds `index.json` from the books' text (`pdftotext -layout`; `AMATH_BOOKS_TEXT` = their folder) |
+| `sections.json` | optional: `{"ps2-2.5": "2.3"}` when an example's section in `index.json` is wrong |
 
-Done: ps1 chapter 3 (15 examples). Still to do: everything else in `index.json`. The task for an assistant that
+Done: ps1 chapter 3 (15 examples) and Probability & Statistics 2, all six chapters (50 examples). Still to do: pm1,
+pm23 and the rest of ps1. The task for an assistant that
 transcribes from page images is in `TASK.md`.
 
 ## The raw format (one file per example)
@@ -47,10 +50,14 @@ transcribes from page images is in `TASK.md`.
 * `problem`: the question, before "Answer". `answer`: everything after it, top to bottom, one printed line per entry.
 * A block is `text` (maths in `$…$`, KaTeX), `table` (`head`: `col` = first column shaded, `row` = first row shaded,
   `none`) or `figure` (a picture in the book: `page` = PDF page, `box` = its box in thousandths of the page width and
-  height; the PNG is cropped from it).
+  height; the PNG is cropped from it). An optional `erase` list of boxes (same units) paints parts of the page white
+  before cropping, for a note's dotted leader that runs into the figure.
 * `part`: the printed sub-part label (a, b, ii …), left out of `text`. `note`: the book's shaded side note printed
   beside that line. `gap`: a visible gap before the line.
-* Exactly as printed: no corrections, no extra words, English. `\dfrac`, `\Sigma`, `\bar{x}`, `\mathrm{Var}`,
+* One printed line per entry is fine for prose too: `build.py` joins the lines of one sentence into one block (a line
+  that does not end a sentence, followed by one that goes on with it), so that the sentence is translated whole; a
+  line of working (`$= …$`, `$+ …$`) stays on its own line.
+* Exactly as printed: no corrections, no extra words, English (≈ where the book prints ≈). `\dfrac`, `\Sigma`, `\bar{x}`, `\mathrm{Var}`,
   `\mathrm{P}`, `\leqslant`, `\geqslant`, `\times`; a minus sign "-", not a dash. No markdown, no line breaks in `text`
   (a note may have `\n` between its paragraphs).
 
@@ -60,7 +67,8 @@ transcribes from page images is in `TASK.md`.
 2. `python scripts/amath-examples/build.py ps1 4` → `Data/AMath/ps1/examples/<chapter>.json`.
 3. Translate the new texts: `python scripts/amath-i18n/export_todo.py --append`, write `done/NNN.json`,
    `python scripts/amath-i18n/import_done.py` (see `scripts/amath-i18n/README.md`). Words inside `\text{}` go into
-   `scripts/amath-i18n/formula_text.json`.
+   `scripts/amath-i18n/formula_text.json`; a line that is only a formula is not translated, so a label such as
+   "P(Type I error)" is written before the `$…$`, not inside it.
 4. Tests: `dotnet test SmartSchoolAI.Tests` (`AMathCourseTests.BookExamples_*`, `AMathTranslationTests`) and
    `npm test -- --project=display amath-book-examples-display amath-i18n-display` in `E2E` (add the chapter to
    `chapters` in `amath-book-examples-display.spec.ts`).

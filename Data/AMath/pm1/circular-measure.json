@@ -14,7 +14,7 @@
       { "xMin": -1, "xMax": 5, "yMin": -1, "yMax": 5, "alt": "A sector of radius 4 with angle 1 radian: the arc is 4 long, the same as the radius",
         "curves": [ { "fn": "sqrt(16-x^2)", "from": 2.1612, "to": 4, "accent": true, "label": { "x": 3.7, "y": 2.6, "text": "arc = r" } } ],
         "segments": [ [ 0, 0, 4, 0 ], [ 0, 0, 2.1612, 3.3659 ] ],
-        "points": [ { "x": 0, "y": 0, "label": "O", "dx": -14, "dy": 14 } ], "labels": [ { "x": 0.75, "y": 0.35, "text": "1 rad" } ],
+        "points": [ { "x": 0, "y": 0 } ], "labels": [ { "x": 0.75, "y": 0.35, "text": "1 rad" } ],
         "caption": "One radian: the arc equals the radius." }
     ]
   },
@@ -76,7 +76,7 @@
         "figures": [ { "xMin": -1, "xMax": 7, "yMin": -1, "yMax": 7, "alt": "A sector of radius 6 with angle π/3, its arc and its chord",
           "curves": [ { "fn": "sqrt(36-x^2)", "from": 3, "to": 6, "accent": true, "label": { "x": 5.6, "y": 3.9, "text": "s = 6 · π/3 = 2π" } } ],
           "segments": [ [ 0, 0, 6, 0 ], [ 0, 0, 3, 5.1962 ], [ 6, 0, 3, 5.1962 ] ],
-          "points": [ { "x": 0, "y": 0, "label": "O", "dx": -14, "dy": 14 } ], "labels": [ { "x": 0.7, "y": 0.4, "text": "π/3" }, { "x": 3.4, "y": 2.2, "text": "chord 6" } ] } ]
+          "points": [ { "x": 0, "y": 0 } ], "labels": [ { "x": 0.7, "y": 0.4, "text": "π/3" }, { "x": 3.4, "y": 2.2, "text": "chord 6" } ] } ]
       },
       "worked": {
         "title": "Perimeter of a segment",
@@ -115,7 +115,8 @@
         "figures": [ { "xMin": -1, "xMax": 7, "yMin": -1, "yMax": 7, "alt": "The minor segment cut off by a chord: sector minus triangle",
           "curves": [ { "fn": "sqrt(36-x^2)", "from": 3, "to": 6, "accent": true } ],
           "segments": [ [ 0, 0, 6, 0 ], [ 0, 0, 3, 5.1962 ], [ 6, 0, 3, 5.1962 ] ],
-          "labels": [ { "x": 5.3, "y": 3.4, "text": "segment" }, { "x": 2.6, "y": 1.6, "text": "triangle" } ] } ]
+          "fills": [ { "points": [ [ 6, 0 ], [ 5.977, 0.523 ], [ 5.909, 1.042 ], [ 5.796, 1.553 ], [ 5.638, 2.052 ], [ 5.438, 2.536 ], [ 5.196, 3 ], [ 4.915, 3.441 ], [ 4.596, 3.857 ], [ 4.243, 4.243 ], [ 3.857, 4.596 ], [ 3.441, 4.915 ], [ 3, 5.196 ] ] } ],
+          "labels": [ { "x": 5.5, "y": 3.3, "text": "segment" }, { "x": 2.6, "y": 1.6, "text": "triangle" } ] } ]
       },
       "worked": {
         "title": "Area of a segment",

@@ -16,7 +16,7 @@
         "curves": [ { "fn": "3+2.5sqrt(1-((x-3)/2.5)^2)", "from": 0.5, "to": 5.5, "accent": true }, { "fn": "3-2.5sqrt(1-((x-3)/2.5)^2)", "from": 0.5, "to": 5.5, "accent": true },
           { "fn": "3+2.5sqrt(1-((x-5)/2.5)^2)", "from": 2.5, "to": 7.5 }, { "fn": "3-2.5sqrt(1-((x-5)/2.5)^2)", "from": 2.5, "to": 7.5 } ],
         "segments": [ [ 0, 0, 8, 0 ], [ 8, 0, 8, 6 ], [ 8, 6, 0, 6 ], [ 0, 6, 0, 0 ] ],
-        "labels": [ { "x": 1.6, "y": 5.2, "text": "A" }, { "x": 6.2, "y": 5.2, "text": "B" }, { "x": 4, "y": 3, "text": "A ∩ B", "anchor": "middle" }, { "x": 7.6, "y": 0.4, "text": "S", "anchor": "end" } ],
+        "labels": [ { "x": 1.56, "y": 5.22, "text": "A" }, { "x": 6.24, "y": 5.24, "text": "B" }, { "x": 4, "y": 3, "text": "A ∩ B", "anchor": "middle" }, { "x": 7.6, "y": 0.4, "text": "S", "anchor": "end" } ],
         "caption": "$P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$: the overlap is counted once." }
     ]
   },

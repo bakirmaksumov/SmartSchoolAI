@@ -13,7 +13,7 @@ sub-parts a/b/c, a note with several lines).
 ## What to do
 
 Transcribe EVERY worked example of the book listed in `index.json` (entries with that `"book"`), except those already
-in `scripts/amath-examples/raw/` (ps1 chapter 3 is done). One file per example: `raw/<book>-<chapter>-<n>.json`,
+in `scripts/amath-examples/raw/` (ps1 chapter 3 and all of ps2 are done). One file per example: `raw/<book>-<chapter>-<n>.json`,
 e.g. example 4.12 of ps2 → `raw/ps2-4-12.json`:
 
 ```json
@@ -42,7 +42,9 @@ e.g. example 4.12 of ps2 → `raw/ps2-4-12.json`:
    `\mathrm{N}(\mu, \sigma^2)`, `\mathrm{Po}(\lambda)`, `\mathrm{d}x`, `\dfrac{\mathrm{d}y}{\mathrm{d}x}`, `\int`,
    `^\circ`, `\sin \cos \tan \ln`; a minus sign "-", never an en dash. Words of the working (so, and, where, hence,
    therefore) stay outside `$...$`. A label at the start of a line goes outside the formula: `Variance $= ...$`,
-   not `$\text{Variance} = ...$`. A dollar amount: `$\$24$`.
+   not `$\text{Variance} = ...$`; the same for words inside P( ): `P(Type I error) $= ...$`. A dollar amount: `$\$24$`.
+   Copy each relation sign as printed: `\approx` where the book prints ≈ (often before a normal approximation),
+   not `=`; this was the most frequent slip in ps2.
 7. Read the page IMAGES, not only the PDF's text layer: the text layer loses Σ, fractions, powers and roots.
 8. Check each example before writing it: the numbers against the page, every `$` paired, every note on the line it
    is printed beside, nothing from outside the box, every example of the chapter present.

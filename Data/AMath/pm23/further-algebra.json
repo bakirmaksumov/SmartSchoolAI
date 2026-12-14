@@ -13,8 +13,8 @@
     ],
     "figures": [
       { "xMin": -1.5, "xMax": 1.5, "yMin": -1, "yMax": 6, "xStep": 0.5, "alt": "y = 1/(1 − x) and its approximation 1 + x + x², close together near x = 0",
-        "curves": [ { "fn": "1/(1-x)", "from": -1.5, "to": 0.85, "accent": true, "label": { "x": 0.45, "y": 5.2, "text": "y = 1/(1 − x)" } },
-          { "fn": "1+x+x^2", "from": -1.5, "to": 1.5, "dashed": true, "label": { "x": 1.0, "y": 2.4, "text": "1 + x + x²" } } ],
+        "curves": [ { "fn": "1/(1-x)", "from": -1.5, "to": 0.85, "accent": true, "label": { "x": 0.37, "y": 5.26, "text": "y = 1/(1 − x)" } },
+          { "fn": "1+x+x^2", "from": -1.5, "to": 1.5, "dashed": true, "label": { "x": 1.01, "y": 2.4, "text": "1 + x + x²" } } ],
         "lines": [ { "x": 1 } ],
         "caption": "The series $1 + x + x^2 + \\dots$ matches $\\dfrac{1}{1 - x}$ only for $|x| < 1$, and best near $0$." }
     ]
