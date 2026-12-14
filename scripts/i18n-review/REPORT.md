@@ -6598,6 +6598,102 @@ Pause означает временную остановку.
 
 Подтверждены результаты трёх проверок, а не три прибора.
 
+**ui · ru · Students who join the class from now on wait for your approval for this assignment.**
+
+Было: Ученики, которые присоединятся к классу с этого момента, будут ждать вашего одобрения на это задание.
+
+Стало: Ученики, которые присоединятся к классу с этого момента, получат это задание только с вашего одобрения.
+
+Одобрение требуется для выдачи задания.
+
+**ui · ru · Students who join the class later are no longer given this assignment.**
+
+Было: Ученики, присоединившиеся к классу позже, больше не получают это задание.
+
+Стало: Ученикам, которые присоединятся к классу позже, это задание больше выдаваться не будет.
+
+Условие относится к будущим ученикам.
+
+**ui · uz · Student's dates updated.**
+
+Было: O‘quvchining sanalari yangilandi.
+
+Стало: Bu o‘quvchi uchun topshiriqni boshlash va topshirish muddatlari yangilandi.
+
+Указано, какие сроки изменены.
+
+**ui · ru · Student's dates updated.**
+
+Было: Даты ученика обновлены.
+
+Стало: Сроки начала и сдачи задания для этого ученика обновлены.
+
+Форма меняет сроки задания.
+
+**ui · uz · Some of the selected questions are not available to you. Nothing was added.**
+
+Было: Tanlangan savollarning baʼzilari sizga mavjud emas. Hech narsa qo‘shilmadi.
+
+Стало: Tanlangan savollarning baʼzilaridan foydalana olmaysiz. Hech narsa qo‘shilmadi.
+
+Исправлено сочетание sizga mavjud emas.
+
+**ui · uz · {0}'s result has been reset. They can now retake the assignment.**
+
+Было: {0} natijasi bekor qilindi. Endi u topshiriqni qayta bajarishi mumkin.
+
+Стало: {0} ning natijasi bekor qilindi. Endi u topshiriqni qayta bajarishi mumkin.
+
+Для имени владельца результата нужен родительный падеж.
+
+**ui · uz · That question's data is malformed and couldn't be saved.**
+
+Было: Bu savol maʼlumotlari buzilgan, shuning uchun saqlab bo‘lmadi.
+
+Стало: Bu savol haqidagi maʼlumotlar noto‘g‘ri shaklda berilgan. Ularni saqlab bo‘lmadi.
+
+Сообщение указывает на неверную форму записи.
+
+**ui · ru · That question's data is malformed and couldn't be saved.**
+
+Было: Данные этого вопроса повреждены, сохранить их не удалось.
+
+Стало: Сведения о вопросе записаны в неверном виде. Сохранить их не удалось.
+
+Неверная форма записи не означает повреждения.
+
+**ui · uz · That teacher already owns this class.**
+
+Было: Bu sinf shu o‘qituvchiga tegishli.
+
+Стало: Bu sinf allaqachon shu o‘qituvchiga tegishli.
+
+Восстановлено already.
+
+**ui · uz · {0} is already a co-teacher on this class.**
+
+Было: {0} bu sinfda allaqachon yordamchi o‘qituvchi.
+
+Стало: {0} bu sinfda allaqachon boshqa o‘qituvchi bilan birga dars beradi.
+
+Совместное преподавание не означает работу помощником.
+
+**ui · uz · {0} added as a co-teacher.**
+
+Было: {0} yordamchi o‘qituvchi sifatida qo‘shildi.
+
+Стало: {0} sinfda birga dars beradigan o‘qituvchi sifatida qo‘shildi.
+
+Ошибочно указана роль помощника.
+
+**ui · uz · Co-teacher removed.**
+
+Было: Yordamchi o‘qituvchi olib tashlandi.
+
+Стало: Sinfda birga dars beradigan o‘qituvchi ro‘yxatdan chiqarildi.
+
+Ошибочно указана роль помощника.
+
 ## Где остановились
 
-Проверены ключи интерфейса 1–920 на обоих языках. Последний — `The gauge reads 6 m at the wall. Compare that with the 5 m wall height.`. Следующий — `Your gauge is at x = {0} m. Move it to the wall at x = 6 m.`.
+Проверены ключи интерфейса 1–989 на обоих языках. Последний — `Co-teacher removed.`. Следующий — `Accessibility settings updated.`.

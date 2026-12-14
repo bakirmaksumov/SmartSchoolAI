@@ -47,10 +47,11 @@
     "uz": "Boshlang‘ich nuqtani tanlash uchun tenglama ko‘rinishi va sizga kerak bo‘lgan maʼlumotdan foydalaning."
   },
   "Some of the selected questions are not available to you. Nothing was added.": {
-    "uz": "Tanlangan savollarning baʼzilari sizga mavjud emas. Hech narsa qo‘shilmadi."
+    "uz": "Tanlangan savollarning baʼzilaridan foydalana olmaysiz. Hech narsa qo‘shilmadi."
   },
   "That question's data is malformed and couldn't be saved.": {
-    "uz": "Bu savol maʼlumotlari buzilgan, shuning uchun saqlab bo‘lmadi."
+    "uz": "Bu savol haqidagi maʼlumotlar noto‘g‘ri shaklda berilgan. Ularni saqlab bo‘lmadi.",
+    "ru": "Сведения о вопросе записаны в неверном виде. Сохранить их не удалось."
   },
   "{0}'s details were updated.": {
     "uz": "{0} maʼlumotlari yangilandi."
@@ -355,5 +356,30 @@
   },
   "Three scans confirmed. A beam below, at and above the vertex gives 0, 1 and 2 reflections.": {
     "uz": "Uchta tekshiruv natijasi tasdiqlandi. Nur parabola uchidan pastda, uchi bilan bir balandlikda va uchidan yuqorida o‘tganda mos ravishda 0, 1 va 2 ta qaytish kuzatiladi."
+  },
+  "Students who join the class from now on wait for your approval for this assignment.": {
+    "ru": "Ученики, которые присоединятся к классу с этого момента, получат это задание только с вашего одобрения."
+  },
+  "Students who join the class later are no longer given this assignment.": {
+    "ru": "Ученикам, которые присоединятся к классу позже, это задание больше выдаваться не будет."
+  },
+  "Student's dates updated.": {
+    "uz": "Bu o‘quvchi uchun topshiriqni boshlash va topshirish muddatlari yangilandi.",
+    "ru": "Сроки начала и сдачи задания для этого ученика обновлены."
+  },
+  "{0}'s result has been reset. They can now retake the assignment.": {
+    "uz": "{0} ning natijasi bekor qilindi. Endi u topshiriqni qayta bajarishi mumkin."
+  },
+  "That teacher already owns this class.": {
+    "uz": "Bu sinf allaqachon shu o‘qituvchiga tegishli."
+  },
+  "{0} is already a co-teacher on this class.": {
+    "uz": "{0} bu sinfda allaqachon boshqa o‘qituvchi bilan birga dars beradi."
+  },
+  "{0} added as a co-teacher.": {
+    "uz": "{0} sinfda birga dars beradigan o‘qituvchi sifatida qo‘shildi."
+  },
+  "Co-teacher removed.": {
+    "uz": "Sinfda birga dars beradigan o‘qituvchi ro‘yxatdan chiqarildi."
   }
 }
