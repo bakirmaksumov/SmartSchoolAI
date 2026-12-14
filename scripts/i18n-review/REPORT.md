@@ -6670,30 +6670,72 @@ Pause означает временную остановку.
 
 Восстановлено already.
 
-**ui · uz · {0} is already a co-teacher on this class.**
+По решению пользователя сохранён термин yordamchi o‘qituvchi. Предложения к строкам 987–989 сняты.
 
-Было: {0} bu sinfda allaqachon yordamchi o‘qituvchi.
+**ui · uz · {0}'s work needs your review**
 
-Стало: {0} bu sinfda allaqachon boshqa o‘qituvchi bilan birga dars beradi.
+Было: {0} ishi tekshiruvingizni kutmoqda
 
-Совместное преподавание не означает работу помощником.
+Стало: {0} ning ishini tekshirishingiz kerak
 
-**ui · uz · {0} added as a co-teacher.**
+Исправлено оформление принадлежности при подстановке имени.
 
-Было: {0} yordamchi o‘qituvchi sifatida qo‘shildi.
+**ui · uz · Any time**
 
-Стало: {0} sinfda birga dars beradigan o‘qituvchi sifatida qo‘shildi.
+Было: Istalgan vaqt
 
-Ошибочно указана роль помощника.
+Стало: Butun davr
 
-**ui · uz · Co-teacher removed.**
+Фильтр охватывает весь период, а не произвольный момент.
 
-Было: Yordamchi o‘qituvchi olib tashlandi.
+**ui · uz · average {0}% over {1} graded**
 
-Стало: Sinfda birga dars beradigan o‘qituvchi ro‘yxatdan chiqarildi.
+Было: {1} ta baholangan bo‘yicha o‘rtacha {0}%
 
-Ошибочно указана роль помощника.
+Стало: Baholangan {1} ta ish bo‘yicha o‘rtacha natija {0}%
+
+После счётного слова пропущено существительное.
+
+**ui · uz · some personal dates**
+
+Было: baʼzi shaxsiy sanalar
+
+Стало: Ayrim o‘quvchilarga alohida muddat belgilangan
+
+Показаны индивидуальные сроки выполнения работы.
+
+**ui · ru · some personal dates**
+
+Было: есть личные даты
+
+Стало: У некоторых учеников свои сроки
+
+Речь о сроках задания.
+
+**ui · ru · Students have answered — changing questions would mis-align their marks**
+
+Было: Ученики уже ответили — изменение вопросов нарушит соответствие их баллов
+
+Стало: Ученики уже ответили. Если изменить вопросы, баллы могут оказаться привязаны к другим вопросам.
+
+В прежнем тексте пропущено, чему должны соответствовать баллы.
+
+**ui · uz · Personal dates**
+
+Было: Shaxsiy sanalar
+
+Стало: O‘quvchilar uchun alohida muddatlar
+
+Речь об индивидуальных сроках задания.
+
+**ui · ru · Personal dates**
+
+Было: Личные даты
+
+Стало: Индивидуальные сроки
+
+Речь о сроках начала и сдачи задания.
 
 ## Где остановились
 
-Проверены ключи интерфейса 1–989 на обоих языках. Последний — `Co-teacher removed.`. Следующий — `Accessibility settings updated.`.
+Проверены ключи интерфейса 1–1189 на обоих языках. Последний — `Yes`. Следующий — `No`.
