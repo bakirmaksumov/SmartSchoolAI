@@ -6202,6 +6202,49 @@ Tab обозначает вкладку браузера.
 
 Sync означает синхронизацию данных.
 
+
+## Дополнительная проверка
+
+**fixes-ui · ru · Ask your teacher for the 6-character invite code.**
+
+Было: Попросите у учителя 6-значный код приглашения.
+
+Стало: Попросите у учителя код из 6 символов приглашения.
+
+Код допускает буквы.
+
+**fixes-ui · ru · Enter the 6-character code from your teacher**
+
+Было: Введите 6-значный код от учителя
+
+Стало: Введите код из 6 символов от учителя
+
+Код допускает буквы.
+
+**fixes-ui · ru · 6-character code provided by your teacher**
+
+Было: 6-значный код от учителя
+
+Стало: код из 6 символов от учителя
+
+Код допускает буквы.
+
+**fixes-ui · uz · Wrong answer key, a typo, a diagram that didn't load — tell your **
+
+Было: Javob kaliti noto‘g‘ri, xato yozilgan yoki chizma yuklanmagan — o‘qituvchingizga bu savolda nima noto‘g‘riligini yozing.
+
+Стало: Javob kaliti noto‘g‘ri bo‘lsa, matnda imlo xatosi bo‘lsa yoki chizma yuklanmasa, bu haqda o‘qituvchingizga xabar bering.
+
+Уточнено, что опечатка относится к тексту вопроса.
+
+**fixes-ps2 · uz · Normal approximation**
+
+Было: Normal taqsimotga yaqinlashish
+
+Стало: Normal yaqinlashish
+
+Термин глоссария для нормального приближения — normal yaqinlashish.
+
 ## Где остановились
 
-Проверены по смыслу строки 1–240 обоих словарей интерфейса в порядке uz.json. Последний ключ — Preview mode — this is exactly what students see. Answering and submitting are disabled here.. Следующий — Practice — keep trying until you get it. Полный проход шаблонов по четырём файлам не выявил расхождений в числовых заполнителях вне строк с формулами. Проверка check_quality.py --dicts охватила 21 100 переводов и отметила 175 кандидатов. Флаги не считаются подтверждёнными ошибками. Сплошная смысловая проверка остальных строк и четырёх математических книг ещё не завершена.
+Проверены по смыслу первые 370 ключей интерфейса, до «AI is checking your steps…» включительно. Следующий ключ: Evaluation failed.. Автоматическая проверка напрямую по четырём словарям охватила 26 780 переводов. Построчная смысловая сверка остальной части интерфейса и всех четырёх книг остаётся незавершённой.
