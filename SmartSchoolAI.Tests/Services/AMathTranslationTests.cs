@@ -131,14 +131,17 @@ public class AMathTranslationTests
         NoFailures(twice, $"keys repeated in {file}");
     }
 
+    /// <summary>A formula with the words of its \\text{…} left out: they are translated (scripts/amath-i18n/formula_text.json).</summary>
+    private static string WithoutWords(string formula) => Regex.Replace(formula, @"\\(text|textbf)\{(?:[^{}]*\p{L}[^{}]*|[^{}\d]*)\}", @"\$1{…}");
+
     [Fact]
     public void A_translation_keeps_every_formula_unchanged()
     {
         var failures = new List<string>();
         foreach (var (language, english, text) in Pairs())
         {
-            var want = Mask(english).Parts.Order(StringComparer.Ordinal);
-            var got = Mask(text).Parts.Order(StringComparer.Ordinal);
+            var want = Mask(english).Parts.Select(WithoutWords).Order(StringComparer.Ordinal);
+            var got = Mask(text).Parts.Select(WithoutWords).Order(StringComparer.Ordinal);
             if (!want.SequenceEqual(got)) failures.Add($"{language}: {Short(english)} → {Short(text)}");
         }
         NoFailures(failures, "translations whose formulas changed");

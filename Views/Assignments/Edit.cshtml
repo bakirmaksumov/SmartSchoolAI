@@ -27,7 +27,7 @@
         <i class="bx bx-arrow-back"></i> @T["Back"]
     </a>
     <span class="fw-semibold text-truncate" style="max-width:260px;" id="assignTitleDisplay">@a.Title</span>
-    <span class="badge bg-@statusColor">@a.Status</span>
+    <span class="badge bg-@statusColor">@T[a.Status.ToString()]</span>
     <span class="badge bg-success d-none" id="savedBadge"><i class="bx bx-check me-1"></i>@T["Saved"]</span>
     <div class="ms-auto d-flex gap-2">
         <button class="btn btn-sm btn-outline-secondary" onclick="previewAsStudent()">
@@ -150,7 +150,7 @@
             @if (questions.Any())
             {
                 <div class="d-flex justify-content-end mb-2 small text-muted">
-                    <span><i class="bx bx-award me-1"></i>@T["Total:"] <strong>@totalMarks</strong> @(totalMarks == 1 ? "mark" : "marks")</span>
+                    <span><i class="bx bx-award me-1"></i>@T["Total:"] <strong>@totalMarks</strong> @(UiText.Current == UiText.English ? (totalMarks == 1 ? "mark" : "marks") : T["marks"])</span>
                 </div>
             }
             <div id="questionsList">

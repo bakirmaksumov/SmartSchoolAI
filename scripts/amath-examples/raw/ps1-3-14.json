@@ -1,0 +1,25 @@
+{
+ "id": "3.14",
+ "complete": true,
+ "problem": [
+  {
+   "text": "The standard deviation of the prices of a selection of brand-name products is $\\$24$. Imitations of these products are all sold at $25\\%$ of the brand-name price. Find the variance of the prices of the imitations."
+  }
+ ],
+ "answer": [
+  {
+   "text": "$\\mathrm{Var}(0.25x) = 0.25^2 \\times \\mathrm{Var}(x)$",
+   "note": "Denoting the brand-name prices by $x$ and the imitation prices by $0.25x$, we use the fact that $\\mathrm{Var}(ax) = a^2 \\times \\mathrm{Var}(x)$ to find $\\mathrm{Var}(0.25x)$."
+  },
+  {
+   "text": "$= 0.25^2 \\times 24^2$"
+  },
+  {
+   "text": "$= 36$"
+  }
+ ],
+ "pages": [
+  91,
+  92
+ ]
+}

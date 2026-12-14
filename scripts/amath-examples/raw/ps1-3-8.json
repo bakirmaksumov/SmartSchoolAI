@@ -1,0 +1,86 @@
+{
+ "id": "3.8",
+ "complete": true,
+ "problem": [
+  {
+   "text": "Calculate an estimate of the standard deviation of the heights of the $20$ children given in the following table."
+  },
+  {
+   "table": [
+    [
+     "Height (metres)",
+     "$1.2-$",
+     "$1.4-$",
+     "$1.5-1.7$"
+    ],
+    [
+     "No. children ($f$)",
+     "$2$",
+     "$12$",
+     "$6$"
+    ]
+   ],
+   "head": "col"
+  }
+ ],
+ "answer": [
+  {
+   "table": [
+    [
+     "Height (m)",
+     "$1.2-$",
+     "$1.4-$",
+     "$1.5-1.7$",
+     ""
+    ],
+    [
+     "No. children ($f$)",
+     "$2$",
+     "$12$",
+     "$6$",
+     "$\\Sigma f = 20$"
+    ],
+    [
+     "Mid-value ($x$)",
+     "$1.3$",
+     "$1.45$",
+     "$1.6$",
+     ""
+    ],
+    [
+     "$xf$",
+     "$2.6$",
+     "$17.4$",
+     "$9.6$",
+     "$\\Sigma xf = 29.6$"
+    ],
+    [
+     "$x^2f$",
+     "$3.38$",
+     "$25.23$",
+     "$15.36$",
+     "$\\Sigma x^2f = 43.97$"
+    ]
+   ],
+   "head": "col",
+   "note": "We extend the frequency table to include class mid-values ($x$), and to find the totals $\\Sigma f$, $\\Sigma xf$ and $\\Sigma x^2f$, as shown in the table opposite."
+  },
+  {
+   "text": "Estimate of standard deviation $= \\sqrt{\\dfrac{\\Sigma x^2f}{\\Sigma f} - \\bar{x}^2}$",
+   "gap": true
+  },
+  {
+   "text": "$= \\sqrt{\\dfrac{43.97}{20} - \\left(\\dfrac{29.6}{20}\\right)^2}$"
+  },
+  {
+   "text": "$= \\sqrt{0.0081}$"
+  },
+  {
+   "text": "$= 0.09\\text{ m}$"
+  }
+ ],
+ "pages": [
+  80,
+  81
+ ]
+}

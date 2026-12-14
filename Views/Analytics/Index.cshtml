@@ -175,7 +175,7 @@ else
             <div class="min-w-0">
               <div class="stat-label">@T["Needs review"]</div>
               <div class="stat-value" data-value>@Model.AwaitingReview</div>
-              <div class="stat-note">@(Model.AwaitingReview == 0 ? "nothing waiting" : "open to review")</div>
+              <div class="stat-note">@T[Model.AwaitingReview == 0 ? "nothing waiting" : "open to review"]</div>
             </div>
           </div>
         </a>

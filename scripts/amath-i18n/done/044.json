@@ -1,10 +1,10 @@
 {
   "t05783": {
-    "uz": "Kengliklari teng bo‘lmagan sinflar uchun modal interval",
+    "uz": "Kengliklari teng bo‘lmagan intervallar uchun modal interval",
     "ru": "Модальный интервал при разной ширине интервалов"
   },
   "t05784": {
-    "uz": "Kengliklari 20, 15 va 10 bo‘lgan sinflarning chastotalari mos ravishda 32, ⟦0⟧ va 17. O‘rtadagi sinf modal interval. Eng kichik ⟦1⟧ ni toping.",
+    "uz": "Kengliklari 20, 15 va 10 bo‘lgan intervallarning chastotalari mos ravishda 32, ⟦0⟧ va 17. O‘rtadagi interval modal interval. Eng kichik ⟦1⟧ ni toping.",
     "ru": "Ширина интервалов равна 20, 15 и 10, а частоты — 32, ⟦0⟧ и 17. Средний интервал является модальным. Найдите наименьшее значение ⟦1⟧."
   },
   "t05785": {
@@ -24,7 +24,7 @@
     "ru": "Превысить наибольшую из остальных плотностей частоты."
   },
   "t05789": {
-    "uz": "⟦0⟧ (chastotasi 20) va ⟦1⟧ (chastotasi 12) sinflar. Qaysi biri modal interval?",
+    "uz": "⟦0⟧ (chastotasi 20) va ⟦1⟧ (chastotasi 12) intervallar. Qaysi biri modal interval?",
     "ru": "Интервалы ⟦0⟧ (частота 20) и ⟦1⟧ (частота 12). Какой интервал является модальным?"
   },
   "t05790": {
@@ -36,7 +36,7 @@
     "ru": "Среднее значение"
   },
   "t05792": {
-    "uz": "O‘rta qiymat har bir qiymatdan foydalanadi. Chastotalar jadvalidan o‘rta qiymatni topish uchun har bir qiymatni uning chastotasiga ko‘paytiring; guruhlangan ma’lumotlarda esa sinf o‘rtalaridagi qiymatlardan foydalanib, taxminiy natija olinadi.",
+    "uz": "O‘rta qiymat har bir qiymatdan foydalanadi. Chastotalar jadvalidan o‘rta qiymatni topish uchun har bir qiymatni uning chastotasiga ko‘paytiring; guruhlangan ma’lumotlarda esa interval o‘rtalaridan foydalanib, taxminiy natija olinadi.",
     "ru": "При вычислении среднего значения используются все значения. По таблице частот умножьте каждое значение на его частоту; для сгруппированных данных используйте середины интервалов, получив оценку."
   },
   "t05793": {
@@ -208,7 +208,7 @@
     "ru": "На графике накопленных частот при общей частоте ⟦0⟧ медиана соответствует значению с номером ⟦1⟧."
   },
   "t05835": {
-    "uz": "Kinoteatrdan chiqayotgan yigirma kishining har biridan: “O‘tgan yil davomida kinoteatrga necha marta borgansiz?” deb so‘raldi. Ularning javoblari:\n⟦0⟧ va ⟦1⟧.\nBu ma’lumotlar uchun poya va barg diagrammasini tuzing va unga shartli belgi (kalit) kiriting.",
+    "uz": "Kinoteatrdan chiqayotgan yigirma kishining har biridan: «O‘tgan yil davomida kinoteatrga necha marta borgansiz?» deb so‘raldi. Ularning javoblari:\n⟦0⟧ va ⟦1⟧.\nBu ma’lumotlar uchun poya va barg diagrammasini tuzing va unga shartli belgi (kalit) kiriting.",
     "ru": "Двадцать человек, выходящих из кинотеатра, спрашивают: «Сколько раз вы ходили в кино за последний год?» Их ответы:\n⟦0⟧ и ⟦1⟧.\nПостройте диаграмму «ствол и листья» для этих данных и укажите ключ (условное обозначение)."
   },
   "t05836": {
@@ -356,8 +356,8 @@
     "ru": "В одном городе есть ⟦0⟧ зданий, представляющих исторический интерес. В следующей таблице указаны возраста этих зданий, округлённые до ближайших ⟦1⟧ лет.\n\n⟦2⟧"
   },
   "t05872": {
-    "uz": "Binolar soni eng ko‘p bo‘lgan sinfning quyi va yuqori chegaralarini yozing.",
-    "ru": "Запишите нижнюю и верхнюю границы класса, содержащего наибольшее число зданий."
+    "uz": "Binolar soni eng ko‘p bo‘lgan intervalning quyi va yuqori chegaralarini yozing.",
+    "ru": "Запишите нижнюю и верхнюю границы интервала, содержащего наибольшее число зданий."
   },
   "t05873": {
     "uz": "⟦0⟧ va ⟦1⟧ yil",
@@ -372,8 +372,8 @@
     "ru": "верхняя граница ="
   },
   "t05876": {
-    "uz": "To‘rtta sinf oralig‘ining kengliklarini yozing.",
-    "ru": "Укажите ширины четырёх промежутков классов."
+    "uz": "To‘rtta intervalning kengliklarini yozing.",
+    "ru": "Укажите ширины четырёх интервалов."
   },
   "t05877": {
     "uz": "Barchasi ⟦0⟧ yil",
@@ -397,14 +397,14 @@
   },
   "t05882": {
     "uz": "⟦1⟧ ta tibbiy namunaning massalari, ⟦0⟧ gramm, quyidagi jadvalda berilgan.\n\n⟦2⟧",
-    "ru": "Массы ⟦0⟧ граммов ⟦1⟧ медицинских выборок приведены в следующей таблице.\n\n⟦2⟧"
+    "ru": "Массы ⟦0⟧ граммов ⟦1⟧ медицинских проб приведены в следующей таблице.\n\n⟦2⟧"
   },
   "t05883": {
     "uz": "Jadvalda uchraydigan ⟦0⟧ ning qiymatini toping.",
     "ru": "Найдите значение ⟦0⟧, указанное в таблице."
   },
   "t05884": {
-    "uz": "Katakli qog‘ozga ma’lumotlarni tasvirlaydigan gistogramma chizing.",
+    "uz": "Millimetrli qog‘ozga ma’lumotlarni tasvirlaydigan gistogramma chizing.",
     "ru": "На миллиметровой бумаге начертите гистограмму, представляющую данные."
   },
   "t05885": {
@@ -413,7 +413,7 @@
   },
   "t05886": {
     "uz": "Massalari ⟦0⟧ va ⟦1⟧ gramm orasida bo‘lgan namunalar sonini baholang.",
-    "ru": "Вычислите оценку числа выборок, массы которых находятся в промежутке от ⟦0⟧ до ⟦1⟧ граммов."
+    "ru": "Вычислите оценку числа проб, массы которых находятся в промежутке от ⟦0⟧ до ⟦1⟧ граммов."
   },
   "t05887": {
     "uz": "Quyidagi jadvalda ⟦0⟧ nafar o‘g‘il bolaning va ⟦1⟧ nafar qizning bo‘ylari metrlarda ko‘rsatilgan.\n\n⟦2⟧",

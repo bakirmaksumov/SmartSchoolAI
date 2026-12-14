@@ -38,7 +38,7 @@
             }
             else
             {
-              <td class="text-center"><a href="@Model.Link("work", studentId: s.StudentId)">@s.Submitted of @s.Assigned</a></td>
+              <td class="text-center"><a href="@Model.Link("work", studentId: s.StudentId)">@T["{0} of {1}", s.Submitted, s.Assigned]</a></td>
               <td class="text-center">
                 @if (s.Overdue > 0) { <a class="badge bg-label-danger" href="@Model.Link("work", "overdue", studentId: s.StudentId)">@s.Overdue</a> }
                 else { <span class="text-muted">0</span> }

@@ -326,14 +326,14 @@
             {
               <div class="alert alert-success alert-dismissible mb-4" role="alert">
                 <i class="bx bx-check-circle me-1"></i> @T[TempData["Success"]?.ToString() ?? ""]
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@T["Close"]"></button>
               </div>
             }
             @if (TempData["Error"] != null)
             {
               <div class="alert alert-danger alert-dismissible mb-4" role="alert">
                 <i class="bx bx-error-circle me-1"></i> @T[TempData["Error"]?.ToString() ?? ""]
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@T["Close"]"></button>
               </div>
             }
             @if (TempData["ResetPasswordPlain"] != null)
@@ -343,7 +343,7 @@
                 @T["Password reset for"] <strong>@TempData["ResetPasswordFor"]</strong>.
                 @T["Give them this password now — it will not be shown again:"]
                 <code class="ms-1 fw-bold">@TempData["ResetPasswordPlain"]</code>
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@T["Close"]"></button>
               </div>
             }
 

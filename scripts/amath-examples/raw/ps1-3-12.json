@@ -1,0 +1,52 @@
+{
+ "id": "3.12",
+ "complete": true,
+ "problem": [
+  {
+   "text": "Eight values of $x$ are summarised by the totals $\\Sigma(x - 10)^2 = 1490$ and $\\Sigma(x - 10) = 100$."
+  },
+  {
+   "text": "Twelve values of $y$ are summarised by the totals $\\Sigma(y + 5)^2 = 5139$ and $\\Sigma(y + 5) = 234$."
+  },
+  {
+   "text": "Find the variance of the 20 values of $x$ and $y$ together."
+  }
+ ],
+ "answer": [
+  {
+   "text": "$\\bar{x} = \\dfrac{100}{8} + 10 = 22.5$, so $\\Sigma x = 8 \\times 22.5 = 180$.",
+   "note": "We find the totals $\\Sigma x$ and $\\Sigma x^2$."
+  },
+  {
+   "text": "$\\mathrm{Var}(x) = \\mathrm{Var}(x - 10) = \\dfrac{1490}{8} - \\left(\\dfrac{100}{8}\\right)^2 = 30$."
+  },
+  {
+   "text": "$\\dfrac{\\Sigma x^2}{8} - 22.5^2 = 30$, so $\\Sigma x^2 = 4290$."
+  },
+  {
+   "text": "$\\bar{y} = \\dfrac{234}{12} - 5 = 14.5$, so $\\Sigma y = 12 \\times 14.5 = 174$.",
+   "note": "We find the totals $\\Sigma y$ and $\\Sigma y^2$.",
+   "gap": true
+  },
+  {
+   "text": "$\\mathrm{Var}(y) = \\mathrm{Var}(y + 5) = \\dfrac{5139}{12} - \\left(\\dfrac{234}{12}\\right)^2 = 48$."
+  },
+  {
+   "text": "$\\dfrac{\\Sigma y^2}{12} - 14.5^2 = 48$, so $\\Sigma y^2 = 3099$."
+  },
+  {
+   "text": "$\\mathrm{Var}(x \\text{ and } y) = \\dfrac{\\Sigma x^2 + \\Sigma y^2}{8 + 12} - \\left(\\dfrac{\\Sigma x + \\Sigma y}{8 + 12}\\right)^2$",
+   "gap": true
+  },
+  {
+   "text": "$= \\dfrac{4290 + 3099}{20} - \\left(\\dfrac{180 + 174}{20}\\right)^2$"
+  },
+  {
+   "text": "$= 56.16$"
+  }
+ ],
+ "pages": [
+  88,
+  89
+ ]
+}

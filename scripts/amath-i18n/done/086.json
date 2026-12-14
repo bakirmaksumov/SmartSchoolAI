@@ -20,7 +20,7 @@
     "ru": "Результаты — целые числа, поэтому используйте 349.5: ⟦0⟧. Согласно центральной предельной теореме, ⟦1⟧ приблизительно имеет нормальное распределение (⟦2⟧ велико)."
   },
   "t09471": {
-    "uz": "Muayyan markadagi shamning yonish vaqti (daqiqalarda) o‘rta qiymati 90 va standart chetlanishi 15.6 bo‘lgan normal taqsimotga ega deb modellashtirilishi mumkin. Har biri avvalgi sham o‘chgandan so‘ng darhol yoqiladigan beshta shamdan iborat tasodifiy tanlanmaning jami yonish vaqti 500 daqiqa yoki undan kam bo‘lish ehtimolini toping.",
+    "uz": "Muayyan markadagi shamning yonish vaqti (minutlarda) o‘rta qiymati 90 va standart chetlanishi 15.6 bo‘lgan normal taqsimotga ega deb modellashtirilishi mumkin. Har biri avvalgi sham o‘chgandan so‘ng darhol yoqiladigan beshta shamdan iborat tasodifiy tanlanmaning jami yonish vaqti 500 minut yoki undan kam bo‘lish ehtimolini toping.",
     "ru": "Время горения свечи определённой марки в минутах можно моделировать нормальным распределением со средним значением 90 и стандартным отклонением 15.6. Найдите вероятность того, что случайная выборка из пяти свечей, каждую из которых зажигают сразу после того, как догорит предыдущая, будет гореть в общей сложности не более 500 минут."
   },
   "t09472": {
@@ -40,8 +40,8 @@
     "ru": "В спортивном клубе есть 12 одинаково талантливых детей. Джамиль хочет случайным образом выбрать одного из них, чтобы представить клуб. Дети пронумерованы числами 1, 2, 3 и так далее до 12. Затем Джамиль бросает два обычных правильных кубика, каждый из которых пронумерован от 1 до 6, и находит сумму выпавших очков. Он выбирает ребёнка, номер которого совпадает с суммой выпавших очков."
   },
   "t09476": {
-    "uz": "Nima uchun bu usul bolani tanlashda nosimmetrik ekanini tushuntiring.",
-    "ru": "Объясните, почему этот способ выбора ребёнка является несимметричным."
+    "uz": "Nima uchun bu bola tanlash usuli noxolis ekanini tushuntiring.",
+    "ru": "Объясните, почему этот способ выбора ребёнка является смещённым."
   },
   "t09477": {
     "uz": "B1 1-raqamli bolani tanlab bo‘lmaydi / yig‘indilar teng ehtimolli emas. B1 Masalan, 7 ning ehtimolligi ⟦0⟧, 2 ning esa ⟦1⟧.",
@@ -64,7 +64,7 @@
     "ru": "Любой подходящий способ: таблицы случайных чисел, пронумерованные бумажки, которые вытягивают из шляпы, функция генерации случайных чисел в калькуляторе или электронной таблице и т. д."
   },
   "t09482": {
-    "uz": "Dominic o‘z sinfidagi 150 nafar o‘quvchidan besh nafardan iborat tasodifiy tanlanma olmoqchi. U o‘quvchilarni 1 dan 150 gacha raqamlaydi. So‘ng kalkulyator yordamida 0 va 1 orasidagi beshta tasodifiy son hosil qiladi. Har bir tasodifiy sonni 150 ga ko‘paytiradi va o‘quvchi raqamini olish uchun natijani keyingi butun songacha yaxlitlaydi.",
+    "uz": "Dominic o‘z parallelidagi 150 nafar o‘quvchidan besh nafardan iborat tasodifiy tanlanma olmoqchi. U o‘quvchilarni 1 dan 150 gacha raqamlaydi. So‘ng kalkulyator yordamida 0 va 1 orasidagi beshta tasodifiy son hosil qiladi. Har bir tasodifiy sonni 150 ga ko‘paytiradi va o‘quvchi raqamini olish uchun natijani keyingi butun songacha yaxlitlaydi.",
     "ru": "Доминик хочет выбрать случайную выборку из пяти учеников из 150 учеников своего года обучения. Он нумерует учеников от 1 до 150. Затем с помощью калькулятора генерирует пять случайных чисел от 0 до 1. Он умножает каждое случайное число на 150 и округляет результат вверх до ближайшего целого числа, получая номер ученика."
   },
   "t09483": {
@@ -88,7 +88,7 @@
     "ru": "случайное число ="
   },
   "t09488": {
-    "uz": "3 ta ahamiyatli raqamgacha 0.687 dan 0.693 gacha bo‘lgan istalgan qiymat: ⟦0⟧.",
+    "uz": "3 ta qiymatli raqamgacha 0.687 dan 0.693 gacha bo‘lgan istalgan qiymat: ⟦0⟧.",
     "ru": "Любое значение от 0.687 до 0.693 (3 значащие цифры): ⟦0⟧."
   },
   "t09489": {
@@ -120,11 +120,11 @@
     "ru": "Найдите ⟦0⟧."
   },
   "t09496": {
-    "uz": "Jyothi o‘z sinfidagi 82 nafar o‘quvchidan 5 nafardan iborat vakillik tanlanmasini olmoqchi.",
+    "uz": "Jyothi o‘z parallelidagi 82 nafar o‘quvchidan 5 nafardan iborat vakillik tanlanmasini olmoqchi.",
     "ru": "Джоти хочет выбрать репрезентативную выборку из 5 учеников из 82 учеников своего года обучения."
   },
   "t09497": {
-    "uz": "U oshxonaga borib, o‘z sinfidagi besh nafar o‘quvchi o‘tirgan stolni tanlashni va shu besh kishini tanlanma sifatida olishni o‘ylaydi. Bu usul nima uchun qoniqarsiz ekaniga ikkita sabab keltiring.",
+    "uz": "U oshxonaga borib, o‘z parallelidagi besh nafar o‘quvchi o‘tirgan stolni tanlashni va shu besh kishini tanlanma sifatida olishni o‘ylaydi. Bu usul nima uchun qoniqarsiz ekaniga ikkita sabab keltiring.",
     "ru": "Она рассматривает возможность прийти в столовую, выбрать стол, за которым сидят пять учеников из её года обучения, и использовать этих пятерых в качестве выборки. Назовите две причины, по которым этот метод неудовлетворителен."
   },
   "t09498": {
@@ -140,7 +140,7 @@
     "ru": "Они, скорее всего, друзья, если сидят за одним столом; учитываются только люди, которые пользуются столовой."
   },
   "t09501": {
-    "uz": "Jyothi boshqa usuldan foydalanishga qaror qildi. U o‘z yilidagi barcha o‘quvchilarga 1 dan 82 gacha raqam berdi. So‘ng kalkulyatoridan foydalanib, quyidagi tasodifiy sonlarni hosil qildi: 231492 762305 346280. Bu sonlardan u 23, 14, 76, 5, 34 va 62 o‘quvchi raqamlarini oldi. Jyothi bu o‘quvchi raqamlarini tasodifiy sonlar ro‘yxatidan qanday olganini tushuntiring.",
+    "uz": "Jyothi boshqa usuldan foydalanishga qaror qildi. U o‘z parallelidagi barcha o‘quvchilarga 1 dan 82 gacha raqam berdi. So‘ng kalkulyatoridan foydalanib, quyidagi tasodifiy sonlarni hosil qildi: 231492 762305 346280. Bu sonlardan u 23, 14, 76, 5, 34 va 62 o‘quvchi raqamlarini oldi. Jyothi bu o‘quvchi raqamlarini tasodifiy sonlar ro‘yxatidan qanday olganini tushuntiring.",
     "ru": "Джоти решает использовать другой метод. Она нумерует всех учащихся своего года обучения от 1 до 82. Затем она использует калькулятор и получает следующие случайные числа: 231492 762305 346280. Из этих чисел она получает номера учащихся 23, 14, 76, 5, 34 и 62. Объясните, как Джоти получила эти номера учащихся из списка случайных чисел."
   },
   "t09502": {
@@ -200,7 +200,7 @@
     "ru": "Найдите ⟦0⟧."
   },
   "t09516": {
-    "uz": "Bosh to‘plamlar va tanlanmalar, tasodifiy tanlash usullari va nosimmetriklik, shuningdek, markaziy limit teoremasini o‘z ichiga olgan tanlanma o‘rta qiymatining taqsimoti.",
+    "uz": "Bosh to‘plamlar va tanlanmalar, tasodifiy tanlash usullari va noxolislik, shuningdek, markaziy limit teoremasini o‘z ichiga olgan tanlanma o‘rta qiymatining taqsimoti.",
     "ru": "Генеральные совокупности и выборки, методы случайного отбора и смещение, а также распределение выборочного среднего, включая центральную предельную теорему."
   },
   "t09517": {
@@ -212,8 +212,8 @@
     "ru": "различать генеральные совокупности, выборки, параметры и статистики"
   },
   "t09519": {
-    "uz": "nosimmetrik usullarni aniqlash va tasodifiy tanlanmani tanlash uchun tasodifiy sonlardan foydalanish",
-    "ru": "распознавать несимметричные методы и использовать случайные числа для отбора случайной выборки"
+    "uz": "noxolis usullarni aniqlash va tasodifiy tanlanmani tanlash uchun tasodifiy sonlardan foydalanish",
+    "ru": "распознавать смещённые методы и использовать случайные числа для отбора случайной выборки"
   },
   "t09520": {
     "uz": "normal bosh to‘plamlar uchun ⟦0⟧ dan foydalanish",
@@ -280,7 +280,7 @@
     "ru": "Каждая возможная выборка объёма ⟦0⟧ равновероятна."
   },
   "t09536": {
-    "uz": "Nosimmetriklik",
+    "uz": "Noxolislik",
     "ru": "Смещение"
   },
   "t09537": {
@@ -293,6 +293,6 @@
   },
   "t09539": {
     "uz": "Tanlanmaning o‘rta qiymati",
-    "ru": "Среднее значение выборки"
+    "ru": "Выборочное среднее"
   }
 }

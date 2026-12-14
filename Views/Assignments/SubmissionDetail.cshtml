@@ -92,7 +92,7 @@
           }
           else
           {
-            <span>@result.AttemptNumber of @result.Assignment.MaxAttempts</span>
+            <span>@T["{0} of {1}", result.AttemptNumber, result.Assignment.MaxAttempts]</span>
           }
         </span>
       </div>
@@ -129,7 +129,7 @@ else
   <div class="card mb-4">
     <div class="card-body">
       <h6 class="mb-2"><i class="bx bx-comment-detail me-1 text-primary"></i> @T["AI Summary"]</h6>
-      <p class="mb-0">@result.AiSummary</p>
+      <p class="mb-0">@SmartSchoolAI.Services.I18n.UiText.ScoreSummary(result.AiSummary)</p>
     </div>
   </div>
 }
@@ -209,7 +209,7 @@ else if (result.GradingPending)
               </div>
               <div class="text-end">
                 <span class="badge bg-label-@(isCorrect == true ? "success" : isCorrect == false ? "danger" : "secondary")">
-                  @(isCorrect == true ? "Correct" : isCorrect == false ? "Incorrect" : "Not Evaluated")
+                  @T[isCorrect == true ? "Correct" : isCorrect == false ? "Incorrect" : "Not Evaluated"]
                 </span>
                 @if (answer?.NeedsReview == true)
                 {

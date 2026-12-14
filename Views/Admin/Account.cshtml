@@ -16,7 +16,7 @@
   <div>
     <h4 class="fw-bold"><a href="/Admin/Users" class="text-muted fw-light">@T["Users /"]</a> @u.FullName</h4>
     <div class="d-flex flex-wrap gap-2 align-items-center mt-1" id="accountBadges">
-      <span class="badge bg-label-primary">@u.Role.Name</span>
+      <span class="badge bg-label-primary">@T[u.Role.Name]</span>
       @if (u.IsActive) { <span class="badge bg-label-success" data-account-status="active">@T["Active"]</span> }
       else { <span class="badge bg-label-secondary" data-account-status="inactive">@T["Deactivated"]</span> }
       @if (u.MustChangePassword) { <span class="badge bg-label-warning">@T["Must change password"]</span> }

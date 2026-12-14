@@ -123,4 +123,34 @@ public class UiTextTests
         }
         finally { CultureInfo.CurrentUICulture = before; }
     }
+
+    [Fact]
+    public void The_stored_score_line_is_read_back_and_other_texts_are_left_as_they_are()
+    {
+        var before = CultureInfo.CurrentUICulture;
+        try
+        {
+            CultureInfo.CurrentUICulture = UiText.Culture("en");
+            Assert.Equal("0 of 2 questions correct.", UiText.ScoreSummary("0 of 2 questions correct."));
+            Assert.Equal("1 of 3 questions correct · 2.5 of 7 marks.", UiText.ScoreSummary("1 of 3 questions correct · 2.5 of 7 marks."));
+            Assert.Equal("Well done on part (a).", UiText.ScoreSummary("Well done on part (a)."));
+            Assert.Null(UiText.ScoreSummary(null));
+        }
+        finally { CultureInfo.CurrentUICulture = before; }
+    }
+
+    [Fact]
+    public void The_score_lines_are_translated_with_all_their_numbers()
+    {
+        var keys = new[] { "{0} of {1} questions correct.", "{0} of {1} questions correct · {2} of {3} marks." };
+        foreach (var lang in new[] { "uz", "ru" })
+        {
+            var dict = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(Path.Combine(RepoI18n(), lang + ".json")))!;
+            foreach (var key in keys)
+            {
+                Assert.True(dict.TryGetValue(key, out var text) && text.Length > 0, $"{lang}: {key}");
+                for (var n = 0; key.Contains("{" + n + "}"); n++) Assert.Contains("{" + n + "}", text);
+            }
+        }
+    }
 }

@@ -9,7 +9,7 @@
   },
   "t04962": {
     "uz": "⟦1⟧ bo‘lganda, ⟦0⟧ iteratsiya formulasidan foydalanib, ⟦2⟧ ning qiymatini 3 ta qiymatli raqamgacha aniqlikda toping. Har bir iteratsiya natijasini 5 ta qiymatli raqamgacha yozing.",
-    "ru": "Используя итерационную формулу ⟦0⟧ и ⟦1⟧, найдите значение ⟦2⟧ с точностью до 3 значащих цифр. Укажите результат каждой итерации с точностью до 5 значащих цифр."
+    "ru": "Используя итерационную формулу ⟦0⟧ при ⟦1⟧, найдите значение ⟦2⟧ с точностью до 3 значащих цифр. Укажите результат каждой итерации с точностью до 5 значащих цифр."
   },
   "t04963": {
     "uz": "⟦0⟧ ekani berilgan, bunda ⟦1⟧ 1 dan katta o‘zgarmas.",
@@ -24,7 +24,7 @@
     "ru": "M1 интегрирование по частям. A1 ⟦0⟧. M1 пределы интегрирования. A1 ⟦1⟧. A1 преобразует выражение."
   },
   "t04966": {
-    "uz": "a-qismdagi tenglamaga asoslangan iteratsiya formulasidan foydalanib, ⟦0⟧ ning qiymatini verguldan keyingi 3 ta xonagacha aniqlikda toping. Boshlang‘ich qiymat sifatida 5 dan foydalaning va har bir iteratsiya natijasini verguldan keyingi 5 ta xonagacha yozing.",
+    "uz": "a banddagi tenglamaga asoslangan iteratsiya formulasidan foydalanib, ⟦0⟧ ning qiymatini verguldan keyingi 3 ta xonagacha aniqlikda toping. Boshlang‘ich qiymat sifatida 5 dan foydalaning va har bir iteratsiya natijasini verguldan keyingi 5 ta xonagacha yozing.",
     "ru": "Используя итерационную формулу, основанную на уравнении из пункта a, найдите значение ⟦0⟧ с точностью до 3 знаков после запятой. Используйте начальное значение 5 и указывайте результат каждой итерации с точностью до 5 знаков после запятой."
   },
   "t04967": {
@@ -36,24 +36,24 @@
     "ru": "Большинство уравнений — ⟦0⟧, ⟦1⟧ — нельзя решить точно. Вместо этого сначала найдите корень между двумя значениями, затем повторяйте формулу ⟦2⟧, результаты которой будут приближаться к нему."
   },
   "t04969": {
-    "uz": "Ildizni ikkita grafikning eskizini yasash yoki ishora o‘zgarishi orqali aniqlang",
-    "ru": "Найдите корень, построив эскизы двух графиков или используя смену знака"
+    "uz": "ildizni ikkita grafikning eskizini yasash yoki ishora o‘zgarishi orqali aniqlash",
+    "ru": "находить корень, строя эскизы двух графиков или используя смену знака"
   },
   "t04970": {
-    "uz": "Tenglamani ⟦0⟧ ko‘rinishiga keltiring",
-    "ru": "Преобразуйте уравнение к виду ⟦0⟧"
+    "uz": "tenglamani ⟦0⟧ ko‘rinishiga keltirish",
+    "ru": "преобразовывать уравнение к виду ⟦0⟧"
   },
   "t04971": {
-    "uz": "Ildizni berilgan aniqlikda topish uchun iteratsiya formulasidan foydalaning",
-    "ru": "Используйте итерационную формулу, чтобы найти корень с заданной точностью"
+    "uz": "ildizni berilgan aniqlikda topish uchun iteratsiya formulasidan foydalanish",
+    "ru": "использовать итерационную формулу, чтобы находить корень с заданной точностью"
   },
   "t04972": {
-    "uz": "Iteratsiya limitini qanoatlantiradigan tenglamani yozing",
-    "ru": "Укажите уравнение, которому удовлетворяет предел итерационного процесса"
+    "uz": "iteratsiya limiti qanoatlantiradigan tenglamani yozish",
+    "ru": "указывать уравнение, которому удовлетворяет предел итерационного процесса"
   },
   "t04973": {
-    "uz": "Matematik analiz va geometriyaga oid tenglamalarni iteratsiya yordamida tuzing va yeching",
-    "ru": "Составьте и решите методом итераций уравнения, возникающие в задачах на математический анализ и геометрию"
+    "uz": "Matematik analiz va geometriyaga oid tenglamalarni tuzish va iteratsiya yordamida yechish",
+    "ru": "составлять и решать методом итераций уравнения, возникающие в задачах на математический анализ и геометрию"
   },
   "t04974": {
     "uz": "x(n+1) = cos x(n) ning y = cos x va y = x kesishgan nuqtaga spiral bo‘lib yaqinlashishini ko‘rsatuvchi o‘rgimchak to‘ri diagrammasi",
@@ -160,7 +160,7 @@
     "ru": "Важность непрерывности"
   },
   "t05000": {
-    "uz": "⟦0⟧ ⟦1⟧ va ⟦2⟧ orasida ishorasini o‘zgartiradi, lekin ildizga ega emas — u asimptota bo‘ylab sakraydi.",
+    "uz": "⟦0⟧ ⟦1⟧ va ⟦2⟧ orasida ishorasini o‘zgartiradi, lekin ildizga ega emas — u asimptota orqali sakraydi.",
     "ru": "⟦0⟧ меняет знак между ⟦1⟧ и ⟦2⟧, но не имеет корня — график перескакивает через асимптоту."
   },
   "t05001": {
@@ -216,7 +216,7 @@
     "ru": "Один."
   },
   "t05014": {
-    "uz": "Asimptota bo‘ylab ishoraning o‘zgarishi",
+    "uz": "Asimptota orqali ishoraning o‘zgarishi",
     "ru": "Смена знака через асимптоту"
   },
   "t05015": {
@@ -384,8 +384,8 @@
     "ru": "Для тригонометрических итераций необходимо установить режим радиан."
   },
   "t05056": {
-    "uz": "Aylana segmenti",
-    "ru": "Сегмент окружности"
+    "uz": "Doira segmenti",
+    "ru": "Сегмент круга"
   },
   "t05057": {
     "uz": "Segmentning burchagi ⟦0⟧, ⟦1⟧ bilan. ⟦2⟧, ⟦3⟧ dan foydalanib, ⟦4⟧ ni verguldan keyingi 2 xona aniqligida toping.",
@@ -408,8 +408,8 @@
     "ru": "Стационарная (критическая) точка ⟦0⟧ при ⟦1⟧ удовлетворяет условию ⟦2⟧. Выполняйте итерации, начиная с ⟦3⟧, чтобы найти её с точностью до 2 знаков после запятой."
   },
   "t05062": {
-    "uz": "⟦0⟧, ⟦1⟧ oraliqda uzluksiz, ⟦3⟧ da ⟦2⟧ ildiz",
-    "ru": "⟦0⟧, ⟦1⟧ непрерывны; ⟦2⟧ — корень на ⟦3⟧"
+    "uz": "⟦0⟧, ⟦1⟧ uzluksiz ⟦2⟧ ⟦3⟧ da ildiz bor",
+    "ru": "⟦0⟧, ⟦1⟧ непрерывна ⟦2⟧ корень на ⟦3⟧"
   },
   "t05063": {
     "uz": "Iteratsiya",
@@ -420,8 +420,8 @@
     "ru": "Предел"
   },
   "t05065": {
-    "uz": "Darslikdagi bob oxiridagi takrorlash mashqi. Matn ko‘rinishida kiritilgan javoblar topshirganingizda tekshiriladi; eskizlar va isbotlarni o‘qituvchingiz tekshiradi. Savolda 2 xona so‘ralmagan bo‘lsa, burchaklarni graduslarda verguldan keyingi 1 xona aniqligida bering; so‘ralgan joylarda aniq qiymatlarni bering.",
-    "ru": "Итоговое упражнение главы в учебнике. Ответы, введённые с клавиатуры, проверяются при отправке; эскизы и доказательства проверяет учитель. Углы указывайте в градусах с точностью до 1 знака после запятой, если в задании не требуется 2; если требуется точное значение, укажите его."
+    "uz": "Darslikdagi bob yakunidagi takrorlash mashqi. Matn ko‘rinishida kiritilgan javoblar topshirganingizda tekshiriladi; eskizlar va isbotlarni o‘qituvchingiz tekshiradi. Savolda 2 xona so‘ralmagan bo‘lsa, burchaklarni graduslarda verguldan keyingi 1 xona aniqligida bering; so‘ralgan joylarda aniq qiymatlarni bering.",
+    "ru": "Упражнение для повторения в конце главы учебника. Ответы, введённые с клавиатуры, проверяются при отправке; эскизы и доказательства проверяет учитель. Углы указывайте в градусах с точностью до 1 знака после запятой, если в задании не требуется 2; если требуется точное значение, укажите его."
   },
   "t05066": {
     "uz": "⟦0⟧ grafigining ⟦1⟧ oraliqda eskizini yasang.",

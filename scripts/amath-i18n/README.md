@@ -55,7 +55,11 @@ python scripts/amath-i18n/import_done.py --update  # also replaces a dictionary 
 python scripts/amath-i18n/check_quality.py         # mechanical checks of done/: formulas, numbers, markup, English left, letters
 python scripts/amath-i18n/check_quality.py --dicts # the same for the merged dictionaries, and texts with no translation
 python scripts/amath-i18n/export_todo.py           # the task files again, for what is still missing
+python scripts/amath-i18n/export_todo.py --append  # only the new texts, as the next todo/NNN.json, after the last id
 ```
+
+Use `--append` while done/ holds translations that are not merged yet: without it the ids start again at t00001 and
+the old done/ files no longer match `todo/_map.json`.
 
 Without `--update` a text already in the dictionaries is never overwritten, so corrections made by hand stay; with it,
 done/ wins (correct the done/ file rather than the dictionary). `check_quality.py` changes nothing: it lists what a
@@ -63,3 +67,29 @@ person should read (a flag is not always an error: names, units such as mph, let
 `AMathTranslationTests` check the dictionaries in every build: every text of Data/AMath translated, formulas, tags and
 line breaks kept, no key twice, Uzbek in Latin letters with o‘ / g‘.
 `translate_amath.py` does the same with an AI model through OpenRouter (paid).
+
+## Words inside formulas
+
+A formula is kept as it is, but the English words inside its `\text{…}` (for example
+`P(\text{critical region} \mid H_0)`) are translated: `formula_text.json` maps each such word or phrase to its Uzbek
+and Russian text, and `import_done.py` applies it when it puts a formula back in place of its marker. Add the phrase
+there, not to a done/ file, and run `import_done.py --update`; `check_quality.py` compares formulas with the words
+inside `\text{}` set aside, so a translated word there is not reported as a changed formula.
+
+## Several meanings
+
+A term with several meanings takes the sense of the task, as in the glossary: range is *qiymatlar sohasi /
+множество значений* for a function, *variatsiya kengligi / размах* for data and *oraliq / промежуток* for the values
+of a random variable; class is *interval / интервал* for grouped data and *sinf / класс* for a school class; biased is
+*nosimmetrik / несимметричный* for a die or coin but *noxolis / смещённый* for a sampling method; reciprocal (1/x) is
+*teskari qiymat / обратная величина*, not the inverse function; tangent is *urinma / касательная* for a line and
+*tangens / тангенс* for tan x.
+
+## The coursebook's worked examples
+
+`Data/AMath/<book>/examples/<chapter>.json` holds a chapter's worked examples as printed in the coursebook (with the
+school's permission); the lesson shows them on a slide "Worked examples from the coursebook" after each section's own
+worked example, one at a time. A block is `text` (with `$…$`), `rows` (a table; `head` says which cells are headings)
+or `image` (a figure cropped from the page, under `wwwroot/amath/examples/<book>/`), with an optional `part` (a, b …),
+`note` (the book's side note) and `gap`. `text`, `note`, `alt` and table cells are translated like every other text.
+A label at the start of a line of working is written outside the formula ("Variance $= …$"), so that it is translated.

@@ -26,11 +26,11 @@
 <form method="get" class="card card-body mb-3" id="userFilters">
   <div class="row g-2 align-items-end">
     <div class="col-12 col-md-4"><label class="form-label small" for="q">@T["Search name or email"]</label>
-      <input type="search" class="form-control form-control-sm" id="q" name="q" value="@Model.Q" placeholder="e.g. Amira or @@school.uz" /></div>
+      <input type="search" class="form-control form-control-sm" id="q" name="q" value="@Model.Q" placeholder="@T["e.g. Amira or @school.uz"]" /></div>
     <div class="col-6 col-md-2"><label class="form-label small" for="role">@T["Role"]</label>
       <select class="form-select form-select-sm" id="role" name="role">
         <option value="">@T["All roles"]</option>
-        @foreach (var r in new[] { "Student", "Teacher", "Admin" }) { <option value="@r" selected="@(r == Model.Role)">@r</option> }
+        @foreach (var r in new[] { "Student", "Teacher", "Admin" }) { <option value="@r" selected="@(r == Model.Role)">@T[r]</option> }
       </select></div>
     <div class="col-6 col-md-2"><label class="form-label small" for="status">@T["Status"]</label>
       <select class="form-select form-select-sm" id="status" name="status">
@@ -67,7 +67,7 @@
           {
             <tr data-user="@u.Id" data-email="@u.Email">
               <td><a href="/Admin/Account/@u.Id" class="fw-semibold">@u.Name</a><div class="small text-muted">@u.Email</div></td>
-              <td><span class="badge bg-label-@RoleTone(u.Role)">@u.Role</span></td>
+              <td><span class="badge bg-label-@RoleTone(u.Role)">@T[u.Role]</span></td>
               <td class="small">
                 @if (u.Classes.Count == 0) { <span class="text-muted">—</span> }
                 else { @string.Join(", ", u.Classes.Take(3))@(u.Classes.Count > 3 ? $" +{u.Classes.Count - 3}" : "") }

@@ -68,11 +68,11 @@
     "ru": "⟦0⟧, ⟦1⟧, ⟦2⟧: стандартное отклонение 1.63."
   },
   "t08440": {
-    "uz": "AlphaArise bolalar guruhining besh a’zosining yoshi, ⟦0⟧ yil, shundayki, ⟦1⟧ va ⟦2⟧. BetaBeat bolalar guruhining yetti a’zosining yoshi, ⟦3⟧ yil, shundayki, ⟦4⟧ va ⟦5⟧.",
+    "uz": "AlphaArise yigitlar musiqa guruhining besh a’zosining yoshi, ⟦0⟧ yil, shundayki, ⟦1⟧ va ⟦2⟧. BetaBeat yigitlar musiqa guruhining yetti a’zosining yoshi, ⟦3⟧ yil, shundayki, ⟦4⟧ va ⟦5⟧.",
     "ru": "Возраст ⟦0⟧ лет пяти участников бой-бэнда AlphaArise таков, что ⟦1⟧ и ⟦2⟧. Возраст ⟦3⟧ лет семи участников бой-бэнда BetaBeat таков, что ⟦4⟧ и ⟦5⟧."
   },
   "t08441": {
-    "uz": "Ikki guruhdagi bolalarning o‘rta yoshlaridagi farq 1.8 yil ekanini ko‘rsating.",
+    "uz": "Ikki guruhdagi yigitlarning o‘rta yoshlaridagi farq 1.8 yil ekanini ko‘rsating.",
     "ru": "Покажите, что разность средних возрастов участников двух бой-бэндов равна 1.8 года."
   },
   "t08442": {
@@ -96,24 +96,24 @@
     "ru": "Два набора данных могут иметь одинаковое среднее значение, но при этом сильно различаться: один может быть сгруппирован тесно, а другой — иметь большой разброс. Меры разброса описывают этот разброс: размах и межквартильный размах находят по упорядоченным значениям, а дисперсию и стандартное отклонение — по каждому значению."
   },
   "t08447": {
-    "uz": "variatsiya kengligi, kvartillar, kvartillararo kenglik va protsentillarni toping",
-    "ru": "найдите размах, квартили, межквартильный размах и процентили"
+    "uz": "variatsiya kengligi, kvartillar, kvartillararo kenglik va protsentillarni topish",
+    "ru": "находить размах, квартили, межквартильный размах и процентили"
   },
   "t08448": {
-    "uz": "quti va mo‘ylov diagrammalarini, jumladan qiyshayishni ham, chizing va talqin qiling",
-    "ru": "постройте и интерпретируйте диаграммы размаха («ящик с усами»), включая асимметрию"
+    "uz": "quti va mo‘ylov diagrammalarini chizish va talqin qilish, jumladan asimmetriyani aniqlash",
+    "ru": "строить и интерпретировать диаграммы размаха («ящик с усами»), включая асимметрию"
   },
   "t08449": {
-    "uz": "ma’lumotlar, jadvallar va yig‘indilardan dispersiya hamda standart chetlanishni hisoblang",
-    "ru": "вычислите дисперсию и стандартное отклонение по данным, таблицам и суммам"
+    "uz": "ma’lumotlar, jadvallar va yig‘indilardan dispersiya hamda standart chetlanishni hisoblash",
+    "ru": "вычислять дисперсию и стандартное отклонение по данным, таблицам и суммам"
   },
   "t08450": {
-    "uz": "kodlangan yig‘indilar ⟦0⟧ va ⟦1⟧ dan foydalaning",
-    "ru": "используйте закодированные суммы ⟦0⟧ и ⟦1⟧"
+    "uz": "kodlangan yig‘indilar ⟦0⟧ va ⟦1⟧ dan foydalanish",
+    "ru": "использовать закодированные суммы ⟦0⟧ и ⟦1⟧"
   },
   "t08451": {
-    "uz": "ikkita ma’lumotlar to‘plamini birlashtiring va mos tarqoqlik ko‘rsatkichini tanlang",
-    "ru": "объедините два набора данных и выберите подходящую меру разброса"
+    "uz": "ikkita ma’lumotlar to‘plamini birlashtirish va mos tarqoqlik ko‘rsatkichini tanlash",
+    "ru": "объединять два набора данных и выбирать подходящую меру разброса"
   },
   "t08452": {
     "uz": "O‘rta qiymati 0 bo‘lgan ikkita taqsimot: baland va tor taqsimot (standart chetlanishi kichik) hamda past va keng taqsimot (standart chetlanishi katta)",
@@ -121,11 +121,11 @@
   },
   "t08453": {
     "uz": "Standart chetlanish 1",
-    "ru": "СКО 1"
+    "ru": "стандартное отклонение 1"
   },
   "t08454": {
     "uz": "Standart chetlanish 2",
-    "ru": "СКО 2"
+    "ru": "стандартное отклонение 2"
   },
   "t08455": {
     "uz": "O‘rta qiymat bir xil, tarqoqlik har xil.",
@@ -249,7 +249,7 @@
   },
   "t08485": {
     "uz": "Bitta qiymat ustunlik qiladi.",
-    "ru": "Одно значение имеет решающее значение."
+    "ru": "Одно значение определяет результат."
   },
   "t08486": {
     "uz": "3.2, 5.8, 1.9, 4.4, 2.7 sonlarining variatsiya kengligini toping.",
@@ -372,8 +372,8 @@
     "ru": "⟦0⟧ — используйте это, чтобы объединить группы или исключить значение."
   },
   "t08516": {
-    "uz": "Sinf o‘rtasi qiymatlaridan foydalaning; natija taxminiy bo‘ladi.",
-    "ru": "Используйте середины интервалов классов; результат является оценкой."
+    "uz": "Interval o‘rtalaridan foydalaning; natija taxminiy bo‘ladi.",
+    "ru": "Используйте середины интервалов; результат является оценкой."
   },
   "t08517": {
     "uz": "Sezgirlik",
@@ -408,7 +408,7 @@
     "ru": "Вычислите заново."
   },
   "t08525": {
-    "uz": "1.5 qiymatli 4 ta va 3.5 qiymatli 6 ta ma’lumot uchun standart chetlanishni 3 ta ahamiyatli raqamgacha toping.",
+    "uz": "1.5 qiymatli 4 ta va 3.5 qiymatli 6 ta ma’lumot uchun standart chetlanishni 3 ta qiymatli raqamgacha toping.",
     "ru": "Найдите стандартное отклонение для 4 значений, равных 1.5, и 6 значений, равных 3.5. Ответ дайте с точностью до 3 значащих цифр."
   },
   "t08526": {
@@ -416,7 +416,7 @@
     "ru": "Среднее значение равно 2.7; ⟦0⟧."
   },
   "t08527": {
-    "uz": "40 ta qiymat uchun ⟦0⟧ va ⟦1⟧. Standart chetlanishni 3 ta ahamiyatli raqamgacha toping.",
+    "uz": "40 ta qiymat uchun ⟦0⟧ va ⟦1⟧. Standart chetlanishni 3 ta qiymatli raqamgacha toping.",
     "ru": "Для 40 значений ⟦0⟧ и ⟦1⟧. Найдите стандартное отклонение с точностью до 3 значащих цифр."
   },
   "t08528": {

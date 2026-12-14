@@ -56,15 +56,15 @@
     "ru": "Типы данных; диаграммы «ствол и листья»; гистограммы с плотностью частоты; графики накопленных частот; выбор и сравнение представлений."
   },
   "t08194": {
-    "uz": "Hisoblashni boshlashdan oldin ma’lumotlarga qarang. Poya va barg diagrammasida har bir qiymat saqlanadi; gistogramma guruhlangan uzluksiz ma’lumotlarning shaklini ko‘rsatadi, bunda yuza chastotani ifodalaydi; jamlangan chastota grafigidan medianalar, kvartillar va «dan ko‘p nechta» ekanini aniqlash mumkin.",
-    "ru": "Прежде чем что-либо вычислять, посмотрите на данные. Диаграмма «ствол и листья» сохраняет каждое значение; гистограмма показывает форму сгруппированных непрерывных данных, где площадь обозначает частоту; график накопленных частот позволяет считывать медианы, квартили и «сколько больше чем»."
+    "uz": "Hisoblashni boshlashdan oldin ma’lumotlarga qarang. Poya va barg diagrammasida har bir qiymat saqlanadi; gistogramma guruhlangan uzluksiz ma’lumotlarning shaklini ko‘rsatadi, bunda yuza chastotani ifodalaydi; jamlangan chastota grafigidan medianalar, kvartillar va «berilgan qiymatdan nechtasi ko‘p» ekanini aniqlash mumkin.",
+    "ru": "Прежде чем что-либо вычислять, посмотрите на данные. Диаграмма «ствол и листья» сохраняет каждое значение; гистограмма показывает форму сгруппированных непрерывных данных, где площадь обозначает частоту; график накопленных частот позволяет считывать медианы, квартили и «сколько значений больше заданного»."
   },
   "t08195": {
     "uz": "ma’lumotlarni sifat yoki miqdoriy, diskret yoki uzluksiz deb tasniflash",
     "ru": "классифицировать данные как качественные или количественные, дискретные или непрерывные"
   },
   "t08196": {
-    "uz": "poya va barg diagrammalarini, jumladan, qarama-qarshi joylashtirilganlarini chizish va o‘qish",
+    "uz": "poya va barg diagrammalarini, jumladan, ikki tomonlamalarini chizish va o‘qish",
     "ru": "строить и читать диаграммы «ствол и листья», включая двусторонние"
   },
   "t08197": {
@@ -117,7 +117,7 @@
   },
   "t08209": {
     "uz": "Alohida qiymatlar yoki oraliqdagi istalgan qiymat.",
-    "ru": "Отдельные значения или любое значение из множества значений."
+    "ru": "Отдельные значения или любое значение из некоторого промежутка."
   },
   "t08210": {
     "uz": "Interval chegaralari",
@@ -164,7 +164,7 @@
     "ru": "Накопленные частоты равны 12 (меньше 20) и 42 (меньше 40). Сколько значений находится между 20 и 40?"
   },
   "t08221": {
-    "uz": "⟦0⟧ sinfining o‘rta nuqtasi nima?",
+    "uz": "⟦0⟧ intervalining o‘rta nuqtasi nima?",
     "ru": "Какова середина интервала ⟦0⟧?"
   },
   "t08222": {
@@ -196,7 +196,7 @@
     "ru": "Измерения: длины, время, массы — при записи их всегда округляют."
   },
   "t08229": {
-    "uz": "“1.86 litr 2 ta o‘nli xonagacha” degani ⟦0⟧.",
+    "uz": "«1.86 litr 2 ta o‘nli xonagacha» degani ⟦0⟧.",
     "ru": "«1.86 литра с точностью до 2 знаков после запятой» означает ⟦0⟧."
   },
   "t08230": {
@@ -204,11 +204,11 @@
     "ru": "Группировка"
   },
   "t08231": {
-    "uz": "Katta ma’lumotlar to‘plamlari sinflarga guruhlanadi, bunda alohida qiymatlar yo‘qoladi.",
+    "uz": "Katta ma’lumotlar to‘plamlari intervallarga guruhlanadi, bunda alohida qiymatlar yo‘qoladi.",
     "ru": "Большие наборы данных группируют по интервалам, теряя отдельные значения."
   },
   "t08232": {
-    "uz": "Uzunliklar eng yaqin cm gacha yaxlitlanib, ⟦0⟧, ⟦1⟧, … sinflarida qayd etiladi. ⟦2⟧ ning chegaralarini, kengligini va interval o‘rtasini toping.",
+    "uz": "Uzunliklar eng yaqin cm gacha yaxlitlanib, ⟦0⟧, ⟦1⟧, … intervallarida qayd etiladi. ⟦2⟧ ning chegaralarini, kengligini va interval o‘rtasini toping.",
     "ru": "Длины записывают с точностью до ближайшего cm и распределяют по интервалам ⟦0⟧, ⟦1⟧, …. Найдите границы, ширину и середину интервала ⟦2⟧."
   },
   "t08233": {
@@ -216,7 +216,7 @@
     "ru": "Границы ⟦0⟧ и ⟦1⟧"
   },
   "t08234": {
-    "uz": "Sinflar orasidagi o‘rta nuqta.",
+    "uz": "Intervallar orasidagi o‘rta nuqta.",
     "ru": "Посередине между интервалами."
   },
   "t08235": {
@@ -228,11 +228,11 @@
     "ru": "Разность и среднее значение."
   },
   "t08237": {
-    "uz": "Vaqtlar eng yaqin sekundgacha yaxlitlanib, ⟦0⟧, ⟦1⟧, … sinflarida qayd etiladi. ⟦2⟧ ning yuqori chegarasini toping.",
+    "uz": "Vaqtlar eng yaqin sekundgacha yaxlitlanib, ⟦0⟧, ⟦1⟧, … intervallarida qayd etiladi. ⟦2⟧ ning yuqori chegarasini toping.",
     "ru": "Время записывают с точностью до ближайшей секунды и распределяют по интервалам ⟦0⟧, ⟦1⟧, …. Найдите верхнюю границу ⟦2⟧."
   },
   "t08238": {
-    "uz": "Keyingi sinfgacha bo‘lgan masofaning yarmi.",
+    "uz": "Keyingi intervalgacha bo‘lgan masofaning yarmi.",
     "ru": "Посередине до следующего интервала."
   },
   "t08239": {
@@ -240,7 +240,7 @@
     "ru": "Количество учеников в классе — это:"
   },
   "t08240": {
-    "uz": "Sifatli",
+    "uz": "Sifat ma’lumotlari",
     "ru": "Качественные"
   },
   "t08241": {
@@ -444,12 +444,12 @@
     "ru": "Нанесите ⟦0⟧ на график."
   },
   "t08291": {
-    "uz": "“Dan ko‘p”",
+    "uz": "«Dan ko‘p»",
     "ru": "«Больше»"
   },
   "t08292": {
     "uz": "O‘qilgan qiymatni jamidan ayiring.",
-    "ru": "Вычтите отсчёт из общего количества."
+    "ru": "Вычтите считанное значение из общего количества."
   },
   "t08293": {
     "uz": "Protsentillar",
@@ -464,12 +464,12 @@
     "ru": "Оценки"
   },
   "t08296": {
-    "uz": "O‘qishlar qiymatlar intervallar ichida teng taqsimlangan deb faraz qiladi.",
+    "uz": "Grafikdan o‘qilgan qiymatlar intervallar ichida qiymatlar teng taqsimlangan degan farazga asoslanadi.",
     "ru": "Считается, что значения равномерно распределены внутри интервалов."
   },
   "t08297": {
     "uz": "Band xonalar soni",
-    "ru": "занятые комнаты"
+    "ru": "занятые номера"
   },
   "t08298": {
     "uz": "Jamlangan chastota",
@@ -477,7 +477,7 @@
   },
   "t08299": {
     "uz": "200 kun uchun jamlangan chastota egri chizig‘i; u 40 va 60 ta xona oralig‘ida tik ko‘tariladi",
-    "ru": "Кривая накопленной частоты для 200 дней, круто возрастающая между 40 и 60 комнатами"
+    "ru": "Кривая накопленной частоты для 200 дней, круто возрастающая между 40 и 60 занятыми номерами"
   },
   "t08300": {
     "uz": "Kvartilni o‘qish",
@@ -588,8 +588,8 @@
     "ru": "Диаграмма «ствол и листья»."
   },
   "t08327": {
-    "uz": "ustun yuzi ⟦0⟧ chastota",
-    "ru": "Площадь столбца ⟦0⟧ частота"
+    "uz": "ustun yuzasi ⟦0⟧ chastota",
+    "ru": "площадь столбца ⟦0⟧ частота"
   },
   "t08328": {
     "uz": "Jamlangan chastotadan kvartillar",
@@ -600,7 +600,7 @@
     "ru": "при ⟦1⟧ получаем ⟦0⟧"
   },
   "t08330": {
-    "uz": "Diskret ma’lumotlar faqat ma’lum qiymatlarni qabul qilishi mumkin.\nUzluksiz ma’lumotlar, ehtimol cheklangan qiymatlar sohasida, istalgan qiymatni qabul qilishi mumkin.",
-    "ru": "Дискретные данные могут принимать только определённые значения.\nНепрерывные данные могут принимать любые значения, возможно, в пределах ограниченного множества."
+    "uz": "Diskret ma’lumotlar faqat ma’lum qiymatlarni qabul qilishi mumkin.\nUzluksiz ma’lumotlar, ehtimol cheklangan oraliqda, istalgan qiymatni qabul qilishi mumkin.",
+    "ru": "Дискретные данные могут принимать только определённые значения.\nНепрерывные данные могут принимать любые значения, возможно, в ограниченном промежутке."
   }
 }

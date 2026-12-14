@@ -32,12 +32,12 @@
     "ru": "Утверждение"
   },
   "t08814": {
-    "uz": "Tasdiqlanadi: 8 g oraliq ichida joylashgan",
-    "ru": "подтверждается: 8 g находится в промежутке"
+    "uz": "tasdiqlanadi: 8 g oraliq ichida joylashgan",
+    "ru": "подтверждается: 8 g находится внутри интервала"
   },
   "t08815": {
-    "uz": "Tasdiqlanmaydi: 8 g oraliqdan tashqarida joylashgan",
-    "ru": "не подтверждается: 8 g находится вне промежутка"
+    "uz": "tasdiqlanmaydi: 8 g oraliqdan tashqarida joylashgan",
+    "ru": "не подтверждается: 8 g находится вне интервала"
   },
   "t08816": {
     "uz": "8 g ishonch oralig‘i ichida joylashgan, demak da’vo asosli.",
@@ -56,12 +56,12 @@
     "ru": "Производитель утверждает, что машина производит конфеты со средней массой 30 граммов. Используйте доверительный интервал, найденный в пункте i, чтобы сделать вывод об этом утверждении."
   },
   "t08820": {
-    "uz": "Tasdiqlanadi: 30 g oraliq ichida joylashgan",
-    "ru": "подтверждается: 30 g находится в промежутке"
+    "uz": "tasdiqlanadi: 30 g oraliq ichida joylashgan",
+    "ru": "подтверждается: 30 g находится внутри интервала"
   },
   "t08821": {
-    "uz": "Tasdiqlanmaydi: 30 g oraliqdan tashqarida joylashgan",
-    "ru": "не подтверждается: 30 g находится вне промежутка"
+    "uz": "tasdiqlanmaydi: 30 g oraliqdan tashqarida joylashgan",
+    "ru": "не подтверждается: 30 g находится вне интервала"
   },
   "t08822": {
     "uz": "30 g ishonch oralig‘idan tashqarida joylashgan, demak da’vo tasdiqlanmaydi.",
@@ -80,7 +80,7 @@
     "ru": "Доверительный интервал является переменной величиной: для разных выборок получаются разные интервалы."
   },
   "t08826": {
-    "uz": "⟦0⟧ kishidan iborat tasodifiy tanlanmadagi kishilardan internetdan foydalanishlari haqida so‘raldi. Ulardan 87 tasida yuqori tezlikdagi internet ulanishi bor edi. Yuqori tezlikdagi internet ulanishiga ega bo‘lganlar ulushi uchun bosh to‘plamdagi ishonch oralig‘i ⟦1⟧ ga teng.",
+    "uz": "⟦0⟧ kishidan iborat tasodifiy tanlanmadagi kishilardan internetdan foydalanishlari haqida so‘raldi. Ulardan 87 tasida yuqori tezlikdagi internet ulanishi bor edi. Bosh to‘plamda yuqori tezlikdagi internet ulanishiga ega bo‘lganlar ulushi uchun ishonch oralig‘i ⟦1⟧ ga teng.",
     "ru": "Случайную выборку из ⟦0⟧ человек опросили об использовании интернета. У 87 из них было высокоскоростное подключение к интернету. Доверительный интервал для доли генеральной совокупности, имеющей высокоскоростное подключение к интернету, равен ⟦1⟧."
   },
   "t08827": {
@@ -136,24 +136,24 @@
     "ru": "Выборка позволяет получить оценки среднего значения и дисперсии генеральной совокупности. Используя распределение среднего значения выборки, можно проверить гипотезу о среднем значении и построить интервал, содержащий истинное значение в заданной доле выборок, — доверительный интервал."
   },
   "t08840": {
-    "uz": "⟦0⟧ va ⟦1⟧ ning siljimagan baholarini hisoblang",
-    "ru": "Вычислите несмещённые оценки ⟦0⟧ и ⟦1⟧"
+    "uz": "⟦0⟧ va ⟦1⟧ ning siljimagan baholarini hisoblash",
+    "ru": "вычислять несмещённые оценки ⟦0⟧ и ⟦1⟧"
   },
   "t08841": {
     "uz": "⟦0⟧ yordamida bosh to‘plamning o‘rta qiymatini tekshirish",
-    "ru": "Проверьте гипотезу о среднем значении генеральной совокупности, используя ⟦0⟧"
+    "ru": "проверять гипотезу о среднем значении генеральной совокупности, используя ⟦0⟧"
   },
   "t08842": {
-    "uz": "kritik qiymatlarni va II tur xatolik ehtimolligini toping",
-    "ru": "Найдите критические значения и вероятность ошибки второго рода"
+    "uz": "kritik qiymatlarni va II tur xatolik ehtimolligini topish",
+    "ru": "находить критические значения и вероятность ошибки второго рода"
   },
   "t08843": {
-    "uz": "o‘rta qiymat uchun ishonch oralig‘ini tuzing va talqin qiling",
-    "ru": "Постройте и интерпретируйте доверительный интервал для среднего значения"
+    "uz": "o‘rta qiymat uchun ishonch oralig‘ini tuzish va talqin qilish",
+    "ru": "строить и интерпретировать доверительный интервал для среднего значения"
   },
   "t08844": {
-    "uz": "ulush uchun ishonch oralig‘ini tuzing va berilgan oraliqdan foydalanib teskari hisoblang",
-    "ru": "Постройте доверительный интервал для доли и выполните обратные вычисления, используя этот интервал"
+    "uz": "ulush uchun ishonch oralig‘ini tuzish va berilgan oraliqdan foydalanib teskari hisoblash",
+    "ru": "строить доверительный интервал для доли и выполнять обратные вычисления по известному интервалу"
   },
   "t08845": {
     "uz": "z = −1.96 va z = 1.96 orasidagi markaziy 95% qismi belgilangan standart normal taqsimot egri chizig‘i",
@@ -168,7 +168,7 @@
     "ru": "Несмещённая оценка"
   },
   "t08848": {
-    "uz": "Barcha tanlanmalar bo‘yicha olingan baholarning o‘rta qiymati bosh to‘plam qiymatiga teng bo‘ladi.",
+    "uz": "Barcha tanlanmalar bo‘yicha o‘rta qiymati bosh to‘plam qiymatiga teng bo‘lgan baholar.",
     "ru": "Оценки, среднее значение которых по всем выборкам равно значению соответствующего параметра генеральной совокупности."
   },
   "t08849": {
@@ -185,7 +185,7 @@
   },
   "t08852": {
     "uz": "Tanlanma o‘rta qiymatining standart chetlanishi.",
-    "ru": "Стандартное отклонение среднего значения выборки."
+    "ru": "Стандартное отклонение выборочного среднего."
   },
   "t08853": {
     "uz": "Ishonch oralig‘i",
@@ -220,7 +220,7 @@
     "ru": "Найдите ⟦0⟧ при ⟦1⟧."
   },
   "t08861": {
-    "uz": "⟦0⟧ ni 3 ta ahamiyatli raqamgacha toping.",
+    "uz": "⟦0⟧ ni 3 ta qiymatli raqamgacha toping.",
     "ru": "Найдите ⟦0⟧ с точностью до 3 значащих цифр."
   },
   "t08862": {
@@ -233,7 +233,7 @@
   },
   "t08864": {
     "uz": "Tanlanma o‘rta qiymati bosh to‘plam o‘rta qiymatini siljimagan holda baholaydi. Dispersiya uchun ⟦1⟧ o‘rniga ⟦0⟧ ga bo‘ling.",
-    "ru": "Выборочное среднее значение является несмещённой оценкой среднего значения генеральной совокупности. Для дисперсии делите на ⟦0⟧, а не на ⟦1⟧."
+    "ru": "Выборочное среднее является несмещённой оценкой среднего значения генеральной совокупности. Для дисперсии делите на ⟦0⟧, а не на ⟦1⟧."
   },
   "t08865": {
     "uz": "Tanlanma dispersiyasidan",
@@ -280,20 +280,20 @@
     "ru": "Для 10 значений ⟦0⟧ и ⟦1⟧. Найдите несмещённую оценку дисперсии."
   },
   "t08876": {
-    "uz": "Bosh to‘plam o‘rta qiymatini gipotezalar yordamida tekshirish",
+    "uz": "Bosh to‘plam o‘rta qiymati bo‘yicha gipotezalarni tekshirish",
     "ru": "Проверка гипотезы о среднем значении генеральной совокупности"
   },
   "t08877": {
-    "uz": "⟦0⟧ farazida tanlanma o‘rta qiymati ⟦1⟧ ga teng. Standartlashtiring va kritik qiymat bilan taqqoslang — yoki ⟦2⟧ ning o‘zi uchun kritik qiymatni toping.",
-    "ru": "При ⟦0⟧ выборочное среднее значение равно ⟦1⟧. Стандартизируйте и сравните с критическим значением — или найдите критическое значение для ⟦2⟧."
+    "uz": "⟦0⟧ farazida tanlanma o‘rta qiymati ⟦1⟧ taqsimotga ega. Standartlashtiring va kritik qiymat bilan taqqoslang — yoki ⟦2⟧ ning o‘zi uchun kritik qiymatni toping.",
+    "ru": "При ⟦0⟧ выборочное среднее имеет распределение ⟦1⟧. Стандартизируйте и сравните с критическим значением — или найдите критическое значение для самого ⟦2⟧."
   },
   "t08878": {
     "uz": "Bir yoki ikki tomonlama",
-    "ru": "Один или два хвоста"
+    "ru": "Односторонний или двусторонний критерий"
   },
   "t08879": {
     "uz": "«Oshgan» yoki «kamaygan» bir tomonlama testni, «o‘zgargan» esa ikki tomonlama testni bildiradi.",
-    "ru": "«Увеличилось» или «уменьшилось» означает один хвост; «изменилось» — два."
+    "ru": "«Увеличилось» или «уменьшилось» означает односторонний критерий; «изменилось» — двусторонний."
   },
   "t08880": {
     "uz": "Kritik qiymatlar",
@@ -301,10 +301,10 @@
   },
   "t08881": {
     "uz": "Bir tomonlama testda 5%: 1.645; ikki tomonlama testda 5%: 1.96; bir tomonlama testda 1%: 2.326.",
-    "ru": "5%: односторонний тест — 1.645; 5%: двусторонний тест — 1.96; 1%: односторонний тест — 2.326."
+    "ru": "5%, односторонний критерий: 1.645; 5%, двусторонний критерий: 1.96; 1%, односторонний критерий: 2.326."
   },
   "t08882": {
-    "uz": "II turdagi xato",
+    "uz": "II tur xatolik",
     "ru": "Ошибка второго рода"
   },
   "t08883": {
@@ -320,20 +320,20 @@
     "ru": "Нормальная генеральная совокупность или большая выборка (центральная предельная теорема); ⟦0⟧ известно или оценено."
   },
   "t08886": {
-    "uz": "Zaryadlash vaqtlari",
+    "uz": "Quvvatlanish vaqtlari",
     "ru": "Время зарядки"
   },
   "t08887": {
-    "uz": "Da’voga ko‘ra, o‘rta qiymat 60 minut, standart chetlanish esa 3.1. Sakkizta telefonning o‘rtacha vaqti 62.5 minut. O‘rta qiymat da’voda ko‘rsatilganidan kattaroq ekanini 5% darajada tekshiring.",
+    "uz": "Da’voga ko‘ra, o‘rta qiymat 60 minut, standart chetlanish esa 3.1. Sakkizta telefonning o‘rtacha vaqti 62.5 minut. O‘rta qiymat da’voda ko‘rsatilganidan kattaroq ekanini 5% ahamiyatlilik darajasida tekshiring.",
     "ru": "Согласно утверждению, среднее время составляет 60 минут, а стандартное отклонение — 3.1. Среднее время для восьми телефонов составляет 62.5 минуты. Проверьте на уровне значимости 5%, превышает ли среднее время заявленное."
   },
   "t08888": {
     "uz": "Bir tomonlama test.",
-    "ru": "Односторонняя проверка."
+    "ru": "Односторонний критерий."
   },
   "t08889": {
-    "uz": "⟦0⟧ ni rad eting: zaryadlash ko‘proq vaqt olishi haqida dalil bor",
-    "ru": "Отклоните ⟦0⟧: есть основания считать, что зарядка занимает больше времени."
+    "uz": "⟦0⟧ ni rad eting: quvvatlanish ko‘proq vaqt olishi haqida dalil bor",
+    "ru": "Отклонить ⟦0⟧: есть основания считать, что зарядка занимает больше времени"
   },
   "t08890": {
     "uz": "Masala mazmuniga ko‘ra.",
@@ -352,7 +352,7 @@
     "ru": "⟦0⟧, результат статистически незначим."
   },
   "t08894": {
-    "uz": "Tanlanma o‘rta qiymatining standart og‘ishi ⟦0⟧ ga teng: ⟦1⟧.",
+    "uz": "Tanlanma o‘rta qiymatining standart chetlanishi ⟦0⟧ ga teng: ⟦1⟧.",
     "ru": "Стандартное отклонение выборочного среднего равно ⟦0⟧: ⟦1⟧."
   },
   "t08895": {
@@ -369,7 +369,7 @@
   },
   "t08898": {
     "uz": "⟦0⟧ taqsimotini teskari talqin qiling: tanlanmalarning 95% ida haqiqiy o‘rta qiymat ⟦2⟧ dan ⟦1⟧ ta standart xatolik doirasida bo‘ladi.",
-    "ru": "Для распределения ⟦0⟧: в 95% выборок истинное среднее значение находится на расстоянии не более ⟦1⟧ стандартных ошибок от ⟦2⟧."
+    "ru": "Рассуждение о распределении ⟦0⟧ можно обратить: в 95% выборок истинное среднее значение находится на расстоянии не более ⟦1⟧ стандартных ошибок от ⟦2⟧."
   },
   "t08899": {
     "uz": "Noma’lum ⟦0⟧",
@@ -445,7 +445,7 @@
   },
   "t08917": {
     "uz": "O‘rta nuqta",
-    "ru": "Середина отрезка"
+    "ru": "Середина интервала"
   },
   "t08918": {
     "uz": "Ulush uchun oraliqning markazi ⟦0⟧ ga teng.",
@@ -457,14 +457,14 @@
   },
   "t08920": {
     "uz": "Kenglikning yarmini standart xatolikka bo‘lish natijasida ⟦0⟧ hosil bo‘ladi, bundan foydalanib ishonch darajasi aniqlanadi.",
-    "ru": "Половина длины интервала, делённая на стандартную ошибку, даёт ⟦0⟧, отсюда следует доверительный уровень."
+    "ru": "Половина длины интервала, делённая на стандартную ошибку, даёт ⟦0⟧, отсюда следует уровень доверия."
   },
   "t08921": {
     "uz": "⟦0⟧ ni topish",
     "ru": "Нахождение ⟦0⟧"
   },
   "t08922": {
-    "uz": "⟦1⟧ soni ma’lum bo‘lganda ⟦0⟧ ni toping.",
+    "uz": "⟦1⟧ soni ma’lum bo‘lganda ⟦0⟧.",
     "ru": "⟦0⟧, когда известно число ⟦1⟧."
   },
   "t08923": {
@@ -477,11 +477,11 @@
   },
   "t08925": {
     "uz": "⟦0⟧ kishidan 108 tasi ha deb javob berdi; oraliq ⟦1⟧ ga teng. ⟦2⟧ ni va ishonch darajasini toping.",
-    "ru": "108 из ⟦0⟧ человек отвечают «да»; интервал равен ⟦1⟧. Найдите ⟦2⟧ и доверительный уровень."
+    "ru": "108 из ⟦0⟧ человек отвечают «да»; интервал равен ⟦1⟧. Найдите ⟦2⟧ и уровень доверия."
   },
   "t08926": {
     "uz": "O‘rta nuqta.",
-    "ru": "Середина отрезка."
+    "ru": "Середина интервала."
   },
   "t08927": {
     "uz": "Yarim kenglikning standart xatolikka nisbati.",
@@ -492,7 +492,7 @@
     "ru": "⟦0⟧: 94%-й интервал"
   },
   "t08929": {
-    "uz": "250 kishidan 30 tasi chap qo‘lli. Ulush uchun 95% li oraliqning quyi chegarasini 3 o‘nli kasr xonasigacha toping.",
+    "uz": "250 kishidan 30 tasi chapqo‘l. Ulush uchun 95% li oraliqning quyi chegarasini 3 o‘nli kasr xonasigacha toping.",
     "ru": "Из 250 человек 30 — левши. Найдите нижнюю границу 95%-го интервала для доли с точностью до 3 знаков после запятой."
   }
 }

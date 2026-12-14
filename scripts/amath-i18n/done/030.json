@@ -73,7 +73,7 @@
   },
   "t03761": {
     "uz": "Asosiy qiymatlar sohasi",
-    "ru": "Главное множество значений"
+    "ru": "Промежуток главных значений"
   },
   "t03762": {
     "uz": "⟦1⟧ ni ⟦2⟧ ga keltirish uchun ⟦0⟧ ni qo‘shing yoki ayiring.",
@@ -128,8 +128,8 @@
     "ru": "Решение уравнений"
   },
   "t03775": {
-    "uz": "Haqiqiy koeffitsiyentli ko‘phadning haqiqiy bo‘lmagan ildizlari qo‘shma juftliklar hosil qiladi. Avval haqiqiy ildizlarni ko‘paytuvchilar teoremasi yordamida toping, so‘ng qolgan kvadrat tenglamani yeching.",
-    "ru": "Многочлен с действительными коэффициентами имеет недействительные корни попарно сопряжённые. Найдите действительные корни, используя теорему о корне многочлена, затем решите оставшееся квадратное уравнение."
+    "uz": "Haqiqiy koeffitsiyentli ko‘phadning haqiqiy bo‘lmagan ildizlari qo‘shma juftliklar hosil qiladi. Avval haqiqiy ildizlarni ko‘paytuvchi teoremasi yordamida toping, so‘ng qolgan kvadrat tenglamani yeching.",
+    "ru": "Многочлен с действительными коэффициентами имеет недействительные корни, образующие сопряжённые пары. Найдите действительные корни, используя теорему о множителе, затем решите оставшееся квадратное уравнение."
   },
   "t03776": {
     "uz": "Ildiz orqali kvadrat tenglama tuzish",
@@ -149,7 +149,7 @@
   },
   "t03780": {
     "uz": "Kub ildizlar",
-    "ru": "Корни третьей степени"
+    "ru": "Кубические корни"
   },
   "t03781": {
     "uz": "⟦0⟧ ning uchta yechimi bor: bittasi haqiqiy, ikkitasi kompleks.",
@@ -208,12 +208,12 @@
     "ru": "⟦0⟧ — расстояние от ⟦1⟧ до ⟦2⟧, а ⟦3⟧ — направление от ⟦4⟧ к ⟦5⟧. Условия на них задают окружности, прямые и лучи."
   },
   "t03795": {
-    "uz": "⟦0⟧ — aylana ichidagi va aylana ustidagi nuqtalardan iborat disk.",
+    "uz": "⟦0⟧ — aylana ichidagi va aylana ustidagi nuqtalardan iborat doira.",
     "ru": "⟦0⟧ — это круг, включающий внутреннюю область и саму окружность."
   },
   "t03796": {
-    "uz": "Ichkaridagi belgi",
-    "ru": "Знак внутри"
+    "uz": "Modul ichidagi ishora",
+    "ru": "Знак под модулем"
   },
   "t03797": {
     "uz": "⟦0⟧ — ⟦1⟧ dan masofa.",
@@ -312,7 +312,7 @@
     "ru": "При умножении комплексного числа на сопряжённое ему число результат всегда является действительным числом, поскольку, если положить ⟦0⟧, а значит, ⟦1⟧, то ⟦2⟧. Поскольку ⟦3⟧ и ⟦4⟧ — действительные числа, ⟦5⟧ также является действительным числом."
   },
   "t03821": {
-    "uz": "Haqiqiy koeffitsiyentli polinom tenglamaning kompleks ildizlari bo‘lsa, ular kompleks qo‘shma **juftliklar** tarzida uchraydi.",
+    "uz": "Haqiqiy koeffitsiyentli ko‘phad tenglamasining kompleks ildizlari bo‘lsa, ular kompleks qo‘shma **juftliklar** tarzida uchraydi.",
     "ru": "Если уравнение многочлена с действительными коэффициентами имеет комплексные корни, они встречаются **парами сопряжённых чисел**."
   },
   "t03822": {
@@ -321,11 +321,11 @@
   },
   "t03823": {
     "uz": "Darslikdagi bob yakunidagi takrorlash mashqi. Yechimlarni ifodalar ko‘rinishida yozing (masalan, y = …); unga teng kuchli istalgan shakl qabul qilinadi. Sonli javoblarni 3 ta qiymatli raqam bilan bering.",
-    "ru": "Итоговое упражнение для повторения в конце главы учебника. Введите решения в виде выражений (например, y = …); принимается любая эквивалентная форма. Числовые ответы округлите до 3 значащих цифр."
+    "ru": "Упражнение для повторения в конце главы учебника. Введите решения в виде выражений (например, y = …); принимается любая эквивалентная форма. Числовые ответы округлите до 3 значащих цифр."
   },
   "t03824": {
     "uz": "Bob yakunidagi takrorlash mashqi 10",
-    "ru": "Итоговое упражнение для повторения в конце главы 10"
+    "ru": "Упражнение для повторения в конце главы 10"
   },
   "t03825": {
     "uz": "⟦0⟧ va ⟦1⟧ o‘zgaruvchilar ⟦2⟧ differensial tenglamani qanoatlantiradi va ⟦4⟧ bo‘lganda ⟦3⟧ ekani berilgan.",
@@ -493,7 +493,7 @@
   },
   "t03866": {
     "uz": "⟦0⟧ ni sodda kasrlarga ajratishdan foydalanib toping.",
-    "ru": "Используя разложение на простые дроби, найдите ⟦0⟧."
+    "ru": "Используя разложение на простейшие дроби, найдите ⟦0⟧."
   },
   "t03867": {
     "uz": "∫ … dP =",
@@ -508,7 +508,7 @@
     "ru": "Опишите, что происходит с ⟦0⟧, когда ⟦1⟧."
   },
   "t03870": {
-    "uz": "Mamlakatning bosh to‘plami 2000-yilda 50 million, 2010-yilda esa 60 million bo‘lgan. Bosh to‘plamning ortish tezligi ⟦0⟧ orqali modellashtiriladi.",
-    "ru": "Генеральная совокупность страны в 2000 году составляла 50 миллионов человек, а в 2010 году — 60 миллионов человек. Скорость увеличения генеральной совокупности моделируется выражением ⟦0⟧."
+    "uz": "Mamlakat aholisi 2000-yilda 50 million, 2010-yilda esa 60 million bo‘lgan. Aholining ortish tezligi ⟦0⟧ orqali modellashtiriladi.",
+    "ru": "Население страны в 2000 году составляло 50 миллионов человек, а в 2010 году — 60 миллионов человек. Скорость роста населения моделируется выражением ⟦0⟧."
   }
 }

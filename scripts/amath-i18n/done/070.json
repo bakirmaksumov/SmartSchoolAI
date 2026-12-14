@@ -44,8 +44,8 @@
     "ru": "один из них — квалифицированный мужчина, а другой — женщина без квалификации"
   },
   "t07900": {
-    "uz": "ulardan hech biri yarim stavkada ishlamasligi sharti bilan, ikkalasi ham malakasiz.",
-    "ru": "оба не имеют квалификации, поскольку ни один из них не работает неполный рабочий день."
+    "uz": "ulardan hech biri yarim stavkada ishlamasligi ma’lum bo‘lsa, ikkalasi ham malakasiz bo‘lishi.",
+    "ru": "оба не имеют квалификации при условии, что ни один из них не работает неполный рабочий день."
   },
   "t07901": {
     "uz": "80 nafari to‘liq stavkada ishlaydi, 5 nafari malakasiz: ⟦0⟧.",
@@ -205,7 +205,7 @@
   },
   "t07940": {
     "uz": "Kirishlar bo‘yicha ko‘paytmalar yig‘indisi: ⟦0⟧.",
-    "ru": "Сумма произведений по элементам: ⟦0⟧."
+    "ru": "Сумма произведений по всем входам: ⟦0⟧."
   },
   "t07941": {
     "uz": "Maria nonushtaga ehtimolligi 0.85 bo‘lgan holda tost tanlaydi. Agar u tost tanlamasa, bulochka yeydi. Agar tost tanlasa, unga murabbo surtish ehtimolligi 0.8 ga teng. Agar bulochka yesa, unga murabbo surtish ehtimolligi 0.4 ga teng.",
@@ -232,27 +232,27 @@
     "ru": "Учитывая, что Мария не ела джем на завтрак, найдите вероятность того, что она ела тост."
   },
   "t07947": {
-    "uz": "Ronnie 170 ta mamlakatning yalpi ichki mahsuloti (YIM) va tug‘ilish darajasi haqida ma’lumotlar oldi. U har bir mamlakatning YIMi va tug‘ilish darajasini «past», «o‘rta» yoki «yuqori» deb tasnifladi. Jadvalda har bir toifadagi mamlakatlar soni ko‘rsatilgan. Bu mamlakatlardan biri tasodifiy ravishda tanlanadi.",
+    "uz": "Ronnie 170 ta mamlakatning yalpi ichki mahsuloti (YaIM) va tug‘ilish darajasi haqida ma’lumotlar oldi. U har bir mamlakatning YaIMi va tug‘ilish darajasini «past», «o‘rta» yoki «yuqori» deb tasnifladi. Jadvalda har bir toifadagi mamlakatlar soni ko‘rsatilgan. Bu mamlakatlardan biri tasodifiy ravishda tanlanadi.",
     "ru": "Ронни собрал данные о валовом внутреннем продукте (ВВП) и коэффициенте рождаемости в 170 странах. Он отнёс каждый показатель ВВП и каждый коэффициент рождаемости к одной из категорий: «низкий», «средний» или «высокий». В таблице указано число стран в каждой категории. Одну из этих стран выбирают случайным образом."
   },
   "t07948": {
-    "uz": "Tanlangan mamlakatning YIMi o‘rta bo‘lishi ehtimolligini toping.",
+    "uz": "Tanlangan mamlakatning YaIMi o‘rta bo‘lishi ehtimolligini toping.",
     "ru": "Найдите вероятность того, что в выбранной стране средний ВВП."
   },
   "t07949": {
-    "uz": "Tanlangan mamlakatning tug‘ilish darajasi past bo‘lishi ehtimolligini toping, bunda uning YIMi o‘rta emasligi ma’lum.",
+    "uz": "Tanlangan mamlakatning tug‘ilish darajasi past bo‘lishi ehtimolligini toping, bunda uning YaIMi o‘rta emasligi ma’lum.",
     "ru": "Найдите вероятность того, что в выбранной стране низкий коэффициент рождаемости, учитывая, что ВВП этой страны не относится к средней категории."
   },
   "t07950": {
-    "uz": "«Tanlangan mamlakatning YIMi yuqori» va «tanlangan mamlakatning tug‘ilish darajasi yuqori» hodisalari o‘zaro istisno bo‘ladimi yoki yo‘qmi, sababini yozing.",
+    "uz": "«Tanlangan mamlakatning YaIMi yuqori» va «tanlangan mamlakatning tug‘ilish darajasi yuqori» hodisalari birgalikda bo‘lmagan hodisalar ekanligini yoki emasligini, sababini yozing.",
     "ru": "Укажите, являются ли несовместными события «в выбранной стране высокий ВВП» и «в выбранной стране высокий коэффициент рождаемости». Обоснуйте свой ответ."
   },
   "t07951": {
-    "uz": "O‘zaro istisno: ikkala shartga ham mos keladigan mamlakat yo‘q (chastota 0)",
+    "uz": "Birgalikda bo‘lmagan: ikkala shartga ham mos keladigan mamlakat yo‘q (chastota 0)",
     "ru": "Несовместны: нет стран, в которых оба показателя имеют высокое значение (частота равна 0)."
   },
   "t07952": {
-    "uz": "O‘zaro istisno emas",
+    "uz": "Birgalikda bo‘ladigan",
     "ru": "Не являются несовместными"
   },
   "t07953": {
@@ -260,11 +260,11 @@
     "ru": "Независимые"
   },
   "t07954": {
-    "uz": "Ha: P(YIM yuqori va tug‘ilish darajasi yuqori) = 0.",
+    "uz": "Ha: P(YaIM yuqori va tug‘ilish darajasi yuqori) = 0.",
     "ru": "Да: P(высокий ВВП и высокий коэффициент рождаемости) = 0."
   },
   "t07955": {
-    "uz": "O‘rta YIMga ega mamlakatlar ichidan bitta mamlakat tasodifiy ravishda tanlanadi, so‘ngra o‘rta tug‘ilish darajasiga ega mamlakatlar ichidan boshqa bitta mamlakat tasodifiy ravishda tanlanadi. Tanlangan ikkala mamlakatning ham YIMi o‘rta va tug‘ilish darajasi o‘rta bo‘lishi ehtimolligini toping.",
+    "uz": "O‘rta YaIMga ega mamlakatlar ichidan bitta mamlakat tasodifiy ravishda tanlanadi, so‘ngra o‘rta tug‘ilish darajasiga ega mamlakatlar ichidan boshqa bitta mamlakat tasodifiy ravishda tanlanadi. Tanlangan ikkala mamlakatning ham YaIMi o‘rta va tug‘ilish darajasi o‘rta bo‘lishi ehtimolligini toping.",
     "ru": "Одну страну случайным образом выбирают из стран со средним ВВП, а затем другую страну случайным образом выбирают из стран со средним коэффициентом рождаемости. Найдите вероятность того, что в обеих выбранных странах средний ВВП и средний коэффициент рождаемости."
   },
   "t07956": {

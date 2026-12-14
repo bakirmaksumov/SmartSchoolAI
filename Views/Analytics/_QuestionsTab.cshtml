@@ -55,7 +55,7 @@
             <span class="q-figure">
               @if (q.AveragePoints is { } avg)
               {
-                <strong>@AnalyticsService.Marks(avg) of @AnalyticsService.Marks(q.MaxPoints)</strong>
+                <strong>@T["{0} of {1}", AnalyticsService.Marks(avg), AnalyticsService.Marks(q.MaxPoints)]</strong>
               }
               else
               {

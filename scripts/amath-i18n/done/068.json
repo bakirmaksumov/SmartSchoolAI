@@ -8,27 +8,27 @@
     "ru": "Функция факториала, размещения (перестановки) с повторяющимися элементами и ограничениями, сочетания и подсчёт для нахождения вероятностей."
   },
   "t07639": {
-    "uz": "Ko‘p ehtimolliklar “qulay elementar hodisalar soni ÷ barcha elementar hodisalar soni” ko‘rinishida bo‘ladi, lekin elementar hodisalar soni ularni sanab chiqish uchun juda ko‘p. Sanash qoidalari buni osonlashtiradi: tartib muhim bo‘lgan o‘rinlashtirishlar va tartib muhim bo‘lmagan tanlashlar.",
+    "uz": "Ko‘p ehtimolliklar «qulay elementar hodisalar soni ÷ barcha elementar hodisalar soni» ko‘rinishida bo‘ladi, lekin elementar hodisalar soni ularni sanab chiqish uchun juda ko‘p. Sanash qoidalari buni osonlashtiradi: tartib muhim bo‘lgan o‘rinlashtirishlar va tartib muhim bo‘lmagan tanlashlar.",
     "ru": "Многие вероятности равны «число благоприятных исходов ÷ общее число исходов», а исходов слишком много, чтобы перечислить их. Правила подсчёта позволяют обойтись без этого: размещения, где порядок важен, и сочетания, где он не важен."
   },
   "t07640": {
-    "uz": "⟦0⟧ dan va takrorlanishlar bilan ⟦1⟧ ta elementning o‘rinlashtirishlar sonidan foydalaning",
+    "uz": "⟦0⟧ dan va takrorlanishlar bilan ⟦1⟧ ta elementning o‘rinlashtirishlar sonidan foydalanish",
     "ru": "использовать ⟦0⟧ и число размещений ⟦1⟧ элементов с повторениями"
   },
   "t07641": {
-    "uz": "cheklovlar bilan o‘rinlashtirishlarni sanang: elementlar birga, alohida yoki belgilangan o‘rinlarda bo‘lsin",
+    "uz": "cheklovlar bilan o‘rinlashtirishlarni sanash: elementlar birga, alohida yoki belgilangan o‘rinlarda",
     "ru": "подсчитывать число размещений с ограничениями: элементы вместе, отдельно или на фиксированных местах"
   },
   "t07642": {
-    "uz": "⟦0⟧ va ⟦1⟧ dan foydalaning",
-    "ru": "используйте ⟦0⟧ и ⟦1⟧"
+    "uz": "⟦0⟧ va ⟦1⟧ dan foydalanish",
+    "ru": "использовать ⟦0⟧ и ⟦1⟧"
   },
   "t07643": {
-    "uz": "shartli tanlashlarni holatlar yoki to‘ldiruvchi usul bilan sanang",
+    "uz": "shartli tanlashlarni holatlar yoki to‘ldiruvchi usul bilan sanash",
     "ru": "подсчитывать число сочетаний с условиями, разбивая на случаи или используя дополнение"
   },
   "t07644": {
-    "uz": "sanash orqali ehtimolliklarni toping",
+    "uz": "sanash orqali ehtimolliklarni topish",
     "ru": "находить вероятности с помощью подсчёта"
   },
   "t07645": {
@@ -80,7 +80,7 @@
     "ru": "общее число − нежелательные"
   },
   "t07657": {
-    "uz": "Ko‘pincha “kamida” yoki “birga emas” holatlari uchun tezroq.",
+    "uz": "Ko‘pincha «kamida» yoki «birga emas» holatlari uchun tezroq.",
     "ru": "Часто быстрее при условии «не менее» или «не вместе»."
   },
   "t07658": {
@@ -100,7 +100,7 @@
     "ru": "Сколько 3-значных кодов можно составить из цифр 0–9, если цифры могут повторяться?"
   },
   "t07662": {
-    "uz": "Faktorial funksiyasi",
+    "uz": "Faktorial funksiya",
     "ru": "Функция факториала"
   },
   "t07663": {
@@ -253,7 +253,7 @@
   },
   "t07700": {
     "uz": "Blok ichidagi tartibni hisobga olmaslik",
-    "ru": "Не учитывая порядок внутри блока"
+    "ru": "Забытый порядок внутри блока"
   },
   "t07701": {
     "uz": "A va B yonma-yon bo‘ladigan A, B, C, D, E harflarining o‘rinlashtirishlari: AB ni bitta element deb hisoblang, ⟦0⟧.",
@@ -428,20 +428,20 @@
     "ru": "Число перестановок ⟦0⟧ объектов, из которых ⟦1⟧ относятся к одному типу, ⟦2⟧ — к другому типу, ⟦3⟧ — к третьему типу и так далее, равно ⟦4⟧, где ⟦5⟧."
   },
   "t07744": {
-    "uz": "⟦2⟧ ta turli obyektdan olingan ⟦1⟧ ta obyektning ⟦0⟧ ta o‘rin almashtirishi mavjud.",
-    "ru": "Имеется ⟦0⟧ перестановок ⟦1⟧ объектов из ⟦2⟧ различных объектов."
+    "uz": "⟦2⟧ ta turli obyektdan ⟦1⟧ tadan ⟦0⟧ ta o‘rinlashtirish mavjud.",
+    "ru": "Существует ⟦0⟧ размещений (перестановок) из ⟦2⟧ различных объектов по ⟦1⟧."
   },
   "t07745": {
     "uz": "⟦2⟧ ta turli obyektdan olingan ⟦1⟧ ta obyektning ⟦0⟧ ta guruhlanishi mavjud.",
     "ru": "Имеется ⟦0⟧ сочетаний ⟦1⟧ объектов из ⟦2⟧ различных объектов."
   },
   "t07746": {
-    "uz": "Yakuniy test · Ehtimolliklar taqsimoti",
+    "uz": "Yakuniy test · Ehtimolliklar taqsimotlari",
     "ru": "Итоговый тест · Распределения вероятностей"
   },
   "t07747": {
     "uz": "Darslikdagi bob yakunidagi takrorlash mashqi. Ehtimolliklarni aniq kasr ko‘rinishida yoki 3 ta qiymatli raqamgacha kiritish mumkin; ehtimolliklar taqsimoti qiymatlar bo‘yicha bittadan kiritiladi. «Ko‘rsating» topshiriqlarining javoblarini o‘qituvchingiz tekshiradi.",
-    "ru": "Повторительное упражнение в конце главы учебника. Вероятности можно вводить в виде точных дробей или с точностью до 3 значащих цифр; распределение вероятностей вводится по одному значению за раз. Ответы на задания «Покажите, что» проверяет ваш учитель."
+    "ru": "Упражнение для повторения в конце главы учебника. Вероятности можно вводить в виде точных дробей или с точностью до 3 значащих цифр; распределение вероятностей вводится по одному значению за раз. Ответы на задания «Покажите, что» проверяет ваш учитель."
   },
   "t07748": {
     "uz": "Quyidagi jadvalda ehtimolliklar taqsimoti berilgan ⟦0⟧ diskret tasodifiy miqdorning o‘rta qiymati va dispersiyasini toping.",
@@ -473,7 +473,7 @@
   },
   "t07755": {
     "uz": "E(Y) ning eng katta qiymati =",
-    "ru": "Наибольшее E(Y) ="
+    "ru": "наибольшее E(Y) ="
   },
   "t07756": {
     "uz": "Investitsiya kompaniyasi 3 yil davomida kiritilgan mablag‘dan olinadigan turli foizli foydalar ehtimolliklarini ko‘rsatuvchi quyidagi jadvalni tuzdi.",

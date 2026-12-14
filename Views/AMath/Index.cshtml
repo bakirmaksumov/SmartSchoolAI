@@ -30,7 +30,7 @@
           <header class="am-book-head">
             <div>
               <h3 class="h5 mb-1">@M(book.Title)</h3>
-              <div class="small text-muted">@book.Edition</div>
+              <div class="small text-muted">@M(book.Edition)</div>
             </div>
             <span class="am-chip @(ready == book.Chapters.Count ? "" : "am-chip-muted")" data-ready>@T["{0} of {1} chapters ready", ready, book.Chapters.Count]</span>
           </header>

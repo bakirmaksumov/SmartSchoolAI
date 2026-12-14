@@ -1,0 +1,95 @@
+{
+ "id": "3.13",
+ "complete": true,
+ "problem": [
+  {
+   "text": "It is known that $20$ girls each have at least one brother. The number of brothers that they have is denoted by $x$.\nInformation about the values of $x - 1$ is given in the following table."
+  },
+  {
+   "table": [
+    [
+     "$x - 1$",
+     "$0$",
+     "$1$",
+     "$2$",
+     "$3$",
+     "$4$"
+    ],
+    [
+     "No. girls ($f$)",
+     "$2$",
+     "$4$",
+     "$8$",
+     "$5$",
+     "$1$"
+    ]
+   ],
+   "head": "col"
+  },
+  {
+   "text": "Use the coded values to calculate the standard deviation of the number of brothers, to $3$ decimal places."
+  }
+ ],
+ "answer": [
+  {
+   "table": [
+    [
+     "$x - 1$",
+     "$0$",
+     "$1$",
+     "$2$",
+     "$3$",
+     "$4$",
+     ""
+    ],
+    [
+     "No. girls ($f$)",
+     "$2$",
+     "$4$",
+     "$8$",
+     "$5$",
+     "$1$",
+     "$\\Sigma f = 20$"
+    ],
+    [
+     "$(x - 1)f$",
+     "$0$",
+     "$4$",
+     "$16$",
+     "$15$",
+     "$4$",
+     "$\\Sigma(x - 1)f = 39$"
+    ],
+    [
+     "$(x - 1)^2 f$",
+     "$0$",
+     "$4$",
+     "$32$",
+     "$45$",
+     "$16$",
+     "$\\Sigma(x - 1)^2 f = 97$"
+    ]
+   ],
+   "head": "col",
+   "note": "We extend the frequency table to find the necessary totals."
+  },
+  {
+   "text": "$\\mathrm{SD}(x) = \\mathrm{SD}(x - 1)$",
+   "gap": true
+  },
+  {
+   "text": "$= \\sqrt{\\dfrac{\\Sigma(x - 1)^2 f}{\\Sigma f} - \\left(\\dfrac{\\Sigma(x - 1)f}{\\Sigma f}\\right)^2}$",
+   "note": "We know that the standard deviation of $x$ and the standard deviation of $(x - 1)$ are equal."
+  },
+  {
+   "text": "$= \\sqrt{\\dfrac{97}{20} - \\left(\\dfrac{39}{20}\\right)^2}$"
+  },
+  {
+   "text": "$= 1.023$"
+  }
+ ],
+ "pages": [
+  88,
+  89
+ ]
+}

@@ -1,7 +1,7 @@
 {
   "t09540": {
     "uz": "Bosh to‘plam normal bo‘lsa, aniq normal; ⟦0⟧ katta bo‘lganda taxminan normal.",
-    "ru": "Точно имеет нормальное распределение для нормальной генеральной совокупности; приближённо — для большой ⟦0⟧."
+    "ru": "Точно имеет нормальное распределение для нормальной генеральной совокупности; приближённо — при большом ⟦0⟧."
   },
   "t09541": {
     "uz": "Markaziy limit teoremasi",
@@ -17,18 +17,18 @@
   },
   "t09544": {
     "uz": "Yig‘indilarning normal taqsimot ehtimollari va dispersiyalari.",
-    "ru": "Нормальные вероятности и дисперсии сумм."
+    "ru": "Вероятности нормального распределения и дисперсии сумм."
   },
   "t09545": {
     "uz": "⟦0⟧ ni toping.",
     "ru": "Найдите ⟦0⟧."
   },
   "t09546": {
-    "uz": "⟦0⟧ ni 3 ta muhim raqamgacha toping.",
+    "uz": "⟦0⟧ ni 3 ta qiymatli raqamgacha toping.",
     "ru": "Найдите ⟦0⟧ с точностью до 3 значащих цифр."
   },
   "t09547": {
-    "uz": "⟦0⟧ ning dispersiyasi 324. O‘zaro bog‘liq bo‘lmagan 4 ta qiymat yig‘indisining dispersiyasini toping.",
+    "uz": "⟦0⟧ ning dispersiyasi 324. 4 ta mustaqil qiymat yig‘indisining dispersiyasini toping.",
     "ru": "⟦0⟧ имеет дисперсию 324. Найдите дисперсию суммы 4 независимых значений."
   },
   "t09548": {
@@ -36,12 +36,12 @@
     "ru": "Введение в выборочный метод"
   },
   "t09549": {
-    "uz": "Tanlanma bosh to‘plamni ifodalashi kerak. Tasodifiy tanlash tanlanma olayotgan kishining tanlovini, demak, uning og‘ishliligini bartaraf etadi.",
-    "ru": "Выборка должна представлять генеральную совокупность. Случайный выбор исключает влияние выбора — и, следовательно, несимметричность — человека, который проводит выбор."
+    "uz": "Tanlanma bosh to‘plamni ifodalashi kerak. Tasodifiy tanlash tanlanma olayotgan kishining tanlovini, demak, uning noxolisligini bartaraf etadi.",
+    "ru": "Выборка должна представлять генеральную совокупность. Случайный выбор исключает влияние выбора — и, следовательно, смещение — человека, который проводит выбор."
   },
   "t09550": {
-    "uz": "Nosimmetrik usullar",
-    "ru": "Неслучайные методы"
+    "uz": "Noxolis usullar",
+    "ru": "Смещённые методы"
   },
   "t09551": {
     "uz": "Oshxonadagi bitta stolda o‘tirgan odamlar, javob berishni o‘zlari tanlagan o‘quvchilar, 1–12 raqamli bolalar uchun kubiklar yig‘indilari.",
@@ -69,7 +69,7 @@
   },
   "t09557": {
     "uz": "Xarajat, vaqt yoki sinov buyumni yo‘q qilishi sababli.",
-    "ru": "Стоимость, время или необходимость, поскольку проверка уничтожает предмет."
+    "ru": "Стоимость, время или то, что проверка уничтожает объект."
   },
   "t09558": {
     "uz": "Raqamlari 583104 291776 049228 bo‘lgan ketma-ketlikdan foydalanib, 82 nafar o‘quvchidan 5 nafarini tanlang.",
@@ -84,7 +84,7 @@
     "ru": "Считывайте по две цифры за раз."
   },
   "t09561": {
-    "uz": "58, 31, 4, 29, 17 nafar o‘quvchi",
+    "uz": "58, 31, 4, 29, 17-raqamli o‘quvchilar",
     "ru": "Учащиеся 58, 31, 4, 29, 17"
   },
   "t09562": {
@@ -96,8 +96,8 @@
     "ru": "Из 250 учащихся случайное число 0.473 умножают на 250 и округляют в большую сторону. Какой учащийся выбран?"
   },
   "t09564": {
-    "uz": "Nima uchun ikkita kubikdagi ochkolar yig‘indisi bo‘yicha ⟦0⟧ bolani tanlash 1–12 raqamli bolalar uchun nosimmetrik?",
-    "ru": "Почему выбор ребёнка ⟦0⟧ по сумме очков двух кубиков несимметричен для детей от 1 до 12?"
+    "uz": "Nima uchun ikkita kubikdagi ochkolar yig‘indisi bo‘yicha ⟦0⟧ bolani tanlash 1–12 raqamli bolalar uchun noxolis?",
+    "ru": "Почему выбор ребёнка ⟦0⟧ по сумме очков двух кубиков является смещённым для детей от 1 до 12?"
   },
   "t09565": {
     "uz": "1-bolani hech qachon tanlab bo‘lmaydi, 7 ga yaqin yig‘indilar esa ko‘proq ehtimolli.",
@@ -117,11 +117,11 @@
   },
   "t09569": {
     "uz": "Tanlanma o‘rta qiymatlarining taqsimoti",
-    "ru": "Распределение средних значений выборок"
+    "ru": "Распределение выборочных средних значений"
   },
   "t09570": {
     "uz": "Tanlanma o‘rta qiymati tanlanmadan tanlanmaga o‘zgaradi. Uning taqsimoti ⟦0⟧ da markazlashgan bo‘lib, dispersiyasi ⟦1⟧ ga teng; bosh to‘plam normal bo‘lsa, u normal taqsimlangan bo‘ladi, aks holda esa katta tanlanma uchun baribir taxminan normal taqsimlangan bo‘ladi.",
-    "ru": "Среднее значение выборки меняется от выборки к выборке. Его распределение центрировано относительно ⟦0⟧ и имеет дисперсию ⟦1⟧; оно имеет нормальное распределение, если генеральная совокупность нормальна, — а для большой выборки в любом случае приблизительно имеет нормальное распределение."
+    "ru": "Выборочное среднее меняется от выборки к выборке. Его распределение центрировано относительно ⟦0⟧ и имеет дисперсию ⟦1⟧; оно имеет нормальное распределение, если генеральная совокупность нормальна, — а для большой выборки в любом случае приблизительно имеет нормальное распределение."
   },
   "t09571": {
     "uz": "Normal bosh to‘plam",
@@ -168,19 +168,19 @@
     "ru": "Выборка объёмом 40 из ⟦0⟧. Найдите ⟦1⟧."
   },
   "t09582": {
-    "uz": "Standart og‘ishni n ga bo‘lish",
+    "uz": "Standart chetlanishni n ga bo‘lish",
     "ru": "Деление стандартного отклонения на n"
   },
   "t09583": {
-    "uz": "⟦2⟧ dan olingan ⟦1⟧ uchun ⟦0⟧ ning standart og‘ishi ⟦3⟧ ga teng.",
+    "uz": "⟦2⟧ dan olingan ⟦1⟧ uchun ⟦0⟧ ning standart chetlanishi ⟦3⟧ ga teng.",
     "ru": "⟦0⟧ для ⟦1⟧ из ⟦2⟧ имеет стандартное отклонение ⟦3⟧."
   },
   "t09584": {
-    "uz": "Dispersiya ⟦0⟧ ga bo‘linadi: standart og‘ish ⟦1⟧.",
+    "uz": "Dispersiya ⟦0⟧ ga bo‘linadi: standart chetlanish ⟦1⟧.",
     "ru": "На ⟦0⟧ делят дисперсию: стандартное отклонение ⟦1⟧."
   },
   "t09585": {
-    "uz": "⟦1⟧, ⟦2⟧ uchun ⟦0⟧ ning standart og‘ishi?",
+    "uz": "⟦1⟧, ⟦2⟧ uchun ⟦0⟧ ning standart chetlanishi?",
     "ru": "Стандартное отклонение ⟦0⟧ для ⟦1⟧, ⟦2⟧?"
   },
   "t09586": {
@@ -192,12 +192,12 @@
     "ru": "Сумма элементов выборки"
   },
   "t09588": {
-    "uz": "Bosh to‘plam — o‘rganilayotgan elementlarning to‘liq majmui.\nTanlanma — bosh to‘plamning bir qismi.\nTanlanma bosh to‘plamning vakili bo‘lishi kerak.\nVakillik qilmaydigan tanlanma hosil qiladigan tanlash usuli nosimmetrik deyiladi.",
-    "ru": "Генеральная совокупность — это полный набор интересующих нас объектов.\nВыборка — часть генеральной совокупности.\nВыборка должна быть репрезентативной для генеральной совокупности.\nМетод отбора, приводящий к нерепрезентативной выборке, называется несимметричным."
+    "uz": "Bosh to‘plam — o‘rganilayotgan elementlarning to‘liq majmui.\nTanlanma — bosh to‘plamning bir qismi.\nTanlanma bosh to‘plamning vakili bo‘lishi kerak.\nVakillik qilmaydigan tanlanma hosil qiladigan tanlash usuli noxolis deyiladi.",
+    "ru": "Генеральная совокупность — это полный набор интересующих нас объектов.\nВыборка — часть генеральной совокупности.\nВыборка должна быть репрезентативной для генеральной совокупности.\nМетод отбора, приводящий к нерепрезентативной выборке, называется смещённым."
   },
   "t09589": {
-    "uz": "Tasodifiy tanlash har bir mumkin bo‘lgan, berilgan hajmdagi tanlanmaning tanlanish ehtimoli bir xil ekanini anglatadi.\nTanlash usuli nosimmetrik deb ta’riflanishi mumkin; natijada hosil bo‘lgan tanlanma esa vakillik qilmaydigan deb ta’riflanadi.",
-    "ru": "Случайный отбор означает, что вероятность выбора каждой возможной выборки заданного объёма одинакова.\nМетод отбора может быть описан как несимметричный; полученная выборка называется нерепрезентативной."
+    "uz": "Tasodifiy tanlash har bir mumkin bo‘lgan, berilgan hajmdagi tanlanmaning tanlanish ehtimoli bir xil ekanini anglatadi.\nTanlash usuli noxolis deb ta’riflanishi mumkin; natijada hosil bo‘lgan tanlanma esa vakillik qilmaydigan deb ta’riflanadi.",
+    "ru": "Случайный отбор означает, что вероятность выбора каждой возможной выборки заданного объёма одинакова.\nМетод отбора может быть описан как смещённый; полученная выборка называется нерепрезентативной."
   },
   "t09590": {
     "uz": "Tanlanmani hosil qilish uchun tasodifiy sonlardan foydalanish mumkin; bunda tanlash jarayonini nazorat qila olmaysiz. Biroq, tasodifiy tanlash usulidan foydalanish natijada hosil bo‘lgan tanlanma butun bosh to‘plamning vakili bo‘lishini kafolatlamasligini yodda tuting.",
@@ -252,7 +252,7 @@
     "ru": "Какое разложенное на множители уравнение даёт обе возможные ширины?"
   },
   "t09603": {
-    "uz": "Istalgan ko‘paytuvchi nolga teng bo‘lishi mumkin. Ikkala en qiymati ham bog‘ni to‘g‘ri burchakka burilgandagi bir xil bog‘ni beradi.",
+    "uz": "Istalgan ko‘paytuvchi nolga teng bo‘lishi mumkin. Ikkala en qiymati bir xil bog‘ni beradi, faqat u to‘g‘ri burchakka burilgan bo‘ladi.",
     "ru": "Любой из множителей может быть равен нулю. Полученные ширины дают один и тот же сад, повёрнутый на прямой угол."
   },
   "t09604": {
@@ -305,7 +305,7 @@
   },
   "t09616": {
     "uz": "Har bir tasmaning yuzi px. 2px ni 6x bilan tenglashtiring, so‘ng burchak qismining yuzini 5 bilan taqqoslang.",
-    "ru": "Площадь каждой полоски равна px. Сопоставьте 2px и 6x, затем сравните площадь угла с 5."
+    "ru": "Площадь каждой полоски равна px. Сопоставьте 2px и 6x, затем сравните площадь уголка с 5."
   },
   "t09617": {
     "uz": "⟦0⟧ dagi bo‘sh joyni to‘ldiring. k nimaga teng?",
@@ -313,11 +313,11 @@
   },
   "t09618": {
     "uz": "Yangi kvadratning burchak qismi yuzi 9 ga teng. 5 hosil qilish uchun 9 ga nima qo‘shish kerak?",
-    "ru": "Новый квадрат уже содержит угол площадью 9. Что нужно прибавить к 9, чтобы получить 5?"
+    "ru": "Новый квадрат уже содержит уголок площадью 9. Что нужно прибавить к 9, чтобы получить 5?"
   },
   "t09619": {
     "uz": "Burchak qismi 9 ni beradi, shuning uchun 4 ni ayirganda kerakli o‘zgarmas 5 qoladi.",
-    "ru": "Угол даёт 9, поэтому после вычитания 4 остаётся требуемая постоянная 5."
+    "ru": "Уголок даёт 9, поэтому после вычитания 4 остаётся требуемая постоянная 5."
   },
   "t09620": {
     "uz": "Yuzasi ⟦0⟧ bo‘lgan ikkita teng tasma ⟦1⟧ ni beradi.",
@@ -325,7 +325,7 @@
   },
   "t09621": {
     "uz": "⟦0⟧ ga ⟦1⟧ o‘lchamli burchak bo‘shliqni to‘ldiradi, demak ⟦2⟧.",
-    "ru": "Угол размером ⟦0⟧ на ⟦1⟧ заполняет пропуск, поэтому ⟦2⟧."
+    "ru": "Уголок размером ⟦0⟧ на ⟦1⟧ заполняет пропуск, поэтому ⟦2⟧."
   },
   "t09622": {
     "uz": "⟦0⟧ ni olish uchun ortiqcha to‘rtta kvadrat birlikni ayiring.",
@@ -348,7 +348,7 @@
     "ru": "Регистратор полёта"
   },
   "t09627": {
-    "uz": "Uzilgan egri chiziq matematik modelni haqiqiy parvoz tugaganidan keyin ham davom ettiradi.",
+    "uz": "Punktir egri chiziq matematik modelni haqiqiy parvoz tugaganidan keyin ham davom ettiradi.",
     "ru": "Пунктирная кривая продолжает математическую модель за пределами реального полёта."
   },
   "t09628": {

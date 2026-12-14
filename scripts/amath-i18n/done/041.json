@@ -41,7 +41,7 @@
   },
   "t05427": {
     "uz": "⟦0⟧ va ⟦1⟧ ning o‘rta nuqtasini toping.",
-    "ru": "Найдите середину отрезка ⟦0⟧ и ⟦1⟧."
+    "ru": "Найдите середину отрезка с концами ⟦0⟧ и ⟦1⟧."
   },
   "t05428": {
     "uz": "Boshlang‘ich nuqta minus oxirgi nuqta",
@@ -64,7 +64,7 @@
     "ru": "Скалярное произведение"
   },
   "t05433": {
-    "uz": "Mos komponentalarni ko‘paytiring va qo‘shing: natija vektorlar orasidagi burchak bilan bog‘liq.",
+    "uz": "Mos komponentlarni ko‘paytiring va qo‘shing: natija vektorlar orasidagi burchak bilan bog‘liq.",
     "ru": "Перемножьте соответствующие компоненты и сложите: результат связан с углом между векторами."
   },
   "t05434": {
@@ -80,8 +80,8 @@
     "ru": "Угол ⟦0⟧"
   },
   "t05437": {
-    "uz": "⟦0⟧ va ⟦1⟧ dan, ikkalasi ham ⟦2⟧ dan tashqariga yo‘nalgan holda foydalaning.",
-    "ru": "Используйте ⟦0⟧ и ⟦1⟧, оба вектора направлены от ⟦2⟧."
+    "uz": "Ikkalasi ham ⟦2⟧ dan chiqadigan ⟦0⟧ va ⟦1⟧ vektorlardan foydalaning.",
+    "ru": "Используйте векторы ⟦0⟧ и ⟦1⟧, оба направленные от ⟦2⟧."
   },
   "t05438": {
     "uz": "Chiziqlar orasidagi o‘tkir burchak",
@@ -188,7 +188,7 @@
     "ru": "⟦0⟧ и прямая ⟦1⟧. Найдите значение ⟦2⟧ в основании перпендикуляра, опущенного из ⟦3⟧."
   },
   "t05464": {
-    "uz": "Ikki chiziqning kesishishi",
+    "uz": "Ikkita to‘g‘ri chiziqning kesishishi",
     "ru": "Точка пересечения двух прямых"
   },
   "t05465": {
@@ -253,7 +253,7 @@
   },
   "t05480": {
     "uz": "Yo‘nalish vektorlari ⟦0⟧ va ⟦1⟧ bo‘lgan to‘g‘ri chiziqlar orasidagi o‘tkir burchakni 1 o‘nli xona aniqligida toping.",
-    "ru": "Найдите угол между прямыми с направляющими векторами ⟦0⟧ и ⟦1⟧, округлив ответ до 1 десятичного знака."
+    "ru": "Найдите острый угол между прямыми с направляющими векторами ⟦0⟧ и ⟦1⟧ с точностью до 1 знака после запятой."
   },
   "t05481": {
     "uz": "⟦0⟧ va ⟦1⟧ to‘g‘ri chiziqlari parallel emas va uchinchi tenglama bajarilmaydi. Ular:",
@@ -356,8 +356,8 @@
     "ru": "Итоговый тест · Биномиальное и геометрическое распределения"
   },
   "t05506": {
-    "uz": "Darslikdagi bob oxiridagi takrorlash mashqi. Ehtimolliklarni aniq qiymatlar ko‘rinishida yoki 3 ta qiymatli raqam aniqligida bering; so‘ralgan joylarda daraja ko‘rinishidan foydalaning (masalan, 2^-12). 8b dagi farazni o‘qituvchingiz baholaydi.",
-    "ru": "Итоговое упражнение для повторения в конце главы из учебника. Вероятности указывайте в виде точных значений или с точностью до 3 значащих цифр; используйте степенную форму там, где это требуется (например, 2^-12). Предположение в пункте 8b будет оценено вашим учителем."
+    "uz": "Darslikdagi bob yakunidagi takrorlash mashqi. Ehtimolliklarni aniq qiymatlar ko‘rinishida yoki 3 ta qiymatli raqam aniqligida bering; so‘ralgan joylarda daraja ko‘rinishidan foydalaning (masalan, 2^-12). 8b dagi farazni o‘qituvchingiz baholaydi.",
+    "ru": "Упражнение для повторения в конце главы учебника. Вероятности указывайте в виде точных значений или с точностью до 3 значащих цифр; используйте степенную форму там, где это требуется (например, 2^-12). Предположение в пункте 8b будет оценено вашим учителем."
   },
   "t05507": {
     "uz": "⟦0⟧ berilgan bo‘lsa, ⟦1⟧ ni ⟦2⟧ orqali ifodalang.",
@@ -365,7 +365,7 @@
   },
   "t05508": {
     "uz": "Bir oila Skragnessda uzoq muddatli ta’tilni band qilgan. U yerda istalgan kuni yomg‘ir yog‘ish ehtimolligi 0.3. Quyidagilarning ehtimolligini toping:",
-    "ru": "Семья забронировала длительный отдых в Скегнессе, где вероятность дождя в любой конкретный день равна 0.3. Найдите вероятность того, что:"
+    "ru": "Семья забронировала длительный отдых в Скрагнессе, где вероятность дождя в любой конкретный день равна 0.3. Найдите вероятность того, что:"
   },
   "t05509": {
     "uz": "ta’tilning uchinchi kuni yomg‘ir yog‘ishi birinchi marta sodir bo‘lishi",
@@ -389,7 +389,7 @@
   },
   "t05514": {
     "uz": "Nikning do‘sti Amos ham robotlarni to‘playdi. Amos ochgan dastlabki to‘rtta paketning barchasida turli rangdagi robotlar bo‘lishi ehtimolligini toping.",
-    "ru": "Друг Амоса Ника тоже собирает роботов. Найдите вероятность того, что в первых четырёх пачках, которые откроет Амос, будут роботы разных цветов."
+    "ru": "Друг Ника Амос тоже собирает роботов. Найдите вероятность того, что в первых четырёх пачках, которые откроет Амос, будут роботы разных цветов."
   },
   "t05515": {
     "uz": "Weiqi ikkita simmetrik uchburchak shaklidagi aylanuvchi strelkaga ega. Bir aylanuvchi strelkaning tomonlariga 1, 2, 3, ikkinchisining tomonlariga esa 2, 3, 4 yozilgan. Weiqi ularni bir vaqtda aylantiradi va ular to‘xtagan joydagi ikkita sonni yozib oladi.",
@@ -489,7 +489,7 @@
   },
   "t05539": {
     "uz": "Unda Q E Q E: 0.1176.",
-    "ru": "Затем F M F M: 0.1176."
+    "ru": "Затем Ж М Ж М: 0.1176."
   },
   "t05540": {
     "uz": "a qismidagi hisob-kitoblaringizda quloqchin taqishga oid qanday farazlar qilinganini yozing.",

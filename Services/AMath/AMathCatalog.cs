@@ -270,6 +270,29 @@ public sealed class AMathCatalog
     // ── Every other chapter: the shared lesson engine ──────────────────────
 
     /// <summary>
+    /// The coursebook's worked examples of a lesson chapter ({book}/examples/{file}, as printed in the book), each put
+    /// into its section as "bookExamples", with the book's title as "bookExamplesSource". False when the chapter has none.
+    /// </summary>
+    private static bool AddBookExamples(string dir, AMathBook book, string file, string key, JsonObject lesson)
+    {
+        var path = System.IO.Path.Combine(dir, book.Key, "examples", System.IO.Path.GetFileName(file));
+        if (!File.Exists(path)) return false;
+        var doc = JsonNode.Parse(File.ReadAllText(path))!.AsObject();
+        if ((string?)doc["chapter"] != key) throw new InvalidDataException($"{book.Key}/examples/{System.IO.Path.GetFileName(file)}: chapter is not {key}.");
+        var sections = lesson["sections"]!.AsArray().ToDictionary(s => (string)s!["id"]!, s => s!.AsObject());
+        foreach (var e in doc["examples"]!.AsArray())
+        {
+            var section = (string)e!["section"]!;
+            if (!sections.TryGetValue(section, out var s))
+                throw new InvalidDataException($"{book.Key}/examples: worked example {(string?)e["id"]} is in section {section}, which {key} does not have.");
+            if (s["bookExamples"] is not JsonArray list) s["bookExamples"] = list = new JsonArray();
+            list.Add(e.DeepClone());
+        }
+        lesson["bookExamplesSource"] = doc["source"]?["bookTitle"]?.DeepClone();
+        return true;
+    }
+
+    /// <summary>
     /// Slides of a lesson chapter, from its content: Overview, Vocabulary, Warm-up; for each section its theory, worked
     /// example, practice and (when it has one) a common mistake; the formula sheet; the exit test.
     /// </summary>
@@ -279,6 +302,7 @@ public sealed class AMathCatalog
         var json = File.ReadAllText(System.IO.Path.Combine(dir, file));
         var lesson = JsonNode.Parse(json)!.AsObject();
         if ((string?)lesson["key"] != key) throw new InvalidDataException($"{file}: key is not {key}.");
+        if (AddBookExamples(dir, book, file, key, lesson)) json = lesson.ToJsonString();
         var slides = new List<AMathSlide>();
         void Add(string k, string kind, int? unit, string label, string group) => slides.Add(new AMathSlide(slides.Count + 1, k, kind, unit, label, "s-" + (slides.Count + 1), group));
         Add("intro", "intro", null, $"{title} · Chapter overview", "Overview");
@@ -300,6 +324,7 @@ public sealed class AMathCatalog
             var label = $"{(string)s["id"]!} · {name}";
             Add($"s{id}-theory", "theory", i, label + " / Theory", name);
             if (s["worked"] is not null) Add($"s{id}-worked", "worked", i, label + " / Worked example", name);
+            if (s["bookExamples"] is JsonArray { Count: > 0 }) Add($"s{id}-book", "book", i, label + " / Worked examples from the coursebook", name);
             var practice = s["practice"]?.AsArray() ?? new JsonArray();
             if (practice.Count > 0) Add($"s{id}-practice", "practice", i, label + " / Practice", name);
             for (var j = 0; j < practice.Count; j++) questions[$"p-{i}-{j}"] = Shape(practice[j]!);

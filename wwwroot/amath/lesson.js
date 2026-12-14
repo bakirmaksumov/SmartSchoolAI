@@ -2,7 +2,7 @@
 // the chapter's content file (Data/AMath/<book>/<chapter>.json) and the slide list the server derives from it.
 // The same navigation as Quadratics: contents, Previous / Next, addresses #s-N (a valid address wins over the saved slide,
 // an invalid one is corrected), Back / Forward, "Slide N of M", activities completed, and server-side progress
-// (progress.js). Slides: overview, vocabulary, warm-up, then per section theory, worked example, practice and a common
+// (progress.js). Slides: overview, vocabulary, warm-up, then per section theory, worked example, the coursebook's worked examples, practice and a common
 // mistake, the formula sheet and the exit test (exit-test.js).
 (() => {
   'use strict';
@@ -81,6 +81,60 @@
   const kicker = s => `${esc(config.course)} · ${tr('Chapter {0}', config.number)}${s.unit != null ? ' · ' + esc(sections[s.unit].id) : ''}`;
   const head = (s, title, brief) => `<header><p class="kicker">${kicker(s)} / ${esc(s.label.split(' / ').pop())}</p><h1 id="title" tabindex="-1">${title}</h1>${brief ? `<p class="brief">${brief}</p>` : ''}</header>`;
   const figures = list => (list || []).map(f => `<figure class="am-figure">${m.plot(f)}${f.caption ? `<figcaption>${f.caption}</figcaption>` : ''}</figure>`).join('');
+  // The coursebook's worked examples, laid out as printed: the boxed question, then the answer with the book's notes
+  // beside the lines they explain. Text is escaped and typeset afterwards (m.tex), like the Key Points.
+  const bookBlock = b => {
+    const part = b.part ? `<span class="am-we-part">${esc(b.part)}</span>` : '';
+    if (b.rows) return `${part}<div class="am-we-table-wrap"><table class="am-we-table am-we-head-${esc(b.head || 'none')}"><tbody>${b.rows.map((r, i) => `<tr>${r.map((c, j) => {
+      const head = (b.head === 'row' && i === 0) || (b.head === 'col' && j === 0);
+      return head ? `<th scope="${b.head === 'row' ? 'col' : 'row'}">${esc(c)}</th>` : `<td>${esc(c)}</td>`;
+    }).join('')}</tr>`).join('')}</tbody></table></div>`;
+    if (b.image) return `${part}<img class="am-we-figure" src="${esc(b.image)}" alt="${esc(b.alt || '')}" loading="lazy">`;
+    return `${part}<span class="am-we-text">${esc(b.text || '')}</span>`;
+  };
+  // The answer as one grid: the working on the left; a note on the right beside the line it belongs to, spanning the
+  // lines that follow it up to the next note or gap, as in the book. Tables and figures take the whole width.
+  const answerLines = lines => {
+    let html = '', covered = 0;
+    const note = b => b.note.split(/\r?\n/).map(l => `<p>${esc(l)}</p>`).join('');
+    lines.forEach((b, i) => {
+      const cls = `am-we-work${b.gap ? ' am-we-gap' : ''}${b.part ? ' am-we-has-part' : ''}`;
+      if (b.rows || b.image) {
+        html += `<div class="${cls} am-we-full">${bookBlock(b)}</div>` + (b.note ? `<div class="am-we-note am-we-full">${note(b)}</div>` : '');
+        covered = 0;
+      } else if (b.note) {
+        let span = 1;
+        for (let j = i + 1; j < lines.length && !lines[j].note && !lines[j].gap && !lines[j].rows && !lines[j].image; j++) span++;
+        html += `<div class="${cls}">${bookBlock(b)}</div><div class="am-we-note am-we-beside${b.gap ? ' am-we-gap' : ''}" style="grid-row: span ${span}">${note(b)}</div>`;
+        covered = span - 1;
+      } else {
+        html += `<div class="${cls}${covered > 0 ? '' : ' am-we-full'}">${bookBlock(b)}</div>`;
+        if (covered > 0) covered--;
+      }
+    });
+    return html;
+  };
+  const bookExample = ex => `<section class="am-we" id="we-${esc(ex.id.replace('.', '-'))}" aria-labelledby="we-title-${esc(ex.id.replace('.', '-'))}">
+      <h2 class="am-we-tab" id="we-title-${esc(ex.id.replace('.', '-'))}">${tr('Worked example {0}', esc(ex.id))}</h2>
+      <div class="am-we-box">
+        ${ex.problem.map(b => `<div class="am-we-q${b.part ? ' am-we-has-part' : ''}">${bookBlock(b)}</div>`).join('')}
+        <details class="am-we-answer"><summary>${tr('Answer')}</summary>
+          <div class="am-we-lines">${answerLines(ex.answer)}</div>
+        </details>
+        <p class="am-we-page">${tr('Coursebook, page {0}', esc(ex.source.printed[0]))}</p>
+      </div>
+    </section>`;
+  // One worked example at a time: the numbers of the section's examples to pick from, the example, Previous / Next.
+  const bookAt = {};
+  const bookPager = unit => {
+    const list = sections[unit].bookExamples, at = Math.min(list.length - 1, bookAt[unit] || 0);
+    const pick = list.length > 1 ? `<div class="am-we-pick" role="group" aria-label="${tr('Worked examples from the coursebook')}">${list.map((ex, i) =>
+      `<button type="button" class="am-we-chip" data-we-pick="${i}" aria-pressed="${i === at}">${esc(ex.id)}</button>`).join('')}</div>` : '';
+    const nav = list.length > 1 ? `<div class="am-we-nav"><button class="text-button" type="button" data-we-pick="${at - 1}" ${at === 0 ? 'disabled' : ''}>← ${tr('Previous example')}</button>
+      <span class="am-we-count">${tr('{0} of {1}', at + 1, list.length)}</span>
+      <button class="text-button" type="button" data-we-pick="${at + 1}" ${at === list.length - 1 ? 'disabled' : ''}>${tr('Next example')} →</button></div>` : '';
+    return pick + bookExample(list[at]) + nav;
+  };
   const linkTo = key => { const n = slides.findIndex(x => x.key === key); return n >= 0 ? '#' + slides[n].hash : '#'; };
 
   function render(focus) {
@@ -111,6 +165,11 @@
             <button class="text-button" type="button" data-step="all" ${count === max ? 'disabled' : ''}>${tr('Show all steps')}</button>${count ? `<button class="text-button" type="button" data-step="reset">${tr('Start again')}</button>` : ''}</div></section>`;
         break;
       }
+      case 'book':
+        html = head(s, esc(sec.title), tr('The worked examples of this section in the coursebook, as printed. Try each question on paper first, then open the answer.'))
+          + (lesson.bookExamplesSource ? `<p class="am-citation">${esc(lesson.bookExamplesSource)}</p>` : '')
+          + bookPager(s.unit);
+        break;
       case 'practice':
         html = head(s, esc(sec.title), tr('Solve on paper, then check each answer. Fractions, surds (√) and π can be typed.')) + sec.practice.map((_, j) => question(`p-${s.unit}-${j}`, j + 1)).join('');
         break;
@@ -260,6 +319,15 @@
   });
   caseEl.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.wePick !== undefined) {
+      const u = slide().unit, n = sections[u].bookExamples.length;
+      bookAt[u] = Math.max(0, Math.min(n - 1, Number(b.dataset.wePick)));
+      render(false);
+      const id = 'we-' + sections[u].bookExamples[bookAt[u]].id.replace('.', '-');
+      document.getElementById(id)?.scrollIntoView({ block: 'nearest' });
+      caseEl.querySelector(`.am-we-chip[aria-pressed="true"]`)?.focus({ preventScroll: true });
+      return;
+    }
     if (b.dataset.step) {
       const u = slide().unit, max = sections[u].worked.steps.length;
       state.steps[u] = b.dataset.step === 'all' ? max : b.dataset.step === 'reset' ? 0 : Math.min(max, (Number(state.steps[u]) || 0) + 1);

@@ -12,7 +12,8 @@
     string? TitleOf(int index, QuestionDto question) => shownText.TryGetValue(index, out var st) && st.Title is not null ? st.Title : question.Title;
     // The AI's feedback in the student's language (StudentController.AssignmentResult); the English when not translated.
     var aiText = ViewBag.AiText as IReadOnlyDictionary<string, string> ?? new Dictionary<string, string>();
-    string? Ai(string? text) => text is not null && aiText.TryGetValue(text, out var t) ? t : text;
+    string? Ai(string? text) => SmartSchoolAI.Services.I18n.UiText.ScoreSummary(text) is var score && score != text ? score
+                                 : text is not null && aiText.TryGetValue(text, out var t) ? t : text;
 
     var voiceEnabled       = Model.Assignment.Class?.VoiceEnabled == true;
     var translationEnabled = Model.Assignment.Class?.TranslationEnabled == true;

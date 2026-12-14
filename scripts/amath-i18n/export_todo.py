@@ -5,6 +5,10 @@ carries the glossary terms it needs. The translations come back as scripts/amath
 merged by import_done.py. See README.md.
 
   python scripts/amath-i18n/export_todo.py              # writes todo/ (and todo/_map.json, the English originals)
+  python scripts/amath-i18n/export_todo.py --append     # adds only the new texts, after the last id and file
+
+Without --append the ids start again at t00001: done/ files from an earlier export then no longer match _map.json.
+Use --append whenever done/ holds translations that are not merged with --update yet.
 """
 import json, re, sys
 from pathlib import Path
@@ -18,6 +22,7 @@ MAX_CHARS = 7000
 
 
 def main():
+    append = "--append" in sys.argv[1:]
     files = sorted(p for p in t.DATA.rglob("*.json") if p.name not in t.SKIP_FILES)
     texts = []
     for f in files:
@@ -29,10 +34,18 @@ def main():
     todo = [s for s in texts if s not in done["uz"] or s not in done["ru"]]
 
     TODO.mkdir(exist_ok=True)
-    for old in TODO.glob("*.json"):
-        old.unlink()
+    mapping, first, n = {}, 1, 0
+    if append:
+        mapping = json.loads((TODO / "_map.json").read_text(encoding="utf-8"))
+        known = set(mapping.values())
+        todo = [s for s in todo if s not in known]                      # already in a task file, waiting for done/
+        first = max((int(k[1:]) for k in mapping), default=0) + 1
+        n = max((int(p.stem) for p in TODO.glob("[0-9]*.json")), default=0)
+    else:
+        for old in TODO.glob("*.json"):
+            old.unlink()
     glossary = t.Glossary()
-    mapping, chunk, size, n = {}, {}, 0, 0
+    chunk, size = {}, 0
 
     def flush():
         nonlocal chunk, size, n
@@ -48,7 +61,7 @@ def main():
         (TODO / f"{n:03}.json").write_text(json.dumps({"glossary": terms, "texts": chunk}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         chunk, size = {}, 0
 
-    for i, s in enumerate(todo, 1):
+    for i, s in enumerate(todo, first):
         key = f"t{i:05}"
         masked, _ = t.mask(s)
         mapping[key] = s
@@ -58,7 +71,7 @@ def main():
         size += len(masked)
     flush()
     (TODO / "_map.json").write_text(json.dumps(mapping, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"{len(todo)} texts to translate in {n} files under {TODO}")
+    print(f"{len(todo)} texts to translate, up to todo/{n:03}.json under {TODO}")
 
 
 if __name__ == "__main__":

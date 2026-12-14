@@ -16,7 +16,7 @@
     "ru": "Статистика — это оценка заданного параметра генеральной совокупности, вычисленная по выборочным данным.\nСтатистика является несмещённой оценкой заданного параметра генеральной совокупности, если среднее значение выборочного распределения этой статистики равно оцениваемому параметру.\nЕсли ⟦0⟧ — некоторая статистика, полученная по случайной выборке из генеральной совокупности, то ⟦1⟧ является несмещённой оценкой ⟦2⟧, если ⟦3⟧.\nНаиболее эффективная оценка — это несмещённая оценка с наименьшей дисперсией."
   },
   "t08934": {
-    "uz": "Bosh to‘plamdan olingan hajmi ⟦0⟧ bo‘lgan tanlanma uchun bosh to‘plam o‘rta qiymatining ⟦1⟧ xolis bahosi tanlanma o‘rta qiymati ⟦2⟧ bo‘ladi.\nBosh to‘plam dispersiyasining ⟦3⟧ xolis bahosi:\n⟦4⟧",
+    "uz": "Bosh to‘plamdan olingan hajmi ⟦0⟧ bo‘lgan tanlanma uchun bosh to‘plam o‘rta qiymatining ⟦1⟧ siljimagan bahosi tanlanma o‘rta qiymati ⟦2⟧ bo‘ladi.\nBosh to‘plam dispersiyasining ⟦3⟧ siljimagan bahosi:\n⟦4⟧",
     "ru": "Для выборки объёма ⟦0⟧, взятой из генеральной совокупности, несмещённой оценкой среднего значения генеральной совокупности ⟦1⟧ является выборочное среднее ⟦2⟧.\nНесмещённая оценка дисперсии генеральной совокупности ⟦3⟧ равна:\n⟦4⟧"
   },
   "t08935": {
@@ -29,11 +29,11 @@
   },
   "t08937": {
     "uz": "95% li ishonch oralig‘i mumkin bo‘lgan tanlanma o‘rta qiymatlarining 95% i shu oraliqda yotishini anglatadi. Bu haqiqiy o‘rta qiymatning oraliqda yotish ehtimolligi 0.95, haqiqiy o‘rta qiymatning oraliqda yotmaslik ehtimolligi esa ⟦0⟧ ekanini bildiradi.",
-    "ru": "Доверительный интервал 95% означает, что 95% возможных выборочных средних лежат внутри этого промежутка. Это означает, что вероятность того, что истинное среднее значение лежит внутри промежутка, равна 0.95, а вероятность того, что истинное среднее значение не лежит внутри промежутка, равна ⟦0⟧."
+    "ru": "Доверительный интервал 95% означает, что 95% возможных выборочных средних лежат внутри этого интервала. Это означает, что вероятность того, что истинное среднее значение лежит внутри интервала, равна 0.95, а вероятность того, что истинное среднее значение не лежит внутри интервала, равна ⟦0⟧."
   },
   "t08938": {
-    "uz": "O‘rta qiymat kabi noma’lum bosh to‘plam parametri uchun ⟦0⟧% li ishonchlilik darajasidagi ishonch oralig‘i shunday tuziladiki, parametr shu oraliqqa tushish ehtimolligi ⟦1⟧% bo‘ladi.\nMa’lum dispersiyasi ⟦2⟧ bo‘lgan bosh to‘plam o‘rta qiymatining ishonch oralig‘ini topish uchun ⟦3⟧ ni hisoblang; bunda ⟦4⟧ ishonch oralig‘ining foiz darajasiga qarab aniqlanadi.\n⟦5⟧\nFoiz qancha katta bo‘lsa, haqiqiy parametr oraliqda yotishiga shuncha ko‘proq ishonch hosil qilamiz.\nFoiz qancha katta bo‘lsa, ishonch oralig‘i shuncha keng bo‘ladi va haqiqiy parametr qiymatini shuncha kam aniqlikda bilamiz.\nTanlanma hajmini ⟦6⟧ tanlashda shuni hisobga olingki, ⟦7⟧ ortgani sari standart xatolik ⟦8⟧ kamayadi va natijada ishonch oralig‘i torayadi.",
-    "ru": "Доверительный интервал для неизвестного параметра генеральной совокупности, например среднего значения, при уровне доверия ⟦0⟧% — это промежуток, построенный таким образом, что вероятность включения в него параметра составляет ⟦1⟧%.\nЧтобы найти доверительный интервал для среднего значения генеральной совокупности при известной дисперсии ⟦2⟧, вычислите ⟦3⟧, где ⟦4⟧ определяется уровнем доверия в процентах.\n⟦5⟧\nЧем выше процент, тем увереннее можно быть в том, что истинное значение параметра лежит внутри промежутка.\nЧем выше процент, тем шире доверительный интервал и тем менее точно можно определить значение истинного параметра.\nПри выборе объёма выборки ⟦6⟧ следует учитывать, что при увеличении ⟦7⟧ стандартная ошибка ⟦8⟧ уменьшается, а полученный доверительный интервал становится уже."
+    "uz": "O‘rta qiymat kabi noma’lum bosh to‘plam parametri uchun ⟦0⟧% li ishonch darajasidagi ishonch oralig‘i shunday tuziladiki, parametr shu oraliqqa tushish ehtimolligi ⟦1⟧% bo‘ladi.\nMa’lum dispersiyasi ⟦2⟧ bo‘lgan bosh to‘plam o‘rta qiymatining ishonch oralig‘ini topish uchun ⟦3⟧ ni hisoblang; bunda ⟦4⟧ ishonch oralig‘ining foiz darajasiga qarab aniqlanadi.\n⟦5⟧\nFoiz qancha katta bo‘lsa, haqiqiy parametr oraliqda yotishiga shuncha ko‘proq ishonch hosil qilamiz.\nFoiz qancha katta bo‘lsa, ishonch oralig‘i shuncha keng bo‘ladi va haqiqiy parametr qiymatini shuncha kam aniqlikda bilamiz.\nTanlanma hajmini ⟦6⟧ tanlashda shuni hisobga olingki, ⟦7⟧ ortgani sari standart xatolik ⟦8⟧ kamayadi va natijada ishonch oralig‘i torayadi.",
+    "ru": "Доверительный интервал для неизвестного параметра генеральной совокупности, например среднего значения, при уровне доверия ⟦0⟧% — это интервал, построенный таким образом, что вероятность включения в него параметра составляет ⟦1⟧%.\nЧтобы найти доверительный интервал для среднего значения генеральной совокупности при известной дисперсии ⟦2⟧, вычислите ⟦3⟧, где ⟦4⟧ определяется уровнем доверия в процентах.\n⟦5⟧\nЧем выше процент, тем увереннее можно быть в том, что истинное значение параметра лежит внутри интервала.\nЧем выше процент, тем шире доверительный интервал и тем менее точно можно определить значение истинного параметра.\nПри выборе объёма выборки ⟦6⟧ следует учитывать, что при увеличении ⟦7⟧ стандартная ошибка ⟦8⟧ уменьшается, а полученный доверительный интервал становится уже."
   },
   "t08939": {
     "uz": "Katta tanlanmadan foydalanib, bosh to‘plam o‘rta qiymatining ishonch oralig‘ini topish uchun ⟦0⟧ ni hisoblang; bunda ⟦1⟧, ⟦2⟧ esa ishonch oralig‘ining foiz darajasiga qarab aniqlanadi.",
@@ -49,14 +49,14 @@
   },
   "t08942": {
     "uz": "Darslikdagi bob yakunidagi takrorlash mashqi. Har bir test uchun asosiy ehtimollikni (yoki test statistikasini) 3 ta qiymatli raqamgacha yozing va xulosani tanlang; izohlarni o‘qituvchingiz baholaydi.",
-    "ru": "Итоговое повторение по главам из учебника. Для каждого критерия укажите ключевую вероятность (или статистику критерия) с точностью до 3 значащих цифр и выберите вывод; объяснения оценит ваш учитель."
+    "ru": "Упражнение для повторения в конце главы учебника. Для каждого критерия укажите ключевую вероятность (или статистику критерия) с точностью до 3 значащих цифр и выберите вывод; объяснения оценит ваш учитель."
   },
   "t08943": {
     "uz": "Loydan kosa yasaydigan usta o‘rtacha har 25 ta kosadan to‘rttasini nuqsonli qilib chiqaradi. Usta loyning yangi turidan foydalanishga qaror qildi.",
     "ru": "Гончар, изготавливающий глиняные миски, в среднем получает четыре миски с дефектами на каждые 25. Гончар решает использовать новый тип глины."
   },
   "t08944": {
-    "uz": "Yangi loydan yasalgan 25 ta kosadan tasodifiy tanlangan bittasida nuqson bor. 5% lik ahamiyatlilik darajasida yangi loy eski loyga qaraganda ishonchliroq ekaniga dalil bor-yo‘qligini tekshiring.",
+    "uz": "Yangi loydan yasalgan kosalardan tasodifiy tanlangan 25 tasidan bittasida nuqson bor. 5% lik ahamiyatlilik darajasida yangi loy eski loyga qaraganda ishonchliroq ekaniga dalil bor-yo‘qligini tekshiring.",
     "ru": "В случайно выбранной выборке из 25 мисок, изготовленных из новой глины, одна миска имеет дефект. Проверьте на уровне значимости 5%, есть ли основания считать, что новая глина надёжнее старой."
   },
   "t08945": {
@@ -109,14 +109,14 @@
   },
   "t08957": {
     "uz": "M1 ikki tomonlama test, har bir dumdagi 2.5% bilan taqqoslang. A1 0.0548: ⟦0⟧ ni qabul qiling. A1 0.0082: ⟦1⟧ ni rad eting. B1 B1 izoh: uzoq xizmat qiladigan lampochka foydalanuvchi manfaatiga mos.",
-    "ru": "M1 двусторонняя проверка, сравнение с 2.5% в каждом хвосте. A1 0.0548: принять ⟦0⟧. A1 0.0082: отвергнуть ⟦1⟧. B1 B1 комментарий: долговечная лампочка выгодна пользователю."
+    "ru": "M1 двусторонняя проверка, сравнение с 2.5% в каждом хвосте. A1 0.0548: принять ⟦0⟧. A1 0.0082: отклонить ⟦1⟧. B1 B1 комментарий: долговечная лампочка выгодна пользователю."
   },
   "t08958": {
     "uz": "Ikki tomonlama: 0.0548 > 2.5% — da’voga qarshi dalil yo‘q; 0.0082 < 2.5% — natija ahamiyatli, ammo lampochka da’vo qilinganidan uzoqroq xizmat qildi, bundan foydalanuvchi shikoyat qilmaydi.",
     "ru": "Двусторонняя проверка: 0.0548 > 2.5% — нет оснований сомневаться в утверждении; 0.0082 < 2.5% — результат значимый, но лампочка прослужила дольше заявленного срока, на что пользователь не стал бы жаловаться."
   },
   "t08959": {
-    "uz": "Jon lampochka sotib oladi va faqat lampochka da’vo qilingan muddatdan kam xizmat qilgan taqdirdagina tashvishlanadi. I turdagi xato yuz berishi uchun lampochka eng yaqin soatgacha qancha vaqt xizmat qilishini 2.5% ahamiyatlilik darajasida aniqlang.",
+    "uz": "Jon lampochka sotib oladi va faqat lampochka da’vo qilingan muddatdan kam xizmat qilgan taqdirdagina tashvishlanadi. I tur xatolik yuz berishi uchun lampochka eng yaqin soatgacha qancha vaqt xizmat qilishini 2.5% ahamiyatlilik darajasida aniqlang.",
     "ru": "Джон покупает лампочку и беспокоится только о том, что она прослужит меньше заявленного срока. Определите, сколько часов, с точностью до ближайшего часа, прослужила бы лампочка, чтобы произошла ошибка первого рода, при уровне значимости 2.5%."
   },
   "t08960": {
@@ -149,7 +149,7 @@
   },
   "t08967": {
     "uz": "H₀ ni rad eting: Shotlandiyada ulush yuqoriroq",
-    "ru": "Отвергнуть H₀: в Шотландии доля выше"
+    "ru": "Отклонить H₀: в Шотландии доля выше"
   },
   "t08968": {
     "uz": "H₀ ni qabul qiling: ulush yuqoriroq ekaniga dalil yo‘q",
@@ -164,7 +164,7 @@
     "ru": "Найдите критическое значение."
   },
   "t08971": {
-    "uz": "Froogum qadoqlarining 30% ida bepul sovg‘a borligi da’vo qilinadi. Andre haqiqiy ulush 30% dan kam deb hisoblaydi va 5% ahamiyatlilik darajasida gipoteza testini o‘tkazishga qaror qiladi. U 20 ta Froogum qadoğini sotib olib, ulardan nechta bepul sovg‘a chiqqanini qayd etadi.",
+    "uz": "Froogum qadoqlarining 30% ida bepul sovg‘a borligi da’vo qilinadi. Andre haqiqiy ulush 30% dan kam deb hisoblaydi va 5% ahamiyatlilik darajasida gipoteza testini o‘tkazishga qaror qiladi. U 20 ta Froogum qadog‘ini sotib olib, ulardan nechta bepul sovg‘a chiqqanini qayd etadi.",
     "ru": "Утверждается, что в 30% упаковок Froogum есть бесплатный подарок. Андре считает, что фактическая доля меньше 30%, и решает провести проверку гипотезы при уровне значимости 5%. Он покупает 20 упаковок Froogum и отмечает количество полученных подарков."
   },
   "t08972": {
@@ -172,11 +172,11 @@
     "ru": "Укажите нулевую и альтернативную гипотезы для проверки."
   },
   "t08973": {
-    "uz": "I turdagi xato ehtimolligini topish uchun binomial taqsimotdan foydalaning.",
+    "uz": "I tur xatolik ehtimolligini topish uchun binomial taqsimotdan foydalaning.",
     "ru": "Используя биномиальное распределение, найдите вероятность ошибки первого рода."
   },
   "t08974": {
-    "uz": "P(I turdagi xato) =",
+    "uz": "P(I tur xatolik) =",
     "ru": "P(ошибка первого рода) ="
   },
   "t08975": {
@@ -188,11 +188,11 @@
     "ru": "Андре обнаруживает, что в трёх из 20 упаковок есть подарки. Проведите проверку."
   },
   "t08977": {
-    "uz": "H₀ ni rad eting: qadoqlarning 30% idan kamida sovg‘a bor",
-    "ru": "Отвергнуть H₀: подарки есть менее чем в 30% упаковок"
+    "uz": "H₀ ni rad eting: sovg‘a qadoqlarning 30% idan kamrog‘ida bor",
+    "ru": "Отклонить H₀: подарки есть менее чем в 30% упаковок"
   },
   "t08978": {
-    "uz": "H₀ ni qabul qiling: qadoqlarning 30% idan kamida sovg‘a borligiga yetarli dalil yo‘q",
+    "uz": "H₀ ni qabul qiling: sovg‘a qadoqlarning 30% idan kamrog‘ida borligiga yetarli dalil yo‘q",
     "ru": "Принять H₀: недостаточно оснований считать, что подарки есть менее чем в 30% упаковок"
   },
   "t08979": {

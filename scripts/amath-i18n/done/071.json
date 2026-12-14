@@ -8,7 +8,7 @@
     "ru": "Бросают два обычных правильных кубика. Событие ⟦0⟧ — «сумма выпавших чисел равна 2, 3 или 4». Событие ⟦1⟧ — «модуль разности выпавших чисел равен 2, 3 или 4»."
   },
   "t07966": {
-    "uz": "Kubiklar tashlanganda, ularda 1 va 3 tushdi. Bu natija ⟦0⟧ va ⟦1⟧ hodisalari o‘zaro istisno emasligini nima uchun ko‘rsatishini tushuntiring.",
+    "uz": "Kubiklar tashlanganda, ularda 1 va 3 tushdi. Bu natija ⟦0⟧ va ⟦1⟧ hodisalari birgalikda bo‘lmagan hodisalar emasligini nima uchun ko‘rsatishini tushuntiring.",
     "ru": "При бросании кубиков выпали числа 1 и 3. Объясните, почему этот результат показывает, что события ⟦0⟧ и ⟦1⟧ не являются несовместными."
   },
   "t07967": {
@@ -44,7 +44,7 @@
     "ru": "Независимы: 1/18 = 1/6 × 1/3"
   },
   "t07975": {
-    "uz": "Erkli: ular o‘zaro istisno emas",
+    "uz": "Erkli: ular birgalikda bo‘lmagan hodisalar emas",
     "ru": "Независимы: они не являются несовместными"
   },
   "t07976": {
@@ -84,7 +84,7 @@
     "ru": "Случайным образом выбирают гостя, который не забронировал все три приёма пищи. Найдите вероятность того, что этот гость забронировал завтрак или ужин"
   },
   "t07985": {
-    "uz": "tushlikka bron qilgani ma’lum bo‘lsa, kechki ovqatga bron qilmagan.",
+    "uz": "tushlikka bron qilgani ma’lum bo‘lsa, kechki ovqatga bron qilmagan bo‘lishi.",
     "ru": "не забронировал ужин при условии, что забронировал обед."
   },
   "t07986": {
@@ -264,7 +264,7 @@
     "ru": "⟦0⟧: 0.5% от 8400 компонентов составляет 42."
   },
   "t08030": {
-    "uz": "“Kamida bitta”",
+    "uz": "«Kamida bitta»",
     "ru": "«Не менее одного»"
   },
   "t08031": {
@@ -304,11 +304,11 @@
     "ru": "Четыре человека случайным образом выбирают каждый день недели. Найдите P(не менее двух человек выберут один и тот же день)."
   },
   "t08040": {
-    "uz": "Birgalikda bo‘lmagan (birgalikdamas) hodisalar va qo‘shish qoidasi",
+    "uz": "Birgalikda bo‘lmagan hodisalar va qo‘shish qonuni",
     "ru": "Несовместные события и закон сложения"
   },
   "t08041": {
-    "uz": "“⟦0⟧ yoki ⟦1⟧” ni topish uchun ularni qo‘shing, lekin kesishmani ayiring, toki u ikki marta hisoblanmasin.",
+    "uz": "«⟦0⟧ yoki ⟦1⟧» ni topish uchun ularni qo‘shing, lekin kesishmani ayiring, toki u ikki marta hisoblanmasin.",
     "ru": "Чтобы найти «⟦0⟧ или ⟦1⟧», сложите вероятности, но вычтите вероятность пересечения, чтобы оно не учитывалось дважды."
   },
   "t08042": {
@@ -332,7 +332,7 @@
     "ru": "По таблицам"
   },
   "t08047": {
-    "uz": "“YAIM yuqori va tug‘ilish darajasi yuqori” katagidagi nol bu hodisalarning birgalikda bo‘lmaganligini anglatadi.",
+    "uz": "«YaIM yuqori va tug‘ilish darajasi yuqori» katagidagi nol bu hodisalarning birgalikda bo‘lmaganligini anglatadi.",
     "ru": "Нулевое значение в ячейке для «высокий ВВП и высокая рождаемость» означает, что эти события несовместны."
   },
   "t08048": {
@@ -364,7 +364,7 @@
     "ru": "Независимые события и закон умножения"
   },
   "t08055": {
-    "uz": "Bir hodisaning sodir bo‘lishi ikkinchisi haqida hech qanday ma’lumot bermasa, hodisalar erkli bo‘ladi; bunday holda “va” ko‘paytirishni anglatadi.",
+    "uz": "Bir hodisaning sodir bo‘lishi ikkinchisi haqida hech qanday ma’lumot bermasa, hodisalar erkli bo‘ladi; bunday holda «va» ko‘paytirishni anglatadi.",
     "ru": "События независимы, если знание одного ничего не говорит о другом; тогда «и» означает умножение."
   },
   "t08056": {
@@ -384,15 +384,15 @@
     "ru": "Для трёх независимо работающих устройств перемножьте их вероятности."
   },
   "t08060": {
-    "uz": "Agar ⟦0⟧ va ⟦1⟧ mustaqil bo‘lsa, ⟦2⟧ va ⟦3⟧ ham mustaqil: ⟦4⟧.",
+    "uz": "Agar ⟦0⟧ va ⟦1⟧ erkli bo‘lsa, ⟦2⟧ va ⟦3⟧ ham erkli: ⟦4⟧.",
     "ru": "Если ⟦0⟧ и ⟦1⟧ независимы, то также независимы ⟦2⟧ и ⟦3⟧: ⟦4⟧."
   },
   "t08061": {
-    "uz": "Birgalikda sodir bo‘lmaydigan hodisalar mustaqil emas",
+    "uz": "Birgalikda bo‘lmagan hodisalar erkli emas",
     "ru": "Несовместные события не являются независимыми"
   },
   "t08062": {
-    "uz": "Noldan farqli ehtimolliklarga ega, birgalikda sodir bo‘lmaydigan hodisalar har doim bog‘liq bo‘ladi.",
+    "uz": "Noldan farqli ehtimolliklarga ega, birgalikda bo‘lmagan hodisalar har doim bog‘liq bo‘ladi.",
     "ru": "Несовместные события с ненулевыми вероятностями всегда зависимы."
   },
   "t08063": {
@@ -400,11 +400,11 @@
     "ru": "Ни одно из событий"
   },
   "t08064": {
-    "uz": "⟦0⟧ va ⟦1⟧ mustaqil, ⟦2⟧, ⟦3⟧. ⟦4⟧ ni toping.",
+    "uz": "⟦0⟧ va ⟦1⟧ erkli, ⟦2⟧, ⟦3⟧. ⟦4⟧ ni toping.",
     "ru": "⟦0⟧ и ⟦1⟧ независимы, ⟦2⟧, ⟦3⟧. Найдите ⟦4⟧."
   },
   "t08065": {
-    "uz": "To‘ldiruvchi hodisalar mustaqil.",
+    "uz": "Qarama-qarshi hodisalar ham erkli.",
     "ru": "Независимые противоположные события."
   },
   "t08066": {
@@ -412,15 +412,15 @@
     "ru": "Устройства выдают 1, 2 или 3 вольта с вероятностями 0.2, 0.5, 0.3 независимо друг от друга. Найдите P(суммарное напряжение двух устройств равно 4 вольтам)."
   },
   "t08067": {
-    "uz": "Ikkita o‘yin soqqasi: A = “yig‘indi ko‘pi bilan 5”, B = “ayirma kamida 3”. ⟦0⟧. A va B mustaqilmi?",
+    "uz": "Ikkita o‘yin soqqasi: A = «yig‘indi ko‘pi bilan 5», B = «ayirma kamida 3». ⟦0⟧. A va B erklimi?",
     "ru": "Два игральных кубика: A = «сумма не более 5», B = «разность не менее 3». ⟦0⟧. Независимы ли A и B?"
   },
   "t08068": {
-    "uz": "⟦0⟧: mustaqil emas.",
+    "uz": "⟦0⟧: erkli emas.",
     "ru": "⟦0⟧: события не независимы."
   },
   "t08069": {
-    "uz": "“⟦0⟧ ekani ma’lum bo‘lsa” tanlanma fazosini ⟦1⟧ gacha toraytiradi: faqat uning ichidagi elementar hodisalarni sanang (yoki ularning ehtimolliklarini hisobga oling).",
+    "uz": "«⟦0⟧ ekani ma’lum bo‘lsa» elementar hodisalar fazosini ⟦1⟧ gacha toraytiradi: faqat uning ichidagi elementar hodisalarni sanang (yoki ularning ehtimolliklarini hisobga oling).",
     "ru": "«При условии, что ⟦0⟧» пространство элементарных исходов сужается до ⟦1⟧: учитывайте только исходы внутри него."
   },
   "t08070": {
@@ -440,11 +440,11 @@
     "ru": "Разделите число элементов пересечения на число элементов заданного множества."
   },
   "t08074": {
-    "uz": "Mustaqillik yana",
+    "uz": "Yana erklilik haqida",
     "ru": "Снова о независимости"
   },
   "t08075": {
-    "uz": "⟦0⟧ va ⟦1⟧ mustaqil ⟦2⟧.",
+    "uz": "⟦0⟧ va ⟦1⟧ erkli ⟦2⟧.",
     "ru": "⟦0⟧ и ⟦1⟧ независимы ⟦2⟧."
   },
   "t08076": {
@@ -452,7 +452,7 @@
     "ru": "Два выбора"
   },
   "t08077": {
-    "uz": "“Ikki kishi, ikkalasi ham berilgan guruhdan” — qaytarmasdan, cheklangan guruh ichida ehtimolliklarni ko‘paytiring.",
+    "uz": "«Ikki kishi, ikkalasi ham berilgan guruhdan» — qaytarmasdan, cheklangan guruh ichida ehtimolliklarni ko‘paytiring.",
     "ru": "«Два человека, оба из заданной группы» — перемножьте вероятности внутри этой ограниченной группы, без возвращения."
   },
   "t08078": {
@@ -460,7 +460,7 @@
     "ru": "По таблице сопряжённости"
   },
   "t08079": {
-    "uz": "O‘rtacha YaIMga ega bo‘lmagan 110 ta mamlakatdan 40 tasida tug‘ilish darajasi past. P(tug‘ilish darajasi past | o‘rtacha YaIM emas) ni toping.",
+    "uz": "O‘rta YaIMga ega bo‘lmagan 110 ta mamlakatdan 40 tasida tug‘ilish darajasi past. P(tug‘ilish darajasi past | o‘rta YaIM emas) ni toping.",
     "ru": "Из 110 стран без среднего уровня ВВП у 40 низкий уровень рождаемости. Найдите P(низкий уровень рождаемости | не средний уровень ВВП)."
   },
   "t08080": {
@@ -469,6 +469,6 @@
   },
   "t08081": {
     "uz": "70 ta mehmondan 22 tasi kamida ikki mahal ovqat buyurtma qilgan, ulardan 13 tasi tushlik buyurtma qilgan. Shu 22 kishidan ikkitasi tanlanadi. Ikkalasi ham tushlik buyurtma qilgan bo‘lish ehtimolligini toping.",
-    "ru": "Из 70 гостей 22 заказали не менее двух блюд, а 13 из них заказали обед. Выбрали двух из этих 22 гостей. Найдите P(оба заказали обед)."
+    "ru": "Из 70 гостей 22 заказали не менее двух приёмов пищи, а 13 из них заказали обед. Выбрали двух из этих 22 гостей. Найдите P(оба заказали обед)."
   }
 }

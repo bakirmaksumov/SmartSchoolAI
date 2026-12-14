@@ -3,6 +3,8 @@ Checks the translations in scripts/amath-i18n/done/NNN.json and merges the good 
 A translation is refused when a formula marker is missing, repeated or invented, or (Uzbek) when it uses ' instead of ‘.
 Texts already in the dictionaries are kept (a correction by hand is never overwritten), unless --update is given:
 then the reviewed translation in done/ replaces an older one (keep a correction by hand by putting it in done/ too).
+Words inside formulas (\text{Time (min)}, \text{otherwise}) are translated from formula_text.json, in every text of
+the dictionaries; the rest of a formula is never changed.
 
   python scripts/amath-i18n/import_done.py            # check and merge; lists every refused text
   python scripts/amath-i18n/import_done.py --check    # check only
@@ -16,7 +18,18 @@ import translate_amath as t  # noqa: E402
 
 HERE = Path(__file__).parent
 sys.stdout.reconfigure(encoding="utf-8")
+FORMULA_TEXT = {k: v for k, v in json.loads((HERE / "formula_text.json").read_text(encoding="utf-8")).items() if not k.startswith("_")}
+TEXT_COMMAND = re.compile(r"\\(text|textbf)\{([^{}]*)\}")
 
+
+def formula_words(text, lang):
+    """The words of \\text{…} in the TeX formulas of a translation, in the language (KaTeX markup is left as it is)."""
+    masked, parts = t.mask(text)
+    if not parts:
+        return text
+    swap = lambda m: f"\\{m.group(1)}{{{FORMULA_TEXT[m.group(2)][lang]}}}" if m.group(2) in FORMULA_TEXT else m.group(0)
+    parts = [p if p.startswith("<span") else TEXT_COMMAND.sub(swap, p) for p in parts]
+    return t.unmask(masked, parts)
 
 
 def letters_outside_math(text):
@@ -56,13 +69,17 @@ def main():
                 back = t.unmask(text, parts)
                 if back is None:
                     refused.append(f"{f.name} {key} {lang}: formula markers changed"); continue
-                value = letters_outside_math(back) if lang == "uz" else back
+                value = formula_words(letters_outside_math(back) if lang == "uz" else back, lang)
                 if english not in dicts[lang]:
                     dicts[lang][english] = value
                     added[lang] += 1
                 elif update and dicts[lang][english] != value:
                     dicts[lang][english] = value
                     updated[lang] += 1
+    # Texts not in done/ (added by hand) get their formula words too.
+    for lang, d in dicts.items():
+        for english, value in d.items():
+            d[english] = formula_words(value, lang)
     for line in refused:
         print("REFUSED", line)
     if not check_only:

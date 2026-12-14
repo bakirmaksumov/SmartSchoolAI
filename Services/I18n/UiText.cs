@@ -60,6 +60,22 @@ public sealed class UiText
         return args.Length == 0 ? text : string.Format(CultureInfo.InvariantCulture, text, args);
     }
 
+    private static readonly System.Text.RegularExpressions.Regex ScoreLine = new(
+        @"^(\d+) of (\d+) questions correct(?: · ([\d.]+) of ([\d.]+) marks)?\.$",
+        System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+
+    /// <summary>The score line the marking stores with a result (GradingService.RecomputeResultScore), stored in
+    /// English, in the language of the current request; any other text is given back as it is.</summary>
+    public static string? ScoreSummary(string? text)
+    {
+        if (text is null) return null;
+        var m = ScoreLine.Match(text.Trim());
+        if (!m.Success) return text;
+        return m.Groups[3].Success
+            ? L("{0} of {1} questions correct · {2} of {3} marks.", m.Groups[1].Value, m.Groups[2].Value, m.Groups[3].Value, m.Groups[4].Value)
+            : L("{0} of {1} questions correct.", m.Groups[1].Value, m.Groups[2].Value);
+    }
+
     private readonly Dictionary<string, IReadOnlyDictionary<string, string>> _byLanguage = new();
 
     public UiText(IWebHostEnvironment env) : this(Path.Combine(env.ContentRootPath, "Data", "I18n")) => Shared = this;

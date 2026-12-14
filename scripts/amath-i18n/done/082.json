@@ -1,6 +1,6 @@
 {
   "t09083": {
-    "uz": "Quyi dum uchun 2.5% darajada bu natija statistik jihatdan ahamiyatlimi?",
+    "uz": "2.5% ahamiyatlilik darajasida (quyi dum) bu natija statistik jihatdan ahamiyatlimi?",
     "ru": "Является ли результат значимым на уровне 2.5% (нижний хвост)?"
   },
   "t09084": {
@@ -40,7 +40,7 @@
     "ru": "Меньшая критическая область снижает риск ошибки I рода, но повышает риск ошибки II рода."
   },
   "t09093": {
-    "uz": "II tur: “o‘yin kubigi nosimmetrik bo‘lsa-da, uni simmetrik deb xulosa qilish”.",
+    "uz": "II tur: «o‘yin kubigi nosimmetrik bo‘lsa-da, uni simmetrik deb xulosa qilish».",
     "ru": "Ошибка II рода: «заключить, что игральная кость правильная, хотя она несимметрична»."
   },
   "t09094": {
@@ -68,8 +68,8 @@
     "ru": "Ошибка II рода."
   },
   "t09100": {
-    "uz": "12 ta poygada 6 ta ot orasidan g‘oliblarni bashorat qilish (⟦0⟧); 4 ta yoki undan ko‘p bashorat to‘g‘ri bo‘lsa, da’vo qabul qilinadi. 3 ta ahamiyatli raqamgacha aniqlikda P(I tur xatolik) ni toping.",
-    "ru": "В 12 заездах предсказывают победителя среди 6 лошадей (⟦0⟧); прогноз принимают, если правильно предсказаны 4 или более победителей. Найдите P(ошибка I рода), с точностью до 3 значащих цифр."
+    "uz": "12 ta poygada 6 ta ot orasidan g‘oliblarni bashorat qilish (⟦0⟧); 4 ta yoki undan ko‘p bashorat to‘g‘ri bo‘lsa, da’vo qabul qilinadi. 3 ta qiymatli raqamgacha aniqlikda P(I tur xatolik) ni toping.",
+    "ru": "В 12 заездах предсказывают победителя среди 6 лошадей (⟦0⟧); утверждение принимают, если правильно предсказаны 4 или более победителей. Найдите P(ошибка I рода), с точностью до 3 значащих цифр."
   },
   "t09101": {
     "uz": "Xatoliklarni adashtirish",
@@ -132,8 +132,8 @@
     "ru": "В проверке гипотез утверждение называется **нулевой гипотезой**, сокращённо ⟦0⟧.\nЕсли вы не собираетесь принять нулевую гипотезу, то у вас должна быть **альтернативная гипотеза**, которую можно принять; сокращённое обозначение альтернативной гипотезы — ⟦1⟧.\nИ нулевая, и альтернативная гипотезы выражаются через параметр, например вероятность или среднее значение."
   },
   "t09116": {
-    "uz": "Gipotezani tekshirish yordamida da’voni o‘rganayotganda, sizni aniq bir sonning yuz berish ehtimolligi emas, balki shu sonni ham o‘z ichiga olgan qiymatlar oralig‘ining yuz berish ehtimolligi qiziqtiradi. Aslida bu biror sohaning ehtimolligidir. Test statistikasi — gipotezani tekshirishda tanlanma ma’lumotlaridan foydalanib hisoblanadigan soha.\nNol gipotezani rad etadigan qiymatlar oralig‘i kritik soha yoki **rad etish sohasi** deb ataladi.\nNol gipotezani qabul qilishdan uni rad etishga o‘tadigan qiymat kritik qiymat deyiladi.",
-    "ru": "При проверке утверждения с помощью проверки гипотез вас интересует не вероятность получения точного значения, а вероятность получения множества значений вплоть до этого значения включительно. Фактически это вероятность некоторой области. Статистика критерия — это вычисленная по выборочным данным область в проверке гипотез.\nМножество значений, для которых нулевая гипотеза отвергается, называется критической областью или **областью отвержения**.\nЗначение, при котором вы переходите от принятия нулевой гипотезы к её отвержению, называется критическим значением."
+    "uz": "Gipotezani tekshirish yordamida da’voni o‘rganayotganda, sizni aniq bir sonning yuz berish ehtimolligi emas, balki shu sonni ham o‘z ichiga olgan qiymatlar oralig‘ining yuz berish ehtimolligi qiziqtiradi. Aslida bu biror sohaning ehtimolligidir. Test statistikasi — gipotezani tekshirishda tanlanma ma’lumotlaridan foydalanib hisoblanadigan soha.\nNol gipoteza rad etiladigan qiymatlar to‘plami kritik soha yoki **rad etish sohasi** deb ataladi.\nNol gipotezani qabul qilishdan uni rad etishga o‘tadigan qiymat kritik qiymat deyiladi.",
+    "ru": "При проверке утверждения с помощью проверки гипотез вас интересует не вероятность получения точного значения, а вероятность получения множества значений вплоть до этого значения включительно. Фактически это вероятность некоторой области. Статистика критерия — это вычисленная по выборочным данным область в проверке гипотез.\nМножество значений, для которых нулевая гипотеза отклоняется, называется критической областью или **областью отклонения**.\nЗначение, при котором вы переходите от принятия нулевой гипотезы к её отклонению, называется критическим значением."
   },
   "t09117": {
     "uz": "Gipotezani tekshirish uchun:\n• Tasodifiy miqdor va uning parametrlarini aniqlang.\n• Nol va muqobil gipotezalarni aniqlang.\n• Kritik sohani aniqlang.\n• Test statistikasini hisoblang.\n• Test statistikasini kritik soha bilan taqqoslang.\n• Xulosangizni masala mazmuniga mos ravishda yozing.",
@@ -141,7 +141,7 @@
   },
   "t09118": {
     "uz": "Foizlarda ifodalangan ahamiyatlilik darajasi qancha past bo‘lsa, rad etish sohasi shuncha kichik bo‘ladi va natijaga shuncha ko‘proq ishonch hosil qilishingiz mumkin.",
-    "ru": "Чем ниже уровень значимости в процентах, тем меньше область отвержения и тем увереннее можно быть в результате."
+    "ru": "Чем ниже уровень значимости в процентах, тем меньше область отклонения и тем увереннее можно быть в результате."
   },
   "t09119": {
     "uz": "Agar da’voda parametrning ortishi ham, kamayishi ham emas, balki boshqa qiymatga ega bo‘lishi aytilgan bo‘lsa, gipotezani tekshirish ikki tomonlama bo‘ladi.\nIkki tomonlama tekshirishda muqobil gipotezani ifodalash uchun ⟦0⟧ dan foydalaning va foizlarda berilgan ahamiyatlilik darajasini ikki dum orasida, ya’ni ikki kritik soha orasida teng taqsimlang.",
@@ -152,11 +152,11 @@
     "ru": "Итоговый тест · Линейные комбинации случайных величин"
   },
   "t09121": {
-    "uz": "Kurslikdagi bob yakunidagi takrorlash mashqi. Javoblarni 3 ta qiymatli raqamgacha bering; normal taqsimot jadvallaridan olingan kichik farqlar qabul qilinadi.",
+    "uz": "Darslikdagi bob yakunidagi takrorlash mashqi. Javoblarni 3 ta qiymatli raqamgacha bering; normal taqsimot jadvallaridan olingan kichik farqlar qabul qilinadi.",
     "ru": "Упражнение для повторения в конце главы учебника. Дайте ответы с 3 значащими цифрами; допускаются небольшие отличия от таблиц нормального распределения."
   },
   "t09122": {
-    "uz": "Uzoq davr mobaynida Kaliforniyaning bir hududida o‘rtacha harorat 17.6 °C ekanligi aniqlangan. Haroratning standart chetlanishi 4 °C. F = 1.8C + 32 o‘tkazish formulasidan foydalanib, bunda F — Farengeyt graduslaridagi harorat (°F), C esa Selsiy graduslaridagi harorat (°C), o‘rtacha haroratni va Farengeyt graduslaridagi haroratning standart chetlanishini hisoblang.",
+    "uz": "Uzoq davr mobaynida Kaliforniyaning bir hududida o‘rtacha harorat 17.6 °C ekanligi aniqlangan. Haroratning standart chetlanishi 4 °C. F = 1.8C + 32 o‘tkazish formulasidan foydalanib, bunda F — Farengeyt graduslaridagi harorat (°F), C esa Selsiy graduslaridagi harorat (°C), Farengeyt graduslarida o‘rtacha haroratni va haroratning standart chetlanishini hisoblang.",
     "ru": "За длительный период наблюдений было установлено, что средняя температура в одном районе Калифорнии составляет 17.6 °C. Стандартное отклонение температуры равно 4 °C. Используя формулу преобразования F = 1.8C + 32, где F — температура в градусах Фаренгейта (°F), а C — температура в градусах Цельсия (°C), вычислите среднюю температуру и стандартное отклонение температуры в градусах Фаренгейта."
   },
   "t09123": {
@@ -176,7 +176,7 @@
     "ru": "Итого ⟦0⟧: ⟦1⟧."
   },
   "t09127": {
-    "uz": "Suli yormasi katta va kichik o‘lchamli ikki xil xaltaga qadoqlanadi. Katta va kichik xaltalarning grammlardagi massalari mos ravishda ⟦0⟧ va ⟦1⟧ orqali berilgan, bunda ⟦2⟧ va ⟦3⟧. ⟦4⟧ va ⟦5⟧ o‘zaro mustaqil deb faraz qilib, tasodifiy tanlangan katta xaltaning massasi tasodifiy tanlangan kichik xalta massasidan ikki baravar ko‘p bo‘lish ehtimolligini toping.",
+    "uz": "Suli yormasi katta va kichik o‘lchamli ikki xil xaltaga qadoqlanadi. Katta va kichik xaltalarning grammlardagi massalari mos ravishda ⟦0⟧ va ⟦1⟧ orqali berilgan, bunda ⟦2⟧ va ⟦3⟧. ⟦4⟧ va ⟦5⟧ o‘zaro mustaqil deb faraz qilib, tasodifiy tanlangan katta xaltaning massasi tasodifiy tanlangan kichik xalta massasining ikki baravaridan ko‘p bo‘lish ehtimolligini toping.",
     "ru": "Овсяные хлопья фасуют в пакеты двух размеров: большие и маленькие. Массы больших и маленьких пакетов в граммах задаются соответственно величинами ⟦0⟧ и ⟦1⟧, где ⟦2⟧ и ⟦3⟧. Считая, что ⟦4⟧ и ⟦5⟧ независимы, найдите вероятность того, что масса случайно выбранного большого пакета больше удвоенной массы случайно выбранного маленького пакета."
   },
   "t09128": {
@@ -188,11 +188,11 @@
     "ru": "Итого ⟦0⟧: ⟦1⟧."
   },
   "t09130": {
-    "uz": "Erkaklar triatloni uch qismdan iborat: suzish, velosipedda yurish va yugurish. Musobaqachilarning uch qismdagi vaqtlari (daqiqalarda) o‘rta qiymatlari mos ravishda 34.0, 87.1 va 56.9, standart chetlanishlari esa mos ravishda 3.2, 4.1 va 3.8 bo‘lgan uchta mustaqil normal tasodifiy miqdor orqali modellashtiriladi. Har bir musobaqachi uchun uchala vaqtning yig‘indisi musobaqa vaqti deb ataladi. Tasodifiy tanlangan 15 nafar musobaqachining o‘rtacha musobaqa vaqti 175 daqiqadan kam bo‘lish ehtimolligini toping.",
+    "uz": "Erkaklar triatloni uch qismdan iborat: suzish, velosipedda yurish va yugurish. Musobaqachilarning uch qismdagi vaqtlari (minutlarda) o‘rta qiymatlari mos ravishda 34.0, 87.1 va 56.9, standart chetlanishlari esa mos ravishda 3.2, 4.1 va 3.8 bo‘lgan uchta mustaqil normal tasodifiy miqdor orqali modellashtiriladi. Har bir musobaqachi uchun uchala vaqtning yig‘indisi musobaqa vaqti deb ataladi. Tasodifiy tanlangan 15 nafar musobaqachining o‘rtacha musobaqa vaqti 175 minutdan kam bo‘lish ehtimolligini toping.",
     "ru": "Мужской триатлон состоит из трёх частей: плавания, велогонки и бега. Время участников в минутах на каждом из трёх этапов можно моделировать тремя независимыми нормально распределёнными случайными величинами со средними значениями 34.0, 87.1 и 56.9 и стандартными отклонениями 3.2, 4.1 и 3.8 соответственно. Для каждого участника сумма его времён на трёх этапах называется временем гонки. Найдите вероятность того, что среднее время гонки для случайной выборки из 15 участников меньше 175 минут."
   },
   "t09131": {
-    "uz": "Musobaqa vaqti ⟦0⟧; 15 kishining o‘rta qiymati: dispersiya 2.766; ⟦1⟧.",
+    "uz": "Musobaqa vaqti ⟦0⟧; 15 kishi bo‘yicha o‘rta qiymat: dispersiya 2.766; ⟦1⟧.",
     "ru": "Время гонки ⟦0⟧; среднее для 15 участников: дисперсия 2.766; ⟦1⟧."
   },
   "t09132": {
@@ -204,7 +204,7 @@
     "ru": "сумма длин их прыжков меньше 11 m"
   },
   "t09134": {
-    "uz": "Kieran Andreas sakragan masofadan 1.2 marta ko‘proq masofaga sakrashi.",
+    "uz": "Kieran Andreas sakragan masofaning 1.2 baravaridan ko‘proq masofaga sakrashi.",
     "ru": "Киран прыгнет больше чем в 1.2 раза дальше Андреаса."
   },
   "t09135": {

@@ -1,6 +1,6 @@
 {
   "t06438": {
-    "uz": "O‘rta qiymat ⟦0⟧; standart chetlanish ⟦1⟧\nAgar jo‘nashni ⟦2⟧ daqiqaga kechiktirish tirbandlikka duch kelmaslikka yordam bersa.",
+    "uz": "O‘rta qiymat ⟦0⟧; standart chetlanish ⟦1⟧\nAgar jo‘nashni ⟦2⟧ minutga kechiktirish tirbandlikka duch kelmaslikka yordam bersa.",
     "ru": "Среднее значение ⟦0⟧; стандартное отклонение ⟦1⟧\nЕсли задержка отправления на ⟦2⟧ минут позволяет избежать интенсивного движения."
   },
   "t06439": {
@@ -80,8 +80,8 @@
     "ru": "Сначала вычислив ⟦0⟧ и ⟦1⟧, найдите дисперсию роста ⟦2⟧ детей. Укажите подходящие единицы измерения."
   },
   "t06458": {
-    "uz": "Kioskda sotiladigan gazetalar narxlarining variatsiya kengligi ⟦0⟧ ga teng. Soat 6 dan keyin barcha narxlar ⟦1⟧ ga kamaytiriladi. Soat 6 dan keyingi narxlarning variatsiya kengligini toping.",
-    "ru": "Размах цен на газеты, продаваемые в киоске, равен ⟦0⟧. После 6 p.m. цены снижаются на ⟦1⟧. Найдите размах цен после 6 p.m."
+    "uz": "Kioskda sotiladigan gazetalar narxlarining variatsiya kengligi ⟦0⟧ ga teng. Soat 18:00 dan keyin barcha narxlar ⟦1⟧ ga kamaytiriladi. Soat 18:00 dan keyingi narxlarning variatsiya kengligini toping.",
+    "ru": "Размах цен на газеты, продаваемые в киоске, равен ⟦0⟧. После 18:00 цены снижаются на ⟦1⟧. Найдите размах цен после 18:00"
   },
   "t06459": {
     "uz": "⟦0⟧ ning standart chetlanishini toping, bunda ⟦1⟧, ⟦2⟧ va ⟦3⟧.",
@@ -96,8 +96,8 @@
     "ru": "Значения ⟦0⟧, приведённые в таблице слева, имеют стандартное отклонение ⟦1⟧. Найдите стандартное отклонение значений ⟦2⟧.\n\n⟦3⟧\n⟦4⟧"
   },
   "t06462": {
-    "uz": "Yanvar oyining bir kuni soat 4 da Markaziy Kalaxari qo‘riqxonasidagi yetti joyning Selsiy gradusidagi ⟦0⟧ harorati qayd etildi. ⟦1⟧ ning verguldan keyin 1 xonagacha yaxlitlangan qiymatlari quyidagicha bo‘ldi:\n32.1, 31.7, 31.2, 31.5, 31.9, 32.2 va 32.7.",
-    "ru": "Температуры ⟦0⟧ градусов Цельсия в семи местах Центрального заповедника Калахари были измерены в 4 p.m. в один из январских дней. Значения ⟦1⟧, округлённые до 1 знака после запятой, были следующими:\n32.1, 31.7, 31.2, 31.5, 31.9, 32.2 и 32.7."
+    "uz": "Yanvar oyining bir kuni soat 16:00 da Markaziy Kalaxari qo‘riqxonasidagi yetti joyning Selsiy gradusidagi ⟦0⟧ harorati qayd etildi. ⟦1⟧ ning verguldan keyin 1 xonagacha yaxlitlangan qiymatlari quyidagicha bo‘ldi:\n32.1, 31.7, 31.2, 31.5, 31.9, 32.2 va 32.7.",
+    "ru": "Температуры ⟦0⟧ градусов Цельсия в семи местах Центрального заповедника Калахари были измерены в 16:00 в один из январских дней. Значения ⟦1⟧, округлённые до 1 знака после запятой, были следующими:\n32.1, 31.7, 31.2, 31.5, 31.9, 32.2 и 32.7."
   },
   "t06463": {
     "uz": "⟦0⟧ va ⟦1⟧ ni hisoblang.",
@@ -116,8 +116,8 @@
     "ru": "⟦0⟧, используя ⟦1⟧ и ⟦2⟧."
   },
   "t06467": {
-    "uz": "Soat 5 ga kelib har bir joydagi harorat aynan ⟦0⟧ ga pasaydi. Soat 5 dagi haroratlar dispersiyasini toping.",
-    "ru": "К 5 p.m. температура в каждом месте понизилась ровно на ⟦0⟧. Найдите дисперсию температур в 5 p.m."
+    "uz": "Soat 17:00 ga kelib har bir joydagi harorat aynan ⟦0⟧ ga pasaydi. Soat 17:00 dagi haroratlar dispersiyasini toping.",
+    "ru": "К 17:00 температура в каждом месте понизилась ровно на ⟦0⟧. Найдите дисперсию температур в 17:00"
   },
   "t06468": {
     "uz": "Dispersiya =",
@@ -145,7 +145,7 @@
   },
   "t06474": {
     "uz": "Supermarketning to‘rtta bo‘limining har biridan o‘nta mahsulot tanlab olindi. Quyidagi jadvalda bu mahsulotlarning 1-aprel va 1-iyundagi narxlari dollarda ko‘rsatilgan.\nQuyidagi fikrlarning har biri qaysi bo‘lim mahsulotlariga tegishli bo‘lishi mumkin? Har bir javobingizni qisqacha izohlang.",
-    "ru": "В каждом из четырёх отделов супермаркета выбрали по десять товаров. В следующей таблице указаны цены этих товаров в долларах на 1st April и 1st June.\nДля товаров какого отдела могло бы быть верным каждое из следующих утверждений? Кратко объясните каждый ответ."
+    "ru": "В каждом из четырёх отделов супермаркета выбрали по десять товаров. В следующей таблице указаны цены этих товаров в долларах на 1 апреля и 1 июня.\nДля товаров какого отдела могло бы быть верным каждое из следующих утверждений? Кратко объясните каждый ответ."
   },
   "t06475": {
     "uz": "To‘rtta bo‘lim: Non mahsulotlari, Uy-ro‘zg‘or buyumlari, Konservalangan mahsulotlar, Meva va sabzavotlar uchun 1-aprel va 1-iyundagi o‘rta qiymat va standart chetlanish jadvali.",

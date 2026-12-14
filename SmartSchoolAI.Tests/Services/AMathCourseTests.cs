@@ -26,6 +26,66 @@ public class AMathCourseTests : IDisposable
     private static readonly AMathCatalog Catalog = new(Path.Combine(Root(), "Data", "AMath"));
     private static JsonElement Json(string json) => JsonDocument.Parse(json).RootElement;
 
+    // ── The coursebook's worked examples ───────────────────────────────────
+
+    [Fact]
+    public void BookExamples_AreInTheirSections_AfterTheSectionsOwnWorkedExample()
+    {
+        var variation = Catalog.ByKey("ps1-variation")!;
+        var lesson = JsonNode.Parse(variation.LessonJson)!;
+        var ids = lesson["sections"]!.AsArray().Select(s => (s!["id"]!.GetValue<string>(),
+            (s["bookExamples"] as JsonArray)?.Select(e => e!["id"]!.GetValue<string>()).ToArray() ?? Array.Empty<string>())).ToList();
+        Assert.Equal(new[] { "3.1" }, ids[0].Item2);
+        Assert.Equal(new[] { "3.2", "3.3", "3.4", "3.5" }, ids[1].Item2);
+        Assert.Equal(Enumerable.Range(6, 10).Select(n => $"3.{n}"), ids[2].Item2);
+        var keys = variation.Slides.Select(s => s.Key).ToList();
+        foreach (var (id, _) in ids)
+        {
+            var sid = id.Replace('.', '-');
+            Assert.Equal(keys.IndexOf($"s{sid}-worked") + 1, keys.IndexOf($"s{sid}-book"));
+        }
+        Assert.Equal("Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)", lesson["bookExamplesSource"]!.GetValue<string>());
+        // A chapter whose book examples are not transcribed yet has no such slide.
+        Assert.DoesNotContain(Catalog.ByKey("ps1-probability")!.Slides, s => s.Kind == "book");
+    }
+
+    [Fact]
+    public void BookExamples_EveryFile_IsWellFormed_AndItsFiguresExist()
+    {
+        foreach (var file in Directory.GetFiles(Path.Combine(Root(), "Data", "AMath"), "*.json", SearchOption.AllDirectories)
+                     .Where(f => Path.GetFileName(Path.GetDirectoryName(f)) == "examples"))
+        {
+            var doc = JsonNode.Parse(File.ReadAllText(file))!;
+            var chapter = Catalog.ByKey(doc["chapter"]!.GetValue<string>());
+            Assert.True(chapter is not null, file);
+            Assert.Equal("book", doc["source"]!["reproduction"]!.GetValue<string>());
+            var numbers = new List<int>();
+            foreach (var e in doc["examples"]!.AsArray())
+            {
+                var id = e!["id"]!.GetValue<string>();
+                Assert.StartsWith(chapter!.Number + ".", id);
+                numbers.Add(int.Parse(id.Split('.')[1]));
+                Assert.StartsWith(chapter.Number + ".", e["section"]!.GetValue<string>());
+                var printed = e["source"]!["printed"]![0]!.GetValue<int>();
+                Assert.Equal(printed + 12, e["source"]!["pdf"]![0]!.GetValue<int>());
+                Assert.NotEmpty(e["problem"]!.AsArray());
+                Assert.NotEmpty(e["answer"]!.AsArray());
+                foreach (var b in e["problem"]!.AsArray().Concat(e["answer"]!.AsArray()))
+                {
+                    var kinds = new[] { "text", "rows", "image" }.Count(k => b![k] is not null);
+                    Assert.True(kinds == 1, $"{file} {id}: a block is one of text, rows or image");
+                    if (b!["text"] is { } t) Assert.True(t.GetValue<string>().Count(c => c == '$') % 2 == 0 || t.GetValue<string>().Contains("\\$"), $"{file} {id}: unbalanced $ in {t}");
+                    if (b["image"] is { } img)
+                    {
+                        Assert.True(File.Exists(Path.Combine(Root(), "wwwroot", img.GetValue<string>().TrimStart('/').Replace('/', Path.DirectorySeparatorChar))), $"{file} {id}: {img}");
+                        Assert.False(string.IsNullOrWhiteSpace(b["alt"]?.GetValue<string>()), $"{file} {id}: a figure has a description");
+                    }
+                }
+            }
+            Assert.Equal(Enumerable.Range(1, numbers.Count), numbers);                 // every example of the chapter, in order
+        }
+    }
+
     // ── The books ──────────────────────────────────────────────────────────
 
     [Fact]

@@ -1,7 +1,7 @@
 {
   "t09268": {
-    "uz": "Onlayn ma’lumotlarni o‘g‘irlashga qaratilgan tahdidlarni IT xavfsizligi firmasi kuniga beshta tezlik bilan, bir-biridan mustaqil va tasodifiy ravishda aniqlaydi. Zarur bo‘lganda mos yaqinlashuvchi taqsimotdan foydalaning va quyidagi hodisalar ehtimolligini toping.",
-    "ru": "Угрозы хищения данных в интернете обнаруживаются фирмой по обеспечению информационной безопасности независимо и случайным образом со скоростью пять в день. При необходимости используйте подходящее приближённое распределение и найдите вероятность следующих событий."
+    "uz": "Onlayn ma’lumotlarni o‘g‘irlashga qaratilgan tahdidlarni IT xavfsizligi firmasi kuniga o‘rtacha beshta, bir-biridan mustaqil va tasodifiy ravishda aniqlaydi. Zarur bo‘lganda mos yaqinlashuvchi taqsimotdan foydalaning va quyidagi hodisalar ehtimolligini toping.",
+    "ru": "Угрозы хищения данных в интернете обнаруживаются фирмой по обеспечению информационной безопасности независимо и случайным образом в среднем по пять в день. При необходимости используйте подходящее приближённое распределение и найдите вероятность следующих событий."
   },
   "t09269": {
     "uz": "5 kunlik davrda aynan 25 ta tahdid aniqlanadi.",
@@ -61,7 +61,7 @@
   },
   "t09283": {
     "uz": "agar do‘konda 5 ta fen bo‘lsa.",
-    "ru": "в магазине есть 5 фенов."
+    "ru": "если в магазине есть 5 фенов."
   },
   "t09284": {
     "uz": "Hafta boshida do‘konda bo‘lishi kerak bo‘lgan fenlarning eng kam sonini toping; bunda o‘sha hafta talabni qondira olish ehtimolligi kamida 0.9 bo‘lishi kerak.",
@@ -125,7 +125,7 @@
   },
   "t09299": {
     "uz": "Zarrachalar chiqmasligi ehtimolligi kamida 0.99 bo‘ladigan eng uzun davrni minutlarda toping.",
-    "ru": "Найдите в минутах наибольший промежуток времени, в течение которого вероятность того, что ни одна частица не будет испущена, составляет не менее 0,99."
+    "ru": "Найдите в минутах наибольший промежуток времени, в течение которого вероятность того, что ни одна частица не будет испущена, составляет не менее 0.99."
   },
   "t09300": {
     "uz": "⟦0⟧: ⟦1⟧ minut.",
@@ -224,7 +224,7 @@
     "ru": "Po(2.4): ⟦0⟧: недостаточно оснований."
   },
   "t09324": {
-    "uz": "Keyingi 3 hafta davomida xuddi shu test yana o‘tkaziladi va ayni ahamiyatlilik darajasi qo‘llanadi. I tur xato ehtimolligini toping.",
+    "uz": "Keyingi 3 hafta davomida xuddi shu test yana o‘tkaziladi va ayni ahamiyatlilik darajasi qo‘llanadi. I tur xatolik ehtimolligini toping.",
     "ru": "В течение следующих 3 недель та же проверка проводится снова с использованием того же уровня значимости. Найдите вероятность ошибки первого рода."
   },
   "t09325": {
@@ -232,12 +232,12 @@
     "ru": "Критическая область ⟦0⟧: ⟦1⟧."
   },
   "t09326": {
-    "uz": "Bu vaziyatda I tur xato nimani anglatishini tushuntiring.",
+    "uz": "Bu vaziyatda I tur xatolik nimani anglatishini tushuntiring.",
     "ru": "Объясните, что в данном контексте означает ошибка первого рода."
   },
   "t09327": {
     "uz": "Sotuvlar sonining o‘rta qiymati haftasiga 0.8 bo‘lib qolganida, u oshgan degan xulosaga kelish",
-    "ru": "Заключить, что среднее значение числа продаж увеличилось, хотя оно по-прежнему составляет 0,8 в неделю"
+    "ru": "Заключить, что среднее значение числа продаж увеличилось, хотя оно по-прежнему составляет 0.8 в неделю"
   },
   "t09328": {
     "uz": "Sotuvlar sonining o‘rta qiymati oshgan bo‘lsa-da, u oshmagan degan xulosaga kelish",
@@ -249,10 +249,10 @@
   },
   "t09330": {
     "uz": "Sotuvlar sonining o‘rta qiymati hamon haftasiga 0.8, ammo 3 haftada 6 ta yoki undan ko‘p sotuv bo‘lsa, bu gipotezani rad etishga olib keladi.",
-    "ru": "Среднее значение числа продаж по-прежнему составляет 0,8 в неделю, но 6 или более продаж за 3 недели приводят к отклонению нулевой гипотезы."
+    "ru": "Среднее значение числа продаж по-прежнему составляет 0.8 в неделю, но 6 или более продаж за 3 недели приводят к отклонению нулевой гипотезы."
   },
   "t09331": {
-    "uz": "II tur xato ehtimolligini topish uchun yana qanday ma’lumot kerak bo‘lishini yozing.",
+    "uz": "II tur xatolik ehtimolligini topish uchun yana qanday ma’lumot kerak bo‘lishini yozing.",
     "ru": "Укажите, какие дополнительные сведения потребуются, чтобы найти вероятность ошибки второго рода."
   },
   "t09332": {
@@ -276,20 +276,20 @@
     "ru": "Количество лейкоцитов у пациента больницы имеет распределение Пуассона. До лечения среднее значение числа лейкоцитов у пациента составляло 5.2. После лечения случайным образом измеряют число лейкоцитов пациента и используют это измерение для проверки на уровне значимости 10%, уменьшилось ли среднее значение числа лейкоцитов."
   },
   "t09337": {
-    "uz": "Savol mazmunida I tur xato nimani anglatishini yozing va test natijasida I tur xato yuz berish ehtimolligini toping.",
+    "uz": "Savol mazmunida I tur xatolik nimani anglatishini yozing va test natijasida I tur xatolik yuz berish ehtimolligini toping.",
     "ru": "Укажите, что в контексте задачи означает ошибка первого рода, и найдите вероятность того, что результат проверки приведёт к ошибке первого рода."
   },
   "t09338": {
-    "uz": "I tur xato — bu",
+    "uz": "I tur xatolik — bu",
     "ru": "Ошибка первого рода — это"
   },
   "t09339": {
     "uz": "miqdor kamaymagan bo‘lsa ham, kamaygan deb xulosa qilish",
-    "ru": "сделать вывод, что количество не уменьшилось, хотя оно уменьшилось"
+    "ru": "сделать вывод, что количество уменьшилось, хотя оно не уменьшилось"
   },
   "t09340": {
     "uz": "miqdor kamaygan bo‘lsa ham, kamaymagan deb xulosa qilish",
-    "ru": "сделать вывод, что количество уменьшилось, хотя оно не уменьшилось"
+    "ru": "сделать вывод, что количество не уменьшилось, хотя оно уменьшилось"
   },
   "t09341": {
     "uz": "miqdorni noto‘g‘ri o‘lchash",
@@ -320,8 +320,8 @@
     "ru": "Найдите вероятность ошибки II рода, если среднее значение количества лейкоцитов после лечения на самом деле равно 4.1."
   },
   "t09348": {
-    "uz": "Katta qor ko‘chkilarini tasodifiy yuz beradigan hodisalar deb hisoblash mumkin. Ular yiliga o‘rtacha 8 ta bir xil tezlikda sodir bo‘ladi.",
-    "ru": "Крупные лавины можно считать случайными событиями. Они происходят со средней интенсивностью 8 в год."
+    "uz": "Katta qor ko‘chkilarini tasodifiy yuz beradigan hodisalar deb hisoblash mumkin. Ular yiliga o‘rtacha 8 ta, o‘zgarmas tezlikda sodir bo‘ladi.",
+    "ru": "Крупные лавины можно считать случайными событиями. Они происходят с постоянной средней интенсивностью 8 в год."
   },
   "t09349": {
     "uz": "3 oylik davr ichida 3 tadan ko‘p katta qor ko‘chkisi sodir bo‘lish ehtimolligini toping.",

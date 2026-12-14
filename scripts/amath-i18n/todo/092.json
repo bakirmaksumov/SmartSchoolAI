@@ -1,0 +1,207 @@
+{
+ "glossary": {
+  "cumulative frequency graph": {
+   "uz": "jamlangan chastota grafigi",
+   "ru": "график накопленных частот"
+  },
+  "stem-and-leaf diagram": {
+   "uz": "poya va barg diagrammasi",
+   "ru": "диаграмма «ствол и листья»"
+  },
+  "cumulative frequency": {
+   "uz": "jamlangan chastota",
+   "ru": "накопленная частота"
+  },
+  "significant figures": {
+   "uz": "qiymatli raqamlar",
+   "ru": "значащие цифры"
+  },
+  "interquartile range": {
+   "uz": "kvartillararo kenglik",
+   "ru": "межквартильный размах"
+  },
+  "standard deviation": {
+   "uz": "standart chetlanish",
+   "ru": "стандартное отклонение"
+  },
+  "frequency table": {
+   "uz": "chastotalar jadvali",
+   "ru": "таблица частот"
+  },
+  "range (of data)": {
+   "uz": "variatsiya kengligi",
+   "ru": "размах"
+  },
+  "decimal places": {
+   "uz": "verguldan keyingi xonalar",
+   "ru": "знаки после запятой"
+  },
+  "lower quartile": {
+   "uz": "quyi kvartil",
+   "ru": "нижний квартиль"
+  },
+  "upper quartile": {
+   "uz": "yuqori kvartil",
+   "ru": "верхний квартиль"
+  },
+  "percentile": {
+   "uz": "protsentil",
+   "ru": "процентиль"
+  },
+  "frequency": {
+   "uz": "chastota",
+   "ru": "частота"
+  },
+  "mid-value": {
+   "uz": "interval o‘rtasi",
+   "ru": "середина интервала"
+  },
+  "deviation": {
+   "uz": "chetlanish",
+   "ru": "отклонение"
+  },
+  "selection": {
+   "uz": "tanlash",
+   "ru": "выбор"
+  },
+  "more than": {
+   "uz": "dan ko‘p",
+   "ru": "больше"
+  },
+  "equation": {
+   "uz": "tenglama",
+   "ru": "уравнение"
+  },
+  "interval": {
+   "uz": "oraliq",
+   "ru": "промежуток"
+  },
+  "quartile": {
+   "uz": "kvartil",
+   "ru": "квартиль"
+  },
+  "variance": {
+   "uz": "dispersiya",
+   "ru": "дисперсия"
+  },
+  "at least": {
+   "uz": "kamida",
+   "ru": "не менее"
+  },
+  "degree": {
+   "uz": "gradus",
+   "ru": "градус"
+  },
+  "median": {
+   "uz": "mediana",
+   "ru": "медиана"
+  },
+  "solve": {
+   "uz": "yechmoq",
+   "ru": "решить"
+  },
+  "range": {
+   "uz": "qiymatlar sohasi",
+   "ru": "множество значений"
+  },
+  "marks": {
+   "uz": "ballar",
+   "ru": "баллы"
+  },
+  "root": {
+   "uz": "ildiz",
+   "ru": "корень"
+  },
+  "term": {
+   "uz": "had",
+   "ru": "член"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t10080": "To the nearest centimetre, the tallest and shortest pupils in a class are ⟦0⟧ and ⟦1⟧.",
+  "t10081": "Find the least and greatest possible range of the students' heights.",
+  "t10082": "Least possible range ⟦0⟧",
+  "t10083": "The intervals in which the given heights, ⟦0⟧, lie are ⟦1⟧ and ⟦2⟧.",
+  "t10084": "Greatest possible range ⟦0⟧",
+  "t10085": "Find the interquartile range of the eight ordered values ⟦0⟧, ⟦1⟧, ⟦2⟧, ⟦3⟧, ⟦4⟧, ⟦5⟧, ⟦6⟧ and ⟦7⟧.",
+  "t10086": "Ordered values with positions indicated",
+  "t10087": "The ordered values are shown, with their positions indicated.",
+  "t10088": "Find the interquartile range of the seven values ⟦0⟧, ⟦1⟧, ⟦2⟧, ⟦3⟧, ⟦4⟧, ⟦5⟧ and ⟦6⟧.",
+  "t10089": "1st",
+  "t10090": "2nd",
+  "t10091": "3rd",
+  "t10092": "4th",
+  "t10093": "5th",
+  "t10094": "6th",
+  "t10095": "7th",
+  "t10096": "The ordered values and their positions are shown.",
+  "t10097": "Find the interquartile range of the ⟦0⟧ grouped values shown in the following stem-and-leaf diagram.",
+  "t10098": "stem-and-leaf diagram",
+  "t10099": "⟦0⟧ is at the ⟦1⟧ value,",
+  "t10100": "We identify the median as ⟦0⟧, which we now discard. This leaves a lower half (⟦1⟧ to ⟦2⟧) and an upper half (⟦3⟧ to ⟦4⟧), with six values in each.",
+  "t10101": "which is ⟦0⟧.",
+  "t10102": "The median of a group of six values is the ⟦0⟧ value. These are marked by red dots in the stem-and-leaf diagram.",
+  "t10103": "The following graph illustrates the times, in minutes, taken by ⟦0⟧ people to complete a task. Use the graph to find an estimate of:",
+  "t10104": "the greatest possible range",
+  "t10105": "the ⟦0⟧th percentile.",
+  "t10106": "Cumulative frequency graph showing times taken by 500 people to complete a task.",
+  "t10107": "The greatest possible range is equal to the width of the polygon.",
+  "t10108": "We locate the quartiles, then estimate their values by reading from the graph.\nLower quartile: ⟦0⟧\nUpper quartile: ⟦1⟧",
+  "t10109": "The ⟦0⟧th percentile is at the ⟦1⟧",
+  "t10110": "For the set of five numbers ⟦0⟧ and ⟦1⟧, find:",
+  "t10111": "which of the five numbers are more than one standard deviation from the mean.",
+  "t10112": "We subtract the square of the mean from the mean of the squares to find the variance.",
+  "t10113": "We take the square root of the variance to find the standard deviation, correct to 3 significant figures.",
+  "t10114": "We find the values that are ⟦0⟧ below and ⟦1⟧ above, using the mean of ⟦2⟧.",
+  "t10115": "The numbers are ⟦0⟧ and ⟦1⟧.",
+  "t10116": "Identify which of the five numbers are outside the range ⟦0⟧.",
+  "t10117": "Find the standard deviation of the values of ⟦0⟧ given in the following table, correct to 3 significant figures.",
+  "t10118": "The table shown opposite is an extended frequency table that is used to find ⟦0⟧, ⟦1⟧ and ⟦2⟧, which are needed to calculate the standard deviation.",
+  "t10119": "We use the totals 51, 708 and 9920 to find the standard deviation.",
+  "t10120": "Calculate an estimate of the standard deviation of the heights of the ⟦0⟧ children given in the following table.",
+  "t10121": "Height (metres)",
+  "t10122": "No. children (⟦0⟧)",
+  "t10123": "Height (m)",
+  "t10124": "Mid-value (⟦0⟧)",
+  "t10125": "We extend the frequency table to include class mid-values (⟦0⟧), and to find the totals ⟦1⟧, ⟦2⟧ and ⟦3⟧, as shown in the table opposite.",
+  "t10126": "Estimate of standard deviation ⟦0⟧",
+  "t10127": "Given that ⟦0⟧, ⟦1⟧ and ⟦2⟧, find ⟦3⟧.",
+  "t10128": "Substitute the given values into the formula for variance, then rearrange the terms to make ⟦0⟧ the subject.",
+  "t10129": "The heights, ⟦0⟧, of ⟦1⟧ boys are summarised by ⟦2⟧ and ⟦3⟧.",
+  "t10130": "The heights, ⟦0⟧, of ⟦1⟧ girls are summarised by ⟦2⟧ and ⟦3⟧.",
+  "t10131": "Calculate, to ⟦0⟧ significant figures, the standard deviation of the heights of all ⟦1⟧ children together.",
+  "t10132": "For the ⟦0⟧ children, we find the sum of the squares of their heights and the sum of their heights.",
+  "t10133": "We substitute the three sums into the formula for standard deviation and evaluate this to the required degree of accuracy.",
+  "t10134": "In an examination, the percentage marks of the ⟦0⟧ boys are denoted by ⟦1⟧, and the percentage marks of the ⟦2⟧ girls are denoted by ⟦3⟧.",
+  "t10135": "The marks are summarised by the totals ⟦0⟧, ⟦1⟧ and ⟦2⟧.",
+  "t10136": "Calculate the girls' mean mark, given that the standard deviation for all these students is ⟦0⟧.",
+  "t10137": "We substitute the given values into the formula for variance, knowing that this is equal to ⟦0⟧.",
+  "t10138": "Then multiply throughout by ⟦0⟧.",
+  "t10139": "Then we rearrange to make ⟦0⟧ (the total marks for the girls) the subject.",
+  "t10140": "We take the positive square root, as we know that all of the ⟦0⟧ values are non-negative.",
+  "t10141": "Divide the total marks for the girls by the number of girls.",
+  "t10142": "Eight values of ⟦0⟧ are summarised by the totals ⟦1⟧ and ⟦2⟧.",
+  "t10143": "Twelve values of ⟦0⟧ are summarised by the totals ⟦1⟧ and ⟦2⟧.",
+  "t10144": "Find the variance of the 20 values of ⟦0⟧ and ⟦1⟧ together.",
+  "t10145": "⟦0⟧, so ⟦1⟧.",
+  "t10146": "We find the totals ⟦0⟧ and ⟦1⟧.",
+  "t10147": "⟦0⟧, so ⟦1⟧.",
+  "t10148": "⟦0⟧, so ⟦1⟧.",
+  "t10149": "We find the totals ⟦0⟧ and ⟦1⟧.",
+  "t10150": "⟦0⟧, so ⟦1⟧.",
+  "t10151": "It is known that ⟦0⟧ girls each have at least one brother. The number of brothers that they have is denoted by ⟦1⟧. Information about the values of ⟦2⟧ is given in the following table.",
+  "t10152": "No. girls (⟦0⟧)",
+  "t10153": "Use the coded values to calculate the standard deviation of the number of brothers, to ⟦0⟧ decimal places.",
+  "t10154": "We extend the frequency table to find the necessary totals.",
+  "t10155": "We know that the standard deviation of ⟦0⟧ and the standard deviation of ⟦1⟧ are equal.",
+  "t10156": "The standard deviation of the prices of a selection of brand-name products is ⟦0⟧. Imitations of these products are all sold at ⟦1⟧ of the brand-name price. Find the variance of the prices of the imitations.",
+  "t10157": "Denoting the brand-name prices by ⟦0⟧ and the imitation prices by ⟦1⟧, we use the fact that ⟦2⟧ to find ⟦3⟧.",
+  "t10158": "Given that ⟦0⟧, ⟦1⟧ and ⟦2⟧, find the value of ⟦3⟧.",
+  "t10159": "We first find ⟦0⟧, knowing that the mean of the coded values is ⟦1⟧ less than ⟦2⟧ times the mean of ⟦3⟧; that is, ⟦4⟧.",
+  "t10160": "We form and solve an equation knowing that ⟦0⟧ and ⟦1⟧."
+ }
+}

@@ -5,7 +5,7 @@
   },
   "t05284": {
     "uz": "Rasmda parallelogramm shaklidagi bir jinsli ko‘ndalang kesimga ega ⟦0⟧ prizma tasvirlangan. ⟦1⟧ nuqta shundayki, ⟦2⟧ parallelogrammning balandligidir. ⟦3⟧ nuqta shundayki, ⟦4⟧ ⟦5⟧ ga parallel va ⟦6⟧ ⟦7⟧ ning o‘rta nuqtasidir. ⟦8⟧ tomonining uzunligi 5 birlik. ⟦9⟧, ⟦10⟧ va ⟦11⟧ birlik vektorlar mos ravishda ⟦12⟧, ⟦13⟧ va ⟦14⟧ ga parallel. ⟦15⟧, ⟦16⟧, ⟦17⟧ va ⟦18⟧ nuqtalarning radius-vektorlari ⟦19⟧, ⟦20⟧ va ⟦21⟧ bilan berilgan.",
-    "ru": "На рисунке изображена призма ⟦0⟧ с постоянным поперечным сечением в форме параллелограмма. Точка ⟦1⟧ такова, что ⟦2⟧ является высотой параллелограмма. Точка ⟦3⟧ такова, что ⟦4⟧ параллелен ⟦5⟧, а ⟦6⟧ является серединой отрезка ⟦7⟧. Длина стороны ⟦8⟧ равна 5 единицам. Единичные векторы ⟦9⟧, ⟦10⟧ и ⟦11⟧ параллельны соответственно ⟦12⟧, ⟦13⟧ и ⟦14⟧. Радиус-векторы точек ⟦15⟧, ⟦16⟧, ⟦17⟧ и ⟦18⟧ заданы уравнениями ⟦19⟧, ⟦20⟧ и ⟦21⟧."
+    "ru": "На рисунке изображена призма ⟦0⟧ с постоянным поперечным сечением в форме параллелограмма. Точка ⟦1⟧ такова, что ⟦2⟧ является высотой параллелограмма. Точка ⟦3⟧ такова, что ⟦4⟧ параллелен ⟦5⟧, а ⟦6⟧ является серединой отрезка ⟦7⟧. Длина стороны ⟦8⟧ равна 5 единицам. Единичные векторы ⟦9⟧, ⟦10⟧ и ⟦11⟧ параллельны соответственно ⟦12⟧, ⟦13⟧ и ⟦14⟧. Радиус-векторы точек ⟦15⟧, ⟦16⟧, ⟦17⟧ и ⟦18⟧ заданы равенствами ⟦19⟧, ⟦20⟧ и ⟦21⟧."
   },
   "t05285": {
     "uz": "ADEF parallelogramm ko‘ndalang kesimli ABCDEFGH prizma; O nuqta DA da, OE vertikal; M nuqta BC da, OM DC ga parallel; N — DE ning o‘rta nuqtasi",
@@ -41,7 +41,7 @@
   },
   "t05293": {
     "uz": "⟦3⟧ koordinatalar boshiga nisbatan ⟦0⟧, ⟦1⟧ va ⟦2⟧ nuqtalarning radius-vektorlari mos ravishda ⟦4⟧, ⟦5⟧ va ⟦6⟧ bilan berilgan, bunda ⟦7⟧ — o‘zgarmas.",
-    "ru": "Радиус-векторы точек ⟦0⟧, ⟦1⟧ и ⟦2⟧ относительно начала координат ⟦3⟧ заданы уравнениями ⟦4⟧, ⟦5⟧ и ⟦6⟧, где ⟦7⟧ — постоянная."
+    "ru": "Радиус-векторы точек ⟦0⟧, ⟦1⟧ и ⟦2⟧ относительно начала координат ⟦3⟧ заданы равенствами ⟦4⟧, ⟦5⟧ и ⟦6⟧, где ⟦7⟧ — постоянная."
   },
   "t05294": {
     "uz": "⟦1⟧ bo‘ladigan ⟦0⟧ qiymatini toping.",
@@ -173,7 +173,7 @@
   },
   "t05326": {
     "uz": "⟦0⟧ nuqtaning radius-vektori ⟦1⟧ ga teng. ⟦2⟧ nuqtadan ⟦3⟧ to‘g‘ri chiziqqacha bo‘lgan perpendikular masofa ⟦4⟧ ga teng ekanini ko‘rsating.",
-    "ru": "Точка ⟦0⟧ имеет радиус-вектор ⟦1⟧. Покажите, что перпендикулярное расстояние от ⟦2⟧ до прямой ⟦3⟧ равно ⟦4⟧."
+    "ru": "Точка ⟦0⟧ имеет радиус-вектор ⟦1⟧. Покажите, что расстояние по перпендикуляру от ⟦2⟧ до прямой ⟦3⟧ равно ⟦4⟧."
   },
   "t05327": {
     "uz": "M1 ⟦0⟧ ning umumiy nuqtasi. M1 ⟦1⟧ yo‘nalish ⟦2⟧. A1 Parametr. M1 ⟦3⟧. A1 Masofa ⟦4⟧.",
@@ -208,8 +208,8 @@
     "ru": "сторона ="
   },
   "t05335": {
-    "uz": "aniq qiymat, masalan, 3√5, yoki 3 ta ahamiyatli raqamgacha",
-    "ru": "точное значение, например 3√5, или 3 значащие цифры"
+    "uz": "aniq qiymat, masalan, 3√5, yoki 3 ta qiymatli raqamgacha",
+    "ru": "точное значение, например 3√5, или с точностью до 3 значащих цифр"
   },
   "t05336": {
     "uz": "⟦0⟧, demak, kvadrat; tomoni ⟦1⟧.",
@@ -360,23 +360,23 @@
     "ru": "У вектора есть величина и направление. Записанные в координатной форме ⟦0⟧ или в виде ⟦1⟧, векторы описывают перемещения, положения и направления в пространстве, а скалярное произведение позволяет измерять углы."
   },
   "t05373": {
-    "uz": "vektorlarni qo‘shing, ayiring va songa ko‘paytiring; modullarini va birlik vektorlarini toping",
+    "uz": "vektorlarni qo‘shish, ayirish va songa ko‘paytirish; modullarini va birlik vektorlarini topish",
     "ru": "складывать, вычитать и умножать векторы на число; находить модули и единичные векторы"
   },
   "t05374": {
-    "uz": "radius-vektorlardan foydalaning: ⟦0⟧",
+    "uz": "radius-vektorlardan foydalanish: ⟦0⟧",
     "ru": "использовать радиус-векторы: ⟦0⟧"
   },
   "t05375": {
-    "uz": "burchaklarni topish va perpendikularlikni tekshirish uchun skalyar ko‘paytmadan foydalaning",
+    "uz": "burchaklarni topish va perpendikularlikni tekshirish uchun skalyar ko‘paytmadan foydalanish",
     "ru": "использовать скалярное произведение, чтобы находить углы и проверять перпендикулярность"
   },
   "t05376": {
-    "uz": "to‘g‘ri chiziqning vektorli tenglamasini yozing",
+    "uz": "to‘g‘ri chiziqning vektorli tenglamasini yozish",
     "ru": "записывать векторное уравнение прямой"
   },
   "t05377": {
-    "uz": "ikki to‘g‘ri chiziq parallel, kesishuvchi yoki ayqash ekanini aniqlang",
+    "uz": "ikki to‘g‘ri chiziq parallel, kesishuvchi yoki ayqash ekanini aniqlash",
     "ru": "определять, параллельны ли две прямые, пересекаются ли они или являются скрещивающимися"
   },
   "t05378": {
@@ -457,7 +457,7 @@
   },
   "t05397": {
     "uz": "⟦0⟧ va ⟦1⟧ ning o‘rta nuqtasini toping. ⟦2⟧ koordinatasini yozing.",
-    "ru": "Найдите середину отрезка ⟦0⟧ и ⟦1⟧. Укажите координату ⟦2⟧."
+    "ru": "Найдите середину отрезка с концами ⟦0⟧ и ⟦1⟧. Укажите координату ⟦2⟧."
   },
   "t05398": {
     "uz": "O‘rtacha qiymat.",
@@ -476,7 +476,7 @@
     "ru": "Сложение"
   },
   "t05402": {
-    "uz": "Komponentalarni qo‘shing: ⟦0⟧.",
+    "uz": "Komponentlarni qo‘shing: ⟦0⟧.",
     "ru": "Сложите компоненты: ⟦0⟧."
   },
   "t05403": {
@@ -504,7 +504,7 @@
     "ru": "Модуль и единичный вектор"
   },
   "t05409": {
-    "uz": "⟦0⟧ ning modulini va uning yo‘nalishidagi birlik vektorni toping.",
+    "uz": "⟦0⟧ ni va uning yo‘nalishidagi birlik vektorni toping.",
     "ru": "Найдите ⟦0⟧ и единичный вектор, направленный в ту же сторону."
   },
   "t05410": {

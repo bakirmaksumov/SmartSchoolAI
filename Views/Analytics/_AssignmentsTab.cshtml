@@ -25,7 +25,7 @@
               @if (a.HasPersonalDue) { <span class="d-block small text-muted">@T["some personal dates"]</span> }
             </td>
             <td class="text-center"><a href="@Model.Link("work", assignmentId: a.Id)">@a.Recipients</a></td>
-            <td class="text-center"><a href="@Model.Link("work", "submitted", a.Id)">@a.Submitted of @a.Recipients</a></td>
+            <td class="text-center"><a href="@Model.Link("work", "submitted", a.Id)">@T["{0} of {1}", a.Submitted, a.Recipients]</a></td>
             <td class="text-center">
               @if (a.Awaiting > 0) { <a class="badge bg-label-warning" href="@Model.Link("work", "awaiting", a.Id)">@a.Awaiting</a> }
               else { <span class="text-muted">0</span> }

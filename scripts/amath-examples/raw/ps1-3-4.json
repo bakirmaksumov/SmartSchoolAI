@@ -1,0 +1,49 @@
+{
+ "id": "3.4",
+ "complete": true,
+ "problem": [
+  {
+   "text": "Find the interquartile range of the $13$ grouped values shown in the following stem-and-leaf diagram."
+  },
+  {
+   "figure": {
+    "file": "ps1-3-4-1.png",
+    "page": 69,
+    "box": [
+     115,
+     680,
+     310,
+     725
+    ]
+   },
+   "alt": "stem-and-leaf diagram"
+  }
+ ],
+ "answer": [
+  {
+   "text": "$Q_2$ is at the $\\left(\\dfrac{13+1}{2}\\right)\\text{th} = 7\\text{th}$ value,",
+   "note": "We identify the median as $153$, which we now discard. This leaves a lower half ($142$ to $151$) and an upper half ($155$ to $168$), with six values in each."
+  },
+  {
+   "text": "which is $\\boxed{153}$."
+  },
+  {
+   "text": "$Q_1 = \\dfrac{144 + 148}{2} = 146$",
+   "gap": true
+  },
+  {
+   "text": "$Q_3 = \\dfrac{157 + 159}{2} = 158$",
+   "note": "The median of a group of six values is the $3.5\\text{th}$ value. These are marked by red dots in the stem-and-leaf diagram."
+  },
+  {
+   "text": "$\\text{IQR} = 158 - 146$"
+  },
+  {
+   "text": "$= 12$"
+  }
+ ],
+ "pages": [
+  69,
+  70
+ ]
+}

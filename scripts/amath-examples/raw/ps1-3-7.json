@@ -1,0 +1,83 @@
+{
+ "id": "3.7",
+ "complete": true,
+ "problem": [
+  {
+   "text": "Find the standard deviation of the values of $x$ given in the following table, correct to 3 significant figures."
+  },
+  {
+   "table": [
+    [
+     "$x$",
+     "$f$"
+    ],
+    [
+     "12",
+     "13"
+    ],
+    [
+     "14",
+     "28"
+    ],
+    [
+     "16",
+     "10"
+    ]
+   ],
+   "head": "row"
+  }
+ ],
+ "answer": [
+  {
+   "table": [
+    [
+     "$x$",
+     "$f$",
+     "$xf$",
+     "$x^2f = x \\times xf$"
+    ],
+    [
+     "12",
+     "13",
+     "156",
+     "$12 \\times 156 = 1872$"
+    ],
+    [
+     "14",
+     "28",
+     "392",
+     "$14 \\times 392 = 5488$"
+    ],
+    [
+     "16",
+     "10",
+     "160",
+     "$16 \\times 160 = 2560$"
+    ],
+    [
+     "",
+     "$\\Sigma f = 51$",
+     "$\\Sigma xf = 708$",
+     "$\\Sigma x^2f = 9920$"
+    ]
+   ],
+   "head": "row",
+   "note": "The table shown opposite is an extended frequency table that is used to find $\\Sigma f$, $\\Sigma xf$ and $\\Sigma x^2f$, which are needed to calculate the standard deviation."
+  },
+  {
+   "text": "$\\mathrm{SD}(x) = \\sqrt{\\dfrac{\\Sigma x^2f}{\\Sigma f} - \\bar{x}^2}$",
+   "note": "We use the totals 51, 708 and 9920 to find the standard deviation.",
+   "gap": true
+  },
+  {
+   "text": "$= \\sqrt{\\dfrac{9920}{51} - \\left(\\dfrac{708}{51}\\right)^2}$"
+  },
+  {
+   "text": "$= 1.34$"
+  }
+ ],
+ "pages": [
+  79,
+  80
+ ]
+}

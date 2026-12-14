@@ -216,8 +216,8 @@
     "ru": "График ⟦0⟧ получается растяжением графика ⟦1⟧ с коэффициентом растяжения ⟦2⟧ вдоль оси ⟦3⟧."
   },
   "t02358": {
-    "uz": "• Ikkita vertikal almashtirish yoki ikkita gorizontal almashtirish birlashtirilganda, ularni qo‘llash tartibi elementar hodisaga ta’sir qilishi mumkin.\n• Bitta gorizontal va bitta vertikal almashtirish birlashtirilganda, ularni qo‘llash tartibi elementar hodisaga ta’sir **qilmaydi**.",
-    "ru": "• При объединении двух вертикальных преобразований или двух горизонтальных преобразований порядок их выполнения может повлиять на исход.\n• При объединении одного горизонтального и одного вертикального преобразования порядок их выполнения **не** влияет на исход."
+    "uz": "• Ikkita vertikal almashtirish yoki ikkita gorizontal almashtirish birlashtirilganda, ularni qo‘llash tartibi natijaga ta’sir qilishi mumkin.\n• Bitta gorizontal va bitta vertikal almashtirish birlashtirilganda, ularni qo‘llash tartibi natijaga ta’sir **qilmaydi**.",
+    "ru": "• При объединении двух вертикальных преобразований или двух горизонтальных преобразований порядок их выполнения может повлиять на результат.\n• При объединении одного горизонтального и одного вертикального преобразования порядок их выполнения **не** влияет на результат."
   },
   "t02359": {
     "uz": "Vertikal almashtirishlarda arifmetik amallarda qo‘llaniladigan «odatiy» amallar tartibiga amal qilinadi.",
@@ -225,23 +225,23 @@
   },
   "t02360": {
     "uz": "Gorizontal almashtirishlarda arifmetik amallarda qo‘llaniladigan «odatiy» amallar tartibiga **teskari** tartibga amal qilinadi.",
-    "ru": "Горизонтальные преобразования выполняются в **обратном** порядке относительно «обычного» порядка операций, как и в арифметике."
+    "ru": "Горизонтальные преобразования выполняются в порядке, **обратном** «обычному» порядку операций, принятому в арифметике."
   },
   "t02361": {
-    "uz": "Yakuniy test · Differensiallashni davom ettirish",
-    "ru": "Итоговый тест · Дальнейшее дифференцирование"
+    "uz": "Yakuniy test · Qo‘shimcha differensiallash",
+    "ru": "Итоговый тест · Дополнительное дифференцирование"
   },
   "t02362": {
-    "uz": "Darslikdagi bob oxiridagi takrorlash mashqi. Javoblarni topshirganingizda kiritilgan javoblar tekshiriladi; «ko‘rsating» turidagi javoblarni o‘qituvchingiz tekshiradi. Aniq javoblar yoki 3 qiymatli raqamgacha.",
+    "uz": "Darslikdagi bob yakunidagi takrorlash mashqi. Javoblarni topshirganingizda kiritilgan javoblar tekshiriladi; «ko‘rsating» turidagi javoblarni o‘qituvchingiz tekshiradi. Aniq javoblar yoki 3 qiymatli raqamgacha.",
     "ru": "Упражнение для повторения в конце главы учебника. Ответы, введённые в печатном виде, проверяются после отправки; ответы на задания «покажите, что» проверяет учитель. Точные ответы или 3 значащие цифры."
   },
   "t02363": {
-    "uz": "8-bob oxiridagi takrorlash mashqi",
-    "ru": "Упражнение 8 для повторения в конце главы"
+    "uz": "Bob yakunidagi takrorlash mashqi 8",
+    "ru": "Упражнение для повторения в конце главы 8"
   },
   "t02364": {
     "uz": "Sferik shar hajmi sekundiga 40 cm³ o‘zgarmas tezlik bilan ortmoqda. [Radiusi ⟦1⟧ bo‘lgan sharning hajmi, ⟦0⟧, ⟦2⟧ ga teng.]",
-    "ru": "Объём сферического шара увеличивается с постоянной скоростью 40 cm³ в секунду. [Объём ⟦0⟧ сферы радиуса ⟦1⟧ равен ⟦2⟧.]"
+    "ru": "Объём сферического шара увеличивается с постоянной скоростью 40 cm³ в секунду. [Объём ⟦0⟧ шара радиуса ⟦1⟧ равен ⟦2⟧.]"
   },
   "t02365": {
     "uz": "Radiusi 15 cm bo‘lgan paytda shar radiusining ortish tezligini toping.",
@@ -336,7 +336,7 @@
     "ru": "Точка ⟦0⟧ движется вдоль оси ⟦1⟧ с постоянной скоростью 0.02 единицы в секунду, а ⟦2⟧ движется вдоль кривой так, что ⟦3⟧ остаётся параллельным оси ⟦4⟧. Найдите скорость увеличения ⟦5⟧, когда ⟦6⟧."
   },
   "t02388": {
-    "uz": "bir sekundda birlik²",
+    "uz": "birlik² sekundiga",
     "ru": "единиц² в секунду"
   },
   "t02389": {
@@ -364,7 +364,7 @@
     "ru": "Учитывая, что ⟦0⟧ и ⟦1⟧ могут изменяться, найдите размеры каждого загона, при которых значение ⟦2⟧ максимально. (Проверять, что значение ⟦3⟧ максимально, не требуется.)"
   },
   "t02395": {
-    "uz": "⟦0⟧: ⟦1⟧, ⟦2⟧: har bir qo‘ra 20 m ga 24 m.",
+    "uz": "⟦0⟧: ⟦1⟧, ⟦2⟧: har bir qo‘yxona 20 m ga 24 m.",
     "ru": "⟦0⟧: ⟦1⟧, ⟦2⟧: размеры каждого загона — 20 m на 24 m."
   },
   "t02396": {

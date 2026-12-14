@@ -1,0 +1,844 @@
+{
+ "chapter": "ps1-variation",
+ "version": 1,
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 3,
+  "reproduction": "book"
+ },
+ "notes": "The coursebook's worked examples as printed (used with the school's permission): transcribed from the page images by google/gemini-3.1-pro-preview, then read against the pages. Figures are cropped from the pages.",
+ "examples": [
+  {
+   "id": "3.1",
+   "section": "3.1",
+   "source": {
+    "printed": [
+     56
+    ],
+    "pdf": [
+     68
+    ]
+   },
+   "problem": [
+    {
+     "text": "To the nearest centimetre, the tallest and shortest pupils in a class are $169\\text{ cm}$ and $150\\text{ cm}$."
+    },
+    {
+     "text": "Find the least and greatest possible range of the students' heights."
+    }
+   ],
+   "answer": [
+    {
+     "text": "Least possible range $= 168.5 - 150.5$",
+     "note": "The intervals in which the given heights, $h$, lie are $168.5 \\leqslant h < 169.5\\text{ cm}$ and $149.5 \\leqslant h < 150.5\\text{ cm}$."
+    },
+    {
+     "text": "$= 18\\text{ cm}$"
+    },
+    {
+     "text": "Greatest possible range $= 169.5 - 149.5$"
+    },
+    {
+     "text": "$= 20\\text{ cm}$"
+    }
+   ]
+  },
+  {
+   "id": "3.2",
+   "section": "3.2",
+   "source": {
+    "printed": [
+     57
+    ],
+    "pdf": [
+     69
+    ]
+   },
+   "problem": [
+    {
+     "text": "Find the interquartile range of the eight ordered values $2$, $5$, $9$, $13$, $29$, $33$, $49$ and $55$."
+    }
+   ],
+   "answer": [
+    {
+     "image": "/amath/examples/ps1/ps1-3-2-1.png",
+     "alt": "Ordered values with positions indicated",
+     "note": "The ordered values are shown, with their positions indicated."
+    },
+    {
+     "text": "IQR $= Q_3 - Q_1$"
+    },
+    {
+     "text": "$= \\dfrac{33 + 49}{2} - \\dfrac{5 + 9}{2}$"
+    },
+    {
+     "text": "$= 41 - 7$"
+    },
+    {
+     "text": "$= 34$"
+    }
+   ]
+  },
+  {
+   "id": "3.3",
+   "section": "3.2",
+   "source": {
+    "printed": [
+     57
+    ],
+    "pdf": [
+     69
+    ]
+   },
+   "problem": [
+    {
+     "text": "Find the interquartile range of the seven values $69$, $17$, $43$, $6$, $73$, $77$ and $39$."
+    }
+   ],
+   "answer": [
+    {
+     "rows": [
+      [
+       "1st",
+       "2nd",
+       "3rd",
+       "4th",
+       "5th",
+       "6th",
+       "7th"
+      ],
+      [
+       "$6$",
+       "$17$",
+       "$39$",
+       "$43$",
+       "$69$",
+       "$73$",
+       "$77$"
+      ],
+      [
+       "",
+       "$Q_1$",
+       "",
+       "$Q_2$",
+       "",
+       "$Q_3$",
+       ""
+      ]
+     ],
+     "head": "none",
+     "note": "The ordered values and their positions are shown."
+    },
+    {
+     "text": "$\\mathrm{IQR} = Q_3 - Q_1$",
+     "gap": true
+    },
+    {
+     "text": "$= 73 - 17$"
+    },
+    {
+     "text": "$= 56$"
+    }
+   ]
+  },
+  {
+   "id": "3.4",
+   "section": "3.2",
+   "source": {
+    "printed": [
+     57
+    ],
+    "pdf": [
+     69
+    ]
+   },
+   "problem": [
+    {
+     "text": "Find the interquartile range of the $13$ grouped values shown in the following stem-and-leaf diagram."
+    },
+    {
+     "image": "/amath/examples/ps1/ps1-3-4-1.png",
+     "alt": "stem-and-leaf diagram"
+    }
+   ],
+   "answer": [
+    {
+     "text": "$Q_2$ is at the $\\left(\\dfrac{13+1}{2}\\right)\\text{th} = 7\\text{th}$ value,",
+     "note": "We identify the median as $153$, which we now discard. This leaves a lower half ($142$ to $151$) and an upper half ($155$ to $168$), with six values in each."
+    },
+    {
+     "text": "which is $\\boxed{153}$."
+    },
+    {
+     "text": "$Q_1 = \\dfrac{144 + 148}{2} = 146$",
+     "gap": true
+    },
+    {
+     "text": "$Q_3 = \\dfrac{157 + 159}{2} = 158$",
+     "note": "The median of a group of six values is the $3.5\\text{th}$ value. These are marked by red dots in the stem-and-leaf diagram."
+    },
+    {
+     "text": "IQR $= 158 - 146$"
+    },
+    {
+     "text": "$= 12$"
+    }
+   ]
+  },
+  {
+   "id": "3.5",
+   "section": "3.2",
+   "source": {
+    "printed": [
+     59
+    ],
+    "pdf": [
+     71
+    ]
+   },
+   "problem": [
+    {
+     "text": "The following graph illustrates the times, in minutes, taken by $500$ people to complete a task. Use the graph to find an estimate of:"
+    },
+    {
+     "part": "a",
+     "text": "the greatest possible range"
+    },
+    {
+     "part": "b",
+     "text": "the interquartile range"
+    },
+    {
+     "part": "c",
+     "text": "the $95$th percentile."
+    },
+    {
+     "image": "/amath/examples/ps1/ps1-3-5-1.png",
+     "alt": "Cumulative frequency graph showing times taken by 500 people to complete a task."
+    }
+   ],
+   "answer": [
+    {
+     "part": "a",
+     "text": "$30 - 2 = 28 \\text{ min}$",
+     "note": "The greatest possible range is equal to the width of the polygon."
+    },
+    {
+     "part": "b",
+     "text": "$Q_1 \\approx 8.0 \\text{ min}$",
+     "note": "We locate the quartiles, then estimate their values by reading from the graph.\nLower quartile: $\\dfrac{n}{4} = \\dfrac{500}{4} = 125\\text{th value}$\nUpper quartile: $\\dfrac{3n}{4} = \\dfrac{3 \\times 500}{4} = 375\\text{th value}$",
+     "gap": true
+    },
+    {
+     "text": "$Q_3 \\approx 14.5 \\text{ min}$"
+    },
+    {
+     "text": "IQR $= Q_3 - Q_1$"
+    },
+    {
+     "text": "$\\approx 14.5 - 8.0$"
+    },
+    {
+     "text": "$= 6.5 \\text{ min}$"
+    },
+    {
+     "part": "c",
+     "text": "$\\approx 24.0 \\text{ min}$",
+     "note": "The $95$th percentile is at the $(0.95 \\times 500) = 475\\text{th value.}$",
+     "gap": true
+    }
+   ]
+  },
+  {
+   "id": "3.6",
+   "section": "3.3",
+   "source": {
+    "printed": [
+     66
+    ],
+    "pdf": [
+     78
+    ]
+   },
+   "problem": [
+    {
+     "text": "For the set of five numbers $3, 9, 15, 24$ and $29$, find:"
+    },
+    {
+     "part": "a",
+     "text": "the standard deviation"
+    },
+    {
+     "part": "b",
+     "text": "which of the five numbers are more than one standard deviation from the mean."
+    }
+   ],
+   "answer": [
+    {
+     "part": "a",
+     "text": "Variance $= \\dfrac{\\Sigma x^2}{n} - \\left(\\dfrac{\\Sigma x}{n}\\right)^2$",
+     "note": "We subtract the square of the mean from the mean of the squares to find the variance."
+    },
+    {
+     "text": "$= \\dfrac{3^2 + 9^2 + 15^2 + 24^2 + 29^2}{5} - \\left(\\dfrac{3 + 9 + 15 + 24 + 29}{5}\\right)^2$"
+    },
+    {
+     "text": "$= \\dfrac{1732}{5} - \\left(\\dfrac{80}{5}\\right)^2$"
+    },
+    {
+     "text": "$= 346.4 - 16^2$"
+    },
+    {
+     "text": "$= 90.4$"
+    },
+    {
+     "text": "Standard deviation $= \\sqrt{90.4}$",
+     "note": "We take the square root of the variance to find the standard deviation, correct to 3 significant figures."
+    },
+    {
+     "text": "$= 9.51$"
+    },
+    {
+     "part": "b",
+     "text": "$16 - 9.51 = 6.49$",
+     "note": "We find the values that are $9.51$ below and $9.51$ above, using the mean of $16$.",
+     "gap": true
+    },
+    {
+     "text": "$16 + 9.51 = 25.51$"
+    },
+    {
+     "text": "The numbers are $3$ and $29$.",
+     "note": "Identify which of the five numbers are outside the range $6.49 \\leqslant \\text{number} \\leqslant 25.51$."
+    }
+   ]
+  },
+  {
+   "id": "3.7",
+   "section": "3.3",
+   "source": {
+    "printed": [
+     67
+    ],
+    "pdf": [
+     79
+    ]
+   },
+   "problem": [
+    {
+     "text": "Find the standard deviation of the values of $x$ given in the following table, correct to 3 significant figures."
+    },
+    {
+     "rows": [
+      [
+       "$x$",
+       "$f$"
+      ],
+      [
+       "12",
+       "13"
+      ],
+      [
+       "14",
+       "28"
+      ],
+      [
+       "16",
+       "10"
+      ]
+     ],
+     "head": "row"
+    }
+   ],
+   "answer": [
+    {
+     "rows": [
+      [
+       "$x$",
+       "$f$",
+       "$xf$",
+       "$x^2f = x \\times xf$"
+      ],
+      [
+       "12",
+       "13",
+       "156",
+       "$12 \\times 156 = 1872$"
+      ],
+      [
+       "14",
+       "28",
+       "392",
+       "$14 \\times 392 = 5488$"
+      ],
+      [
+       "16",
+       "10",
+       "160",
+       "$16 \\times 160 = 2560$"
+      ],
+      [
+       "",
+       "$\\Sigma f = 51$",
+       "$\\Sigma xf = 708$",
+       "$\\Sigma x^2f = 9920$"
+      ]
+     ],
+     "head": "row",
+     "note": "The table shown opposite is an extended frequency table that is used to find $\\Sigma f$, $\\Sigma xf$ and $\\Sigma x^2f$, which are needed to calculate the standard deviation."
+    },
+    {
+     "text": "$\\mathrm{SD}(x) = \\sqrt{\\dfrac{\\Sigma x^2f}{\\Sigma f} - \\bar{x}^2}$",
+     "note": "We use the totals 51, 708 and 9920 to find the standard deviation.",
+     "gap": true
+    },
+    {
+     "text": "$= \\sqrt{\\dfrac{9920}{51} - \\left(\\dfrac{708}{51}\\right)^2}$"
+    },
+    {
+     "text": "$= 1.34$"
+    }
+   ]
+  },
+  {
+   "id": "3.8",
+   "section": "3.3",
+   "source": {
+    "printed": [
+     68
+    ],
+    "pdf": [
+     80
+    ]
+   },
+   "problem": [
+    {
+     "text": "Calculate an estimate of the standard deviation of the heights of the $20$ children given in the following table."
+    },
+    {
+     "rows": [
+      [
+       "Height (metres)",
+       "$1.2-$",
+       "$1.4-$",
+       "$1.5-1.7$"
+      ],
+      [
+       "No. children ($f$)",
+       "$2$",
+       "$12$",
+       "$6$"
+      ]
+     ],
+     "head": "col"
+    }
+   ],
+   "answer": [
+    {
+     "rows": [
+      [
+       "Height (m)",
+       "$1.2-$",
+       "$1.4-$",
+       "$1.5-1.7$",
+       ""
+      ],
+      [
+       "No. children ($f$)",
+       "$2$",
+       "$12$",
+       "$6$",
+       "$\\Sigma f = 20$"
+      ],
+      [
+       "Mid-value ($x$)",
+       "$1.3$",
+       "$1.45$",
+       "$1.6$",
+       ""
+      ],
+      [
+       "$xf$",
+       "$2.6$",
+       "$17.4$",
+       "$9.6$",
+       "$\\Sigma xf = 29.6$"
+      ],
+      [
+       "$x^2f$",
+       "$3.38$",
+       "$25.23$",
+       "$15.36$",
+       "$\\Sigma x^2f = 43.97$"
+      ]
+     ],
+     "head": "col",
+     "note": "We extend the frequency table to include class mid-values ($x$), and to find the totals $\\Sigma f$, $\\Sigma xf$ and $\\Sigma x^2f$, as shown in the table opposite."
+    },
+    {
+     "text": "Estimate of standard deviation $= \\sqrt{\\dfrac{\\Sigma x^2f}{\\Sigma f} - \\bar{x}^2}$",
+     "gap": true
+    },
+    {
+     "text": "$= \\sqrt{\\dfrac{43.97}{20} - \\left(\\dfrac{29.6}{20}\\right)^2}$"
+    },
+    {
+     "text": "$= \\sqrt{0.0081}$"
+    },
+    {
+     "text": "$= 0.09\\text{ m}$"
+    }
+   ]
+  },
+  {
+   "id": "3.9",
+   "section": "3.3",
+   "source": {
+    "printed": [
+     72
+    ],
+    "pdf": [
+     84
+    ]
+   },
+   "problem": [
+    {
+     "text": "Given that $n = 25$, $\\Sigma x = 275$ and $\\mathrm{Var}(x) = 7$, find $\\Sigma x^2$."
+    }
+   ],
+   "answer": [
+    {
+     "text": "$\\dfrac{\\Sigma x^2}{25} - \\left(\\dfrac{275}{25}\\right)^2 = 7$",
+     "note": "Substitute the given values into the formula for variance, then rearrange the terms to make $\\Sigma x^2$ the subject."
+    },
+    {
+     "text": "$\\Sigma x^2 = 25 \\times \\left[7 + \\left(\\dfrac{275}{25}\\right)^2\\right]$"
+    },
+    {
+     "text": "$= 3200$"
+    }
+   ]
+  },
+  {
+   "id": "3.10",
+   "section": "3.3",
+   "source": {
+    "printed": [
+     72
+    ],
+    "pdf": [
+     84
+    ]
+   },
+   "problem": [
+    {
+     "text": "The heights, $x\\text{ cm}$, of $10$ boys are summarised by $\\Sigma x = 1650$ and $\\Sigma x^2 = 275\\,490$."
+    },
+    {
+     "text": "The heights, $y\\text{ cm}$, of $15$ girls are summarised by $\\Sigma y = 2370$ and $\\Sigma y^2 = 377\\,835$."
+    },
+    {
+     "text": "Calculate, to $3$ significant figures, the standard deviation of the heights of all $25$ children together."
+    }
+   ],
+   "answer": [
+    {
+     "text": "$\\Sigma x^2 + \\Sigma y^2 = 275\\,490 + 377\\,835 = 653\\,325$",
+     "note": "For the $25$ children, we find the sum of the squares of their heights and the sum of their heights."
+    },
+    {
+     "text": "$\\Sigma x + \\Sigma y = 1650 + 2370 = 4020$"
+    },
+    {
+     "text": "Standard deviation $= \\sqrt{\\dfrac{653\\,325}{25} - \\left(\\dfrac{4020}{25}\\right)^2}$",
+     "note": "We substitute the three sums into the formula for standard deviation and evaluate this to the required degree of accuracy.",
+     "gap": true
+    },
+    {
+     "text": "$= 16.6\\text{ cm}$"
+    }
+   ]
+  },
+  {
+   "id": "3.11",
+   "section": "3.3",
+   "source": {
+    "printed": [
+     73
+    ],
+    "pdf": [
+     85
+    ]
+   },
+   "problem": [
+    {
+     "text": "In an examination, the percentage marks of the $120$ boys are denoted by $x$, and the percentage marks of the $80$ girls are denoted by $y$."
+    },
+    {
+     "text": "The marks are summarised by the totals $\\Sigma x = 7020$, $\\Sigma x^2 = 424\\,320$ and $\\Sigma y^2 = 352\\,130$."
+    },
+    {
+     "text": "Calculate the girls' mean mark, given that the standard deviation for all these students is $10$."
+    }
+   ],
+   "answer": [
+    {
+     "text": "$\\dfrac{424\\,320 + 352\\,130}{120 + 80} - \\left(\\dfrac{7020 + \\Sigma y}{120 + 80}\\right)^2 = 10^2$",
+     "note": "We substitute the given values into the formula for variance, knowing that this is equal to $10^2$."
+    },
+    {
+     "text": "$3882.25 - \\dfrac{(7020 + \\Sigma y)^2}{40\\,000} = 100$",
+     "note": "Then multiply throughout by $40\\,000$."
+    },
+    {
+     "text": "$155\\,290\\,000 - (7020 + \\Sigma y)^2 = 4\\,000\\,000$",
+     "note": "Then we rearrange to make $\\Sigma y$ (the total marks for the girls) the subject.",
+     "gap": true
+    },
+    {
+     "text": "$(7020 + \\Sigma y)^2 = 151\\,290\\,000$"
+    },
+    {
+     "text": "$\\Sigma y = \\sqrt{151\\,290\\,000} - 7020$",
+     "note": "We take the positive square root, as we know that all of the $y$ values are non-negative."
+    },
+    {
+     "text": "$\\Sigma y = 5280$"
+    },
+    {
+     "text": "Girls' mean mark $= \\dfrac{5280}{80} = 66$",
+     "note": "Divide the total marks for the girls by the number of girls.",
+     "gap": true
+    }
+   ]
+  },
+  {
+   "id": "3.12",
+   "section": "3.3",
+   "source": {
+    "printed": [
+     76
+    ],
+    "pdf": [
+     88
+    ]
+   },
+   "problem": [
+    {
+     "text": "Eight values of $x$ are summarised by the totals $\\Sigma(x - 10)^2 = 1490$ and $\\Sigma(x - 10) = 100$."
+    },
+    {
+     "text": "Twelve values of $y$ are summarised by the totals $\\Sigma(y + 5)^2 = 5139$ and $\\Sigma(y + 5) = 234$."
+    },
+    {
+     "text": "Find the variance of the 20 values of $x$ and $y$ together."
+    }
+   ],
+   "answer": [
+    {
+     "text": "$\\bar{x} = \\dfrac{100}{8} + 10 = 22.5$, so $\\Sigma x = 8 \\times 22.5 = 180$.",
+     "note": "We find the totals $\\Sigma x$ and $\\Sigma x^2$."
+    },
+    {
+     "text": "$\\mathrm{Var}(x) = \\mathrm{Var}(x - 10) = \\dfrac{1490}{8} - \\left(\\dfrac{100}{8}\\right)^2 = 30$."
+    },
+    {
+     "text": "$\\dfrac{\\Sigma x^2}{8} - 22.5^2 = 30$, so $\\Sigma x^2 = 4290$."
+    },
+    {
+     "text": "$\\bar{y} = \\dfrac{234}{12} - 5 = 14.5$, so $\\Sigma y = 12 \\times 14.5 = 174$.",
+     "note": "We find the totals $\\Sigma y$ and $\\Sigma y^2$.",
+     "gap": true
+    },
+    {
+     "text": "$\\mathrm{Var}(y) = \\mathrm{Var}(y + 5) = \\dfrac{5139}{12} - \\left(\\dfrac{234}{12}\\right)^2 = 48$."
+    },
+    {
+     "text": "$\\dfrac{\\Sigma y^2}{12} - 14.5^2 = 48$, so $\\Sigma y^2 = 3099$."
+    },
+    {
+     "text": "$\\mathrm{Var}(x \\text{ and } y) = \\dfrac{\\Sigma x^2 + \\Sigma y^2}{8 + 12} - \\left(\\dfrac{\\Sigma x + \\Sigma y}{8 + 12}\\right)^2$",
+     "gap": true
+    },
+    {
+     "text": "$= \\dfrac{4290 + 3099}{20} - \\left(\\dfrac{180 + 174}{20}\\right)^2$"
+    },
+    {
+     "text": "$= 56.16$"
+    }
+   ]
+  },
+  {
+   "id": "3.13",
+   "section": "3.3",
+   "source": {
+    "printed": [
+     76
+    ],
+    "pdf": [
+     88
+    ]
+   },
+   "problem": [
+    {
+     "text": "It is known that $20$ girls each have at least one brother. The number of brothers that they have is denoted by $x$. Information about the values of $x - 1$ is given in the following table."
+    },
+    {
+     "rows": [
+      [
+       "$x - 1$",
+       "$0$",
+       "$1$",
+       "$2$",
+       "$3$",
+       "$4$"
+      ],
+      [
+       "No. girls ($f$)",
+       "$2$",
+       "$4$",
+       "$8$",
+       "$5$",
+       "$1$"
+      ]
+     ],
+     "head": "col"
+    },
+    {
+     "text": "Use the coded values to calculate the standard deviation of the number of brothers, to $3$ decimal places."
+    }
+   ],
+   "answer": [
+    {
+     "rows": [
+      [
+       "$x - 1$",
+       "$0$",
+       "$1$",
+       "$2$",
+       "$3$",
+       "$4$",
+       ""
+      ],
+      [
+       "No. girls ($f$)",
+       "$2$",
+       "$4$",
+       "$8$",
+       "$5$",
+       "$1$",
+       "$\\Sigma f = 20$"
+      ],
+      [
+       "$(x - 1)f$",
+       "$0$",
+       "$4$",
+       "$16$",
+       "$15$",
+       "$4$",
+       "$\\Sigma(x - 1)f = 39$"
+      ],
+      [
+       "$(x - 1)^2 f$",
+       "$0$",
+       "$4$",
+       "$32$",
+       "$45$",
+       "$16$",
+       "$\\Sigma(x - 1)^2 f = 97$"
+      ]
+     ],
+     "head": "col",
+     "note": "We extend the frequency table to find the necessary totals."
+    },
+    {
+     "text": "$\\mathrm{SD}(x) = \\mathrm{SD}(x - 1)$",
+     "gap": true
+    },
+    {
+     "text": "$= \\sqrt{\\dfrac{\\Sigma(x - 1)^2 f}{\\Sigma f} - \\left(\\dfrac{\\Sigma(x - 1)f}{\\Sigma f}\\right)^2}$",
+     "note": "We know that the standard deviation of $x$ and the standard deviation of $(x - 1)$ are equal."
+    },
+    {
+     "text": "$= \\sqrt{\\dfrac{97}{20} - \\left(\\dfrac{39}{20}\\right)^2}$"
+    },
+    {
+     "text": "$= 1.023$"
+    }
+   ]
+  },
+  {
+   "id": "3.14",
+   "section": "3.3",
+   "source": {
+    "printed": [
+     79
+    ],
+    "pdf": [
+     91
+    ]
+   },
+   "problem": [
+    {
+     "text": "The standard deviation of the prices of a selection of brand-name products is $\\$24$. Imitations of these products are all sold at $25\\%$ of the brand-name price. Find the variance of the prices of the imitations."
+    }
+   ],
+   "answer": [
+    {
+     "text": "$\\mathrm{Var}(0.25x) = 0.25^2 \\times \\mathrm{Var}(x)$",
+     "note": "Denoting the brand-name prices by $x$ and the imitation prices by $0.25x$, we use the fact that $\\mathrm{Var}(ax) = a^2 \\times \\mathrm{Var}(x)$ to find $\\mathrm{Var}(0.25x)$."
+    },
+    {
+     "text": "$= 0.25^2 \\times 24^2$"
+    },
+    {
+     "text": "$= 36$"
+    }
+   ]
+  },
+  {
+   "id": "3.15",
+   "section": "3.3",
+   "source": {
+    "printed": [
+     80
+    ],
+    "pdf": [
+     92
+    ]
+   },
+   "problem": [
+    {
+     "text": "Given that $\\Sigma(3x - 1)^2 = 9136$, $\\Sigma(3x - 1) = 53$ and $n = 10$, find the value of $\\Sigma x^2$."
+    }
+   ],
+   "answer": [
+    {
+     "text": "$3\\bar{x} - 1 = \\dfrac{53}{10}$",
+     "note": "We first find $\\bar{x}$, knowing that the mean of the coded values is $1$ less than $3$ times the mean of $x$; that is, $\\text{mean } (3x - 1) = 3\\bar{x} - 1$."
+    },
+    {
+     "text": "$\\bar{x} = \\dfrac{1}{3} \\times \\left(\\dfrac{53}{10} + 1\\right)$"
+    },
+    {
+     "text": "$= 2.1$"
+    },
+    {
+     "text": "$\\mathrm{Var}(x) = \\dfrac{1}{3^2} \\times \\mathrm{Var}(3x - 1)$",
+     "note": "We form and solve an equation knowing that $\\mathrm{Var}(x) = \\dfrac{1}{a^2} \\times \\mathrm{Var}(ax - b)$ and $\\mathrm{Var}(3x - 1) = \\dfrac{9136}{10} - 5.3^2$.",
+     "gap": true
+    },
+    {
+     "text": "$\\dfrac{\\Sigma x^2}{10} - 2.1^2 = \\dfrac{1}{9} \\times \\left(\\dfrac{9136}{10} - 5.3^2\\right)$"
+    },
+    {
+     "text": "$\\dfrac{\\Sigma x^2}{10} - 4.41 = 98.39$"
+    },
+    {
+     "text": "$\\therefore \\Sigma x^2 = 1028$"
+    }
+   ]
+  }
+ ]
+}

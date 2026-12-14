@@ -2,7 +2,7 @@
 Mechanical checks of the Math materials translations, for a reviewer: lists the texts that look wrong.
 It changes nothing. Each check compares a translation with its English original:
 
-  formulas   every $…$ formula is kept unchanged (and no formula is added)
+  formulas   every $…$ formula is kept unchanged (and no formula is added); words in \text{…} may be translated
   numbers    every number outside the formulas is kept
   markup     HTML tags, **bold**, bullets and line breaks are kept
   english    English words left in the translation (Russian: Latin words outside the formulas; Uzbek: English words)
@@ -43,9 +43,17 @@ def outside_math(s):
     return MATH.sub(" ", s)
 
 
+# Words inside a formula (\text{Time (min)}) are translated (formula_text.json): compared as text, not as maths.
+WORDS_IN_TEX = re.compile(r"\\(text|textbf)\{(?:[^{}]*[^\W\d_][^{}]*|[^{}\d]*)\}")
+
+
+def formulas(s):
+    return Counter(WORDS_IN_TEX.sub(r"\\\1{…}", f) for f in MATH.findall(s))
+
+
 def problems(english, text, lang):
     out = []
-    if Counter(MATH.findall(english)) != Counter(MATH.findall(text)):
+    if formulas(english) != formulas(text):
         out.append("formulas")
     en_numbers = Counter(n.replace(",", ".") for n in NUMBER.findall(outside_math(english)))
     tr_numbers = Counter(n.replace(",", ".") for n in NUMBER.findall(outside_math(text)))

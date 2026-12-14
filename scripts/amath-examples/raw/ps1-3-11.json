@@ -1,0 +1,49 @@
+{
+ "id": "3.11",
+ "complete": true,
+ "problem": [
+  {
+   "text": "In an examination, the percentage marks of the $120$ boys are denoted by $x$, and the percentage marks of the $80$ girls are denoted by $y$."
+  },
+  {
+   "text": "The marks are summarised by the totals $\\Sigma x = 7020$, $\\Sigma x^2 = 424\\,320$ and $\\Sigma y^2 = 352\\,130$."
+  },
+  {
+   "text": "Calculate the girls' mean mark, given that the standard deviation for all these students is $10$."
+  }
+ ],
+ "answer": [
+  {
+   "text": "$\\dfrac{424\\,320 + 352\\,130}{120 + 80} - \\left(\\dfrac{7020 + \\Sigma y}{120 + 80}\\right)^2 = 10^2$",
+   "note": "We substitute the given values into the formula for variance, knowing that this is equal to $10^2$."
+  },
+  {
+   "text": "$3882.25 - \\dfrac{(7020 + \\Sigma y)^2}{40\\,000} = 100$",
+   "note": "Then multiply throughout by $40\\,000$."
+  },
+  {
+   "text": "$155\\,290\\,000 - (7020 + \\Sigma y)^2 = 4\\,000\\,000$",
+   "note": "Then we rearrange to make $\\Sigma y$ (the total marks for the girls) the subject.",
+   "gap": true
+  },
+  {
+   "text": "$(7020 + \\Sigma y)^2 = 151\\,290\\,000$"
+  },
+  {
+   "text": "$\\Sigma y = \\sqrt{151\\,290\\,000} - 7020$",
+   "note": "We take the positive square root, as we know that all of the $y$ values are non-negative."
+  },
+  {
+   "text": "$\\Sigma y = 5280$"
+  },
+  {
+   "text": "$\\text{Girls' mean mark} = \\dfrac{5280}{80} = 66$",
+   "note": "Divide the total marks for the girls by the number of girls.",
+   "gap": true
+  }
+ ],
+ "pages": [
+  85,
+  86
+ ]
+}

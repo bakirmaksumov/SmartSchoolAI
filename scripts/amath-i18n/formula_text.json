@@ -1,0 +1,683 @@
+{
+  "_about": "Words inside formulas: the text of \\text{…} / \\textbf{…} in a formula (table headings, 'otherwise', unit words). import_done.py puts these into the translation; the rest of the formula is never changed. Notation (fg, Po, Var, IQR), unit abbreviations (cm, kg, mph) and names stay as written. Unit words become the abbreviations the materials use (metres → m), so no grammar depends on the number.",
+  " amperes": {
+    "uz": " A",
+    "ru": " A"
+  },
+  " and ": {
+    "uz": " va ",
+    "ru": " и "
+  },
+  " for ": {
+    "uz": ", bunda ",
+    "ru": " при "
+  },
+  " for a": {
+    "uz": " —",
+    "ru": " —"
+  },
+  " grams": {
+    "uz": " g",
+    "ru": " g"
+  },
+  " grams)": {
+    "uz": " g)",
+    "ru": " g)"
+  },
+  " hours": {
+    "uz": " soat",
+    "ru": " ч"
+  },
+  " in the other 6 days": {
+    "uz": " ta, qolgan 6 kunda",
+    "ru": " за остальные 6 дней"
+  },
+  " metres": {
+    "uz": " m",
+    "ru": " m"
+  },
+  " minute": {
+    "uz": " min",
+    "ru": " min"
+  },
+  " minutes": {
+    "uz": " min",
+    "ru": " min"
+  },
+  " mph)": {
+    "uz": " mph)",
+    "ru": " mph)"
+  },
+  " on day ": {
+    "uz": " ta, kun ",
+    "ru": " в день "
+  },
+  " or ": {
+    "uz": " yoki ",
+    "ru": " или "
+  },
+  " radian": {
+    "uz": " rad",
+    "ru": " rad"
+  },
+  " radians": {
+    "uz": " rad",
+    "ru": " rad"
+  },
+  " seconds": {
+    "uz": " s",
+    "ru": " s"
+  },
+  " seconds)": {
+    "uz": " s)",
+    "ru": " s)"
+  },
+  " units": {
+    "uz": " birlik",
+    "ru": " ед."
+  },
+  " up to ": {
+    "uz": " – ",
+    "ru": " до "
+  },
+  " years": {
+    "uz": " yil",
+    "ru": " года"
+  },
+  " years old": {
+    "uz": " yosh",
+    "ru": " года"
+  },
+  "15 patients": {
+    "uz": "15 nafar bemor",
+    "ru": "15 пациентов"
+  },
+  "After 1 day": {
+    "uz": "1 kundan keyin",
+    "ru": "Через 1 день"
+  },
+  "After 2 days": {
+    "uz": "2 kundan keyin",
+    "ru": "Через 2 дня"
+  },
+  "Age (years)": {
+    "uz": "Yosh (yil)",
+    "ru": "Возраст (лет)"
+  },
+  "area of inner circle": {
+    "uz": "ichki doira yuzi",
+    "ru": "площадь внутреннего круга"
+  },
+  "area of sector": {
+    "uz": "sektor yuzi",
+    "ru": "площадь сектора"
+  },
+  "as extreme": {
+    "uz": "shunday yoki undan ham chetki",
+    "ru": "столь же или более экстремальное"
+  },
+  "Biology": {
+    "uz": "Biologiya",
+    "ru": "Биология"
+  },
+  "bottom": {
+    "uz": "quyi chegara",
+    "ru": "нижний предел"
+  },
+  "Boys (13)": {
+    "uz": "O‘g‘il bolalar (13)",
+    "ru": "Мальчики (13)"
+  },
+  "Chance of winning": {
+    "uz": "G‘alaba ehtimoli",
+    "ru": "Шанс победы"
+  },
+  "Chemistry": {
+    "uz": "Kimyo",
+    "ru": "Химия"
+  },
+  "Chile": {
+    "uz": "Chili",
+    "ru": "Чили"
+  },
+  "Chord": {
+    "uz": "Vatar",
+    "ru": "Хорда"
+  },
+  "class frequency": {
+    "uz": "interval chastotasi",
+    "ru": "частота интервала"
+  },
+  "class width": {
+    "uz": "interval kengligi",
+    "ru": "ширина интервала"
+  },
+  "Country": {
+    "uz": "Mamlakat",
+    "ru": "Страна"
+  },
+  "critical region": {
+    "uz": "kritik soha",
+    "ru": "критическая область"
+  },
+  "Current ": {
+    "uz": "Tok kuchi ",
+    "ru": "Сила тока "
+  },
+  "Density (": {
+    "uz": "Zichlik (",
+    "ru": "Плотность ("
+  },
+  "Diameter (": {
+    "uz": "Diametr (",
+    "ru": "Диаметр ("
+  },
+  "Discus": {
+    "uz": "Disk uloqtirish",
+    "ru": "Метание диска"
+  },
+  "Distance (": {
+    "uz": "Masofa (",
+    "ru": "Расстояние ("
+  },
+  "Distance (km)": {
+    "uz": "Masofa (km)",
+    "ru": "Расстояние (km)"
+  },
+  "E(grade)": {
+    "uz": "E(baho)",
+    "ru": "E(оценка)"
+  },
+  "Engine A (": {
+    "uz": "A dvigatel (",
+    "ru": "Двигатель A ("
+  },
+  "Engine B (": {
+    "uz": "B dvigatel (",
+    "ru": "Двигатель B ("
+  },
+  "Event": {
+    "uz": "Sport turi",
+    "ru": "Дисциплина"
+  },
+  "Extra-time ": {
+    "uz": "Qo‘shimcha vaqt ",
+    "ru": "Добавленное время "
+  },
+  "Female": {
+    "uz": "Urg‘ochi",
+    "ru": "Самки"
+  },
+  "First halves ": {
+    "uz": "Birinchi bo‘limlar ",
+    "ru": "Первые таймы "
+  },
+  "Focal length (": {
+    "uz": "Fokus masofasi (",
+    "ru": "Фокусное расстояние ("
+  },
+  "for ": {
+    "uz": "bunda ",
+    "ru": "при "
+  },
+  "for a boy": {
+    "uz": "o‘g‘il bola uchun",
+    "ru": "у мальчика"
+  },
+  "Frequency": {
+    "uz": "Chastota",
+    "ru": "Частота"
+  },
+  "Frequency (\\%)": {
+    "uz": "Chastota (\\%)",
+    "ru": "Частота (\\%)"
+  },
+  "Front-left tyre": {
+    "uz": "Old chap shina",
+    "ru": "Передняя левая шина"
+  },
+  "Front-right tyre": {
+    "uz": "Old o‘ng shina",
+    "ru": "Передняя правая шина"
+  },
+  "gaps": {
+    "uz": "oraliqlar",
+    "ru": "промежутки"
+  },
+  "Georgia": {
+    "uz": "Gruziya",
+    "ru": "Грузия"
+  },
+  "girl and ": {
+    "uz": "qiz bola uchun va ",
+    "ru": "у девочки и "
+  },
+  "Girls (12)": {
+    "uz": "Qizlar (12)",
+    "ru": "Девочки (12)"
+  },
+  "Girls' mean mark": {
+    "uz": "Qizlarning o‘rtacha bali",
+    "ru": "Средний балл девочек"
+  },
+  "Goats": {
+    "uz": "Echkilar",
+    "ru": "Козы"
+  },
+  "Gradient": {
+    "uz": "Burchak koeffitsiyenti",
+    "ru": "Угловой коэффициент"
+  },
+  "Height (cm)": {
+    "uz": "Bo‘y (cm)",
+    "ru": "Рост (cm)"
+  },
+  "Height (m)": {
+    "uz": "Bo‘y (m)",
+    "ru": "Рост (m)"
+  },
+  "Javelin": {
+    "uz": "Nayza uloqtirish",
+    "ru": "Метание копья"
+  },
+  "Key: ": {
+    "uz": "Shartli belgi: ",
+    "ru": "Ключ: "
+  },
+  "Length (": {
+    "uz": "Uzunlik (",
+    "ru": "Длина ("
+  },
+  "Length (cm)": {
+    "uz": "Uzunlik (cm)",
+    "ru": "Длина (cm)"
+  },
+  "Letter": {
+    "uz": "Xat",
+    "ru": "Письмо"
+  },
+  "Lifetime (days)": {
+    "uz": "Xizmat muddati (kun)",
+    "ru": "Срок службы (дни)"
+  },
+  "lower ": {
+    "uz": "quyi ",
+    "ru": "нижний "
+  },
+  "lowest boundary": {
+    "uz": "eng quyi chegara",
+    "ru": "нижняя граница"
+  },
+  "Malaysia": {
+    "uz": "Malayziya",
+    "ru": "Малайзия"
+  },
+  "Male": {
+    "uz": "Erkak",
+    "ru": "Самцы"
+  },
+  "Marks (\\%)": {
+    "uz": "Ballar (\\%)",
+    "ru": "Баллы (\\%)"
+  },
+  "Mass ": {
+    "uz": "Massa ",
+    "ru": "Масса "
+  },
+  "Mass (": {
+    "uz": "Massa (",
+    "ru": "Масса ("
+  },
+  "Mass (kg)": {
+    "uz": "Massa (kg)",
+    "ru": "Масса (kg)"
+  },
+  "Mass of waste (tonnes)": {
+    "uz": "Chiqindilar massasi (tonna)",
+    "ru": "Масса отходов (тонны)"
+  },
+  "Mean": {
+    "uz": "O‘rta qiymat",
+    "ru": "Среднее значение"
+  },
+  "mean": {
+    "uz": "o‘rta qiymat",
+    "ru": "среднее"
+  },
+  "mean ": {
+    "uz": "o‘rta qiymat ",
+    "ru": "среднее "
+  },
+  "median": {
+    "uz": "mediana",
+    "ru": "медиана"
+  },
+  "median ": {
+    "uz": "mediana ",
+    "ru": "медиана "
+  },
+  "mode": {
+    "uz": "moda",
+    "ru": "мода"
+  },
+  "Mongolia": {
+    "uz": "Mo‘g‘uliston",
+    "ru": "Монголия"
+  },
+  "neither": {
+    "uz": "hech biri",
+    "ru": "ни одно"
+  },
+  "no jam": {
+    "uz": "murabbosiz",
+    "ru": "без джема"
+  },
+  "No. 10 g samples": {
+    "uz": "10 g li namunalar soni",
+    "ru": "Число образцов по 10 g"
+  },
+  "No. adults (": {
+    "uz": "Kattalar soni (",
+    "ru": "Число взрослых ("
+  },
+  "No. animals (": {
+    "uz": "Hayvonlar soni (",
+    "ru": "Число животных ("
+  },
+  "No. batteries ": {
+    "uz": "Batareyalar soni ",
+    "ru": "Число батареек "
+  },
+  "No. books (": {
+    "uz": "Kitoblar soni (",
+    "ru": "Число книг ("
+  },
+  "No. boys (": {
+    "uz": "O‘g‘il bolalar soni (",
+    "ru": "Число мальчиков ("
+  },
+  "No. boys (f)": {
+    "uz": "O‘g‘il bolalar soni (f)",
+    "ru": "Число мальчиков (f)"
+  },
+  "No. buildings (": {
+    "uz": "Binolar soni (",
+    "ru": "Число зданий ("
+  },
+  "No. cards ": {
+    "uz": "Kartalar soni ",
+    "ru": "Число карточек "
+  },
+  "No. cars (": {
+    "uz": "Avtomobillar soni (",
+    "ru": "Число автомобилей ("
+  },
+  "No. cartons (": {
+    "uz": "Qutilar soni (",
+    "ru": "Число коробок ("
+  },
+  "No. children (f)": {
+    "uz": "Bolalar soni (f)",
+    "ru": "Число детей (f)"
+  },
+  "No. cobs": {
+    "uz": "So‘talar soni",
+    "ru": "Число початков"
+  },
+  "No. compounds (": {
+    "uz": "Birikmalar soni (",
+    "ru": "Число соединений ("
+  },
+  "No. damaged eggs (": {
+    "uz": "Singan tuxumlar soni (",
+    "ru": "Число разбитых яиц ("
+  },
+  "No. days (": {
+    "uz": "Kunlar soni (",
+    "ru": "Число дней ("
+  },
+  "No. employees (": {
+    "uz": "Xodimlar soni (",
+    "ru": "Число сотрудников ("
+  },
+  "No. families (f)": {
+    "uz": "Oilalar soni (f)",
+    "ru": "Число семей (f)"
+  },
+  "No. girls (": {
+    "uz": "Qizlar soni (",
+    "ru": "Число девочек ("
+  },
+  "No. girls (f)": {
+    "uz": "Qizlar soni (f)",
+    "ru": "Число девочек (f)"
+  },
+  "No. items that do not overheat": {
+    "uz": "Qizib ketmaydigan buyumlar soni",
+    "ru": "Число неперегревающихся изделий"
+  },
+  "No. items that overheat": {
+    "uz": "Qizib ketadigan buyumlar soni",
+    "ru": "Число перегревающихся изделий"
+  },
+  "No. lenses (": {
+    "uz": "Obyektivlar soni (",
+    "ru": "Число объективов ("
+  },
+  "No. light bulbs ": {
+    "uz": "Lampochkalar soni ",
+    "ru": "Число лампочек "
+  },
+  "No. living in poverty (": {
+    "uz": "Qashshoqlikda yashovchilar soni (",
+    "ru": "Число живущих в бедности ("
+  },
+  "No. medical samples (": {
+    "uz": "Tibbiy namunalar soni (",
+    "ru": "Число медицинских проб ("
+  },
+  "No. months": {
+    "uz": "Oylar soni",
+    "ru": "Число месяцев"
+  },
+  "No. participants (": {
+    "uz": "Ishtirokchilar soni (",
+    "ru": "Число участников ("
+  },
+  "No. pegs (": {
+    "uz": "Qoziqchalar soni (",
+    "ru": "Число колышков ("
+  },
+  "No. pets": {
+    "uz": "Uy hayvonlari soni",
+    "ru": "Число домашних животных"
+  },
+  "No. plants (f)": {
+    "uz": "O‘simliklar soni (f)",
+    "ru": "Число растений (f)"
+  },
+  "No. rods (f)": {
+    "uz": "Sterjenlar soni (f)",
+    "ru": "Число стержней (f)"
+  },
+  "No. saplings (": {
+    "uz": "Ko‘chatlar soni (",
+    "ru": "Число саженцев ("
+  },
+  "No. staff (": {
+    "uz": "Xodimlar soni (",
+    "ru": "Число сотрудников ("
+  },
+  "No. staff (f)": {
+    "uz": "Xodimlar soni (f)",
+    "ru": "Число сотрудников (f)"
+  },
+  "No. students (": {
+    "uz": "O‘quvchilar soni (",
+    "ru": "Число учащихся ("
+  },
+  "No. trainees (": {
+    "uz": "Tinglovchilar soni (",
+    "ru": "Число стажёров ("
+  },
+  "No. weeks (f)": {
+    "uz": "Haftalar soni (f)",
+    "ru": "Число недель (f)"
+  },
+  "No. years (": {
+    "uz": "Yillar soni (",
+    "ru": "Число лет ("
+  },
+  "none": {
+    "uz": "hech biri",
+    "ru": "ни одного"
+  },
+  "not ": {
+    "uz": "qarama-qarshi ",
+    "ru": "не "
+  },
+  "not in critical region": {
+    "uz": "kritik sohada emas",
+    "ru": "не в критической области"
+  },
+  "number": {
+    "uz": "son",
+    "ru": "число"
+  },
+  "otherwise": {
+    "uz": "aks holda",
+    "ru": "в остальных случаях"
+  },
+  "Package": {
+    "uz": "Posilka",
+    "ru": "Посылка"
+  },
+  "Party": {
+    "uz": "Partiya",
+    "ru": "Партия"
+  },
+  "Passengers (\\%)": {
+    "uz": "Yo‘lovchilar (\\%)",
+    "ru": "Пассажиры (\\%)"
+  },
+  "Physics": {
+    "uz": "Fizika",
+    "ru": "Физика"
+  },
+  "Population (": {
+    "uz": "Aholi soni (",
+    "ru": "Население ("
+  },
+  "Position": {
+    "uz": "O‘rni",
+    "ru": "Позиция"
+  },
+  "Quartile": {
+    "uz": "Kvartil",
+    "ru": "Квартиль"
+  },
+  "represents": {
+    "uz": "ifodalaydi",
+    "ru": "означает"
+  },
+  "Same day": {
+    "uz": "Shu kuni",
+    "ru": "В тот же день"
+  },
+  "Score (\\%)": {
+    "uz": "Ball (\\%)",
+    "ru": "Балл (\\%)"
+  },
+  "SD(grade)": {
+    "uz": "SD(baho)",
+    "ru": "SD(оценка)"
+  },
+  "Second halves ": {
+    "uz": "Ikkinchi bo‘limlar ",
+    "ru": "Вторые таймы "
+  },
+  "Sheep": {
+    "uz": "Qo‘ylar",
+    "ru": "Овцы"
+  },
+  "Shot put": {
+    "uz": "Yadro uloqtirish",
+    "ru": "Толкание ядра"
+  },
+  "Speed (": {
+    "uz": "Tezlik (",
+    "ru": "Скорость ("
+  },
+  "Sri Lanka": {
+    "uz": "Shri-Lanka",
+    "ru": "Шри-Ланка"
+  },
+  "Standard deviation": {
+    "uz": "Standart chetlanish",
+    "ru": "Стандартное отклонение"
+  },
+  "Students (\\%)": {
+    "uz": "O‘quvchilar (\\%)",
+    "ru": "Учащиеся (\\%)"
+  },
+  "sum of the hidden faces": {
+    "uz": "yashirin yoqlar yig‘indisi",
+    "ru": "сумма скрытых граней"
+  },
+  "th": {
+    "uz": "-chi",
+    "ru": "-е"
+  },
+  "th value": {
+    "uz": "-chi qiymat",
+    "ru": "-е значение"
+  },
+  "th value.": {
+    "uz": "-chi qiymat.",
+    "ru": "-е значение."
+  },
+  "Time ": {
+    "uz": "Vaqt ",
+    "ru": "Время "
+  },
+  "Time (": {
+    "uz": "Vaqt (",
+    "ru": "Время ("
+  },
+  "Time spent (min)": {
+    "uz": "Sarflangan vaqt (min)",
+    "ru": "Затраченное время (min)"
+  },
+  "Time taken (min)": {
+    "uz": "Sarflangan vaqt (min)",
+    "ru": "Затраченное время (min)"
+  },
+  "toast and no jam": {
+    "uz": "tost va murabbosiz",
+    "ru": "тост и без джема"
+  },
+  "top": {
+    "uz": "yuqori chegara",
+    "ru": "верхний предел"
+  },
+  "upper ": {
+    "uz": "yuqori ",
+    "ru": "верхний "
+  },
+  "Variance": {
+    "uz": "Dispersiya",
+    "ru": "Дисперсия"
+  },
+  "variance": {
+    "uz": "dispersiya",
+    "ru": "дисперсия"
+  },
+  "Votes (\\%)": {
+    "uz": "Ovozlar (\\%)",
+    "ru": "Голоса (\\%)"
+  },
+  "Width (cm)": {
+    "uz": "Kenglik (cm)",
+    "ru": "Ширина (cm)"
+  }
+}

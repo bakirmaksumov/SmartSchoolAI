@@ -4,7 +4,7 @@
     "ru": "Зависимые события и условная вероятность"
   },
   "t08083": {
-    "uz": "Daraxt diagrammasida hodisalar ketma-ketligi ko‘rsatiladi. “Va” uchun shoxlar bo‘ylab ko‘paytiring, “yoki” uchun oxirgi natijalarni qo‘shing, “... ekani ma’lum bo‘lsa” uchun esa bo‘ling — zarur bo‘lganda teskari yo‘nalishda fikr yuriting.",
+    "uz": "Daraxt diagrammasida hodisalar ketma-ketligi ko‘rsatiladi. «Va» uchun shoxlar bo‘ylab ko‘paytiring, «yoki» uchun oxirgi natijalarni qo‘shing, «... ekani ma’lum bo‘lsa» uchun esa bo‘ling — zarur bo‘lganda teskari yo‘nalishda fikr yuriting.",
     "ru": "Дерево вероятностей показывает события в последовательности. Перемножайте вероятности вдоль ветвей для «и», складывайте вероятности конечных исходов для «или» и делите для «при условии, что» — при необходимости рассуждая в обратном порядке."
   },
   "t08084": {
@@ -17,7 +17,7 @@
   },
   "t08086": {
     "uz": "Shartni teskari yo‘nalishda qo‘llash",
-    "ru": "Обратное условливание"
+    "ru": "Обращение условия"
   },
   "t08087": {
     "uz": "Ikkinchi elementar hodisa ma’lum bo‘lsa, birinchisini toping: tegishli yo‘l ehtimolligini shu tarzda tugaydigan barcha yo‘llar ehtimolliklari yig‘indisiga bo‘ling.",
@@ -80,7 +80,7 @@
     "ru": "Путаница между P(A | B) и P(B | A)"
   },
   "t08102": {
-    "uz": "P(tost | murabbo yo‘q) — “tostdan keyin murabbo yo‘q” tarmog‘i, 0.4.",
+    "uz": "P(tost | murabbo yo‘q) — «tostdan keyin murabbo yo‘q» tarmog‘i, 0.4.",
     "ru": "P(тост | без джема) — это ветвь «без джема после тоста», 0.4."
   },
   "t08103": {
@@ -140,8 +140,8 @@
     "ru": "Итоговый тест · Представление данных"
   },
   "t08117": {
-    "uz": "Darslikdagi bob yakunidagi takrorlash mashqi. Kiritilgan javoblar topshirilganda tekshiriladi; grafiklar va tushuntirishlarni o‘qituvchingiz tekshiradi. Gistogrammalarni Segment va Shade yordamida; jamlangan chastota grafiklarini Point va Smooth curve yordamida chizing.",
-    "ru": "Упражнение для повторения в конце главы учебника. Ответы, введённые с клавиатуры, проверяются после отправки; графики и объяснения проверяет учитель. Стройте гистограммы с помощью инструментов «Отрезок» и «Заливка»; стройте графики накопленных частот с помощью инструментов «Точка» и «Плавная кривая»."
+    "uz": "Darslikdagi bob yakunidagi takrorlash mashqi. Kiritilgan javoblar topshirilganda tekshiriladi; grafiklar va tushuntirishlarni o‘qituvchingiz tekshiradi. Gistogrammalarni «Kesma» va «Shtrixlash» vositalari yordamida, jamlangan chastota grafiklarini esa «Nuqta» va «Silliq egri chiziq» vositalari yordamida chizing.",
+    "ru": "Упражнение для повторения в конце главы учебника. Ответы, введённые с клавиатуры, проверяются после отправки; графики и объяснения проверяет учитель. Стройте гистограммы с помощью инструментов «Отрезок» и «Штриховка»; стройте графики накопленных частот с помощью инструментов «Точка» и «Плавная кривая»."
   },
   "t08118": {
     "uz": "220 ta sosiskaning og‘irliklari quyidagi jadvalda jamlangan.",
@@ -152,7 +152,7 @@
     "ru": "Укажите, сколько сосисок имели массу от 50 g до 60 g."
   },
   "t08120": {
-    "uz": "Katakli qog‘ozga sosiskalarning og‘irliklarini tasvirlaydigan gistogramma chizing.",
+    "uz": "Millimetrli qog‘ozga sosiskalarning og‘irliklarini tasvirlaydigan gistogramma chizing.",
     "ru": "На миллиметровой бумаге постройте гистограмму, показывающую массу сосисок."
   },
   "t08121": {
@@ -240,8 +240,8 @@
     "ru": "В течение скольких дней она получила больше 10, но не больше 15 сообщений?"
   },
   "t08142": {
-    "uz": "Kunlar =",
-    "ru": "дней ="
+    "uz": "kunlar soni =",
+    "ru": "число дней ="
   },
   "t08143": {
     "uz": "13, 14, 14, 15, 15, 15: 6 kun.",
@@ -249,7 +249,7 @@
   },
   "t08144": {
     "uz": "Agar Alina 4 va 36 ta xabar olgan qo‘shimcha ikki kun haqidagi ma’lumotlarni kiritsa, poya va barg diagrammasiga yana nechta qator qo‘shish kerak bo‘ladi? Javobingizni tushuntiring.",
-    "ru": "На сколько строк больше нужно было бы добавить в диаграмму «ствол и листья», если бы Алина включила данные за ещё два дня, когда она получила 4 и 36 сообщений? Объясните свой ответ."
+    "ru": "Сколько строк нужно было бы добавить в диаграмму «ствол и листья», если бы Алина включила данные за ещё два дня, когда она получила 4 и 36 сообщений? Объясните свой ответ."
   },
   "t08145": {
     "uz": "Qo‘shimcha qatorlar =",
@@ -300,48 +300,48 @@
     "ru": "Плотность 48 в минуту → 9.6 cm; 14 за 4 минуты = 3.5 в минуту → ⟦0⟧ cm."
   },
   "t08157": {
-    "uz": "Uchta ustunli gistogramma chizilgan, ustunlar enlari nisbati 1 : 2 : 4. Bu sinflarning chastota zichliklari mos ravishda 16 : 12 : 3 nisbatda.",
-    "ru": "Построена гистограмма с тремя столбцами, ширины которых относятся как 1 : 2 : 4. Плотности частот этих классов относятся соответственно как 16 : 12 : 3."
+    "uz": "Uchta ustunli gistogramma chizilgan, ustunlar enlari nisbati 1 : 2 : 4. Bu intervallarning chastota zichliklari mos ravishda 16 : 12 : 3 nisbatda.",
+    "ru": "Построена гистограмма с тремя столбцами, ширины которых относятся как 1 : 2 : 4. Плотности частот этих интервалов относятся соответственно как 16 : 12 : 3."
   },
   "t08158": {
-    "uz": "Ma’lumotlarning umumiy chastotasi 390 ga teng bo‘lsa, har bir sinf chastotasini toping.",
-    "ru": "Учитывая, что общая частота данных равна 390, найдите частоту каждого класса."
+    "uz": "Ma’lumotlarning umumiy chastotasi 390 ga teng bo‘lsa, har bir interval chastotasini toping.",
+    "ru": "Учитывая, что общая частота данных равна 390, найдите частоту каждого интервала."
   },
   "t08159": {
-    "uz": "Birinchi sinf =",
-    "ru": "первый класс ="
+    "uz": "Birinchi interval =",
+    "ru": "первый интервал ="
   },
   "t08160": {
-    "uz": "Ikkinchi sinf =",
-    "ru": "второй класс ="
+    "uz": "Ikkinchi interval =",
+    "ru": "второй интервал ="
   },
   "t08161": {
-    "uz": "Uchinchi sinf =",
-    "ru": "третий класс ="
+    "uz": "Uchinchi interval =",
+    "ru": "третий интервал ="
   },
   "t08162": {
     "uz": "Chastotalar nisbati ⟦0⟧, ya’ni ⟦1⟧: 120, 180, 90.",
     "ru": "Частоты относятся как ⟦0⟧, то есть ⟦1⟧: 120, 180, 90."
   },
   "t08163": {
-    "uz": "Chastotasi eng yuqori bo‘lgan ikki sinfni birlashtirib, yangi gistogramma chizish kerak. Birlashtirilgan sinflarni ifodalovchi ustunning balandligi 30 cm bo‘lishi kerak bo‘lsa, qolgan ustun uchun to‘g‘ri balandlikni toping.",
-    "ru": "Классы с двумя наибольшими частотами объединяют и строят новую гистограмму. Учитывая, что высота столбца, представляющего объединённые классы, должна быть 30 cm, найдите правильную высоту оставшегося столбца."
+    "uz": "Chastotasi eng yuqori bo‘lgan ikki intervalni birlashtirib, yangi gistogramma chizish kerak. Birlashtirilgan intervallarni ifodalovchi ustunning balandligi 30 cm bo‘lishi kerak bo‘lsa, qolgan ustun uchun to‘g‘ri balandlikni toping.",
+    "ru": "Интервалы с двумя наибольшими частотами объединяют и строят новую гистограмму. Учитывая, что высота столбца, представляющего объединённые интервалы, должна быть 30 cm, найдите правильную высоту оставшегося столбца."
   },
   "t08164": {
-    "uz": "Birlashtirilgan sinflar: eni 3 bo‘lgan ustun uchun 300 → zichlik 100 ↔ 30 cm; qolgan sinf: eni 4 bo‘lgan ustun uchun 90 → 22.5 ↔ 6.75 cm.",
-    "ru": "Объединённые классы: 300 на ширине 3 → плотность 100 ↔ 30 cm; оставшийся класс: 90 на ширине 4 → 22.5 ↔ 6.75 cm."
+    "uz": "Birlashtirilgan intervallar: eni 3 bo‘lgan ustun uchun 300 → zichlik 100 ↔ 30 cm; qolgan interval: eni 4 bo‘lgan ustun uchun 90 → 22.5 ↔ 6.75 cm.",
+    "ru": "Объединённые интервалы: 300 на ширине 3 → плотность 100 ↔ 30 cm; оставшийся интервал: 90 на ширине 4 → 22.5 ↔ 6.75 cm."
   },
   "t08165": {
-    "uz": "Chastotasi eng past bo‘lgan ikki sinfni birlashtirib, gistogramma tuzish so‘ralsa, qanday muammolarga duch kelishingizni tushuntiring.",
-    "ru": "Объясните, с какими проблемами вы столкнулись бы, если бы вас попросили построить гистограмму, объединив классы с двумя наименьшими частотами."
+    "uz": "Chastotasi eng past bo‘lgan ikki intervalni birlashtirib, gistogramma tuzish so‘ralsa, qanday muammolarga duch kelishingizni tushuntiring.",
+    "ru": "Объясните, с какими проблемами вы столкнулись бы, если бы вас попросили построить гистограмму, объединив интервалы с двумя наименьшими частотами."
   },
   "t08166": {
-    "uz": "B1 Bu ikki sinf yonma-yon emas (ularning orasida yana bir sinf bor), shuning uchun ular bitta uzluksiz sinfni tashkil eta olmaydi.",
-    "ru": "B1 два класса не являются соседними друг с другом (между ними находится класс), поэтому они не могут образовать один непрерывный класс."
+    "uz": "B1 Bu ikki interval yonma-yon emas (ularning orasida yana bir interval bor), shuning uchun ular bitta uzluksiz intervalni tashkil eta olmaydi.",
+    "ru": "B1 два интервала не являются соседними друг с другом (между ними находится интервал), поэтому они не могут образовать один непрерывный интервал."
   },
   "t08167": {
-    "uz": "Birinchi va uchinchi sinflar yonma-yon emas: ularning orasida yana bir sinf bor.",
-    "ru": "Первый и третий классы не являются соседними друг с другом: между ними находится класс."
+    "uz": "Birinchi va uchinchi intervallar yonma-yon emas: ularning orasida yana bir interval bor.",
+    "ru": "Первый и третий интервалы не являются соседними друг с другом: между ними находится интервал."
   },
   "t08168": {
     "uz": "Quyidagi gistogrammalarda avgust oyida A va B hududlarida quyoshli soatlar soni ko‘rsatilgan. Ikkala hududda ham bir kunda quyoshli soatlar soni 8 dan ko‘p bo‘lmagan.",
