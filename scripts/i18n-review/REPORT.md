@@ -6342,6 +6342,38 @@ Papers — экзаменационные работы.
 
 В Progress.cshtml учитываются разные части упражнения, а не количество попыток.
 
+**ui · uz · This attempt answered version {0} of the test; the questions have changed since. It is shown read-only.**
+
+Было: Bu urinish testning {0}-versiyasiga javob bergan; shundan beri savollar o‘zgargan. U faqat ko‘rish uchun ko‘rsatiladi.
+
+Стало: Bu urinishda siz testning {0}-versiyasidagi savollarga javob bergansiz. O‘shandan beri savollar o‘zgargan. Bu urinishni faqat ko‘rish mumkin.
+
+На вопросы отвечает ученик.
+
+**ui · ru · Equivalent questions to {0} ({1}{2}): the same skills with new numbers, and a full solution for each.**
+
+Было: Вопросы, равноценные {0} ({1}{2}): те же навыки с новыми числами и полное решение к каждому.
+
+Стало: Задания, аналогичные {0} ({1}{2}). В них проверяются те же навыки на других числах. К каждому заданию дано полное решение.
+
+Новые числа относятся к заданиям.
+
+**ui · ru · {0} / {1} marks**
+
+Было: {0} / {1} балл.
+
+Стало: Баллы: {0} / {1}
+
+Подпись подходит для любого числа баллов.
+
+**ui · uz · Preview · progress is not saved**
+
+Было: Ko‘rib chiqish · natijalar saqlanmaydi
+
+Стало: Oldindan ko‘rish · o‘qish jarayonidagi siljishlar saqlanmaydi
+
+Речь о ходе обучения, включая незавершённую работу.
+
 ## Где остановились
 
-Построчно проверены первые 640 ключей интерфейса на обоих языках. Последний — `View`. Следующий — `Mark: {0}`. Сквозная автоматическая проверка охватила все 26 780 переводов. Смысловая проверка остальных строк остаётся открытой.
+Построчно проверены первые 720 ключей интерфейса на обоих языках. Последний — `Before you start`. Следующий — `Three quick checks of what this chapter builds on.`. Последовательная смысловая проверка оставшегося интерфейса и математики открыта.
