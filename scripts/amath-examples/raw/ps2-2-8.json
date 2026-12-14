@@ -1,0 +1,101 @@
+{
+  "id": "2.8",
+  "complete": true,
+  "pages": [
+    56,
+    57
+  ],
+  "problem": [
+    {
+      "text": "Accidents on a stretch of road occur at the rate of seven each month. New traffic measures are put in place to reduce the number of accidents. In the following month, there are only two accidents."
+    },
+    {
+      "text": "Test at the 5% level of significance if there is evidence that the new traffic measures have significantly reduced the number of accidents.",
+      "part": "a"
+    },
+    {
+      "text": "Over a period of 6 months, there are 32 accidents. It is claimed the new traffic measures are no longer reducing the number of accidents.",
+      "part": "b"
+    },
+    {
+      "text": "Test this claim at the 5% level of significance.",
+      "part": "i"
+    },
+    {
+      "text": "What would your conclusion be if you tested the claim at the 10% level of significance?",
+      "part": "ii"
+    }
+  ],
+  "answer": [
+    {
+      "text": "$X \\sim \\mathrm{Po}(7)$",
+      "part": "a",
+      "note": "State the distribution.\nState the null and alternative hypotheses.\nState the significance level of the test and whether one- or two-tailed.\nCalculate the probability.\nCompare the probability with the significance level.\nInterpret the result."
+    },
+    {
+      "text": "$\\mathrm{H}_0$: $\\lambda = 7$; $\\mathrm{H}_1$: $\\lambda < 7$"
+    },
+    {
+      "text": "5% level one-tailed test"
+    },
+    {
+      "text": "$\\mathrm{P}(X \\leqslant 2) = \\mathrm{e}^{-7}\\left(\\dfrac{7^0}{0!} + \\dfrac{7^1}{1!} + \\dfrac{7^2}{2!}\\right)$"
+    },
+    {
+      "text": "$= 0.0296 = 2.96\\%$"
+    },
+    {
+      "text": "As $2.96\\% < 5\\%$, reject the null hypothesis."
+    },
+    {
+      "text": "There is evidence to suggest the new traffic"
+    },
+    {
+      "text": "measures reduce the number of accidents."
+    },
+    {
+      "text": "$X \\sim \\mathrm{Po}(42) \\approx \\mathrm{N}(42, 42)$",
+      "part": "b i",
+      "note": "State the distribution and the approximating distribution.\nState the null and alternative hypotheses; since we are approximating to the normal distribution, use $\\mu$ and not $\\lambda$.\nState the significance level of the test and whether one- or two-tailed.\nCalculate the probability. Remember to use the continuity correction.\nCompare the probability with the significance level.\nInterpret the result.",
+      "gap": true
+    },
+    {
+      "text": "$\\mathrm{H}_0$: $\\mu = 42$; $\\mathrm{H}_1$: $\\mu < 42$"
+    },
+    {
+      "text": "5% level one-tailed test"
+    },
+    {
+      "text": "$\\mathrm{P}(X \\leqslant 32) = \\mathrm{P}\\left(Z \\leqslant \\dfrac{32.5 - 42}{\\sqrt{42}}\\right)$"
+    },
+    {
+      "text": "$= \\Phi(-1.466) = 1 - 0.9287 = 0.0713$"
+    },
+    {
+      "text": "As $7.13\\% > 5\\%$, accept the null hypothesis."
+    },
+    {
+      "text": "There is insufficient evidence to suggest the"
+    },
+    {
+      "text": "new traffic measures have reduced the number"
+    },
+    {
+      "text": "of accidents."
+    },
+    {
+      "text": "$7.31\\% < 10\\%$",
+      "part": "ii",
+      "note": "Show the relevant comparison; there is no need to carry out an additional calculation.\nInterpret the result."
+    },
+    {
+      "text": "There is evidence at the 10% significance"
+    },
+    {
+      "text": "level that the new traffic measures reduce the"
+    },
+    {
+      "text": "number of accidents."
+    }
+  ]
+}

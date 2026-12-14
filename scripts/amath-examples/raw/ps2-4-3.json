@@ -1,0 +1,79 @@
+{
+  "id": "4.3",
+  "complete": true,
+  "pages": [
+    96,
+    97
+  ],
+  "problem": [
+    {
+      "text": "For any given time I arrive at a bus stop, the arrival time of a bus can be modelled by the continuous random variable $X$, whose PDF $\\mathrm{f}(x)$ is given by:"
+    },
+    {
+      "text": "$\\mathrm{f}(x) = \\begin{cases}\\dfrac{x^2}{72}&0 \\leqslant x \\leqslant 6\\\\0&\\text{otherwise}\\end{cases}$"
+    },
+    {
+      "text": "Find the median and interquartile range (IQR) of the arrival time of the bus."
+    }
+  ],
+  "answer": [
+    {
+      "text": "Let $m$ be the median, $\\int_0^m \\dfrac{x^2}{72}\\,\\mathrm{d}x = 0.5$",
+      "note": "The median, 50th percentile, is such that the area up to the median value, $m$, is 50% or 0.5.\nAn alternative calculation for the upper quartile is to look at the last 25% of the area, and you would calculate $\\int_v^6 \\dfrac{x^2}{72}\\,\\mathrm{d}x = 0.25$."
+    },
+    {
+      "text": "$\\left[\\dfrac{x^3}{216}\\right]_0^m = 0.5$"
+    },
+    {
+      "text": "$\\dfrac{m^3}{216} = 0.5$"
+    },
+    {
+      "text": "$m^3 = 108$"
+    },
+    {
+      "text": "$m = 4.76$ (2 decimal places)"
+    },
+    {
+      "text": "Let $t$ be the lower quartile. Then:"
+    },
+    {
+      "text": "$\\int_0^t \\dfrac{x^2}{72}\\,\\mathrm{d}x = 0.25$",
+      "gap": true
+    },
+    {
+      "text": "$\\left[\\dfrac{x^3}{216}\\right]_0^t = 0.25$"
+    },
+    {
+      "text": "$\\dfrac{t^3}{216} = 0.25$"
+    },
+    {
+      "text": "$t^3 = 54$"
+    },
+    {
+      "text": "$t = 3.78$ (2 decimal places)"
+    },
+    {
+      "text": "Let $v$ be the upper quartile. Then:"
+    },
+    {
+      "text": "$\\int_0^v \\dfrac{x^2}{72}\\,\\mathrm{d}x = 0.75$",
+      "gap": true
+    },
+    {
+      "text": "$\\left[\\dfrac{x^3}{216}\\right]_0^v = 0.75$"
+    },
+    {
+      "text": "$\\dfrac{v^3}{216} = 0.75$"
+    },
+    {
+      "text": "$v^3 = 162$"
+    },
+    {
+      "text": "$v = 5.45$ (2 decimal places)"
+    },
+    {
+      "text": "IQR $= \\mathrm{UQ} - \\mathrm{LQ} = 5.45 - 3.78 = 1.67$",
+      "gap": true
+    }
+  ]
+}

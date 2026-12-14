@@ -1,0 +1,85 @@
+{
+  "id": "1.2",
+  "complete": true,
+  "pages": [
+    20
+  ],
+  "problem": [
+    {
+      "text": "Studies suggest that 10% of the world’s population is left-handed. Bailin suspects that being left-handed is less common amongst basketball players and plans to test this by asking a random sample of 50 basketball players if they are left-handed."
+    },
+    {
+      "text": "Find the rejection region at the 5% significance level and state the critical value.",
+      "part": "a"
+    },
+    {
+      "text": "If the critical value is 2, what would be the least integer percentage significance level for you to conclude that Bailin’s suspicion is correct?",
+      "part": "b"
+    }
+  ],
+  "answer": [
+    {
+      "text": "Let $X$ be the random variable ‘number of basketball",
+      "note": "Define the distribution and its parameters; this is a binomial distribution as there is a fixed number of trials and only two outcomes.\nState $\\mathrm{H}_0$, $\\mathrm{H}_1$ and the significance level of the test."
+    },
+    {
+      "text": "players’ and $p$ be the probability of being left-handed; then"
+    },
+    {
+      "text": "$X \\sim \\mathrm{B}(50, 0.1)$."
+    },
+    {
+      "text": "$\\mathrm{H}_0$: $p = 0.1$",
+      "part": "a"
+    },
+    {
+      "text": "$\\mathrm{H}_1$: $p < 0.1$"
+    },
+    {
+      "text": "Significance level: 5%"
+    },
+    {
+      "text": "The rejection region is $X \\leqslant k$ such that"
+    },
+    {
+      "text": "$\\mathrm{P}(X \\leqslant k) \\leqslant 5\\%$ and $\\mathrm{P}(X \\leqslant k + 1) > 5\\%$."
+    },
+    {
+      "table": [
+        [
+          "$k$",
+          "0",
+          "1",
+          "2"
+        ],
+        [
+          "$\\mathrm{P}(X = k)$",
+          "0.0052",
+          "0.0286",
+          "0.0779"
+        ]
+      ],
+      "head": "col"
+    },
+    {
+      "text": "$\\mathrm{P}(X \\leqslant 1) = 0.0338 = 3.38\\% < 5\\%$",
+      "note": "It can be helpful to show the probabilities in a table.\nTo calculate the probabilities, use $\\mathrm{P}(X = r) = \\binom{50}{r}0.1^r 0.9^{50-r}$.\nEnsure that the question is answered fully.\nFor Bailin to reject the null hypothesis the probability of the region must be less than the significance level."
+    },
+    {
+      "text": "$\\mathrm{P}(X \\leqslant 2) = 0.1117 = 11.17\\% > 5\\%$"
+    },
+    {
+      "text": "The rejection region is $X \\leqslant 1$; the critical value is 1."
+    },
+    {
+      "text": "$\\mathrm{P}(X \\leqslant 2) = 11.17\\% < 12\\%$, so with a critical value of 2",
+      "part": "b"
+    },
+    {
+      "text": "the significance level needs to be 12% to reject the"
+    },
+    {
+      "text": "null hypothesis."
+    }
+  ]
+}

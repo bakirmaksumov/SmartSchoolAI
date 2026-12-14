@@ -1,0 +1,61 @@
+{
+  "id": "2.4",
+  "complete": true,
+  "pages": [
+    46,
+    47
+  ],
+  "problem": [
+    {
+      "text": "The number of breakages at a restaurant in a randomly chosen week can be modelled as a random variable having a Poisson distribution with mean 0.8."
+    },
+    {
+      "text": "Work out the probability of the following.",
+      "part": "a"
+    },
+    {
+      "text": "Exactly one breakage in 1 week.",
+      "part": "i"
+    },
+    {
+      "text": "Exactly one breakage in a randomly chosen 3-week period.",
+      "part": "ii"
+    },
+    {
+      "text": "The manager offers staff a bonus if there are no breakages in 6 consecutive weeks. What is the probability that staff receive a bonus?",
+      "part": "b"
+    }
+  ],
+  "answer": [
+    {
+      "text": "$X \\sim \\mathrm{Po}(0.8)$",
+      "part": "a i",
+      "note": "Use the probability formula directly."
+    },
+    {
+      "text": "$\\mathrm{P}(X = 1) = \\mathrm{e}^{-0.8}\\dfrac{0.8^1}{1!} = 0.359$"
+    },
+    {
+      "text": "$X \\sim \\mathrm{Po}(2.4)$",
+      "part": "ii",
+      "note": "A randomly chosen 3-week period is a multiple of the interval."
+    },
+    {
+      "text": "$\\mathrm{P}(X = 1) = \\mathrm{e}^{-2.4}\\dfrac{2.4^1}{1!} = 0.218$"
+    },
+    {
+      "text": "$X \\sim \\mathrm{Po}(0.8)$",
+      "part": "b",
+      "note": "The two approaches highlight why you can use multiples of an interval.\nCalculate the probability of no breakages in 1 week then raise to power 6 for 6 weeks.\nOr find the average rate for 6 weeks, $6 \\times 0.8$, and use this average for a single 6-week interval."
+    },
+    {
+      "text": "$\\mathrm{P}(X = 0) = \\left(\\mathrm{e}^{-0.8}\\dfrac{0.8^0}{0!}\\right)^6 = 0.00823$"
+    },
+    {
+      "text": "Or $X \\sim \\mathrm{Po}(4.8)$"
+    },
+    {
+      "text": "$\\mathrm{P}(X = 0) = \\mathrm{e}^{-4.8}\\dfrac{4.8^0}{0!} = 0.00823$"
+    }
+  ]
+}

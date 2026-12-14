@@ -1,0 +1,98 @@
+{
+  "id": "6.9",
+  "complete": true,
+  "pages": [
+    152
+  ],
+  "problem": [
+    {
+      "text": "A Sudoku puzzle is classified as ‘easy’ if more than 70% of the people attempting to"
+    },
+    {
+      "text": "solve it do so within 10 minutes, and ‘hard’ if less than 20% of people take less than"
+    },
+    {
+      "text": "10 minutes to complete it. Otherwise it is classified as ‘average’. Of 120 people given a"
+    },
+    {
+      "text": "Sudoku puzzle, 87 completed it within 10 minutes."
+    },
+    {
+      "text": "Find an approximate 99% confidence interval for the proportion of people",
+      "part": "a"
+    },
+    {
+      "text": "completing the puzzle within 10 minutes. Comment on how the Sudoku puzzle"
+    },
+    {
+      "text": "should be classified."
+    },
+    {
+      "text": "200 random samples of 120 people were taken and a 99% confidence interval",
+      "part": "b"
+    },
+    {
+      "text": "for the proportion was found from each sample. How many of these 200"
+    },
+    {
+      "text": "confidence intervals would be expected to include the true proportion?"
+    }
+  ],
+  "answer": [
+    {
+      "text": "$\\hat{p}=\\dfrac{87}{120}=0.725$",
+      "part": "a",
+      "note": "First, find the sample proportion.\nUse 2.58 for a 99% confidence interval.\nCalculate $\\hat{p}\\pm k\\sqrt{\\dfrac{\\hat{p}(1-\\hat{p})}{n}}$.\nLook where the confidence interval lies with respect to the boundaries of interest."
+    },
+    {
+      "text": "$0.725\\pm2.58\\sqrt{\\dfrac{0.725\\times(1-0.725)}{120}}$"
+    },
+    {
+      "text": "$=0.725\\pm0.105$"
+    },
+    {
+      "text": "CI $=(0.62,\\ 0.83)$"
+    },
+    {
+      "figure": {
+        "file": "ps2-6-9-1.png",
+        "page": 152,
+        "box": [
+          207,
+          627,
+          354,
+          734
+        ]
+      },
+      "alt": "Double-headed arrow between dashed boundaries at 0.2 and 0.7"
+    },
+    {
+      "text": "The CI crosses the 70% boundary, so",
+      "gap": true
+    },
+    {
+      "text": "although in the sample more than 70%"
+    },
+    {
+      "text": "of people completed it in less than"
+    },
+    {
+      "text": "10 minutes, the interval suggests there"
+    },
+    {
+      "text": "will be some samples where less than 70%"
+    },
+    {
+      "text": "complete it in this time. It could be"
+    },
+    {
+      "text": "classified as easy or average."
+    },
+    {
+      "text": "198",
+      "part": "b",
+      "note": "$200\\times0.99$",
+      "gap": true
+    }
+  ]
+}

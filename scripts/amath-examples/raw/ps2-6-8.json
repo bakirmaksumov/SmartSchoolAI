@@ -1,0 +1,62 @@
+{
+  "id": "6.8",
+  "complete": true,
+  "pages": [
+    148
+  ],
+  "problem": [
+    {
+      "text": "A sample of 60 strawberries is weighed, in grams. The results are summarised as follows:"
+    },
+    {
+      "text": "$\\Sigma x=972$ and $\\Sigma x^2=17\\,304.78$"
+    },
+    {
+      "text": "Find a 90% confidence interval for the mean mass of the strawberries.",
+      "part": "a"
+    },
+    {
+      "text": "An $\\alpha$% confidence interval for the population mean, based on this sample, is found to have width of",
+      "part": "b"
+    },
+    {
+      "text": "3.65 grams. Find $\\alpha$."
+    }
+  ],
+  "answer": [
+    {
+      "text": "$\\bar{x}=\\dfrac{\\Sigma x}{n}=\\dfrac{972}{60}=16.2$",
+      "part": "a",
+      "note": "Find unbiased estimates for the mean and variance.\nUse $\\dfrac{1}{n-1}\\left(\\Sigma x^2-\\dfrac{(\\Sigma x)^2}{n}\\right)$ to find an unbiased estimate for the variance.\nThe sample is sufficiently large to use $\\bar{x}\\pm1.645\\dfrac{s}{\\sqrt{n}}$.\nThe confidence interval will be approximate, as the population standard deviation is unknown."
+    },
+    {
+      "text": "$s^2=\\dfrac{1}{60-1}\\left(17\\,304.78-\\dfrac{972^2}{60}\\right)=26.413$, so"
+    },
+    {
+      "text": "$s=\\sqrt{26.413}=5.14$"
+    },
+    {
+      "text": "$\\bar{x}\\pm1.645\\dfrac{s}{\\sqrt{n}}=16.2\\pm1.645\\dfrac{5.14}{\\sqrt{60}}=16.2\\pm1.09$"
+    },
+    {
+      "text": "The CI is $(15.1,\\ 17.3)$.",
+      "gap": true
+    },
+    {
+      "text": "$2k\\dfrac{5.14}{\\sqrt{60}}=3.65$",
+      "part": "b",
+      "note": "The width of the CI is $\\pm k\\dfrac{s}{\\sqrt{n}}$ or $2k\\dfrac{s}{\\sqrt{n}}$. Here you can use the value of $s$ from part a.\n$1-p$ gives the percentage in one tail.\n$2(1-p)$ is the percentage in both tails.\n$\\alpha=1-2(1-p)$",
+      "gap": true
+    },
+    {
+      "text": "$k=\\dfrac{3.65\\times\\sqrt{60}}{2\\times5.14}=2.75$"
+    },
+    {
+      "text": "For $z=2.75$, from tables $p=0.997$.",
+      "gap": true
+    },
+    {
+      "text": "so $\\alpha=99.4$%."
+    }
+  ]
+}

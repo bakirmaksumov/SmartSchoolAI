@@ -1,0 +1,48 @@
+{
+  "id": "2.7",
+  "complete": true,
+  "pages": [
+    55
+  ],
+  "problem": [
+    {
+      "text": "Records show that 1% of the population has a positive reaction to a test for a particular allergy. In a village, 120 people are tested and four people have a positive reaction. Test at the 5% level of significance if there is any evidence of an increase in the population with a positive reaction for this particular allergy."
+    }
+  ],
+  "answer": [
+    {
+      "text": "$X \\sim \\mathrm{B}(120, 0.01) \\approx \\mathrm{Po}(1.2)$",
+      "note": "State the distribution; $n$ is large and $np < 5$ so approximate to Poisson.\nState the null and alternative hypotheses.\nState the significance level of the test and whether one- or two-tailed.\nCalculate the probability.\nCompare the probability with the significance level.\nInterpret the result."
+    },
+    {
+      "text": "$\\mathrm{H}_0$: $\\lambda = 1.2$; $\\mathrm{H}_1$: $\\lambda > 1.2$"
+    },
+    {
+      "text": "5% significance level one-tailed test"
+    },
+    {
+      "text": "$\\mathrm{P}(X \\geqslant 4) = 1 - \\mathrm{P}(X \\leqslant 3)$"
+    },
+    {
+      "text": "$= 1 - \\mathrm{e}^{-1.2}\\left(\\dfrac{1.2^0}{0!} + \\dfrac{1.2^1}{1!} + \\dfrac{1.2^2}{2!} + \\dfrac{1.2^3}{3!}\\right)$"
+    },
+    {
+      "text": "$= 1 - 0.9662 = 3.38\\%$"
+    },
+    {
+      "text": "As $3.38\\% < 5\\%$, reject the null hypothesis."
+    },
+    {
+      "text": "There is evidence at the 5% level of significance to"
+    },
+    {
+      "text": "suggest that in this village there has been an increase"
+    },
+    {
+      "text": "in the population who react positively to a test for"
+    },
+    {
+      "text": "this particular allergy."
+    }
+  ]
+}

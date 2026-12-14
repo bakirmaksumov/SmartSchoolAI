@@ -1,0 +1,36 @@
+{
+  "id": "4.7",
+  "complete": true,
+  "pages": [
+    102
+  ],
+  "problem": [
+    {
+      "text": "The arrival time, $x$, of a taxi is a continuous random variable $X$, whose PDF $\\mathrm{f}(x)$ is given by:"
+    },
+    {
+      "text": "$\\mathrm{f}(x) = \\begin{cases}\\dfrac{x}{25}&0 \\leqslant x \\leqslant 5\\\\\\dfrac{1}{5}&5 \\leqslant x \\leqslant 7\\\\\\dfrac{(8 - x)}{5}&7 \\leqslant x \\leqslant 8\\\\0&\\text{otherwise}\\end{cases}$"
+    },
+    {
+      "text": "The taxi firm states that, on average, a taxi will arrive within 5 minutes. Is this statement true or false?"
+    }
+  ],
+  "answer": [
+    {
+      "text": "$\\int_0^5 \\dfrac{x^2}{25}\\,\\mathrm{d}x + \\int_5^7 \\dfrac{1}{5}x\\,\\mathrm{d}x + \\int_7^8 \\dfrac{1}{5}(8x - x^2)\\,\\mathrm{d}x$",
+      "note": "Taking the average to be the mean average, we need to calculate $\\mathrm{E}(X)$.\nThe PDF is defined in parts, so we need to multiply each part by $x$ and then integrate each part within its limits."
+    },
+    {
+      "text": "$= \\left[\\dfrac{x^3}{75}\\right]_0^5 + \\left[\\dfrac{1}{10}x^2\\right]_5^7 + \\left[\\dfrac{1}{5}\\left(4x^2 - \\dfrac{x^3}{3}\\right)\\right]_7^8$"
+    },
+    {
+      "text": "$= \\left(\\dfrac{125}{75} - 0\\right) + \\left(\\dfrac{49}{10} - \\dfrac{25}{10}\\right) +$"
+    },
+    {
+      "text": "$\\dfrac{1}{5}\\left(256 - 196 - \\left(\\dfrac{512}{3} - \\dfrac{343}{3}\\right)\\right) = 4.8$"
+    },
+    {
+      "text": "$4.8 < 5$ so the statement is true."
+    }
+  ]
+}

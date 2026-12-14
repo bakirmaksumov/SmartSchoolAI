@@ -1,0 +1,36 @@
+{
+  "id": "2.5",
+  "complete": true,
+  "pages": [
+    50
+  ],
+  "problem": [
+    {
+      "text": "A company produces electrical components. Past records show that the proportion of faulty components is 0.4%. Hari buys a box of 1000 electrical components. Using a suitable approximation, work out the probability that more than five components are faulty."
+    }
+  ],
+  "answer": [
+    {
+      "text": "Let the random variable $X$ be ‘the number of",
+      "note": "The situation is binomial.\nProbability $0.4\\% = \\dfrac{0.4}{100} = 0.004$\nPoisson approximation is suitable as $n$ is large, $p$ is small and $np = 1000 \\times 0.004 = 4$.\nFactorise out to simplify the working."
+    },
+    {
+      "text": "faulty components’. Then $X \\sim \\mathrm{B}(1000, 0.004)$."
+    },
+    {
+      "text": "$\\mathrm{B}(1000, 0.004) \\approx \\mathrm{Po}(4)$"
+    },
+    {
+      "text": "$\\mathrm{P}(X > 5) = 1 - \\mathrm{P}(X \\leqslant 5)$"
+    },
+    {
+      "text": "$= 1 - \\mathrm{e}^{-4}\\left(\\dfrac{4^0}{0!} + \\dfrac{4^1}{1!} + \\dfrac{4^2}{2!} + \\dfrac{4^3}{3!} + \\dfrac{4^4}{4!} + \\dfrac{4^5}{5!}\\right)$"
+    },
+    {
+      "text": "$= 1 - 0.7851$"
+    },
+    {
+      "text": "$= 0.2150$"
+    }
+  ]
+}

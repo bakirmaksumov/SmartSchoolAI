@@ -1,0 +1,78 @@
+{
+  "id": "4.1",
+  "complete": true,
+  "pages": [
+    92,
+    93
+  ],
+  "problem": [
+    {
+      "text": "The height reached by water erupting from a broken water pipe, $X$ metres, is modelled by the following PDF."
+    },
+    {
+      "text": "$\\mathrm{f}(x) = \\begin{cases}\\dfrac{x^2}{k}&1 \\leqslant x \\leqslant 10\\\\0&\\text{otherwise}\\end{cases}$"
+    },
+    {
+      "text": "Show that $k = 333$.",
+      "part": "a"
+    },
+    {
+      "text": "Sketch the graph of $\\mathrm{f}(x)$.",
+      "part": "b"
+    },
+    {
+      "text": "Find the probability that the water reaches a height of at least 6 m.",
+      "part": "c"
+    }
+  ],
+  "answer": [
+    {
+      "text": "$\\int_1^{10}\\dfrac{x^2}{k}\\,\\mathrm{d}x = 1$",
+      "part": "a",
+      "note": "For this to be a PDF, the area under the curve $= 1$."
+    },
+    {
+      "text": "$\\left[\\dfrac{x^3}{3k}\\right]_1^{10} = 1$"
+    },
+    {
+      "text": "$\\dfrac{1000}{3k} - \\dfrac{1}{3k} = 1$"
+    },
+    {
+      "text": "$\\dfrac{999}{3k} = 1$"
+    },
+    {
+      "text": "$k = 333$"
+    },
+    {
+      "figure": {
+        "file": "ps2-4-1-1.png",
+        "page": 93,
+        "box": [
+          160,
+          302,
+          392,
+          381
+        ]
+      },
+      "alt": "Density curve from x = 1 to x = 10",
+      "part": "b",
+      "gap": true,
+      "note": "You only need to show the part of the graph between the limits. Show relevant values on both axes. For $x = 10$, $\\mathrm{f}(x) = \\dfrac{10^2}{333} = \\dfrac{100}{333}$"
+    },
+    {
+      "text": "$\\mathrm{P}(X > 6) = \\int_6^{10}\\dfrac{x^2}{333}\\,\\mathrm{d}x$",
+      "part": "c",
+      "note": "To find the probability, calculate the area of the graph from $x = 6$ to $x = 10$. We can use the result of our integration in part a to save repeated working.",
+      "gap": true
+    },
+    {
+      "text": "$= \\left[\\dfrac{x^3}{999}\\right]_6^{10}$"
+    },
+    {
+      "text": "$= \\dfrac{1000}{999} - \\dfrac{216}{999}$"
+    },
+    {
+      "text": "$= \\dfrac{784}{999}$"
+    }
+  ]
+}

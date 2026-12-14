@@ -1,0 +1,63 @@
+{
+  "id": "4.4",
+  "complete": true,
+  "pages": [
+    97
+  ],
+  "problem": [
+    {
+      "text": "A continuous random variable, $X$, has PDF $\\mathrm{f}(x)$ given by:"
+    },
+    {
+      "text": "$\\mathrm{f}(x) = \\begin{cases}\\dfrac{2}{21}(6 - x)&1 \\leqslant x \\leqslant 4\\\\0&\\text{otherwise}\\end{cases}$"
+    },
+    {
+      "text": "Show that the median value, $m$, is given by $2m^2 - 24m + 43 = 0$.",
+      "part": "a"
+    },
+    {
+      "text": "Find the value of $m$, correct to 2 decimal places.",
+      "part": "b"
+    }
+  ],
+  "answer": [
+    {
+      "text": "$\\int_1^m \\dfrac{2}{21}(6 - x)\\,\\mathrm{d}x = 0.5$",
+      "part": "a",
+      "note": "Area under graph up to median value $= 0.5$.\nYou must show sufficient working when the result is given in the question.\nAn alternative calculation, using the area beyond/to the right of the median, is: $\\int_m^4 \\dfrac{2}{21}(6 - x)\\,\\mathrm{d}x = 0.5$"
+    },
+    {
+      "text": "$\\left[\\dfrac{2}{21}\\left(6x - \\dfrac{x^2}{2}\\right)\\right]_1^m = 0.5$"
+    },
+    {
+      "text": "$\\dfrac{2}{21}\\left(\\left(6m - \\dfrac{m^2}{2}\\right) - \\left(6 - \\dfrac{1}{2}\\right)\\right) = 0.5$"
+    },
+    {
+      "text": "$12m - m^2 - 11 = 10.5$"
+    },
+    {
+      "text": "$2m^2 - 24m + 43 = 0$, as required."
+    },
+    {
+      "text": "$2m^2 - 24m + 43 = 0$",
+      "part": "b",
+      "note": "Use the quadratic formula or complete the square.\nChoose the solution that falls within the domain of the PDF.",
+      "gap": true
+    },
+    {
+      "text": "$m^2 - 12m + 21.5 = 0$"
+    },
+    {
+      "text": "$(m - 6)^2 - 36 + 21.5 = 0$"
+    },
+    {
+      "text": "$(m - 6)^2 = 14.5$"
+    },
+    {
+      "text": "$m = 6 \\pm \\sqrt{14.5}$"
+    },
+    {
+      "text": "$m = 2.19$"
+    }
+  ]
+}

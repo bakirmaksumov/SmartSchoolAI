@@ -1,0 +1,30 @@
+{
+  "id": "3.11",
+  "complete": true,
+  "pages": [
+    77
+  ],
+  "problem": [
+    {
+      "text": "The independent random variables $X$ and $Y$ are given by $X \\sim \\mathrm{Po}(2.4)$ and $Y \\sim \\mathrm{Po}(3.6)$. The random variable $T = 2X - Y$. Work out the expectation and variance of $T$. Explain why the random variable $T$ does not follow a Poisson distribution."
+    }
+  ],
+  "answer": [
+    {
+      "text": "$\\mathrm{E}(T) = \\mathrm{E}(2X - Y) = 2\\mathrm{E}(X) - \\mathrm{E}(Y) = 2 \\times 2.4 - 3.6 = 1.2$"
+    },
+    {
+      "text": "$\\mathrm{Var}(T) = \\mathrm{Var}(2X - Y) = 2^2\\mathrm{Var}(X) + (-1)^2\\mathrm{Var}(Y)$"
+    },
+    {
+      "text": "$= 4 \\times 2.4 + 3.6 = 13.2$"
+    },
+    {
+      "text": "The random variable $T$ does not follow a Poisson distribution",
+      "note": "For a random variable to follow a Poisson distribution the mean and variance have to be equal."
+    },
+    {
+      "text": "because the mean and variance are not equal."
+    }
+  ]
+}

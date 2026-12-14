@@ -1,0 +1,74 @@
+{
+  "id": "6.6",
+  "complete": true,
+  "pages": [
+    146
+  ],
+  "problem": [
+    {
+      "text": "Excessive vegetation in pond water can cause the appearance of unwanted organisms. Over a long period of time"
+    },
+    {
+      "text": "it has been found that the number of unwanted organisms in 100 ml of pond water is approximately normally"
+    },
+    {
+      "text": "distributed with standard deviation 12. Adam takes six random 100 ml samples of water from his pond. The"
+    },
+    {
+      "text": "numbers of unwanted organisms in the samples are 56, 102, 48, 74, 88 and 67."
+    },
+    {
+      "text": "Find a 95% confidence interval for the mean number of organisms in 100 ml of the pond water.",
+      "part": "a"
+    },
+    {
+      "text": "If the mean number of unwanted organisms in 100 ml of pond water is above 80, vegetation should be",
+      "part": "b"
+    },
+    {
+      "text": "removed. Use your results to decide whether Adam needs to remove vegetation from his pond. What advice"
+    },
+    {
+      "text": "would you give Adam?"
+    }
+  ],
+  "answer": [
+    {
+      "text": "$\\bar{x}=\\dfrac{1}{6}(56+102+48+74+88+67)=72.5$",
+      "part": "a",
+      "note": "First, find the mean of the sample.\nThen find the standard error.\nUse $\\bar{x}\\pm1.96\\dfrac{\\sigma}{\\sqrt{n}}$ for a 95% confidence interval."
+    },
+    {
+      "text": "$n=6,\\ \\dfrac{\\sigma}{\\sqrt{n}}=\\dfrac{12}{\\sqrt{6}}=4.9$"
+    },
+    {
+      "text": "CI $=72.5\\pm(1.96\\times4.9)$ or $(62.9,82.1)$",
+      "gap": true
+    },
+    {
+      "text": "The upper value of the range of values likely to",
+      "part": "b",
+      "note": "Use your result to comment in context, to explain and justify the advice.",
+      "gap": true
+    },
+    {
+      "text": "contain the mean is 82.1. The probability that the mean"
+    },
+    {
+      "text": "of 80 organisms lies within this interval is 0.95."
+    },
+    {
+      "text": "Despite the sample mean 72.5 being less than 80, the"
+    },
+    {
+      "text": "true mean could be as high as 82.1. Advise Adam to"
+    },
+    {
+      "text": "remove some of the vegetation."
+    },
+    {
+      "text": "Advise Adam to take more samples of pond water.",
+      "gap": true
+    }
+  ]
+}

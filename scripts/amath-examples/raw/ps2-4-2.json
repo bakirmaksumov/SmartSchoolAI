@@ -1,0 +1,85 @@
+{
+  "id": "4.2",
+  "complete": true,
+  "pages": [
+    93,
+    94
+  ],
+  "problem": [
+    {
+      "text": "A brand of laptop battery has a lifetime of $X$ years. It is suggested that the variable $X$ can be modelled by the following PDF."
+    },
+    {
+      "text": "$\\mathrm{f}(x) = \\begin{cases}\\dfrac{2}{x^2}&x \\geqslant 2\\\\0&\\text{otherwise}\\end{cases}$"
+    },
+    {
+      "text": "Sketch the graph of $\\mathrm{f}(x)$.",
+      "part": "a"
+    },
+    {
+      "text": "Show that $\\mathrm{f}(x)$ has the properties required of a probability density function.",
+      "part": "b"
+    },
+    {
+      "text": "Find the probability that the battery lasts for more than 3 years.",
+      "part": "c"
+    },
+    {
+      "text": "Work out the value $m$ such that $\\mathrm{P}(X < m) = \\dfrac{1}{2}$.",
+      "part": "d"
+    }
+  ],
+  "answer": [
+    {
+      "figure": {
+        "file": "ps2-4-2-1.png",
+        "page": 93,
+        "box": [
+          160,
+          843,
+          377,
+          921
+        ]
+      },
+      "alt": "Decreasing density curve beginning at x = 2",
+      "part": "a",
+      "note": "We only need to show the part of the graph between the limits. Show relevant values on both axes. For $x = 10$, $\\mathrm{f}(x) = \\dfrac{2}{2^2} = \\dfrac{1}{2}$"
+    },
+    {
+      "text": "Area $= \\int_2^\\infty \\dfrac{2}{x^2}\\,\\mathrm{d}x = \\left[\\dfrac{-2}{x}\\right]_2^\\infty$",
+      "part": "b",
+      "note": "The PDF can never be negative as $x^2$ is always positive. We also need to show the area under the graph $= 1$."
+    },
+    {
+      "text": "$= \\dfrac{-2}{\\infty} - \\dfrac{-2}{2}$"
+    },
+    {
+      "text": "$= 0 - (-1) = 1$"
+    },
+    {
+      "text": "$\\mathrm{P}(X > 3) = \\int_3^\\infty \\dfrac{2}{x^2}\\,\\mathrm{d}x = \\left[\\dfrac{-2}{x}\\right]_3^\\infty$",
+      "part": "c",
+      "gap": true
+    },
+    {
+      "text": "$= \\dfrac{-2}{\\infty} - \\dfrac{-2}{3}$"
+    },
+    {
+      "text": "$= 0 - \\dfrac{-2}{3} = \\dfrac{2}{3}$"
+    },
+    {
+      "text": "$\\mathrm{P}(X < m) = \\int_2^m \\dfrac{2}{x^2}\\,\\mathrm{d}x = \\left[\\dfrac{-2}{x}\\right]_2^m$",
+      "part": "d",
+      "note": "Use $m$ as the upper limit of the integral."
+    },
+    {
+      "text": "$= \\dfrac{-2}{m} - \\dfrac{-2}{2}$"
+    },
+    {
+      "text": "$= \\dfrac{m - 2}{m} = \\dfrac{1}{2}$"
+    },
+    {
+      "text": "$m = 4$"
+    }
+  ]
+}

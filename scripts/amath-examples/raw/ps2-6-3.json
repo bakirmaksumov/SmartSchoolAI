@@ -1,0 +1,96 @@
+{
+  "id": "6.3",
+  "complete": true,
+  "pages": [
+    140
+  ],
+  "problem": [
+    {
+      "text": "The masses of cucumbers grown at a smallholding are normally distributed with mean 310 g and standard"
+    },
+    {
+      "text": "deviation 22 g. Producers of a new plant food claim that its use increases the masses of cucumbers. To test this"
+    },
+    {
+      "text": "claim, some cucumber plants are grown using the new plant food and a random sample of 40 cucumbers from"
+    },
+    {
+      "text": "these plants are selected and weighed. The mean mass of these cucumbers is 316 g."
+    },
+    {
+      "text": "Assuming the standard deviation of the masses of the sample is the same as the standard deviation of the",
+      "gap": true
+    },
+    {
+      "text": "population, test the claim at a 5% level of significance."
+    }
+  ],
+  "answer": [
+    {
+      "text": "Answer 1"
+    },
+    {
+      "text": "Let $\\bar{X}$ be the mean mass of cucumbers.",
+      "note": "First set up the test.\nUse a one-tailed test, as you are looking for an increase in weight.\nCalculate the test statistic using $z=\\dfrac{\\bar{x}-\\mu}{\\dfrac{\\sigma}{\\sqrt{n}}}$ and compare to significance level 5%.\nComment on your result in the context of the question."
+    },
+    {
+      "text": "Then $\\bar{X}\\sim\\mathrm{N}\\left(310,\\dfrac{22^2}{40}\\right)$."
+    },
+    {
+      "text": "$\\mathrm{H}_0:\\ \\mu=310$"
+    },
+    {
+      "text": "$\\mathrm{H}_1:\\ \\mu>310$"
+    },
+    {
+      "text": "One-tailed test at 5% level of significance"
+    },
+    {
+      "text": "$\\mathrm{P}(\\bar{X}>316)=\\mathrm{P}\\left(z>\\dfrac{316-310}{\\dfrac{22}{\\sqrt{40}}}\\right)$"
+    },
+    {
+      "text": "$=1-\\Phi(1.725)$"
+    },
+    {
+      "text": "$=0.0423$ or 4.23%."
+    },
+    {
+      "text": "4.23% $<$ 5%, so the masses are in the critical region."
+    },
+    {
+      "text": "We reject $\\mathrm{H}_0$, because there is some evidence to support the plant"
+    },
+    {
+      "text": "food producer’s claim."
+    },
+    {
+      "text": "Answer 2",
+      "gap": true
+    },
+    {
+      "text": "Alternative way of writing the solution:",
+      "note": "An alternative approach is to compare the test statistic $z$ with the critical value from tables.\nCalculate the test statistic.\nCompare it with the critical value, which is $z=\\Phi^{-1}(0.95)=1.645$.\nComment on your result in the context of the question."
+    },
+    {
+      "text": "$\\mathrm{H}_0:\\ \\mu=310$"
+    },
+    {
+      "text": "$\\mathrm{H}_1:\\ \\mu>310$"
+    },
+    {
+      "text": "One-tailed test at 5% level of significance,"
+    },
+    {
+      "text": "critical value $z$ is 1.645."
+    },
+    {
+      "text": "$z=\\dfrac{316-310}{\\dfrac{22}{\\sqrt{40}}}=1.725$ and $1.725>1.645$."
+    },
+    {
+      "text": "So reject $\\mathrm{H}_0$ and accept $\\mathrm{H}_1$."
+    },
+    {
+      "text": "There is some evidence to accept the plant food producer’s claim."
+    }
+  ]
+}

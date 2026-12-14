@@ -1,0 +1,21 @@
+{
+  "id": "5.6",
+  "complete": true,
+  "pages": [
+    127
+  ],
+  "problem": [
+    {
+      "text": "The random variable $X \\sim \\mathrm{B}(60, 0.25)$. The random variable $\\bar{X}$ is the mean of a random sample of 50 observations of $X$. Find $\\mathrm{P}(\\bar{X} \\leqslant 16)$."
+    }
+  ],
+  "answer": [
+    {
+      "text": "$\\bar{X} \\sim \\mathrm{N}\\left(15, \\dfrac{11.25}{50}\\right)$",
+      "note": "Mean $np = 60 \\times 0.25 = 15$.\nVariance $np(1 - p) = 60 \\times 0.25 \\times 0.75 = 11.25$.\nUse continuity correction $\\dfrac{1}{2 \\times 50}$."
+    },
+    {
+      "text": "$\\mathrm{P}(\\bar{X} \\leqslant 16) = \\Phi\\left(\\dfrac{16 + \\dfrac{1}{100} - 15}{\\sqrt{\\dfrac{11.25}{50}}}\\right) = \\Phi(2.129) = 0.983$"
+    }
+  ]
+}

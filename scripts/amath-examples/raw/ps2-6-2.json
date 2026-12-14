@@ -1,0 +1,58 @@
+{
+  "id": "6.2",
+  "complete": true,
+  "pages": [
+    138
+  ],
+  "problem": [
+    {
+      "text": "A team of conservationists monitoring a tiger population record the number of tiger cubs in a sample of 24 litters."
+    },
+    {
+      "text": "The table shows their findings."
+    },
+    {
+      "table": [
+        [
+          "Number of cubs, $c$",
+          "1",
+          "2",
+          "3",
+          "4",
+          "$>4$"
+        ],
+        [
+          "Frequency, $f$",
+          "2",
+          "7",
+          "12",
+          "3",
+          "0"
+        ]
+      ],
+      "head": "col"
+    },
+    {
+      "text": "Find unbiased estimates for the mean and variance of the number of tiger cubs in the litters."
+    }
+  ],
+  "answer": [
+    {
+      "text": "$\\bar{c}=\\dfrac{\\Sigma fc}{\\Sigma f}=\\dfrac{(1\\times 2)+(2\\times 7)+(3\\times 12)+(4\\times 3)}{24}$",
+      "note": "Adapt formulae for grouped frequency.\nUnbiased estimate for mean is equal to the sample mean.\nYou can input data into the calculator and use $\\sigma_{n-1}$ or $s_{n-1}$. Show key values in your working."
+    },
+    {
+      "text": "$=\\dfrac{64}{24}=2\\dfrac{2}{3}$"
+    },
+    {
+      "text": "$s^2=\\dfrac{1}{n-1}\\left(\\Sigma fc^2-\\dfrac{(\\Sigma fc)^2}{n}\\right)$",
+      "gap": true
+    },
+    {
+      "text": "$=\\dfrac{1}{24-1}\\left[(2\\times1^2)+(7\\times2^2)+(12\\times3^2)+(3\\times4^2)-\\dfrac{64^2}{24}\\right]$"
+    },
+    {
+      "text": "$=\\dfrac{1}{23}\\left[186-\\dfrac{4096}{24}\\right]=\\dfrac{2}{3}$"
+    }
+  ]
+}

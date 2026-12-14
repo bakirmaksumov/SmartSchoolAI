@@ -1,0 +1,75 @@
+{
+  "id": "6.4",
+  "complete": true,
+  "pages": [
+    140,
+    141
+  ],
+  "problem": [
+    {
+      "text": "The burn time, in minutes, for a certain brand of candle is modelled by a normal distribution with standard"
+    },
+    {
+      "text": "deviation 5.7. The manufacturer claims that the mean is 250 minutes. Lanfen randomly selects ten of these candles"
+    },
+    {
+      "text": "and finds that their burn times in minutes are as follows:"
+    },
+    {
+      "text": "$245\\quad247\\quad236\\quad255\\quad250\\quad239\\quad241\\quad252\\quad251\\quad243$",
+      "gap": true
+    },
+    {
+      "text": "Stating any assumptions you make, investigate at the 5% level of significance whether the manufacturer’s claim is",
+      "gap": true
+    },
+    {
+      "text": "valid."
+    }
+  ],
+  "answer": [
+    {
+      "text": "Assumptions:",
+      "note": "The assumptions are the conditions that allow you to use a sample to investigate the claim.\nFirst find the mean of the sample.\nState the null and alternative hypotheses.\nThis is a two-tailed test, as Lanfen is not investigating whether the claim is only too high or only too low.\nUse tables to find the critical value, which is $z=\\Phi^{-1}(-0.975)=-1.96$.\nCalculate the test statistic.\nCompare the test statistic with the critical value.\nComment on your result in the context of the question."
+    },
+    {
+      "text": "Random sample chosen."
+    },
+    {
+      "text": "Standard deviation of the sample the same as the population."
+    },
+    {
+      "text": "Mean $=\\dfrac{1}{10}(245+247+236+255+250+239$"
+    },
+    {
+      "text": "$+241+252+251+243)=\\dfrac{2459}{10}=245.9$"
+    },
+    {
+      "text": "$\\mathrm{H}_0:\\ \\mu=250$"
+    },
+    {
+      "text": "$\\mathrm{H}_1:\\ \\mu\\neq250$"
+    },
+    {
+      "text": "Two-tailed test at 5% significance,"
+    },
+    {
+      "text": "critical value $z$ is $-1.96$."
+    },
+    {
+      "text": "$\\bar{X}\\sim\\mathrm{N}\\left(250,\\dfrac{5.7^2}{10}\\right)$"
+    },
+    {
+      "text": "$z=\\dfrac{245.9-250}{\\dfrac{5.7}{\\sqrt{10}}}=-2.275$"
+    },
+    {
+      "text": "$\\Phi(-2.275)=1-0.9886=0.0114<2.5$% or"
+    },
+    {
+      "text": "$-2.275<-1.96$"
+    },
+    {
+      "text": "Reject $\\mathrm{H}_0$. There is sufficient evidence to doubt the manufacturer’s claim."
+    }
+  ]
+}

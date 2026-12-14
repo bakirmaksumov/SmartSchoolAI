@@ -1,0 +1,69 @@
+{
+  "id": "3.2",
+  "complete": true,
+  "pages": [
+    66
+  ],
+  "problem": [
+    {
+      "text": "The random variable $X$ is the number of tails obtained when three fair coins are tossed."
+    },
+    {
+      "text": "Construct the probability distribution table for $X$ and find $\\mathrm{E}(X)$ and $\\mathrm{Var}(X)$.",
+      "part": "a"
+    },
+    {
+      "text": "Find:",
+      "part": "b"
+    },
+    {
+      "text": "$\\mathrm{E}(2X + 1)$",
+      "part": "i"
+    },
+    {
+      "text": "$\\mathrm{Var}(2X + 1)$",
+      "part": "ii"
+    }
+  ],
+  "answer": [
+    {
+      "table": [
+        [
+          "$x$",
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        [
+          "$\\mathrm{P}(X = x)$",
+          "$\\dfrac{1}{8}$",
+          "$\\dfrac{3}{8}$",
+          "$\\dfrac{3}{8}$",
+          "$\\dfrac{1}{8}$"
+        ]
+      ],
+      "head": "col",
+      "part": "a"
+    },
+    {
+      "text": "$\\mathrm{E}(X) = \\dfrac{3}{8} + \\dfrac{6}{8} + \\dfrac{3}{8} = 1\\dfrac{1}{2}$",
+      "gap": true
+    },
+    {
+      "text": "$\\mathrm{Var}(X) = \\dfrac{3}{8} + \\dfrac{12}{8} + \\dfrac{9}{8} - \\left(1\\dfrac{1}{2}\\right)^2 = \\dfrac{3}{4}$"
+    },
+    {
+      "text": "$\\mathrm{E}(2X + 1) = 2\\mathrm{E}(X) + 1 = \\left(2 \\times 1\\dfrac{1}{2}\\right) + 1 = 4$",
+      "part": "b i",
+      "note": "Use the expectation $\\mathrm{E}(X) = 1\\dfrac{1}{2}$.",
+      "gap": true
+    },
+    {
+      "text": "$\\mathrm{Var}(2X + 1) = 2^2\\mathrm{Var}(X) = 4 \\times \\dfrac{3}{4} = 3$",
+      "part": "ii",
+      "note": "Use the variance $\\mathrm{Var}(X) = \\dfrac{3}{4}$.",
+      "gap": true
+    }
+  ]
+}

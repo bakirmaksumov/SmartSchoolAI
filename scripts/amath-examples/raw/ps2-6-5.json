@@ -1,0 +1,67 @@
+{
+  "id": "6.5",
+  "complete": true,
+  "pages": [
+    142
+  ],
+  "problem": [
+    {
+      "text": "A researcher believes that students underestimate how long 1 minute is. To test his belief, 42 students are"
+    },
+    {
+      "text": "chosen at random. Each student, in turn, closes their eyes and estimates 1 minute. The results for their times,"
+    },
+    {
+      "text": "$x$ seconds, are summarised as follows:"
+    },
+    {
+      "text": "$\\Sigma x=2471$ and $\\Sigma x^2=146\\,801$"
+    },
+    {
+      "text": "Investigate at the 10% level of significance if there is any evidence to support the researcher’s claim. What advice"
+    },
+    {
+      "text": "would you give to the researcher based on your findings?"
+    }
+  ],
+  "answer": [
+    {
+      "text": "$\\mathrm{H}_0:\\ \\mu=60$",
+      "note": "First, state the null and alternative hypotheses. Use 1 minute = 60 seconds.\nDecide whether a one-tailed or two-tailed test is appropriate and find the critical value using tables.\nFind unbiased estimates for the mean and variance.\nUse $\\dfrac{1}{n-1}\\left(\\Sigma x^2-\\dfrac{(\\Sigma x)^2}{n}\\right)$ to find an unbiased estimate for the variance.\nNext, calculate the test statistic.\nCompare the test statistic with the critical value and comment in context of the question.\nAdvise the researcher of your findings, always in context of the original problem."
+    },
+    {
+      "text": "$\\mathrm{H}_1:\\ \\mu<60$"
+    },
+    {
+      "text": "One-tailed test at 10% level of significance,"
+    },
+    {
+      "text": "critical value $z$ is $-1.282$."
+    },
+    {
+      "text": "$\\bar{x}=\\dfrac{\\Sigma x}{n}=\\dfrac{2471}{42}=58.83$"
+    },
+    {
+      "text": "$s^2=\\dfrac{1}{42-1}\\left(146\\,801-\\dfrac{2471^2}{42}\\right)=34.73$"
+    },
+    {
+      "text": "$z=\\dfrac{58.83-60}{\\sqrt{\\dfrac{34.73}{42}}}=-1.287$"
+    },
+    {
+      "text": "$-1.287<-1.282$"
+    },
+    {
+      "text": "Reject $\\mathrm{H}_0$ and accept $\\mathrm{H}_1$. There is evidence to support the"
+    },
+    {
+      "text": "researcher’s claim."
+    },
+    {
+      "text": "The value of the test statistic and the critical value",
+      "gap": true
+    },
+    {
+      "text": "are very close; advise the researcher to do more tests."
+    }
+  ]
+}

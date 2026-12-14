@@ -1,0 +1,33 @@
+{
+  "id": "6.10",
+  "complete": true,
+  "pages": [
+    153
+  ],
+  "problem": [
+    {
+      "text": "Apprentices work four days a week and spend one day a week at college. It is proposed that the college day is"
+    },
+    {
+      "text": "changed from a Monday to a Friday. The college will consider changing the day if 80% of apprentices are in"
+    },
+    {
+      "text": "favour of the change. In a sample of apprentices, how many should be asked to be 90% certain of gaining 80%"
+    },
+    {
+      "text": "support that is not more than 5% wrong."
+    }
+  ],
+  "answer": [
+    {
+      "text": "$\\hat{p}=0.8$",
+      "note": "You want the proportion in favour to be 80% or 0.8. 5% = 0.05\nCalculate $k\\sqrt{\\dfrac{\\hat{p}(1-\\hat{p})}{n}}=0.05$.\nUse 1.645 for 90% confidence interval."
+    },
+    {
+      "text": "$1.645\\sqrt{\\dfrac{0.8\\times(1-0.8)}{n}}=0.05$"
+    },
+    {
+      "text": "$n=\\left(\\dfrac{1.645}{0.05}\\right)^2\\times0.8\\times(1-0.8)=173$"
+    }
+  ]
+}

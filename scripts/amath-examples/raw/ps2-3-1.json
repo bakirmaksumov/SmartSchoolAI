@@ -1,0 +1,63 @@
+{
+  "id": "3.1",
+  "complete": true,
+  "pages": [
+    66
+  ],
+  "problem": [
+    {
+      "text": "Given that a random variable $X$ has the probability distribution shown in the following table, find:"
+    },
+    {
+      "text": "$\\mathrm{E}(2X + 3)$",
+      "part": "a"
+    },
+    {
+      "text": "$\\mathrm{Var}(2X + 3)$",
+      "part": "b"
+    },
+    {
+      "table": [
+        [
+          "$x$",
+          "2",
+          "3",
+          "5",
+          "7"
+        ],
+        [
+          "$\\mathrm{P}(X = x)$",
+          "0.4",
+          "0.1",
+          "0.3",
+          "0.2"
+        ]
+      ],
+      "head": "col"
+    }
+  ],
+  "answer": [
+    {
+      "text": "$\\mathrm{E}(X) = (2 \\times 0.4) + (3 \\times 0.1) + (5 \\times 0.3) + (7 \\times 0.2) = 4$",
+      "note": "First, find $\\mathrm{E}(X)$ and $\\mathrm{Var}(X)$."
+    },
+    {
+      "text": "$\\mathrm{Var}(X) = (2^2 \\times 0.4) + (3^2 \\times 0.1) + (5^2 \\times 0.3) + (7^2 \\times 0.2) - 4^2$"
+    },
+    {
+      "text": "$= 19.8 - 16 = 3.8$"
+    },
+    {
+      "text": "$\\mathrm{E}(2X + 3) = 2\\mathrm{E}(X) + 3 = 2 \\times 4 + 3 = 11$",
+      "part": "a",
+      "note": "Use the expectation $\\mathrm{E}(X) = 4$ with the general result $\\mathrm{E}(aX + b) = a\\mathrm{E}(X) + b$.",
+      "gap": true
+    },
+    {
+      "text": "$\\mathrm{Var}(2X + 3) = 2^2\\mathrm{Var}(X) = 4 \\times 3.8 = 15.2$",
+      "part": "b",
+      "note": "Use the variance $\\mathrm{Var}(X) = 3.8$ with the general result $\\mathrm{Var}(aX + b) = a^2\\mathrm{Var}(X)$.",
+      "gap": true
+    }
+  ]
+}

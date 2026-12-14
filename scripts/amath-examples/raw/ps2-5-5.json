@@ -1,0 +1,77 @@
+{
+  "id": "5.5",
+  "complete": true,
+  "pages": [
+    127
+  ],
+  "problem": [
+    {
+      "text": "An IT security firm detects threats to steal online data at the rate of 12.2 per day. The threats occur singly and at random. A random sample of 100 weeks is chosen. Find the probability that the average weekly number of threats detected is less than 86."
+    }
+  ],
+  "answer": [
+    {
+      "text": "Answer 1"
+    },
+    {
+      "text": "Let the random variable $T$ be the",
+      "note": "First define the distribution.\nUse the CLT to define the distribution of $\\bar{T}$.\nThe continuity correction is $\\dfrac{1}{2n} = \\dfrac{1}{2 \\times 100}$."
+    },
+    {
+      "text": "total number of threats detected in"
+    },
+    {
+      "text": "one week. Then $T \\sim \\mathrm{Po}(85.4)$."
+    },
+    {
+      "text": "$\\bar{T} \\sim \\mathrm{N}\\left(85.4, \\dfrac{85.4}{100}\\right)$"
+    },
+    {
+      "text": "$\\mathrm{P}(\\bar{T} < 86) = \\Phi\\left(\\dfrac{\\left(86 - \\dfrac{1}{200}\\right) - 85.4}{\\sqrt{\\dfrac{85.4}{100}}}\\right)$"
+    },
+    {
+      "text": "$= \\Phi(0.6439) = 0.74$"
+    },
+    {
+      "text": "When working with discrete random variables, the continuity correction is $\\pm \\dfrac{1}{2n}$"
+    },
+    {
+      "text": "not $\\pm \\dfrac{1}{2}$."
+    },
+    {
+      "text": "To explain why, for this example we can find the required probability using an"
+    },
+    {
+      "text": "alternative method."
+    },
+    {
+      "text": "Answer 2"
+    },
+    {
+      "text": "Let the random variable $X$ be the",
+      "note": "This time, we are using mean over the whole interval of 100 weeks. To calculate the probability using this method, we use the usual continuity correction $\\pm \\dfrac{1}{2}$, depending on the situation. And we get the same answer as before."
+    },
+    {
+      "text": "number of threats over 100 weeks. Then:"
+    },
+    {
+      "text": "$X \\sim \\mathrm{Po}(8540) \\approx \\mathrm{N}(8540, 8540)$"
+    },
+    {
+      "text": "$\\mathrm{P}(X < 8600) = \\Phi\\left(\\dfrac{8599.5 - 8540}{\\sqrt{8540}}\\right)$"
+    },
+    {
+      "text": "$= \\Phi(0.644) = 0.74$"
+    },
+    {
+      "text": "In the first method, we found $\\mathrm{P}(\\bar{T} < 86)$, whereas in the second method we found",
+      "gap": true
+    },
+    {
+      "text": "$\\mathrm{P}(X < 8600)$; 86 is 100 times smaller than 8600, and the continuity correction $\\dfrac{1}{200}$"
+    },
+    {
+      "text": "is 100 times smaller than $\\dfrac{1}{2}$."
+    }
+  ]
+}

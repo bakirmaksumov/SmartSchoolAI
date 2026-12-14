@@ -1,0 +1,35 @@
+{
+  "id": "5.2",
+  "complete": true,
+  "pages": [
+    125
+  ],
+  "problem": [
+    {
+      "text": "The masses of a variety of pears are normally distributed with mean 45 g and variance $52\\ \\mathrm{g}^2$. The pears are packed in bags of six. Find the percentage of bags of pears with a total mass of more than 300 g."
+    }
+  ],
+  "answer": [
+    {
+      "text": "Answer 1"
+    },
+    {
+      "text": "$1 - \\Phi\\left(\\dfrac{\\dfrac{300}{6} - 45}{\\sqrt{\\dfrac{52}{6}}}\\right) = 1 - \\Phi(1.698)$",
+      "note": "Sample mean $\\bar{X} \\sim \\mathrm{N}\\left(45, \\dfrac{52}{6}\\right)$. In a bag with total mass 300 g, each will have an average mass of $\\dfrac{300}{6}$. Use normal tables to calculate the probability and, hence, the percentage."
+    },
+    {
+      "text": "$= 1 - 0.9553 = 0.0447 = 4.47\\%$"
+    },
+    {
+      "text": "Answer 2",
+      "gap": true
+    },
+    {
+      "text": "$1 - \\Phi\\left(\\dfrac{300 - 270}{\\sqrt{312}}\\right) = 1 - \\Phi(1.698)$",
+      "note": "An alternative is to find the distribution for the bag of pears, and multiply the mean and variance by the number of pears in the bag. Then:\n$X \\sim \\mathrm{N}(270, 312)$\nUse the normal tables, as before."
+    },
+    {
+      "text": "$= 1 - 0.9553 = 0.0447 = 4.47\\%$"
+    }
+  ]
+}

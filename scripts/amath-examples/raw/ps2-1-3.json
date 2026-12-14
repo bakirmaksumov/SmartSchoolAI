@@ -1,0 +1,97 @@
+{
+  "id": "1.3",
+  "complete": true,
+  "pages": [
+    21,
+    22
+  ],
+  "problem": [
+    {
+      "text": "A regular pentagonal spinner is spun ten times. It lands on the red five times."
+    },
+    {
+      "text": "Test at the 4% level of significance if the spinner is biased towards red."
+    },
+    {
+      "figure": {
+        "file": "ps2-1-3-1.png",
+        "page": 21,
+        "box": [
+          400,
+          374,
+          618,
+          541
+        ]
+      },
+      "alt": "Pentagonal spinner with red, blue, black, orange and green sectors"
+    }
+  ],
+  "answer": [
+    {
+      "text": "Let random variable $X$ be ‘number of spins landing on red’. Then"
+    },
+    {
+      "text": "$X \\sim \\mathrm{B}(10, 0.2)$."
+    },
+    {
+      "text": "$\\mathrm{H}_0$: $p = 0.2$."
+    },
+    {
+      "text": "$\\mathrm{H}_1$: $p > 0.2$"
+    },
+    {
+      "text": "4% significance level"
+    },
+    {
+      "text": "$\\mathrm{P}(X \\geqslant 5) = 1 - \\mathrm{P}(X \\leqslant 4)$",
+      "note": "Define the random variable and its parameters.\nDefine the null and alternative hypotheses.\nYou are looking for a region with probability less than 0.04.\nCalculate the test statistic.\nCompare with the significance level.\nInterpret the result in the context of the problem."
+    },
+    {
+      "text": "$= 1 - \\biggl(\\binom{10}{0}0.8^{10} + \\binom{10}{1}0.2\\,0.8^9 + \\binom{10}{2}0.2^2 0.8^8$"
+    },
+    {
+      "text": "$+ \\binom{10}{3}0.2^3 0.8^7 + \\binom{10}{4}0.2^4 0.8^6\\biggr)$"
+    },
+    {
+      "text": "$= 0.0328 = 3.28\\%$"
+    },
+    {
+      "text": "$3.28\\% < 4\\%$"
+    },
+    {
+      "text": "Therefore, reject the null hypothesis. There is evidence to show the"
+    },
+    {
+      "text": "spinner is biased towards red."
+    },
+    {
+      "text": "The graph shows the distribution of the spinner landing on red when it is spun ten times.",
+      "gap": true
+    },
+    {
+      "figure": {
+        "file": "ps2-1-3-2.png",
+        "page": 22,
+        "box": [
+          283,
+          134,
+          699,
+          290
+        ]
+      },
+      "alt": "Distribution of red spins with the rejection region marked"
+    },
+    {
+      "text": "The probability 0.328 or 3.28% is completely in the 4% tail of the graph; that is, the critical, or rejection, region; the"
+    },
+    {
+      "text": "null hypothesis is rejected and the alternative hypothesis is accepted."
+    },
+    {
+      "text": "Note that if the spinner had landed on red four times in ten spins, then $\\mathrm{P}(X \\geqslant 4) = 0.121 = 12.1\\% > 4\\%$ and the null"
+    },
+    {
+      "text": "hypothesis would be accepted; there would not be enough evidence to say the spinner is biased."
+    }
+  ]
+}

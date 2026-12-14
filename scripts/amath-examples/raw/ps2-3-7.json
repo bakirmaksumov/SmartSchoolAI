@@ -1,0 +1,78 @@
+{
+  "id": "3.7",
+  "complete": true,
+  "pages": [
+    74
+  ],
+  "problem": [
+    {
+      "text": "The lifetime, in months, of Conti batteries and Thrift batteries have the independent distributions $C \\sim \\mathrm{N}(25, 1.1^2)$ and $T \\sim \\mathrm{N}(7, 2.3^2)$, respectively."
+    },
+    {
+      "text": "What is the expected total lifetime and variance of four randomly chosen Thrift batteries?",
+      "part": "a i"
+    },
+    {
+      "text": "Find the probability that the total lifetime of four randomly chosen Thrift batteries is longer than 30 months.",
+      "part": "ii"
+    },
+    {
+      "text": "What is the probability that the lifetime of a randomly chosen Conti battery is at least four times that of a Thrift battery?",
+      "part": "b"
+    }
+  ],
+  "answer": [
+    {
+      "text": "Let $S$ represent the sum of the lifetimes of",
+      "note": "In this question you have the sum of four independent observations of the random variable $T$; look back at the Tip included in the section ‘When is $2X \\neq X + X$?’."
+    },
+    {
+      "text": "four independent Thrift batteries."
+    },
+    {
+      "text": "$\\mathrm{E}(S) = 7 + 7 + 7 + 7 = 28$",
+      "part": "a i"
+    },
+    {
+      "text": "$\\mathrm{Var}(S) = 2.3^2 + 2.3^2 + 2.3^2 + 2.3^2 = 21.16$"
+    },
+    {
+      "text": "$1 - \\Phi\\left(\\dfrac{30 - 28}{\\sqrt{21.16}}\\right) = 1 - \\Phi(0.435)$",
+      "part": "ii",
+      "note": "Remember to use normal tables.",
+      "gap": true
+    },
+    {
+      "text": "$= 1 - 0.6682$"
+    },
+    {
+      "text": "$= 0.332$ (to 3 s.f.)"
+    },
+    {
+      "text": "$\\mathrm{E}(C - 4T) = \\mathrm{E}(C) - 4\\mathrm{E}(T) = 25 - 4 \\times 7 = -3$",
+      "part": "b",
+      "note": "In this question you have four times the size of the random variable $T$; look back at the Tip included in the section ‘When is $2X \\neq X + X$?’."
+    },
+    {
+      "text": "$\\mathrm{Var}(C - 4T) = \\mathrm{Var}(C) + 4^2\\mathrm{Var}(T)$"
+    },
+    {
+      "text": "$= 1.1^2 + 16 \\times 2.3^2$"
+    },
+    {
+      "text": "$= 85.9$"
+    },
+    {
+      "text": "$\\mathrm{P}(C - 4T > 0) = 1 - \\Phi\\left(\\dfrac{0 - (-3)}{\\sqrt{85.9}}\\right)$"
+    },
+    {
+      "text": "$= 1 - \\Phi(0.324)$"
+    },
+    {
+      "text": "$= 1 - 0.6270$"
+    },
+    {
+      "text": "$= 0.373$"
+    }
+  ]
+}

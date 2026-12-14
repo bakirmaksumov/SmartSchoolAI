@@ -1,0 +1,47 @@
+{
+  "id": "3.5",
+  "complete": true,
+  "pages": [
+    71
+  ],
+  "problem": [
+    {
+      "text": "The random variable $X \\sim \\mathrm{B}(12, 0.2)$ and the random variable $Y \\sim \\mathrm{B}(2, 0.8)$."
+    },
+    {
+      "text": "The random variable $W = X - Y$. Work out the expectation and variance of $W$."
+    }
+  ],
+  "answer": [
+    {
+      "text": "$\\mathrm{E}(X) = 12 \\times 0.2 = 2.4$",
+      "note": "Use your knowledge from Probability & Statistics 1 Coursebook and Chapter 2 to work out the expectation and variance of $X$ and $Y$."
+    },
+    {
+      "text": "$\\mathrm{Var}(X) = 12 \\times 0.2 \\times (1 - 0.2) = 1.92$"
+    },
+    {
+      "text": "$\\mathrm{E}(Y) = 2 \\times 0.8 = 1.6$"
+    },
+    {
+      "text": "$\\mathrm{Var}(Y) = 2 \\times 0.8 \\times 0.2 = 0.32$"
+    },
+    {
+      "text": "$\\mathrm{E}(W) = \\mathrm{E}(X - Y) = \\mathrm{E}(X) - \\mathrm{E}(Y)$",
+      "note": "The tip from the previous worked example: will help you to work out the expectation and variance of $W$.",
+      "gap": true
+    },
+    {
+      "text": "$= 2.4 - 1.6 = 0.8$"
+    },
+    {
+      "text": "$\\mathrm{Var}(W) = \\mathrm{Var}(X - Y)$"
+    },
+    {
+      "text": "$= \\mathrm{Var}(X) + \\mathrm{Var}(Y)$"
+    },
+    {
+      "text": "$= 1.92 + 0.32 = 2.24$"
+    }
+  ]
+}

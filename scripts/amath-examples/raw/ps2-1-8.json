@@ -1,0 +1,97 @@
+{
+  "id": "1.8",
+  "complete": true,
+  "pages": [
+    32
+  ],
+  "problem": [
+    {
+      "text": "A blood test is used to determine the level, $X$, of a certain protein to determine if a patient has a specific condition. $X$ is abnormally high for people with this condition. Records kept over a long period show that for patients with this condition $X \\sim \\mathrm{N}(22, 7^2)$, whereas for people without this condition $X \\sim \\mathrm{N}(10, 3^2)$."
+    },
+    {
+      "text": "In a screening test, a doctor decides that anyone with $X > 17$ has the condition. If the null hypothesis is a person tested does not have the condition, state the alternative hypothesis and the critical region, and find the probability of the occurrence of:",
+      "part": "a"
+    },
+    {
+      "text": "a Type I error",
+      "part": "i"
+    },
+    {
+      "text": "a Type II error.",
+      "part": "ii"
+    },
+    {
+      "text": "Find the range of values of $X$ such that the probability that the test does not correctly identify a person who has the condition is less than 0.03.",
+      "part": "b"
+    },
+    {
+      "text": "Find the value of $X$ where the probability of a Type I error is equal to the probability of a Type II error.",
+      "part": "c"
+    }
+  ],
+  "answer": [
+    {
+      "text": "If $\\mathrm{H}_0$: a person tested does not have the condition, then $\\mathrm{H}_1$: a"
+    },
+    {
+      "text": "person tested does have the condition.",
+      "note": "A two-tailed test is appropriate as people either do or do not have the condition."
+    },
+    {
+      "text": "Reject $\\mathrm{H}_0$ if $X > 17$."
+    },
+    {
+      "text": "If $\\mathrm{H}_0$ is true, then $X \\sim \\mathrm{N}(10, 3^2)$.",
+      "part": "a i",
+      "note": "Type I error: $\\mathrm{H}_0$ rejected when $\\mathrm{H}_0$ is true.",
+      "gap": true
+    },
+    {
+      "text": "$\\mathrm{P}(\\text{Type I error}) = 1 - \\Phi\\left(\\dfrac{17 - 10}{3}\\right)$"
+    },
+    {
+      "text": "$= 1 - \\Phi(2.333) = 1 - 0.9902 = 0.0098$"
+    },
+    {
+      "text": "If $\\mathrm{H}_1$ is true, then $X \\sim \\mathrm{N}(22, 7^2)$.",
+      "part": "ii",
+      "note": "Type II error: $\\mathrm{H}_0$ accepted when $\\mathrm{H}_1$ is true.",
+      "gap": true
+    },
+    {
+      "text": "$\\mathrm{P}(\\text{Type II error}) = \\Phi\\left(\\dfrac{17 - 22}{7}\\right)$"
+    },
+    {
+      "text": "$= \\Phi(-0.714) = 1 - 0.7623 = 0.238$"
+    },
+    {
+      "text": "$\\mathrm{P}(X < a) < 0.03$",
+      "part": "b",
+      "gap": true
+    },
+    {
+      "text": "$\\Phi\\left(\\dfrac{a - 22}{7}\\right) < 0.03$",
+      "note": "This is a Type II situation. Use $X \\sim \\mathrm{N}(22, 7^2)$ and normal tables to find $z$ value for $1 - 0.03$."
+    },
+    {
+      "text": "$\\dfrac{a - 22}{7} < -1.881$"
+    },
+    {
+      "text": "$a < 8.83$"
+    },
+    {
+      "text": "Let the value be $x$. Then:",
+      "part": "c",
+      "note": "For Type I error use $X \\sim \\mathrm{N}(10, 3^2)$.\nFor Type II error use $X \\sim \\mathrm{N}(22, 7^2)$.\n$1 - \\Phi\\left(\\dfrac{x - 10}{3}\\right) = \\Phi\\left(\\dfrac{10 - x}{3}\\right)$"
+    },
+    {
+      "text": "$1 - \\Phi\\left(\\dfrac{x - 10}{3}\\right) = \\Phi\\left(\\dfrac{x - 22}{7}\\right)$"
+    },
+    {
+      "text": "$\\Phi\\left(\\dfrac{10 - x}{3}\\right) = \\Phi\\left(\\dfrac{x - 22}{7}\\right)$"
+    },
+    {
+      "text": "$x = 13.6$"
+    }
+  ]
+}
