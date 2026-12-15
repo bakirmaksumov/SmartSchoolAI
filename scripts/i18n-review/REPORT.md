@@ -6928,6 +6928,30 @@ Pause означает временную остановку.
 
 Глагол foydalanmoq требует дополнения в исходном падеже.
 
+**ui · ru · Available graphing tools:**
+
+Было: Доступные инструменты графиков:
+
+Стало: Доступные инструменты для построения графиков:
+
+Речь об инструментах для построения графика.
+
+**ui · uz · Number of samples**
+
+Было: Tanlanmalar soni
+
+Стало: Tanlanmadagi kuzatuvlar soni
+
+Задаётся число наблюдений в одной выборке.
+
+**ui · uz · Marking criteria (used by the marker)**
+
+Было: Baholash mezonlari (baholovchi foydalanadi)
+
+Стало: Baholash mezonlari (tekshiruvchi ulardan foydalanadi)
+
+Добавлено дополнение к глаголу foydalanmoq.
+
 ## Где остановились
 
-Проверены ключи интерфейса 1–1989 на обоих языках. Последний — `Keep my version`. Следующий — `Use the new reading`.
+Проверены ключи интерфейса 1–2189 на обоих языках. Последний — `Content Library /`. Следующий — `Exam board syllabuses teachers can align their own questions to. Each version is imported once, checked, then published.`.
