@@ -6824,6 +6824,78 @@ Pause означает временную остановку.
 
 Имя владельца требует родительного падежа.
 
+**ui · uz · Account deactivated**
+
+Было: Hisob o‘chirildi
+
+Стало: Hisobga kirish yopildi
+
+Закрыт доступ к учётной записи, данные сохранены.
+
+**ui · uz · Deactivated**
+
+Было: O‘chirilgan
+
+Стало: Kirish yopilgan
+
+Статус отключённой учётной записи.
+
+**ui · uz · Deactivate**
+
+Было: O‘chirish
+
+Стало: Kirishni yopish
+
+Кнопка закрывает доступ к учётной записи.
+
+**ui · ru · messages and requests the server answered or refused**
+
+Было: сообщения и запросы, на которые сервер ответил или отказал
+
+Стало: сообщения и запросы, на которые сервер ответил или которые отклонил
+
+Исправлено управление глагола.
+
+**ui · ru · The teachers' review queue, now.**
+
+Было: Очередь проверки учителей на сейчас.
+
+Стало: Работы, которые сейчас ждут проверки учителем.
+
+Прежняя подпись допускает прочтение, будто проверяют самих учителей.
+
+**ui · uz · Serving, database reachable**
+
+Было: Ishlamoqda, maʼlumotlar bazasi mavjud
+
+Стало: Tizim ishlayapti, maʼlumotlar bazasiga ulanish mumkin
+
+Проверяется возможность подключения, а не существование базы.
+
+**ui · uz · Database unavailable**
+
+Было: Maʼlumotlar bazasi mavjud emas
+
+Стало: Maʼlumotlar bazasiga ulanib bo‘lmayapti
+
+Временная недоступность не означает отсутствия базы.
+
+**ui · ru · No shared text — the parts below are the question. (Optional: click Edit to add text shown above every part.)**
+
+Было: Общего текста нет — вопрос состоит из частей ниже. (Необязательно: нажмите «Изменить», чтобы добавить текст над всеми частями.)
+
+Стало: Общего условия нет. Вопрос состоит из подпунктов ниже. Если нужно добавить текст, который будет виден над каждым подпунктом, нажмите «Изменить».
+
+Текст повторяется у каждого подпункта.
+
+**ui · uz · Discourages pasting answers straight from a chatbot. A soft deterrent — a determined student can still get around it.**
+
+Было: Javoblarni to‘g‘ridan-to‘g‘ri chat-botdan joylashtirishning oldini oladi. Bu yumshoq to‘siq — qatʼiyatli o‘quvchi baribir uni chetlab o‘tishi mumkin.
+
+Стало: Chat-botdagi javobni to‘g‘ridan-to‘g‘ri javob maydoniga qo‘yishni qiyinlashtiradi. O‘quvchi bu cheklovni baribir chetlab o‘tishi mumkin.
+
+Перевод обещал предотвратить вставку, хотя речь о частичном ограничении.
+
 ## Где остановились
 
-Проверены ключи интерфейса 1–1589 на обоих языках. Последний — `This file does not look like a Cambridge syllabus:`. Следующий — `"{0}" has questions linked to it, so it stays in the library. Correct its title instead.`.
+Проверены ключи интерфейса 1–1789 на обоих языках. Последний — `Shared text is optional. Each part gets its own marks.`. Следующий — `Number of parts`.
