@@ -22,7 +22,7 @@
       var ch = t[j];
       if (ch === '\\') { j++; continue; }
       if (ch === '\n' && t[j + 1] === '\n') return -1;
-      if (ch === '$') return /\s/.test(t[j - 1]) || /\d/.test(t[j + 1] || '') ? -1 : j;
+      if (ch === '$') return (/\s/.test(t[j - 1]) && !/=\s*$/.test(t.slice(from, j))) || /\d/.test(t[j + 1] || '') ? -1 : j;
     }
     return -1;
   }

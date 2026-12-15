@@ -16,7 +16,7 @@
     var confirmed = Model.Parts.Count(p => p.Status == ImportPartStatus.Confirmed);
     var matchedRows = shown.Where(p => p.Status == ImportPartStatus.Matched && p.PendingReplacement == null).ToList();
     var matchable = Model.Parts.Where(p => p.Status == ImportPartStatus.Matched && p.PendingReplacement == null && p.FormatQuestion == null).Select(p => p.Id).ToList();
-    string Short(string? s) => string.IsNullOrWhiteSpace(s) ? "" : s.Length <= 90 ? s : s[..90] + " …";
+    string Short(string? s) => HtmlText.ShortenMath(s, 90);   // never cuts a formula in half
     string StatusText(CambridgeImportPart p) => p.PendingReplacement != null ? "Needs review" : p.Status switch
     {
         ImportPartStatus.Matched => "Matched", ImportPartStatus.NeedsReview => "Needs review", ImportPartStatus.Confirmed => "Confirmed",

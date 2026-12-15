@@ -277,7 +277,7 @@
                                     }
                                     @if (!string.IsNullOrEmpty(qDiagramHint) && string.IsNullOrEmpty(qImagePath))
                                     {
-                                        <div class="alert alert-warning py-1 px-2 small mt-2 mb-0">
+                                        <div class="alert alert-warning py-1 px-2 small mt-2 mb-0 math-render">
                                             <i class="bx bx-image me-1"></i>@Html.Raw(T["Likely needs a diagram this import couldn't carry over: {0} — attach it via {1}.", Html.Encode(qDiagramHint), "<strong>" + Html.Encode(T["Edit"]) + "</strong>"])
                                         </div>
                                     }

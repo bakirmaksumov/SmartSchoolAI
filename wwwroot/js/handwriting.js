@@ -367,12 +367,33 @@
         '<button type="button" class="hw-thumb-del" title="' + tr('Remove') + '">&times;</button>';
       const img = cell.querySelector('img');
       img.src = url;
-      img.onload = function () { URL.revokeObjectURL(url); };
+      img.onload = function () {
+        URL.revokeObjectURL(url);
+        // A small picture (a screenshot, a photo sent through a messenger) loses the signs and indices.
+        if (img.naturalWidth * img.naturalHeight < SMALL_PHOTO_PIXELS) {
+          cell.classList.add('border', 'border-warning');
+          img.title = tr('This photo is small, so the writing may be read wrongly. Take a closer, sharper photo.');
+          showSmallPhotoWarning(wrap);
+        }
+      };
       cell.querySelector('.hw-thumb-del').addEventListener('click', function () { removeFile(i); });
       wrap.appendChild(cell);
     });
 
+    const warn = $('hwSmallPhoto');
+    if (warn) warn.remove();
     $('hwAnalyzeBtn').disabled = files.length === 0;
+  }
+
+  const SMALL_PHOTO_PIXELS = 400000;   // about 630 × 630
+
+  function showSmallPhotoWarning(wrap) {
+    if ($('hwSmallPhoto')) return;
+    const warn = document.createElement('div');
+    warn.id = 'hwSmallPhoto';
+    warn.className = 'alert alert-warning small py-2 mt-2 mb-0';
+    warn.textContent = tr('This photo is small, so the writing may be read wrongly. Take a closer, sharper photo.');
+    wrap.insertAdjacentElement('afterend', warn);
   }
 
   // ── Webcam (scoped) ───────────────────────────────────────────────────────--

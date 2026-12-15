@@ -26,9 +26,9 @@ namespace SmartSchoolAI.Services;
 public class AiMarkingService
 {
     /// <summary>Change when the reading instructions change: earlier readings then no longer match.</summary>
-    public const string RecognitionPromptVersion = "read-v4";   // v4: low reasoning effort; caret = power
+    public const string RecognitionPromptVersion = "read-v5";   // v5: a minus before a fraction bar belongs to the fraction
     /// <summary>Change when the marking instructions change.</summary>
-    public const string GradingPromptVersion = "mark-v3";
+    public const string GradingPromptVersion = "mark-v4";
 
     private static readonly ConcurrentDictionary<string, SemaphoreSlim> Locks = new();
     private static readonly JsonSerializerOptions Json = new() { PropertyNameCaseInsensitive = true };
@@ -57,6 +57,10 @@ public class AiMarkingService
         - Keep every sign, power, fraction, root, bracket, decimal point and unit exactly as the student wrote them.
           A student's mistake stays a mistake: if they wrote "2 + 2 = 5", transcribe "2 + 2 = 5".
         - A minus sign matters: never drop or add one. "−3" and "3" are different.
+        - A minus sign's place matters too. A minus written level with a fraction bar, in front of it, belongs to the
+          whole fraction: write "-\frac{x-14}{3}", never "\frac{-x-14}{3}". Only a minus written above the bar, inside
+          the numerator, belongs to the numerator. The same holds under a root: "\sqrt{-\frac{x-14}{3}}". If you
+          cannot tell which it is, mark it [?] with both readings in "unclear".
         - A handwritten "?" is a question mark, never a digit.
         - A caret "^" is the student's way of writing a power: "2^-3" or "2^(-3)" is $2^{-3}$, "x^2" is $x^{2}$.
           A caret is never the digit 1 and never a letter.
@@ -87,6 +91,10 @@ public class AiMarkingService
         in "transcriptionIssues". If a symbol cannot be read with confidence AND the marks depend on it, set
         "needsTeacher" to true and write "teacherNote" naming the line, the symbol and the marks at stake, e.g.
         "Line 3: the sign before 4 is unclear. 1 mark depends on it."
+        Before you take a mark for a sign error, look at that sign on the photo. A minus in front of a fraction bar
+        belongs to the whole fraction (−(x − 14)/3 = (14 − x)/3), and a text reading "(−x − 14)/3" may be a misread
+        of it. When the same expression is read correctly on another line of the same work, a different reading on
+        one line is most likely a transcription slip: mark the photo, not the slip.
 
         Marking:
         - Use the teacher's scheme when given: one criterion per mark point (e.g. M1 method, A1 accuracy), with its

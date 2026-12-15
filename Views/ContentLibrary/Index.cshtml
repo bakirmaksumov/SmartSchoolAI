@@ -281,7 +281,7 @@ else
                     <span class="fw-semibold"><i class="bx bx-git-repo-forked me-1 text-muted" aria-hidden="true"></i>@T["Question {0}", qNumber]</span>
                     <span class="small text-muted">@paperLabel · @(en ? $"{members.Count} part{(members.Count == 1 ? "" : "s")}" : T["Parts: {0}", members.Count])@(totalMarks > 0 ? " · " + T["{0} marks", totalMarks] : "")</span>
                   </div>
-                  @if (stemText is not null) { <div class="small text-muted math-text lib-q-stem" data-q-stem>@(stemText.Length > 160 ? stemText[..160] + " …" : stemText)</div> }
+                  @if (stemText is not null) { <div class="small text-muted math-text lib-q-stem" data-q-stem>@SmartSchoolAI.Services.HtmlText.ShortenMath(stemText, 160)</div> }
                 </td>
                 <td>
                   @if (pickerMode)
@@ -324,8 +324,8 @@ else
                 <div class="fw-semibold math-text @(inGroup ? "d-inline" : "")" data-question-title>@q.Title</div>
                 @if (!string.IsNullOrEmpty(q.Explanation))
                 {
-                  <small class="text-muted">
-                    @(q.Explanation.Length > 70 ? q.Explanation[..70] + "…" : q.Explanation)
+                  <small class="text-muted math-text">
+                    @SmartSchoolAI.Services.HtmlText.ShortenMath(q.Explanation, 70, "…")
                   </small>
                 }
               </td>

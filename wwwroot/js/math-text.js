@@ -221,7 +221,8 @@
       if (ch === '\\') { j++; continue; }
       if (ch === '\n' && t[j + 1] === '\n') return -1;
       if (ch === '$') {
-        if (/\s/.test(t[j - 1]) || /\d/.test(t[j + 1] || '')) return -1;
+        // A space before the closing $ means a price ("$5 and $10"), except after "=": mark schemes write "$y = $".
+        if ((/\s/.test(t[j - 1]) && !/=\s*$/.test(t.slice(from, j))) || /\d/.test(t[j + 1] || '')) return -1;
         return j;
       }
     }

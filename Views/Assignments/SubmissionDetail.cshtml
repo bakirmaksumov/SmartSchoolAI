@@ -261,6 +261,9 @@ else if (result.GradingPending)
               </div>
             }
 
+            @{
+              var answerPhotos = SmartSchoolAI.Services.SubmissionMedia.Paths(answer?.ImagePath);
+            }
             @if (!string.IsNullOrEmpty(answer?.SketchPath))
             {
               <div class="mb-2">
@@ -274,13 +277,9 @@ else if (result.GradingPending)
                 }
               </div>
             }
-            else if (q.RequireDrawing)
+            else if (q.RequireDrawing && !answerPhotos.Any())
             {
               <div class="small text-muted mb-2"><i class="bx bx-pencil me-1"></i>@T["No drawing was submitted."]</div>
-            }
-
-            @{
-              var answerPhotos = SmartSchoolAI.Services.SubmissionMedia.Paths(answer?.ImagePath);
             }
             @if (answerPhotos.Any())
             {
@@ -362,7 +361,7 @@ else if (result.GradingPending)
                       @foreach (var c in verdict.Criteria)
                       {
                         <tr class="@(c.Step is { } cs && disputed.Contains(cs) ? "table-warning" : "")">
-                          <td>@c.Name</td>
+                          <td class="math-text">@c.Name</td>
                           <td class="text-center text-nowrap"><strong>@c.Awarded.ToString("0.##")</strong> / @c.MaxMarks.ToString("0.##")</td>
                           <td class="math-text">@c.Explanation</td>
                           <td class="math-text text-muted">@c.Evidence</td>
