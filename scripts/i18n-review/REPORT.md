@@ -6896,6 +6896,38 @@ Pause означает временную остановку.
 
 Перевод обещал предотвратить вставку, хотя речь о частичном ограничении.
 
+**ui · ru · e.g. Solving two-step linear equations for one variable**
+
+Было: например, решение линейных уравнений в два шага с одной переменной
+
+Стало: например, решение линейных уравнений с одной переменной в два шага
+
+Оборот «с одной переменной» относится к уравнениям.
+
+**ui · ru · Single choice**
+
+Было: Один вариант
+
+Стало: Выбор одного ответа
+
+Ученик выбирает один ответ из нескольких вариантов.
+
+**ui · uz · Single choice**
+
+Было: Bitta javobli
+
+Стало: Bitta javobni tanlash
+
+Имеется в виду выбор одного ответа.
+
+**ui · uz · (optional, used by the AI marker)**
+
+Было: (ixtiyoriy, SI baholovchisi foydalanadi)
+
+Стало: (ixtiyoriy, SI baholashda undan foydalanadi)
+
+Глагол foydalanmoq требует дополнения в исходном падеже.
+
 ## Где остановились
 
-Проверены ключи интерфейса 1–1789 на обоих языках. Последний — `Shared text is optional. Each part gets its own marks.`. Следующий — `Number of parts`.
+Проверены ключи интерфейса 1–1989 на обоих языках. Последний — `Keep my version`. Следующий — `Use the new reading`.
