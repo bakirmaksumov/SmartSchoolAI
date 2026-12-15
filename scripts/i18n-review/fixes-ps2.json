@@ -80,5 +80,21 @@
   "Sales were $\\text{Po}(0.6)$ per week. After a campaign, 6 sales occur in 4 weeks. Test at 5% whether sales have increased.": {
     "ru": "Число продаж за неделю имело распределение $\\text{Po}(0.6)$. После рекламной кампании за 4 недели было совершено 6 продаж. Проверьте на уровне значимости 5%, увеличились ли продажи.",
     "uz": "Bir haftadagi savdolar soni $\\text{Po}(0.6)$ taqsimotiga ega edi. Kampaniyadan so‘ng 4 haftada 6 ta savdo amalga oshdi. Savdolar ko‘paygan-ko‘paymaganini 5% ahamiyatlilik darajasida tekshiring."
+  },
+  "If the random variable $X$ has a Poisson distribution with parameter $\\lambda$, where $\\lambda > 0$, we write $X \\sim \\text{Po}(\\lambda)$ and:\n• $\\mathrm P(X = r) = \\mathrm e^{-\\lambda}\\dfrac{\\lambda^r}{r!}$, where $r = 0, 1, 2, \\dots$\n• $\\mathrm E(X) = \\lambda$\n• $\\text{Var}(X) = \\lambda$": {
+    "uz": "Agar $X$ tasodifiy miqdor parametri $\\lambda$ bo‘lgan Puasson taqsimotiga ega bo‘lsa, bunda $\\lambda > 0$, buni $X \\sim \\text{Po}(\\lambda)$ deb yozamiz va:\n• $\\mathrm P(X = r) = \\mathrm e^{-\\lambda}\\dfrac{\\lambda^r}{r!}$, bunda $r = 0, 1, 2, \\dots$\n• $\\mathrm E(X) = \\lambda$\n• $\\text{Var}(X) = \\lambda$"
+  },
+  "People arrive at random and independently at a post office at an average rate of two people every 5 minutes.": {
+    "uz": "Odamlar pochta bo‘limiga tasodifiy ravishda va bir-biridan mustaqil holda keladi. Har 5 daqiqada o‘rtacha ikki kishi keladi."
+  },
+  "The number of breakages at a restaurant in a randomly chosen week can be modelled as a random variable having a Poisson distribution with mean 0.8.": {
+    "ru": "Число разбитых предметов посуды в ресторане за случайно выбранную неделю можно моделировать случайной величиной, имеющей распределение Пуассона со средним 0.8."
+  },
+  "The two approaches highlight why you can use multiples of an interval.\nCalculate the probability of no breakages in 1 week then raise to power 6 for 6 weeks.\nOr find the average rate for 6 weeks, $6 \\times 0.8$, and use this average for a single 6-week interval.": {
+    "ru": "Два подхода показывают, почему можно рассматривать промежутки, длина которых кратна длине исходного.\nВычислите вероятность того, что за 1 неделю ничего не разбито, а затем возведите её в 6-ю степень для 6 недель.\nИли найдите среднюю интенсивность за 6 недель $6 \\times 0.8$ и используйте это среднее для одного 6-недельного промежутка."
+  },
+  "Always state the distribution you are using and any approximating distribution.": {
+    "uz": "Foydalanayotgan taqsimotingizni va uni taqribiy hisoblashda qaysi taqsimotdan foydalangan bo‘lsangiz, o‘sha taqsimotni har doim yozing.",
+    "ru": "Всегда указывайте распределение, которым пользуетесь, и, если применяете приближение, указывайте, каким распределением заменяете исходное."
   }
 }
