@@ -22,5 +22,63 @@
   "Studies suggest that 10% of the world’s population is left-handed. Bailin suspects that being left-handed is less common amongst basketball players and plans to test this by asking a random sample of 50 basketball players if they are left-handed.": {
     "ru": "Исследования показывают, что 10% населения мира — левши. Бейлин подозревает, что среди баскетболистов левши встречаются реже, и собирается проверить это, опросив 50 случайно выбранных баскетболистов и узнав, кто из них левша.",
     "uz": "Tadqiqotlar dunyo aholisining 10% i chapaqay ekanini ko‘rsatadi. Beylin basketbolchilar orasida chapaqaylik kamroq uchraydi, deb gumon qiladi va buni tasodifiy tanlangan 50 nafar basketbolchining har biridan chapaqay yoki chapaqay emasligini so‘rab tekshirmoqchi."
+  },
+  "Test at the 4% level of significance if the spinner is biased towards red.": {
+    "uz": "Strelka qizil sektorda to‘xtashga moyil (nosimmetrik) ekanini 4% ahamiyatlilik darajasida tekshiring."
+  },
+  "Therefore, reject the null hypothesis. There is evidence to show the spinner is biased towards red.": {
+    "uz": "Demak, nol gipotezani rad etamiz. Strelka qizil sektorda to‘xtashga moyil ekanini ko‘rsatuvchi dalillar bor."
+  },
+  "Past records show that 60% of the population react positively to a cream to treat a skin condition. The manufacturers of a new cream to treat this condition claim that more of the population will react positively to the new cream. A random sample of 120 people is tested and 79 people are found to react positively.": {
+    "ru": "Прошлые данные показывают, что 60% населения положительно реагируют на крем для лечения кожного заболевания. Производители нового крема от этого заболевания утверждают, что доля людей, положительно реагирующих на новый крем, будет выше, чем для прежнего. Проверяют случайную выборку из 120 человек, и оказывается, что 79 человек реагируют положительно."
+  },
+  "A football referee uses the same coin for the coin toss at the start of every game he referees. Karam suspects the coin is biased towards heads. He decides to record the result of each coin toss for the next 16 matches, and carry out a hypothesis test at a 5% level of significance.": {
+    "uz": "Futbol hakami o‘zi hakamlik qiladigan har bir o‘yin boshidagi qur’a uchun aynan o‘sha tangadan foydalanadi. Karam tanga gerb tushishiga moyil (nosimmetrik), deb gumon qiladi. U keyingi 16 ta o‘yinda har bir qur’a natijasini yozib borishga va 5% ahamiyatlilik darajasida gipotezani tekshirishga qaror qiladi."
+  },
+  "Number of tails, $t$": {
+    "uz": "Tanganing raqamli tomoni tushgan hollar soni, $t$"
+  },
+  "Rainfall records over a long period show that the probability that a particular area of low-lying land will be flooded on any day is 0.2. A meteorologist suspects that, due to climate change, the land will be flooded more often. Over a randomly chosen set of 1000 days from recent years, the area of low-lying land was flooded on 218 days. Investigate at the 5% level of significance whether or not the meteorologist’s suspicion is justified.": {
+    "uz": "Uzoq muddatli yog‘ingarchilik ma’lumotlariga ko‘ra, pasttekislikdagi muayyan hududning istalgan kunda suv ostida qolish ehtimolligi 0.2 ga teng. Meteorolog iqlim o‘zgarishi tufayli bu hudud avvalgidan tez-tez suv ostida qoladi, deb taxmin qilmoqda. So‘nggi yillardan tasodifiy tanlangan 1000 kun ichida pasttekislikdagi hudud 218 kun suv ostida qolgan. 5% lik ahamiyatlilik darajasida meteorologning taxmini asosli yoki asosli emasligini tekshiring."
+  },
+  "Reject H₀: the land floods more often": {
+    "uz": "H₀ ni rad eting: hudud avvalgidan tez-tez suv ostida qoladi"
+  },
+  "Accept H₀: no evidence that it floods more often": {
+    "uz": "H₀ ni qabul qiling: hudud avvalgidan tez-tez suv ostida qolishiga dalil yo‘q"
+  },
+  "Determine, at the 5% significance level, if either ‘test to destruction’ provides evidence for the manufacturer’s claim and comment on your conclusion if you were to use a light bulb from this manufacturer.": {
+    "uz": "5% ahamiyatlilik darajasida lampochkalarni «buzilguncha sinash» natijalaridan birortasi ishlab chiqaruvchining da’vosini tasdiqlovchi dalil beradimi yoki yo‘qligini aniqlang va shu ishlab chiqaruvchining lampochkasidan foydalansangiz, xulosangizga izoh bering."
+  },
+  "An engineering test consists of 100 multiple-choice questions. Each question has five suggested answers, only one of which is correct. Ashok knows nothing about engineering, but he claims that his general knowledge enables him to get more questions correct than just by guessing. Ashok actually gets 27 answers correct. Use a suitable approximating distribution to test at the 5% significance level whether his claim is justified.": {
+    "uz": "Muhandislik bo‘yicha test 100 ta ko‘p tanlovli savoldan iborat. Har bir savolda beshta javob varianti berilgan va ulardan faqat bittasi to‘g‘ri. Ashok muhandislik haqida hech narsa bilmaydi, ammo umumiy bilimlari shunchaki taxmin qilish bilan erishilganidan ko‘proq savolga to‘g‘ri javob berishiga imkon berishini da’vo qilmoqda. Ashok aslida 27 ta savolga to‘g‘ri javob berdi. Uning da’vosi asosli yoki asosli emasligini 5% ahamiyatlilik darajasida tekshirish uchun mos yaqinlashtiruvchi taqsimotdan foydalaning."
+  },
+  "Events that happen singly, independently and at a constant average rate — emails arriving, faults in cloth, goals in a match — are counted by the Poisson distribution. One number, the mean $\\lambda$, describes it completely.": {
+    "uz": "Bittadan, mustaqil va o‘zgarmas o‘rtacha tezlikda sodir bo‘ladigan hodisalar — elektron xatlarning kelishi, matodagi nuqsonlar, o‘yindagi gollar — Puasson taqsimoti bilan tavsiflanadi. Bitta son, $\\lambda$ o‘rta qiymat, uni to‘liq tavsiflaydi."
+  },
+  "singly, independently, randomly, constant rate": {
+    "uz": "bittadan, mustaqil, tasodifiy ravishda, o‘zgarmas tezlikda"
+  },
+  "If events occur singly, independently and at random at a constant average rate, the number in an interval has a Poisson distribution.": {
+    "uz": "Agar hodisalar bittadan, mustaqil va tasodifiy ravishda o‘zgarmas o‘rtacha tezlikda sodir bo‘lsa, oraliqdagi miqdor Puasson taqsimotiga ega bo‘ladi."
+  },
+  "For large $n$ with small $p$; for $\\lambda > 15$.": {
+    "uz": "$n$ katta va $p$ kichik bo‘lganda; $\\lambda > 15$ uchun."
+  },
+  "Mean and variance about equal suggests a Poisson model; also compare expected and observed frequencies.": {
+    "uz": "O‘rta qiymat va dispersiyaning taxminan tengligi Puasson modeli mos kelishi mumkinligini ko‘rsatadi; kutilayotgan va kuzatilgan chastotalarni ham taqqoslang."
+  },
+  "Solve $e^{-\\lambda t} \\ge 0.98$ for $t$.": {
+    "ru": "Решите $e^{-\\lambda t} \\ge 0.98$ относительно $t$."
+  },
+  "Each of 200 passengers fails to turn up with probability 0.03. With 195 seats, find P(enough seats).": {
+    "uz": "200 yo‘lovchining har birining kelmay qolish ehtimolligi 0.03 ga teng. 195 ta o‘rindiq bo‘lsa, o‘rindiqlar yetarli bo‘lish ehtimolligini toping."
+  },
+  "Customers arrive at 1 every 4 minutes. Estimate P(fewer than 25 in 2 hours), to 3 s.f.": {
+    "uz": "Mijozlar har 4 minutda o‘rtacha 1 tadan keladi. 2 soatda 25 dan kam bo‘lish ehtimolligini 3 qiymatli raqamgacha baholang."
+  },
+  "Sales were $\\text{Po}(0.6)$ per week. After a campaign, 6 sales occur in 4 weeks. Test at 5% whether sales have increased.": {
+    "ru": "Число продаж за неделю имело распределение $\\text{Po}(0.6)$. После рекламной кампании за 4 недели было совершено 6 продаж. Проверьте на уровне значимости 5%, увеличились ли продажи.",
+    "uz": "Bir haftadagi savdolar soni $\\text{Po}(0.6)$ taqsimotiga ega edi. Kampaniyadan so‘ng 4 haftada 6 ta savdo amalga oshdi. Savdolar ko‘paygan-ko‘paymaganini 5% ahamiyatlilik darajasida tekshiring."
   }
 }
