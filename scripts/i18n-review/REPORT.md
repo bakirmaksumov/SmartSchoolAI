@@ -6952,6 +6952,70 @@ Pause означает временную остановку.
 
 Добавлено дополнение к глаголу foydalanmoq.
 
+**ui · ru · An answer whose AI marking was cut short**
+
+Было: Ответ, проверка которого ИИ прервалась
+
+Стало: Ответ, который ИИ не успел проверить до конца
+
+Исправлена грамматическая связь между ИИ и проверкой.
+
+**ui · uz · An answer whose AI marking was cut short**
+
+Было: SI baholashi yarmida to‘xtagan javob
+
+Стало: SI tekshiruvni tugata olmagan javob
+
+Проверка могла прерваться в любой момент, а не обязательно на половине.
+
+**ui · uz · Deactivated — cannot sign in**
+
+Было: O‘chirilgan — tizimga kira olmaydi
+
+Стало: Hisobga kirish yopilgan — foydalanuvchi tizimga kira olmaydi
+
+Учётная запись отключена, но сохраняется.
+
+**ui · ru · nothing waiting**
+
+Было: ничего не ждёт
+
+Стало: Очередь пуста
+
+Речь об отсутствии работ, ожидающих проверки.
+
+**ui · ru · {0} of {1} questions correct.**
+
+Было: Верно {0} из {1} вопросов.
+
+Стало: Правильных ответов: {0} из {1}.
+
+Оцениваются ответы ученика, а не правильность вопросов.
+
+**ui · uz · {0} of {1} questions correct.**
+
+Было: {1} ta savoldan {0} tasi to‘g‘ri.
+
+Стало: {1} ta savoldan {0} tasiga to‘g‘ri javob berildi.
+
+Уточнено, что верно ответили на вопросы.
+
+**ui · ru · {0} of {1} questions correct · {2} of {3} marks.**
+
+Было: Верно {0} из {1} вопросов · {2} из {3} баллов.
+
+Стало: Правильных ответов: {0} из {1} · баллы: {2} из {3}.
+
+Различены число верных ответов и баллы.
+
+**ui · uz · {0} of {1} questions correct · {2} of {3} marks.**
+
+Было: {1} ta savoldan {0} tasi to‘g‘ri · {3} balldan {2}.
+
+Стало: {1} ta savoldan {0} tasiga to‘g‘ri javob berildi · {3} balldan {2} ball olindi.
+
+Правильность относится к ответам.
+
 ## Где остановились
 
-Проверены ключи интерфейса 1–2189 на обоих языках. Последний — `Content Library /`. Следующий — `Exam board syllabuses teachers can align their own questions to. Each version is imported once, checked, then published.`.
+Проверены ключи интерфейса 1–2348 на обоих языках. Последний — `Next example`. Проверка интерфейса завершена.
