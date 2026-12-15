@@ -7065,3 +7065,50 @@ Pause означает временную остановку.
 Under обозначает предположение об истинности гипотезы.
 
 Проверены 64 уникальных ключа в порядке первого появления в hypothesis-testing.json. Последний — `Cumulative probabilities.`. Следующий — `Critical region $X \le 1$`.
+
+**PS2 · 1 · 102 · uz** When you investigate a claim using a hypothesis test, you are not interested in the probability of an exact number occurring, but the probability of a range of values up to and including that number occurring. In effect that is the probability of a region. The test statistic is the calculated region using sample data in a hypothesis test.
+The range of values for which you reject the null hypothesis is the critical region or **rejection region**.
+The value at which you change from accepting the null hypothesis to rejecting it is the critical value.
+
+Было: Gipotezani tekshirish yordamida da’voni o‘rganayotganda, sizni aniq bir sonning yuz berish ehtimolligi emas, balki shu sonni ham o‘z ichiga olgan qiymatlar oralig‘ining yuz berish ehtimolligi qiziqtiradi. Aslida bu biror sohaning ehtimolligidir. Test statistikasi — gipotezani tekshirishda tanlanma ma’lumotlaridan foydalanib hisoblanadigan soha.
+Nol gipoteza rad etiladigan qiymatlar to‘plami kritik soha yoki **rad etish sohasi** deb ataladi.
+Nol gipotezani qabul qilishdan uni rad etishga o‘tadigan qiymat kritik qiymat deyiladi.
+
+Стало: Gipotezani tekshirish yordamida da’voni o‘rganayotganda, sizni aniq bir sonning yuz berish ehtimolligi emas, balki shu songacha bo‘lgan oraliqdan (shu son ham kiradi) biror qiymat chiqish ehtimolligi qiziqtiradi. Aslida bu biror sohaning ehtimolligidir. Test statistikasi — gipotezani tekshirishda tanlanma ma’lumotlaridan foydalanib hisoblanadigan soha.
+Nol gipoteza rad etiladigan qiymatlar to‘plami kritik soha yoki **rad etish sohasi** deb ataladi.
+Nol gipotezani qabul qilishdan uni rad etishga o‘tadigan qiymat kritik qiymat deyiladi.
+
+Восстановлено направление интервала: up to and including.
+
+**PS2 · 1 · 102 · ru** When you investigate a claim using a hypothesis test, you are not interested in the probability of an exact number occurring, but the probability of a range of values up to and including that number occurring. In effect that is the probability of a region. The test statistic is the calculated region using sample data in a hypothesis test.
+The range of values for which you reject the null hypothesis is the critical region or **rejection region**.
+The value at which you change from accepting the null hypothesis to rejecting it is the critical value.
+
+Было: При проверке утверждения с помощью проверки гипотез вас интересует не вероятность получения точного значения, а вероятность получения множества значений вплоть до этого значения включительно. Фактически это вероятность некоторой области. Статистика критерия — это вычисленная по выборочным данным область в проверке гипотез.
+Множество значений, для которых нулевая гипотеза отклоняется, называется критической областью или **областью отклонения**.
+Значение, при котором вы переходите от принятия нулевой гипотезы к её отклонению, называется критическим значением.
+
+Стало: При проверке утверждения с помощью проверки гипотез вас интересует не вероятность получения точного значения, а вероятность получить одно из значений в интервале до указанного значения включительно. Фактически это вероятность некоторой области. Статистика критерия — это вычисленная по выборочным данным область в проверке гипотез.
+Множество значений, для которых нулевая гипотеза отклоняется, называется критической областью или **областью отклонения**.
+Значение, при котором вы переходите от принятия нулевой гипотезы к её отклонению, называется критическим значением.
+
+Одно наблюдение даёт одно значение из интервала.
+
+**PS2 · 1 · 121 · ru** Studies suggest that 10% of the world’s population is left-handed. Bailin suspects that being left-handed is less common amongst basketball players and plans to test this by asking a random sample of 50 basketball players if they are left-handed.
+
+Было: Исследования показывают, что 10% населения мира — левши. Бейлин подозревает, что среди баскетболистов левши встречаются реже, и собирается проверить это, спросив случайную выборку из 50 баскетболистов, левши ли они.
+
+Стало: Исследования показывают, что 10% населения мира — левши. Бейлин подозревает, что среди баскетболистов левши встречаются реже, и собирается проверить это, опросив 50 случайно выбранных баскетболистов и узнав, кто из них левша.
+
+Вопрос задают участникам выборки.
+
+**PS2 · 1 · 121 · uz** Studies suggest that 10% of the world’s population is left-handed. Bailin suspects that being left-handed is less common amongst basketball players and plans to test this by asking a random sample of 50 basketball players if they are left-handed.
+
+Было: Tadqiqotlar dunyo aholisining 10% i chapaqay ekanini ko‘rsatadi. Beylin basketbolchilar orasida chapaqaylik kamroq uchraydi, deb gumon qiladi va buni 50 nafar basketbolchidan iborat tasodifiy tanlanmadan chapaqay ekanligini so‘rab tekshirmoqchi.
+
+Стало: Tadqiqotlar dunyo aholisining 10% i chapaqay ekanini ko‘rsatadi. Beylin basketbolchilar orasida chapaqaylik kamroq uchraydi, deb gumon qiladi va buni tasodifiy tanlangan 50 nafar basketbolchining har biridan chapaqay yoki chapaqay emasligini so‘rab tekshirmoqchi.
+
+Вопрос задают каждому выбранному человеку.
+
+Проверены ключи 1–125 главы 1 PS2, последний — `Define the distribution and its parameters; this is a binomial distribution as there is a fixed number of trials and only two outcomes.
+State $\mathrm{H}_0$, $\mathrm{H}_1$ and the significance level of the test.`. Следующий — `Significance level: 5%`.
