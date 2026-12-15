@@ -96,5 +96,20 @@
   "Always state the distribution you are using and any approximating distribution.": {
     "uz": "Foydalanayotgan taqsimotingizni va uni taqribiy hisoblashda qaysi taqsimotdan foydalangan bo‘lsangiz, o‘sha taqsimotni har doim yozing.",
     "ru": "Всегда указывайте распределение, которым пользуетесь, и, если применяете приближение, указывайте, каким распределением заменяете исходное."
+  },
+  "The End-of-chapter review exercise of the coursebook. Give probabilities to 3 significant figures; choose conclusions and meanings from the options; written conditions and comments are marked by your teacher.": {
+    "ru": "Упражнение для повторения в конце главы учебника. Записывайте вероятности с точностью до 3 значащих цифр; выбирайте выводы и толкования понятий из предложенных вариантов; письменные условия и комментарии оценивает ваш учитель."
+  },
+  "A shop sells a particular item at the rate of four per week. Assuming that items are sold independently and at random, find the probability of the following events.": {
+    "uz": "Do‘kon muayyan mahsulotdan haftasiga o‘rtacha to‘rt dona sotadi. Mahsulotlar bir-biridan mustaqil va tasodifiy ravishda sotiladi deb faraz qilib, quyidagi hodisalarning ehtimolini toping."
+  },
+  "Threats to steal online data are detected by an IT security firm independently and at random at the rate of five per day. Use a suitable approximating distribution where appropriate and find the probability of the following events.": {
+    "uz": "Onlayn ma’lumotlarni o‘g‘irlashga qaratilgan tahdidlarni IT xavfsizligi firmasi kuniga o‘rtacha beshta, bir-biridan mustaqil va tasodifiy ravishda aniqlaydi. Zarur bo‘lganda mos yaqinlashtiruvchi taqsimotdan foydalaning va quyidagi hodisalar ehtimolligini toping."
+  },
+  "An airline has found, from long experience, that the number of people booked on flights who do not arrive at the airport to catch the flight follows a Poisson distribution at an average rate of 2% per flight. For a flight with 146 available seats, 150 seats are sold. Use a suitable approximating distribution to find the probability that there are sufficient seats available for everyone who arrives to catch the flight.": {
+    "uz": "Aviakompaniya uzoq yillik tajribasidan shuni aniqlaganki, reysga joy band qilgan, ammo reysga chiqish uchun aeroportga kelmaydigan yo‘lovchilar soni har bir reys uchun o‘rtacha 2% tezlik bilan Puasson taqsimotiga bo‘ysunadi. 146 ta o‘rindiqli reys uchun 150 ta o‘rindiq sotiladi. Reysga chiqish uchun kelgan barcha yo‘lovchilarga o‘rindiq yetishi ehtimolligini topish uchun mos yaqinlashtiruvchi taqsimotdan foydalaning."
+  },
+  "No-shows Po(3); at least 4 must not arrive: $1 - \\mathrm P(X \\le 3) = 0.353$.": {
+    "ru": "Неявившиеся пассажиры: Po(3); для этого нужно, чтобы как минимум 4 пассажира не явились: $1 - \\mathrm P(X \\le 3) = 0.353$."
   }
 }
