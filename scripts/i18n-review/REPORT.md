@@ -7019,3 +7019,49 @@ Pause означает временную остановку.
 ## Где остановились
 
 Проверены ключи интерфейса 1–2348 на обоих языках. Последний — `Next example`. Проверка интерфейса завершена.
+
+## Математика · PS2 · глава 1 · Hypothesis testing
+
+Сняты 690 предложений, различавшихся с исходным переводом только апострофами. Прежние записи отчёта об этих заменах остаются историческими.
+
+**uz · A hypothesis test asks whether data are surprising if a claim is true. Assume the claim (the null hypothesis), work out how likely a result at least as extreme as the one observed would be, and reject the claim only if that probability is below the significance level.**
+
+Было: Gipoteza testi da’vo to‘g‘ri bo‘lsa, ma’lumotlar hayratlanarli bo‘ladimi, degan savolga javob beradi. Da’voni (nol gipotezani) to‘g‘ri deb faraz qiling, kuzatilgan natijadan kamida shunchalik chetlangan natijaning ehtimolini hisoblang va da’voni faqat shu ehtimollik ahamiyatlilik darajasidan past bo‘lsagina rad eting.
+
+Стало: Gipoteza testi da’vo to‘g‘ri bo‘lsa, kuzatilgan natija qanchalik kutilmagan ekanini tekshiradi. Da’voni (nol gipotezani) to‘g‘ri deb faraz qiling. Kuzatilgan natija kabi yoki undan ham keskinroq natija olish ehtimolligini hisoblang. Bu ehtimollik ahamiyatlilik darajasidan past bo‘lsagina da’voni rad eting.
+
+Точкой отсчёта ошибочно сделан наблюдаемый результат.
+
+**uz · Find $z$ with $\Phi(z) = 0.975$.**
+
+Было: $\Phi(z) = 0.975$ bilan $z$ ni toping.
+
+Стало: $\Phi(z) = 0.975$ tenglikni qanoatlantiradigan $z$ ni toping.
+
+Равенство задаёт условие для искомого значения.
+
+**ru · In context**
+
+Было: В прикладных задачах
+
+Стало: В условиях этой задачи
+
+Заголовок вводит вывод конкретной задачи о глине.
+
+**uz · In context**
+
+Было: Amaliy masalalarda
+
+Стало: Masala shartiga ko‘ra
+
+Речь о данной задаче.
+
+**uz · Under $H_0$.**
+
+Было: $H_0$ ostida.
+
+Стало: $H_0$ to‘g‘ri deb faraz qilinganda.
+
+Under обозначает предположение об истинности гипотезы.
+
+Проверены 64 уникальных ключа в порядке первого появления в hypothesis-testing.json. Последний — `Cumulative probabilities.`. Следующий — `Critical region $X \le 1$`.
