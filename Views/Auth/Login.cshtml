@@ -1,3 +1,4 @@
+@inject IConfiguration Configuration
 @{
     ViewData["Title"] = "Login";
     Layout = "_AuthLayout";
@@ -96,10 +97,13 @@
             <span>@T["New student?"]</span>
             <a href="/Auth/StudentRegister"> @T["Join with invite code"]</a>
           </p>
-          <p class="text-center mt-1">
-            <span>@T["New teacher?"]</span>
-            <a href="/Auth/Register"> @T["Create teacher account"]</a>
-          </p>
+          @if (Configuration.GetValue("Auth:AllowTeacherSignup", false))
+          {
+            <p class="text-center mt-1">
+              <span>@T["New teacher?"]</span>
+              <a href="/Auth/Register"> @T["Create teacher account"]</a>
+            </p>
+          }
 
         </div>
       </div>

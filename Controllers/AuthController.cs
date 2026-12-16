@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication;
 using SmartSchoolAI.Services.I18n;
@@ -85,13 +86,26 @@ public class AuthController : Controller
             return View();
         }
 
+        // Guessing one account's password is stopped by the account, not only by the address it comes from: addresses
+        // change (or are shared by a whole school), the account does not.
+        var cache = HttpContext.RequestServices.GetRequiredService<Microsoft.Extensions.Caching.Memory.IMemoryCache>();
+        var failKey = "login-failures:" + email.Trim().ToLowerInvariant();
+        var failures = cache.TryGetValue(failKey, out int f) ? f : 0;
+        if (failures >= MaxLoginFailures)
+        {
+            ViewBag.Error = UiText.L("Too many wrong passwords for this account. Try again in 15 minutes.");
+            return View();
+        }
+
         var user = await _authService.ValidateAsync(email, password);
 
         if (user is null)
         {
+            cache.Set(failKey, failures + 1, LoginFailureWindow);
             ViewBag.Error = UiText.L("Invalid email or password.");
             return View();
         }
+        cache.Remove(failKey);
 
         var claims = new List<Claim>
         {
@@ -99,6 +113,7 @@ public class AuthController : Controller
             new(ClaimTypes.Name,           user.FullName),
             new(ClaimTypes.Email,          user.Email),
             new(ClaimTypes.Role,           user.Role.Name),
+            new(AccountStatusGuard.PasswordStampClaim, AccountStatusGuard.PasswordStamp(user.PasswordHash)),
         };
 
         // Carry the "must change password" state in the cookie so the guard middleware
@@ -149,6 +164,10 @@ public class AuthController : Controller
             return RedirectToAction("Index", "Home");
     }
 
+    /// <summary>Wrong passwords allowed for one account within <see cref="LoginFailureWindow"/>.</summary>
+    public const int MaxLoginFailures = 10;
+    public static readonly TimeSpan LoginFailureWindow = TimeSpan.FromMinutes(15);
+
     // ── FORCED PASSWORD CHANGE ───────────────────────────────────────────────────
 
     /// <summary>
@@ -166,8 +185,23 @@ public class AuthController : Controller
     [HttpPost]
     [Authorize]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> ChangePassword(string newPassword, string confirmPassword)
+    [EnableRateLimiting("login")]
+    public async Task<IActionResult> ChangePassword(string newPassword, string confirmPassword, string? currentPassword = null)
     {
+        var userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+
+        // Only a temporary password (set by an administrator or a teacher) is replaced without the current one. Anyone
+        // else proves it is them first: a session left open on a shared computer must not be enough to take the account.
+        if (!User.HasClaim(MustChangePasswordClaim, "true"))
+        {
+            var email = User.FindFirstValue(ClaimTypes.Email) ?? "";
+            if (string.IsNullOrEmpty(currentPassword) || await _authService.ValidateAsync(email, currentPassword) is not { } me || me.Id != userId)
+            {
+                ViewBag.Error = UiText.L("Your current password is not correct.");
+                return View();
+            }
+        }
+
         if (string.IsNullOrWhiteSpace(newPassword) || newPassword.Length < 8)
         {
             ViewBag.Error = UiText.L("Password must be at least 8 characters.");
@@ -180,7 +214,6 @@ public class AuthController : Controller
             return View();
         }
 
-        var userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         if (!await _authService.ChangePasswordAsync(userId, newPassword))
         {
             ViewBag.Error = UiText.L("Something went wrong. Please sign in again.");
@@ -193,8 +226,13 @@ public class AuthController : Controller
         // the original AuthenticationProperties forward, SignInAsync defaults to
         // a non-persistent session cookie, silently downgrading a 30-day
         // "remembered" login to one that expires when the browser closes.
+        // The new password's fingerprint replaces the old one: this session stays, every other one ends.
+        var newHash = await HttpContext.RequestServices.GetRequiredService<SmartSchoolAI.Data.AppDbContext>().Users
+            .Where(u => u.Id == userId).Select(u => u.PasswordHash).FirstAsync();
+        AccountStatusGuard.Forget(HttpContext.RequestServices.GetRequiredService<Microsoft.Extensions.Caching.Memory.IMemoryCache>(), userId);
         var fresh = new ClaimsIdentity(
-            User.Claims.Where(c => c.Type != MustChangePasswordClaim),
+            User.Claims.Where(c => c.Type != MustChangePasswordClaim && c.Type != AccountStatusGuard.PasswordStampClaim)
+                .Append(new Claim(AccountStatusGuard.PasswordStampClaim, AccountStatusGuard.PasswordStamp(newHash))),
             CookieAuthenticationDefaults.AuthenticationScheme);
         var currentTicket = await HttpContext.AuthenticateAsync(CookieAuthenticationDefaults.AuthenticationScheme);
         await HttpContext.SignInAsync(
@@ -208,9 +246,18 @@ public class AuthController : Controller
 
     // ── REGISTER ───────────────────────────────────────────────────────────────
 
+    /// <summary>
+    /// Anyone may create a teacher account only where Auth:AllowTeacherSignup is true (the browser tests). On the live
+    /// site an administrator adds teachers (Admin → Users), so a stranger cannot open a teacher account and run the
+    /// paid AI features. Students still sign up with their class's invite code.
+    /// </summary>
+    private bool TeacherSignupAllowed =>
+        HttpContext.RequestServices.GetRequiredService<IConfiguration>().GetValue("Auth:AllowTeacherSignup", false);
+
     [HttpGet]
     public IActionResult Register()
     {
+        if (!TeacherSignupAllowed) return NotFound();
         if (User.Identity?.IsAuthenticated == true)
             return RedirectToAction("Index", "Home");
 
@@ -223,6 +270,7 @@ public class AuthController : Controller
     public async Task<IActionResult> Register(
         string email, string fullName, string password, string confirmPassword)
     {
+        if (!TeacherSignupAllowed) return NotFound();
         if (string.IsNullOrWhiteSpace(email) ||
             string.IsNullOrWhiteSpace(fullName) ||
             string.IsNullOrWhiteSpace(password))

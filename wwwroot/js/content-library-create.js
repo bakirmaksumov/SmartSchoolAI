@@ -777,7 +777,7 @@ function updateEqPreview() {
   try {
     prev.innerHTML = katex.renderToString(raw, { throwOnError: false, displayMode: true });
   } catch(e) {
-    prev.innerHTML = `<span class="text-danger small">${e.message}</span>`;
+    prev.innerHTML = '<span class="text-danger small"></span>'; prev.firstChild.textContent = e.message;
   }
 }
 

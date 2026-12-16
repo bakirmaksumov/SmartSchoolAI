@@ -821,8 +821,11 @@ public class StudentController : Controller
         // Guard against path traversal: every image must belong to this student.
         var imagePaths     = JsonSerializer.Deserialize<List<string>>(imagePathsJson ?? "[]") ?? new();
         var expectedPrefix = $"{SubmissionStorage.WebPrefix}/{studentId}/";
-        if (imagePaths.Count == 0 ||
-            imagePaths.Any(p => string.IsNullOrEmpty(p) || !p.StartsWith(expectedPrefix, StringComparison.Ordinal)))
+        // The prefix alone is not enough: ".../{me}/../{someone}/photo.jpg" starts with it. After the prefix comes a bare
+        // file name, and that file is one of this student's stored photos.
+        if (imagePaths.Count == 0 || imagePaths.Count > 20 ||
+            imagePaths.Any(p => string.IsNullOrEmpty(p) || !p.StartsWith(expectedPrefix, StringComparison.Ordinal)
+                                || SubmissionStorage.FindFile(_env, studentId, p[expectedPrefix.Length..]) is null))
             return Json(new { success = false, error = UiText.L("Invalid image reference.") });
 
         return EnqueueStepGrading(assignmentId, questionIndex, studentId, stepsJson, JsonSerializer.Serialize(imagePaths), selectedAnswer);

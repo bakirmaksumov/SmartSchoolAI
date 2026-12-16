@@ -471,6 +471,8 @@ public class ClassesController : Controller
         student.MustChangePassword = true;
         student.UpdatedAt          = DateTime.UtcNow;
         await _db.SaveChangesAsync();
+        // The student's open sessions end now: their password fingerprint changed.
+        AccountStatusGuard.Forget(HttpContext.RequestServices.GetRequiredService<Microsoft.Extensions.Caching.Memory.IMemoryCache>(), student.Id);
 
         // Kept out of the generic Success/Error flash keys so the plaintext
         // password isn't casually mixed in with routine "Saved!" banners —

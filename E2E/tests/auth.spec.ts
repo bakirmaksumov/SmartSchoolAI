@@ -160,3 +160,90 @@ test("student registration rejects an invalid invite code", async ({ page }) => 
   await expect(page).toHaveURL(/\/Auth\/StudentRegister/);
   await expect(page.locator(".alert-danger, .text-danger").first()).toBeVisible();
 });
+
+async function registerTeacher(page: import("@playwright/test").Page, name: string, password: string): Promise<string> {
+  const email = `${unique(name).replace(/\s/g, "")}@example.test`;
+  await page.goto("/Auth/Register");
+  await page.locator('input[name="fullName"]').fill(name);
+  await page.locator('input[name="email"]').fill(email);
+  await page.locator('input[name="password"]').fill(password);
+  await page.locator('input[name="confirmPassword"]').fill(password);
+  await page.locator('button[type="submit"]').click();
+  await expect(page).toHaveURL(/\/Auth\/Login/);
+  return email;
+}
+
+test("a new password needs the current one, and ends the account's other sessions", async ({ page, browser }) => {
+  const email = await registerTeacher(page, "Password Changer", "Old-Pass-123");
+  await signIn(page, email, "Old-Pass-123");
+  await expect(page).not.toHaveURL(/\/Auth\/Login/);
+
+  // The same account signed in on another computer.
+  const other = await browser.newContext();
+  const otherPage = await other.newPage();
+  await signIn(otherPage, email, "Old-Pass-123");
+  await expect(otherPage).not.toHaveURL(/\/Auth\/Login/);
+
+  // An open session alone is not enough to take the account.
+  await page.goto("/Auth/ChangePassword");
+  await page.locator("#currentPassword").fill("not-my-password");
+  await page.locator("#newPassword").fill("New-Pass-456");
+  await page.locator("#confirmPassword").fill("New-Pass-456");
+  await page.locator('button[type="submit"]').click();
+  await expect(page.getByText("Your current password is not correct.")).toBeVisible();
+
+  await page.locator("#currentPassword").fill("Old-Pass-123");
+  await page.locator("#newPassword").fill("New-Pass-456");
+  await page.locator("#confirmPassword").fill("New-Pass-456");
+  await page.locator('button[type="submit"]').click();
+  await expect(page).not.toHaveURL(/ChangePassword|\/Auth\/Login/);
+
+  // This session goes on; the one opened with the old password is over.
+  await page.goto("/Classes");
+  await expect(page).toHaveURL(/\/Classes/);
+  await otherPage.goto("/Classes");
+  await expect(otherPage).toHaveURL(/\/Auth\/Login/);
+  await other.close();
+});
+
+test("ten wrong passwords close the account to sign-in for a while, whatever the address", async ({ page }) => {
+  const email = await registerTeacher(page, "Guessed Teacher", "Right-Pass-123");
+  for (let i = 0; i < 10; i++) {
+    await signIn(page, email, `wrong-${i}-password`);
+    await expect(page.getByText("Invalid email or password.")).toBeVisible();
+  }
+  // Even the right password is refused now, with a message that says why.
+  await signIn(page, email, "Right-Pass-123");
+  await expect(page.getByText("Too many wrong passwords for this account. Try again in 15 minutes.")).toBeVisible();
+});
+
+test("an administrator adds a teacher, who signs in with the temporary password and must choose their own", async ({ page }) => {
+  const email = `${unique("added.teacher").replace(/\s/g, "")}@example.test`;
+  await signInAs(page, "admin");
+  await page.goto("/Admin/Users");
+  await page.locator("#addTeacher summary").click();
+  await page.locator("#newTeacherName").fill("Added By Admin");
+  await page.locator("#newTeacherEmail").fill(email);
+  await page.locator('#addTeacher button[type="submit"]').click();
+  const reveal = page.locator("[data-new-account]");
+  await expect(reveal).toContainText(email);
+  const temporary = (await reveal.locator("code").textContent())!.trim();
+  expect(temporary).toMatch(/^[A-Za-z2-9]{12}$/);
+
+  // The same email cannot be added twice.
+  await page.goto("/Admin/Users");
+  await page.locator("#addTeacher summary").click();
+  await page.locator("#newTeacherName").fill("Added Again");
+  await page.locator("#newTeacherEmail").fill(email);
+  await page.locator('#addTeacher button[type="submit"]').click();
+  await expect(page.getByText("An account with this email already exists.")).toBeVisible();
+  await page.goto("/Auth/Logout");
+
+  await signIn(page, email, temporary);
+  await expect(page).toHaveURL(/\/Auth\/ChangePassword/);
+  await expect(page.locator("#currentPassword")).toHaveCount(0);   // a temporary password is replaced without it
+  await page.locator("#newPassword").fill("Own-Pass-789");
+  await page.locator("#confirmPassword").fill("Own-Pass-789");
+  await page.locator('button[type="submit"]').click();
+  await expect(page).toHaveURL(/\/$/);
+});

@@ -17,19 +17,35 @@ public static class AccountStatusGuard
     public static readonly TimeSpan CheckEvery = TimeSpan.FromSeconds(30);
     private static string Key(Guid id) => $"account-active:{id}";
 
+    /// <summary>
+    /// A short fingerprint of the password hash, carried in the sign-in cookie. A new password (changed by the user,
+    /// reset by an administrator or a teacher) gives a new fingerprint, and every session signed in with the old
+    /// password ends: a stolen or forgotten session does not outlive the password it was opened with.
+    /// </summary>
+    public const string PasswordStampClaim = "pwd_stamp";
+
+    public static string PasswordStamp(string passwordHash) =>
+        Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(passwordHash)))[..16];
+
+    private sealed record State(bool Active, string Stamp);
+
     public static async Task ValidateAsync(CookieValidatePrincipalContext context)
     {
         var idText = context.Principal?.FindFirstValue(ClaimTypes.NameIdentifier);
         if (!Guid.TryParse(idText, out var id)) return;
 
         var cache = context.HttpContext.RequestServices.GetRequiredService<IMemoryCache>();
-        if (!cache.TryGetValue(Key(id), out bool active))
+        if (!cache.TryGetValue(Key(id), out State? state) || state is null)
         {
             var db = context.HttpContext.RequestServices.GetRequiredService<AppDbContext>();
-            active = await db.Users.AsNoTracking().AnyAsync(u => u.Id == id && u.IsActive);
-            cache.Set(Key(id), active, CheckEvery);
+            var row = await db.Users.AsNoTracking().Where(u => u.Id == id)
+                .Select(u => new { u.IsActive, u.PasswordHash }).FirstOrDefaultAsync();
+            state = new State(row?.IsActive == true, row is null ? "" : PasswordStamp(row.PasswordHash));
+            cache.Set(Key(id), state, CheckEvery);
         }
-        if (active) return;
+        // Cookies issued before the fingerprint existed carry none; they expire on their own.
+        var stamp = context.Principal!.FindFirstValue(PasswordStampClaim);
+        if (state.Active && (stamp is null || stamp == state.Stamp)) return;
 
         context.RejectPrincipal();
         await context.HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);

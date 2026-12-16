@@ -12,7 +12,7 @@
   'use strict';
 
   var tr = function (s) { return window.t ? window.t(s) : s; };
-  var MATHLIVE = 'https://cdn.jsdelivr.net/npm/mathlive/mathlive.min.js';
+  var MATHLIVE = 'https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive.min.js';
 
   // ── Text ⇄ pieces ────────────────────────────────────────────────────────────────────────────────────────────────
   // The same rule as the pages that show the text (math-text.js): $…$ inline, $$…$$ and \[…\] displayed, \$ a dollar.
@@ -111,7 +111,7 @@
     if (window.customElements && customElements.get('math-field')) return Promise.resolve();
     if (!loading) loading = new Promise(function (ok, fail) {
       var s = document.createElement('script');
-      s.src = MATHLIVE; s.onload = function () { customElements.whenDefined('math-field').then(ok); }; s.onerror = fail;
+      s.src = MATHLIVE; s.integrity = 'sha384-hj519vrYDxB1rjur97NMghN5V5lnd9OiU+oQfErACNlTzHfjseG1isF/qtuWQ8fs'; s.crossOrigin = 'anonymous'; s.onload = function () { customElements.whenDefined('math-field').then(ok); }; s.onerror = fail;
       document.head.appendChild(s);
     });
     return loading;

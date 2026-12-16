@@ -23,6 +23,19 @@
   </div>
 }
 
+<details class="card card-body mb-3" id="addTeacher">
+  <summary class="fw-semibold"><i class="bx bx-user-plus me-1"></i>@T["Add a teacher"]</summary>
+  <form method="post" action="/Admin/CreateTeacher" class="row g-2 align-items-end mt-1">
+    @Html.AntiForgeryToken()
+    <div class="col-12 col-md-5"><label class="form-label small" for="newTeacherName">@T["Full name"]</label>
+      <input type="text" class="form-control form-control-sm" id="newTeacherName" name="fullName" maxlength="200" required /></div>
+    <div class="col-12 col-md-5"><label class="form-label small" for="newTeacherEmail">@T["Email"]</label>
+      <input type="email" class="form-control form-control-sm" id="newTeacherEmail" name="email" maxlength="200" required /></div>
+    <div class="col-12 col-md-2"><button type="submit" class="btn btn-sm btn-primary w-100">@T["Add"]</button></div>
+    <div class="col-12 small text-muted">@T["The teacher gets a temporary password, shown once, and chooses their own at the first sign-in."]</div>
+  </form>
+</details>
+
 <form method="get" class="card card-body mb-3" id="userFilters">
   <div class="row g-2 align-items-end">
     <div class="col-12 col-md-4"><label class="form-label small" for="q">@T["Search name or email"]</label>

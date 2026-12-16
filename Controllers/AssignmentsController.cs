@@ -1392,7 +1392,9 @@ public class AssignmentsController : Controller
         if (assignment is null)
             return Json(new { error = UiText.L("Assignment not found.") });
 
+        // The stored name never takes the browser's extension as given: only an image extension is kept.
         var ext = Path.GetExtension(file!.FileName).ToLowerInvariant();
+        if (ext is not (".jpg" or ".jpeg" or ".png" or ".webp" or ".heic" or ".heif" or ".bmp" or ".gif")) ext = ".jpg";
         var path = await QuestionAttachmentStorage.SaveAsync(_env, imageBytes!, ext, id, questionId, kind);
         return Json(new { path });
     }

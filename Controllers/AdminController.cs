@@ -245,11 +245,54 @@ public class AdminController : Controller
         user.UpdatedAt = DateTime.UtcNow;
         await AuditAsync("RESET_PASSWORD", user, null, new { mustChangePassword = true });
         await _db.SaveChangesAsync();
+        AccountStatusGuard.Forget(_cache, userId);   // the user's open sessions end now (their password fingerprint changed)
 
         // Shown once by _Layout.cshtml, never stored.
         TempData["ResetPasswordFor"] = user.FullName;
         TempData["ResetPasswordPlain"] = newPassword;
         return RedirectToAction(nameof(Account), new { id = userId });
+    }
+
+    // POST /Admin/CreateTeacher — teachers are added by an administrator (the live site has no open sign-up). The new
+    // teacher gets a random temporary password, shown here once, and chooses their own at the first sign-in.
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> CreateTeacher(string fullName, string email)
+    {
+        var name = fullName?.Trim() ?? "";
+        var address = email?.Trim().ToLowerInvariant() ?? "";
+        if (name.Length == 0 || name.Length > 200 || !global::System.Net.Mail.MailAddress.TryCreate(address, out _) || address.Length > 200)
+        {
+            TempData["Error"] = UiText.L("Enter the teacher's full name and a valid email.");
+            return RedirectToAction(nameof(Users), new { role = Role.Teacher });
+        }
+        if (await _db.Users.AnyAsync(u => u.Email == address))
+        {
+            TempData["Error"] = UiText.L("An account with this email already exists.");
+            return RedirectToAction(nameof(Users), new { role = Role.Teacher });
+        }
+        var role = await _db.Roles.FirstAsync(r => r.Name == Role.Teacher);
+        var password = TemporaryPassword();
+        var user = new User
+        {
+            Email = address, FullName = name, PasswordHash = PasswordHasher.Hash(password),
+            RoleId = role.Id, IsActive = true, MustChangePassword = true
+        };
+        _db.Users.Add(user);
+        await AuditAsync("CREATE_TEACHER", user, null, new { user.Email, user.FullName });
+        await _db.SaveChangesAsync();
+
+        // Shown once by _Layout.cshtml, never stored.
+        TempData["NewAccountFor"] = $"{user.FullName} ({user.Email})";
+        TempData["NewAccountPlain"] = password;
+        return RedirectToAction(nameof(Account), new { id = user.Id });
+    }
+
+    /// <summary>12 characters without look-alikes (0/O, 1/l/I), from a cryptographic random source.</summary>
+    private static string TemporaryPassword()
+    {
+        const string alphabet = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        return string.Concat(Enumerable.Range(0, 12).Select(_ => alphabet[global::System.Security.Cryptography.RandomNumberGenerator.GetInt32(alphabet.Length)]));
     }
 
     // POST /Admin/ResetTeacherPassword — the earlier address of the same action (kept for existing links and forms).

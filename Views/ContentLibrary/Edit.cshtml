@@ -1042,11 +1042,11 @@
 
 @section Scripts {
 <script src="~/js/syllabus-topic-picker.js" asp-append-version="true"></script>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js" integrity="sha384-hIoBPJpTUs74ddyc4bFZSM1TVlQDA60VBbJS0oA934VSz82sBx1X7kSx2ATBDIyd" crossorigin="anonymous" crossorigin="anonymous"></script>
 <script src="~/js/math-text.js" asp-append-version="true"></script>
 <script src="~/js/math-preview.js" asp-append-version="true"></script>
 <script src="~/js/math-editor.js" asp-append-version="true"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" integrity="sha384-JUh163oCRItcbPme8pYnROHQMC6fNKTBWtRG3I3I0erJkzNgL7uxKlNwcrcFKeqF" crossorigin="anonymous" crossorigin="anonymous"></script>
 <script>
 // ════════════════════════════════════════════
 //  EDITOR SETUP
@@ -1798,7 +1798,7 @@ function updateEqPreview() {
   try {
     prev.innerHTML = katex.renderToString(raw, { throwOnError: false, displayMode: true });
   } catch(e) {
-    prev.innerHTML = `<span class="text-danger small">${e.message}</span>`;
+    prev.innerHTML = '<span class="text-danger small"></span>'; prev.firstChild.textContent = e.message;
   }
 }
 

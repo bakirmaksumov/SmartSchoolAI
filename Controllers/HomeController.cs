@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -89,12 +90,17 @@ public class HomeController : Controller
         return View();
     }
 
+    // A JSON body cannot be sent by another site's form without the browser asking first (CORS), so no token is needed;
+    // the size and the rate are capped so the table cannot be flooded.
     [HttpPost]
     [IgnoreAntiforgeryToken]
+    [EnableRateLimiting("activity")]
     public async Task<IActionResult> SubmitSupportTicket([FromBody] SupportTicketRequest request)
     {
         if (string.IsNullOrWhiteSpace(request?.Message))
             return BadRequest(new { success = false, message = "Message is required." });
+        if (request.Message.Length > 4000)
+            return BadRequest(new { success = false, message = "Message is too long." });
 
         var ticket = new SupportTicket
         {
