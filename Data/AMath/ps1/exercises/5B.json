@@ -1,0 +1,324 @@
+{
+ "chapter": "ps1-permutations-combinations",
+ "exercise": "5B",
+ "section": "5.2",
+ "version": 1,
+ "title": "Exercise 5B",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 5,
+  "exercise": "Exercise 5B",
+  "printed": [
+   127,
+   128
+  ],
+  "pdf": [
+   139,
+   140
+  ],
+  "answers": {
+   "printed": [
+    235
+   ],
+   "pdf": [
+    247
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "In how many ways can the six letters A, B, C, D, E and F be arranged in a row?",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "",
+     "prompt": "",
+     "answer": "$720$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Ways ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "720"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "From a standard deck of $52$ playing cards, find how many ways there are of arranging in a row:",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "all $52$ cards",
+     "answer": "$8.07 \\times 10^{67}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Ways ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "8.07*10^67",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "the four kings",
+     "answer": "$24$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Ways ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "24"
+      }
+     }
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "the $13$ diamonds.",
+     "answer": "$6227020800$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Ways ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "6227020800"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "In how many different ways can the following stand in a line?",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "two women",
+     "answer": "$2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Ways ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2"
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "six men",
+     "answer": "$720$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Ways ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "720"
+      }
+     }
+    },
+    {
+     "id": "q3c",
+     "label": "c",
+     "prompt": "eight adults.",
+     "answer": "$40320$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Ways ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "40320"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "In how many different ways can the following sit in a row on a bench?",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "four girls",
+     "answer": "$24$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Ways ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "24"
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "three boys",
+     "answer": "$6$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Ways ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "6"
+      }
+     }
+    },
+    {
+     "id": "q4c",
+     "label": "c",
+     "prompt": "four girls and three boys.",
+     "answer": "$5040$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Ways ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "5040"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "Seven cars and $x$ vans can be parked in a line in $39\\,916\\,800$ ways. Find the number of ways in which five cars and $x + 2$ vans can be parked in a line.",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "",
+     "prompt": "",
+     "answer": "$39\\,916\\,800$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Ways ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "39916800"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "A woman has $10$ children. She arranges $11$ chairs in a row and sits on the chair in the middle. If her youngest child sits on the adjacent chair to her left, in how many ways can the remaining children be seated?",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "",
+     "prompt": "",
+     "answer": "$362\\,880$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Ways ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "362880"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": "PS",
+   "stem": "A group of $n$ boys can be arranged in a line in a certain number of ways. By adding two more boys to the group, the number of possible arrangements increases by a factor of $420$. Find the value of $n$.",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "",
+     "prompt": "",
+     "answer": "$n = 19$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "n="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "19"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

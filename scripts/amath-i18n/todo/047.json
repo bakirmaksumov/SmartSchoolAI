@@ -1,0 +1,156 @@
+{
+ "glossary": {
+  "stem-and-leaf diagram": {
+   "uz": "poya va barg diagrammasi",
+   "ru": "диаграмма «ствол и листья»"
+  },
+  "cumulative frequency": {
+   "uz": "jamlangan chastota",
+   "ru": "накопленная частота"
+  },
+  "key (of a diagram)": {
+   "uz": "shartli belgi (kalit)",
+   "ru": "ключ (условное обозначение)"
+  },
+  "frequency density": {
+   "uz": "chastota zichligi",
+   "ru": "плотность частоты"
+  },
+  "frequency table": {
+   "uz": "chastotalar jadvali",
+   "ru": "таблица частот"
+  },
+  "modal class": {
+   "uz": "modal interval",
+   "ru": "модальный интервал"
+  },
+  "population": {
+   "uz": "bosh to‘plam",
+   "ru": "генеральная совокупность (генеральное множество)"
+  },
+  "show that": {
+   "uz": "ko‘rsating",
+   "ru": "покажите, что"
+  },
+  "frequency": {
+   "uz": "chastota",
+   "ru": "частота"
+  },
+  "histogram": {
+   "uz": "gistogramma",
+   "ru": "гистограмма"
+  },
+  "more than": {
+   "uz": "dan ko‘p",
+   "ru": "больше"
+  },
+  "interval": {
+   "uz": "oraliq",
+   "ru": "промежуток"
+  },
+  "raw data": {
+   "uz": "boshlang‘ich ma’lumotlar",
+   "ru": "исходные данные"
+  },
+  "at least": {
+   "uz": "kamida",
+   "ru": "не менее"
+  },
+  "working": {
+   "uz": "yechim jarayoni",
+   "ru": "ход решения"
+  },
+  "x-axis": {
+   "uz": "Ox o‘qi (abssissalar o‘qi)",
+   "ru": "ось Ox (ось абсцисс)"
+  },
+  "y-axis": {
+   "uz": "Oy o‘qi (ordinatalar o‘qi)",
+   "ru": "ось Oy (ось ординат)"
+  },
+  "sector": {
+   "uz": "sektor",
+   "ru": "сектор"
+  },
+  "marks": {
+   "uz": "ballar",
+   "ru": "баллы"
+  },
+  "data": {
+   "uz": "ma’lumotlar",
+   "ru": "данные"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  },
+  "mode": {
+   "uz": "moda",
+   "ru": "мода"
+  }
+ },
+ "texts": {
+  "t06025": "How may the seller benefit if the numbers 12, 16, 7, 8, 21, 4, 11, 6, 5 and 10 are used to draw the stem-and-leaf diagram instead of the actual numbers of tiles?",
+  "t06026": "Sum = 100 shows that 11 boxes of 100 tiles could be offered for sale.",
+  "t06027": "A charity group's target is to raise a certain amount of money in a year. At the end of the first month the group raised 36% of the target amount, and at the end of each subsequent month they manage to raise exactly half of the amount outstanding.",
+  "t06028": "How many months will it take the group to raise 99% of the money?",
+  "t06029": "7 months",
+  "t06030": "Months =",
+  "t06031": "Name a type of representation that will show that the group fails to reach its target by the end of the year. Explain how this fact would be shown in the representation.",
+  "t06032": "Percentage ⟦0⟧ graph; passes below the point (12, 100).",
+  "t06033": "University students measured the heights of the 54 trees in the grounds of a primary school. As part of a talk on conservation at a school assembly, the students have decided to present their data using one of the following diagrams.",
+  "t06034": "A histogram showing frequency density against heights of trees (m) from 0 to 8, and a pie chart showing proportion of short, medium, and tall trees with a key: 2 to 3 m is red, 3 to 5 m is grey, 5 to 8 m is blue.",
+  "t06035": "Give one disadvantage of using each of the representations shown.",
+  "t06036": "Histogram: Frequency density may be mistaken for frequency.\nPie chart: does not show numbers of trees.",
+  "t06037": "Name and describe a different type of representation that would be appropriate for the audience, and that has none of the disadvantages given in part a.",
+  "t06038": "Pictogram: short, medium, tall; two, three and four symbols, each for six trees, plus a key.\nShows 12, 18, 24 and a total of 54 trees.",
+  "t06039": "The percentage scores of 40 candidates who took a Health and Safety test are given:\n77 44 65 84 52 60 35 83 68 66 50 68 65 57 60 50 93 38 46 55\n45 69 61 64 40 66 91 59 61 74 70 75 42 65 85 63 73 84 68 30",
+  "t06040": "Construct a frequency table by grouping the data into seven classes with equal-width intervals, where the first class is 30–39. Label this as Table 1.",
+  "t06041": "Table with headers Score (%) [30-39, 40-49, 50-59, 60-69, 70-79, 80-89, 90-99] and Frequency [3, 5, 6, 15, 5, 4, 2].",
+  "t06042": "It is proposed that each of the 40 candidates is awarded one of three grades, A, B or C. Construct a new frequency table that matches with this proposal. Label this as Table 2.",
+  "t06043": "Table with headers Grade [C, B, A] and Frequency [8, 26, 6]. Any three valid, non-zero frequencies that sum to 40.",
+  "t06044": "A student plans to display all three versions of the data (i.e. the raw data, the data in Table 1 and the data in Table 2) in separate stem-and-leaf diagrams.\nFor which version(s) of the data would this not be appropriate? Suggest an alternative type of representation in each case.",
+  "t06045": "Raw: stem-and-leaf diagram is appropriate.\nTables 1 and 2 do not show raw marks, so these diagrams are not appropriate.\nTable 1: Any suitable for grouped discrete data; e.g. histogram.\nTable 2: Any suitable for qualitative data.",
+  "t06046": "Last year Tom renovated an old building during which he worked for at least 9 hours each week. By plotting four points in a graph, he has represented the time he spent working.",
+  "t06047": "A line graph showing cumulative frequency (No. weeks) on the y-axis from 49 to 52, against Time spent working (hours) on the x-axis from 34 to 44. Points plotted at (34, 49), (39, 50), (42, 51), (44, 52).",
+  "t06048": "What can you say about the time that Tom spent working on the basis of this graph?",
+  "t06049": "E.g. He worked for less than 34 hours in 49 weeks, and for more than 34 hours in 3 weeks.",
+  "t06050": "Explain why Tom's graph might be considered to be misleading.",
+  "t06051": "It may appear that Tom worked for more than 34 hours in a significant number of weeks.",
+  "t06052": "Name the different types of representation that are suitable for displaying the amount of time that Tom worked each week throughout the year.\nConsider the benefits of each type of representation and then fully describe (but do not draw) the one you believe to be the most suitable.",
+  "t06053": "Histogram: boundaries at 9, 34 and 44; densities ⟦0⟧ and ⟦1⟧.\nPie chart: sector angles ⟦2⟧ and ⟦3⟧.\nBar chart: frequencies 49 and 3.\nSectional percentage bar chart: ⟦4⟧ and ⟦5⟧.",
+  "t06054": "The following table shows the focal lengths, ⟦0⟧, of the 84 zoom lenses sold by a shop. For example, there are 18 zoom lenses that can be set to any focal length between 24 and ⟦1⟧.\n\n\n⟦2⟧\n",
+  "t06055": "What feature of the data does not allow them to be displayed in a histogram?",
+  "t06056": "Some classes overlap (are not continuous).",
+  "t06057": "What type of diagram could you use to illustrate the data? Explain clearly how you would do this.",
+  "t06058": "Refer to focal lengths as, say, A to E in a key.\nPie chart: sector angles ⟦0⟧.\nBar chart or vertical line graph: heights 18, 30, 18, 12, 6.\nPictogram: symbol for 1, 3 or 6 lenses.",
+  "t06059": "The following table shows estimates, in hundred thousands, of the number of people living in poverty and the populations, in millions, of the countries where they live. (Source: World Bank 2011/12)\n\n\n⟦0⟧\n\nRepresent, in a single diagram, the actual numbers and the relative poverty that exists in these countries.\nIn what way do the two sets of data in your representation give very different pictures of the poverty levels that exist? Which is the better representation to use and why?",
+  "t06060": "Table showing % of population for C: 14.4, SL: 8.9, Ma: 3.8, G: 17.7, Mo: 27.4. Bar chart of both sets. Mongolia, for example, has the lowest number, but the highest percentage, of people living in poverty.",
+  "t06061": "Find the mode(s) of the following sets of numbers.",
+  "t06062": "No mode",
+  "t06063": "⟦0⟧ and ⟦1⟧",
+  "t06064": "modes =",
+  "t06065": "Which of the eleven words in this sentence is the mode?",
+  "t06066": "‘The’ is the mode.",
+  "t06067": "Identify the mode of ⟦0⟧ and of ⟦1⟧ in the following tables.\n\n⟦2⟧\n\n⟦3⟧",
+  "t06068": "⟦0⟧ for ⟦1⟧; ⟦2⟧ for ⟦3⟧.",
+  "t06069": "mode of x =",
+  "t06070": "mode of y =",
+  "t06071": "Find the modal class for ⟦0⟧ and for ⟦1⟧ in the following tables.\n\n⟦2⟧\n\n⟦3⟧",
+  "t06072": "⟦0⟧ for ⟦1⟧; ⟦2⟧ for ⟦3⟧.",
+  "t06073": "A small company sells glass, which it cuts to size to fit into window frames. How could the company benefit from knowing the modal size of glass its customers purchase?",
+  "t06074": "Most popular size(s) can be pre-cut to serve customers quickly, which may result in less wastage of materials.",
+  "t06075": "Four classes of continuous data are recorded as ⟦0⟧ and ⟦1⟧. The class ⟦2⟧ has a frequency of 84 and there is no modal class. Find the total frequency of the other three classes.",
+  "t06076": "Total frequency =",
+  "t06077": "Data about the times, in seconds, taken to run 100 metres by ⟦0⟧ adults are given in the following table.\n\n⟦1⟧\n\nBy first investigating the possible values of ⟦2⟧ and of ⟦3⟧, find the largest possible value of ⟦4⟧, given that the modal class contains the slowest runners.",
+  "t06078": "largest possible value of n =",
+  "t06079": "Three classes of continuous data are given as ⟦0⟧ and ⟦1⟧. The frequency densities of the classes ⟦2⟧ and ⟦3⟧ are in the ratio ⟦4⟧ and the total frequency of these two classes is 120. Find the least possible frequency of the modal class, given that the modal class is ⟦5⟧.",
+  "t06080": "least possible frequency =",
+  "t06081": "Calculate the mean of the following sets of numbers:",
+  "t06082": "⟦0⟧ and ⟦1⟧",
+  "t06083": "Mean =",
+  "t06084": "⟦0⟧ and ⟦1⟧",
+  "t06085": "⟦0⟧ and ⟦1⟧.",
+  "t06086": "The mean of ⟦0⟧ and ⟦1⟧ is ⟦2⟧. Find the possible values of ⟦3⟧."
+ }
+}

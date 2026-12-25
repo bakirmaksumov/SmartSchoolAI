@@ -1,0 +1,262 @@
+{
+ "glossary": {
+  "significant figures": {
+   "uz": "qiymatli raqamlar",
+   "ru": "значащие цифры"
+  },
+  "normal (to a curve)": {
+   "uz": "normal",
+   "ru": "нормаль"
+  },
+  "inverse function": {
+   "uz": "teskari funksiya",
+   "ru": "обратная функция"
+  },
+  "stationary point": {
+   "uz": "statsionar (kritik) nuqta",
+   "ru": "стационарная (критическая) точка"
+  },
+  "differentiation": {
+   "uz": "differensiallash",
+   "ru": "дифференцирование"
+  },
+  "range (of data)": {
+   "uz": "variatsiya kengligi",
+   "ru": "размах"
+  },
+  "transformation": {
+   "uz": "almashtirish",
+   "ru": "преобразование"
+  },
+  "in terms of": {
+   "uz": "orqali ifodalang",
+   "ru": "через (выразите через)"
+  },
+  "translation": {
+   "uz": "parallel ko‘chirish",
+   "ru": "параллельный перенос"
+  },
+  "coordinates": {
+   "uz": "koordinatalar",
+   "ru": "координаты"
+  },
+  "symmetrical": {
+   "uz": "simmetrik",
+   "ru": "симметричный"
+  },
+  "expression": {
+   "uz": "ifoda",
+   "ru": "выражение"
+  },
+  "reflection": {
+   "uz": "simmetrik aks ettirish",
+   "ru": "отражение"
+  },
+  "show that": {
+   "uz": "ko‘rsating",
+   "ru": "покажите, что"
+  },
+  "perimeter": {
+   "uz": "perimetr",
+   "ru": "периметр"
+  },
+  "exit test": {
+   "uz": "yakuniy test",
+   "ru": "итоговый тест"
+  },
+  "equation": {
+   "uz": "tenglama",
+   "ru": "уравнение"
+  },
+  "variable": {
+   "uz": "o‘zgaruvchi",
+   "ru": "переменная"
+  },
+  "constant": {
+   "uz": "o‘zgarmas",
+   "ru": "постоянная"
+  },
+  "function": {
+   "uz": "funksiya",
+   "ru": "функция"
+  },
+  "parallel": {
+   "uz": "parallel",
+   "ru": "параллельный"
+  },
+  "triangle": {
+   "uz": "uchburchak",
+   "ru": "треугольник"
+  },
+  "sequence": {
+   "uz": "ketma-ketlik",
+   "ru": "последовательность"
+  },
+  "exercise": {
+   "uz": "mashq",
+   "ru": "упражнение"
+  },
+  "mapping": {
+   "uz": "akslantirish",
+   "ru": "отображение"
+  },
+  "stretch": {
+   "uz": "cho‘zish",
+   "ru": "растяжение"
+  },
+  "outcome": {
+   "uz": "elementar hodisa",
+   "ru": "элементарное событие (исход)"
+  },
+  "verify": {
+   "uz": "tekshiring",
+   "ru": "проверьте"
+  },
+  "vertex": {
+   "uz": "uch (parabola uchi)",
+   "ru": "вершина"
+  },
+  "domain": {
+   "uz": "aniqlanish sohasi",
+   "ru": "область определения"
+  },
+  "x-axis": {
+   "uz": "Ox o‘qi (abssissalar o‘qi)",
+   "ru": "ось Ox (ось абсцисс)"
+  },
+  "radius": {
+   "uz": "radius",
+   "ru": "радиус"
+  },
+  "range": {
+   "uz": "qiymatlar sohasi",
+   "ru": "множество значений"
+  },
+  "curve": {
+   "uz": "egri chiziq",
+   "ru": "кривая"
+  },
+  "area": {
+   "uz": "yuza",
+   "ru": "площадь"
+  },
+  "term": {
+   "uz": "had",
+   "ru": "член"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t02304": "Look for ⟦0⟧ of something: the new equation is ⟦1⟧.",
+  "t02305": "A factor inside the bracket: a horizontal stretch.",
+  "t02306": "Stretch factor ⟦0⟧, parallel to the ⟦1⟧-axis",
+  "t02307": "Inside factor 2 gives stretch factor ⟦0⟧.",
+  "t02308": "⟦0⟧ is stretched parallel to the ⟦1⟧-axis with stretch factor 3. Give the new equation.",
+  "t02309": "Outside the function.",
+  "t02310": "⟦0⟧ passes through ⟦1⟧. Through which point does ⟦2⟧ pass?",
+  "t02311": "⟦0⟧-coordinates are divided by 3.",
+  "t02312": "Combined transformations",
+  "t02313": "Two or more transformations: the order can change the result.",
+  "t02314": "Outside: follow the arithmetic",
+  "t02315": "For ⟦0⟧ the output is multiplied first, then ⟦1⟧ is added: stretch, then translate. Translating first would give ⟦2⟧.",
+  "t02316": "Inside: undo in reverse",
+  "t02317": "For ⟦0⟧, write ⟦1⟧: translate by ⟦2⟧ then stretch by ⟦3⟧ — or stretch first and then translate by ⟦4⟧.",
+  "t02318": "Horizontal and vertical are independent",
+  "t02319": "A change inside and a change outside can be done in either order.",
+  "t02320": "Check with a point",
+  "t02321": "Track one point, e.g. the vertex, through each step and compare with the final equation.",
+  "t02322": "y = x², y = 2x² and y = 2x² − 3",
+  "t02323": "Stretch by 2 (dashed), then translate by ⟦0⟧.",
+  "t02324": "Building an equation from two transformations",
+  "t02325": "The graph of ⟦0⟧ is reflected in the ⟦1⟧-axis and then translated by ⟦2⟧. Write the new equation in terms of ⟦3⟧, and describe what happens to the point ⟦4⟧.",
+  "t02326": "Reflection in the ⟦0⟧-axis.",
+  "t02327": "Then add 4 to every output.",
+  "t02328": "Track the point through both steps.",
+  "t02329": "⟦0⟧ is translated by ⟦1⟧ and then stretched parallel to the ⟦2⟧-axis with factor 3. Give the new equation.",
+  "t02330": "Translate inside, then multiply the whole output.",
+  "t02331": "The vertex of ⟦0⟧ is ⟦1⟧. Find the vertex of ⟦2⟧.",
+  "t02332": "Double the ⟦0⟧-coordinate, then subtract 1.",
+  "t02333": "Translating before stretching",
+  "t02334": "⟦0⟧: translate by ⟦1⟧, then stretch parallel to the ⟦2⟧-axis, factor 2.",
+  "t02335": "That order gives ⟦0⟧. Either stretch first then translate by ⟦1⟧, or translate by ⟦2⟧ first and then stretch.",
+  "t02336": "Which sequence gives ⟦0⟧?",
+  "t02337": "Translate ⟦0⟧, then stretch factor 2",
+  "t02338": "Stretch factor 2, then translate ⟦0⟧",
+  "t02339": "Stretch factor 6, then translate ⟦0⟧",
+  "t02340": "Follow the arithmetic: multiply, then add.",
+  "t02341": "Stretch then translate gives ⟦0⟧ then ⟦1⟧.",
+  "t02342": "Composite",
+  "t02343": "Inverse",
+  "t02344": "Graph of the inverse",
+  "t02345": "Translations",
+  "t02346": "⟦0⟧ means the function g acts on ⟦1⟧ first, then f acts on the result.",
+  "t02347": "fg only exists if the range of g is contained within the domain of f.\nIn general, ⟦0⟧.\n⟦1⟧ means you apply the function f twice.",
+  "t02348": "⟦0⟧\nThe domain of ⟦1⟧ is the range of ⟦2⟧.\nThe range of ⟦3⟧ is the domain of ⟦4⟧.",
+  "t02349": "An inverse function ⟦0⟧ exists if, and only if, the function ⟦1⟧ is a one-one mapping.",
+  "t02350": "The graphs of f and ⟦0⟧ are reflections of each other in the line ⟦1⟧.\nThis is because ⟦2⟧\nWhen a function f is self-inverse, the graph of f will be symmetrical about the line ⟦3⟧.",
+  "t02351": "The graph of ⟦0⟧ is a translation of the graph ⟦1⟧ by the vector ⟦2⟧.",
+  "t02352": "The graph of ⟦0⟧ is a translation of the graph ⟦1⟧ by the vector ⟦2⟧.",
+  "t02353": "The graph of ⟦0⟧ is a translation of the graph ⟦1⟧ by the vector ⟦2⟧.",
+  "t02354": "The graph of ⟦0⟧ is a reflection of the graph ⟦1⟧ in the ⟦2⟧-axis.",
+  "t02355": "The graph of ⟦0⟧ is a reflection of the graph ⟦1⟧ in the ⟦2⟧-axis.",
+  "t02356": "The graph of ⟦0⟧ is a stretch of the graph ⟦1⟧ with stretch factor ⟦2⟧ parallel to the ⟦3⟧-axis.",
+  "t02357": "The graph of ⟦0⟧ is a stretch of the graph ⟦1⟧ with stretch factor ⟦2⟧ parallel to the ⟦3⟧-axis.",
+  "t02358": "• When two vertical transformations or two horizontal transformations are combined, the order in which they are applied may affect the outcome.\n• When one horizontal and one vertical transformation are combined, the order in which they are applied does **not** affect the outcome.",
+  "t02359": "Vertical transformations follow the ‘normal’ order of operations, as used in arithmetic.",
+  "t02360": "Horizontal transformations follow the **opposite** order to the ‘normal’ order of operations, as used in arithmetic.",
+  "t02361": "Exit test · Further differentiation",
+  "t02362": "The End-of-chapter review exercise of the coursebook. Typed answers are marked when you hand in; “show that” answers are marked by your teacher. Exact answers or 3 significant figures.",
+  "t02363": "End-of-chapter review exercise 8",
+  "t02364": "The volume of a spherical balloon is increasing at a constant rate of 40 cm³ per second. [The volume, ⟦0⟧, of a sphere with radius ⟦1⟧ is ⟦2⟧.]",
+  "t02365": "Find the rate of increase of the radius of the balloon when the radius is 15 cm.",
+  "t02366": "dr/dt =",
+  "t02367": "cm s⁻¹",
+  "t02368": "exact (π) or 3 s.f.",
+  "t02369": "⟦0⟧: ⟦1⟧ cm s⁻¹.",
+  "t02370": "An oil pipeline under the sea is leaking oil and a circular patch of oil has formed on the surface of the sea. At midday the radius of the patch of oil is 50 m and is increasing at a rate of 3 metres per hour.",
+  "t02371": "Find the rate at which the area of the oil is increasing at midday.",
+  "t02372": "dA/dt =",
+  "t02373": "m² per hour",
+  "t02374": "A curve has equation ⟦0⟧. Show that the curve has a stationary point at ⟦1⟧ and determine its nature.",
+  "t02375": "nature:",
+  "t02376": "maximum",
+  "t02377": "M1 ⟦0⟧. A1 ⟦1⟧ at ⟦2⟧. M1 ⟦3⟧. A1 negative. A1 maximum.",
+  "t02378": "⟦0⟧; ⟦1⟧: a maximum.",
+  "t02379": "A watermelon is assumed to be spherical in shape while it is growing. Its mass, ⟦0⟧ kg, and radius, ⟦1⟧ cm, are related by the formula ⟦2⟧, where ⟦3⟧ is a constant. It is also assumed that the radius is increasing at a constant rate of 0.1 centimetres per day. On a particular day the radius is 10 cm and the mass is 3.2 kg.",
+  "t02380": "Find the value of ⟦0⟧ and the rate at which the mass is increasing on this day.",
+  "t02381": "dM/dt =",
+  "t02382": "kg per day",
+  "t02383": "⟦0⟧: ⟦1⟧; ⟦2⟧ kg per day.",
+  "t02384": "The diagram shows the curve ⟦0⟧ and the points ⟦1⟧ and ⟦2⟧. The point ⟦3⟧ lies on the curve and ⟦4⟧ is parallel to the ⟦5⟧-axis.",
+  "t02385": "The curve y = 2x² with X(−2, 0) and P(p, 0) on the x-axis and Q on the curve above P; triangle XPQ",
+  "t02386": "Express the area, ⟦0⟧, of triangle ⟦1⟧ in terms of ⟦2⟧.",
+  "t02387": "The point ⟦0⟧ moves along the ⟦1⟧-axis at a constant rate of 0.02 units per second and ⟦2⟧ moves along the curve so that ⟦3⟧ remains parallel to the ⟦4⟧-axis. Find the rate at which ⟦5⟧ is increasing when ⟦6⟧.",
+  "t02388": "units² per second",
+  "t02389": "A farmer divides a rectangular piece of land into 8 equal-sized rectangular sheep pens as shown in the diagram. Each sheep pen measures ⟦0⟧ m by ⟦1⟧ m and is fully enclosed by metal fencing. The farmer uses 480 m of fencing.",
+  "t02390": "A rectangle divided into 8 equal pens, 4 across and 2 down; each pen is x m by y m",
+  "t02391": "Show that the total area of land used for the sheep pens, ⟦0⟧ m², is given by ⟦1⟧.",
+  "t02392": "M1 fencing ⟦0⟧. M1 ⟦1⟧. A1 ⟦2⟧.",
+  "t02393": "⟦0⟧, so ⟦1⟧ and ⟦2⟧.",
+  "t02394": "Given that ⟦0⟧ and ⟦1⟧ can vary, find the dimensions of each sheep pen for which the value of ⟦2⟧ is a maximum. (There is no need to verify that the value of ⟦3⟧ is a maximum.)",
+  "t02395": "⟦0⟧: ⟦1⟧, ⟦2⟧: each pen 20 m by 24 m.",
+  "t02396": "The variables ⟦0⟧, ⟦1⟧ and ⟦2⟧ can take only positive values and are such that ⟦3⟧ and ⟦4⟧.",
+  "t02397": "Show that ⟦0⟧.",
+  "t02398": "B1 substitutes ⟦0⟧.",
+  "t02399": "⟦0⟧, so ⟦1⟧.",
+  "t02400": "Find the stationary value of ⟦0⟧ and determine its nature.",
+  "t02401": "stationary value z =",
+  "t02402": "⟦0⟧: ⟦1⟧, ⟦2⟧; ⟦3⟧: a minimum.",
+  "t02403": "The diagram shows the dimensions in metres of an L-shaped garden. The perimeter of the garden is 48 m.",
+  "t02404": "An L-shaped garden: bottom 4x, left side y, top of the long part 3x, inner step 2y, top x, right side 3y",
+  "t02405": "Find an expression for ⟦0⟧ in terms of ⟦1⟧.",
+  "t02406": "Given that the area of the garden is ⟦0⟧ m², show that ⟦1⟧.",
+  "t02407": "Given that ⟦0⟧ can vary, find the maximum area of the garden, showing that this is a maximum value rather than a minimum value.",
+  "t02408": "maximum A =",
+  "t02409": "⟦0⟧: ⟦1⟧, ⟦2⟧; ⟦3⟧: a maximum.",
+  "t02410": "A curve has equation ⟦0⟧.",
+  "t02411": "Find ⟦0⟧ and ⟦1⟧."
+ }
+}

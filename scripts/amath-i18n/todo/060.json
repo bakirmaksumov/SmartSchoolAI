@@ -1,0 +1,187 @@
+{
+ "glossary": {
+  "probability distribution table": {
+   "uz": "taqsimot jadvali",
+   "ru": "таблица распределения"
+  },
+  "discrete random variable": {
+   "uz": "diskret tasodifiy miqdor",
+   "ru": "дискретная случайная величина"
+  },
+  "probability distribution": {
+   "uz": "ehtimolliklar taqsimoti",
+   "ru": "распределение вероятностей"
+  },
+  "significant figures": {
+   "uz": "qiymatli raqamlar",
+   "ru": "значащие цифры"
+  },
+  "without replacement": {
+   "uz": "qaytarmasdan",
+   "ru": "без возвращения"
+  },
+  "standard deviation": {
+   "uz": "standart chetlanish",
+   "ru": "стандартное отклонение"
+  },
+  "fair (coin, die)": {
+   "uz": "simmetrik (tanga, kubik)",
+   "ru": "правильный (монета, кубик)"
+  },
+  "random variable": {
+   "uz": "tasodifiy miqdor",
+   "ru": "случайная величина"
+  },
+  "probability": {
+   "uz": "ehtimollik",
+   "ru": "вероятность"
+  },
+  "die (dice)": {
+   "uz": "o‘yin kubigi",
+   "ru": "игральная кость"
+  },
+  "population": {
+   "uz": "bosh to‘plam",
+   "ru": "генеральная совокупность (генеральное множество)"
+  },
+  "show that": {
+   "uz": "ko‘rsating",
+   "ru": "покажите, что"
+  },
+  "deviation": {
+   "uz": "chetlanish",
+   "ru": "отклонение"
+  },
+  "at random": {
+   "uz": "tasodifiy ravishda",
+   "ru": "случайным образом"
+  },
+  "variable": {
+   "uz": "o‘zgaruvchi",
+   "ru": "переменная"
+  },
+  "constant": {
+   "uz": "o‘zgarmas",
+   "ru": "постоянная"
+  },
+  "at least": {
+   "uz": "kamida",
+   "ru": "не менее"
+  },
+  "outcome": {
+   "uz": "elementar hodisa",
+   "ru": "элементарное событие (исход)"
+  },
+  "spinner": {
+   "uz": "aylanuvchi strelka (spinner)",
+   "ru": "вертушка (спиннер)"
+  },
+  "at most": {
+   "uz": "ko‘pi bilan",
+   "ru": "не более"
+  },
+  "centre": {
+   "uz": "markaz",
+   "ru": "центр"
+  },
+  "biased": {
+   "uz": "nosimmetrik",
+   "ru": "несимметричный"
+  },
+  "hence": {
+   "uz": "bundan foydalanib",
+   "ru": "отсюда"
+  },
+  "state": {
+   "uz": "yozing (ko‘rsating)",
+   "ru": "укажите"
+  },
+  "trial": {
+   "uz": "sinov",
+   "ru": "испытание"
+  }
+ },
+ "texts": {
+  "t06996": "Explain why only one of your solutions is valid.",
+  "t06997": "⟦0⟧ gives ⟦1⟧.",
+  "t06998": "Find ⟦0⟧.",
+  "t06999": "The probability that a boy succeeds with each basketball shot is ⟦0⟧. He takes two shots and the discrete random variable ⟦1⟧ represents the number of successful shots.\nShow that ⟦2⟧ and draw up the probability distribution table for ⟦3⟧.",
+  "t07000": "At a garden centre, there is a display of roses: 25 are red, 20 are white, 15 are pink and 5 are orange. Three roses are chosen at random.",
+  "t07001": "Show that the probability of selecting three red roses is approximately ⟦0⟧.",
+  "t07002": "Draw up the probability distribution table for the number of red roses selected.",
+  "t07003": "Find the probability that at least one red rose is selected.",
+  "t07004": "Three vehicles from a company's six trucks, five vans, three cars and one motorbike are randomly selected and tested for roadworthiness.",
+  "t07005": "Show that the probability of selecting three vans is ⟦0⟧.",
+  "t07006": "Draw up the probability distribution table for the number of vans selected.",
+  "t07007": "Find the probability that, at most, one van is selected.",
+  "t07008": "Five grapes are randomly selected without replacement from a bag containing one red grape and six green grapes.\nName and list the possible values of two discrete random variables in this situation.\nState the relationship between the values of your two variables.",
+  "t07009": "Number of red grapes selected (⟦0⟧); ⟦1⟧\nNumber of green grapes selected (⟦2⟧); ⟦3⟧\n⟦4⟧",
+  "t07010": "A pack of five DVDs contains three movies and two documentaries. Three DVDs are selected and the following table shows the probability distribution for ⟦0⟧, the number of movies selected.\n\n⟦1⟧\n\nDraw up the probability distribution table for ⟦2⟧, the number of documentaries selected.",
+  "t07011": "In a particular country, ⟦0⟧ of the population is right-handed and ⟦1⟧ of the population has red hair. Two people are randomly selected from the population. Draw up the probability distribution for ⟦2⟧, the number of right-handed, red-haired people selected, and state what assumption must be made in order to do this.",
+  "t07012": "⟦0⟧\n\nHair colour and handedness are independent.",
+  "t07013": "A fair 4-sided die, numbered 1, 2, 3 and 5, is rolled twice. The random variable ⟦0⟧ is the sum of the two numbers on which the die comes to rest.",
+  "t07014": "Show that ⟦0⟧.",
+  "t07015": "Draw up the probability distribution table for ⟦0⟧, and find ⟦1⟧.",
+  "t07016": "There are eight letters in a post box, and five of them are addressed to Mr Nut. Mr Nut removes four letters at random from the box.",
+  "t07017": "Find the probability that none of the selected letters are addressed to Mr Nut.",
+  "t07018": "Draw up the probability distribution table for ⟦0⟧, the number of selected letters that are addressed to Mr Nut.",
+  "t07019": "Describe one significant feature of a vertical line graph or bar chart that could be used to represent the probability distribution for ⟦0⟧.",
+  "t07020": "A discrete random variable ⟦0⟧ is such that ⟦1⟧. Given that ⟦2⟧, find the value of the constant ⟦3⟧.",
+  "t07021": "⟦0⟧ is a discrete random variable and ⟦1⟧.",
+  "t07022": "Given that ⟦0⟧, find the value of the constant ⟦1⟧.",
+  "t07023": "Hence, find ⟦0⟧.",
+  "t07024": "Four books are randomly selected from a box containing 10 novels, 10 reference books and 5 dictionaries. The random variable ⟦0⟧ represents the number of novels selected.",
+  "t07025": "Find the value of ⟦0⟧, correct to 3 significant figures.",
+  "t07026": "Without further calculation, state which of ⟦0⟧ or ⟦1⟧ is more likely. Explain the reasons for your answer.",
+  "t07027": "⟦0⟧ is more likely than ⟦1⟧;\n⟦2⟧ each time a book is selected.",
+  "t07028": "In a game, a fair 4-sided spinner with edges labelled 0, 1, 2 and 3 is spun. If a player spins 1, 2 or 3, then that is their score. If a player scores 0, then they spin a fair triangular spinner with edges labelled 0, 1 and 2, and the number they spin is their score. Let the variable ⟦0⟧ represent a player's score.",
+  "t07029": "Show that ⟦0⟧.",
+  "t07030": "Draw up the probability distribution table for ⟦0⟧, and find the probability that ⟦1⟧ is a prime number.",
+  "t07031": "A biased coin is tossed three times. The probability distribution for ⟦0⟧, the number of heads obtained, is shown in the following table.\n\n⟦1⟧",
+  "t07032": "Find the probability of obtaining a head each time the coin is tossed.",
+  "t07033": "Give another discrete random variable that is related to these trials, and calculate the probability that its value is greater than the value of ⟦0⟧.",
+  "t07034": "The number of tails obtained, but many others are possible, such as ⟦0⟧ and ⟦1⟧.\n⟦2⟧",
+  "t07035": "Two ordinary fair dice are rolled. A score of 3 points is awarded if exactly one die shows an odd number and there is also a difference of 1 between the two numbers obtained. A player who rolls two even numbers is awarded a score of 2 points, otherwise a player scores 1 point.",
+  "t07036": "Draw up the probability distribution table for ⟦0⟧, the number of points awarded.",
+  "t07037": "Find the probability that a player scores 3 points, given that the sum of the numbers on their two dice is greater than 9.",
+  "t07038": "The discrete random variable ⟦0⟧ is such that ⟦1⟧.",
+  "t07039": "Given that ⟦0⟧, find the value of the constant ⟦1⟧.",
+  "t07040": "Hence, find ⟦0⟧.",
+  "t07041": "The probability distribution for the random variable ⟦0⟧ is given in the following table.\n\nCalculate ⟦1⟧ and ⟦2⟧.",
+  "t07042": "Probability distribution table for random variable X.",
+  "t07043": "Var(X) =",
+  "t07044": "The probability distribution for the random variable ⟦0⟧ is given in the following table.",
+  "t07045": "Probability distribution table for random variable Y.",
+  "t07046": "Find the value of ⟦0⟧.",
+  "t07047": "Calculate ⟦0⟧ and the standard deviation of ⟦1⟧.",
+  "t07048": "SD(Y) =",
+  "t07049": "The random variable ⟦0⟧ is such that ⟦1⟧. Given that the four possible values of ⟦2⟧ are equiprobable, find ⟦3⟧ and ⟦4⟧.",
+  "t07050": "Var(T) =",
+  "t07051": "The following table shows the probability distribution for the random variable ⟦0⟧.\n\nGiven that ⟦1⟧, find the value of ⟦2⟧ and calculate ⟦3⟧.",
+  "t07052": "Probability distribution table for random variable V.",
+  "t07053": "Var(V) =",
+  "t07054": "⟦0⟧ is a random variable such that ⟦1⟧. Given that ⟦2⟧ is proportional to ⟦3⟧, show that ⟦4⟧ and find ⟦5⟧.",
+  "t07055": "Var(R) =",
+  "t07056": "The probability distribution for the random variable ⟦0⟧ is given in the following table.\n\nGiven that ⟦1⟧, find ⟦2⟧ and evaluate ⟦3⟧.",
+  "t07057": "Probability distribution table for random variable W.",
+  "t07058": "Var(W) =",
+  "t07059": "The possible outcomes from a business venture are graded from 5 to 1, as shown in the following table.",
+  "t07060": "Table of grades, outcomes and probabilities.",
+  "t07061": "Calculate the expected grade and use it to describe the expected outcome of the venture. Find the standard deviation and explain what it gives a measure of in this case.",
+  "t07062": "⟦0⟧; A smallish profit.\n⟦1⟧; variability of the profit.",
+  "t07063": "E(grade) =",
+  "t07064": "SD(grade) =",
+  "t07065": "Investigate the expected outcome and the standard deviation when the grading is reversed (i.e. high profit is graded 1, and so on). Compare these outcomes with those from part a.",
+  "t07066": "⟦0⟧\nBoth are unchanged.",
+  "t07067": "Two ordinary fair dice are rolled. The discrete random variable ⟦0⟧ is the lowest common multiple of the two numbers rolled.",
+  "t07068": "Draw up the probability distribution table for ⟦0⟧.",
+  "t07069": "See table in answers.",
+  "t07070": "Find ⟦0⟧ and ⟦1⟧.",
+  "t07071": "Calculate ⟦0⟧.",
+  "t07072": "In a game, a player attempts to hit a target by throwing three darts. With each throw, a player has a ⟦0⟧ chance of hitting the target.",
+  "t07073": "Draw up the probability distribution table for ⟦0⟧, the number of times the target is hit in a game.",
+  "t07074": "How many times is the target expected to be hit in 1000 games?",
+  "t07075": "900 times",
+  "t07076": "Two students are randomly selected from a class of ⟦0⟧ girls and ⟦1⟧ boys."
+ }
+}

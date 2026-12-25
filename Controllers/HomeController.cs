@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -23,10 +24,14 @@ public class HomeController : Controller
     private Guid CurrentUserId =>
         Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
+    // An administrator's home is the school-wide Admin Overview. (An account has one role: the teacher dashboard and the
+    // teacher pages it links to are the Teacher role's.)
     public async Task<IActionResult> Index()
     {
         if (User.IsInRole("Student"))
             return RedirectToAction("Index", "Student");
+        if (User.IsInRole(Role.Admin))
+            return RedirectToAction("Index", "Admin");
 
         var teacherId = CurrentUserId;
 
@@ -59,6 +64,9 @@ public class HomeController : Controller
 
         ViewBag.AverageScore = scores.Count > 0 ? (int)scores.Average() : 0;
 
+        // Same query as the list it links to (Assignments/Review), so the number and the list always agree.
+        ViewBag.NeedsReview = await AssignmentsController.ReviewQueueQuery(_db, teacherId).CountAsync();
+
         ViewBag.RecentAssignments = await _db.Assignments
             .Include(a => a.Class)
             .Include(a => a.StudentResults)
@@ -73,20 +81,26 @@ public class HomeController : Controller
                 Type             = a.Type.ToString(),
                 Status           = a.Status.ToString().ToLower(),
                 a.Deadline,
-                SubmissionsCount = a.StudentResults.Count(r => r.IsSubmitted),
-                TotalStudents    = a.Class.ClassStudents.Count
+                // Recipients who handed in at least once, out of everyone the work was given to.
+                SubmissionsCount = a.AssignmentStudents.Count(x => a.StudentResults.Any(r => r.IsSubmitted && r.StudentId == x.StudentId)),
+                TotalStudents    = a.AssignmentStudents.Count
             })
             .ToListAsync();
 
         return View();
     }
 
+    // A JSON body cannot be sent by another site's form without the browser asking first (CORS), so no token is needed;
+    // the size and the rate are capped so the table cannot be flooded.
     [HttpPost]
     [IgnoreAntiforgeryToken]
+    [EnableRateLimiting("activity")]
     public async Task<IActionResult> SubmitSupportTicket([FromBody] SupportTicketRequest request)
     {
         if (string.IsNullOrWhiteSpace(request?.Message))
             return BadRequest(new { success = false, message = "Message is required." });
+        if (request.Message.Length > 4000)
+            return BadRequest(new { success = false, message = "Message is too long." });
 
         var ticket = new SupportTicket
         {

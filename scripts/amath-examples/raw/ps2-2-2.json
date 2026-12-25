@@ -1,0 +1,41 @@
+{
+  "id": "2.2",
+  "complete": true,
+  "pages": [
+    43
+  ],
+  "problem": [
+    {
+      "text": "A typesetter makes, on average, five errors per page of typing."
+    },
+    {
+      "text": "State the assumptions made to model the average number of errors per page as a Poisson distribution.",
+      "part": "a"
+    },
+    {
+      "text": "In a book with 200 pages, on how many pages would you expect to find, at most, two errors?",
+      "part": "b"
+    }
+  ],
+  "answer": [
+    {
+      "text": "Assumptions: errors occur independently,",
+      "part": "a",
+      "note": "Clearly state your assumptions."
+    },
+    {
+      "text": "singly and at random."
+    },
+    {
+      "text": "$X \\sim \\mathrm{Po}(5)$",
+      "part": "b",
+      "note": "First state the random variable. Remember that ‘at most’ means up to and including that value."
+    },
+    {
+      "text": "$\\mathrm{P}(X \\leqslant 2) = \\mathrm{e}^{-5}\\left(1 + 5 + \\dfrac{5^2}{2!}\\right) = 0.124652019\\ldots$"
+    },
+    {
+      "text": "$200 \\times 0.124652019\\ldots = 24.9$ or 25 pages"
+    }
+  ]
+}

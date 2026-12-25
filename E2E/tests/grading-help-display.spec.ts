@@ -360,7 +360,7 @@ test("Hint, Explain and a step's Get help receive the current question and worki
   await expect(bubble.locator("p")).toHaveCount(2);                              // the line break kept
   const hint = (await seen("tutor")).at(-1)!;
   expect(flat(hint.system)).toContain("ONE actionable next move");
-  expect(flat(hint.system)).toContain(`The student is working on Q1: ${transformTitle}`);
+  expect(flat(hint.system)).toContain(`The student is working on question 1: ${transformTitle}`);
   expect(flat(hint.system)).toContain("Student's working:");
   expect(flat(hint.system)).toContain(`1. ${step1}`);
   expect(flat(hint.system)).toContain(`2. ${step2}`);

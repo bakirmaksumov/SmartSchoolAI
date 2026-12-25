@@ -1,0 +1,497 @@
+{
+ "chapter": "pm1-trigonometry",
+ "exercise": "5B",
+ "section": "5.2",
+ "version": 1,
+ "title": "Exercise 5B",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 5,
+  "exercise": "Exercise 5B",
+  "printed": [
+   122,
+   125
+  ],
+  "pdf": [
+   134,
+   137
+  ],
+  "answers": {
+   "printed": [
+    301
+   ],
+   "pdf": [
+    313
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "For each of the following diagrams, find the basic angle of $\\theta$.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "",
+     "answer": "$70^\\circ$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Basic angle ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "70"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "",
+     "answer": "$40^\\circ$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Basic angle ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "40"
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "",
+     "answer": "$20^\\circ$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Basic angle ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "20"
+      }
+     }
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "",
+     "answer": "$40^\\circ$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Basic angle ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "40"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Draw a diagram showing the quadrant in which the rotating line $OP$ lies for each of the following angles. On each diagram, indicate clearly the direction of rotation and state the acute angle that the line $OP$ makes with the $x$-axis.",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "$100^\\circ$",
+     "answer": "2nd quadrant, $80^\\circ$",
+     "inputs": [
+      {
+       "id": "quadrant",
+       "kind": "number",
+       "label": "Quadrant ="
+      },
+      {
+       "id": "angle",
+       "kind": "number",
+       "label": "Acute angle ="
+      }
+     ],
+     "key": {
+      "quadrant": {
+       "value": "2"
+      },
+      "angle": {
+       "value": "80"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "$-100^\\circ$",
+     "answer": "3rd quadrant, $80^\\circ$",
+     "inputs": [
+      {
+       "id": "quadrant",
+       "kind": "number",
+       "label": "Quadrant ="
+      },
+      {
+       "id": "angle",
+       "kind": "number",
+       "label": "Acute angle ="
+      }
+     ],
+     "key": {
+      "quadrant": {
+       "value": "3"
+      },
+      "angle": {
+       "value": "80"
+      }
+     }
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "$310^\\circ$",
+     "answer": "4th quadrant, $50^\\circ$",
+     "inputs": [
+      {
+       "id": "quadrant",
+       "kind": "number",
+       "label": "Quadrant ="
+      },
+      {
+       "id": "angle",
+       "kind": "number",
+       "label": "Acute angle ="
+      }
+     ],
+     "key": {
+      "quadrant": {
+       "value": "4"
+      },
+      "angle": {
+       "value": "50"
+      }
+     }
+    },
+    {
+     "id": "q2d",
+     "label": "d",
+     "prompt": "$-150^\\circ$",
+     "answer": "3rd quadrant, $30^\\circ$",
+     "inputs": [
+      {
+       "id": "quadrant",
+       "kind": "number",
+       "label": "Quadrant ="
+      },
+      {
+       "id": "angle",
+       "kind": "number",
+       "label": "Acute angle ="
+      }
+     ],
+     "key": {
+      "quadrant": {
+       "value": "3"
+      },
+      "angle": {
+       "value": "30"
+      }
+     }
+    },
+    {
+     "id": "q2e",
+     "label": "e",
+     "prompt": "$400^\\circ$",
+     "answer": "1st quadrant, $40^\\circ$",
+     "inputs": [
+      {
+       "id": "quadrant",
+       "kind": "number",
+       "label": "Quadrant ="
+      },
+      {
+       "id": "angle",
+       "kind": "number",
+       "label": "Acute angle ="
+      }
+     ],
+     "key": {
+      "quadrant": {
+       "value": "1"
+      },
+      "angle": {
+       "value": "40"
+      }
+     }
+    },
+    {
+     "id": "q2f",
+     "label": "f",
+     "prompt": "$\\dfrac{2\\pi}{3}$",
+     "answer": "2nd quadrant, $\\dfrac{\\pi}{3}$",
+     "inputs": [
+      {
+       "id": "quadrant",
+       "kind": "number",
+       "label": "Quadrant ="
+      },
+      {
+       "id": "angle",
+       "kind": "number",
+       "label": "Acute angle ="
+      }
+     ],
+     "key": {
+      "quadrant": {
+       "value": "2"
+      },
+      "angle": {
+       "value": "pi/3"
+      }
+     }
+    },
+    {
+     "id": "q2g",
+     "label": "g",
+     "prompt": "$\\dfrac{7\\pi}{6}$",
+     "answer": "3rd quadrant, $\\dfrac{\\pi}{6}$",
+     "inputs": [
+      {
+       "id": "quadrant",
+       "kind": "number",
+       "label": "Quadrant ="
+      },
+      {
+       "id": "angle",
+       "kind": "number",
+       "label": "Acute angle ="
+      }
+     ],
+     "key": {
+      "quadrant": {
+       "value": "3"
+      },
+      "angle": {
+       "value": "pi/6"
+      }
+     }
+    },
+    {
+     "id": "q2h",
+     "label": "h",
+     "prompt": "$-\\dfrac{5\\pi}{3}$",
+     "answer": "1st quadrant, $\\dfrac{\\pi}{3}$",
+     "inputs": [
+      {
+       "id": "quadrant",
+       "kind": "number",
+       "label": "Quadrant ="
+      },
+      {
+       "id": "angle",
+       "kind": "number",
+       "label": "Acute angle ="
+      }
+     ],
+     "key": {
+      "quadrant": {
+       "value": "1"
+      },
+      "angle": {
+       "value": "pi/3"
+      }
+     }
+    },
+    {
+     "id": "q2i",
+     "label": "i",
+     "prompt": "$\\dfrac{13\\pi}{9}$",
+     "answer": "3rd quadrant, $\\dfrac{4\\pi}{9}$",
+     "inputs": [
+      {
+       "id": "quadrant",
+       "kind": "number",
+       "label": "Quadrant ="
+      },
+      {
+       "id": "angle",
+       "kind": "number",
+       "label": "Acute angle ="
+      }
+     ],
+     "key": {
+      "quadrant": {
+       "value": "3"
+      },
+      "angle": {
+       "value": "4pi/9"
+      }
+     }
+    },
+    {
+     "id": "q2j",
+     "label": "j",
+     "prompt": "$-\\dfrac{17\\pi}{8}$",
+     "answer": "4th quadrant, $\\dfrac{\\pi}{8}$",
+     "inputs": [
+      {
+       "id": "quadrant",
+       "kind": "number",
+       "label": "Quadrant ="
+      },
+      {
+       "id": "angle",
+       "kind": "number",
+       "label": "Acute angle ="
+      }
+     ],
+     "key": {
+      "quadrant": {
+       "value": "4"
+      },
+      "angle": {
+       "value": "pi/8"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "In each part of this question you are given the basic angle, $b$, the quadrant in which $\\theta$ lies and the range in which $\\theta$ lies. Find the value of $\\theta$.",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "$b = 55^\\circ$, second quadrant, $0^\\circ < \\theta < 360^\\circ$",
+     "answer": "$125^\\circ$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "θ ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "125"
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "$b = 20^\\circ$, third quadrant, $-180^\\circ < \\theta < 0^\\circ$",
+     "answer": "$-160^\\circ$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "θ ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-160"
+      }
+     }
+    },
+    {
+     "id": "q3c",
+     "label": "c",
+     "prompt": "$b = 32^\\circ$, fourth quadrant, $360^\\circ < \\theta < 720^\\circ$",
+     "answer": "$688^\\circ$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "θ ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "688"
+      }
+     }
+    },
+    {
+     "id": "q3d",
+     "label": "d",
+     "prompt": "$b = \\dfrac{\\pi}{4}$, third quadrant, $0 < \\theta < 2\\pi$",
+     "answer": "$\\dfrac{5\\pi}{4}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "θ ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "5pi/4"
+      }
+     }
+    },
+    {
+     "id": "q3e",
+     "label": "e",
+     "prompt": "$b = \\dfrac{\\pi}{3}$, second quadrant, $2\\pi < \\theta < 4\\pi$",
+     "answer": "$\\dfrac{8\\pi}{3}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "θ ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "8pi/3"
+      }
+     }
+    },
+    {
+     "id": "q3f",
+     "label": "f",
+     "prompt": "$b = \\dfrac{\\pi}{6}$, fourth quadrant, $-4\\pi < \\theta < -2\\pi$",
+     "answer": "$-\\dfrac{13\\pi}{6}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "θ ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-13pi/6"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

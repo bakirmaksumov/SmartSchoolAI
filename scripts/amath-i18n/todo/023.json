@@ -1,0 +1,342 @@
+{
+ "glossary": {
+  "reverse of differentiation": {
+   "uz": "differensiallashga teskari amal",
+   "ru": "действие, обратное дифференцированию"
+  },
+  "constant of integration": {
+   "uz": "ixtiyoriy o‘zgarmas son (C)",
+   "ru": "произвольная постоянная (C)"
+  },
+  "volume of revolution": {
+   "uz": "aylanish jismining hajmi",
+   "ru": "объём тела вращения"
+  },
+  "indefinite integral": {
+   "uz": "aniqmas integral",
+   "ru": "неопределённый интеграл"
+  },
+  "area under a curve": {
+   "uz": "egri chiziqli trapetsiyaning yuzi",
+   "ru": "площадь криволинейной трапеции"
+  },
+  "definite integral": {
+   "uz": "aniq integral",
+   "ru": "определённый интеграл"
+  },
+  "improper integral": {
+   "uz": "xosmas integral",
+   "ru": "несобственный интеграл"
+  },
+  "differentiation": {
+   "uz": "differensiallash",
+   "ru": "дифференцирование"
+  },
+  "index (power)": {
+   "uz": "daraja ko‘rsatkichi",
+   "ru": "показатель степени"
+  },
+  "differentiate": {
+   "uz": "hosilasini toping",
+   "ru": "найдите производную"
+  },
+  "coefficient": {
+   "uz": "koeffitsiyent",
+   "ru": "коэффициент"
+  },
+  "in terms of": {
+   "uz": "orqali ifodalang",
+   "ru": "через (выразите через)"
+  },
+  "coordinates": {
+   "uz": "koordinatalar",
+   "ru": "координаты"
+  },
+  "integration": {
+   "uz": "integrallash",
+   "ru": "интегрирование"
+  },
+  "expression": {
+   "uz": "ifoda",
+   "ru": "выражение"
+  },
+  "convergent": {
+   "uz": "yaqinlashuvchi",
+   "ru": "сходящийся"
+  },
+  "derivative": {
+   "uz": "hosila",
+   "ru": "производная"
+  },
+  "chain rule": {
+   "uz": "murakkab funksiya hosilasi qoidasi",
+   "ru": "правило дифференцирования сложной функции"
+  },
+  "factorise": {
+   "uz": "ko‘paytuvchilarga ajratmoq",
+   "ru": "разложить на множители"
+  },
+  "equation": {
+   "uz": "tenglama",
+   "ru": "уравнение"
+  },
+  "constant": {
+   "uz": "o‘zgarmas",
+   "ru": "постоянная"
+  },
+  "interval": {
+   "uz": "oraliq",
+   "ru": "промежуток"
+  },
+  "parabola": {
+   "uz": "parabola",
+   "ru": "парабола"
+  },
+  "function": {
+   "uz": "funksiya",
+   "ru": "функция"
+  },
+  "gradient": {
+   "uz": "burchak koeffitsiyenti",
+   "ru": "угловой коэффициент"
+  },
+  "parallel": {
+   "uz": "parallel",
+   "ru": "параллельный"
+  },
+  "triangle": {
+   "uz": "uchburchak",
+   "ru": "треугольник"
+  },
+  "integral": {
+   "uz": "integral",
+   "ru": "интеграл"
+  },
+  "stretch": {
+   "uz": "cho‘zish",
+   "ru": "растяжение"
+  },
+  "expand": {
+   "uz": "qavslarni ochmoq",
+   "ru": "раскрыть скобки"
+  },
+  "sketch": {
+   "uz": "eskizini yasang",
+   "ru": "постройте эскиз"
+  },
+  "x-axis": {
+   "uz": "Ox o‘qi (abssissalar o‘qi)",
+   "ru": "ось Ox (ось абсцисс)"
+  },
+  "radius": {
+   "uz": "radius",
+   "ru": "радиус"
+  },
+  "solve": {
+   "uz": "yechmoq",
+   "ru": "решить"
+  },
+  "curve": {
+   "uz": "egri chiziq",
+   "ru": "кривая"
+  },
+  "root": {
+   "uz": "ildiz",
+   "ru": "корень"
+  },
+  "area": {
+   "uz": "yuza",
+   "ru": "площадь"
+  },
+  "term": {
+   "uz": "had",
+   "ru": "член"
+  }
+ },
+ "texts": {
+  "t02678": "Integration undoes differentiation: from a gradient function it recovers the curve, up to a constant. The same operation, between limits, measures the area under a curve — and, by spinning that area about an axis, the volume of a solid.",
+  "t02679": "integrate ⟦0⟧ and ⟦1⟧ for any rational ⟦2⟧, with sums and multiples",
+  "t02680": "find the constant of integration from a point on the curve",
+  "t02681": "evaluate definite integrals, including improper ones",
+  "t02682": "find areas under a curve, between a curve and a line, and between two curves",
+  "t02683": "find volumes of revolution about the ⟦0⟧- and ⟦1⟧-axes",
+  "t02684": "The area under y = x² between x = 1 and x = 3",
+  "t02685": "Indefinite integral",
+  "t02686": "The family of functions whose derivative is ⟦0⟧.",
+  "t02687": "Constant of integration",
+  "t02688": "Differentiating removes constants, so integrating must allow any constant back.",
+  "t02689": "Definite integral",
+  "t02690": "A number: the signed area between the curve and the ⟦0⟧-axis from ⟦1⟧ to ⟦2⟧.",
+  "t02691": "Limits",
+  "t02692": "⟦0⟧ and ⟦1⟧",
+  "t02693": "The ends of the interval of integration.",
+  "t02694": "Improper integral",
+  "t02695": "An integral with an infinite limit, or whose integrand is undefined at a limit.",
+  "t02696": "Volume of revolution",
+  "t02697": "The volume swept out when a region turns ⟦0⟧ about an axis.",
+  "t02698": "Differentiation and indices — integration runs them backwards.",
+  "t02699": "Differentiate ⟦0⟧.",
+  "t02700": "Write ⟦0⟧ as a multiple of a power of ⟦1⟧.",
+  "t02701": "Solve ⟦0⟧.",
+  "t02702": "Factorise; don’t divide by ⟦0⟧.",
+  "t02703": "⟦0⟧: ⟦1⟧ or ⟦2⟧.",
+  "t02704": "Integration as the reverse of differentiation",
+  "t02705": "Differentiating multiplies by the power and lowers it by one; integrating raises the power by one and divides by the new power.",
+  "t02706": "Check by differentiating",
+  "t02707": "Term by term",
+  "t02708": "⟦0⟧; constant multiples come outside.",
+  "t02709": "Index form first",
+  "t02710": "⟦0⟧ and ⟦1⟧ before integrating.",
+  "t02711": "Why ⟦0⟧",
+  "t02712": "⟦0⟧ is meaningless; ⟦1⟧ is met in Pure Mathematics 2 & 3.",
+  "t02713": "A mixed integral",
+  "t02714": "Find ⟦0⟧.",
+  "t02715": "Raise each power, divide by the new one.",
+  "t02716": "Tidy.",
+  "t02717": "Find ⟦0⟧.",
+  "t02718": "Raise each power by one.",
+  "t02719": "Find ⟦0⟧.",
+  "t02720": "⟦0⟧ becomes ⟦1⟧.",
+  "t02721": "Dividing by the old power",
+  "t02722": "Divide by the new power: ⟦0⟧. Differentiating ⟦1⟧ gives ⟦2⟧, not ⟦3⟧.",
+  "t02723": "What is ⟦0⟧?",
+  "t02724": "New power ⟦0⟧.",
+  "t02725": "Finding the constant of integration",
+  "t02726": "⟦0⟧ is a whole family of parallel curves. A single point on the curve picks out one of them.",
+  "t02727": "A family of curves",
+  "t02728": "⟦0⟧ is every parabola ⟦1⟧ shifted up or down.",
+  "t02729": "Substitute both coordinates",
+  "t02730": "Put the known ⟦0⟧ and ⟦1⟧ into ⟦2⟧ and solve for ⟦3⟧.",
+  "t02731": "Function notation",
+  "t02732": "Given ⟦0⟧ and ⟦1⟧: the point is ⟦2⟧.",
+  "t02733": "Write the answer in full",
+  "t02734": "The equation of the curve includes the value of ⟦0⟧.",
+  "t02735": "The curves y = x² + c for c = −2, 0 and 2, with one passing through (1, 3)",
+  "t02736": "Only ⟦0⟧ passes through ⟦1⟧.",
+  "t02737": "The equation of a curve",
+  "t02738": "⟦0⟧ and the curve passes through ⟦1⟧. Find its equation.",
+  "t02739": "Integrate.",
+  "t02740": "Substitute ⟦0⟧.",
+  "t02741": "The curve.",
+  "t02742": "⟦0⟧ and the curve passes through ⟦1⟧. Find ⟦2⟧.",
+  "t02743": "⟦0⟧ and ⟦1⟧. Find ⟦2⟧.",
+  "t02744": "Integration of expressions of the form (ax + b)ⁿ",
+  "t02745": "Reverse the chain rule: raise the power of the bracket, divide by the new power, and divide by the coefficient of ⟦0⟧ inside.",
+  "t02746": "Where the ⟦0⟧ comes from",
+  "t02747": "Differentiating ⟦0⟧ produces an extra factor ⟦1⟧, so integrating divides by it.",
+  "t02748": "Only for a linear inside",
+  "t02749": "⟦0⟧ must be expanded first; the rule needs ⟦1⟧.",
+  "t02750": "Negative ⟦0⟧",
+  "t02751": "Two bracket integrals",
+  "t02752": "Find (a) ⟦0⟧ and (b) ⟦1⟧.",
+  "t02753": "⟦0⟧, new power ⟦1⟧.",
+  "t02754": "⟦0⟧, new power ⟦1⟧.",
+  "t02755": "Find ⟦0⟧.",
+  "t02756": "Divide by ⟦0⟧.",
+  "t02757": "Find ⟦0⟧.",
+  "t02758": "⟦0⟧; divide by ⟦1⟧.",
+  "t02759": "Forgetting to divide by ⟦0⟧",
+  "t02760": "Differentiate to check: that gives ⟦0⟧. Divide by ⟦1⟧ as well: ⟦2⟧.",
+  "t02761": "What is ⟦0⟧?",
+  "t02762": "Further indefinite integration",
+  "t02763": "There is no product or quotient rule for integration at this level: expand brackets and split fractions until every term is a power of ⟦0⟧.",
+  "t02764": "Expand products",
+  "t02765": "⟦0⟧ before integrating.",
+  "t02766": "Split fractions",
+  "t02767": "Divide each term of the numerator by the single-term denominator.",
+  "t02768": "Roots in the denominator",
+  "t02769": "Never integrate top and bottom separately",
+  "t02770": "Expanding first",
+  "t02771": "Find ⟦0⟧.",
+  "t02772": "Term by term.",
+  "t02773": "Find ⟦0⟧ by expanding.",
+  "t02774": "Find ⟦0⟧.",
+  "t02775": "Definite integration",
+  "t02776": "A definite integral has limits. Integrate, then subtract the value at the lower limit from the value at the upper; the constant ⟦0⟧ cancels.",
+  "t02777": "Square brackets",
+  "t02778": "Write the integral in ⟦0⟧ with the limits, then substitute.",
+  "t02779": "Upper minus lower",
+  "t02780": "Always ⟦0⟧, with brackets round each.",
+  "t02781": "Swapping limits",
+  "t02782": "A number, not a function",
+  "t02783": "The answer has no ⟦0⟧ and no ⟦1⟧.",
+  "t02784": "Evaluating between limits",
+  "t02785": "Evaluate ⟦0⟧.",
+  "t02786": "Upper minus lower.",
+  "t02787": "Evaluate ⟦0⟧.",
+  "t02788": "Evaluate ⟦0⟧.",
+  "t02789": "Evaluate ⟦0⟧.",
+  "t02790": "Area under a curve",
+  "t02791": "The definite integral of ⟦0⟧ is the area between the curve and the ⟦1⟧-axis — counted negative where the curve is below the axis.",
+  "t02792": "Find the limits",
+  "t02793": "Often where the curve crosses the ⟦0⟧-axis: solve ⟦1⟧.",
+  "t02794": "Below the axis",
+  "t02795": "The integral is negative; the area is its absolute value.",
+  "t02796": "Crossing the axis",
+  "t02797": "Split the integral at each root and add the separate areas.",
+  "t02798": "Area with the ⟦0⟧-axis",
+  "t02799": "Write ⟦0⟧ in terms of ⟦1⟧ and integrate between ⟦2⟧-limits.",
+  "t02800": "The arch y = 4x − x² above the x-axis between x = 0 and x = 4",
+  "t02801": "An area under an arch",
+  "t02802": "Find the area enclosed by ⟦0⟧ and the ⟦1⟧-axis.",
+  "t02803": "The limits.",
+  "t02804": "Positive: the arch is above the axis.",
+  "t02805": "Find the area bounded by ⟦0⟧, the ⟦1⟧-axis, ⟦2⟧ and ⟦3⟧.",
+  "t02806": "Find the area enclosed by ⟦0⟧ and the ⟦1⟧-axis.",
+  "t02807": "From ⟦0⟧ to ⟦1⟧; the integral comes out negative.",
+  "t02808": "⟦0⟧, so the area is ⟦1⟧.",
+  "t02809": "Integrating straight across a root",
+  "t02810": "Area between ⟦0⟧, the ⟦1⟧-axis, ⟦2⟧ and ⟦3⟧: ⟦4⟧.",
+  "t02811": "The curve is below the axis from ⟦0⟧ to ⟦1⟧ and above from ⟦2⟧ to ⟦3⟧; the parts cancel. Split: ⟦4⟧.",
+  "t02812": "What is the area?",
+  "t02813": "Split at ⟦0⟧.",
+  "t02814": "Area bounded by a curve and a line or by two curves",
+  "t02815": "The area between two graphs is the area under the upper one minus the area under the lower one — so integrate their difference.",
+  "t02816": "Solve the two equations simultaneously to find where they meet.",
+  "t02817": "Which is on top",
+  "t02818": "Test a value between the limits, or look at a sketch.",
+  "t02819": "Below the axis too",
+  "t02820": "Upper minus lower works wherever the region is; no splitting needed if the graphs don’t cross between the limits.",
+  "t02821": "Shapes",
+  "t02822": "Sometimes a triangle or trapezium can be found by geometry and added or subtracted.",
+  "t02823": "The parabola y = x² and the line y = x + 2 meeting at (−1, 1) and (2, 4)",
+  "t02824": "A line and a parabola",
+  "t02825": "Find the area enclosed by ⟦0⟧ and ⟦1⟧.",
+  "t02826": "Limits ⟦0⟧ and ⟦1⟧.",
+  "t02827": "The line is on top.",
+  "t02828": "Evaluate.",
+  "t02829": "Find the area enclosed by ⟦0⟧ and the line ⟦1⟧.",
+  "t02830": "Find the area enclosed by ⟦0⟧ and ⟦1⟧.",
+  "t02831": "They meet at ⟦0⟧ and ⟦1⟧.",
+  "t02832": "Improper integrals",
+  "t02833": "An integral is improper if a limit is infinite, or if the function has no value at a limit. It has a value when the integral to a moving limit tends to a finite number.",
+  "t02834": "Infinite limit",
+  "t02835": "Integrate to ⟦0⟧, then let ⟦1⟧: ⟦2⟧.",
+  "t02836": "Undefined at a limit",
+  "t02837": "⟦0⟧: integrate from ⟦1⟧, then let ⟦2⟧.",
+  "t02838": "Convergent or not",
+  "t02839": "⟦0⟧, but ⟦1⟧ grows without limit.",
+  "t02840": "An infinite region, a finite area",
+  "t02841": "A region can stretch forever and still have a finite area.",
+  "t02842": "y = 1/x² from x = 1 onwards: the region under it has area 1",
+  "t02843": "area = 1",
+  "t02844": "Two improper integrals",
+  "t02845": "Evaluate (a) ⟦0⟧ and (b) ⟦1⟧.",
+  "t02846": "As ⟦0⟧.",
+  "t02847": "As ⟦0⟧.",
+  "t02848": "Evaluate ⟦0⟧.",
+  "t02849": "Evaluate ⟦0⟧.",
+  "t02850": "Which integral has a finite value?",
+  "t02851": "The power must make ⟦0⟧ a number.",
+  "t02852": "Volumes of revolution",
+  "t02853": "Turning a region about an axis makes a solid. Slice it into thin discs of radius ⟦0⟧ and thickness ⟦1⟧: each has volume ⟦2⟧.",
+  "t02854": "Square first",
+  "t02855": "Square ⟦0⟧ (or ⟦1⟧) before integrating — the disc’s area is ⟦2⟧.",
+  "t02856": "About the ⟦0⟧-axis",
+  "t02857": "Rewrite ⟦0⟧ in terms of ⟦1⟧ and use ⟦2⟧-limits.",
+  "t02858": "Between two curves",
+  "t02859": "Outer minus inner: ⟦0⟧ — not ⟦1⟧.",
+  "t02860": "Leave ⟦0⟧ in the answer unless told otherwise.",
+  "t02861": "A solid from ⟦0⟧"
+ }
+}

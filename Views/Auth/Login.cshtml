@@ -1,3 +1,4 @@
+@inject IConfiguration Configuration
 @{
     ViewData["Title"] = "Login";
     Layout = "_AuthLayout";
@@ -22,7 +23,7 @@
             </a>
           </div>
 
-          <p class="mb-4 text-muted">Sign in to access your school workspace & AI tutoring</p>
+          <p class="mb-4 text-muted">@T["Sign in to access your school workspace & AI tutoring"]</p>
 
           @if (!string.IsNullOrEmpty(ViewBag.Error))
           {
@@ -30,20 +31,38 @@
               <i class="bx bx-error-circle me-1"></i> @ViewBag.Error
             </div>
           }
+          else if (TempData["Success"] is string done && done.Length > 0)
+          {
+            <div class="alert alert-success">
+              <i class="bx bx-check-circle me-1"></i> @done
+            </div>
+          }
 
-          <form method="post" asp-action="Login" asp-controller="Auth">
+          <form method="post" asp-action="Login" asp-controller="Auth" id="loginForm">
             @Html.AntiForgeryToken()
+            @if (ViewBag.ReturnUrl is string back)
+            {
+              <input type="hidden" name="returnUrl" value="@back" />
+              <script>
+                // The part of the address after "#" (a lesson slide: #s-51) never reaches the server, but the browser
+                // keeps it on this page: carry it back with the page that asked for sign-in. Letters, digits and "-" only.
+                (function () {
+                  var field = document.currentScript.previousElementSibling;
+                  if (/^#[A-Za-z0-9-]{1,40}$/.test(location.hash) && field && field.value.indexOf('#') < 0) field.value += location.hash;
+                })();
+              </script>
+            }
 
             <div class="mb-3">
-              <label class="form-label" for="email">Email</label>
+              <label class="form-label" for="email">@T["Email"]</label>
               <input type="email" class="form-control" id="email" name="email"
-                     placeholder="Enter your email" autofocus required />
+                     placeholder="@T["Enter your email"]" autofocus required />
             </div>
 
             <div class="mb-3 form-password-toggle">
               <div class="d-flex justify-content-between">
-                <label class="form-label" for="password">Password</label>
-                <a href="/Auth/ForgotPassword"><small>Forgot Password?</small></a>
+                <label class="form-label" for="password">@T["Password"]</label>
+                <a href="/Auth/ForgotPassword"><small>@T["Forgot Password?"]</small></a>
               </div>
               <div class="input-group input-group-merge">
                 <input type="password" id="password" class="form-control" name="password"
@@ -57,32 +76,34 @@
             <div class="mb-3">
               <div class="form-check">
                 <input class="form-check-input" type="checkbox" name="rememberMe" value="true" id="rememberMe" />
-                <label class="form-check-label" for="rememberMe">Remember Me</label>
+                <label class="form-check-label" for="rememberMe">@T["Remember Me"]</label>
               </div>
             </div>
 
             @if (!string.IsNullOrEmpty(ViewBag.ReCaptchaSiteKey))
             {
-              <div class="mb-3">
-                <div class="g-recaptcha" data-sitekey="@ViewBag.ReCaptchaSiteKey"></div>
-              </div>
+              @* reCAPTCHA v3: nothing to tick; the token is asked for when "Sign in" is pressed. *@
+              <input type="hidden" name="g-recaptcha-response" id="recaptchaToken" />
             }
 
-            <button class="btn btn-primary d-grid w-100 py-2 fw-semibold shadow-sm" type="submit">
+            <button class="btn btn-primary d-grid w-100 py-2 fw-semibold shadow-sm" type="submit" id="signInButton">
               <span class="d-flex align-items-center justify-content-center">
-                <i class="bx bx-log-in-circle me-2 fs-5"></i> Sign in
+                <i class="bx bx-log-in-circle me-2 fs-5"></i> @T["Sign in"]
               </span>
             </button>
           </form>
 
           <p class="text-center mt-3">
-            <span>New student?</span>
-            <a href="/Auth/StudentRegister"> Join with invite code</a>
+            <span>@T["New student?"]</span>
+            <a href="/Auth/StudentRegister"> @T["Join with invite code"]</a>
           </p>
-          <p class="text-center mt-1">
-            <span>New teacher?</span>
-            <a href="/Auth/Register"> Create teacher account</a>
-          </p>
+          @if (Configuration.GetValue("Auth:AllowTeacherSignup", false))
+          {
+            <p class="text-center mt-1">
+              <span>@T["New teacher?"]</span>
+              <a href="/Auth/Register"> @T["Create teacher account"]</a>
+            </p>
+          }
 
         </div>
       </div>
@@ -93,6 +114,26 @@
 @section Scripts {
   @if (!string.IsNullOrEmpty(ViewBag.ReCaptchaSiteKey))
   {
-    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <script src="https://www.google.com/recaptcha/api.js?render=@Uri.EscapeDataString((string)ViewBag.ReCaptchaSiteKey)"></script>
+    <script>
+      // reCAPTCHA v3: a fresh token (valid for two minutes) for each press of "Sign in", made for the "login" action.
+      (function () {
+        var form = document.getElementById('loginForm');
+        var token = document.getElementById('recaptchaToken');
+        var button = document.getElementById('signInButton');
+        var siteKey = '@Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode((string)ViewBag.ReCaptchaSiteKey))';
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (button.disabled) return;               // already asking Google
+          button.disabled = true;
+          // form.submit() sends the form without another submit event (the fields were checked by this one).
+          var go = function (value) { token.value = value || ''; HTMLFormElement.prototype.submit.call(form); };
+          if (!window.grecaptcha) { go(''); return; }  // Google unreachable: the server refuses and says so
+          grecaptcha.ready(function () {
+            grecaptcha.execute(siteKey, { action: 'login' }).then(go, function () { go(''); });
+          });
+        });
+      })();
+    </script>
   }
 }

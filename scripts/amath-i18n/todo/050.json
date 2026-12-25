@@ -1,0 +1,196 @@
+{
+ "glossary": {
+  "back-to-back stem-and-leaf diagram": {
+   "uz": "ikki tomonlama poya va barg diagrammasi",
+   "ru": "двусторонняя диаграмма «ствол и листья»"
+  },
+  "box-and-whisker diagram": {
+   "uz": "quti va mo‘ylov diagrammasi",
+   "ru": "диаграмма размаха («ящик с усами»)"
+  },
+  "stem-and-leaf diagram": {
+   "uz": "poya va barg diagrammasi",
+   "ru": "диаграмма «ствол и листья»"
+  },
+  "cumulative frequency": {
+   "uz": "jamlangan chastota",
+   "ru": "накопленная частота"
+  },
+  "interquartile range": {
+   "uz": "kvartillararo kenglik",
+   "ru": "межквартильный размах"
+  },
+  "key (of a diagram)": {
+   "uz": "shartli belgi (kalit)",
+   "ru": "ключ (условное обозначение)"
+  },
+  "bell-shaped curve": {
+   "uz": "qo‘ng‘iroqsimon egri chiziq",
+   "ru": "колоколообразная кривая"
+  },
+  "range (of data)": {
+   "uz": "variatsiya kengligi",
+   "ru": "размах"
+  },
+  "transformation": {
+   "uz": "almashtirish",
+   "ru": "преобразование"
+  },
+  "in terms of": {
+   "uz": "orqali ifodalang",
+   "ru": "через (выразите через)"
+  },
+  "modal class": {
+   "uz": "modal interval",
+   "ru": "модальный интервал"
+  },
+  "symmetrical": {
+   "uz": "simmetrik",
+   "ru": "симметричный"
+  },
+  "reflection": {
+   "uz": "simmetrik aks ettirish",
+   "ru": "отражение"
+  },
+  "frequency": {
+   "uz": "chastota",
+   "ru": "частота"
+  },
+  "histogram": {
+   "uz": "gistogramma",
+   "ru": "гистограмма"
+  },
+  "more than": {
+   "uz": "dan ko‘p",
+   "ru": "больше"
+  },
+  "parallel": {
+   "uz": "parallel",
+   "ru": "параллельный"
+  },
+  "at least": {
+   "uz": "kamida",
+   "ru": "не менее"
+  },
+  "sketch": {
+   "uz": "eskizini yasang",
+   "ru": "постройте эскиз"
+  },
+  "median": {
+   "uz": "mediana",
+   "ru": "медиана"
+  },
+  "skewed": {
+   "uz": "asimmetrik",
+   "ru": "асимметричный"
+  },
+  "range": {
+   "uz": "qiymatlar sohasi",
+   "ru": "множество значений"
+  },
+  "curve": {
+   "uz": "egri chiziq",
+   "ru": "кривая"
+  },
+  "marks": {
+   "uz": "ballar",
+   "ru": "баллы"
+  },
+  "term": {
+   "uz": "had",
+   "ru": "член"
+  },
+  "data": {
+   "uz": "ma’lumotlar",
+   "ru": "данные"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  },
+  "mode": {
+   "uz": "moda",
+   "ru": "мода"
+  }
+ },
+ "texts": {
+  "t06228": "It is claimed on the packaging of a brand of battery that they can run a standard kitchen clock continuously for 'at least 150 days on average'. Tests are carried out to find the length of time, ⟦0⟧ hours, that a standard kitchen clock runs using one of these batteries. The results are shown in the following table.\n⟦1⟧\nWhat could the words on the packaging mean? Test the claim by finding the mean, the median and the modal class. What conclusions, if any, can you make about the claim?",
+  "t06229": "'Average' could refer to the mean, the median or the mode.\nMedian ⟦0⟧; Mean ⟦1⟧.\n⟦2⟧ is close to lower boundary of modal class.\nClaim can be neither supported nor refuted.",
+  "t06230": "Homes in a certain neighbourhood have recently sold for ⟦0⟧ and ⟦1⟧.\nA potential buyer wants to know the average selling price in the neighbourhood. Which of the mean, median or mode would be more helpful? Explain your answer.",
+  "t06231": "There is no mode.\nMean (⟦0⟧) is distorted by the expensive home.\nMedian (⟦1⟧) is the most useful.",
+  "t06232": "A study was carried out on 60 electronic items to find the currents, ⟦0⟧ amperes, that could be safely passed through them at a fixed voltage before they overheat. The results are given in the two tables below.\n⟦1⟧\n⟦2⟧",
+  "t06233": "Find the value of ⟦0⟧, of ⟦1⟧ and of ⟦2⟧.",
+  "t06234": "Describe the transformation that maps one graph onto the other.",
+  "t06235": "Reflection in a horizontal line through ⟦0⟧ value of ⟦1⟧.",
+  "t06236": "Explain the significance of the point where the two graphs intersect.",
+  "t06237": "Median safe current ⟦0⟧ median unsafe current",
+  "t06238": "The lengths of extra-time, ⟦0⟧ minutes, played in the first and second halves of 100 football matches are summarised in the following table.\n⟦1⟧",
+  "t06239": "Explain how you know that the median extra-time played in the second halves is greater than in the first halves.",
+  "t06240": "First-half median is in ⟦0⟧; second-half median is in ⟦1⟧.",
+  "t06241": "The first-half median is exactly 100 seconds.\nFind the upper boundary value of ⟦0⟧, given that the second-half median is ⟦1⟧ times longer than the first-half median.",
+  "t06242": "Upper boundary value of k =",
+  "t06243": "Explain why the mean must be greater than the median for the extra-time played in the first halves.",
+  "t06244": "First half data are positively skewed (least possible mean is ⟦0⟧ s).",
+  "t06245": "Eighty candidates took an examination in Astronomy, for which no candidate scored more than 80%. The examiners suggest that five grades, A, B, C, D and E, should be awarded to these candidates, using upper grade boundaries 64, 50, 36 and 26 for grades B, C, D and E, respectively. In this case, grades A, B, C, D and E, will be awarded in the ratio ⟦0⟧.",
+  "t06246": "Using the examiners' suggestion, represent the scores in a cumulative frequency polygon and use it to estimate the median score.",
+  "t06247": "Points plotted at ⟦0⟧.\nMedian ⟦1⟧",
+  "t06248": "Median score =",
+  "t06249": "All of the grade boundaries are later reduced by 10%. Estimate how many candidates will be awarded a higher grade because of this.",
+  "t06250": "Number of candidates =",
+  "t06251": "The values of ⟦0⟧ shown in the following table are to be represented in a bar chart.\n⟦1⟧",
+  "t06252": "Sketch a curve that shows the shape of the data.",
+  "t06253": "A symmetrical bell-shaped curve showing the distribution.",
+  "t06254": "Find the mode, mean and the median of ⟦0⟧.",
+  "t06255": "Mode ⟦0⟧ mean ⟦1⟧ median ⟦2⟧.",
+  "t06256": "The two smallest values of ⟦0⟧ (i.e. 5 and 5) are changed to 21 and 31. Investigate the effect that this has on the mode, the mean, the median and on the shape of the curve.",
+  "t06257": "No effect on mode or median. Mean increases to ⟦0⟧. Curve positively skewed.",
+  "t06258": "If, instead, the two largest values of ⟦0⟧ (i.e. 11 and 11) are changed to ⟦1⟧ and ⟦2⟧, so that the mean of ⟦3⟧ decreases by 1, find the value of ⟦4⟧ and investigate the effect that this has on the mode, the median and the shape of the curve.",
+  "t06259": "⟦0⟧; No effect on mode or median. Curve negatively skewed.",
+  "t06260": "A histogram is drawn to illustrate a set of continuous data whose mean and median are equal. Make sketches of the different types of curve that could be drawn to represent the shape of the histogram.",
+  "t06261": "Any symmetrical curve with any number of modes (or uniform).",
+  "t06262": "Students' marks in a Biology examination are shown by percentage in the following table.\n⟦0⟧",
+  "t06263": "Without drawing an accurate histogram, describe the shape of the set of marks. What does the shape suggest about the values of the mean, the median and the mode?",
+  "t06264": "Symmetrical; mean ⟦0⟧ median ⟦1⟧ mode",
+  "t06265": "Information is provided about the marks in examinations in two other subjects:\nChemistry: ⟦0⟧\nPhysics: ⟦1⟧\nSketch a curve to show the shape of the distribution of marks in each of these exams.",
+  "t06266": "Chemistry: negatively skewed; Physics: positively skewed.",
+  "t06267": "Find the range and the interquartile range of the following sets of data.",
+  "t06268": "⟦0⟧ and ⟦1⟧",
+  "t06269": "IQR =",
+  "t06270": "⟦0⟧ and ⟦1⟧",
+  "t06271": "⟦0⟧ and ⟦1⟧",
+  "t06272": "⟦0⟧ and ⟦1⟧",
+  "t06273": "⟦0⟧ and ⟦1⟧",
+  "t06274": "Box plot with scale from 0 to 4. Whiskers from approx 0.3 to 3.6. Box from 1.1 to 2.85, median at 2.",
+  "t06275": "Find the range and the interquartile range of the dataset represented in the following box plot.",
+  "t06276": "Range ⟦0⟧; IQR ⟦1⟧",
+  "t06277": "What type of skewness would you expect this set of data to have?",
+  "t06278": "Negative",
+  "t06279": "Positive",
+  "t06280": "Symmetrical",
+  "t06281": "The following stem-and-leaf diagram shows the marks out of ⟦0⟧ obtained by ⟦1⟧ students in a Science test.",
+  "t06282": "Stem and leaf diagram with key 2|5 represents a mark of 25 out of 50.",
+  "t06283": "Find the range and interquartile range of the marks.",
+  "t06284": "⟦0⟧ and ⟦1⟧",
+  "t06285": "Illustrate the data in a box-and-whisker diagram on graph paper and include a scale.",
+  "t06286": "⟦0⟧ / Marks.",
+  "t06287": "For this set of data, express ⟦0⟧ in terms of ⟦1⟧ and ⟦2⟧.",
+  "t06288": "The numbers of fouls made in eight hockey matches and in eight football matches played at the weekend are shown in the following back-to-back stem-and-leaf diagram.",
+  "t06289": "Back to back stem and leaf diagram of fouls in hockey and football.",
+  "t06290": "Is it true to say that the numbers of fouls in the two sports are equally varied? Explain your answer.",
+  "t06291": "Yes, if the range alone is considered.",
+  "t06292": "Draw two box-and-whisker diagrams using the same scales. Write a sentence to compare the numbers of fouls committed in the two sports.",
+  "t06293": "Hockey: ⟦0⟧ / Fouls.\nFootball: ⟦1⟧ / Fouls.\nwith the same scale.\nFewer fouls on average in hockey but the numbers varied more than in football.",
+  "t06294": "Rishi and Daisy take the same seven tests in Mathematics, and both students’ marks improve on successive tests. Their percentage marks are as follows.\n\nRishi’s marks: ⟦0⟧\nDaisy’s marks: ⟦1⟧",
+  "t06295": "Explain why it would not be useful to use the range or the interquartile range alone as measures for comparing the marks of the two students.",
+  "t06296": "Ranges and IQRs are the same (⟦0⟧ and ⟦1⟧) but their marks are quite different.",
+  "t06297": "Name two measures that could be used together to give a meaningful comparison of the two students’ marks.",
+  "t06298": "One of median (⟦0⟧) or mean (⟦1⟧) and one of range or IQR.",
+  "t06299": "The following table shows the maximum speeds, ⟦0⟧ km/h, of some vintage cars.",
+  "t06300": "Table showing classes of maximum speeds and number of vintage cars.",
+  "t06301": "On the same sheet of graph paper, construct a cumulative frequency polygon and a box-and-whisker diagram to illustrate the data.",
+  "t06302": "Points plotted at ⟦0⟧.\n⟦1⟧ / Speed (km/h), parallel to speed axis.",
+  "t06303": "Use your box-and-whisker diagram to assess what type of skewness the data have.",
+  "t06304": "Positive skew",
+  "t06305": "Negative skew"
+ }
+}

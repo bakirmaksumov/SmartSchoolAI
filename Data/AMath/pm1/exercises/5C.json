@@ -1,0 +1,791 @@
+{
+ "chapter": "pm1-trigonometry",
+ "exercise": "5C",
+ "section": "5.3",
+ "version": 1,
+ "title": "Exercise 5C",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 5,
+  "exercise": "Exercise 5C",
+  "printed": [
+   126,
+   129
+  ],
+  "pdf": [
+   138,
+   141
+  ],
+  "answers": {
+   "printed": [
+    301
+   ],
+   "pdf": [
+    313
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Express the following as trigonometric ratios of acute angles.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$\\sin 190^\\circ$",
+     "answer": "$-\\sin 10^\\circ$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$\\cos 305^\\circ$",
+     "answer": "$\\cos 55^\\circ$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$\\tan 125^\\circ$",
+     "answer": "$-\\tan 55^\\circ$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "$\\cos(-245^\\circ)$",
+     "answer": "$-\\cos 65^\\circ$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1e",
+     "label": "e",
+     "prompt": "$\\cos \\dfrac{4\\pi}{5}$",
+     "answer": "$-\\cos \\dfrac{\\pi}{5}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-cos(pi/5)"
+      }
+     }
+    },
+    {
+     "id": "q1f",
+     "label": "f",
+     "prompt": "$\\sin \\dfrac{9\\pi}{8}$",
+     "answer": "$-\\sin \\dfrac{\\pi}{8}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-sin(pi/8)"
+      }
+     }
+    },
+    {
+     "id": "q1g",
+     "label": "g",
+     "prompt": "$\\cos\\left(-\\dfrac{7\\pi}{10}\\right)$",
+     "answer": "$-\\cos \\dfrac{3\\pi}{10}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-cos(3pi/10)"
+      }
+     }
+    },
+    {
+     "id": "q1h",
+     "label": "h",
+     "prompt": "$\\tan \\dfrac{11\\pi}{9}$",
+     "answer": "$\\tan \\dfrac{2\\pi}{9}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "tan(2pi/9)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Without using a calculator, find the exact values of each of the following.",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "$\\cos 120^\\circ$",
+     "answer": "$-\\dfrac{1}{2}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-1/2"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "$\\tan 330^\\circ$",
+     "answer": "$-\\dfrac{\\sqrt{3}}{3}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-sqrt(3)/3"
+      }
+     }
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "$\\sin 225^\\circ$",
+     "answer": "$-\\dfrac{\\sqrt{2}}{2}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-sqrt(2)/2"
+      }
+     }
+    },
+    {
+     "id": "q2d",
+     "label": "d",
+     "prompt": "$\\tan(-300^\\circ)$",
+     "answer": "$\\sqrt{3}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "sqrt(3)"
+      }
+     }
+    },
+    {
+     "id": "q2e",
+     "label": "e",
+     "prompt": "$\\sin \\dfrac{4\\pi}{3}$",
+     "answer": "$-\\dfrac{\\sqrt{3}}{2}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-sqrt(3)/2"
+      }
+     }
+    },
+    {
+     "id": "q2f",
+     "label": "f",
+     "prompt": "$\\cos \\dfrac{7\\pi}{3}$",
+     "answer": "$\\dfrac{1}{2}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/2"
+      }
+     }
+    },
+    {
+     "id": "q2g",
+     "label": "g",
+     "prompt": "$\\tan\\left(-\\dfrac{\\pi}{6}\\right)$",
+     "answer": "$-\\dfrac{\\sqrt{3}}{3}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-sqrt(3)/3"
+      }
+     }
+    },
+    {
+     "id": "q2h",
+     "label": "h",
+     "prompt": "$\\cos \\dfrac{10\\pi}{3}$",
+     "answer": "$-\\dfrac{1}{2}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-1/2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Given that $\\sin \\theta < 0$ and $\\tan \\theta < 0$, name the quadrant in which angle $\\theta$ lies.",
+   "parts": [
+    {
+     "id": "q3",
+     "label": "",
+     "prompt": "",
+     "answer": "4th quadrant",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "Given that $\\sin \\theta = \\dfrac{2}{5}$ and that $\\theta$ is obtuse, find the value of:",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "$\\cos \\theta$",
+     "answer": "$-\\dfrac{\\sqrt{21}}{5}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-sqrt(21)/5"
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "$\\tan \\theta$",
+     "answer": "$-\\dfrac{2}{\\sqrt{21}}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-2/sqrt(21)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "Given that $\\cos \\theta = -\\dfrac{1}{\\sqrt{3}}$ and that $180^\\circ \\leqslant \\theta \\leqslant 270^\\circ$, find the value of:",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "$\\sin \\theta$",
+     "answer": "$-\\sqrt{\\dfrac{2}{3}}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-sqrt(2/3)"
+      }
+     }
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "$\\tan \\theta$",
+     "answer": "$\\sqrt{2}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "sqrt(2)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "Given that $\\tan \\theta = -\\dfrac{5}{12}$ and that $180^\\circ \\leqslant \\theta \\leqslant 360^\\circ$, find the value of:",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "$\\sin \\theta$",
+     "answer": "$-\\dfrac{5}{13}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-5/13"
+      }
+     }
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "$\\cos \\theta$",
+     "answer": "$\\dfrac{12}{13}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "12/13"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "Given that $\\tan 25^\\circ = a$, express each of the following in terms of $a$.",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "$\\tan 205^\\circ$",
+     "answer": "$a$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "a"
+      }
+     }
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "$\\sin 25^\\circ$",
+     "answer": "$\\dfrac{a}{\\sqrt{1+a^2}}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "a/sqrt(1+a^2)"
+      }
+     }
+    },
+    {
+     "id": "q7c",
+     "label": "c",
+     "prompt": "$\\cos 65^\\circ$",
+     "answer": "$\\dfrac{a}{\\sqrt{1+a^2}}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "a/sqrt(1+a^2)"
+      }
+     }
+    },
+    {
+     "id": "q7d",
+     "label": "d",
+     "prompt": "$\\cos 245^\\circ$",
+     "answer": "$-\\dfrac{a}{\\sqrt{1+a^2}}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-a/sqrt(1+a^2)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "Given that $\\cos 77^\\circ = b$, express each of the following in terms of $b$.",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "$\\sin 77^\\circ$",
+     "answer": "$\\sqrt{1-b^2}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "sqrt(1-b^2)"
+      }
+     }
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "$\\tan 13^\\circ$",
+     "answer": "$\\dfrac{b}{\\sqrt{1-b^2}}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "b/sqrt(1-b^2)"
+      }
+     }
+    },
+    {
+     "id": "q8c",
+     "label": "c",
+     "prompt": "$\\sin 257^\\circ$",
+     "answer": "$-\\sqrt{1-b^2}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-sqrt(1-b^2)"
+      }
+     }
+    },
+    {
+     "id": "q8d",
+     "label": "d",
+     "prompt": "$\\cos 347^\\circ$",
+     "answer": "$\\sqrt{1-b^2}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "sqrt(1-b^2)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "Given that $\\sin A = \\dfrac{5}{13}$ and $\\cos B = -\\dfrac{4}{5}$, where $A$ and $B$ are in the same quadrant, find the value of:",
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "a",
+     "prompt": "$\\cos A$",
+     "answer": "$-\\dfrac{12}{13}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-12/13"
+      }
+     }
+    },
+    {
+     "id": "q9b",
+     "label": "b",
+     "prompt": "$\\tan A$",
+     "answer": "$-\\dfrac{5}{12}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-5/12"
+      }
+     }
+    },
+    {
+     "id": "q9c",
+     "label": "c",
+     "prompt": "$\\sin B$",
+     "answer": "$\\dfrac{3}{5}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "3/5"
+      }
+     }
+    },
+    {
+     "id": "q9d",
+     "label": "d",
+     "prompt": "$\\tan B$",
+     "answer": "$-\\dfrac{3}{4}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-3/4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "Given that $\\tan A = -\\dfrac{2}{3}$ and $\\cos B = \\dfrac{3}{4}$, where $A$ and $B$ are in the same quadrant, find the value of:",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "$\\sin A$",
+     "answer": "$-\\dfrac{2}{\\sqrt{13}}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-2/sqrt(13)"
+      }
+     }
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "$\\cos A$",
+     "answer": "$\\dfrac{3}{\\sqrt{13}}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "3/sqrt(13)"
+      }
+     }
+    },
+    {
+     "id": "q10c",
+     "label": "c",
+     "prompt": "$\\sin B$",
+     "answer": "$-\\dfrac{\\sqrt{7}}{4}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-sqrt(7)/4"
+      }
+     }
+    },
+    {
+     "id": "q10d",
+     "label": "d",
+     "prompt": "$\\tan B$",
+     "answer": "$-\\dfrac{\\sqrt{7}}{3}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-sqrt(7)/3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": "PS",
+   "stem": "In the table, $0^\\circ \\leqslant \\theta \\leqslant 360^\\circ$ and the missing function is from the list $\\cos \\theta$, $\\tan \\theta$, $\\dfrac{1}{\\sin \\theta}$ and $\\dfrac{1}{\\tan \\theta}$.\nWithout using a calculator, copy and complete the table.",
+   "parts": [
+    {
+     "id": "q11",
+     "label": "",
+     "prompt": "",
+     "answer": "$$\\begin{array}{|c|c|c|c|}\\hline  & {\\theta = 120^\\circ} & {\\theta = 135^\\circ} & {\\theta = 210^\\circ} \\\\ \\hline {\\tan \\theta} & {-\\sqrt{3}} & \\text{-1} & {\\frac{1}{\\sqrt{3}}} \\\\ \\hline {\\sin \\theta} & {\\frac{\\sqrt{3}}{2}} & {\\frac{1}{\\sqrt{2}}} & {-\\frac{1}{2}} \\\\ \\hline {\\frac{1}{\\cos \\theta}} & \\text{-2} & {-\\sqrt{2}} & {-\\frac{2}{\\sqrt{3}}} \\\\ \\hline\\end{array}$$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  }
+ ]
+}

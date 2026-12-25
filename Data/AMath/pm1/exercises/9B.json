@@ -1,0 +1,765 @@
+{
+ "chapter": "pm1-integration",
+ "exercise": "9B",
+ "section": "9.2",
+ "version": 1,
+ "title": "Exercise 9B",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 9,
+  "exercise": "Exercise 9B",
+  "printed": [
+   245,
+   248
+  ],
+  "pdf": [
+   257,
+   260
+  ],
+  "answers": {
+   "printed": [
+    313,
+    314
+   ],
+   "pdf": [
+    325,
+    326
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Find the equation of the curve, given $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$ and a point $P$ on the curve.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3x^2 + 1,\\ P = (1, 4)$",
+     "answer": "$y = x^3 + x + 2$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "x^3 + x + 2"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2x(3x - 1),\\ P = (-1, 2)$",
+     "answer": "$y = 2x^3 - x^2 + 5$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "2x^3 - x^2 + 5"
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{4}{x^2},\\ P = (4, 9)$",
+     "answer": "$y = 10 - \\frac{4}{x}$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "10 - 4/x"
+      }
+     }
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{2x^3 - 6}{x^2},\\ P = (3, 7)$",
+     "answer": "$y = x^2 + \\frac{6}{x} - 4$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "x^2 + 6/x - 4"
+      }
+     }
+    },
+    {
+     "id": "q1e",
+     "label": "e",
+     "prompt": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{2}{\\sqrt{x}} - 1,\\ P = (4, 6)$",
+     "answer": "$y = 4\\sqrt{x} - x + 2$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "4sqrt(x) - x + 2"
+      }
+     }
+    },
+    {
+     "id": "q1f",
+     "label": "f",
+     "prompt": "$\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{(1 - \\sqrt{x})^2}{\\sqrt{x}},\\ P = (9, 5)$",
+     "answer": "$y = 2\\sqrt{x} - 2x + \\frac{2}{3}x^{\\frac{3}{2}} - 1$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "2sqrt(x) - 2x + 2/3x^(3/2) - 1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "A curve is such that $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = -\\frac{k}{x^2}$, where $k$ is a constant. Given that the curve passes through the points $(6, 2.5)$ and $(-3, 1)$, find the equation of the curve.",
+   "parts": [
+    {
+     "id": "q2",
+     "label": "",
+     "prompt": "",
+     "answer": "$y = \\frac{3}{x} + 2$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "3/x + 2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "A curve is such that $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = kx^2 - 12x + 5$, where $k$ is a constant. Given that the curve passes through the points $(1, -3)$ and $(3, 11)$, find the equation of the curve.",
+   "parts": [
+    {
+     "id": "q3",
+     "label": "",
+     "prompt": "",
+     "answer": "$y = 2x^3 - 6x^2 + 5x - 4$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "2x^3 - 6x^2 + 5x - 4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "A curve is such that $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = kx^2 - \\frac{6}{x^3}$, where $k$ is a constant. Given that the curve passes through the point $P(1, 6)$ and that the gradient of the curve at $P$ is $9$, find the equation of the curve.",
+   "parts": [
+    {
+     "id": "q4",
+     "label": "",
+     "prompt": "",
+     "answer": "$y = 5x^3 + \\frac{3}{x^2} - 2$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "5x^3 + 3/x^2 - 2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "A curve is such that $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 5x\\sqrt{x} + 2$. Given that the curve passes through the point $(1, 3)$, find:",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "the equation of the curve",
+     "answer": "$y = 2x^2\\sqrt{x} + 2x - 1$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "2x^2sqrt(x) + 2x - 1"
+      }
+     }
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "the equation of the tangent to the curve when $x = 4$.",
+     "answer": "$y = 42x - 97$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "42x - 97"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "A curve is such that $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = kx + 3$, where $k$ is a constant. The gradient of the normal to the curve at the point $(1, -2)$ is $-\\frac{1}{7}$. Find the equation of the curve.",
+   "parts": [
+    {
+     "id": "q6",
+     "label": "",
+     "prompt": "",
+     "answer": "$y = 2x^2 + 3x - 7$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "2x^2 + 3x - 7"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "A function $y = \\mathrm{f}(x)$ has gradient function $\\mathrm{f}'(x) = 8 - 2x$. The maximum value of the function is $20$. Find $\\mathrm{f}(x)$ and sketch the graph of $y = \\mathrm{f}(x)$.",
+   "parts": [
+    {
+     "id": "q7",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\mathrm{f}(x) = 4 + 8x - x^2$",
+     "inputs": [
+      {
+       "id": "f",
+       "kind": "expression",
+       "label": "f(x) ="
+      }
+     ],
+     "key": {
+      "f": {
+       "value": "4 + 8x - x^2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "A curve is such that $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3x^2 + x - 10$. Given that the curve passes through the point $(2, -7)$ find:",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "the equation of the curve",
+     "answer": "$y = x^3 + \\frac{1}{2}x^2 - 10x + 3$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "x^3 + 1/2x^2 - 10x + 3"
+      }
+     }
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "the set of values of $x$ for which the gradient of the curve is positive.",
+     "answer": "$x < -2$ and $x > 1\\frac{2}{3}$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": "PS",
+   "stem": "A curve is such that $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 12x + 12$. The gradient of the curve at the point $(0, 4)$ is $10$.",
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "a",
+     "prompt": "Express $y$ in terms of $x$.",
+     "answer": "$y = 2x^3 + 6x^2 + 10x + 4$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "2x^3 + 6x^2 + 10x + 4"
+      }
+     }
+    },
+    {
+     "id": "q9b",
+     "label": "b",
+     "prompt": "Show that the gradient of the curve is never less than $4$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "A curve is such that $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = -6x - 4$. Given that the curve has a minimum point at $(-2, -6)$, find the equation of the curve.",
+   "parts": [
+    {
+     "id": "q10",
+     "label": "",
+     "prompt": "",
+     "answer": "$y = 2 + 4x - 2x^2 - x^3$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "2 + 4x - 2x^2 - x^3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "A curve $y = \\mathrm{f}(x)$ has a stationary point at $P(2, -13)$ and is such that $\\mathrm{f}'(x) = 2x^2 + 3x - k$, where $k$ is a constant.",
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "Find the $x$-coordinate of the other stationary point, $Q$, on the curve $y = \\mathrm{f}(x)$.",
+     "answer": "$-3.5$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "-3.5"
+      }
+     }
+    },
+    {
+     "id": "q11b",
+     "label": "b",
+     "prompt": "Determine the nature of each of the stationary points $P$ and $Q$.",
+     "answer": "$P = \\text{minimum}, Q = \\text{maximum}$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": "PS",
+   "stem": "A curve is such that $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = k + x$, where $k$ is a constant.",
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "a",
+     "prompt": "Given that the tangents to the curve at the points where $x = 5$ and $x = 7$ are perpendicular, find the value of $k$.",
+     "answer": "$-6$",
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "-6"
+      }
+     }
+    },
+    {
+     "id": "q12b",
+     "label": "b",
+     "prompt": "Given also that the curve passes through the point $(10, -8)$, find the equation of the curve.",
+     "answer": "$y = \\frac{1}{2}x^2 - 6x + 2$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "1/2x^2 - 6x + 2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": null,
+   "stem": "A curve $y = \\mathrm{f}(x)$ has a stationary point at $(1, -1)$ and is such that $\\mathrm{f}''(x) = 2 + \\frac{4}{x^3}$. Find $\\mathrm{f}'(x)$ and $\\mathrm{f}(x)$.",
+   "parts": [
+    {
+     "id": "q13",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\mathrm{f}'(x) = 2x - \\frac{2}{x^2}, \\mathrm{f}(x) = x^2 + \\frac{2}{x} - 4$",
+     "inputs": [
+      {
+       "id": "fprime",
+       "kind": "expression",
+       "label": "f'(x) ="
+      },
+      {
+       "id": "f",
+       "kind": "expression",
+       "label": "f(x) ="
+      }
+     ],
+     "key": {
+      "fprime": {
+       "value": "2x - 2/x^2"
+      },
+      "f": {
+       "value": "x^2 + 2/x - 4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "tag": null,
+   "stem": "A curve is such that $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 2x + 8$. Given that the curve has a minimum point at $(3, -49)$, find the coordinates of the maximum point.",
+   "parts": [
+    {
+     "id": "q14",
+     "label": "",
+     "prompt": "",
+     "answer": "$(-11, 408\\frac{1}{3})$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "-11"
+      },
+      "y": {
+       "value": "1225/3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "tag": null,
+   "stem": "A curve is such that $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3 - 2x$ and $(1, 11)$ is a point on the curve.",
+   "parts": [
+    {
+     "id": "q15a",
+     "label": "a",
+     "prompt": "Find the equation of the curve.",
+     "answer": "$y = 9 + 3x - x^2$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "9 + 3x - x^2"
+      }
+     }
+    },
+    {
+     "id": "q15b",
+     "label": "b",
+     "prompt": "A line with gradient $\\frac{1}{5}$ is a normal to the curve at the point $(4, 5)$. Find the equation of this normal.",
+     "answer": "$5y = x + 21$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "(x + 21)/5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "tag": null,
+   "stem": "A curve is such that $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 3\\sqrt{x} - 6$ and the point $P(1, 6)$ is a point on the curve.",
+   "parts": [
+    {
+     "id": "q16a",
+     "label": "a",
+     "prompt": "Find the equation of the curve.",
+     "answer": "$y = 2x\\sqrt{x} - 6x + 10$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "2xsqrt(x) - 6x + 10"
+      }
+     }
+    },
+    {
+     "id": "q16b",
+     "label": "b",
+     "prompt": "Find the coordinates of the stationary point on the curve and determine its nature.",
+     "answer": "$(4, 2)$, minimum",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "4"
+      },
+      "y": {
+       "value": "2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "tag": null,
+   "stem": "A curve is such that $\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2} = 2 - \\frac{12}{x^3}$. The curve has a stationary point at $P$ where $x = 1$. Given that the curve passes through the point $(2, 5)$, find the coordinates of the stationary point $P$ and determine its nature.",
+   "parts": [
+    {
+     "id": "q17",
+     "label": "",
+     "prompt": "",
+     "answer": "$(1, 7)$, maximum",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "1"
+      },
+      "y": {
+       "value": "7"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q18",
+   "number": 18,
+   "tag": null,
+   "stem": "A curve is such that $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = 2x - 5$ and the point $P(3, -4)$ is a point on the curve. The normal to the curve at $P$ meets the curve again at $Q$.",
+   "parts": [
+    {
+     "id": "q18a",
+     "label": "a",
+     "prompt": "Find the equation of the curve.",
+     "answer": "$y = x^2 - 5x + 2$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "x^2 - 5x + 2"
+      }
+     }
+    },
+    {
+     "id": "q18b",
+     "label": "b",
+     "prompt": "Find the equation of the normal to the curve at $P$.",
+     "answer": "$x + y = -1$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "-1 - x"
+      }
+     }
+    },
+    {
+     "id": "q18c",
+     "label": "c",
+     "prompt": "Find the coordinates of $Q$.",
+     "answer": "$(1, -2)$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "1"
+      },
+      "y": {
+       "value": "-2"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

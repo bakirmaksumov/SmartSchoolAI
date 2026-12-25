@@ -1,0 +1,274 @@
+{
+ "glossary": {
+  "probability distribution": {
+   "uz": "ehtimolliklar taqsimoti",
+   "ru": "распределение вероятностей"
+  },
+  "binomial distribution": {
+   "uz": "binomial taqsimot",
+   "ru": "биномиальное распределение"
+  },
+  "continuity correction": {
+   "uz": "uzluksizlik tuzatmasi",
+   "ru": "поправка на непрерывность"
+  },
+  "normal approximation": {
+   "uz": "normal yaqinlashish",
+   "ru": "нормальное приближение"
+  },
+  "significant figures": {
+   "uz": "qiymatli raqamlar",
+   "ru": "значащие цифры"
+  },
+  "normal (to a curve)": {
+   "uz": "normal",
+   "ru": "нормаль"
+  },
+  "normal distribution": {
+   "uz": "normal taqsimot",
+   "ru": "нормальное распределение"
+  },
+  "standard deviation": {
+   "uz": "standart chetlanish",
+   "ru": "стандартное отклонение"
+  },
+  "random variable": {
+   "uz": "tasodifiy miqdor",
+   "ru": "случайная величина"
+  },
+  "random event": {
+   "uz": "tasodifiy hodisa",
+   "ru": "случайное событие"
+  },
+  "probability": {
+   "uz": "ehtimollik",
+   "ru": "вероятность"
+  },
+  "fewer than": {
+   "uz": "dan kam",
+   "ru": "меньше"
+  },
+  "show that": {
+   "uz": "ko‘rsating",
+   "ru": "покажите, что"
+  },
+  "deviation": {
+   "uz": "chetlanish",
+   "ru": "отклонение"
+  },
+  "factorial": {
+   "uz": "faktorial",
+   "ru": "факториал"
+  },
+  "at random": {
+   "uz": "tasodifiy ravishda",
+   "ru": "случайным образом"
+  },
+  "parameter": {
+   "uz": "parametr",
+   "ru": "параметр"
+  },
+  "more than": {
+   "uz": "dan ko‘p",
+   "ru": "больше"
+  },
+  "exit test": {
+   "uz": "yakuniy test",
+   "ru": "итоговый тест"
+  },
+  "variable": {
+   "uz": "o‘zgaruvchi",
+   "ru": "переменная"
+  },
+  "constant": {
+   "uz": "o‘zgarmas",
+   "ru": "постоянная"
+  },
+  "interval": {
+   "uz": "oraliq",
+   "ru": "промежуток"
+  },
+  "variance": {
+   "uz": "dispersiya",
+   "ru": "дисперсия"
+  },
+  "at least": {
+   "uz": "kamida",
+   "ru": "не менее"
+  },
+  "exercise": {
+   "uz": "mashq",
+   "ru": "упражнение"
+  },
+  "spinner": {
+   "uz": "aylanuvchi strelka (spinner)",
+   "ru": "вертушка (спиннер)"
+  },
+  "success": {
+   "uz": "muvaffaqiyat",
+   "ru": "успех"
+  },
+  "period": {
+   "uz": "davr",
+   "ru": "период"
+  },
+  "sample": {
+   "uz": "tanlanma",
+   "ru": "выборка"
+  },
+  "solve": {
+   "uz": "yechmoq",
+   "ru": "решить"
+  },
+  "hence": {
+   "uz": "bundan foydalanib",
+   "ru": "отсюда"
+  },
+  "state": {
+   "uz": "yozing (ko‘rsating)",
+   "ru": "укажите"
+  },
+  "event": {
+   "uz": "hodisa",
+   "ru": "событие"
+  },
+  "trial": {
+   "uz": "sinov",
+   "ru": "испытание"
+  },
+  "root": {
+   "uz": "ildiz",
+   "ru": "корень"
+  },
+  "term": {
+   "uz": "had",
+   "ru": "член"
+  },
+  "data": {
+   "uz": "ma’lumotlar",
+   "ru": "данные"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t09350": "Po(2): 0.143.",
+  "t09351": "Find the probability that any two separate 4-month periods have a total of 7 major avalanches.",
+  "t09352": "Po⟦0⟧: 0.118.",
+  "t09353": "Find the probability that a total of fewer than 137 major avalanches occur in a 20-year period.",
+  "t09354": "The Poisson distribution for random events in time or space, scaling the rate for different intervals, approximating the binomial by the Poisson and the Poisson by the normal, and hypothesis tests for a Poisson mean.",
+  "t09355": "Events that happen singly, independently and at a constant average rate — emails arriving, faults in cloth, goals in a match — are counted by the Poisson distribution. One number, the mean ⟦0⟧, describes it completely.",
+  "t09356": "use ⟦0⟧: ⟦1⟧, with mean and variance ⟦2⟧",
+  "t09357": "scale ⟦0⟧ for a different interval",
+  "t09358": "approximate ⟦0⟧ by ⟦1⟧ when ⟦2⟧ is large and ⟦3⟧ small",
+  "t09359": "approximate ⟦0⟧ by ⟦1⟧ when ⟦2⟧",
+  "t09360": "test a hypothesis about a Poisson mean",
+  "t09361": "The distribution Po(3.2), highest at 3, with a long right tail",
+  "t09362": "⟦0⟧: mean = variance = 3.2.",
+  "t09363": "Poisson distribution",
+  "t09364": "Counts of random events at a constant average rate.",
+  "t09365": "singly, independently, randomly, constant rate",
+  "t09366": "What must hold for a Poisson model.",
+  "t09367": "A check on whether data fit a Poisson model.",
+  "t09368": "4 per week → 8 per fortnight",
+  "t09369": "The mean is proportional to the length of the interval.",
+  "t09370": "For large ⟦0⟧ with small ⟦1⟧; for ⟦2⟧.",
+  "t09371": "Exponentials and factorials.",
+  "t09372": "Evaluate ⟦0⟧ to 4 d.p.",
+  "t09373": "Evaluate ⟦0⟧.",
+  "t09374": "Events occur at 6 per hour. What is the mean number in 20 minutes?",
+  "t09375": "A third of an hour.",
+  "t09376": "Introduction to the Poisson distribution",
+  "t09377": "If events occur singly, independently and at random at a constant average rate, the number in an interval has a Poisson distribution.",
+  "t09378": "Cumulative",
+  "t09379": "⟦0⟧: add the first four terms, or use tables.",
+  "t09380": "“Or more”",
+  "t09381": "Data check",
+  "t09382": "Mean and variance about equal suggests a Poisson model; also compare expected and observed frequencies.",
+  "t09383": "No upper limit",
+  "t09384": "Unlike the binomial, any count is possible.",
+  "t09385": "Sales in a week",
+  "t09386": "A shop sells 5 of an item per week on average. Find P(exactly 4 sold) and P(4 or more sold) in a week.",
+  "t09387": "⟦0⟧. Find ⟦1⟧ to 3 s.f.",
+  "t09388": "Adapting the Poisson distribution for different intervals",
+  "t09389": "A constant rate means the mean is proportional to the length of the interval.",
+  "t09390": "Shorter intervals",
+  "t09391": "3.5 per week is 0.5 per day.",
+  "t09392": "Independent intervals",
+  "t09393": "Counts in separate intervals add: ⟦0⟧.",
+  "t09394": "Combined conditions",
+  "t09395": "None on day 1 and 4 in the week: ⟦0⟧.",
+  "t09396": "Longest time",
+  "t09397": "Solve ⟦0⟧ for ⟦1⟧.",
+  "t09398": "Two-week demand",
+  "t09399": "Weekly demand is ⟦0⟧. Find P(exactly 6 demanded in two weeks).",
+  "t09400": "Double the rate.",
+  "t09401": "Particles are emitted at 0.6 per 120 minutes. Find the longest time ⟦0⟧ minutes with P(no particles) at least 0.98, to 3 s.f.",
+  "t09402": "⟦0⟧ minutes.",
+  "t09403": "The Poisson distribution as an approximation to the binomial distribution",
+  "t09404": "With many trials and a small success probability, ⟦0⟧ is close to ⟦1⟧ — and much easier to use.",
+  "t09405": "Both have mean ⟦0⟧, and ⟦1⟧ when ⟦2⟧.",
+  "t09406": "No-shows",
+  "t09407": "3% of 200 passengers: ⟦0⟧.",
+  "t09408": "Faults",
+  "t09409": "1 in 200 of 400 items: ⟦0⟧.",
+  "t09410": "State the conditions when you use the approximation.",
+  "t09411": "Overbooking",
+  "t09412": "Each of 200 passengers fails to turn up with probability 0.03. With 195 seats, find P(enough seats).",
+  "t09413": "No-shows ⟦0⟧",
+  "t09414": "Need at least 5 no-shows: ⟦0⟧",
+  "t09415": "1 in 200 items is faulty; 400 items are made. Use a Poisson approximation to find ⟦0⟧, to 3 s.f.",
+  "t09416": "Using the normal distribution as an approximation to the Poisson distribution",
+  "t09417": "For a large mean the Poisson distribution is nearly symmetric, so a normal distribution with the same mean and variance approximates it — with a continuity correction.",
+  "t09418": "Variance = mean",
+  "t09419": "So ⟦0⟧.",
+  "t09420": "Long periods",
+  "t09421": "20 years at 6 per year is ⟦0⟧ — use the normal.",
+  "t09422": "Exact for small λ",
+  "t09423": "For ⟦0⟧ use the Poisson formula or tables.",
+  "t09424": "More than 45 threats",
+  "t09425": "Threats occur at 4 per day. Estimate P(more than 45 in 10 days).",
+  "t09426": "Correct for continuity.",
+  "t09427": "Customers arrive at 1 every 4 minutes. Estimate P(fewer than 25 in 2 hours), to 3 s.f.",
+  "t09428": "Using σ = λ",
+  "t09429": "⟦0⟧, so ⟦1⟧.",
+  "t09430": "The second parameter is the variance: divide by ⟦0⟧.",
+  "t09431": "For ⟦0⟧, what is σ?",
+  "t09432": "Square root of the variance.",
+  "t09433": "Hypothesis testing with the Poisson distribution",
+  "t09434": "Test a claimed rate by scaling it to the observation period and finding how extreme the observed count is.",
+  "t09435": "Scale first",
+  "t09436": "0.6 per week over 4 weeks: ⟦0⟧ under ⟦1⟧.",
+  "t09437": "Smallest ⟦0⟧ with ⟦1⟧ (upper), or largest with ⟦2⟧ (lower).",
+  "t09438": "Needs the actual mean: ⟦0⟧.",
+  "t09439": "Sales after a campaign",
+  "t09440": "Sales were ⟦0⟧ per week. After a campaign, 6 sales occur in 4 weeks. Test at 5% whether sales have increased.",
+  "t09441": "⟦0⟧ (4 weeks), ⟦1⟧",
+  "t09442": "Scale.",
+  "t09443": "Upper tail.",
+  "t09444": "Reject ⟦0⟧: evidence of increased sales",
+  "t09445": "⟦0⟧, ⟦1⟧, 10% level. Find the largest ⟦2⟧ in the critical region ⟦3⟧.",
+  "t09446": "Binomial approximation",
+  "t09447": "Normal approximation",
+  "t09448": "⟦0⟧, ⟦1⟧, continuity correction",
+  "t09449": "A Poisson distribution can be used to model a discrete probability distribution in which the events occur singly, at random and independently, in a given interval of space or time. The mean and variance of a Poisson distribution are equal; hence, a Poisson distribution has only one parameter.",
+  "t09450": "When modelling data using a Poisson distribution:\n• Work out the mean and variance and check if they are approximately equal.\nIf the mean and variance are not approximately equal, the Poisson distribution is not a suitable model to use with the data.\n• Use the mean to calculate probabilities and expected frequencies.\n• Compare expected frequencies with observed frequencies.",
+  "t09451": "If the random variable ⟦0⟧ has a Poisson distribution with parameter ⟦1⟧, where ⟦2⟧, we write ⟦3⟧ and:\n• ⟦4⟧, where ⟦5⟧\n• ⟦6⟧\n• ⟦7⟧",
+  "t09452": "In a Poisson distribution, events occur at a constant rate; the mean average number of events in a given interval is proportional to that interval.",
+  "t09453": "For a binomial distribution when the value of ⟦0⟧ is large and ⟦1⟧ is small (implying occurrence of the event is rare), such that ⟦2⟧ is moderate (as a guide, ⟦3⟧ and ⟦4⟧), the Poisson distribution with mean ⟦5⟧ can be used as an approximation for the binomial distribution.",
+  "t09454": "For ⟦0⟧, the Poisson distribution with mean ⟦1⟧ can be reasonably approximated by the normal distribution with mean ⟦2⟧ and variance ⟦3⟧, with a continuity correction applied. The accuracy of this approximation improves as ⟦4⟧ increases.",
+  "t09455": "Exit test · Sampling",
+  "t09456": "The End-of-chapter review exercise of the coursebook. Give answers to 3 significant figures; small differences from normal tables are accepted. Explanations and sampling methods are marked by your teacher.",
+  "t09457": "The mean and standard deviation of the time spent by visitors at an art gallery are 3.5 hours and 1.5 hours, respectively.",
+  "t09458": "Find the probability that the mean time spent in the art gallery by a random sample of 60 people is more than 4 hours.",
+  "t09459": "⟦0⟧ by the central limit theorem: ⟦1⟧.",
+  "t09460": "Find the probability that the mean time spent in the art gallery by a random sample of 20 people is less than 4 hours.",
+  "t09461": "What assumption(s), if any, did you need to make in part a ii?",
+  "t09462": "B1 the times spent are normally distributed (the sample of 20 is too small for the central limit theorem).",
+  "t09463": "The original distribution (time spent) is normal, since ⟦0⟧ is only 20.",
+  "t09464": "The score on a four-sided spinner is given by the random variable ⟦0⟧ with probability distribution as shown in the table.",
+  "t09465": "Show that the variance is 1.01."
+ }
+}

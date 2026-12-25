@@ -1,0 +1,144 @@
+{
+ "glossary": {
+  "binomial distribution": {
+   "uz": "binomial taqsimot",
+   "ru": "биномиальное распределение"
+  },
+  "significant figures": {
+   "uz": "qiymatli raqamlar",
+   "ru": "значащие цифры"
+  },
+  "normal (to a curve)": {
+   "uz": "normal",
+   "ru": "нормаль"
+  },
+  "normal distribution": {
+   "uz": "normal taqsimot",
+   "ru": "нормальное распределение"
+  },
+  "key (of a diagram)": {
+   "uz": "shartli belgi (kalit)",
+   "ru": "ключ (условное обозначение)"
+  },
+  "standard deviation": {
+   "uz": "standart chetlanish",
+   "ru": "стандартное отклонение"
+  },
+  "probability": {
+   "uz": "ehtimollik",
+   "ru": "вероятность"
+  },
+  "fewer than": {
+   "uz": "dan kam",
+   "ru": "меньше"
+  },
+  "population": {
+   "uz": "bosh to‘plam",
+   "ru": "генеральная совокупность (генеральное множество)"
+  },
+  "show that": {
+   "uz": "ko‘rsating",
+   "ru": "покажите, что"
+  },
+  "deviation": {
+   "uz": "chetlanish",
+   "ru": "отклонение"
+  },
+  "parameter": {
+   "uz": "parametr",
+   "ru": "параметр"
+  },
+  "exit test": {
+   "uz": "yakuniy test",
+   "ru": "итоговый тест"
+  },
+  "interval": {
+   "uz": "oraliq",
+   "ru": "промежуток"
+  },
+  "variance": {
+   "uz": "dispersiya",
+   "ru": "дисперсия"
+  },
+  "exercise": {
+   "uz": "mashq",
+   "ru": "упражнение"
+  },
+  "period": {
+   "uz": "davr",
+   "ru": "период"
+  },
+  "sample": {
+   "uz": "tanlanma",
+   "ru": "выборка"
+  },
+  "state": {
+   "uz": "yozing (ko‘rsating)",
+   "ru": "укажите"
+  },
+  "area": {
+   "uz": "yuza",
+   "ru": "площадь"
+  },
+  "data": {
+   "uz": "ma’lumotlar",
+   "ru": "данные"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t08930": "Unbiased variance",
+  "t08931": "Test statistic",
+  "t08932": "Mean interval",
+  "t08933": "A statistic is an estimate of a given population parameter, calculated from sample data.\nA statistic is an unbiased estimate of a given population parameter when the mean of the sampling distribution of that statistic is equal to the parameter being estimated.\nIf ⟦0⟧ is some statistic derived from a random sample taken from a population, then ⟦1⟧ is an unbiased estimate for ⟦2⟧ if ⟦3⟧.\nThe most efficient estimate is one that is unbiased and has the smallest variance.",
+  "t08934": "For sample size ⟦0⟧ taken from a population, an unbiased estimate of the population mean ⟦1⟧ is the sample mean ⟦2⟧.\nAn unbiased estimate of the population variance ⟦3⟧ is:\n⟦4⟧",
+  "t08935": "If the population mean is unknown, but the population variance is known, sample data can be used to carry out a hypothesis test that the population mean has a particular value, as follows:\nFor a sample size ⟦0⟧ drawn from a normal distribution with known variance, ⟦1⟧, and sample mean ⟦2⟧, the test statistic is:\n⟦3⟧",
+  "t08936": "If the population mean and population variance are unknown, sample data can be used to conduct a hypothesis test that the population mean has a particular value, as follows:\nFor a large sample size ⟦0⟧ drawn with unknown variance and sample mean ⟦1⟧, the test statistic is:\n⟦2⟧\nwhere ⟦3⟧.",
+  "t08937": "A 95% confidence interval means that 95% of possible sample means lie within the interval. It tells us the probability that the true mean lies within the interval is 0.95, and the probability that the true mean does not lie within the interval is ⟦0⟧.",
+  "t08938": "A confidence interval for an unknown population parameter, such as the mean, at a ⟦0⟧% confidence level, is an interval constructed so that there is a probability of ⟦1⟧% that the interval includes the parameter.\nTo find the confidence interval for a population mean with known variance ⟦2⟧, calculate ⟦3⟧, where ⟦4⟧ is determined by the percentage level of the confidence interval.\n⟦5⟧\nThe greater the percentage, the more confident we can be that the true parameter lies within the interval.\nThe greater the percentage, the wider the confidence interval and the less precise we can be about the value of the true parameter.\nWhen choosing the sample size, ⟦6⟧, as ⟦7⟧ increases the standard error ⟦8⟧ decreases and the resulting confidence interval becomes narrower.",
+  "t08939": "To find the confidence interval for a population mean using a large sample, calculate ⟦0⟧, where ⟦1⟧ and ⟦2⟧ is determined by the percentage level of the confidence interval.",
+  "t08940": "For a large random sample, size ⟦0⟧, an approximate confidence interval for the population proportion, ⟦1⟧, is:\n⟦2⟧\nwhere ⟦3⟧ is determined by the percentage level of the confidence interval.",
+  "t08941": "Exit test · Hypothesis testing",
+  "t08942": "The End-of-chapter review exercise of the coursebook. For each test, give the key probability (or test statistic) to 3 significant figures and choose the conclusion; explanations are marked by your teacher.",
+  "t08943": "A potter making clay bowls produces, on average, four bowls with defects in every 25. The potter decides to use a new type of clay.",
+  "t08944": "For a randomly chosen sample of 25 bowls made using the new clay, one bowl has a defect. Test at the 5% level of significance if there is evidence that the new clay is more reliable than the old clay.",
+  "t08945": "Reject H₀: the new clay is more reliable",
+  "t08946": "Accept H₀: no evidence that the new clay is more reliable",
+  "t08947": "⟦0⟧, ⟦1⟧; ⟦2⟧: accept ⟦3⟧.",
+  "t08948": "For quality control, a larger batch of bowls is checked for defects, and in a random sample of 150 bowls, defects are found in 18 bowls. Using this larger batch, test at the 5% level of significance if there is evidence that the new clay is more reliable than the old clay.",
+  "t08949": "⟦0⟧: ⟦1⟧: accept ⟦2⟧.",
+  "t08950": "Rainfall records over a long period show that the probability that a particular area of low-lying land will be flooded on any day is 0.2. A meteorologist suspects that, due to climate change, the land will be flooded more often. Over a randomly chosen set of 1000 days from recent years, the area of low-lying land was flooded on 218 days. Investigate at the 5% level of significance whether or not the meteorologist’s suspicion is justified.",
+  "t08951": "Reject H₀: the land floods more often",
+  "t08952": "Accept H₀: no evidence that it floods more often",
+  "t08953": "⟦0⟧: ⟦1⟧: accept ⟦2⟧.",
+  "t08954": "A manufacturer claims that the life of light bulbs it produces is normally distributed with mean 800 hours and standard deviation 50 hours. You test two light bulbs to destruction and find that one lasts for 720 hours and the other lasts for 920 hours.",
+  "t08955": "Determine, at the 5% significance level, if either ‘test to destruction’ provides evidence for the manufacturer’s claim and comment on your conclusion if you were to use a light bulb from this manufacturer.",
+  "t08956": "Your conclusions…",
+  "t08957": "M1 two-tailed test, compare with 2.5% in each tail. A1 0.0548: accept ⟦0⟧. A1 0.0082: reject ⟦1⟧. B1 B1 comment: the long-lasting bulb is in the user’s favour.",
+  "t08958": "Two-tailed: 0.0548 > 2.5% — no evidence against the claim; 0.0082 < 2.5% — significant, but the bulb lasted longer than claimed, which a user would not complain about.",
+  "t08959": "John purchases a light bulb and is only concerned if the light bulb does not last for as long as is claimed. Determine, at the 2.5% significance level, how long, to the nearest hour, the light bulb would last for a Type I error to occur.",
+  "t08960": "less than",
+  "t08961": "⟦0⟧ hours.",
+  "t08962": "A questionnaire has 40 questions. Responses to this questionnaire are recorded as a single digit, either 0 or 1. For each digit, the probability that it is recorded incorrectly is 0.08. For a one-tailed test, at the 10% significance level, find the critical region and state the critical value.",
+  "t08963": "critical value =",
+  "t08964": "⟦0⟧: ⟦1⟧, ⟦2⟧: critical region ⟦3⟧, critical value 0.",
+  "t08965": "It is claimed that the proportion of people worldwide with red hair is 1.2%. Margaret thinks the proportion of people in Scotland with red hair is higher. At her school there are 850 students; 15 of the students have red hair.",
+  "t08966": "Test Margaret’s claim at the 2% significance level.",
+  "t08967": "Reject H₀: a greater proportion in Scotland",
+  "t08968": "Accept H₀: no evidence of a greater proportion",
+  "t08969": "⟦0⟧: ⟦1⟧: accept ⟦2⟧.",
+  "t08970": "Find the critical value.",
+  "t08971": "It is claimed that 30% of packets of Froogum contain a free gift. Andre thinks that the actual proportion is less than 30% and he decides to carry out a hypothesis test at the 5% significance level. He buys 20 packets of Froogum and notes the number of free gifts he obtains.",
+  "t08972": "State null and alternative hypotheses for the test.",
+  "t08973": "Use a binomial distribution to find the probability of a Type I error.",
+  "t08974": "P(Type I error) =",
+  "t08975": "Critical region ⟦0⟧: ⟦1⟧.",
+  "t08976": "Andre finds that three of the 20 packets contain free gifts. Carry out the test.",
+  "t08977": "Reject H₀: fewer than 30% contain gifts",
+  "t08978": "Accept H₀: insufficient evidence that fewer than 30% contain gifts",
+  "t08979": "3 is not in the critical region: insufficient evidence."
+ }
+}

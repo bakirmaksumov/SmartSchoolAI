@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"
+<html lang="@SmartSchoolAI.Services.I18n.UiText.Current"
       class="light-style customizer-hide"
       dir="ltr"
       data-theme="theme-default"
@@ -8,7 +8,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
-    <title>@ViewData["Title"] - EduSchool AI Platform</title>
+    <title>@T[(ViewData["Title"] as string) ?? ""] - EduSchool AI Platform</title>
 
     <link rel="icon" type="image/x-icon" href="~/sneat/img/favicon/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -26,6 +26,16 @@
     <script src="~/sneat/js/darkMode.js"></script>
 </head>
 <body>
+    @* The language can be chosen before signing in; it is saved to the account at sign-in. *@
+    @{ var here = Context.Request.Path + Context.Request.QueryString; }
+    <div class="d-flex justify-content-end gap-1 p-2 position-absolute top-0 end-0" id="authLanguages" style="z-index:5;">
+      @foreach (var (code, name, shortName) in SmartSchoolAI.Services.I18n.UiText.Languages)
+      {
+        <a class="btn btn-sm @(code == SmartSchoolAI.Services.I18n.UiText.Current ? "btn-primary" : "btn-outline-secondary")"
+           href="/Language/Choose?lang=@code&returnUrl=@Uri.EscapeDataString(here)"
+           data-language="@code" lang="@code" title="@name">@shortName</a>
+      }
+    </div>
     @RenderBody()
 
     <script src="~/sneat/vendor/libs/jquery/jquery.js"></script>

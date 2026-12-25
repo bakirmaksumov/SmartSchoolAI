@@ -1,0 +1,487 @@
+{
+  "key": "ps1-variation",
+  "title": "Measures of variation",
+  "summary": "The range, quartiles, interquartile range and percentiles, box-and-whisker diagrams, and the variance and standard deviation from raw data, frequency tables, totals and coded totals.",
+  "overview": {
+    "lead": "Two data sets can share the same average and still be very different: one tightly clustered, the other spread out. Measures of variation describe that spread — the range and interquartile range from ordered values, the variance and standard deviation from every value.",
+    "goals": [
+      "find the range, quartiles, interquartile range and percentiles",
+      "draw and interpret box-and-whisker diagrams, including skew",
+      "calculate the variance and standard deviation from data, tables and totals",
+      "use coded totals $\\sum(x - b)$ and $\\sum(x - b)^2$",
+      "combine two data sets and choose a suitable measure of spread"
+    ],
+    "figures": [
+      {
+        "xMin": -6,
+        "xMax": 6,
+        "yMin": -0.02,
+        "yMax": 0.45,
+        "yStep": 0.1,
+        "xLabel": "value",
+        "yLabel": "relative frequency",
+        "alt": "Two distributions with the same mean 0: a tall narrow one (small standard deviation) and a low wide one (large standard deviation)",
+        "curves": [
+          {
+            "fn": "exp(-x^2/2)/sqrt(2pi)",
+            "from": -6,
+            "to": 6,
+            "accent": true,
+            "label": {
+              "x": 0.6,
+              "y": 0.41,
+              "text": "SD 1"
+            }
+          },
+          {
+            "fn": "exp(-x^2/8)/(2sqrt(2pi))",
+            "from": -6,
+            "to": 6,
+            "dashed": true,
+            "label": {
+              "x": 2.6,
+              "y": 0.16,
+              "text": "SD 2"
+            }
+          }
+        ],
+        "caption": "Same mean, different spread."
+      }
+    ]
+  },
+  "vocab": [
+    [
+      "Range",
+      "largest − smallest",
+      "The simplest spread, but it depends on two extreme values."
+    ],
+    [
+      "Quartiles",
+      "$Q_1, Q_2, Q_3$",
+      "The values a quarter, half and three-quarters of the way through the ordered data."
+    ],
+    [
+      "Interquartile range",
+      "$Q_3 - Q_1$",
+      "The spread of the middle half; not affected by outliers."
+    ],
+    [
+      "Variance",
+      "$\\dfrac{\\sum(x - \\bar x)^2}{n} = \\dfrac{\\sum x^2}{n} - \\bar x^2$",
+      "The mean squared distance from the mean."
+    ],
+    [
+      "Standard deviation",
+      "$\\sqrt{\\text{variance}}$",
+      "Spread in the same units as the data."
+    ],
+    [
+      "Box-and-whisker diagram",
+      "min, $Q_1$, $Q_2$, $Q_3$, max",
+      "A picture of the five-number summary."
+    ]
+  ],
+  "warmupBrief": "Means and squares.",
+  "warmup": [
+    {
+      "prompt": "Find the mean of 2, 4, 9.",
+      "inputs": [
+        {
+          "label": "=",
+          "kind": "number"
+        }
+      ],
+      "answers": [
+        {
+          "value": "5"
+        }
+      ],
+      "hint": "$\\tfrac{15}{3}$.",
+      "solution": "$5$."
+    },
+    {
+      "prompt": "Find $\\sum x^2$ for 2, 4, 9.",
+      "inputs": [
+        {
+          "label": "=",
+          "kind": "number"
+        }
+      ],
+      "answers": [
+        {
+          "value": "101"
+        }
+      ],
+      "hint": "$4 + 16 + 81$.",
+      "solution": "$101$."
+    },
+    {
+      "prompt": "Find the median of 45, 47, 49, 50, 52, 53, 55.",
+      "inputs": [
+        {
+          "label": "=",
+          "kind": "number"
+        }
+      ],
+      "answers": [
+        {
+          "value": "50"
+        }
+      ],
+      "hint": "The 4th value.",
+      "solution": "$50$."
+    }
+  ],
+  "sections": [
+    {
+      "id": "3.1",
+      "title": "The range",
+      "theory": {
+        "lead": "The range is quick to find, but a single extreme value can make it misleading.",
+        "rule": "$\\text{range} = x_{\\max} - x_{\\min}$",
+        "ideas": [
+          [
+            "Outliers",
+            "Darts scores 45 to 61 plus one 180: range 135 although most scores are within 16."
+          ],
+          [
+            "Grouped data",
+            "Only an estimate: from the lowest lower boundary to the highest upper boundary."
+          ],
+          [
+            "Same units",
+            "The range is measured in the units of the data."
+          ],
+          [
+            "Comparing",
+            "Use it only alongside other measures."
+          ]
+        ]
+      },
+      "worked": {
+        "title": "A range distorted by one value",
+        "problem": "Scores: 45, 47, 49, 50, 52, 53, 55, 58, 60, 61, 180. Find the range.",
+        "steps": [
+          [
+            "$180 - 45 = 135$",
+            "Largest minus smallest."
+          ],
+          [
+            "Without 180 it would be 16",
+            "One value dominates."
+          ]
+        ]
+      },
+      "practice": [
+        {
+          "prompt": "Find the range of 3.2, 5.8, 1.9, 4.4, 2.7.",
+          "inputs": [
+            {
+              "label": "=",
+              "kind": "number"
+            }
+          ],
+          "answers": [
+            {
+              "value": "3.9"
+            }
+          ],
+          "hint": "$5.8 - 1.9$.",
+          "solution": "$3.9$."
+        }
+      ]
+    },
+    {
+      "id": "3.2",
+      "title": "The interquartile range and percentiles",
+      "theory": {
+        "lead": "Quartiles split ordered data into four equal parts. The interquartile range measures the spread of the middle half, so outliers hardly affect it.",
+        "rule": "$\\text{IQR} = Q_3 - Q_1; \\quad \\text{outliers: below } Q_1 - 1.5\\,\\text{IQR} \\text{ or above } Q_3 + 1.5\\,\\text{IQR}$",
+        "ideas": [
+          [
+            "Positions",
+            "For $n$ listed values here: $Q_1$ is the $\\tfrac{n + 1}{4}$th value and $Q_3$ the $\\tfrac{3(n + 1)}{4}$th (average neighbours if not whole)."
+          ],
+          [
+            "Grouped data",
+            "Read quartiles and percentiles from a cumulative frequency graph at $\\tfrac n4$, $\\tfrac{3n}{4}$, $\\tfrac{p}{100}n$."
+          ],
+          [
+            "Box plots",
+            "Whiskers to the extremes, box from $Q_1$ to $Q_3$, line at the median."
+          ],
+          [
+            "Skew from a box plot",
+            "Median nearer $Q_1$ (long right whisker): positive skew; nearer $Q_3$: negative skew."
+          ]
+        ],
+        "figures": [
+          {
+            "xMin": 25,
+            "xMax": 100,
+            "yMin": 0,
+            "yMax": 4,
+            "xStep": 10,
+            "xLabel": "score (%)",
+            "grid": false,
+            "alt": "Box plot of scores: whiskers from 30 to 70, box from 45 to 62, median 55 — negatively skewed",
+            "segments": [
+              [
+                30,
+                2,
+                45,
+                2
+              ],
+              [
+                62,
+                2,
+                70,
+                2
+              ],
+              [
+                45,
+                1.4,
+                62,
+                1.4
+              ],
+              [
+                45,
+                2.6,
+                62,
+                2.6
+              ],
+              [
+                45,
+                1.4,
+                45,
+                2.6
+              ],
+              [
+                62,
+                1.4,
+                62,
+                2.6
+              ],
+              [
+                55,
+                1.4,
+                55,
+                2.6
+              ],
+              [
+                30,
+                1.7,
+                30,
+                2.3
+              ],
+              [
+                70,
+                1.7,
+                70,
+                2.3
+              ]
+            ],
+            "labels": [
+              {
+                "x": 55,
+                "y": 3,
+                "text": "median 55",
+                "anchor": "middle"
+              }
+            ],
+            "caption": "The median is nearer $Q_3$: negative skew.",
+            "yTicks": false
+          }
+        ]
+      },
+      "worked": {
+        "title": "Quartiles of eleven values",
+        "problem": "Find the IQR of 45, 47, 49, 50, 52, 53, 55, 58, 60, 61, 180.",
+        "steps": [
+          [
+            "$Q_1$: 3rd value $= 49$; $Q_3$: 9th value $= 60$",
+            "$\\tfrac{12}{4} = 3$, $\\tfrac{36}{4} = 9$."
+          ],
+          [
+            "$\\text{IQR} = 11$",
+            "Unaffected by 180."
+          ]
+        ]
+      },
+      "practice": [
+        {
+          "prompt": "Find the IQR of 83, 85, 86, 92, 94, 95, 98, 99, 101, 103, 106, 110, 114, 117, 121.",
+          "inputs": [
+            {
+              "label": "=",
+              "kind": "number"
+            }
+          ],
+          "answers": [
+            {
+              "value": "18"
+            }
+          ],
+          "hint": "4th and 12th values.",
+          "solution": "$110 - 92 = 18$."
+        },
+        {
+          "prompt": "A box plot has $Q_1 = 62$, median 66, $Q_3 = 78$. The skew is:",
+          "inputs": [
+            {
+              "kind": "choice",
+              "options": [
+                "negative",
+                "none",
+                "positive"
+              ]
+            }
+          ],
+          "answers": [
+            {
+              "value": 2
+            }
+          ],
+          "hint": "Median nearer $Q_1$.",
+          "solution": "Positive."
+        }
+      ]
+    },
+    {
+      "id": "3.3",
+      "title": "Variance and standard deviation",
+      "theory": {
+        "lead": "The variance averages the squared distances from the mean; its square root, the standard deviation, uses every value and is in the data’s units.",
+        "rule": "$\\sigma^2 = \\dfrac{\\sum x^2}{n} - \\bar x^2 = \\dfrac{\\sum x^2 f}{\\sum f} - \\bar x^2, \\qquad \\sigma^2 = \\dfrac{\\sum(x - b)^2}{n} - \\left(\\dfrac{\\sum(x - b)}{n}\\right)^2$",
+        "ideas": [
+          [
+            "Coding",
+            "Adding a constant to every value leaves the standard deviation unchanged; multiplying scales it."
+          ],
+          [
+            "From mean and SD",
+            "$\\sum x^2 = n(\\sigma^2 + \\bar x^2)$ — use this to combine groups or remove a value."
+          ],
+          [
+            "Grouped data",
+            "Use mid-class values; the result is an estimate."
+          ],
+          [
+            "Sensitivity",
+            "Squaring makes the SD very sensitive to outliers."
+          ]
+        ]
+      },
+      "worked": {
+        "title": "Removing a value",
+        "problem": "30 heights have mean 168.4 cm and SD 5.12 cm. A person of height 158.2 cm leaves. Find the new mean and SD.",
+        "steps": [
+          [
+            "$\\sum x = 5052$, $\\sum x^2 = 30(5.12^2 + 168.4^2) = 851\\,543.232$",
+            "Totals."
+          ],
+          [
+            "New: $\\sum x = 4893.8$, $\\sum x^2 = 826\\,515.992$, $n = 29$",
+            "Subtract the person."
+          ],
+          [
+            "$\\bar x \\approx 168.75$, $\\sigma = \\sqrt{\\tfrac{826\\,515.992}{29} - 168.75^2} \\approx 4.84$",
+            "Recompute."
+          ]
+        ]
+      },
+      "practice": [
+        {
+          "prompt": "Find the standard deviation of 4 values of 1.5 and 6 values of 3.5, to 3 s.f.",
+          "inputs": [
+            {
+              "label": "σ =",
+              "kind": "number"
+            }
+          ],
+          "answers": [
+            {
+              "value": "sqrt(0.96)",
+              "sf": 3
+            }
+          ],
+          "hint": "Mean 2.7; $\\tfrac{\\sum x^2}{n} = 8.25$.",
+          "solution": "$\\sqrt{8.25 - 7.29} = \\sqrt{0.96} \\approx 0.980$."
+        },
+        {
+          "prompt": "For 40 values, $\\sum(x - 50) = -160$ and $\\sum(x - 50)^2 = 3240$. Find the standard deviation, to 3 s.f.",
+          "inputs": [
+            {
+              "label": "σ =",
+              "kind": "number"
+            }
+          ],
+          "answers": [
+            {
+              "value": "sqrt(65)",
+              "sf": 3
+            }
+          ],
+          "hint": "$81 - (-4)^2$.",
+          "solution": "$\\sqrt{65} \\approx 8.06$."
+        }
+      ],
+      "mistake": {
+        "title": "Forgetting to subtract the mean squared",
+        "work": "Variance of 2, 4, 9 is $\\tfrac{\\sum x^2}{n} = \\tfrac{101}{3} \\approx 33.7$.",
+        "fix": "Subtract $\\bar x^2 = 25$: variance $\\tfrac{101}{3} - 25 \\approx 8.67$.",
+        "question": {
+          "prompt": "What is the variance of 2, 4, 9?",
+          "inputs": [
+            {
+              "kind": "choice",
+              "options": [
+                "33.7",
+                "8.67",
+                "2.94"
+              ]
+            }
+          ],
+          "answers": [
+            {
+              "value": 1
+            }
+          ],
+          "hint": "Mean of squares minus square of mean.",
+          "solution": "$8.67$."
+        }
+      }
+    }
+  ],
+  "formulas": [
+    [
+      "IQR",
+      "$Q_3 - Q_1$",
+      "3.2"
+    ],
+    [
+      "Variance",
+      "$\\dfrac{\\sum x^2}{n} - \\bar x^2$",
+      "3.3"
+    ],
+    [
+      "Coded variance",
+      "$\\dfrac{\\sum(x - b)^2}{n} - \\left(\\dfrac{\\sum(x - b)}{n}\\right)^2$",
+      "3.3"
+    ],
+    [
+      "From summary",
+      "$\\sum x^2 = n(\\sigma^2 + \\bar x^2)$",
+      "3.3"
+    ]
+  ],
+  "keyPointsSource": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018), chapter 3",
+  "keyPoints": [
+    {"n":"3.1","text":"Interquartile range $=$ upper quartile $-$ lower quartile or $\\text{IQR} = Q_3 - Q_1$."},
+    {"n":"3.2","text":"For grouped data with total frequency $n = \\Sigma f$, the positions of the quartiles are shown in the following table.\n$\\begin{array}{|l|c|c|c|}\\hline \\textbf{Quartile} & \\text{lower } (Q_1) & \\text{median } (Q_2) & \\text{upper } (Q_3) \\\\ \\hline \\textbf{Position} & \\dfrac n4 \\text{ or } \\dfrac14\\Sigma f & \\dfrac n2 \\text{ or } \\dfrac12\\Sigma f & \\dfrac{3n}{4} \\text{ or } \\dfrac34\\Sigma f \\\\ \\hline \\end{array}$"},
+    {"n":"3.3","text":"For ungrouped data:\nStandard deviation $= \\sqrt{\\text{Variance}} = \\sqrt{\\dfrac{\\Sigma(x - \\bar x)^2}{n}} = \\sqrt{\\dfrac{\\Sigma x^2}{n} - \\bar x^2}$, where $\\bar x = \\dfrac{\\Sigma x}{n}$.\nFor grouped data:\nStandard deviation $= \\sqrt{\\text{Variance}} = \\sqrt{\\dfrac{\\Sigma(x - \\bar x)^2 f}{\\Sigma f}} = \\sqrt{\\dfrac{\\Sigma x^2 f}{\\Sigma f} - \\bar x^2}$, where $\\bar x = \\dfrac{\\Sigma xf}{\\Sigma f}$."},
+    {"n":"3.4","text":"The mean of $x$ and $y$ combined is $\\dfrac{\\Sigma x + \\Sigma y}{n_x + n_y}$.\nThe variance of $x$ and $y$ combined is $\\dfrac{\\Sigma x^2 + \\Sigma y^2}{n_x + n_y} - \\left(\\dfrac{\\Sigma x + \\Sigma y}{n_x + n_y}\\right)^2$."},
+    {"n":"3.5","text":"For ungrouped data: $\\dfrac{\\Sigma x^2}{n} - \\bar x^2 = \\dfrac{\\Sigma(x - b)^2}{n} - \\left(\\dfrac{\\Sigma(x - b)}{n}\\right)^2$\nFor grouped data: $\\dfrac{\\Sigma x^2 f}{\\Sigma f} - \\bar x^2 = \\dfrac{\\Sigma(x - b)^2 f}{\\Sigma f} - \\left(\\dfrac{\\Sigma(x - b)f}{\\Sigma f}\\right)^2$\nThese formulae can be summarised by writing $\\text{Var}(x) = \\text{Var}(x - b)$."},
+    {"n":"3.6","text":"For ungrouped data: $\\dfrac{\\Sigma x^2}{n} - \\bar x^2 = \\dfrac{1}{a^2}\\left[\\dfrac{\\Sigma(ax - b)^2}{n} - \\left(\\dfrac{\\Sigma(ax - b)}{n}\\right)^2\\right]$\nFor grouped data: $\\dfrac{\\Sigma x^2 f}{\\Sigma f} - \\bar x^2 = \\dfrac{1}{a^2}\\left[\\dfrac{\\Sigma(ax - b)^2 f}{\\Sigma f} - \\left(\\dfrac{\\Sigma(ax - b)f}{\\Sigma f}\\right)^2\\right]$\nThese formulae can be summarised by writing $\\text{Var}(x) = \\dfrac{1}{a^2} \\times \\text{Var}(ax - b)$ or $\\text{Var}(ax - b) = a^2 \\times \\text{Var}(x)$."}
+  ]
+}

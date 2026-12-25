@@ -1,0 +1,82 @@
+@model SmartSchoolAI.ViewModels.AMathIndexViewModel
+@{
+    var cat = Model.Catalog;
+    string M(string? s) => MaterialText.Of(s);
+    var pageTitle = Model.Book is { } b ? M(b.Title) : T["Cambridge Mathematics 9709"];
+    ViewData["Title"] = pageTitle;
+    var groups = Model.Book is { } only
+        ? cat.Groups.Where(g => g.Books.Contains(only)).Select(g => (g.Key, g.Title, (IReadOnlyList<SmartSchoolAI.Services.AMath.AMathBook>)new[] { only })).ToList()
+        : cat.Groups.ToList();
+}
+@section Styles { <link rel="stylesheet" href="~/amath/amath.css" asp-append-version="true" /> }
+
+<div class="amath" id="amath-course">
+  <nav aria-label="@T["Breadcrumb"]" class="am-crumbs"><span aria-current="page">@pageTitle</span></nav>
+  <h1 class="am-title">@(Model.Book is { } shown ? M(shown.Title) : T["Cambridge Mathematics 9709"])</h1>
+  <p class="text-muted mb-4">@T["Interactive chapters for Cambridge International AS & A Level Mathematics, following the four coursebooks: theory, worked examples, practice and an exit test at the end of every chapter."]</p>
+  @if (Model.Preview)
+  {
+    <div class="alert alert-info py-2 small" role="note"><i class="bx bx-show me-1" aria-hidden="true"></i>@T["You are previewing the course. Lessons and the drawing tool work as for a student; nothing you do is saved."]</div>
+  }
+
+  @foreach (var (gKey, gTitle, books) in groups)
+  {
+    <section class="mb-4" data-group="@gKey" aria-labelledby="group-@gKey">
+      <h2 class="h4 mb-3" id="group-@gKey">@M(gTitle)</h2>
+      @foreach (var book in books)
+      {
+        var ready = book.Chapters.Count(c => c.Available);
+        <article class="am-card am-book mb-3" id="@book.Key" data-book="@book.Key">
+          <header class="am-book-head">
+            <div>
+              <h3 class="h5 mb-1">@M(book.Title)</h3>
+              <div class="small text-muted">@M(book.Edition)</div>
+            </div>
+            <span class="am-chip @(ready == book.Chapters.Count ? "" : "am-chip-muted")" data-ready>@T["{0} of {1} chapters ready", ready, book.Chapters.Count]</span>
+          </header>
+          <ol class="am-chapters">
+            @foreach (var ch in book.Chapters)
+            {
+              var card = Model.Cards[ch.Key];
+              var pct = card.Total == 0 ? 0 : 100 * card.Completed / card.Total;
+              <li class="am-chapter @(ch.Available ? "" : "am-chapter-planned")" data-chapter-card="@ch.Key" @(ch.Key == "pm1-quadratics" ? "id=pm1-quadratics" : "")>
+                <span class="am-chapter-no" aria-hidden="true">@ch.Number</span>
+                <div class="am-chapter-main">
+                  <div class="d-flex flex-wrap gap-2 align-items-center">
+                    <span class="fw-semibold">@T["Chapter {0}", ch.Number] · @M(ch.Title)</span>
+                    @foreach (var t in ch.SyllabusTopics) { <span class="am-chip am-chip-muted" title="@T["Cambridge 9709 syllabus topic"]" data-syllabus="@t">@t</span> }
+                    @if (ch.Papers is { } papers) { <span class="small text-muted">@SmartSchoolAI.Services.I18n.MaterialText.Of(papers)</span> }
+                  </div>
+                  <div class="small text-muted">@T["{0} sections", ch.Sections.Count]@(ch.Exit is not null ? " · " + T["exit test"] : "")</div>
+                  @if (ch.Exercises.Count > 0)
+                  {
+                    <div class="am-exercises small mt-1" data-exercises="@ch.Key">
+                      <span class="text-muted">@T["Coursebook exercises:"]</span>
+                      @foreach (var e in ch.Exercises) { <a class="am-ex-tab" href="@e.Path" title="@T["{0} questions", e.QuestionCount]">@e.Id</a> }
+                    </div>
+                  }
+                  @if (ch.Available && !Model.Preview)
+                  {
+                    <div class="d-flex align-items-center gap-2 small mt-1">
+                      <div class="am-meter flex-grow-1" style="max-width: 14rem" role="progressbar" aria-label="@T["Activities completed in {0}", M(ch.Title)]" aria-valuemin="0" aria-valuemax="@card.Total" aria-valuenow="@card.Completed"><span style="width: @pct%"></span></div>
+                      <span data-completed>@T["{0} of {1} activities", card.Completed, card.Total]</span>
+                    </div>
+                    @if (card.LastSlide is { } last) { <div class="small text-muted" data-last-slide>@T["Last time: slide {0} of {1}", last.Number, ch.Slides.Count] · @string.Concat(System.Text.RegularExpressions.Regex.Split(last.Label, "( · | / )").Select((p, i) => i % 2 == 1 ? p : M(p) != p ? M(p) : T[p]))</div> }
+                  }
+                </div>
+                @if (ch.Available)
+                {
+                  <a class="am-btn am-btn-primary" href="@ch.Path" data-start>@T[Model.Preview ? "Preview lesson" : card.Started ? "Continue lesson" : "Start lesson"] <i class="bx bx-chevron-right" aria-hidden="true"></i></a>
+                }
+                else
+                {
+                  <span class="am-status-planned" data-status="planned">@T["In preparation"]</span>
+                }
+              </li>
+            }
+          </ol>
+        </article>
+      }
+    </section>
+  }
+</div>

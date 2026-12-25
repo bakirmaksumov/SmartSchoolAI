@@ -1,0 +1,699 @@
+{
+ "chapter": "pm1-circular-measure",
+ "exercise": "4C",
+ "section": "4.3",
+ "version": 1,
+ "title": "Exercise 4C",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 4,
+  "exercise": "Exercise 4C",
+  "printed": [
+   109,
+   112
+  ],
+  "pdf": [
+   121,
+   124
+  ],
+  "answers": {
+   "printed": [
+    299,
+    300
+   ],
+   "pdf": [
+    311,
+    312
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Find, in terms of $\\pi$, the area of a sector of:",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "radius $12\\text{ cm}$ and angle $\\dfrac{\\pi}{6}\\text{ radians}$",
+     "answer": "$12\\pi\\text{ cm}^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "12pi"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "radius $10\\text{ cm}$ and angle $\\dfrac{2\\pi}{5}\\text{ radians}$",
+     "answer": "$20\\pi\\text{ cm}^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "20pi"
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "radius $4.5\\text{ cm}$ and angle $\\dfrac{2\\pi}{9}\\text{ radians}$",
+     "answer": "$\\dfrac{9\\pi}{4}\\text{ cm}^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "9pi/4"
+      }
+     }
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "radius $9\\text{ cm}$ and angle $\\dfrac{4\\pi}{3}\\text{ radians}$.",
+     "answer": "$54\\pi\\text{ cm}^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "54pi"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Find the area of a sector of:",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "radius $34\\text{ cm}$ and angle $1.5\\text{ radian}$",
+     "answer": "$867\\text{ cm}^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "867"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "radius $2.6\\text{ cm}$ and angle $0.9\\text{ radians}$.",
+     "answer": "$3.042\\text{ cm}^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "3.042"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Find, in radians, the angle of a sector of:",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "radius $4\\text{ cm}$ and area $9\\text{ cm}^2$",
+     "answer": "$1.125\\text{ rad}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Angle ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1.125"
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "radius $6\\text{ cm}$ and area $27\\text{ cm}^2$.",
+     "answer": "$1.5\\text{ rad}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Angle ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1.5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "$AOB$ is a sector of a circle, centre $O$, with radius $8\\text{ cm}$.\nThe length of arc $AB$ is $10\\text{ cm}$. Find:",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "angle $AOB$, in radians",
+     "answer": "$1.25\\text{ rad}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Angle ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1.25",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "the area of the sector $AOB$.",
+     "answer": "$40\\text{ cm}^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "40"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "The diagram shows a sector, $POQ$, of a circle, centre $O$, with radius $4\\text{ cm}$. The length of arc $PQ$ is $7\\text{ cm}$. The lines $PX$ and $QX$ are tangents to the circle at $P$ and $Q$, respectively.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/4C-q5.png",
+     "alt": "Diagram showing sector POQ of a circle centre O radius 4 cm with arc PQ of length 7 cm. Tangents from P and Q meet at X."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "Find angle $POQ$, in radians.",
+     "answer": "$1.75\\text{ rad}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Angle ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1.75",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "Find the length of $PX$.",
+     "answer": "$4.79\\text{ cm}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Length ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "4.79",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q5c",
+     "label": "c",
+     "prompt": "Find the area of the shaded region.",
+     "answer": "$5.16\\text{ cm}^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "5.16",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "The diagram shows a sector, $POR$, of a circle, centre $O$, with radius $8\\text{ cm}$ and sector angle $\\dfrac{\\pi}{3}\\text{ radians}$. The lines $OR$ and $QR$ are perpendicular and $OPQ$ is a straight line.\nFind the exact area of the shaded region.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/4C-q6.png",
+     "alt": "Diagram showing sector POR of a circle centre O radius 8 cm, sector angle pi/3. OR and QR are perpendicular, OPQ is a straight line."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\left(32\\sqrt{3} - \\dfrac{32\\pi}{3}\\right)\\text{cm}^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "32sqrt(3)-32pi/3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "The diagram shows a sector, $AOB$, of a circle, centre $O$, with radius $5\\text{ cm}$ and sector angle $\\dfrac{\\pi}{3}\\text{ radians}$. The lines $AP$ and $BP$ are tangents to the circle at $A$ and $B$, respectively.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/4C-q7.png",
+     "alt": "Diagram showing a sector AOB centre O radius 5cm sector angle pi/3. AP and BP are tangents meeting at P."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "Find the exact length of $AP$.",
+     "answer": "$\\dfrac{5\\sqrt{3}}{3}\\text{ cm}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Length ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "5sqrt(3)/3"
+      }
+     }
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "Find the exact area of the shaded region.",
+     "answer": "$\\dfrac{25}{6}(2\\sqrt{3} - \\pi)\\text{ cm}^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "25(2sqrt(3)-pi)/6"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": "PS",
+   "stem": "The diagram shows three touching circles with radii $6\\text{ cm}$, $4\\text{ cm}$ and $2\\text{ cm}$.\nFind the area of the shaded region.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/4C-q8.png",
+     "alt": "Diagram showing three mutually touching circles with radii 6cm, 4cm and 2cm. Triangle connecting their centres."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "",
+     "prompt": "",
+     "answer": "$1.86\\text{ cm}^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1.86",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "The diagram shows a semicircle, centre $O$, with radius $8\\text{ cm}$.\n$FH$ is the arc of a circle, centre $E$. Find the area of:",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/4C-q9.png",
+     "alt": "Diagram showing semicircle centre O radius 8cm. E is a point on the diameter. FH is an arc of a circle centre E. Angle EOF is 2 rad."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "a",
+     "prompt": "triangle $EOF$",
+     "answer": "$29.1\\text{ cm}^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "29.1",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q9b",
+     "label": "b",
+     "prompt": "sector $FOG$",
+     "answer": "$36.5\\text{ cm}^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "36.5",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q9c",
+     "label": "c",
+     "prompt": "sector $FEH$",
+     "answer": "$51.7\\text{ cm}^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "51.7",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q9d",
+     "label": "d",
+     "prompt": "the shaded region.",
+     "answer": "$13.9\\text{ cm}^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "13.9",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "The diagram shows a sector, $EOG$, of a circle, centre $O$, with radius $r\\text{ cm}$.\nThe line $GF$ is a tangent to the circle at $G$, and $E$ is the midpoint of $OF$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/4C-q10.png",
+     "alt": "Diagram showing a sector EOG of a circle centre O radius r cm. GF is tangent at G, E is midpoint of OF."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "The perimeter of the shaded region is $P\\text{ cm}$.\nShow that $P = \\dfrac{r}{3}(3 + 3\\sqrt{3} + \\pi)$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "The area of the shaded region is $A\\text{ cm}^2$.\nShow that $A = \\dfrac{r^2}{6}(3\\sqrt{3} - \\pi)$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "The diagram shows two circles with radius $r\\text{ cm}$.\nThe centre of each circle lies on the circumference of the other circle.\nFind, in terms of $r$, the exact area of the shaded region.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/4C-q11.png",
+     "alt": "Diagram showing two overlapping circles. The centre of each lies on the circumference of the other."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\left(\\dfrac{2\\pi r^2}{3} - \\dfrac{\\sqrt{3}r^2}{2}\\right)\\text{cm}^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2pi r^2/3 - sqrt(3)r^2/2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": "PS",
+   "stem": "The diagram shows a square of side length $10\\text{ cm}$.\nA quarter circle, of radius $10\\text{ cm}$, is drawn from each vertex of the square.\nFind the exact area of the shaded region.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/4C-q12.png",
+     "alt": "Diagram showing a square of side 10 cm with quarter circles of radius 10 cm drawn from each vertex."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "",
+     "prompt": "",
+     "answer": "$100\\left(1 + \\dfrac{\\pi}{3} - \\sqrt{3}\\right)\\text{cm}^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "100(1+pi/3-sqrt(3))"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": "PS",
+   "stem": "The diagram shows a circle with radius $1\\text{ cm}$, centre $O$.\nTriangle $AOB$ is right angled and its hypotenuse $AB$ is a tangent to the circle at $P$.\nAngle $BAO = x\\text{ radians}$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/4C-q13.png",
+     "alt": "Diagram showing a circle centre O radius 1 cm. Triangle AOB is right angled at O, hypotenuse AB is tangent at P. Angle BAO is x."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "a",
+     "prompt": "Find an expression for the length of $AB$ in terms of $\\tan x$.",
+     "answer": "$\\left(\\tan x + \\dfrac{1}{\\tan x}\\right)\\text{cm}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Length ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "tan x + 1/tan x"
+      }
+     }
+    },
+    {
+     "id": "q13b",
+     "label": "b",
+     "prompt": "Find the value of $x$ for which the two shaded areas are equal.",
+     "answer": "$0.219\\text{ rad}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.219",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "tag": "P",
+   "stem": "The diagram shows a sector, $AOB$, of a circle, centre $O$, with radius $R\\text{ cm}$ and sector angle $\\dfrac{\\pi}{3}\\text{ radians}$.\nAn inner circle of radius $r\\text{ cm}$ touches the three sides of the sector.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/4C-q14.png",
+     "alt": "Diagram showing a sector AOB of a circle centre O radius R, sector angle pi/3. An inner circle radius r touches all three sides."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q14a",
+     "label": "a",
+     "prompt": "Show that $R = 3r$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q14b",
+     "label": "b",
+     "prompt": "Show that $\\dfrac{\\text{area of inner circle}}{\\text{area of sector}} = \\dfrac{2}{3}$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  }
+ ]
+}

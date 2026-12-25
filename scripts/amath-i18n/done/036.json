@@ -1,0 +1,778 @@
+{
+  "t04680": {
+    "uz": "Logarifmlardan foydalanib, ⟦0⟧ tenglamani yeching va javobingizni verguldan keyingi 3 ta xonagacha bering.",
+    "ru": "Используя логарифмы, решите уравнение ⟦0⟧, записав ответ с точностью до 3 знаков после запятой."
+  },
+  "t04681": {
+    "uz": "⟦0⟧ o‘rniga qo‘yishdan foydalanib, ⟦1⟧ tenglamani yeching va javobingizni 3 ta qiymatli raqamgacha bering.",
+    "ru": "Используя подстановку ⟦0⟧, решите уравнение ⟦1⟧, записав ответ с точностью до 3 значащих цифр."
+  },
+  "t04682": {
+    "uz": "⟦0⟧ va ⟦1⟧ o‘zgaruvchilari ⟦2⟧ tenglamani qanoatlantiradi.",
+    "ru": "Переменные ⟦0⟧ и ⟦1⟧ удовлетворяют уравнению ⟦2⟧."
+  },
+  "t04683": {
+    "uz": "Natural logarifmlarni olib, ⟦1⟧ ga nisbatan ⟦0⟧ grafigi to‘g‘ri chiziq ekanini ko‘rsating va bu chiziqning burchak koeffitsiyentining aniq qiymatini toping.",
+    "ru": "Взяв натуральные логарифмы, покажите, что график зависимости ⟦0⟧ от ⟦1⟧ является прямой, и найдите точное значение углового коэффициента этой прямой."
+  },
+  "t04684": {
+    "uz": "aniq, masalan, ln 7/ln 2",
+    "ru": "в точном виде, например ln 7/ln 2"
+  },
+  "t04685": {
+    "uz": "⟦0⟧: burchak koeffitsiyenti ⟦1⟧ bo‘lgan to‘g‘ri chiziq, ⟦2⟧.",
+    "ru": "⟦0⟧: ⟦1⟧, прямая с угловым коэффициентом ⟦2⟧."
+  },
+  "t04686": {
+    "uz": "Bu chiziq ⟦0⟧ o‘qini ⟦1⟧ nuqtada, ⟦2⟧ o‘qini esa ⟦3⟧ nuqtada kesib o‘tadi. ⟦4⟧ kesmaning o‘rta nuqtasining aniq koordinatalarini toping.",
+    "ru": "Эта прямая пересекает ось ⟦0⟧ в точке ⟦1⟧, а ось ⟦2⟧ — в точке ⟦3⟧. Найдите точные координаты середины отрезка ⟦4⟧."
+  },
+  "t04687": {
+    "uz": "⟦0⟧, ⟦1⟧: o‘rta nuqta ⟦2⟧.",
+    "ru": "⟦0⟧, ⟦1⟧: середина отрезка ⟦2⟧."
+  },
+  "t04688": {
+    "uz": "⟦0⟧ va ⟦1⟧ o‘zgaruvchilar ⟦2⟧ tenglamani qanoatlantiradi, bunda ⟦3⟧ va ⟦4⟧ o‘zgarmaslardir. Diagrammada ko‘rsatilganidek, ⟦5⟧ ning ⟦6⟧ ga bog‘liqlik grafigi ⟦7⟧ va ⟦8⟧ nuqtalardan o‘tuvchi to‘g‘ri chiziqdir.",
+    "ru": "Переменные ⟦0⟧ и ⟦1⟧ удовлетворяют уравнению ⟦2⟧, где ⟦3⟧ и ⟦4⟧ — постоянные. График зависимости ⟦5⟧ от ⟦6⟧ — прямая, проходящая через точки ⟦7⟧ и ⟦8⟧, как показано на рисунке."
+  },
+  "t04689": {
+    "uz": "(2.3, 1.7) va (3.1, 2.1) nuqtalardan o‘tuvchi, x ga nisbatan ln y ning to‘g‘ri chiziqli grafigi",
+    "ru": "График зависимости ln y от x — прямая, проходящая через точки (2.3, 1.7) и (3.1, 2.1)"
+  },
+  "t04690": {
+    "uz": "⟦0⟧ va ⟦1⟧ qiymatlarini verguldan keyingi 2 ta xonagacha aniqlikda toping.",
+    "ru": "Найдите значения ⟦0⟧ и ⟦1⟧ с точностью до 2 знаков после запятой."
+  },
+  "t04691": {
+    "uz": "⟦0⟧: burchak koeffitsiyenti ⟦1⟧, ⟦2⟧; ⟦3⟧, ⟦4⟧.",
+    "ru": "⟦0⟧: угловой коэффициент ⟦1⟧, ⟦2⟧; ⟦3⟧, ⟦4⟧."
+  },
+  "t04692": {
+    "uz": "Istalgan asosli logarifmlar va logarifm xossalari; logarifmik va ko‘rsatkichli tenglamalar hamda tengsizliklarni yechish; natural logarifmlar; munosabatlarni chiziqli ko‘rinishga keltirish.",
+    "ru": "Логарифмы по любому основанию и свойства логарифмов; решение логарифмических и показательных уравнений и неравенств; натуральные логарифмы; приведение зависимостей к линейному виду."
+  },
+  "t04693": {
+    "uz": "Logarifm «qaysi darajaga?» degan savolga javob beradi: ⟦0⟧, chunki ⟦1⟧. Logarifmlar darajalarni ko‘paytmalarga, ko‘paytmalarni esa yig‘indilarga aylantiradi. Shu tariqa ko‘rsatkichli tenglamalar yechiladi va egri ma’lumotlar to‘g‘ri chiziqlarga aylantiriladi.",
+    "ru": "Логарифм отвечает на вопрос «в какую степень?»: ⟦0⟧, поскольку ⟦1⟧. Логарифмы превращают степени в произведения, а произведения — в суммы. Это позволяет решать показательные уравнения и преобразовывать графики зависимостей с криволинейными данными в прямые."
+  },
+  "t04694": {
+    "uz": "⟦0⟧ va ⟦1⟧ ko‘rinishlari orasida o‘tkazish",
+    "ru": "переходить от ⟦0⟧ к ⟦1⟧ и обратно"
+  },
+  "t04695": {
+    "uz": "asosni almashtirishni ham o‘z ichiga olgan logarifm xossalaridan foydalanish",
+    "ru": "использовать свойства логарифмов, в том числе формулу перехода к другому основанию"
+  },
+  "t04696": {
+    "uz": "logarifmik tenglamalar, ko‘rsatkichli tenglamalar va tengsizliklarni yechish",
+    "ru": "решать логарифмические уравнения, а также показательные уравнения и неравенства"
+  },
+  "t04697": {
+    "uz": "⟦0⟧ va ⟦1⟧ bilan ishlash",
+    "ru": "работать с ⟦0⟧ и ⟦1⟧"
+  },
+  "t04698": {
+    "uz": "⟦0⟧ va ⟦1⟧ ni to‘g‘ri chiziq ko‘rinishiga keltirish va o‘zgarmaslarni aniqlash",
+    "ru": "приводить ⟦0⟧ и ⟦1⟧ к линейному виду и определять постоянные"
+  },
+  "t04699": {
+    "uz": "y = eˣ va y = ln x, grafiklari y = x ga nisbatan o‘zaro simmetrik aks ettirilgan",
+    "ru": "y = eˣ и y = ln x — отражения друг друга относительно прямой y = x"
+  },
+  "t04700": {
+    "uz": "y = ln x",
+    "ru": "y = ln x"
+  },
+  "t04701": {
+    "uz": "⟦0⟧ ⟦1⟧ ning teskarisidir: grafiklari ⟦2⟧ ga nisbatan o‘zaro simmetrik aks ettirilgan.",
+    "ru": "⟦0⟧ является обратной операцией для ⟦1⟧: графики этих функций являются отражениями друг друга относительно ⟦2⟧."
+  },
+  "t04702": {
+    "uz": "Sonni hosil qilish uchun asosni ko‘tarish kerak bo‘lgan daraja.",
+    "ru": "Показатель степени, в который нужно возвести основание, чтобы получить данное число."
+  },
+  "t04703": {
+    "uz": "Asos",
+    "ru": "Основание"
+  },
+  "t04704": {
+    "uz": "Darajaga ko‘tarilayotgan son.",
+    "ru": "Число, возводимое в степень."
+  },
+  "t04705": {
+    "uz": "O‘nli logarifm",
+    "ru": "Десятичный логарифм"
+  },
+  "t04706": {
+    "uz": "Asosi 10 bo‘lgan logarifm.",
+    "ru": "Логарифм по основанию 10."
+  },
+  "t04707": {
+    "uz": "Natural logarifm",
+    "ru": "Натуральный логарифм"
+  },
+  "t04708": {
+    "uz": "Asosi ⟦0⟧ bo‘lgan logarifm.",
+    "ru": "Логарифм по основанию ⟦0⟧."
+  },
+  "t04709": {
+    "uz": "Ko‘rsatkichli funksiya",
+    "ru": "Показательная функция"
+  },
+  "t04710": {
+    "uz": "O‘zgaruvchi darajada qatnashgan funksiya.",
+    "ru": "Функция, в которой переменная стоит в показателе степени."
+  },
+  "t04711": {
+    "uz": "Asosni almashtirish",
+    "ru": "Переход к другому основанию"
+  },
+  "t04712": {
+    "uz": "Kalkulyatorda istalgan asosli logarifmni hisoblash usuli.",
+    "ru": "Способ вычислить на калькуляторе логарифм по любому основанию."
+  },
+  "t04713": {
+    "uz": "Chiziqli ko‘rinish",
+    "ru": "Линейный вид"
+  },
+  "t04714": {
+    "uz": "Munosabatni qayta yozib, mos o‘zgaruvchilar grafigini to‘g‘ri chiziqqa keltirish.",
+    "ru": "Преобразование зависимости так, чтобы график подходящих переменных был прямой."
+  },
+  "t04715": {
+    "uz": "Darajalar — logarifmlar yashirin ko‘rinishdagi darajalardir.",
+    "ru": "Степени: логарифмы — это замаскированные степени."
+  },
+  "t04716": {
+    "uz": "⟦0⟧ ni hisoblang.",
+    "ru": "Вычислите ⟦0⟧."
+  },
+  "t04717": {
+    "uz": "⟦0⟧ tenglamani yeching.",
+    "ru": "Решите уравнение ⟦0⟧."
+  },
+  "t04718": {
+    "uz": "⟦0⟧ ni soddalashtiring.",
+    "ru": "Упростите ⟦0⟧."
+  },
+  "t04719": {
+    "uz": "Darajalarni ayiring.",
+    "ru": "Вычитание степеней."
+  },
+  "t04720": {
+    "uz": "10 asosli logarifmlar",
+    "ru": "Логарифмы по основанию 10"
+  },
+  "t04721": {
+    "uz": "Har qanday musbat sonni ⟦0⟧ ning darajasi ko‘rinishida yozish mumkin. Bu daraja uning o‘nli logarifmi deyiladi.",
+    "ru": "Любое положительное число можно представить в виде степени ⟦0⟧. Эта степень является его десятичным логарифмом."
+  },
+  "t04722": {
+    "uz": "Sodda qiymatlar",
+    "ru": "Простые значения"
+  },
+  "t04723": {
+    "uz": "Faqat musbat sonlar",
+    "ru": "Только положительные числа"
+  },
+  "t04724": {
+    "uz": "⟦0⟧ har doim musbat, shuning uchun nol yoki manfiy sonning ⟦1⟧ aniqlanmagan.",
+    "ru": "⟦0⟧ всегда положительно, поэтому ⟦1⟧ нуля или отрицательного числа не определён."
+  },
+  "t04725": {
+    "uz": "⟦0⟧ ni yechish",
+    "ru": "Решение ⟦0⟧"
+  },
+  "t04726": {
+    "uz": "⟦0⟧ — kalkulyatordagi log tugmasidan foydalaning.",
+    "ru": "⟦0⟧ — используйте клавишу log на калькуляторе."
+  },
+  "t04727": {
+    "uz": "⟦0⟧ va ⟦1⟧.",
+    "ru": "⟦0⟧ и ⟦1⟧."
+  },
+  "t04728": {
+    "uz": "10 asosli tenglamalar",
+    "ru": "Уравнения с логарифмами по основанию 10"
+  },
+  "t04729": {
+    "uz": "⟦0⟧ ni toping va ⟦1⟧ ni yeching.",
+    "ru": "Найдите ⟦0⟧ и решите ⟦1⟧."
+  },
+  "t04730": {
+    "uz": "⟦0⟧, demak ⟦1⟧",
+    "ru": "⟦0⟧, поэтому ⟦1⟧"
+  },
+  "t04731": {
+    "uz": "10 ning darajasi.",
+    "ru": "Степень числа 10."
+  },
+  "t04732": {
+    "uz": "Tenglamaning ikkala tomonidan ⟦0⟧ ni oling.",
+    "ru": "Возьмите ⟦0⟧ от обеих частей уравнения."
+  },
+  "t04733": {
+    "uz": "⟦0⟧ ni hisoblang.",
+    "ru": "Вычислите ⟦0⟧."
+  },
+  "t04734": {
+    "uz": "⟦0⟧, demak, ⟦1⟧.",
+    "ru": "⟦0⟧, поэтому ⟦1⟧."
+  },
+  "t04735": {
+    "uz": "⟦0⟧ ni verguldan keyingi 3 ta xonagacha aniqlikda yeching.",
+    "ru": "Решите ⟦0⟧ с точностью до 3 знаков после запятой."
+  },
+  "t04736": {
+    "uz": "a asosli logarifmlar",
+    "ru": "Логарифмы по основанию a"
+  },
+  "t04737": {
+    "uz": "Xuddi shu usul ⟦0⟧ dan boshqa istalgan musbat asos uchun ham ishlaydi.",
+    "ru": "Та же идея применима к любому положительному основанию, кроме ⟦0⟧."
+  },
+  "t04738": {
+    "uz": "Maxsus qiymatlar",
+    "ru": "Особые значения"
+  },
+  "t04739": {
+    "uz": "Kasr ko‘rinishidagi javoblar",
+    "ru": "Ответы в виде дробей"
+  },
+  "t04740": {
+    "uz": "⟦0⟧, chunki ⟦1⟧.",
+    "ru": "⟦0⟧, поскольку ⟦1⟧."
+  },
+  "t04741": {
+    "uz": "Teskari amallar",
+    "ru": "Обратные функции"
+  },
+  "t04742": {
+    "uz": "⟦0⟧ va ⟦1⟧.",
+    "ru": "⟦0⟧ и ⟦1⟧."
+  },
+  "t04743": {
+    "uz": "Ikkala tomonni qayta yozing",
+    "ru": "Перепишите обе части"
+  },
+  "t04744": {
+    "uz": "⟦0⟧ ni topish uchun, ⟦1⟧, ⟦2⟧ deb yozing: ⟦3⟧, ⟦4⟧.",
+    "ru": "Чтобы найти ⟦0⟧, запишите ⟦1⟧, ⟦2⟧: ⟦3⟧, ⟦4⟧."
+  },
+  "t04745": {
+    "uz": "Logarifmlarni hisoblash",
+    "ru": "Вычисление логарифмов"
+  },
+  "t04746": {
+    "uz": "⟦0⟧ va ⟦1⟧ ni hisoblang.",
+    "ru": "Вычислите ⟦0⟧ и ⟦1⟧."
+  },
+  "t04747": {
+    "uz": "⟦0⟧, demak ⟦1⟧",
+    "ru": "⟦0⟧, поэтому ⟦1⟧"
+  },
+  "t04748": {
+    "uz": "2 ning darajasi.",
+    "ru": "Степень числа 2."
+  },
+  "t04749": {
+    "uz": "⟦0⟧, demak ⟦1⟧",
+    "ru": "⟦0⟧, поэтому ⟦1⟧"
+  },
+  "t04750": {
+    "uz": "Kvadrat ildiz ⟦0⟧ darajadir.",
+    "ru": "Квадратный корень — это степень ⟦0⟧."
+  },
+  "t04751": {
+    "uz": "⟦0⟧ ni hisoblang.",
+    "ru": "Вычислите ⟦0⟧."
+  },
+  "t04752": {
+    "uz": "⟦0⟧ ni hisoblang.",
+    "ru": "Вычислите ⟦0⟧."
+  },
+  "t04753": {
+    "uz": "⟦0⟧ ni hisoblang.",
+    "ru": "Вычислите ⟦0⟧."
+  },
+  "t04754": {
+    "uz": "Logarifm xossalari",
+    "ru": "Свойства логарифмов"
+  },
+  "t04755": {
+    "uz": "Logarifmlar darajalar bo‘lgani uchun, daraja qonunlari logarifm xossalariga aylanadi.",
+    "ru": "Поскольку логарифмы являются показателями степени, правила действий со степенями становятся правилами действий с логарифмами."
+  },
+  "t04756": {
+    "uz": "Birlashtirish",
+    "ru": "Объединение"
+  },
+  "t04757": {
+    "uz": "Avval darajalar",
+    "ru": "Сначала степени"
+  },
+  "t04758": {
+    "uz": "Koeffitsiyentlarni birlashtirishdan oldin logarifm ichiga daraja ko‘rinishida kiriting: ⟦0⟧.",
+    "ru": "Перед объединением внесите коэффициенты внутрь как степени: ⟦0⟧."
+  },
+  "t04759": {
+    "uz": "Yig‘indilar uchun qoida yo‘q",
+    "ru": "Для суммы такого правила нет"
+  },
+  "t04760": {
+    "uz": "⟦0⟧ ni ajratib bo‘lmaydi.",
+    "ru": "⟦0⟧ нельзя разложить."
+  },
+  "t04761": {
+    "uz": "Soddalashtirish",
+    "ru": "Упрощение"
+  },
+  "t04762": {
+    "uz": "⟦0⟧ ni bitta songa teng ko‘rinishda ifodalang.",
+    "ru": "Выразите ⟦0⟧ одним числом."
+  },
+  "t04763": {
+    "uz": "Daraja qonuni.",
+    "ru": "Правило возведения в степень."
+  },
+  "t04764": {
+    "uz": "Bo‘lish qonuni.",
+    "ru": "Правило деления."
+  },
+  "t04765": {
+    "uz": "⟦0⟧ ni hisoblang.",
+    "ru": "Вычислите ⟦0⟧."
+  },
+  "t04766": {
+    "uz": "⟦0⟧ ni bitta logarifm ⟦1⟧ ko‘rinishida yozing. ⟦2⟧ ni toping.",
+    "ru": "Запишите ⟦0⟧ в виде одного логарифма ⟦1⟧. Найдите ⟦2⟧."
+  },
+  "t04767": {
+    "uz": "Yig‘indi logarifmini ajratish",
+    "ru": "Разложение логарифма суммы"
+  },
+  "t04768": {
+    "uz": "Qoida ko‘paytma uchun: ⟦0⟧. ⟦1⟧ uchun qoida yo‘q.",
+    "ru": "Это правило применяется к произведению: ⟦0⟧. Для ⟦1⟧ такого правила нет."
+  },
+  "t04769": {
+    "uz": "Qaysi biri ⟦0⟧ ga teng?",
+    "ru": "Что из перечисленного равно ⟦0⟧?"
+  },
+  "t04770": {
+    "uz": "Logarifmik tenglamalarni yechish",
+    "ru": "Решение логарифмических уравнений"
+  },
+  "t04771": {
+    "uz": "Har bir tomondagi logarifmlarni bittaga birlashtiring, so‘ng ularni yo‘qoting — musbat bo‘lmagan sonning logarifmini talab qiladigan har qanday javobni rad eting.",
+    "ru": "Объедините логарифмы в один с каждой стороны, затем уберите их — и отбросьте любой ответ, при котором пришлось бы вычислять логарифм неположительного числа."
+  },
+  "t04772": {
+    "uz": "Logarifmlarni birlashtiring",
+    "ru": "Объединение логарифмов"
+  },
+  "t04773": {
+    "uz": "Qonunlardan foydalanib, bitta logarifm ko‘rinishiga keltiring.",
+    "ru": "Используйте свойства логарифмов, чтобы получить один логарифм."
+  },
+  "t04774": {
+    "uz": "Logarifmni yo‘qoting",
+    "ru": "Убираем логарифм"
+  },
+  "t04775": {
+    "uz": "⟦0⟧, demak ⟦1⟧.",
+    "ru": "⟦0⟧ означает ⟦1⟧."
+  },
+  "t04776": {
+    "uz": "Yechim to‘g‘ri bo‘lishi uchun logarifm ostidagi har bir ifoda musbat bo‘lishi kerak.",
+    "ru": "Чтобы решение было допустимым, каждый аргумент должен быть положительным."
+  },
+  "t04777": {
+    "uz": "Sonlar logarifm ko‘rinishida",
+    "ru": "Числа в виде логарифмов"
+  },
+  "t04778": {
+    "uz": "⟦0⟧, ⟦1⟧ — ikkala tomonni bir xil ko‘rinishga keltirish uchun foydali.",
+    "ru": "⟦0⟧, ⟦1⟧ — это удобно, чтобы привести обе части к одному виду."
+  },
+  "t04779": {
+    "uz": "Logarifm ostidagi ifodalar ko‘paytmasi",
+    "ru": "Произведение аргументов"
+  },
+  "t04780": {
+    "uz": "⟦0⟧ tenglamani yeching.",
+    "ru": "Решите уравнение ⟦0⟧."
+  },
+  "t04781": {
+    "uz": "Ko‘paytma qonuni.",
+    "ru": "Свойство произведения."
+  },
+  "t04782": {
+    "uz": "Logarifmni yo‘qoting: ⟦0⟧.",
+    "ru": "Уберите логарифм: ⟦0⟧."
+  },
+  "t04783": {
+    "uz": "⟦0⟧ (⟦1⟧ ni rad eting)",
+    "ru": "⟦0⟧ (отбросьте ⟦1⟧)"
+  },
+  "t04784": {
+    "uz": "⟦0⟧ aniqlanmagan.",
+    "ru": "⟦0⟧ не определено."
+  },
+  "t04785": {
+    "uz": "⟦0⟧ tenglamani yeching.",
+    "ru": "Решите уравнение ⟦0⟧."
+  },
+  "t04786": {
+    "uz": "⟦0⟧ tenglamani yeching.",
+    "ru": "Решите уравнение ⟦0⟧."
+  },
+  "t04787": {
+    "uz": "⟦0⟧; har bir ildizni tekshiring.",
+    "ru": "⟦0⟧; проверьте каждый корень."
+  },
+  "t04788": {
+    "uz": "⟦0⟧; ⟦1⟧ rad etiladi, shuning uchun ⟦2⟧.",
+    "ru": "⟦0⟧; ⟦1⟧ отбрасывается, поэтому ⟦2⟧."
+  },
+  "t04789": {
+    "uz": "Mumkin bo‘lmagan ildizni saqlab qolish",
+    "ru": "Сохранение недопустимого корня"
+  },
+  "t04790": {
+    "uz": "⟦0⟧ ⟦1⟧ yoki ⟦2⟧ ni beradi.",
+    "ru": "⟦0⟧ даёт ⟦1⟧ или ⟦2⟧."
+  },
+  "t04791": {
+    "uz": "⟦0⟧ da logarifm ostidagi ikkala ifoda ham manfiy, manfiy sonlarning logarifmlari esa aniqlanmagan. Faqat ⟦1⟧.",
+    "ru": "При ⟦0⟧ оба аргумента отрицательны, а логарифмы отрицательных чисел не определены. Подходит только ⟦1⟧."
+  },
+  "t04792": {
+    "uz": "Qaysi qiymatlar tenglamaning yechimi bo‘ladi?",
+    "ru": "Какие значения являются решениями уравнения?"
+  },
+  "t04793": {
+    "uz": "Faqat ⟦0⟧",
+    "ru": "Только ⟦0⟧"
+  },
+  "t04794": {
+    "uz": "Faqat ⟦0⟧",
+    "ru": "Только ⟦0⟧"
+  },
+  "t04795": {
+    "uz": "O‘rniga qo‘ying va tekshiring.",
+    "ru": "Подставьте и проверьте."
+  },
+  "t04796": {
+    "uz": "Ko‘rsatkichli tenglamalarni yechish",
+    "ru": "Решение показательных уравнений"
+  },
+  "t04797": {
+    "uz": "Noma’lum darajada bo‘lsa, uni darajadan tushirish uchun tenglamaning ikkala tomonidan logarifm oling.",
+    "ru": "Если неизвестное входит в показатель степени, прологарифмируйте обе части, чтобы оно стало множителем."
+  },
+  "t04798": {
+    "uz": "Turli asoslar",
+    "ru": "Разные основания"
+  },
+  "t04799": {
+    "uz": "⟦0⟧: ⟦1⟧, so‘ng ⟦2⟧ hadlarni birlashtiring.",
+    "ru": "⟦0⟧: ⟦1⟧, затем приведите подобные члены с ⟦2⟧."
+  },
+  "t04800": {
+    "uz": "Kvadrat tenglamaga keltiriladigan tenglamalar",
+    "ru": "Уравнения, сводящиеся к квадратному"
+  },
+  "t04801": {
+    "uz": "⟦0⟧: ⟦1⟧ deb oling.",
+    "ru": "⟦0⟧: пусть ⟦1⟧."
+  },
+  "t04802": {
+    "uz": "Yaroqsiz qiymatlarni chiqarib tashlang",
+    "ru": "Отбросьте невозможные значения"
+  },
+  "t04803": {
+    "uz": "⟦0⟧ yechimga ega emas, chunki ⟦1⟧.",
+    "ru": "⟦0⟧ не имеет решений, поскольку ⟦1⟧."
+  },
+  "t04804": {
+    "uz": "Aniq ko‘rinish",
+    "ru": "Точный вид"
+  },
+  "t04805": {
+    "uz": "«Logarifmlar orqali ifodalang» deyilganda, ⟦0⟧ ni hisoblamasdan qoldiring.",
+    "ru": "Выражение «через логарифмы» означает, что ⟦0⟧ нужно оставить без вычисления."
+  },
+  "t04806": {
+    "uz": "Kvadrat tenglamaga keltiriladigan tenglama",
+    "ru": "Уравнение, сводящееся к квадратному"
+  },
+  "t04807": {
+    "uz": "⟦0⟧ tenglamani yeching.",
+    "ru": "Решите уравнение ⟦0⟧."
+  },
+  "t04808": {
+    "uz": "Chunki ⟦0⟧.",
+    "ru": "Так как ⟦0⟧."
+  },
+  "t04809": {
+    "uz": "⟦0⟧ yoki ⟦1⟧: ⟦2⟧ yoki ⟦3⟧",
+    "ru": "⟦0⟧ или ⟦1⟧: ⟦2⟧ или ⟦3⟧"
+  },
+  "t04810": {
+    "uz": "⟦0⟧ ga qayting.",
+    "ru": "Вернёмся к ⟦0⟧."
+  },
+  "t04811": {
+    "uz": "⟦0⟧ ni verguldan keyingi 3 ta xonagacha aniqlikda yeching.",
+    "ru": "Решите ⟦0⟧ с точностью до 3 знаков после запятой."
+  },
+  "t04812": {
+    "uz": "⟦0⟧ ni verguldan keyingi 3 ta xonagacha aniqlikda yeching.",
+    "ru": "Решите ⟦0⟧ с точностью до 3 знаков после запятой."
+  },
+  "t04813": {
+    "uz": "⟦0⟧ tenglamani yeching.",
+    "ru": "Решите уравнение ⟦0⟧."
+  },
+  "t04814": {
+    "uz": "⟦0⟧ yoki ⟦1⟧.",
+    "ru": "⟦0⟧ или ⟦1⟧."
+  },
+  "t04815": {
+    "uz": "Ko‘rsatkichli tengsizliklarni yechish",
+    "ru": "Решение показательных неравенств"
+  },
+  "t04816": {
+    "uz": "Tenglamalardagi kabi logarifm oling — ammo ⟦0⟧ dan kichik sonning logarifmiga bo‘lish manfiy songa bo‘lish demakdir, bunda tengsizlik belgisi teskari tomonga o‘zgaradi.",
+    "ru": "Прологарифмируйте обе части, как при решении уравнений, — но деление на логарифм числа, меньшего ⟦0⟧, означает деление на отрицательное число, поэтому знак неравенства меняется на противоположный."
+  },
+  "t04817": {
+    "uz": "O‘sish",
+    "ru": "Рост"
+  },
+  "t04818": {
+    "uz": "Kamayish",
+    "ru": "Убывание"
+  },
+  "t04819": {
+    "uz": "⟦0⟧: ⟦1⟧, so‘ng ⟦2⟧ ga bo‘ling: ⟦3⟧.",
+    "ru": "⟦0⟧: ⟦1⟧, затем разделите на ⟦2⟧: ⟦3⟧."
+  },
+  "t04820": {
+    "uz": "Eng kichik butun son",
+    "ru": "Наименьшее целое число"
+  },
+  "t04821": {
+    "uz": "Keyingi butun songacha yuqoriga yaxlitlang.",
+    "ru": "Округлите вверх до ближайшего целого числа."
+  },
+  "t04822": {
+    "uz": "Qiymat qo‘yib tekshiring",
+    "ru": "Проверьте подстановкой значения"
+  },
+  "t04823": {
+    "uz": "Javobni va undan bitta kichik butun sonni o‘rniga qo‘ying.",
+    "ru": "Подставьте ответ и целое число, которое на единицу меньше него."
+  },
+  "t04824": {
+    "uz": "Kamayuvchi miqdor",
+    "ru": "Убывающая величина"
+  },
+  "t04825": {
+    "uz": "⟦1⟧ shartni qanoatlantiradigan eng kichik butun son ⟦0⟧ ni toping.",
+    "ru": "Найдите наименьшее целое число ⟦0⟧, для которого ⟦1⟧."
+  },
+  "t04826": {
+    "uz": "Logarifm oling.",
+    "ru": "Прологарифмируйте."
+  },
+  "t04827": {
+    "uz": "⟦0⟧ ishorani teskarisiga o‘zgartiradi.",
+    "ru": "⟦0⟧ меняет знак неравенства на противоположный."
+  },
+  "t04828": {
+    "uz": "Eng kichik butun son.",
+    "ru": "Наименьшее целое число."
+  },
+  "t04829": {
+    "uz": "⟦0⟧ ni yeching; bunda ⟦2⟧ verguldan keyingi 3 ta xonagacha aniqlikda ⟦1⟧ ga teng bo‘lsin.",
+    "ru": "Решите ⟦0⟧, получив ⟦1⟧, где ⟦2⟧ указано с точностью до 3 знаков после запятой."
+  },
+  "t04830": {
+    "uz": "⟦1⟧ shartni qanoatlantiradigan eng kichik butun son ⟦0⟧ ni toping.",
+    "ru": "Найдите наименьшее целое число ⟦0⟧, для которого ⟦1⟧."
+  },
+  "t04831": {
+    "uz": "⟦0⟧, demak, ⟦1⟧.",
+    "ru": "⟦0⟧, поэтому ⟦1⟧."
+  },
+  "t04832": {
+    "uz": "Natural logarifmlar",
+    "ru": "Натуральные логарифмы"
+  },
+  "t04833": {
+    "uz": "⟦0⟧ soni shunday asoski, ⟦1⟧ ning burchak koeffitsiyenti ⟦2⟧ ning o‘ziga teng. Asosi ⟦3⟧ bo‘lgan logarifmlar natural logarifmlar deyiladi, ⟦4⟧.",
+    "ru": "Число ⟦0⟧ является основанием, при котором угловой коэффициент графика ⟦1⟧ равен самому значению ⟦2⟧. Логарифмы по основанию ⟦3⟧ называются натуральными логарифмами, ⟦4⟧."
+  },
+  "t04834": {
+    "uz": "Bir xil qoidalar",
+    "ru": "Те же законы"
+  },
+  "t04835": {
+    "uz": "⟦0⟧ logarifmlarning barcha xossalariga bo‘ysunadi.",
+    "ru": "⟦0⟧ удовлетворяет всем свойствам логарифмов."
+  },
+  "t04836": {
+    "uz": "Yechish",
+    "ru": "Решение"
+  },
+  "t04837": {
+    "uz": "⟦0⟧ ga teskari amalni bajarish",
+    "ru": "Обратное преобразование ⟦0⟧"
+  },
+  "t04838": {
+    "uz": "⟦0⟧ ⟦1⟧ nuqtadan o‘tadi va ⟦2⟧ o‘qini asimptota sifatida qabul qiladi; ⟦3⟧ esa uning ⟦4⟧ ga nisbatan simmetrik aksidir.",
+    "ru": "⟦0⟧ проходит через ⟦1⟧, а ось ⟦2⟧ является асимптотой; ⟦3⟧ — его отражение относительно ⟦4⟧."
+  },
+  "t04839": {
+    "uz": "Natural logarifmli ikkita tenglama",
+    "ru": "Два уравнения с натуральными логарифмами"
+  },
+  "t04840": {
+    "uz": "(a) ⟦0⟧ va (b) ⟦1⟧ ni yeching.",
+    "ru": "Решите (a) ⟦0⟧ и (b) ⟦1⟧."
+  },
+  "t04841": {
+    "uz": "⟦0⟧ ni oling.",
+    "ru": "Прологарифмируйте ⟦0⟧."
+  },
+  "t04842": {
+    "uz": "Eksponentaga ko‘taring.",
+    "ru": "Перейдите к показательной форме."
+  },
+  "t04843": {
+    "uz": "⟦0⟧ ni verguldan keyingi 3 ta xonagacha aniqlikda yeching.",
+    "ru": "Решите ⟦0⟧ с точностью до 3 знаков после запятой."
+  },
+  "t04844": {
+    "uz": "⟦0⟧ ni verguldan keyingi 3 ta xonagacha aniqlikda yeching.",
+    "ru": "Решите ⟦0⟧ с точностью до 3 знаков после запятой."
+  },
+  "t04845": {
+    "uz": "Munosabatni chiziqli ko‘rinishga keltirish",
+    "ru": "Преобразование зависимости к линейному виду"
+  },
+  "t04846": {
+    "uz": "Logarifmlash darajali qonun yoki eksponensial qonunni to‘g‘ri chiziqqa aylantiradi. Kerakli o‘zgaruvchilar grafigini chizing, burchak koeffitsiyenti va o‘q bilan kesishish nuqtasini aniqlang, so‘ng o‘zgarmaslarni toping.",
+    "ru": "Логарифмирование превращает степенную или показательную зависимость в прямую. Постройте график соответствующих переменных, определите угловой коэффициент и точку пересечения с осью, затем найдите постоянные."
+  },
+  "t04847": {
+    "uz": "Darajali qonun",
+    "ru": "Степенная зависимость"
+  },
+  "t04848": {
+    "uz": "⟦1⟧ ga nisbatan ⟦0⟧ ning grafigini chizing: burchak koeffitsiyenti ⟦2⟧, o‘q bilan kesishish nuqtasi ⟦3⟧.",
+    "ru": "Постройте график ⟦0⟧ в зависимости от ⟦1⟧: угловой коэффициент ⟦2⟧, точка пересечения с осью ⟦3⟧."
+  },
+  "t04849": {
+    "uz": "Eksponensial qonun",
+    "ru": "Показательная зависимость"
+  },
+  "t04850": {
+    "uz": "⟦1⟧ ga nisbatan ⟦0⟧ ning grafigini chizing: burchak koeffitsiyenti ⟦2⟧, o‘q bilan kesishish nuqtasi ⟦3⟧.",
+    "ru": "Постройте график ⟦0⟧ в зависимости от ⟦1⟧: угловой коэффициент ⟦2⟧, точка пересечения с осью ⟦3⟧."
+  },
+  "t04851": {
+    "uz": "O‘zgarmaslarni topish",
+    "ru": "Нахождение постоянных"
+  },
+  "t04852": {
+    "uz": "To‘g‘ri chiziqdagi ikki nuqtadan foydalanib burchak koeffitsiyentini, so‘ng istalgan nuqtadan foydalanib o‘q bilan kesishish nuqtasini toping.",
+    "ru": "Угловой коэффициент найдите по двум точкам на прямой, затем определите точку пересечения с осью, используя любую из этих точек."
+  },
+  "t04853": {
+    "uz": "ln y ning ln x ga bog‘liqlik grafigi (0, 0.7) va (3, 6.7) nuqtalardan o‘tuvchi to‘g‘ri chiziq",
+    "ru": "Прямая зависимости ln y от ln x, проходящая через точки (0, 0.7) и (3, 6.7)"
+  },
+  "t04854": {
+    "uz": "Burchak koeffitsiyenti ⟦0⟧; o‘q bilan kesishish nuqtasi ⟦1⟧, demak ⟦2⟧.",
+    "ru": "Угловой коэффициент ⟦0⟧; точка пересечения с осью ⟦1⟧, поэтому ⟦2⟧."
+  },
+  "t04855": {
+    "uz": "k va n ni topish",
+    "ru": "Нахождение k и n"
+  },
+  "t04856": {
+    "uz": "⟦0⟧. ⟦2⟧ ga nisbatan ⟦1⟧ ning grafigi ⟦3⟧ va ⟦4⟧ nuqtalardan o‘tuvchi to‘g‘ri chiziqdir. ⟦5⟧ va ⟦6⟧ ni toping.",
+    "ru": "⟦0⟧. График ⟦1⟧ в зависимости от ⟦2⟧ — прямая, проходящая через ⟦3⟧ и ⟦4⟧. Найдите ⟦5⟧ и ⟦6⟧."
+  },
+  "t04857": {
+    "uz": "O‘q bilan kesishish nuqtasi.",
+    "ru": "Точка пересечения с осью."
+  },
+  "t04858": {
+    "uz": "⟦0⟧. ⟦2⟧ ga nisbatan ⟦1⟧ ning grafigi ⟦3⟧ va ⟦4⟧ nuqtalardan o‘tuvchi to‘g‘ri chiziqdir. ⟦5⟧ va ⟦6⟧ ni verguldan keyingi 2 ta xonagacha aniqlikda toping.",
+    "ru": "⟦0⟧. График ⟦1⟧ в зависимости от ⟦2⟧ — прямая, проходящая через ⟦3⟧ и ⟦4⟧. Найдите ⟦5⟧ и ⟦6⟧ с точностью до 2 знаков после запятой."
+  },
+  "t04859": {
+    "uz": "Burchak koeffitsiyenti ⟦0⟧; o‘q bilan kesishish nuqtasi ⟦1⟧.",
+    "ru": "Угловой коэффициент ⟦0⟧; точка пересечения с осью ⟦1⟧."
+  },
+  "t04860": {
+    "uz": "⟦0⟧ uchun qaysi grafik to‘g‘ri chiziq bo‘ladi?",
+    "ru": "Для ⟦0⟧ график какой зависимости является прямой?"
+  },
+  "t04861": {
+    "uz": "⟦1⟧ ga nisbatan ⟦0⟧",
+    "ru": "⟦0⟧ в зависимости от ⟦1⟧"
+  },
+  "t04862": {
+    "uz": "⟦1⟧ ga nisbatan ⟦0⟧",
+    "ru": "⟦0⟧ в зависимости от ⟦1⟧"
+  },
+  "t04863": {
+    "uz": "⟦1⟧ ga nisbatan ⟦0⟧",
+    "ru": "⟦0⟧ в зависимости от ⟦1⟧"
+  },
+  "t04864": {
+    "uz": "Tenglamaning ikkala tomonining logarifmini oling.",
+    "ru": "Прологарифмируйте обе части."
+  },
+  "t04865": {
+    "uz": "Ta’rif",
+    "ru": "Определение"
+  },
+  "t04866": {
+    "uz": "Ko‘paytma va bo‘linma",
+    "ru": "Произведение и частное"
+  },
+  "t04867": {
+    "uz": "Daraja",
+    "ru": "Степень"
+  },
+  "t04868": {
+    "uz": "Chiziqli ko‘rinishlar",
+    "ru": "Линейный вид"
+  },
+  "t04869": {
+    "uz": "Asosi 10 bo‘lgan logarifm qoidasi:\nAgar ⟦0⟧ bo‘lsa, u holda ⟦1⟧\nBu qoidani so‘z bilan quyidagicha ifodalash mumkin:\n⟦2⟧ — ⟦3⟧ ni hosil qilish uchun 10 ni ko‘tarish kerak bo‘lgan daraja.\nMasalan, ⟦4⟧, chunki ⟦5⟧.\n⟦6⟧ va ⟦7⟧ teskari funksiyalardir.\n⟦8⟧ deb aytamiz.\nBu quyidagicha o‘qiladi: ⟦9⟧, ya’ni ⟦10⟧.",
+    "ru": "Правило для основания 10:\nЕсли ⟦0⟧, то ⟦1⟧\nЭто правило можно сформулировать словами так:\n⟦2⟧ — это степень, в которую нужно возвести 10, чтобы получить ⟦3⟧.\nНапример, ⟦4⟧, поскольку ⟦5⟧.\n⟦6⟧ и ⟦7⟧ — обратные функции.\nМы говорим, что ⟦8⟧.\nЭто читается так: ⟦9⟧ равносильно утверждению, что ⟦10⟧."
+  },
+  "t04870": {
+    "uz": "Agar ⟦0⟧ bo‘lsa, u holda ⟦1⟧\n⟦2⟧\n⟦3⟧",
+    "ru": "Если ⟦0⟧, то ⟦1⟧\n⟦2⟧\n⟦3⟧"
+  },
+  "t04871": {
+    "uz": "**Ko‘paytirish qonuni** ⟦0⟧\n**Bo‘lish qonuni** ⟦1⟧\n**Daraja qonuni** ⟦2⟧",
+    "ru": "**Закон умножения** ⟦0⟧\n**Закон деления** ⟦1⟧\n**Закон степени** ⟦2⟧"
+  },
+  "t04872": {
+    "uz": "Agar ⟦0⟧ bo‘lsa, u holda ⟦1⟧",
+    "ru": "Если ⟦0⟧, то ⟦1⟧"
+  },
+  "t04873": {
+    "uz": "Yakuniy test · Tenglamalarning sonli yechimlari",
+    "ru": "Итоговый тест · Численные решения уравнений"
+  }
+}

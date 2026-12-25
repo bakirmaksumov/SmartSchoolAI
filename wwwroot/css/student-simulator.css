@@ -1,0 +1,58 @@
+.student-simulator-launch {
+  display: inline-flex;
+  align-items: center;
+}
+
+.student-simulator-player {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 2000;
+  width: min(28rem, calc(100vw - 2rem));
+  padding: 1rem;
+  border: 1px solid var(--bs-border-color, #d9dee3);
+  border-radius: .75rem;
+  background: var(--bs-body-bg, #fff);
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, .22);
+}
+
+body.student-simulator-on .content-wrapper {
+  padding-bottom: 14rem;
+}
+
+.student-simulator-player--left {
+  right: auto;
+  left: 1rem;
+}
+
+.student-simulator-player p {
+  line-height: 1.45;
+}
+
+.simulator-highlight-content {
+  position: relative;
+  z-index: 1;
+  outline: 4px solid #ffc107 !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 8px rgba(255, 193, 7, .18) !important;
+}
+
+.simulator-highlight-action {
+  position: relative;
+  z-index: 1;
+  outline: 4px solid #dc3545 !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 8px rgba(220, 53, 69, .18) !important;
+}
+
+@media (max-width: 767.98px) {
+  .student-simulator-launch {
+    display: none !important;
+  }
+
+  .student-simulator-player {
+    right: .5rem;
+    bottom: .5rem;
+    width: calc(100vw - 1rem);
+  }
+}

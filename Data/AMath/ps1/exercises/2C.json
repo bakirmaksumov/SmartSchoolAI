@@ -1,0 +1,400 @@
+{
+ "chapter": "ps1-central-tendency",
+ "exercise": "2C",
+ "section": "2.2",
+ "version": 1,
+ "title": "Exercise 2C",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 2,
+  "exercise": "Exercise 2C",
+  "printed": [
+   39,
+   41
+  ],
+  "pdf": [
+   51,
+   53
+  ],
+  "answers": {
+   "printed": [
+    226
+   ],
+   "pdf": [
+    238
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "For $10$ values denoted $x$, it is given that $\\bar{x} = 7.4$. Find:",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$\\Sigma x$",
+     "answer": "$74$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Σ x ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "74"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$\\Sigma(x+2)$",
+     "answer": "$94$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Σ(x+2) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "94"
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$\\Sigma(x-1)$",
+     "answer": "$64$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Σ(x-1) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "64"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Twenty-five values of $z$ are such that $\\Sigma(z - 7) = 275$. Find $\\bar{z}$.",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "",
+     "prompt": "",
+     "answer": "$18$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "z̄ ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "18"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Given $\\bar{q} = 22$ and $\\Sigma(q - 4) = 3672$, find the number of values of $q$.",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "",
+     "prompt": "",
+     "answer": "$204$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "n ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "204"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "The lengths of $2500$ bolts, $x\\text{ mm}$, are summarised by $\\Sigma(x - 40) = 875$. Find the mean length of the bolts.",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "",
+     "prompt": "",
+     "answer": "$40.35\\text{ mm}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "x̄ ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "40.35"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": "P",
+   "stem": "Six data values are coded by subtracting $13$ from each. Five of the coded values are $9.3$, $5.4$, $3.9$, $7.6$ and $2.2$, and the mean of the six data values is $17.6$.\nFind the sixth coded value.",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "",
+     "prompt": "",
+     "answer": "$-0.8$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "value ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-0.8"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "The SD card slots on digital cameras are designed to accommodate a card of up to $24\\text{ mm}$ in width. Due to low sales figures, a manufacturer suspects that the machine used to cut the cards needs to be recalibrated. The widths, $w\\text{ mm}$, of $400$ of these cards were measured and are coded in the following table, where $x = w - 24$.\n\n$$\\begin{array}{|l|c|c|c|c|}\\hline w - 24\\ (\\text{mm}) & -0.15 \\leqslant x < -0.1 & -0.1 \\leqslant x < 0 & 0 \\leqslant x < 0.1 & 0.1 \\leqslant x < 0.2 \\\\ \\hline \\text{No. cards } (f) & 32 & 360 & 6 & 2 \\\\ \\hline\\end{array}$$",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "Suggest a reason why the widths have been coded in this way.",
+     "answer": "To show whether the cards fit ($x < 0$), or not ($x > 0$).",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "What percentage of the SD cards are too wide to fit into the slots?",
+     "answer": "$2\\%$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "percentage ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2"
+      }
+     }
+    },
+    {
+     "id": "q6c",
+     "label": "c",
+     "prompt": "Use the coded data to estimate the mean width of these $400$ cards.",
+     "answer": "$-0.0535 + 24 = 23.9465\\text{ mm}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "w̄ ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "23.9465"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "Sixteen bank accounts have been accidentally under-credited by the following amounts, denoted by $\\$x$.\n$$917.95 \\quad 917.98 \\quad 918.03 \\quad 917.97 \\quad 918.01 \\quad 917.94 \\quad 918.05 \\quad 918.07$$\n$$918.02 \\quad 917.93 \\quad 918.01 \\quad 917.88 \\quad 918.10 \\quad 917.85 \\quad 918.11 \\quad 917.94$$\nTo calculate $\\bar{x}$ manually, Fidel and Ramon code these figures using $(x - 917)$ and $(x - 920)$, respectively.\nWho has the simpler maths to do? Explain your answer.",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "",
+     "prompt": "",
+     "answer": "Fidel; Fidel's deviations $> 0$, Ramon's deviations $< 0$.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": "PS",
+   "stem": "Throughout her career, an athlete has been timed in $120$ of her $400$-metre races. Her times, denoted by $t$ seconds, were recorded on indoor tracks $45$ times and are summarised by $\\Sigma(t - 60) = 83.7$, and on outdoor tracks where $\\Sigma(t - 65) = -38.7$. Calculate her average $400$-metre running time and comment on the accuracy of your answer.",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "",
+     "prompt": "",
+     "answer": "$63.5\\text{s}$; accurate to $1$ decimal place.",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "t̄ ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "63.5",
+       "dp": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": "P",
+   "stem": "All the interior angles of $n$ triangular metal plates, denoted by $y^\\circ$, are measured.",
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "a",
+     "prompt": "State the number of angles measured and write down the value of $\\bar{y}$.",
+     "answer": "$3n$; $60^\\circ$",
+     "inputs": [
+      {
+       "id": "num",
+       "kind": "expression",
+       "label": "number ="
+      },
+      {
+       "id": "mean",
+       "kind": "number",
+       "label": "ȳ ="
+      }
+     ],
+     "key": {
+      "num": {
+       "value": "3n"
+      },
+      "mean": {
+       "value": "60"
+      }
+     }
+    },
+    {
+     "id": "q9b",
+     "label": "b",
+     "prompt": "Hence, or otherwise, find the value of $\\Sigma(y - 30)$.",
+     "answer": "$90n$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Σ(y - 30) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "90n"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "A dataset of $20$ values is denoted by $x$ where $\\Sigma(x - 1) = 58$. Another dataset of $30$ values is denoted by $y$ where $\\Sigma(y - 2) = 36$. Find the mean of the $50$ values of $x$ and $y$.",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "",
+     "prompt": "",
+     "answer": "$3.48$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "mean ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "3.48",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "Students investigated the prices in dollars ($\\$$) of $1$ litre bottles of a certain drink at $24$ shops in a town and at $16$ shops in surrounding villages. Denoting the town prices by $t$ and the village prices by $v$, the students' data are summarised by the totals $\\Sigma(t - 1.1) = 1.44$ and $\\Sigma(v - 1.2) = 0.56$.\nFind the mean price of $1$ litre of this drink at all the shops at which the students collected their data.",
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\$1.19$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "mean price ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1.19",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,738 @@
+{
+  "t02678": {
+    "uz": "Integrallash differensiallashga teskari amal: u burchak koeffitsiyenti funksiyasidan foydalanib, o‘zgarmas songacha aniqlik bilan egri chiziqni tiklaydi. Shu amalni chegaralar orasida qo‘llash egri chiziqli trapetsiyaning yuzini beradi; bu yuzani o‘q atrofida aylantirish esa jismning hajmini beradi.",
+    "ru": "Интегрирование — действие, обратное дифференцированию: по функции углового коэффициента оно позволяет восстановить кривую с точностью до постоянной. Та же операция на промежутке между пределами позволяет найти площадь криволинейной трапеции, а вращение этой области вокруг оси — объём тела."
+  },
+  "t02679": {
+    "uz": "Yig‘indilar va ko‘paytmalar bilan, har qanday ratsional daraja ko‘rsatkichi ⟦2⟧ uchun ⟦0⟧ va ⟦1⟧ ni integrallang",
+    "ru": "Интегрируйте ⟦0⟧ и ⟦1⟧ при любом рациональном ⟦2⟧, а также суммы и кратные выражения."
+  },
+  "t02680": {
+    "uz": "Egri chiziqdagi nuqta yordamida ixtiyoriy o‘zgarmas sonni toping",
+    "ru": "Найдите произвольную постоянную (C) по точке на кривой."
+  },
+  "t02681": {
+    "uz": "Xosmas integrallarni ham qo‘shib, aniq integrallarni hisoblang",
+    "ru": "Вычислите определённые интегралы, в том числе несобственные."
+  },
+  "t02682": {
+    "uz": "Egri chiziq ostidagi, egri chiziq bilan to‘g‘ri chiziq orasidagi va ikki egri chiziq orasidagi yuzalarni toping",
+    "ru": "Найдите площади криволинейных трапеций, площади между кривой и прямой, а также между двумя кривыми."
+  },
+  "t02683": {
+    "uz": "⟦0⟧ va ⟦1⟧ o‘qlari atrofida aylanish jismlarining hajmlarini toping",
+    "ru": "Найдите объёмы тел вращения вокруг осей ⟦0⟧ и ⟦1⟧."
+  },
+  "t02684": {
+    "uz": "x = 1 va x = 3 orasidagi y = x² egri chiziq ostidagi yuza",
+    "ru": "Площадь криволинейной трапеции, ограниченной y = x², x = 1 и x = 3"
+  },
+  "t02685": {
+    "uz": "Aniqmas integral",
+    "ru": "Неопределённый интеграл"
+  },
+  "t02686": {
+    "uz": "Hosilasi ⟦0⟧ ga teng bo‘lgan funksiyalar oilasi.",
+    "ru": "Семейство функций, производная которых равна ⟦0⟧."
+  },
+  "t02687": {
+    "uz": "Ixtiyoriy o‘zgarmas son",
+    "ru": "Произвольная постоянная (C)"
+  },
+  "t02688": {
+    "uz": "Differensiallash o‘zgarmas sonlarni yo‘q qiladi, shuning uchun integrallashda istalgan o‘zgarmas sonni qayta qo‘shish mumkin bo‘lishi kerak.",
+    "ru": "При дифференцировании постоянные исчезают, поэтому при интегрировании нужно учитывать произвольную постоянную."
+  },
+  "t02689": {
+    "uz": "Aniq integral",
+    "ru": "Определённый интеграл"
+  },
+  "t02690": {
+    "uz": "Son: ⟦1⟧ dan ⟦2⟧ gacha egri chiziq bilan ⟦0⟧ o‘qi orasidagi ishorali yuza.",
+    "ru": "Число: алгебраическая площадь между кривой и осью ⟦0⟧ от ⟦1⟧ до ⟦2⟧."
+  },
+  "t02691": {
+    "uz": "Integrallash chegaralari",
+    "ru": "Пределы интегрирования"
+  },
+  "t02692": {
+    "uz": "⟦0⟧ va ⟦1⟧",
+    "ru": "⟦0⟧ и ⟦1⟧"
+  },
+  "t02693": {
+    "uz": "Integrallash oralig‘ining chetki nuqtalari.",
+    "ru": "Концы промежутка интегрирования."
+  },
+  "t02694": {
+    "uz": "Xosmas integral",
+    "ru": "Несобственный интеграл"
+  },
+  "t02695": {
+    "uz": "Chegarasi cheksiz bo‘lgan yoki integral ostidagi funksiyasi chegarada aniqlanmagan integral.",
+    "ru": "Интеграл с бесконечным пределом или с подынтегральным выражением, не определённым в пределе."
+  },
+  "t02696": {
+    "uz": "Aylanish jismining hajmi",
+    "ru": "Объём тела вращения"
+  },
+  "t02697": {
+    "uz": "Soha o‘q atrofida ⟦0⟧ ga aylantirilganda hosil bo‘ladigan hajm.",
+    "ru": "Объём, образуемый при вращении области на ⟦0⟧ вокруг оси."
+  },
+  "t02698": {
+    "uz": "Differensiallash va daraja ko‘rsatkichlari — integrallash ularni teskari tartibda bajaradi.",
+    "ru": "Дифференцирование и показатели степени — интегрирование выполняет действие, обратное им."
+  },
+  "t02699": {
+    "uz": "⟦0⟧ ning hosilasini toping.",
+    "ru": "Найдите производную ⟦0⟧."
+  },
+  "t02700": {
+    "uz": "⟦0⟧ ni o‘zgarmas son bilan ⟦1⟧ ning darajasi ko‘paytmasi ko‘rinishida yozing.",
+    "ru": "Представьте ⟦0⟧ в виде произведения постоянного множителя и степени ⟦1⟧."
+  },
+  "t02701": {
+    "uz": "⟦0⟧ tenglamani yeching.",
+    "ru": "Решите уравнение ⟦0⟧."
+  },
+  "t02702": {
+    "uz": "Ko‘paytuvchilarga ajrating; ⟦0⟧ ga bo‘lmang.",
+    "ru": "Разложите на множители; не делите на ⟦0⟧."
+  },
+  "t02703": {
+    "uz": "⟦0⟧: ⟦1⟧ yoki ⟦2⟧.",
+    "ru": "⟦0⟧: ⟦1⟧ или ⟦2⟧."
+  },
+  "t02704": {
+    "uz": "Differensiallashga teskari amal sifatida integrallash",
+    "ru": "Интегрирование как действие, обратное дифференцированию"
+  },
+  "t02705": {
+    "uz": "Differensiallashda daraja ko‘rsatkichiga ko‘paytirilib, u bittaga kamaytiriladi; integrallashda daraja ko‘rsatkichi bittaga oshirilib, yangi daraja ko‘rsatkichiga bo‘linadi.",
+    "ru": "При дифференцировании умножают на показатель степени и уменьшают его на единицу; при интегрировании увеличивают показатель степени на единицу и делят на новый показатель."
+  },
+  "t02706": {
+    "uz": "Differensiallash orqali tekshiring",
+    "ru": "Проверьте дифференцированием"
+  },
+  "t02707": {
+    "uz": "Hadma-had",
+    "ru": "Почленно"
+  },
+  "t02708": {
+    "uz": "⟦0⟧; o‘zgarmas ko‘paytuvchilar integral belgisidan tashqariga chiqariladi.",
+    "ru": "⟦0⟧; постоянные множители выносят за знак интеграла."
+  },
+  "t02709": {
+    "uz": "Avval darajalar ko‘rinishiga keltiring",
+    "ru": "Сначала представьте в виде степени"
+  },
+  "t02710": {
+    "uz": "Integrallashdan oldin darajaga keltiring: ⟦0⟧ va ⟦1⟧.",
+    "ru": "Перед интегрированием запишите в виде степени: ⟦0⟧ и ⟦1⟧."
+  },
+  "t02711": {
+    "uz": "Nima uchun ⟦0⟧",
+    "ru": "Почему ⟦0⟧"
+  },
+  "t02712": {
+    "uz": "⟦0⟧ ma’noga ega emas; ⟦1⟧ Sof matematika 2 va 3 da uchraydi.",
+    "ru": "⟦0⟧ не имеет смысла; ⟦1⟧ изучается в курсе «Чистая математика 2 и 3»."
+  },
+  "t02713": {
+    "uz": "Aralash integral",
+    "ru": "Смешанный интеграл"
+  },
+  "t02714": {
+    "uz": "⟦0⟧ ni toping.",
+    "ru": "Найдите ⟦0⟧."
+  },
+  "t02715": {
+    "uz": "Har bir darajani bittaga oshiring, yangi darajaga bo‘ling.",
+    "ru": "Увеличьте показатель степени на единицу и разделите на новый показатель."
+  },
+  "t02716": {
+    "uz": "Soddalashtiring.",
+    "ru": "Упростите."
+  },
+  "t02717": {
+    "uz": "⟦0⟧ ni toping.",
+    "ru": "Найдите ⟦0⟧."
+  },
+  "t02718": {
+    "uz": "Har bir darajani bittaga oshiring.",
+    "ru": "Увеличьте каждую степень на единицу."
+  },
+  "t02719": {
+    "uz": "⟦0⟧ ni toping.",
+    "ru": "Найдите ⟦0⟧."
+  },
+  "t02720": {
+    "uz": "⟦0⟧ ⟦1⟧ ga aylanadi.",
+    "ru": "⟦0⟧ превращается в ⟦1⟧."
+  },
+  "t02721": {
+    "uz": "Eski darajaga bo‘lish",
+    "ru": "Деление на прежнюю степень"
+  },
+  "t02722": {
+    "uz": "Yangi darajaga bo‘ling: ⟦0⟧. ⟦1⟧ ni differensiallash natijasida ⟦2⟧ hosil bo‘ladi, ⟦3⟧ emas.",
+    "ru": "Разделите на новую степень: ⟦0⟧. Дифференцирование ⟦1⟧ даёт ⟦2⟧, а не ⟦3⟧."
+  },
+  "t02723": {
+    "uz": "⟦0⟧ nimaga teng?",
+    "ru": "Чему равно ⟦0⟧?"
+  },
+  "t02724": {
+    "uz": "Yangi daraja ⟦0⟧.",
+    "ru": "Новая степень ⟦0⟧."
+  },
+  "t02725": {
+    "uz": "Integrallashning ixtiyoriy o‘zgarmas sonini topish",
+    "ru": "Нахождение произвольной постоянной (C)"
+  },
+  "t02726": {
+    "uz": "⟦0⟧ parallel egri chiziqlarning butun bir oilasidir. Egri chiziqdagi bitta nuqta ulardan bittasini aniqlaydi.",
+    "ru": "⟦0⟧ — целое семейство параллельных кривых. Одна точка на кривой определяет одну из них."
+  },
+  "t02727": {
+    "uz": "Egri chiziqlar oilasi",
+    "ru": "Семейство кривых"
+  },
+  "t02728": {
+    "uz": "⟦0⟧ — ⟦1⟧ parabolasini yuqoriga yoki pastga siljitishdan hosil bo‘lgan barcha parabolalar.",
+    "ru": "⟦0⟧ — это все параболы ⟦1⟧, сдвинутые вверх или вниз."
+  },
+  "t02729": {
+    "uz": "Ikkala koordinatani qo‘ying",
+    "ru": "Подстановка обеих координат"
+  },
+  "t02730": {
+    "uz": "Ma’lum ⟦0⟧ va ⟦1⟧ ni ⟦2⟧ ga qo‘ying va ⟦3⟧ ga nisbatan yeching.",
+    "ru": "Подставьте известные ⟦0⟧ и ⟦1⟧ в ⟦2⟧ и решите относительно ⟦3⟧."
+  },
+  "t02731": {
+    "uz": "Funksiya yozuvi",
+    "ru": "Обозначение функции"
+  },
+  "t02732": {
+    "uz": "⟦0⟧ va ⟦1⟧ berilgan: nuqta ⟦2⟧.",
+    "ru": "Даны ⟦0⟧ и ⟦1⟧: точка имеет координаты ⟦2⟧."
+  },
+  "t02733": {
+    "uz": "Javobni to‘liq yozing",
+    "ru": "Запишите полный ответ"
+  },
+  "t02734": {
+    "uz": "Egri chiziq tenglamasida ⟦0⟧ ning qiymati ham bo‘ladi.",
+    "ru": "Уравнение кривой включает значение ⟦0⟧."
+  },
+  "t02735": {
+    "uz": "y = x² + c, c = −2, 0 va 2 bo‘lgandagi egri chiziqlar; ulardan biri (1, 3) nuqtadan o‘tadi",
+    "ru": "Кривые y = x² + c при c = −2, 0 и 2, одна из которых проходит через (1, 3)"
+  },
+  "t02736": {
+    "uz": "Faqat ⟦0⟧ ⟦1⟧ dan o‘tadi.",
+    "ru": "Только ⟦0⟧ проходит через ⟦1⟧."
+  },
+  "t02737": {
+    "uz": "Egri chiziq tenglamasi",
+    "ru": "Уравнение кривой"
+  },
+  "t02738": {
+    "uz": "⟦0⟧ va egri chiziq ⟦1⟧ dan o‘tadi. Uning tenglamasini toping.",
+    "ru": "⟦0⟧, и кривая проходит через ⟦1⟧. Найдите её уравнение."
+  },
+  "t02739": {
+    "uz": "Integrallang.",
+    "ru": "Проинтегрируйте."
+  },
+  "t02740": {
+    "uz": "⟦0⟧ ni o‘rniga qo‘ying.",
+    "ru": "Подставьте ⟦0⟧."
+  },
+  "t02741": {
+    "uz": "Egri chiziq.",
+    "ru": "Кривая."
+  },
+  "t02742": {
+    "uz": "⟦0⟧ va egri chiziq ⟦1⟧ dan o‘tadi. ⟦2⟧ ni toping.",
+    "ru": "⟦0⟧, и кривая проходит через ⟦1⟧. Найдите ⟦2⟧."
+  },
+  "t02743": {
+    "uz": "⟦0⟧ va ⟦1⟧. ⟦2⟧ ni toping.",
+    "ru": "⟦0⟧ и ⟦1⟧. Найдите ⟦2⟧."
+  },
+  "t02744": {
+    "uz": "(ax + b)ⁿ ko‘rinishidagi ifodalarni integrallash",
+    "ru": "Интегрирование выражений вида (ax + b)ⁿ"
+  },
+  "t02745": {
+    "uz": "Murakkab funksiya hosilasi qoidasini teskari qo‘llang: qavs ichidagi darajani oshiring, yangi darajaga bo‘ling va ichkaridagi ⟦0⟧ ning koeffitsiyentiga bo‘ling.",
+    "ru": "Примените правило дифференцирования сложной функции в обратном порядке: увеличьте степень выражения в скобках, разделите на новую степень и на коэффициент при ⟦0⟧ внутри скобок."
+  },
+  "t02746": {
+    "uz": "⟦0⟧ qayerdan kelib chiqadi",
+    "ru": "Откуда берётся ⟦0⟧"
+  },
+  "t02747": {
+    "uz": "⟦0⟧ ni differensiallashda qo‘shimcha ⟦1⟧ ko‘paytuvchi hosil bo‘ladi, shuning uchun integrallashda unga bo‘linadi.",
+    "ru": "Дифференцирование ⟦0⟧ даёт дополнительный множитель ⟦1⟧, поэтому при интегрировании на него делят."
+  },
+  "t02748": {
+    "uz": "Faqat ichkaridagi ifoda chiziqli bo‘lganda",
+    "ru": "Только для линейного выражения внутри скобок"
+  },
+  "t02749": {
+    "uz": "⟦0⟧ da avval qavslarni ochish kerak; qoida uchun ⟦1⟧ kerak.",
+    "ru": "⟦0⟧ нужно сначала раскрыть; для применения правила требуется ⟦1⟧."
+  },
+  "t02750": {
+    "uz": "Manfiy ⟦0⟧",
+    "ru": "Отрицательное ⟦0⟧"
+  },
+  "t02751": {
+    "uz": "Qavsli ifodalarni integrallashning ikki misoli",
+    "ru": "Два интеграла от выражений в скобках"
+  },
+  "t02752": {
+    "uz": "(a) ⟦0⟧ va (b) ⟦1⟧ ni toping.",
+    "ru": "Найдите (a) ⟦0⟧ и (b) ⟦1⟧."
+  },
+  "t02753": {
+    "uz": "⟦0⟧, yangi daraja ⟦1⟧.",
+    "ru": "⟦0⟧, новая степень ⟦1⟧."
+  },
+  "t02754": {
+    "uz": "⟦0⟧, yangi daraja ⟦1⟧.",
+    "ru": "⟦0⟧, новая степень ⟦1⟧."
+  },
+  "t02755": {
+    "uz": "⟦0⟧ ni toping.",
+    "ru": "Найдите ⟦0⟧."
+  },
+  "t02756": {
+    "uz": "⟦0⟧ ga bo‘ling.",
+    "ru": "Разделите на ⟦0⟧."
+  },
+  "t02757": {
+    "uz": "⟦0⟧ ni toping.",
+    "ru": "Найдите ⟦0⟧."
+  },
+  "t02758": {
+    "uz": "⟦0⟧; ⟦1⟧ ga bo‘ling.",
+    "ru": "⟦0⟧; разделите на ⟦1⟧."
+  },
+  "t02759": {
+    "uz": "⟦0⟧ ga bo‘lishni unutish",
+    "ru": "Забыли разделить на ⟦0⟧"
+  },
+  "t02760": {
+    "uz": "Tekshirish uchun hosilasini toping: natijada ⟦0⟧ hosil bo‘ladi. Shuningdek, ⟦1⟧ ga bo‘ling: ⟦2⟧.",
+    "ru": "Найдите производную для проверки: получится ⟦0⟧. Также разделите на ⟦1⟧: ⟦2⟧."
+  },
+  "t02761": {
+    "uz": "⟦0⟧ nimaga teng?",
+    "ru": "Чему равно ⟦0⟧?"
+  },
+  "t02762": {
+    "uz": "Aniqmas integrallashni davom ettirish",
+    "ru": "Дополнительное неопределённое интегрирование"
+  },
+  "t02763": {
+    "uz": "Bu bosqichda integrallash uchun ko‘paytma yoki bo‘linma qoidasi yo‘q: har bir had ⟦0⟧ ning darajasi bo‘lguncha qavslarni oching va kasrlarni ajrating.",
+    "ru": "На этом уровне для интегрирования нет правила произведения или частного: раскройте скобки и разложите дроби так, чтобы в каждом члене была степень ⟦0⟧."
+  },
+  "t02764": {
+    "uz": "Ko‘paytmalarni yoyish",
+    "ru": "Раскройте произведения"
+  },
+  "t02765": {
+    "uz": "Integrallashdan oldin qavslarni oching: ⟦0⟧.",
+    "ru": "Перед интегрированием раскройте скобки: ⟦0⟧."
+  },
+  "t02766": {
+    "uz": "Kasrlarni ajratish",
+    "ru": "Разложение дробей"
+  },
+  "t02767": {
+    "uz": "Suratning har bir hadini maxrajdagi yagona hadga bo‘ling.",
+    "ru": "Разделите каждый член числителя на одночлен-знаменатель."
+  },
+  "t02768": {
+    "uz": "Maxrajdagi ildizlar",
+    "ru": "Корни в знаменателе"
+  },
+  "t02769": {
+    "uz": "Surat va maxrajni hech qachon alohida integrallamang",
+    "ru": "Никогда не интегрируйте числитель и знаменатель по отдельности"
+  },
+  "t02770": {
+    "uz": "Avval qavslarni ochish",
+    "ru": "Сначала раскройте скобки"
+  },
+  "t02771": {
+    "uz": "⟦0⟧ ni toping.",
+    "ru": "Найдите ⟦0⟧."
+  },
+  "t02772": {
+    "uz": "Hadma-had.",
+    "ru": "Почленно."
+  },
+  "t02773": {
+    "uz": "Qavslarni ochib, ⟦0⟧ ni toping.",
+    "ru": "Найдите ⟦0⟧, раскрыв скобки."
+  },
+  "t02774": {
+    "uz": "⟦0⟧ ni toping.",
+    "ru": "Найдите ⟦0⟧."
+  },
+  "t02775": {
+    "uz": "Aniq integral",
+    "ru": "Определённый интеграл"
+  },
+  "t02776": {
+    "uz": "Aniq integralning chegaralari bo‘ladi. Integrallang, so‘ng yuqori chegaradagi qiymatdan quyi chegaradagi qiymatni ayiring; ⟦0⟧ o‘zgarmasi qisqaradi.",
+    "ru": "У определённого интеграла есть пределы. Найдите интеграл, затем вычтите значение при нижнем пределе из значения при верхнем; постоянная ⟦0⟧ сокращается."
+  },
+  "t02777": {
+    "uz": "Kvadrat qavslar",
+    "ru": "Квадратные скобки"
+  },
+  "t02778": {
+    "uz": "Integralni chegaralari bilan ⟦0⟧ ichida yozing, so‘ng qiymatlarni qo‘ying.",
+    "ru": "Запишите интеграл в ⟦0⟧ с пределами, затем подставьте значения."
+  },
+  "t02779": {
+    "uz": "Yuqori chegara minus quyi chegara",
+    "ru": "Верхний предел минус нижний"
+  },
+  "t02780": {
+    "uz": "Har doim ⟦0⟧ ni hisoblang, har bir qiymatni qavs ichiga oling.",
+    "ru": "Всегда ⟦0⟧, заключая каждое из них в круглые скобки."
+  },
+  "t02781": {
+    "uz": "Chegaralarni almashtirish",
+    "ru": "Перестановка пределов"
+  },
+  "t02782": {
+    "uz": "Son, funksiya emas",
+    "ru": "Число, а не функция"
+  },
+  "t02783": {
+    "uz": "Javobda ⟦0⟧ ham, ⟦1⟧ ham bo‘lmaydi.",
+    "ru": "В ответе нет ни ⟦0⟧, ни ⟦1⟧."
+  },
+  "t02784": {
+    "uz": "Chegaralar bo‘yicha hisoblash",
+    "ru": "Вычисление определённого интеграла"
+  },
+  "t02785": {
+    "uz": "⟦0⟧ ni hisoblang.",
+    "ru": "Вычислите ⟦0⟧."
+  },
+  "t02786": {
+    "uz": "Yuqori chegara minus quyi chegara.",
+    "ru": "Верхний предел минус нижний."
+  },
+  "t02787": {
+    "uz": "⟦0⟧ ni hisoblang.",
+    "ru": "Вычислите ⟦0⟧."
+  },
+  "t02788": {
+    "uz": "⟦0⟧ ni hisoblang.",
+    "ru": "Вычислите ⟦0⟧."
+  },
+  "t02789": {
+    "uz": "⟦0⟧ ni hisoblang.",
+    "ru": "Вычислите ⟦0⟧."
+  },
+  "t02790": {
+    "uz": "Egri chiziqli trapetsiyaning yuzi",
+    "ru": "Площадь криволинейной трапеции"
+  },
+  "t02791": {
+    "uz": "⟦0⟧ ning aniq integrali egri chiziq va ⟦1⟧ o‘qi orasidagi yuzaga teng — egri chiziq o‘qdan pastda joylashgan qismda yuza manfiy deb olinadi.",
+    "ru": "Определённый интеграл от ⟦0⟧ равен площади между кривой и осью ⟦1⟧; эта площадь считается отрицательной там, где кривая проходит ниже оси."
+  },
+  "t02792": {
+    "uz": "Chegaralarni topish",
+    "ru": "Найдите пределы"
+  },
+  "t02793": {
+    "uz": "Ko‘pincha egri chiziq ⟦0⟧ o‘qini kesib o‘tadigan nuqtalarda: ⟦1⟧ ni yeching.",
+    "ru": "Часто это точки пересечения кривой с осью ⟦0⟧: решите ⟦1⟧."
+  },
+  "t02794": {
+    "uz": "O‘qdan pastda",
+    "ru": "Ниже оси"
+  },
+  "t02795": {
+    "uz": "Integral manfiy; yuza uning moduliga teng.",
+    "ru": "Интеграл отрицателен; площадь равна его модулю."
+  },
+  "t02796": {
+    "uz": "O‘qni kesib o‘tish",
+    "ru": "Пересечение оси"
+  },
+  "t02797": {
+    "uz": "Har bir ildizda integralni bo‘laklarga ajrating va alohida yuzalarni qo‘shing.",
+    "ru": "Разбейте интеграл в каждой точке, соответствующей корню, и сложите отдельные площади."
+  },
+  "t02798": {
+    "uz": "⟦0⟧ o‘qi bilan chegaralangan yuza",
+    "ru": "Площадь, ограниченная осью ⟦0⟧"
+  },
+  "t02799": {
+    "uz": "⟦0⟧ ni ⟦1⟧ orqali ifodalang va ⟦2⟧ chegaralari orasida integrallang.",
+    "ru": "Выразите ⟦0⟧ через ⟦1⟧ и вычислите интеграл в пределах ⟦2⟧."
+  },
+  "t02800": {
+    "uz": "x = 0 dan x = 4 gacha Ox o‘qi (abssissalar o‘qi) dan yuqorida joylashgan y = 4x − x² parabola yoyi",
+    "ru": "Дуга y = 4x − x² над осью Ox между x = 0 и x = 4"
+  },
+  "t02801": {
+    "uz": "Parabola yoyi ostidagi yuza",
+    "ru": "Площадь под дугой"
+  },
+  "t02802": {
+    "uz": "⟦0⟧ va ⟦1⟧ o‘qi bilan chegaralangan yuzani toping.",
+    "ru": "Найдите площадь фигуры, ограниченной ⟦0⟧ и осью ⟦1⟧."
+  },
+  "t02803": {
+    "uz": "Chegaralar.",
+    "ru": "Пределы."
+  },
+  "t02804": {
+    "uz": "Musbat: parabola yoyi o‘qdan yuqorida.",
+    "ru": "Положительное значение: дуга находится выше оси."
+  },
+  "t02805": {
+    "uz": "⟦0⟧, ⟦1⟧ o‘qi, ⟦2⟧ va ⟦3⟧ bilan chegaralangan yuzani toping.",
+    "ru": "Найдите площадь фигуры, ограниченной ⟦0⟧, осью ⟦1⟧, ⟦2⟧ и ⟦3⟧."
+  },
+  "t02806": {
+    "uz": "⟦0⟧ va ⟦1⟧ o‘qi bilan chegaralangan yuzani toping.",
+    "ru": "Найдите площадь фигуры, ограниченной ⟦0⟧ и осью ⟦1⟧."
+  },
+  "t02807": {
+    "uz": "⟦0⟧ dan ⟦1⟧ gacha; integral manfiy chiqadi.",
+    "ru": "От ⟦0⟧ до ⟦1⟧; интеграл получается отрицательным."
+  },
+  "t02808": {
+    "uz": "⟦0⟧, demak yuza ⟦1⟧ ga teng.",
+    "ru": "⟦0⟧, поэтому площадь равна ⟦1⟧."
+  },
+  "t02809": {
+    "uz": "Ildizdan to‘g‘ridan-to‘g‘ri o‘tib integrallash",
+    "ru": "Интегрирование через корень"
+  },
+  "t02810": {
+    "uz": "⟦0⟧, ⟦1⟧ o‘qi, ⟦2⟧ va ⟦3⟧ bilan chegaralangan yuza: ⟦4⟧.",
+    "ru": "Площадь фигуры, ограниченной ⟦0⟧, осью ⟦1⟧, ⟦2⟧ и ⟦3⟧: ⟦4⟧."
+  },
+  "t02811": {
+    "uz": "Egri chiziq ⟦0⟧ dan ⟦1⟧ gacha o‘qdan pastda, ⟦2⟧ dan ⟦3⟧ gacha esa yuqorida joylashgan; yuzalar bir-birini kompensatsiya qiladi. Bo‘laklarga ajrating: ⟦4⟧.",
+    "ru": "Кривая находится ниже оси от ⟦0⟧ до ⟦1⟧ и выше неё от ⟦2⟧ до ⟦3⟧; площади взаимно сокращаются. Разбейте интеграл: ⟦4⟧."
+  },
+  "t02812": {
+    "uz": "Yuza nimaga teng?",
+    "ru": "Какова площадь?"
+  },
+  "t02813": {
+    "uz": "⟦0⟧ nuqtada bo‘laklarga ajrating.",
+    "ru": "Разбейте интеграл в точке ⟦0⟧."
+  },
+  "t02814": {
+    "uz": "Egri chiziq va to‘g‘ri chiziq yoki ikkita egri chiziq bilan chegaralangan yuza",
+    "ru": "Площадь, ограниченная кривой и прямой или двумя кривыми"
+  },
+  "t02815": {
+    "uz": "Ikkita grafik orasidagi yuza yuqoridagi grafik ostidagi yuzadan pastdagi grafik ostidagi yuzani ayirish orqali topiladi, ya’ni ularning ayirmasini integrallang.",
+    "ru": "Площадь между двумя графиками равна площади под верхним графиком минус площадь под нижним — поэтому проинтегрируйте их разность."
+  },
+  "t02816": {
+    "uz": "Ularning kesishish nuqtalarini topish uchun ikkala tenglamani birgalikda yeching.",
+    "ru": "Решите систему двух уравнений, чтобы найти точки их пересечения."
+  },
+  "t02817": {
+    "uz": "Qaysi biri yuqorida",
+    "ru": "Какой график расположен выше"
+  },
+  "t02818": {
+    "uz": "Chegaralar orasidagi qiymatni sinab ko‘ring yoki eskizga qarang.",
+    "ru": "Проверьте значение между пределами или посмотрите на эскиз."
+  },
+  "t02819": {
+    "uz": "O‘qdan pastda ham",
+    "ru": "Также ниже оси"
+  },
+  "t02820": {
+    "uz": "Yuqoridagi funksiyadan pastdagisini ayirish usuli soha qayerda joylashganidan qat’i nazar ishlaydi; agar grafiklar chegaralar orasida kesishmasa, bo‘laklarga ajratish shart emas.",
+    "ru": "Разность верхнего и нижнего графиков подходит для любой области; разбивать интеграл не нужно, если графики не пересекаются между пределами."
+  },
+  "t02821": {
+    "uz": "Shakllar",
+    "ru": "Фигуры"
+  },
+  "t02822": {
+    "uz": "Ba’zan uchburchak yoki trapetsiyaning yuzasini geometriya yordamida topib, qo‘shish yoki ayirish mumkin.",
+    "ru": "Иногда площадь треугольника или трапеции можно найти с помощью геометрии и прибавить или вычесть."
+  },
+  "t02823": {
+    "uz": "y = x² parabola va y = x + 2 to‘g‘ri chiziq (−1, 1) va (2, 4) nuqtalarda kesishadi",
+    "ru": "Парабола y = x² и прямая y = x + 2 пересекаются в точках (−1, 1) и (2, 4)"
+  },
+  "t02824": {
+    "uz": "To‘g‘ri chiziq va parabola",
+    "ru": "Прямая и парабола"
+  },
+  "t02825": {
+    "uz": "⟦0⟧ va ⟦1⟧ bilan chegaralangan yuzani toping.",
+    "ru": "Найдите площадь, ограниченную ⟦0⟧ и ⟦1⟧."
+  },
+  "t02826": {
+    "uz": "⟦0⟧ va ⟦1⟧ chegaralari.",
+    "ru": "Пределы ⟦0⟧ и ⟦1⟧."
+  },
+  "t02827": {
+    "uz": "To‘g‘ri chiziq yuqorida joylashgan.",
+    "ru": "Прямая расположена выше."
+  },
+  "t02828": {
+    "uz": "Hisoblang.",
+    "ru": "Вычислите."
+  },
+  "t02829": {
+    "uz": "⟦0⟧ va ⟦1⟧ to‘g‘ri chiziq bilan chegaralangan yuzani toping.",
+    "ru": "Найдите площадь, ограниченную ⟦0⟧ и прямой ⟦1⟧."
+  },
+  "t02830": {
+    "uz": "⟦0⟧ va ⟦1⟧ bilan chegaralangan yuzani toping.",
+    "ru": "Найдите площадь, ограниченную ⟦0⟧ и ⟦1⟧."
+  },
+  "t02831": {
+    "uz": "Ular ⟦0⟧ va ⟦1⟧ nuqtalarda kesishadi.",
+    "ru": "Они пересекаются в ⟦0⟧ и ⟦1⟧."
+  },
+  "t02832": {
+    "uz": "Xosmas integrallar",
+    "ru": "Несобственные интегралы"
+  },
+  "t02833": {
+    "uz": "Integralning chegaralaridan biri cheksiz bo‘lsa yoki funksiya chegara nuqtasida qiymatga ega bo‘lmasa, u xosmas integral deyiladi. O‘zgaruvchi chegaragacha olingan integral chekli songa intilganda, u qiymatga ega bo‘ladi.",
+    "ru": "Интеграл является несобственным, если один из пределов бесконечен или функция не определена в предельной точке. Он имеет значение, если интеграл с переменным пределом стремится к конечному числу."
+  },
+  "t02834": {
+    "uz": "Cheksiz chegara",
+    "ru": "Бесконечный предел"
+  },
+  "t02835": {
+    "uz": "⟦0⟧ gacha integrallang, so‘ng ⟦1⟧ deb olib: ⟦2⟧.",
+    "ru": "Проинтегрируйте до ⟦0⟧, затем перейдите к пределу ⟦1⟧: ⟦2⟧."
+  },
+  "t02836": {
+    "uz": "Chegarada aniqlanmagan",
+    "ru": "Не определена в предельной точке"
+  },
+  "t02837": {
+    "uz": "⟦0⟧: ⟦1⟧ dan boshlab integrallang, so‘ng ⟦2⟧ deb oling.",
+    "ru": "⟦0⟧: проинтегрируйте от ⟦1⟧, затем перейдите к пределу ⟦2⟧."
+  },
+  "t02838": {
+    "uz": "Yaqinlashadimi yoki yo‘qmi",
+    "ru": "Сходится или нет"
+  },
+  "t02839": {
+    "uz": "⟦0⟧, ammo ⟦1⟧ cheksiz ortib boradi.",
+    "ru": "⟦0⟧, но ⟦1⟧ неограниченно возрастает."
+  },
+  "t02840": {
+    "uz": "Cheksiz soha, chekli yuza",
+    "ru": "Бесконечная область, конечная площадь"
+  },
+  "t02841": {
+    "uz": "Soha cheksiz cho‘zilsa ham, uning yuzasi chekli bo‘lishi mumkin.",
+    "ru": "Область может простираться бесконечно и всё же иметь конечную площадь."
+  },
+  "t02842": {
+    "uz": "x = 1 dan boshlab y = 1/x² egri chizig‘i ostidagi sohaning yuzasi 1 ga teng",
+    "ru": "y = 1/x² от x = 1 и далее: площадь области под графиком равна 1"
+  },
+  "t02843": {
+    "uz": "yuza = 1",
+    "ru": "площадь = 1"
+  },
+  "t02844": {
+    "uz": "Ikkita xosmas integral",
+    "ru": "Два несобственных интеграла"
+  },
+  "t02845": {
+    "uz": "(a) ⟦0⟧ va (b) ⟦1⟧ ni hisoblang.",
+    "ru": "Вычислите (a) ⟦0⟧ и (b) ⟦1⟧."
+  },
+  "t02846": {
+    "uz": "⟦0⟧ bo‘lganda.",
+    "ru": "При ⟦0⟧."
+  },
+  "t02847": {
+    "uz": "⟦0⟧ bo‘lganda.",
+    "ru": "При ⟦0⟧."
+  },
+  "t02848": {
+    "uz": "⟦0⟧ ni hisoblang.",
+    "ru": "Вычислите ⟦0⟧."
+  },
+  "t02849": {
+    "uz": "⟦0⟧ ni hisoblang.",
+    "ru": "Вычислите ⟦0⟧."
+  },
+  "t02850": {
+    "uz": "Qaysi integralning qiymati chekli?",
+    "ru": "Какой интеграл имеет конечное значение?"
+  },
+  "t02851": {
+    "uz": "Daraja ⟦0⟧ ni chekli qiymatga ega qilishi kerak.",
+    "ru": "Показатель степени должен быть таким, чтобы ⟦0⟧ было числом."
+  },
+  "t02852": {
+    "uz": "Aylanish jismlarining hajmi",
+    "ru": "Объёмы тел вращения"
+  },
+  "t02853": {
+    "uz": "Sohani o‘q atrofida aylantirish natijasida jism hosil bo‘ladi. Uni radiusi ⟦0⟧ va qalinligi ⟦1⟧ bo‘lgan yupqa disklarga ajrating: har birining hajmi ⟦2⟧ ga teng.",
+    "ru": "Вращение области вокруг оси образует тело. Разбейте его на тонкие диски радиуса ⟦0⟧ и толщины ⟦1⟧: объём каждого равен ⟦2⟧."
+  },
+  "t02854": {
+    "uz": "Avval kvadratga oshiring",
+    "ru": "Сначала возведите в квадрат"
+  },
+  "t02855": {
+    "uz": "Integrallashdan oldin ⟦0⟧ (yoki ⟦1⟧) ni kvadratga oshiring — diskning yuzi ⟦2⟧ ga teng.",
+    "ru": "Возведите ⟦0⟧ (или ⟦1⟧) в квадрат перед интегрированием — площадь диска равна ⟦2⟧."
+  },
+  "t02856": {
+    "uz": "⟦0⟧ o‘qi atrofida",
+    "ru": "Вокруг оси ⟦0⟧"
+  },
+  "t02857": {
+    "uz": "⟦0⟧ ni ⟦1⟧ orqali ifodalang va ⟦2⟧ chegaralaridan foydalaning.",
+    "ru": "Выразите ⟦0⟧ через ⟦1⟧ и используйте пределы интегрирования по ⟦2⟧."
+  },
+  "t02858": {
+    "uz": "Ikkita egri chiziq orasida",
+    "ru": "Между двумя кривыми"
+  },
+  "t02859": {
+    "uz": "Tashqi radiusdan ichki radiusni ayiring: ⟦0⟧ — ⟦1⟧ emas.",
+    "ru": "Внешний радиус минус внутренний: ⟦0⟧ — не ⟦1⟧."
+  },
+  "t02860": {
+    "uz": "Agar boshqacha aytilmagan bo‘lsa, javobda ⟦0⟧ ni o‘z holicha qoldiring.",
+    "ru": "Оставьте ⟦0⟧ в ответе, если не указано иное."
+  },
+  "t02861": {
+    "uz": "⟦0⟧ dan hosil bo‘lgan jism",
+    "ru": "Тело, полученное из ⟦0⟧"
+  }
+}

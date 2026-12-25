@@ -1,0 +1,162 @@
+{
+ "glossary": {
+  "independent events": {
+   "uz": "erkli (bog‘liq bo‘lmagan) hodisalar",
+   "ru": "независимые события"
+  },
+  "frequency density": {
+   "uz": "chastota zichligi",
+   "ru": "плотность частоты"
+  },
+  "fair (coin, die)": {
+   "uz": "simmetrik (tanga, kubik)",
+   "ru": "правильный (монета, кубик)"
+  },
+  "Venn diagram": {
+   "uz": "Venn diagrammasi",
+   "ru": "диаграмма Венна"
+  },
+  "in terms of": {
+   "uz": "orqali ifodalang",
+   "ru": "через (выразите через)"
+  },
+  "probability": {
+   "uz": "ehtimollik",
+   "ru": "вероятность"
+  },
+  "die (dice)": {
+   "uz": "o‘yin kubigi",
+   "ru": "игральная кость"
+  },
+  "fewer than": {
+   "uz": "dan kam",
+   "ru": "меньше"
+  },
+  "frequency": {
+   "uz": "chastota",
+   "ru": "частота"
+  },
+  "histogram": {
+   "uz": "gistogramma",
+   "ru": "гистограмма"
+  },
+  "at random": {
+   "uz": "tasodifiy ravishda",
+   "ru": "случайным образом"
+  },
+  "more than": {
+   "uz": "dan ko‘p",
+   "ru": "больше"
+  },
+  "constant": {
+   "uz": "o‘zgarmas",
+   "ru": "постоянная"
+  },
+  "at least": {
+   "uz": "kamida",
+   "ru": "не менее"
+  },
+  "exercise": {
+   "uz": "mashq",
+   "ru": "упражнение"
+  },
+  "spinner": {
+   "uz": "aylanuvchi strelka (spinner)",
+   "ru": "вертушка (спиннер)"
+  },
+  "circle": {
+   "uz": "aylana",
+   "ru": "окружность"
+  },
+  "biased": {
+   "uz": "nosimmetrik",
+   "ru": "несимметричный"
+  },
+  "event": {
+   "uz": "hodisa",
+   "ru": "событие"
+  },
+  "term": {
+   "uz": "had",
+   "ru": "член"
+  },
+  "data": {
+   "uz": "ma’lumotlar",
+   "ru": "данные"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t06592": "If ⟦0⟧ points are awarded for a win, ⟦1⟧ point for a draw and ⟦2⟧ points for a loss, find the probability that the team scores a total of more than ⟦3⟧ point in its next two games.",
+  "t06593": "On any particular day, there is a ⟦0⟧ chance of snow in Slushly. Find the probability that it snows there on:",
+  "t06594": "none of the next ⟦0⟧ days",
+  "t06595": "exactly one of the next ⟦0⟧ days.",
+  "t06596": "Fatima will enter three sporting events at the weekend.\nHer chances of winning each of them are shown in the following table.\n⟦0⟧",
+  "t06597": "Assuming that the three events are independent, find the probability that Fatima wins: the shot put and discus",
+  "t06598": "the shot put and discus only",
+  "t06599": "exactly two of these events.",
+  "t06600": "What does 'the three events are independent' mean here? Give a reason why this may not be true in real life.",
+  "t06601": "The result in any event has no effect on probabilities in other events.\nE.g. winning one event may increase an athlete's confidence in others.",
+  "t06602": "A fair six-sided spinner, ⟦0⟧, has edges marked ⟦1⟧ and ⟦2⟧.\nA fair four-sided spinner, ⟦3⟧, has edges marked ⟦4⟧ and ⟦5⟧.\nEach spinner is spun once and the numbers on which they come to rest are added together to give the score, ⟦6⟧. Find:",
+  "t06603": "Letters and packages can take up to ⟦0⟧ days to be delivered by Speedipost couriers. The following table shows the percentage of items delivered at certain times after sending.\n⟦1⟧",
+  "t06604": "Is there any truth in the statement 'If you post ⟦0⟧ letters on Monday then only nine of them will be delivered before Wednesday'? Give a reason for your answer.",
+  "t06605": "Untrue. Any number from ⟦0⟧ to ⟦1⟧ may be delivered; ⟦2⟧ is the average.",
+  "t06606": "Find the probability that when three letters are posted on Monday, none of them are delivered on Tuesday.",
+  "t06607": "Find the probability that when a letter and a package are posted together, the letter arrives at least ⟦0⟧ day before the package.",
+  "t06608": "The following histogram represents the results of a national survey on bus departure delay times.\nTwo buses are selected at random. Calculate an estimate of the probability that:",
+  "t06609": "Histogram with Delay time (min) on horizontal axis and Frequency density (% of buses per minute) on vertical axis.",
+  "t06610": "both departures were delayed by less than ⟦0⟧ minutes",
+  "t06611": "at least one of the buses departed more than ⟦0⟧ minutes late.",
+  "t06612": "Praveen wants to speak on the telephone to his friend. When his friend's phone rings, he answers it with constant probability ⟦0⟧. If Praveen's friend doesn't answer his phone, Praveen will call later, but he will only try four times altogether. Find the probability that Praveen speaks with his friend:",
+  "t06613": "after making fewer than three calls",
+  "t06614": "on the telephone on this occasion.",
+  "t06615": "Each morning, Ruma randomly selects and buys one of the four newspapers available at her local shop. Find the probability that she buys:",
+  "t06616": "the same newspaper on two consecutive mornings",
+  "t06617": "three different newspapers on three consecutive mornings.",
+  "t06618": "A coin is biased such that the probability that three tosses all result in heads is ⟦0⟧. Find the probability of obtaining no heads with three tosses of the coin.",
+  "t06619": "In a group of five men and four women, there are three pairs of male and female business partners and three teachers, where no teacher is in a business partnership. One man and one woman are selected at random.\nFind the probability that they are:",
+  "t06620": "both teachers",
+  "t06621": "in a business partnership with each other",
+  "t06622": "each in a business partnership but not with each other.",
+  "t06623": "A biased die in the shape of a pyramid has five faces marked ⟦0⟧ and ⟦1⟧. The possible scores are ⟦2⟧ and ⟦3⟧ and ⟦4⟧, where ⟦5⟧ is a constant.",
+  "t06624": "Find, in terms of ⟦0⟧, the probability of scoring: ⟦1⟧",
+  "t06625": "less than ⟦0⟧.",
+  "t06626": "The die is rolled three times and the scores are added together. Evaluate ⟦0⟧ and find the probability that the sum of the three scores is less than ⟦1⟧.",
+  "t06627": "A game board is shown in the diagram.\nPlayers take turns to roll an ordinary fair die, then move their counters forward from 'start' a number of squares equal to the number rolled with the die. If a player's counter ends its move on a coloured square, then it is moved back to the start.",
+  "t06628": "Game board with squares numbered 1 to 18. Squares 2, 7, 12, 16 are coloured red.",
+  "t06629": "Find the probability that a player's counter is on 'start' after rolling the die: once",
+  "t06630": "twice.",
+  "t06631": "Find the probability that after rolling the die three times, a player's counter is on: ⟦0⟧",
+  "t06632": "Exercise 4D",
+  "t06633": "⟦0⟧ and ⟦1⟧ are independent events. ⟦2⟧ and ⟦3⟧. Find ⟦4⟧.",
+  "t06634": "Two independent events are ⟦0⟧ and ⟦1⟧. Given that ⟦2⟧ and ⟦3⟧, find ⟦4⟧.",
+  "t06635": "Independent events ⟦0⟧ and ⟦1⟧ are such that ⟦2⟧ and ⟦3⟧. Find:",
+  "t06636": "⟦0⟧ and ⟦1⟧ are independent events, and it is given that ⟦2⟧, ⟦3⟧ and ⟦4⟧.",
+  "t06637": "Express ⟦0⟧ in terms of:\n⟦1⟧",
+  "t06638": "Express ⟦0⟧ in terms of:\n⟦1⟧.",
+  "t06639": "Use your answers to part a to find:\n⟦0⟧",
+  "t06640": "Use your answers to part a to find:\n⟦0⟧",
+  "t06641": "Use your answers to part a to find:\n⟦0⟧.",
+  "t06642": "In a class of 28 children, 19 attend drama classes, 13 attend singing lessons, and six attend both drama classes and singing lessons. One child is chosen at random from the class.\nEvent ⟦0⟧ is 'a child who attends drama classes is chosen'.\nEvent ⟦1⟧ is 'a child who attends singing lessons is chosen'.",
+  "t06643": "Illustrate the data in an appropriate table or diagram.",
+  "t06644": "Are events ⟦0⟧ and ⟦1⟧ independent? Give a reason for your answer.",
+  "t06645": "No; ⟦0⟧",
+  "t06646": "Each child in a group of 80 was asked whether they regularly read (⟦0⟧) or regularly watch a movie (⟦1⟧). The results are given in the Venn diagram opposite.\nOne child is selected at random from the group. Event ⟦2⟧ is 'a child who regularly reads is selected' and event ⟦3⟧ is 'a child who regularly watches a movie is selected'.\nDetermine, with justification, whether events ⟦4⟧ and ⟦5⟧ are independent.",
+  "t06647": "Venn diagram showing two intersecting circles R and M inside a rectangle. The rectangle has 80 outside it. The region inside R but outside M has 12. The intersection of R and M has 20. The region inside M but outside R has 30. The region outside both R and M has 18.",
+  "t06648": "Yes; ⟦0⟧",
+  "t06649": "Two fair 4-sided dice, both with faces marked 1, 2, 3 and 4, are rolled.\nEvent ⟦0⟧ is 'the sum of the numbers obtained is a prime number'.\nEvent ⟦1⟧ is 'the product of the numbers obtained is an even number'.",
+  "t06650": "Find, in simplest form, the value of ⟦0⟧, of ⟦1⟧ and of ⟦2⟧.",
+  "t06651": "Determine, with justification, whether events ⟦0⟧ and ⟦1⟧ are independent.",
+  "t06652": "No; ⟦0⟧",
+  "t06653": "Give a reason why events ⟦0⟧ and ⟦1⟧ are not mutually exclusive.",
+  "t06654": "⟦0⟧ and ⟦1⟧ both occur when, for example, 1 and 2 are rolled; ⟦2⟧",
+  "t06655": "Two ordinary fair dice are rolled.\nEvent ⟦0⟧ is 'the product of the two numbers obtained is odd'.\nEvent ⟦1⟧ is 'the sum of the two numbers obtained is a multiple of 3'.",
+  "t06656": "Determine, giving reasons for your answer, whether ⟦0⟧ and ⟦1⟧ are independent.",
+  "t06657": "⟦0⟧\nYes; ⟦1⟧",
+  "t06658": "Are events ⟦0⟧ and ⟦1⟧ mutually exclusive? Justify your answer.",
+  "t06659": "No; ⟦0⟧ and ⟦1⟧ both occur when, for example, 1 and 5 are rolled; ⟦2⟧"
+ }
+}

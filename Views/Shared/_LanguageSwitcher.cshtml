@@ -1,0 +1,29 @@
+@* EN / UZ / RU in the top bar (and on the sign-in pages): posts the choice to /Language/Set and comes back here, to the same slide. *@
+@using SmartSchoolAI.Services.I18n
+@{
+    var current = UiText.Current;
+    var here = Context.Request.Path + Context.Request.QueryString;
+    var currentShort = UiText.Languages.First(l => l.Code == current).Short;
+}
+<li class="nav-item dropdown me-2" id="languageSwitcher">
+  <a class="nav-link dropdown-toggle hide-arrow d-flex align-items-center gap-1" href="javascript:void(0);" data-bs-toggle="dropdown"
+     title="@T["Language"]" aria-label="@T["Language"]">
+    <i class="bx bx-globe bx-sm"></i><span class="fw-semibold small" data-current-language="@current">@currentShort</span>
+  </a>
+  <ul class="dropdown-menu dropdown-menu-end">
+    @foreach (var (code, name, shortName) in UiText.Languages)
+    {
+      <li>
+        @* The slide or part being read (#s-12) is not sent to the server: it is added here, so the page comes back to it. *@
+        <form method="post" action="/Language/Set" onsubmit="this.returnUrl.value = this.returnUrl.value.split('#')[0] + location.hash">
+          @Html.AntiForgeryToken()
+          <input type="hidden" name="lang" value="@code" />
+          <input type="hidden" name="returnUrl" value="@here" />
+          <button type="submit" class="dropdown-item d-flex align-items-center gap-2 @(code == current ? "active" : "")" data-language="@code" lang="@code">
+            <span class="badge bg-label-secondary" style="min-width:2.2rem;">@shortName</span><span>@name</span>
+          </button>
+        </form>
+      </li>
+    }
+  </ul>
+</li>

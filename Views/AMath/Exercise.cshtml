@@ -1,0 +1,97 @@
+@model SmartSchoolAI.ViewModels.AMathExerciseViewModel
+@using System.Text.Json
+@*
+  One exercise of the coursebook (3A, 3B, …) for practice: every question and part as printed. A part is checked on the
+  server (the keys never reach the page) and the book's answer can be opened at any time. A student's checks are saved
+  (parts tried and solved, shown on the exercise tabs and to their teachers); a teacher's preview saves nothing.
+*@
+@{
+    var c = Model.Chapter;
+    var ex = Model.Exercise;
+    var index = c.Exercises.ToList().IndexOf(ex);
+    var previous = index > 0 ? c.Exercises[index - 1] : null;
+    var next = index < c.Exercises.Count - 1 ? c.Exercises[index + 1] : null;
+    string M(string? s) => MaterialText.Of(s);
+    ViewData["Title"] = T["Exercise {0}", ex.Id] + " · " + M(c.Title);
+    // Serialised with the default encoder (<, > and & as \u escapes): safe inside a <script> element.
+    var mine = Model.Practice.GetValueOrDefault(ex.Id);
+    var config = JsonSerializer.Serialize(new { checkUrl = ex.Path + "/Check", solved = mine?.Solved.Order().ToArray() ?? Array.Empty<string>() });
+}
+@section Styles {
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" integrity="sha384-wcIxkf4k558AjM3Yz3BBFQUbk/zgIYC2R0QpeeYb+TwlBVMrlgLqwRjRtGZiK7ww" crossorigin="anonymous">
+  <link rel="stylesheet" href="~/amath/amath.css" asp-append-version="true" />
+}
+
+<div class="amath" id="amath-exercise" data-exercise="@ex.Id">
+  <nav aria-label="@T["Breadcrumb"]" class="am-crumbs">
+    <a href="/AMath">@T["Cambridge Mathematics 9709"]</a> <span aria-hidden="true">/</span> <a href="/AMath?book=@c.BookKey">@M(c.Course)</a> <span aria-hidden="true">/</span>
+    @if (c.Available) { <a href="@c.Path">@M(c.Title)</a> } else { <span>@M(c.Title)</span> } <span aria-hidden="true">/</span>
+    <span aria-current="page">@T["Exercise {0}", ex.Id]</span>
+  </nav>
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+    <h1 class="am-title mb-0 me-auto">@T["Exercise {0}", ex.Id]</h1>
+    <span class="am-chip am-chip-muted">@T["Chapter {0}", c.Number] · @M(c.Title)</span>
+  </div>
+  @if (ex.Section.Length > 0) { <p class="text-muted mb-2" id="exercise-section">@T["Section {0}", M(ex.Section)]</p> }
+
+  <nav class="am-ex-tabs mb-3" aria-label="@T["Exercises of this chapter"]">
+    @foreach (var e in c.Exercises)
+    {
+      var done = Model.Practice.GetValueOrDefault(e.Id)?.Solved.Count ?? 0;
+      var total = SmartSchoolAI.Services.AMath.ExerciseProgressService.Checkable(e);
+      <a class="am-ex-tab @(e == ex ? "active" : "") @(Model.Preview || total == 0 ? "" : done >= total ? "am-ex-done" : done > 0 ? "am-ex-started" : "")"
+         href="@e.Path" @(e == ex ? "aria-current=page" : "") data-exercise-tab="@e.Id">@e.Id@if (!Model.Preview && total > 0) {<span class="am-ex-count" data-solved="@done" data-total="@total"> · @done/@total</span>}</a>
+    }
+  </nav>
+
+  @if (User.IsInRole(SmartSchoolAI.Models.Role.Teacher))
+  {
+    <form method="post" action="@(ex.Path)/Assign" class="am-card d-flex flex-wrap align-items-center gap-2 p-3 mb-3" id="assign-exercise">
+      @Html.AntiForgeryToken()
+      <i class="bx bx-task" aria-hidden="true"></i>
+      <strong class="me-1">@T["Set as homework"]</strong>
+      @if (Model.Classes.Count == 0)
+      {
+        <span class="text-muted">@T["You have no classes yet."] <a href="/Classes">@T["Create a class first."]</a></span>
+      }
+      else
+      {
+        <label class="visually-hidden" for="assign-class">@T["Class"]</label>
+        <select class="form-select form-select-sm w-auto" name="classId" id="assign-class" required>
+          @foreach (var cl in Model.Classes) { <option value="@cl.Id">@cl.Name</option> }
+        </select>
+        <button type="submit" class="am-btn am-btn-primary" id="assign-button">@T["Create homework"]</button>
+        <span class="text-muted small w-100">@T["Every question of Exercise {0} goes into a draft homework, marked against the book's answers. Then set the deadline and the students and publish it.", ex.Id]</span>
+      }
+    </form>
+  }
+
+  <div class="am-note am-note-info" role="note">
+    <i class="bx bx-edit-alt me-1" aria-hidden="true"></i>@Html.Raw(T["Practice: type your answer and press {0}, or open the book's answer with {1}.", "<strong>" + Html.Encode(T["Check"]) + "</strong>", "<strong>" + Html.Encode(T["Show answer"]) + "</strong>"])
+    @Html.Raw(T["Exact values as {0} or {1}, fractions as {2}; an equation in full, e.g. {3}.", "<code>3√2</code>", "<code>sqrt(5)/2</code>", "<code>-2/29</code>", "<code>(x-5)^2+y^2=8</code>"])
+    @if (Model.Preview) { <span>@T["Nothing is saved (preview)."]</span> }
+    else { <span id="practice-saved">@T["Your right answers are saved: each exercise shows how many parts you have solved, and your teacher sees it too."]</span> }
+  </div>
+
+  <section class="am-card am-stage" aria-label="@T["Questions"]">
+    <article id="exercise" class="amath-lesson"></article>
+  </section>
+
+  <div class="am-bar">
+    <span class="am-spacer"></span>
+    @if (previous is not null) { <a class="am-btn am-btn-outline" href="@previous.Path" id="previous-exercise"><i class="bx bx-chevron-left" aria-hidden="true"></i>@T["Exercise {0}", previous.Id]</a> }
+    @if (next is not null) { <a class="am-btn am-btn-primary" href="@next.Path" id="next-exercise">@T["Exercise {0}", next.Id] <i class="bx bx-chevron-right" aria-hidden="true"></i></a> }
+  </div>
+  <p class="text-muted small mt-3 mb-0">@T["From the {0}, used with the school's permission. Answers are the book's.", M(c.Course)]</p>
+</div>
+
+<div id="amath-token" hidden>@Html.AntiForgeryToken()</div>
+
+@section Scripts {
+  <script type="application/json" id="exercise-data">@Html.Raw(MaterialText.JsonOf(ex.Test.PublicJson))</script>
+  <script type="application/json" id="exercise-config">@Html.Raw(config)</script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js" integrity="sha384-hIoBPJpTUs74ddyc4bFZSM1TVlQDA60VBbJS0oA934VSz82sBx1X7kSx2ATBDIyd" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+  <script src="~/amath/math.js" asp-append-version="true"></script>
+  <script src="~/amath/exercise.js" asp-append-version="true"></script>
+}

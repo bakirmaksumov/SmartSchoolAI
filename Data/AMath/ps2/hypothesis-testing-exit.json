@@ -1,0 +1,923 @@
+{
+ "chapter": "ps2-hypothesis-testing",
+ "version": 2,
+ "title": "Exit test · Hypothesis testing",
+ "intro": "The End-of-chapter review exercise of the coursebook. For each test, give the key probability (or test statistic) to 3 significant figures and choose the conclusion; explanations are marked by your teacher.",
+ "source": {
+  "book": "ps2",
+  "bookTitle": "Probability & Statistics 2 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 1,
+  "exercise": "End-of-chapter review exercise 1",
+  "printed": [
+   23,
+   24
+  ],
+  "pdf": [
+   35,
+   36
+  ],
+  "answers": {
+   "printed": [
+    158,
+    159
+   ],
+   "pdf": [
+    170,
+    171
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Version 2: the review exercise as printed in the coursebook (used with the school's permission), keys from the book's Answers, each recomputed with exact binomial and normal functions.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "stem": "A potter making clay bowls produces, on average, four bowls with defects in every 25. The potter decides to use a new type of clay.",
+   "source": {
+    "question": "1",
+    "printed": 23,
+    "pdf": 35
+   },
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "For a randomly chosen sample of 25 bowls made using the new clay, one bowl has a defect. Test at the 5% level of significance if there is evidence that the new clay is more reliable than the old clay.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P(X ≤ 1) =",
+       "hint": "to 3 s.f."
+      },
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "conclusion",
+       "options": [
+        "Reject H₀: the new clay is more reliable",
+        "Accept H₀: no evidence that the new clay is more reliable"
+       ]
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.07371370",
+       "tol": 0.002
+      },
+      "c": {
+       "value": 1
+      }
+     },
+     "source": {
+      "item": "1a"
+     },
+     "solution": "$X \\sim \\mathrm B(25, 0.16)$, $\\mathrm H_1: p < 0.16$; $\\mathrm P(X \\le 1) = 0.0737 > 5\\%$: accept $\\mathrm H_0$."
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "For quality control, a larger batch of bowls is checked for defects, and in a random sample of 150 bowls, defects are found in 18 bowls. Using this larger batch, test at the 5% level of significance if there is evidence that the new clay is more reliable than the old clay.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P(X ≤ 18) ≈",
+       "hint": "to 3 s.f."
+      },
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "conclusion",
+       "options": [
+        "Reject H₀: the new clay is more reliable",
+        "Accept H₀: no evidence that the new clay is more reliable"
+       ]
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.11029753",
+       "tol": 0.002
+      },
+      "c": {
+       "value": 1
+      }
+     },
+     "source": {
+      "item": "1b"
+     },
+     "solution": "$\\mathrm N(24, 20.16)$: $\\Phi\\left(\\tfrac{18.5 - 24}{\\sqrt{20.16}}\\right) = 0.110 > 5\\%$: accept $\\mathrm H_0$."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "stem": "",
+   "source": {
+    "question": "2",
+    "printed": 23,
+    "pdf": 35
+   },
+   "parts": [
+    {
+     "id": "q2",
+     "label": "",
+     "prompt": "Rainfall records over a long period show that the probability that a particular area of low-lying land will be flooded on any day is 0.2. A meteorologist suspects that, due to climate change, the land will be flooded more often. Over a randomly chosen set of 1000 days from recent years, the area of low-lying land was flooded on 218 days. Investigate at the 5% level of significance whether or not the meteorologist’s suspicion is justified.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P(X ≥ 218) ≈",
+       "hint": "to 3 s.f."
+      },
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "conclusion",
+       "options": [
+        "Reject H₀: the land floods more often",
+        "Accept H₀: no evidence that it floods more often"
+       ]
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.08325634",
+       "tol": 0.002
+      },
+      "c": {
+       "value": 1
+      }
+     },
+     "source": {
+      "item": "2"
+     },
+     "solution": "$\\mathrm N(200, 160)$: $1 - \\Phi\\left(\\tfrac{217.5 - 200}{\\sqrt{160}}\\right) = 0.083 > 5\\%$: accept $\\mathrm H_0$."
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "stem": "A manufacturer claims that the life of light bulbs it produces is normally distributed with mean 800 hours and standard deviation 50 hours. You test two light bulbs to destruction and find that one lasts for 720 hours and the other lasts for 920 hours.",
+   "source": {
+    "question": "3",
+    "printed": 23,
+    "pdf": 35
+   },
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "Determine, at the 5% significance level, if either ‘test to destruction’ provides evidence for the manufacturer’s claim and comment on your conclusion if you were to use a light bulb from this manufacturer.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "p1",
+       "kind": "number",
+       "label": "P(X ≤ 720) =",
+       "hint": "to 3 s.f."
+      },
+      {
+       "id": "p2",
+       "kind": "number",
+       "label": "P(X ≥ 920) =",
+       "hint": "to 3 s.f."
+      },
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your conclusions…"
+      }
+     ],
+     "key": {
+      "p1": {
+       "value": "0.05479929",
+       "tol": 0.002
+      },
+      "p2": {
+       "value": "0.00819754",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "3a"
+     },
+     "criteria": "M1 two-tailed test, compare with 2.5% in each tail. A1 0.0548: accept $\\mathrm H_0$. A1 0.0082: reject $\\mathrm H_0$. B1 B1 comment: the long-lasting bulb is in the user’s favour.",
+     "solution": "Two-tailed: 0.0548 > 2.5% — no evidence against the claim; 0.0082 < 2.5% — significant, but the bulb lasted longer than claimed, which a user would not complain about."
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "John purchases a light bulb and is only concerned if the light bulb does not last for as long as is claimed. Determine, at the 2.5% significance level, how long, to the nearest hour, the light bulb would last for a Type I error to occur.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "t",
+       "kind": "number",
+       "label": "less than",
+       "suffix": "hours"
+      }
+     ],
+     "key": {
+      "t": {
+       "value": "702"
+      }
+     },
+     "source": {
+      "item": "3b"
+     },
+     "solution": "$800 - 1.96 \\times 50 = 702$ hours."
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "stem": "",
+   "source": {
+    "question": "4",
+    "printed": 23,
+    "pdf": 35
+   },
+   "parts": [
+    {
+     "id": "q4",
+     "label": "",
+     "prompt": "A questionnaire has 40 questions. Responses to this questionnaire are recorded as a single digit, either 0 or 1. For each digit, the probability that it is recorded incorrectly is 0.08. For a one-tailed test, at the 10% significance level, find the critical region and state the critical value.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "critical value ="
+      }
+     ],
+     "key": {
+      "v": {
+       "value": "0"
+      }
+     },
+     "source": {
+      "item": "4"
+     },
+     "solution": "$X \\sim \\mathrm B(40, 0.08)$: $\\mathrm P(X \\le 0) = 0.0356 < 10\\%$, $\\mathrm P(X \\le 1) = 0.159$: critical region $X \\le 0$, critical value 0."
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "stem": "It is claimed that the proportion of people worldwide with red hair is 1.2%. Margaret thinks the proportion of people in Scotland with red hair is higher. At her school there are 850 students; 15 of the students have red hair.",
+   "source": {
+    "question": "5",
+    "printed": 23,
+    "pdf": 35
+   },
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "Test Margaret’s claim at the 2% significance level.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P(X ≥ 15) ≈",
+       "hint": "to 3 s.f."
+      },
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "conclusion",
+       "options": [
+        "Reject H₀: a greater proportion in Scotland",
+        "Accept H₀: no evidence of a greater proportion"
+       ]
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.08778304",
+       "tol": 0.002
+      },
+      "c": {
+       "value": 1
+      }
+     },
+     "source": {
+      "item": "5a"
+     },
+     "solution": "$\\mathrm N(10.2, 10.0776)$: $1 - \\Phi(1.355) = 0.088 > 2\\%$: accept $\\mathrm H_0$."
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "Find the critical value.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "c",
+       "kind": "number",
+       "label": "critical value ="
+      }
+     ],
+     "key": {
+      "c": {
+       "value": "18"
+      }
+     },
+     "source": {
+      "item": "5b"
+     },
+     "solution": "$\\tfrac{x - 0.5 - 10.2}{\\sqrt{10.0776}} > 2.054$: $x = 18$."
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "stem": "It is claimed that 30% of packets of Froogum contain a free gift. Andre thinks that the actual proportion is less than 30% and he decides to carry out a hypothesis test at the 5% significance level. He buys 20 packets of Froogum and notes the number of free gifts he obtains.",
+   "source": {
+    "question": "6",
+    "printed": 23,
+    "pdf": 35
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 73 Q5 November 2016",
+   "parts": [
+    {
+     "id": "q6i",
+     "label": "i",
+     "prompt": "State null and alternative hypotheses for the test.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "h",
+       "kind": "choice",
+       "label": "",
+       "options": [
+        "H₀: p = 0.3, H₁: p < 0.3",
+        "H₀: p = 0.3, H₁: p ≠ 0.3",
+        "H₀: p < 0.3, H₁: p = 0.3"
+       ]
+      }
+     ],
+     "key": {
+      "h": {
+       "value": 0
+      }
+     },
+     "source": {
+      "item": "6i"
+     },
+     "solution": "$\\mathrm H_0: p = 0.3$; $\\mathrm H_1: p < 0.3$."
+    },
+    {
+     "id": "q6ii",
+     "label": "ii",
+     "prompt": "Use a binomial distribution to find the probability of a Type I error.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P(Type I error) =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.03548313",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "6ii"
+     },
+     "solution": "Critical region $X \\le 2$: $\\mathrm P(X \\le 2) = 0.0355$."
+    },
+    {
+     "id": "q6iii",
+     "label": "iii",
+     "prompt": "Andre finds that three of the 20 packets contain free gifts. Carry out the test.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "conclusion",
+       "options": [
+        "Reject H₀: fewer than 30% contain gifts",
+        "Accept H₀: insufficient evidence that fewer than 30% contain gifts"
+       ]
+      }
+     ],
+     "key": {
+      "c": {
+       "value": 1
+      }
+     },
+     "source": {
+      "item": "6iii"
+     },
+     "solution": "3 is not in the critical region: insufficient evidence."
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "stem": "Marie claims that she can predict the winning horse at the local races. There are eight horses in each race. Nadine thinks that Marie is just guessing, so she proposes a test. She asks Marie to predict the winners of the next ten races and, if she is correct in three or more, Nadine will accept Marie’s claim.",
+   "source": {
+    "question": "7",
+    "printed": 23,
+    "pdf": 35
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 73 Q2 June 2015",
+   "parts": [
+    {
+     "id": "q7i",
+     "label": "i",
+     "prompt": "State suitable null and alternative hypotheses.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "h",
+       "kind": "choice",
+       "label": "",
+       "options": [
+        "H₀: p = 1/8, H₁: p > 1/8",
+        "H₀: p = 1/8, H₁: p ≠ 1/8",
+        "H₀: p = 3/10, H₁: p > 3/10"
+       ]
+      }
+     ],
+     "key": {
+      "h": {
+       "value": 0
+      }
+     },
+     "source": {
+      "item": "7i"
+     },
+     "solution": "$\\mathrm H_0: p = \\tfrac18$; $\\mathrm H_1: p > \\tfrac18$."
+    },
+    {
+     "id": "q7ii",
+     "label": "ii",
+     "prompt": "Calculate the probability of a Type I error.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.11950215",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "7ii"
+     },
+     "solution": "$\\mathrm P(X \\ge 3)$ for $\\mathrm B\\left(10, \\tfrac18\\right) = 0.120$."
+    },
+    {
+     "id": "q7iii",
+     "label": "iii",
+     "prompt": "State the significance level of the test.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "s",
+       "kind": "number",
+       "label": "significance level =",
+       "suffix": "%"
+      }
+     ],
+     "key": {
+      "s": {
+       "value": "12",
+       "tol": 0.05
+      }
+     },
+     "source": {
+      "item": "7iii"
+     },
+     "solution": "12%."
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "stem": "A machine is designed to generate random digits between 1 and 5 inclusive. Each digit is supposed to appear with the same probability as the others, but Max claims that the digit 5 is appearing less often than it should. To test this claim the manufacturer uses the machine to generate 25 digits and finds that exactly 1 of these digits is a 5.",
+   "source": {
+    "question": "8",
+    "printed": 24,
+    "pdf": 36
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 73 Q6 June 2014",
+   "parts": [
+    {
+     "id": "q8i",
+     "label": "i",
+     "prompt": "Carry out a test of Max’s claim at the 2.5% significance level.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P(X ≤ 1) =",
+       "hint": "to 3 s.f."
+      },
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "conclusion",
+       "options": [
+        "Reject H₀: 5 appears less often",
+        "Accept H₀: insufficient evidence to support the claim"
+       ]
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.02738973",
+       "tol": 0.002
+      },
+      "c": {
+       "value": 1
+      }
+     },
+     "source": {
+      "item": "8i"
+     },
+     "solution": "$\\mathrm B(25, 0.2)$: $\\mathrm P(X \\le 1) = 0.0274 > 2.5\\%$: insufficient evidence."
+    },
+    {
+     "id": "q8ii",
+     "label": "ii",
+     "prompt": "Max carried out a similar hypothesis test by generating 1000 digits between 1 and 5 inclusive. The digit 5 appeared 180 times. Without carrying out the test, state the distribution that Max should use, including the values of any parameters.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "d",
+       "kind": "choice",
+       "label": "distribution:",
+       "options": [
+        "Normal",
+        "Poisson",
+        "Binomial with n = 25"
+       ]
+      },
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "mean ="
+      },
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "variance ="
+      }
+     ],
+     "key": {
+      "d": {
+       "value": 0
+      },
+      "m": {
+       "value": "200"
+      },
+      "v": {
+       "value": "160"
+      }
+     },
+     "source": {
+      "item": "8ii"
+     },
+     "solution": "Normal, $\\mu = 200$, $\\sigma^2 = 160$."
+    },
+    {
+     "id": "q8iii",
+     "label": "iii",
+     "prompt": "State what is meant by a Type II error in this context.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Explain…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "8iii"
+     },
+     "criteria": "B1 concluding the machine is working correctly (accepting $\\mathrm H_0$) when 5 really appears less often.",
+     "solution": "Accepting that the machine produces the correct number of 5s when in fact it does not."
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "stem": "A cereal manufacturer claims that 25% of cereal packets contain a free gift. Lola suspects that the true proportion is less than 25%. To test the manufacturer’s claim at the 5% significance level, she checks a random sample of 20 packets.",
+   "source": {
+    "question": "9",
+    "printed": 24,
+    "pdf": 36
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 72 Q4 November 2012",
+   "parts": [
+    {
+     "id": "q9i",
+     "label": "i",
+     "prompt": "Find the critical region for the test.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "c",
+       "kind": "number",
+       "label": "critical region: X ≤"
+      }
+     ],
+     "key": {
+      "c": {
+       "value": "1"
+      }
+     },
+     "source": {
+      "item": "9i"
+     },
+     "solution": "$\\mathrm P(X \\le 1) = 0.0243 < 5\\%$, $\\mathrm P(X \\le 2) = 0.0913$: $X \\le 1$ (fewer than 2 packets)."
+    },
+    {
+     "id": "q9ii",
+     "label": "ii",
+     "prompt": "Hence, find the probability of a Type I error.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.02431262",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "9ii"
+     },
+     "solution": "0.0243."
+    },
+    {
+     "id": "q9iii",
+     "label": "iii",
+     "prompt": "Lola finds that two packets in her sample contain a free gift. State, with a reason, the conclusion she should draw.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "conclusion",
+       "options": [
+        "Reject the claim: 2 is in the critical region",
+        "Do not reject the claim: 2 is not in the critical region"
+       ]
+      }
+     ],
+     "key": {
+      "c": {
+       "value": 1
+      }
+     },
+     "source": {
+      "item": "9iii"
+     },
+     "solution": "Two is not in the critical region: insufficient evidence to reject the claim."
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "stem": "",
+   "source": {
+    "question": "10",
+    "printed": 24,
+    "pdf": 36
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 71 Q2 November 2011",
+   "parts": [
+    {
+     "id": "q10",
+     "label": "",
+     "prompt": "An engineering test consists of 100 multiple-choice questions. Each question has five suggested answers, only one of which is correct. Ashok knows nothing about engineering, but he claims that his general knowledge enables him to get more questions correct than just by guessing. Ashok actually gets 27 answers correct. Use a suitable approximating distribution to test at the 5% significance level whether his claim is justified.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P(X ≥ 27) ≈",
+       "hint": "to 3 s.f."
+      },
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "conclusion",
+       "options": [
+        "Reject H₀: his claim is justified",
+        "Accept H₀: insufficient evidence to support his claim"
+       ]
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.05208128",
+       "tol": 0.002
+      },
+      "c": {
+       "value": 1
+      }
+     },
+     "source": {
+      "item": "10"
+     },
+     "solution": "$\\mathrm N(20, 16)$: $1 - \\Phi\\left(\\tfrac{26.5 - 20}{4}\\right) = 0.052 > 5\\%$: insufficient evidence."
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "stem": "Jeevan thinks that a six-sided die is biased in favour of six. To test this, Jeevan throws the die 10 times. If the die shows a six on at least 4 throws out of 10, she will conclude that she is correct.",
+   "source": {
+    "question": "11",
+    "printed": 24,
+    "pdf": 36
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 72 Q6 June 2011",
+   "parts": [
+    {
+     "id": "q11i",
+     "label": "i",
+     "prompt": "State appropriate null and alternative hypotheses.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "h",
+       "kind": "choice",
+       "label": "",
+       "options": [
+        "H₀: p = 1/6, H₁: p > 1/6",
+        "H₀: p = 1/6, H₁: p ≠ 1/6",
+        "H₀: p > 1/6, H₁: p = 1/6"
+       ]
+      }
+     ],
+     "key": {
+      "h": {
+       "value": 0
+      }
+     },
+     "source": {
+      "item": "11i"
+     },
+     "solution": "$\\mathrm H_0: p = \\tfrac16$; $\\mathrm H_1: p > \\tfrac16$."
+    },
+    {
+     "id": "q11ii",
+     "label": "ii",
+     "prompt": "Calculate the probability of a Type I error.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.06972784",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "11ii"
+     },
+     "solution": "$\\mathrm P(X \\ge 4)$ for $\\mathrm B\\left(10, \\tfrac16\\right) = 0.0697$."
+    },
+    {
+     "id": "q11iii",
+     "label": "iii",
+     "prompt": "Explain what is meant by a Type II error in this situation.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Explain…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "11iii"
+     },
+     "criteria": "B1 the die is biased but fewer than 4 sixes are thrown, so bias is not detected.",
+     "solution": "The die is biased towards six, but fewer than 4 sixes are thrown, so no bias is concluded."
+    },
+    {
+     "id": "q11iv",
+     "label": "iv",
+     "prompt": "If the die is actually biased so that the probability of throwing a six is $\\tfrac12$, calculate the probability of a Type II error.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.17187500",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "11iv"
+     },
+     "solution": "$\\mathrm P(X \\le 3)$ for $\\mathrm B(10, 0.5) = \\tfrac{11}{64}$."
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "stem": "",
+   "source": {
+    "question": "12",
+    "printed": 24,
+    "pdf": 36
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 71 Q1 June 2009",
+   "parts": [
+    {
+     "id": "q12",
+     "label": "",
+     "prompt": "In Europe the diameters of women’s rings have mean 18.5 mm. Researchers claim that women in Jakarta have smaller fingers than women in Europe. The researchers took a random sample of 20 women in Jakarta and measured the diameters of their rings. The mean diameter was found to be 18.1 mm. Assuming that the diameters of women’s rings in Jakarta have a normal distribution with standard deviation 1.1 mm, carry out a hypothesis test at the 2.5% level to determine whether the researchers’ claim is justified.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "z",
+       "kind": "number",
+       "label": "z ="
+      },
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "conclusion",
+       "options": [
+        "Reject H₀: women in Jakarta have smaller fingers",
+        "Accept H₀: insufficient evidence to support the claim"
+       ]
+      }
+     ],
+     "key": {
+      "z": {
+       "value": "-1.62623126",
+       "tol": 0.01
+      },
+      "c": {
+       "value": 1
+      }
+     },
+     "source": {
+      "item": "12"
+     },
+     "solution": "$z = \\tfrac{18.1 - 18.5}{1.1/\\sqrt{20}} = -1.63 > -1.96$: insufficient evidence."
+    }
+   ]
+  }
+ ]
+}

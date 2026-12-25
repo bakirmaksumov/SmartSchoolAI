@@ -1,0 +1,39 @@
+{
+  "id": "3.10",
+  "complete": true,
+  "pages": [
+    77
+  ],
+  "problem": [
+    {
+      "text": "Two brothers, Josh and Reuben, keep in touch with their parents by text. The numbers of text messages sent by Josh and Reuben are independent. The number of text messages sent each week by Josh has a Poisson distribution with mean 3.2. The number of text messages sent by Reuben each week has a Poisson distribution with mean 2.5."
+    },
+    {
+      "text": "Write down the distribution for $T$, where $T$ is a random variable defined as ‘the number of text messages sent each week by Josh and Reuben’.",
+      "part": "a"
+    },
+    {
+      "text": "Calculate $\\mathrm{P}(T > 5)$.",
+      "part": "b"
+    }
+  ],
+  "answer": [
+    {
+      "text": "$T \\sim \\mathrm{Po}(5.7)$",
+      "part": "a",
+      "note": "$3.2 + 2.5 = 5.7$. Write the distribution fully, do not write just ‘Poisson’ or ‘$\\lambda = 5.7$’."
+    },
+    {
+      "text": "$\\mathrm{P}(T > 5) = 1 - \\mathrm{P}(T \\leqslant 4)$",
+      "part": "b",
+      "note": "Remember, the probability of ‘greater than’ is the same as the probability ‘1 – less than or equal to’.",
+      "gap": true
+    },
+    {
+      "text": "$= 1 - \\mathrm{e}^{-5.7}\\left(1 + 5.7 + \\dfrac{5.7^2}{2!} + \\dfrac{5.7^3}{3!} + \\dfrac{5.7^4}{4!}\\right)$"
+    },
+    {
+      "text": "$= 1 - 0.327 = 0.673$"
+    }
+  ]
+}

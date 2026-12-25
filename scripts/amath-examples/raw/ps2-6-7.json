@@ -1,0 +1,40 @@
+{
+  "id": "6.7",
+  "complete": true,
+  "pages": [
+    147
+  ],
+  "problem": [
+    {
+      "text": "The label on a certain packet of sweets states the contents are 100 g. It is known that the standard deviation is 5 g."
+    },
+    {
+      "text": "The mechanism producing these packets of sweets is checked. From a random sample of ten packets, the mean is"
+    },
+    {
+      "text": "103.8 g. Find a 99% confidence interval for the mean contents of the packets of sweets. Use your result to explain"
+    },
+    {
+      "text": "whether the mechanism needs adjustment."
+    }
+  ],
+  "answer": [
+    {
+      "text": "$\\bar{x}\\pm2.576\\dfrac{\\sigma}{\\sqrt{n}}=103.8\\pm2.576\\dfrac{5}{\\sqrt{10}}=103.8\\pm4.073$",
+      "note": "Use $\\bar{x}\\pm2.576\\dfrac{\\sigma}{\\sqrt{n}}$.\nComment in context. It is important that consumers do not get less than advertised."
+    },
+    {
+      "text": "The CI is $(99.7,\\ 107.9)$."
+    },
+    {
+      "text": "The confidence interval tells us that it is possible for the",
+      "gap": true
+    },
+    {
+      "text": "true mean to be below 100 g. The mechanism may need"
+    },
+    {
+      "text": "adjustment."
+    }
+  ]
+}

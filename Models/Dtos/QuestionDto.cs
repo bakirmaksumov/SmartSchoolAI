@@ -47,6 +47,33 @@ public class QuestionDto
     public bool RequireWork { get; set; }
 
     /// <summary>
+    /// Marks the question is worth, as printed on exam papers ("[4]"). Null or
+    /// missing means 1, so assignments saved before marks existed score as before.
+    /// </summary>
+    [JsonPropertyName("marks")]
+    [JsonNumberHandling(JsonNumberHandling.AllowReadingFromString)]
+    public int? Marks { get; set; }
+
+    /// <summary>The most this question can score: its marks, kept between 1 and 100.</summary>
+    [JsonIgnore]
+    public decimal MaxPoints => Marks is > 0 ? Math.Min(Marks.Value, 100) : 1;
+
+    /// <summary>
+    /// Teacher-set per question: the student answers by drawing (e.g. "sketch the
+    /// graph of y = f⁻¹(x) on this diagram") on a sketch pad over the question's diagram.
+    /// </summary>
+    [JsonPropertyName("requireDrawing")]
+    public bool RequireDrawing { get; set; }
+
+    /// <summary>
+    /// The teacher's mark scheme for the AI marker, e.g. "M1 expands the brackets; A1 x = 3". Optional: without it
+    /// the marker uses a standard scheme (method marks for a correct method, accuracy marks for correct results).
+    /// Changing it makes the next marking run again; the photo is not read again.
+    /// </summary>
+    [JsonPropertyName("markScheme")]
+    public string? MarkScheme { get; set; }
+
+    /// <summary>
     /// When set, this question is a subpoint (e.g. "2a") nested under the
     /// question whose Id matches this value — rendered indented under that
     /// parent and numbered relative to it ("2a", "2b", ...), but otherwise a
@@ -73,6 +100,32 @@ public class QuestionDto
     /// </summary>
     [JsonPropertyName("validationWarning")]
     public string? ValidationWarning { get; set; }
+
+    /// <summary>
+    /// Optional syllabus topic the teacher aligned this question to ("Aligned to Cambridge 9709"); see
+    /// <see cref="Question.SyllabusTopicId"/>. Teacher metadata only: students never see it, marking ignores it.
+    /// </summary>
+    [JsonPropertyName("syllabusTopicId")]
+    public Guid? SyllabusTopicId { get; set; }
+
+    /// <summary>On a shared question added from the Content Library: which source question it stands for (see
+    /// <see cref="Question.SourceGroupKey"/>), so further parts of it join it instead of repeating the stem.</summary>
+    [JsonPropertyName("sourceGroup")]
+    public string? SourceGroup { get; set; }
+
+    /// <summary>A question from a past exam paper (imported from a Cambridge paper): shown in English as printed, never
+    /// translated. See <see cref="IsPastPaper"/> for assignments saved before this flag existed.</summary>
+    [JsonPropertyName("pastPaper")]
+    public bool PastPaper { get; set; }
+
+    /// <summary>Whether a question of the list is from a past paper: its own flag, or — for assignments saved before
+    /// the flag — a shared question added from a paper (its source group is a paper's, not "library:…"), or a part of one.</summary>
+    public static bool IsPastPaper(IReadOnlyList<QuestionDto> all, QuestionDto q)
+    {
+        static bool Paper(QuestionDto x) => x.PastPaper || (x.SourceGroup is { } g && !g.StartsWith("library:", StringComparison.Ordinal));
+        if (Paper(q)) return true;
+        return q.GroupId is { } parent && all.FirstOrDefault(x => x.Id == parent) is { } p && Paper(p);
+    }
 }
 
 /// <summary>

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { randomUUID } from "node:crypto";
-import { copyFileSync, mkdirSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { createClass, createDraftAssignment, publishAndAssignAll, signIn, submitAssignment, unique } from "./helpers";
@@ -70,7 +70,11 @@ const gameModal = () => student.locator("#waitingGameModal");
 const openAssignment = () => student.goto(`/Student/TakeAssignment?assignmentId=${assignmentId}`);
 
 async function setAnswer(i: number, value: string): Promise<void> {
-  await panel(i).locator(".answer-textarea").first().fill(value);
+  // Replaces what is there: the attempt's saved draft comes back on opening (an earlier test typed "5" into (a)),
+  // and fill() on the math field adds to its content rather than replacing it.
+  const field = panel(i).locator(".answer-textarea").first();
+  await field.evaluate(el => { (el as unknown as { value: string }).value = ""; });
+  await field.fill(value);
 }
 
 async function check(i: number): Promise<void> {
@@ -103,7 +107,11 @@ async function readPhoto(i: number): Promise<void> {
   await block.locator(`[data-hw-open][data-qindex="${i}"]`).click();
   await student.waitForFunction(() => (window as unknown as { __hwShown: boolean }).__hwShown);
 
-  await student.locator("#hwFileInput").setInputFiles(resolve(fixtures, "solution-correct.jpg"));
+  // Each call is a new photo (unique bytes after the image data): the same photo is read only once, by design.
+  await student.locator("#hwFileInput").setInputFiles({
+    name: "solution.jpg", mimeType: "image/jpeg",
+    buffer: Buffer.concat([readFileSync(resolve(fixtures, "solution-correct.jpg")), Buffer.from(randomUUID())])
+  });
   await student.locator("#hwCropUseFullBtn").click();
   await expect(student.locator("#hwAnalyzeBtn")).toBeEnabled();
   await student.locator("#hwAnalyzeBtn").click();
@@ -415,6 +423,11 @@ test("results and the teacher's review show each part with its own label, answer
   await setAnswer(B, "-4x+7");
   await submitAssignment(student);
   await expect(student).toHaveURL(/\/Student\/AssignmentResult/i);
+  // Right after Submit the student sees "Work submitted"; the result itself opens once it is available.
+  await expect(student.locator("h4")).toContainText("Work submitted");
+  const url = new URL(student.url());
+  url.searchParams.delete("submitted");
+  await student.goto(url.toString());
 
   const body = student.locator("body");
   await expect(body).toContainText("Question 1a");

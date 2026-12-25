@@ -1,0 +1,348 @@
+{
+ "glossary": {
+  "gradient of the curve": {
+   "uz": "egri chiziqqa urinmaning burchak koeffitsiyenti",
+   "ru": "угловой коэффициент касательной к кривой"
+  },
+  "tangent (to a curve)": {
+   "uz": "urinma",
+   "ru": "касательная"
+  },
+  "significant figures": {
+   "uz": "qiymatli raqamlar",
+   "ru": "значащие цифры"
+  },
+  "normal (to a curve)": {
+   "uz": "normal",
+   "ru": "нормаль"
+  },
+  "ascending powers": {
+   "uz": "o‘suvchi darajalar",
+   "ru": "возрастающие степени"
+  },
+  "stationary point": {
+   "uz": "statsionar (kritik) nuqta",
+   "ru": "стационарная (критическая) точка"
+  },
+  "differentiation": {
+   "uz": "differensiallash",
+   "ru": "дифференцирование"
+  },
+  "decimal places": {
+   "uz": "verguldan keyingi xonalar",
+   "ru": "знаки после запятой"
+  },
+  "tangent (tan)": {
+   "uz": "tangens",
+   "ru": "тангенс"
+  },
+  "differentiate": {
+   "uz": "hosilasini toping",
+   "ru": "найдите производную"
+  },
+  "coefficient": {
+   "uz": "koeffitsiyent",
+   "ru": "коэффициент"
+  },
+  "exact value": {
+   "uz": "aniq qiymat",
+   "ru": "точное значение"
+  },
+  "in terms of": {
+   "uz": "orqali ifodalang",
+   "ru": "через (выразите через)"
+  },
+  "coordinates": {
+   "uz": "koordinatalar",
+   "ru": "координаты"
+  },
+  "expression": {
+   "uz": "ifoda",
+   "ru": "выражение"
+  },
+  "derivative": {
+   "uz": "hosila",
+   "ru": "производная"
+  },
+  "chain rule": {
+   "uz": "murakkab funksiya hosilasi qoidasi",
+   "ru": "правило дифференцирования сложной функции"
+  },
+  "factorise": {
+   "uz": "ko‘paytuvchilarga ajratmoq",
+   "ru": "разложить на множители"
+  },
+  "show that": {
+   "uz": "ko‘rsating",
+   "ru": "покажите, что"
+  },
+  "asymptote": {
+   "uz": "asimptota",
+   "ru": "асимптота"
+  },
+  "parameter": {
+   "uz": "parametr",
+   "ru": "параметр"
+  },
+  "exit test": {
+   "uz": "yakuniy test",
+   "ru": "итоговый тест"
+  },
+  "equation": {
+   "uz": "tenglama",
+   "ru": "уравнение"
+  },
+  "variable": {
+   "uz": "o‘zgaruvchi",
+   "ru": "переменная"
+  },
+  "constant": {
+   "uz": "o‘zgarmas",
+   "ru": "постоянная"
+  },
+  "simplify": {
+   "uz": "soddalashtirmoq",
+   "ru": "упростить"
+  },
+  "parabola": {
+   "uz": "parabola",
+   "ru": "парабола"
+  },
+  "function": {
+   "uz": "funksiya",
+   "ru": "функция"
+  },
+  "gradient": {
+   "uz": "burchak koeffitsiyenti",
+   "ru": "угловой коэффициент"
+  },
+  "parallel": {
+   "uz": "parallel",
+   "ru": "параллельный"
+  },
+  "exercise": {
+   "uz": "mashq",
+   "ru": "упражнение"
+  },
+  "working": {
+   "uz": "yechim jarayoni",
+   "ru": "ход решения"
+  },
+  "expand": {
+   "uz": "qavslarni ochmoq",
+   "ru": "раскрыть скобки"
+  },
+  "circle": {
+   "uz": "aylana",
+   "ru": "окружность"
+  },
+  "radian": {
+   "uz": "radian",
+   "ru": "радиан"
+  },
+  "degree": {
+   "uz": "gradus",
+   "ru": "градус"
+  },
+  "cosine": {
+   "uz": "kosinus",
+   "ru": "косинус"
+  },
+  "hence": {
+   "uz": "bundan foydalanib",
+   "ru": "отсюда"
+  },
+  "curve": {
+   "uz": "egri chiziq",
+   "ru": "кривая"
+  },
+  "sine": {
+   "uz": "sinus",
+   "ru": "синус"
+  },
+  "term": {
+   "uz": "had",
+   "ru": "член"
+  }
+ },
+ "texts": {
+  "t04005": "The curve y = √((1 − x)/(1 + x)) falling from near the asymptote x = −1 through (0, 1) to (1, 0), with the point P on it",
+  "t04006": "By first differentiating ⟦0⟧, obtain an expression for ⟦1⟧ in terms of ⟦2⟧. Hence show that the gradient of the normal to the curve at the point ⟦3⟧ is ⟦4⟧.",
+  "t04007": "⟦0⟧, so ⟦1⟧; the normal gradient is ⟦2⟧.",
+  "t04008": "The gradient of the normal to the curve has its maximum value at the point ⟦0⟧ shown in the diagram. Find, by differentiation, the ⟦1⟧-coordinate of ⟦2⟧.",
+  "t04009": "The parametric equations of a curve are ⟦0⟧, ⟦1⟧.",
+  "t04010": "Find ⟦0⟧ in terms of ⟦1⟧, simplifying your answer as far as possible.",
+  "t04011": "The equation of a curve is ⟦0⟧.",
+  "t04012": "Show that ⟦0⟧.",
+  "t04013": "M1 differentiates ⟦0⟧. M1 implicit ⟦1⟧. A1 A1 rearranged.",
+  "t04014": "Find the coordinates of the point where the tangent to the curve is parallel to the ⟦0⟧-axis, giving each coordinate correct to 3 significant figures.",
+  "t04015": "The curve with equation ⟦0⟧, where ⟦1⟧ and ⟦2⟧ are constants, passes through the point ⟦3⟧ with coordinates ⟦4⟧.",
+  "t04016": "Show that ⟦0⟧.",
+  "t04017": "M1 substitutes. A1 ⟦0⟧.",
+  "t04018": "Given also that the gradient of the curve at ⟦0⟧ is ⟦1⟧, find the values of ⟦2⟧ and ⟦3⟧.",
+  "t04019": "The product and quotient rules; derivatives of eˣ, ln x and the trigonometric functions; implicit and parametric differentiation.",
+  "t04020": "Pure Mathematics 1 differentiated powers of ⟦0⟧. This chapter adds products and quotients, the exponential, logarithmic and trigonometric functions, and curves whose equations are implicit or given in terms of a parameter.",
+  "t04021": "use the product rule and the quotient rule",
+  "t04022": "differentiate ⟦0⟧, ⟦1⟧, ⟦2⟧, ⟦3⟧, ⟦4⟧, with the chain rule",
+  "t04023": "differentiate an implicit equation to find ⟦0⟧",
+  "t04024": "find ⟦0⟧ for a curve given parametrically",
+  "t04025": "use these to find tangents, normals and stationary points",
+  "t04026": "y = x e^(−x), rising to a maximum at (1, 1/e) and then falling towards zero",
+  "t04027": "The product rule gives ⟦0⟧, zero at ⟦1⟧.",
+  "t04028": "Product rule",
+  "t04029": "How to differentiate a product of two functions.",
+  "t04030": "Quotient rule",
+  "t04031": "How to differentiate one function divided by another.",
+  "t04032": "Exponential",
+  "t04033": "The function that is its own derivative.",
+  "t04034": "Natural log",
+  "t04035": "The derivative of the inverse of ⟦0⟧.",
+  "t04036": "Implicit equation",
+  "t04037": "An equation not solved for ⟦0⟧.",
+  "t04038": "Parametric equations",
+  "t04039": "⟦0⟧ and ⟦1⟧ given separately in terms of a third variable, the parameter.",
+  "t04040": "The chain rule and exact values carried over from Pure Mathematics 1.",
+  "t04041": "Differentiate ⟦0⟧.",
+  "t04042": "Chain rule: times ⟦0⟧.",
+  "t04043": "Differentiate ⟦0⟧.",
+  "t04044": "Write down the exact value of ⟦0⟧.",
+  "t04045": "The product rule",
+  "t04046": "To differentiate ⟦0⟧, differentiate each factor in turn while keeping the other fixed, and add.",
+  "t04047": "Label first",
+  "t04048": "Write ⟦0⟧, ⟦1⟧ and their derivatives before combining.",
+  "t04049": "Chain rule inside",
+  "t04050": "⟦0⟧ has ⟦1⟧.",
+  "t04051": "Factorise",
+  "t04052": "Take out common factors so that stationary points are easy to find.",
+  "t04053": "Not ⟦0⟧",
+  "t04054": "The derivative of a product is not the product of the derivatives.",
+  "t04055": "A product with a power",
+  "t04056": "Differentiate ⟦0⟧.",
+  "t04057": "Parts.",
+  "t04058": "Product rule.",
+  "t04059": "For ⟦0⟧, find ⟦1⟧ at ⟦2⟧.",
+  "t04060": "For ⟦0⟧, find ⟦1⟧ at ⟦2⟧.",
+  "t04061": "Multiplying the derivatives",
+  "t04062": "⟦0⟧, whose derivative is ⟦1⟧. The product rule gives ⟦2⟧.",
+  "t04063": "What is ⟦0⟧?",
+  "t04064": "Check with ⟦0⟧.",
+  "t04065": "The quotient rule",
+  "t04066": "For ⟦0⟧, the order in the numerator matters: “bottom times derivative of top, minus top times derivative of bottom, over bottom squared”.",
+  "t04067": "Order",
+  "t04068": "Swapping the terms in the numerator changes the sign of the answer.",
+  "t04069": "Alternative",
+  "t04070": "Write ⟦0⟧ and use the product rule.",
+  "t04071": "Simplify the numerator",
+  "t04072": "Expand and collect before factorising.",
+  "t04073": "Only the numerator can be zero.",
+  "t04074": "A linear over linear",
+  "t04075": "Differentiate ⟦0⟧.",
+  "t04076": "Quotient rule.",
+  "t04077": "Differentiate ⟦0⟧.",
+  "t04078": "For ⟦0⟧, find ⟦1⟧ at ⟦2⟧.",
+  "t04079": "The numerator the wrong way round",
+  "t04080": "It is ⟦0⟧: ⟦1⟧, as the power rule confirms.",
+  "t04081": "Which numerator is right for ⟦0⟧?",
+  "t04082": "Test with ⟦0⟧.",
+  "t04083": "Derivatives of exponential functions",
+  "t04084": "⟦0⟧ is the exponential whose gradient equals its value everywhere.",
+  "t04085": "Other bases",
+  "t04086": "⟦0⟧, so its derivative is ⟦1⟧.",
+  "t04087": "Never zero",
+  "t04088": "⟦0⟧, so in ⟦1⟧ only the bracket can vanish.",
+  "t04089": "With products",
+  "t04090": "⟦0⟧ needs the product rule.",
+  "t04091": "y = eˣ and its tangent y = x + 1 at (0, 1)",
+  "t04092": "At ⟦0⟧ the gradient of ⟦1⟧ is ⟦2⟧.",
+  "t04093": "A stationary point",
+  "t04094": "Find the stationary point of ⟦0⟧.",
+  "t04095": "Differentiate ⟦0⟧.",
+  "t04096": "Times the derivative of the power.",
+  "t04097": "Find the gradient of ⟦0⟧ at ⟦1⟧, to 3 decimal places.",
+  "t04098": "Derivatives of natural logarithmic functions",
+  "t04099": "Because ⟦0⟧ is the inverse of ⟦1⟧, its derivative is the reciprocal.",
+  "t04100": "Use the laws first",
+  "t04101": "⟦0⟧ — then each term is easy.",
+  "t04102": "Constants",
+  "t04103": "⟦0⟧, so its derivative is ⟦1⟧.",
+  "t04104": "⟦0⟧ needs the product rule.",
+  "t04105": "A product with ln",
+  "t04106": "Differentiate ⟦0⟧ and find the gradient at ⟦1⟧.",
+  "t04107": "Find the gradient of ⟦0⟧ at ⟦1⟧.",
+  "t04108": "Differentiate ⟦0⟧.",
+  "t04109": "Derivatives of trigonometric functions",
+  "t04110": "With ⟦0⟧ in radians, sine and cosine differentiate into each other.",
+  "t04111": "Radians only",
+  "t04112": "The rules come from ⟦0⟧, which holds only for ⟦1⟧ in radians.",
+  "t04113": "Powers",
+  "t04114": "⟦0⟧, so its derivative is ⟦1⟧.",
+  "t04115": "Reciprocals",
+  "t04116": "Use the quotient rule, or write ⟦0⟧.",
+  "t04117": "Two trigonometric derivatives",
+  "t04118": "Differentiate (a) ⟦0⟧ and (b) ⟦1⟧.",
+  "t04119": "Chain rule on ⟦0⟧.",
+  "t04120": "Differentiate ⟦0⟧.",
+  "t04121": "⟦0⟧, times ⟦1⟧.",
+  "t04122": "Find the gradient of ⟦0⟧ at ⟦1⟧.",
+  "t04123": "Working in degrees",
+  "t04124": "The gradient of ⟦0⟧ at ⟦1⟧ is ⟦2⟧.",
+  "t04125": "The rule ⟦0⟧ needs radians. At ⟦1⟧ the gradient is ⟦2⟧; at ⟦3⟧ radians it is ⟦4⟧.",
+  "t04126": "When is ⟦0⟧ valid?",
+  "t04127": "With ⟦0⟧ in degrees",
+  "t04128": "With ⟦0⟧ in radians",
+  "t04129": "Always",
+  "t04130": "Where the limit comes from.",
+  "t04131": "In radians.",
+  "t04132": "Implicit differentiation",
+  "t04133": "Differentiate every term with respect to ⟦0⟧, treating ⟦1⟧ as a function of ⟦2⟧: each ⟦3⟧-term picks up a factor ⟦4⟧.",
+  "t04134": "Collect",
+  "t04135": "Put all the ⟦0⟧ terms on one side and factorise.",
+  "t04136": "Substitute both coordinates.",
+  "t04137": "Numerator zero: substitute that relation back into the curve.",
+  "t04138": "Vertical tangents",
+  "t04139": "Denominator zero: the tangent is parallel to the ⟦0⟧-axis.",
+  "t04140": "The circle x² + y² = 25 with its tangent at (3, 4)",
+  "t04141": "⟦0⟧, so the gradient at ⟦1⟧ is ⟦2⟧.",
+  "t04142": "A gradient on a circle",
+  "t04143": "Find ⟦0⟧ at ⟦1⟧ on ⟦2⟧.",
+  "t04144": "Differentiate implicitly.",
+  "t04145": "At ⟦0⟧.",
+  "t04146": "Find ⟦0⟧ at ⟦1⟧ on ⟦2⟧.",
+  "t04147": "Find ⟦0⟧ at ⟦1⟧ on ⟦2⟧.",
+  "t04148": "Parametric differentiation",
+  "t04149": "When ⟦0⟧ and ⟦1⟧ are both given in terms of ⟦2⟧, the chain rule divides one rate by the other.",
+  "t04150": "Answer in ⟦0⟧",
+  "t04151": "The gradient is usually left in terms of the parameter.",
+  "t04152": "At a point",
+  "t04153": "Find the value of ⟦0⟧ there first.",
+  "t04154": "Horizontal tangent",
+  "t04155": "⟦0⟧ (with ⟦1⟧).",
+  "t04156": "Tangent and normal",
+  "t04157": "Find ⟦0⟧ and ⟦1⟧ at the same ⟦2⟧, then use ⟦3⟧.",
+  "t04158": "A parabola in parametric form",
+  "t04159": "⟦0⟧, ⟦1⟧. Find ⟦2⟧ and its value at ⟦3⟧.",
+  "t04160": "Differentiate each.",
+  "t04161": "⟦0⟧ at ⟦1⟧",
+  "t04162": "⟦0⟧, ⟦1⟧. Find ⟦2⟧ at ⟦3⟧.",
+  "t04163": "⟦0⟧, ⟦1⟧. Find ⟦2⟧ at ⟦3⟧.",
+  "t04164": "Exponentials",
+  "t04165": "Logarithms",
+  "t04166": "Trigonometric",
+  "t04167": "Parametric",
+  "t04168": "The product rule is:\n⟦0⟧",
+  "t04169": "The quotient rule is:\n⟦0⟧",
+  "t04170": "Hence, we have the rule:\n⟦0⟧",
+  "t04171": "In particular,\n⟦0⟧",
+  "t04172": "In particular,\n⟦0⟧",
+  "t04173": "⟦0⟧\nSimilarly, we can show that\n⟦1⟧",
+  "t04174": "⟦0⟧\nSimilarly, it can be shown that:\n⟦1⟧\n⟦2⟧",
+  "t04175": "Exit test · Further algebra",
+  "t04176": "The End-of-chapter review exercise of the coursebook. Answers are marked when you hand in. Type an expansion as a polynomial (e.g. 1 + 8x + 40x^2); give partial fractions as the constants of the form shown.",
+  "t04177": "Expand ⟦0⟧ in ascending powers of ⟦1⟧, up to and including the term in ⟦2⟧, simplifying the coefficients.",
+  "t04178": "e.g. 1 + 2x − 3x² + …, without the dots",
+  "t04179": "Expand ⟦0⟧ in ascending powers of ⟦1⟧ up to and including the term in ⟦2⟧, simplifying the coefficients.",
+  "t04180": "Expand ⟦0⟧ in ascending powers of ⟦1⟧, up to and including the term in ⟦2⟧, simplifying the coefficients.",
+  "t04181": "⟦0⟧; times ⟦1⟧: ⟦2⟧.",
+  "t04182": "Expand ⟦0⟧ in ascending powers of ⟦1⟧ up to and including the term in ⟦2⟧, simplifying the coefficients."
+ }
+}

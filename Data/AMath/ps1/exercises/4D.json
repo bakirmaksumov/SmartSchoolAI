@@ -1,0 +1,487 @@
+{
+ "chapter": "ps1-probability",
+ "exercise": "4D",
+ "section": "4.3",
+ "version": 1,
+ "title": "Exercise 4D",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 4,
+  "exercise": "Exercise 4D",
+  "printed": [
+   106,
+   110
+  ],
+  "pdf": [
+   118,
+   122
+  ],
+  "answers": {
+   "printed": [
+    231,
+    232,
+    233,
+    234
+   ],
+   "pdf": [
+    243,
+    244,
+    245,
+    246
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "$Y$ and $Z$ are independent events. $\\text{P}(Y)=0.7$ and $\\text{P}(Z)=0.9$. Find $\\text{P}(Y \\cap Z)$.",
+   "parts": [
+    {
+     "id": "q1",
+     "label": "",
+     "prompt": "",
+     "answer": "0.63",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(Y ∩ Z) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.63"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Two independent events are $M$ and $N$. Given that $\\text{P}(M)=0.75$ and $\\text{P}(M \\cap N)=0.21$, find $\\text{P}(N)$.",
+   "parts": [
+    {
+     "id": "q2",
+     "label": "",
+     "prompt": "",
+     "answer": "0.28",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(N) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.28"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Independent events $S$ and $T$ are such that $\\text{P}(S)=0.4$ and $\\text{P}(T')=0.2$. Find:",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "$\\text{P}(S \\cap T)$",
+     "answer": "0.32",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(S ∩ T) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.32"
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "$\\text{P}(S' \\cap T)$.",
+     "answer": "0.48",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(S' ∩ T) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.48"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "$A, B$ and $C$ are independent events, and it is given that $\\text{P}(A \\cap B)=0.35$, $\\text{P}(B \\cap C)=0.56$ and $\\text{P}(A \\cap C)=0.4$.",
+   "parts": [
+    {
+     "id": "q4a_i",
+     "label": "a i",
+     "prompt": "Express $\\text{P}(A)$ in terms of:\n$\\text{P}(B)$",
+     "answer": "$\\dfrac{0.35}{\\text{P}(B)}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "P(A) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.35/P(B)"
+      }
+     }
+    },
+    {
+     "id": "q4a_ii",
+     "label": "a ii",
+     "prompt": "Express $\\text{P}(A)$ in terms of:\n$\\text{P}(C)$.",
+     "answer": "$\\dfrac{0.4}{\\text{P}(C)}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "P(A) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.4/P(C)"
+      }
+     }
+    },
+    {
+     "id": "q4b_i",
+     "label": "b i",
+     "prompt": "Use your answers to part a to find:\n$\\text{P}(B)$",
+     "answer": "0.7",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(B) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.7"
+      }
+     }
+    },
+    {
+     "id": "q4b_ii",
+     "label": "b ii",
+     "prompt": "Use your answers to part a to find:\n$\\text{P}(A')$",
+     "answer": "0.5",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(A') ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.5"
+      }
+     }
+    },
+    {
+     "id": "q4b_iii",
+     "label": "b iii",
+     "prompt": "Use your answers to part a to find:\n$\\text{P}(B' \\cap C')$.",
+     "answer": "0.06",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(B' ∩ C') ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.06"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "In a class of 28 children, 19 attend drama classes, 13 attend singing lessons, and six attend both drama classes and singing lessons. One child is chosen at random from the class.\nEvent $D$ is 'a child who attends drama classes is chosen'.\nEvent $S$ is 'a child who attends singing lessons is chosen'.",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "Illustrate the data in an appropriate table or diagram.",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "Are events $D$ and $S$ independent? Give a reason for your answer.",
+     "answer": "No; $\\dfrac{6}{28} \\neq \\dfrac{19}{28} \\times \\dfrac{13}{28}$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "Each child in a group of 80 was asked whether they regularly read ($R$) or regularly watch a movie ($M$). The results are given in the Venn diagram opposite.\nOne child is selected at random from the group. Event $R$ is 'a child who regularly reads is selected' and event $M$ is 'a child who regularly watches a movie is selected'.\nDetermine, with justification, whether events $R$ and $M$ are independent.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/4D-q6.png",
+     "alt": "Venn diagram showing two intersecting circles R and M inside a rectangle. The rectangle has 80 outside it. The region inside R but outside M has 12. The intersection of R and M has 20. The region inside M but outside R has 30. The region outside both R and M has 18."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q6",
+     "label": "",
+     "prompt": "",
+     "answer": "Yes; $\\dfrac{20}{80} = \\dfrac{32}{80} \\times \\dfrac{50}{80}$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": "P",
+   "stem": "Two fair 4-sided dice, both with faces marked 1, 2, 3 and 4, are rolled.\nEvent $A$ is 'the sum of the numbers obtained is a prime number'.\nEvent $B$ is 'the product of the numbers obtained is an even number'.",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "Find, in simplest form, the value of $\\text{P}(A)$, of $\\text{P}(B)$ and of $\\text{P}(A \\cap B)$.",
+     "answer": "$\\text{P}(A)=\\dfrac{9}{16}, \\text{P}(B)=\\dfrac{3}{4}, \\text{P}(A \\cap B)=\\dfrac{1}{2}$",
+     "inputs": [
+      {
+       "id": "pa",
+       "kind": "number",
+       "label": "P(A) ="
+      },
+      {
+       "id": "pb",
+       "kind": "number",
+       "label": "P(B) ="
+      },
+      {
+       "id": "pab",
+       "kind": "number",
+       "label": "P(A ∩ B) ="
+      }
+     ],
+     "key": {
+      "pa": {
+       "value": "9/16"
+      },
+      "pb": {
+       "value": "3/4"
+      },
+      "pab": {
+       "value": "1/2"
+      }
+     }
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "Determine, with justification, whether events $A$ and $B$ are independent.",
+     "answer": "No; $\\dfrac{1}{2} \\neq \\dfrac{9}{16} \\times \\dfrac{3}{4}$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q7c",
+     "label": "c",
+     "prompt": "Give a reason why events $A$ and $B$ are not mutually exclusive.",
+     "answer": "$A$ and $B$ both occur when, for example, 1 and 2 are rolled; $\\text{P}(A \\cap B) \\neq 0$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "Two ordinary fair dice are rolled.\nEvent $X$ is 'the product of the two numbers obtained is odd'.\nEvent $Y$ is 'the sum of the two numbers obtained is a multiple of 3'.",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "Determine, giving reasons for your answer, whether $X$ and $Y$ are independent.",
+     "answer": "$\\text{P}(X)=\\dfrac{1}{4}, \\text{P}(Y)=\\dfrac{1}{3}, \\text{P}(X \\text{ and } Y)=\\dfrac{1}{12}$\nYes; $\\dfrac{1}{12} = \\dfrac{1}{4} \\times \\dfrac{1}{3}$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "Are events $X$ and $Y$ mutually exclusive? Justify your answer.",
+     "answer": "No; $X$ and $Y$ both occur when, for example, 1 and 5 are rolled; $\\text{P}(X \\cap Y) \\neq 0$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "A fair 8-sided die has faces marked 1, 2, 3, 4, 5, 6, 7 and 8. The score when the die is rolled is the number on the face that the die lands on. The die is rolled twice.\nEvent $V$ is 'one of the scores is exactly 4 less than the other score'.\nEvent $W$ is 'the product of the scores is less than 13'.\nDetermine whether events $V$ and $W$ are independent, justifying your answer.",
+   "parts": [
+    {
+     "id": "q9",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\text{P}(V)=\\dfrac{1}{8}, \\text{P}(W)=\\dfrac{27}{64}, \\text{P}(V \\cap W)=\\dfrac{1}{16}$\nNo; $\\dfrac{1}{16} \\neq \\dfrac{1}{8} \\times \\dfrac{27}{64}$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": "PS",
+   "stem": "Two hundred children are categorised by gender and by whether or not they own a bicycle. Of the 108 males, 60 own a bicycle, and altogether 90 children do not own a bicycle.",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "Tabulate these data.",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "Determine, giving reasons for your answer, whether ownership of a bicycle is independent of gender for these 200 children.",
+     "answer": "Ownership is not independent of gender;\ne.g. for $M$ and $B$: $\\dfrac{60}{200} \\neq \\dfrac{108}{200} \\times \\dfrac{110}{200}$.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q10c",
+     "label": "c",
+     "prompt": "What percentage of the females and what percentage of the males own bicycles?\nExplain how your answers to part c confirm the result obtained in part b.",
+     "answer": "Females 54.3%, males 55.6%.\nIf ownership were independent of gender, these percentages would be equal.",
+     "inputs": [
+      {
+       "id": "females",
+       "kind": "number",
+       "label": "Females ="
+      },
+      {
+       "id": "males",
+       "kind": "number",
+       "label": "Males ="
+      }
+     ],
+     "key": {
+      "females": {
+       "value": "54.3",
+       "sf": 3
+      },
+      "males": {
+       "value": "55.6",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": "PS",
+   "stem": "At an election, it was found that people voted for Party X independently of their income group. The following table shows that 12400 people from three income groups voted altogether, and that 7440 of them voted for Party X.\n\n| | Low | Medium | High | Totals |\n| :--- | :--- | :--- | :--- | :--- |\n| Party X | $a$ | $b$ | $c$ | 7440 |\n| Totals | 3100 | 6820 | 2480 | 12400 |\n\nFind the value of $a$, of $b$ and of $c$.",
+   "parts": [
+    {
+     "id": "q11",
+     "label": "",
+     "prompt": "",
+     "answer": "$a=1860, b=4092, c=1488$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      },
+      {
+       "id": "c",
+       "kind": "number",
+       "label": "c ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "1860"
+      },
+      "b": {
+       "value": "4092"
+      },
+      "c": {
+       "value": "1488"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": "PS",
+   "stem": "The speed limit at a motorway junction is $120\\text{ km/h}$. Information about the speeds and directions in which 207 vehicles were being driven are shown in the following table.\n\n| | North | East | South | West |\n| :--- | :--- | :--- | :--- | :--- |\n| Under limit | 36 | 27 | 36 | 39 |\n| Over limit | 15 | 15 | 18 | 21 |\n\nProviding evidence to support your answer, determine which vehicles' speeds were independent of their direction of travel.",
+   "parts": [
+    {
+     "id": "q12",
+     "label": "",
+     "prompt": "",
+     "answer": "Southbound vehicles; $\\dfrac{36}{207} = \\dfrac{54}{207} \\times \\dfrac{138}{207}$ or $\\dfrac{18}{207} = \\dfrac{54}{207} \\times \\dfrac{69}{207}$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  }
+ ]
+}

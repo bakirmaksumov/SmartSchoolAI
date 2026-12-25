@@ -1,0 +1,40 @@
+{
+  "id": "3.3",
+  "complete": true,
+  "pages": [
+    67
+  ],
+  "problem": [
+    {
+      "text": "Given that the random variable $X \\sim \\mathrm{B}(8, 0.3)$, find:"
+    },
+    {
+      "text": "$\\mathrm{E}(4X - 1)$",
+      "part": "a"
+    },
+    {
+      "text": "$\\mathrm{Var}(4X - 1)$",
+      "part": "b"
+    }
+  ],
+  "answer": [
+    {
+      "text": "$\\mathrm{E}(X) = np = 8 \\times 0.3 = 2.4$",
+      "note": "First, find $\\mathrm{E}(X)$ and $\\mathrm{Var}(X)$."
+    },
+    {
+      "text": "$\\mathrm{Var}(X) = npq = 8 \\times 0.3 \\times (1 - 0.3) = 1.68$"
+    },
+    {
+      "text": "$\\mathrm{E}(4X - 1) = 4\\mathrm{E}(X) - 1 = (4 \\times 2.4) - 1 = 8.6$",
+      "part": "a",
+      "note": "Use the expectation $\\mathrm{E}(X) = 2.4$.",
+      "gap": true
+    },
+    {
+      "text": "$\\mathrm{Var}(4X - 1) = 4^2\\mathrm{Var}(X) = 16 \\times 1.68 = 26.88$",
+      "part": "b",
+      "note": "Use the variance $\\mathrm{Var}(X) = 1.68$."
+    }
+  ]
+}

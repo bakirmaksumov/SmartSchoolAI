@@ -1,9 +1,14 @@
 @model SmartSchoolAI.ViewModels.AssignmentEditViewModel
 @using System.Text.Json
+@inject SmartSchoolAI.Services.SyllabusService SyllabusLibrary
 @{
     var a = Model.Assignment;
     ViewData["Title"] = a.Title;
     var questions = JsonSerializer.Deserialize<List<JsonElement>>(a.Questions ?? "[]") ?? new();
+    // "Aligned to Cambridge 9709" labels for questions the teacher linked to a syllabus topic.
+    var syllabusLabels = await SyllabusLibrary.LabelsAsync(questions
+        .Select(q => q.TryGetProperty("syllabusTopicId", out var st) && st.ValueKind == JsonValueKind.String && Guid.TryParse(st.GetString(), out var g) ? g : Guid.Empty)
+        .Where(g => g != Guid.Empty));
     var classes = Model.Classes;
     // Allows deep-linking straight to the settings tab (/Assignments/Edit/{id}?tab=settings)
     var activeTab = Context.Request.Query["tab"].ToString() == "settings" ? "settings" : "questions";
@@ -19,24 +24,27 @@
 <!-- ── TOP BAR ──────────────────────────────────────────────────────────── -->
 <div class="d-flex align-items-center gap-3 mb-3 py-2 border-bottom">
     <a href="/Assignments" class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1">
-        <i class="bx bx-arrow-back"></i> Back
+        <i class="bx bx-arrow-back"></i> @T["Back"]
     </a>
     <span class="fw-semibold text-truncate" style="max-width:260px;" id="assignTitleDisplay">@a.Title</span>
-    <span class="badge bg-@statusColor">@a.Status</span>
-    <span class="badge bg-success d-none" id="savedBadge"><i class="bx bx-check me-1"></i>Saved</span>
+    <span class="badge bg-@statusColor">@T[a.Status.ToString()]</span>
+    <span class="badge bg-success d-none" id="savedBadge"><i class="bx bx-check me-1"></i>@T["Saved"]</span>
     <div class="ms-auto d-flex gap-2">
         <button class="btn btn-sm btn-outline-secondary" onclick="previewAsStudent()">
-            <i class="bx bx-show me-1"></i>Preview as student
+            <i class="bx bx-show me-1"></i>@T["Preview as student"]
         </button>
         @if (a.Status == SmartSchoolAI.Models.AssignmentStatus.Draft)
         {
-            <form method="post" asp-action="Publish" asp-route-id="@a.Id" class="d-inline"
-                  onsubmit="return confirm('Assign this to your students? They can start straight away. You can still fix questions until someone submits — after the first submission the questions are locked.')">
-                @Html.AntiForgeryToken()
-                <button type="submit" class="btn btn-sm btn-primary">
-                    Assign <i class="bx bx-right-arrow-alt ms-1"></i>
-                </button>
-            </form>
+            <button type="button" class="btn btn-sm btn-primary" id="openAssignBtn"
+                    data-bs-toggle="modal" data-bs-target="#assignModal">
+                @T["Assign"] <i class="bx bx-right-arrow-alt ms-1"></i>
+            </button>
+        }
+        else
+        {
+            <a href="/Assignments/Details/@a.Id" class="btn btn-sm btn-outline-primary">
+                <i class="bx bx-group me-1"></i>@T["Students & results"]
+            </a>
         }
     </div>
 </div>
@@ -46,13 +54,13 @@
     <li class="nav-item">
         <a class="nav-link @(activeTab == "questions" ? "active" : "") fw-semibold" href="#" data-tab="questions"
            onclick="switchTab('questions',this);return false;">
-            Questions
+            @T["Questions"]
         </a>
     </li>
     <li class="nav-item">
         <a class="nav-link @(activeTab == "settings" ? "active" : "") fw-semibold" href="#" data-tab="settings"
            onclick="switchTab('settings',this);return false;">
-            Settings
+            @T["Settings"]
         </a>
     </li>
 </ul>
@@ -67,9 +75,8 @@
                 <div class="alert alert-warning d-flex align-items-center gap-2">
                     <i class="bx bx-lock-alt fs-5"></i>
                     <div>
-                        <strong>Questions are locked.</strong>
-                        Students have already submitted answers. Changing the questions now would
-                        mis-align the answers already graded, so this set is frozen.
+                        <strong>@T["Questions are locked."]</strong>
+                        @T["Students have already submitted answers. Changing the questions now would mis-align the answers already graded, so this set is frozen."]
                     </div>
                 </div>
             }
@@ -78,9 +85,9 @@
             <div id="emptyState" class="card @(questions.Any() ? "d-none" : "")">
                 <div class="card-body text-center py-5">
                     <i class="bx bx-question-mark" style="font-size:3.5rem;color:#696cff;"></i>
-                    <h5 class="mt-3 fw-semibold">There are no questions in your assignment yet.</h5>
+                    <h5 class="mt-3 fw-semibold">@T["There are no questions in your assignment yet."]</h5>
                     <button class="btn btn-primary mt-2" onclick="openAddPanel()">
-                        <i class="bx bx-plus me-1"></i>Add questions
+                        <i class="bx bx-plus me-1"></i>@T["Add questions"]
                     </button>
                 </div>
             </div>
@@ -127,6 +134,24 @@
                             renderItems.Add((kids[c], $"{t + 1}{(char)('a' + c)}", true, t));
                     }
                 }
+
+                // Marks as printed on exam papers ("[4]"); a question without marks counts as 1.
+                int MarksOf(JsonElement e)
+                {
+                    if (!e.TryGetProperty("marks", out var m)) return 1;
+                    var v = m.ValueKind == JsonValueKind.Number && m.TryGetInt32(out var n) ? n
+                          : m.ValueKind == JsonValueKind.String && int.TryParse(m.GetString(), out var s) ? s : 0;
+                    return v > 0 ? Math.Min(v, 100) : 1;
+                }
+                var totalMarks = Enumerable.Range(0, questions.Count)
+                    .Where(i => !childrenOf.ContainsKey(i))
+                    .Sum(i => MarksOf(questions[i]));
+            }
+            @if (questions.Any())
+            {
+                <div class="d-flex justify-content-end mb-2 small text-muted">
+                    <span><i class="bx bx-award me-1"></i>@T["Total:"] <strong>@totalMarks</strong> @(UiText.Current == UiText.English ? (totalMarks == 1 ? "mark" : "marks") : T["marks"])</span>
+                </div>
             }
             <div id="questionsList">
                 @foreach (var item in renderItems)
@@ -174,6 +199,11 @@
                         ? qdh.GetString() : null;
                     var qValidationWarning = q.TryGetProperty("validationWarning", out var qvw) && qvw.ValueKind == System.Text.Json.JsonValueKind.String
                         ? qvw.GetString() : null;
+                    var qRequireDrawing = q.TryGetProperty("requireDrawing", out var rd) && rd.ValueKind == System.Text.Json.JsonValueKind.True;
+                    var qIsStem = !item.isChild && childrenOf.ContainsKey(idx);   // shared text above parts: nothing to answer or mark
+                    var qMarks = MarksOf(q);
+                    var qSyllabus = q.TryGetProperty("syllabusTopicId", out var qst) && qst.ValueKind == JsonValueKind.String
+                        && Guid.TryParse(qst.GetString(), out var qstId) && syllabusLabels.TryGetValue(qstId, out var lbl) ? lbl : null;
 
                     <div class="card mb-3 question-card @(item.isChild ? "ms-4 border-start border-primary border-3" : "")" data-index="@idx">
                         <div class="card-body">
@@ -181,10 +211,32 @@
                                 <div class="flex-grow-1">
                                     <div class="d-flex align-items-center gap-2 mb-1">
                                         <span class="badge bg-label-secondary">Q@(item.label)</span>
-                                        <span class="badge bg-label-primary">@qType</span>
-                                        <span class="badge bg-label-@(qDiff=="Easy"?"success":qDiff=="Hard"?"danger":"warning")">@qDiff</span>
+                                        <span class="badge bg-label-primary">@T[qType]</span>
+                                        <span class="badge bg-label-@(qDiff=="Easy"?"success":qDiff=="Hard"?"danger":"warning")">@T[qDiff]</span>
+                                        @if (!qIsStem)
+                                        {
+                                            <span class="badge bg-label-info" title="@T["Marks for this question"]">[@(UiText.Current == UiText.English ? $"{qMarks} {(qMarks == 1 ? "mark" : "marks")}" : T["{0} marks", qMarks])]</span>
+                                            @if (qRequireDrawing)
+                                            {
+                                                <span class="badge bg-label-warning"><i class="bx bx-pencil me-1"></i>@T["Drawing"]</span>
+                                            }
+                                        }
+                                        @if (qSyllabus is not null)
+                                        {
+                                            <span class="badge bg-label-info syllabus-chip" title="@T["Aligned to Cambridge {0}: {1}", qSyllabus.Code, qSyllabus.Full]" data-syllabus-label>@qSyllabus.Short</span>
+                                        }
                                     </div>
-                                    <div class="fw-semibold mb-1 math-render">@qTitle</div>
+                                    @if (string.IsNullOrWhiteSpace(qTitle))
+                                    {
+                                        <div class="small text-muted fst-italic mb-1">
+                                            @(T[qIsStem ? "No shared text — the parts below are the question. (Optional: click Edit to add text shown above every part.)"
+                                                        : "Empty — click Edit to write this part."])
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="fw-semibold mb-1 math-render">@qTitle</div>
+                                    }
 
                                     @if (!string.IsNullOrEmpty(qImagePath))
                                     {
@@ -214,32 +266,31 @@
                                     @if (!string.IsNullOrEmpty(qAnswer) && !qOptions.Any())
                                     {
                                         <div class="mt-2 small text-muted">
-                                            <i class="bx bx-check-circle text-success me-1"></i>Answer: <span class="fw-semibold">@qAnswer</span>
+                                            <i class="bx bx-check-circle text-success me-1"></i>@T["Answer:"] <span class="fw-semibold math-render">@qAnswer</span>
                                         </div>
                                     }
                                     @if (!string.IsNullOrEmpty(qAnswerKeyImagePath))
                                     {
                                         <div class="mt-1 small text-muted">
-                                            <i class="bx bx-image text-primary me-1"></i>Reference solution image attached
+                                            <i class="bx bx-image text-primary me-1"></i>@T["Reference solution image attached"]
                                         </div>
                                     }
                                     @if (!string.IsNullOrEmpty(qDiagramHint) && string.IsNullOrEmpty(qImagePath))
                                     {
-                                        <div class="alert alert-warning py-1 px-2 small mt-2 mb-0">
-                                            <i class="bx bx-image me-1"></i>Likely needs a diagram this import couldn't carry over: @qDiagramHint
-                                            — attach it via <strong>Edit</strong>.
+                                        <div class="alert alert-warning py-1 px-2 small mt-2 mb-0 math-render">
+                                            <i class="bx bx-image me-1"></i>@Html.Raw(T["Likely needs a diagram this import couldn't carry over: {0} — attach it via {1}.", Html.Encode(qDiagramHint), "<strong>" + Html.Encode(T["Edit"]) + "</strong>"])
                                         </div>
                                     }
                                     @if (!string.IsNullOrEmpty(qValidationWarning))
                                     {
                                         <div class="alert alert-danger py-1 px-2 small mt-2 mb-0 d-flex align-items-center justify-content-between gap-2">
-                                            <span><i class="bx bx-error-circle me-1"></i>Incorrect question: @qValidationWarning</span>
+                                            <span><i class="bx bx-error-circle me-1"></i>@T["Incorrect question:"] @qValidationWarning</span>
                                             @if (canEditQuestions)
                                             {
                                                 <form method="post" asp-action="DismissValidationWarning" asp-route-id="@a.Id" class="d-inline flex-shrink-0">
                                                     @Html.AntiForgeryToken()
                                                     <input type="hidden" name="index" value="@idx" />
-                                                    <button type="submit" class="btn btn-sm btn-outline-danger py-0 px-2">Dismiss</button>
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger py-0 px-2">@T["Dismiss"]</button>
                                                 </form>
                                             }
                                         </div>
@@ -258,7 +309,7 @@
                                                        id="requireWork_@idx" @(qRequireWork ? "checked" : null) disabled />
                                             }
                                             <label class="form-check-label small text-muted" for="requireWork_@idx">
-                                                Require students to show their work
+                                                @T["Require students to show their work"]
                                             </label>
                                         </div>
                                         @if (canEditQuestions)
@@ -269,13 +320,34 @@
                                             </form>
                                         }
                                     </div>
+                                    @if (!qIsStem)
+                                    {
+                                        <div class="mt-1 d-flex align-items-center gap-2">
+                                            <div class="form-check form-switch mb-0">
+                                                <input type="checkbox" class="form-check-input" role="switch"
+                                                       id="requireDrawing_@idx" @(qRequireDrawing ? "checked" : null)
+                                                       @(canEditQuestions ? null : "disabled")
+                                                       onchange="document.getElementById('requireDrawingForm_@idx')?.submit();" />
+                                                <label class="form-check-label small text-muted" for="requireDrawing_@idx">
+                                                    @T[string.IsNullOrEmpty(qImagePath) ? "Student answers by drawing (sketch pad)" : "Student answers by drawing (sketch pad over this diagram)"]
+                                                </label>
+                                            </div>
+                                            @if (canEditQuestions)
+                                            {
+                                                <form id="requireDrawingForm_@idx" method="post" asp-action="ToggleRequireDrawing" asp-route-id="@a.Id" class="d-none">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="index" value="@idx" />
+                                                </form>
+                                            }
+                                        </div>
+                                    }
                                     @if (canEditQuestions && !item.isChild)
                                     {
                                         <form method="post" asp-action="AddSubpoint" asp-route-id="@a.Id" class="mt-2">
                                             @Html.AntiForgeryToken()
                                             <input type="hidden" name="parentIndex" value="@idx" />
                                             <button type="submit" class="btn btn-sm btn-outline-primary">
-                                                <i class="bx bx-plus me-1"></i>Add subpoint
+                                                <i class="bx bx-plus me-1"></i>@T["Add subpoint"]
                                             </button>
                                         </form>
                                     }
@@ -289,7 +361,7 @@
                                                 @Html.AntiForgeryToken()
                                                 <input type="hidden" name="index" value="@idx" />
                                                 <input type="hidden" name="direction" value="-1" />
-                                                <button type="submit" class="btn btn-sm btn-outline-secondary" title="Move up"
+                                                <button type="submit" class="btn btn-sm btn-outline-secondary" title="@T["Move up"]"
                                                         @(item.topLevelPos == 0 ? "disabled" : null)>
                                                     <i class="bx bx-up-arrow-alt"></i>
                                                 </button>
@@ -298,28 +370,28 @@
                                                 @Html.AntiForgeryToken()
                                                 <input type="hidden" name="index" value="@idx" />
                                                 <input type="hidden" name="direction" value="1" />
-                                                <button type="submit" class="btn btn-sm btn-outline-secondary" title="Move down"
+                                                <button type="submit" class="btn btn-sm btn-outline-secondary" title="@T["Move down"]"
                                                         @(item.topLevelPos == topLevel.Count - 1 ? "disabled" : null)>
                                                     <i class="bx bx-down-arrow-alt"></i>
                                                 </button>
                                             </form>
                                         }
-                                        <button type="button" class="btn btn-sm btn-outline-primary" title="Edit"
+                                        <button type="button" class="btn btn-sm btn-outline-primary" title="@T["Edit"]"
                                                 onclick="openEditDrawer(@idx)">
                                             <i class="bx bx-edit"></i>
                                         </button>
                                         <form method="post" asp-action="DuplicateQuestion" asp-route-id="@a.Id">
                                             @Html.AntiForgeryToken()
                                             <input type="hidden" name="index" value="@idx" />
-                                            <button type="submit" class="btn btn-sm btn-outline-secondary" title="Duplicate">
+                                            <button type="submit" class="btn btn-sm btn-outline-secondary" title="@T["Duplicate"]">
                                                 <i class="bx bx-copy"></i>
                                             </button>
                                         </form>
                                         <form method="post" asp-action="RemoveQuestion" asp-route-id="@a.Id"
-                                              onsubmit="return confirm('@(!item.isChild && childrenOf.ContainsKey(idx) ? "Remove this question and all its subpoints?" : "Remove this question?")')">
+                                              onsubmit="return confirm(@System.Text.Json.JsonSerializer.Serialize(T[!item.isChild && childrenOf.ContainsKey(idx) ? "Remove this question and all its subpoints?" : "Remove this question?"]))">
                                             @Html.AntiForgeryToken()
                                             <input type="hidden" name="index" value="@idx" />
-                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Remove">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="@T["Remove"]">
                                                 <i class="bx bx-trash"></i>
                                             </button>
                                         </form>
@@ -336,7 +408,7 @@
             {
                 <div id="addMoreBtn" class="@(questions.Any() ? "" : "d-none") text-center mt-2 mb-4">
                     <button class="btn btn-outline-primary" onclick="openAddPanel()">
-                        <i class="bx bx-plus me-1"></i>Add questions
+                        <i class="bx bx-plus me-1"></i>@T["Add questions"]
                     </button>
                 </div>
             }
@@ -349,24 +421,24 @@
     <div class="row justify-content-center">
         <div class="col-lg-7">
             <div class="card">
-                <div class="card-header"><h6 class="mb-0"><i class="bx bx-cog me-2"></i>Assignment Settings</h6></div>
+                <div class="card-header"><h6 class="mb-0"><i class="bx bx-cog me-2"></i>@T["Assignment Settings"]</h6></div>
                 <div class="card-body">
                     <form method="post" asp-action="SaveSettings" asp-route-id="@a.Id" id="settingsForm">
                         @Html.AntiForgeryToken()
 
                         <div class="mb-3">
-                            <label class="form-label fw-semibold">Title <span class="text-danger">*</span></label>
+                            <label class="form-label fw-semibold">@T["Title"] <span class="text-danger">*</span></label>
                             <input type="text" class="form-control" name="title" value="@a.Title" required />
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label fw-semibold">Description / Instructions</label>
+                            <label class="form-label fw-semibold">@T["Description / Instructions"]</label>
                             <textarea class="form-control" name="description" rows="3">@a.Description</textarea>
                         </div>
 
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label class="form-label fw-semibold">Class <span class="text-danger">*</span></label>
+                                <label class="form-label fw-semibold">@T["Class"] <span class="text-danger">*</span></label>
                                 <select class="form-select" name="classId" required>
                                     @foreach (var cls in classes)
                                     {
@@ -382,27 +454,36 @@
                                 </select>
                             </div>
                             <div class="col-md-6 mb-3">
-                                <label class="form-label fw-semibold">Type</label>
+                                <label class="form-label fw-semibold">@T["Type"]</label>
                                 <select class="form-select" name="type" id="settingsTypeSelect">
                                     @if (a.Type == SmartSchoolAI.Models.AssignmentType.ClassroomPractice)
                                     {
-                                        <option value="0" selected>Classroom Practice</option>
-                                        <option value="1">Homework</option>
+                                        <option value="0" selected>@T["Classroom Practice"]</option>
+                                        <option value="1">@T["Homework"]</option>
                                     }
                                     else
                                     {
-                                        <option value="0">Classroom Practice</option>
-                                        <option value="1" selected>Homework</option>
+                                        <option value="0">@T["Classroom Practice"]</option>
+                                        <option value="1" selected>@T["Homework"]</option>
                                     }
                                 </select>
                             </div>
                         </div>
 
                         <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold" for="settingsOpensInput">@T["Opens"] <span class="text-muted small fw-normal">@T["(optional)"]</span></label>
+                                <input type="datetime-local" class="form-control" name="availableFrom" id="settingsOpensInput"
+                                       value="@SmartSchoolAI.Services.SchoolTime.Input(a.AvailableFrom)" />
+                                <div class="form-text">@T["Students can't start before this. Empty = straight away."] @T["Times are {0}.", SmartSchoolAI.Services.SchoolTime.Label]</div>
+                            </div>
+                        </div>
+
+                        <div class="row">
                             <div class="col-md-6 mb-3" id="settingsDeadlineGroup">
-                                <label class="form-label fw-semibold">Deadline <span class="text-danger" id="settingsDeadlineReq">*</span></label>
+                                <label class="form-label fw-semibold">@T["Deadline"] <span class="text-danger" id="settingsDeadlineReq">*</span></label>
                                 <input type="datetime-local" class="form-control" name="deadline"
-                                       value="@(a.Deadline.HasValue ? a.Deadline.Value.ToString("yyyy-MM-ddTHH:mm") : "")"
+                                       value="@SmartSchoolAI.Services.SchoolTime.Input(a.Deadline)"
                                        id="settingsDeadlineInput" />
                             </div>
                             <div class="col-md-6 mb-3 d-flex align-items-end pb-1">
@@ -410,14 +491,14 @@
                                     <input class="form-check-input" type="checkbox" name="allowLateSubmission"
                                            value="true"
                                            id="settingsLateCheck" @(a.AllowLateSubmission ? "checked" : "") />
-                                    <label class="form-check-label" for="settingsLateCheck">Allow late submissions</label>
+                                    <label class="form-check-label" for="settingsLateCheck">@T["Allow late submissions"]</label>
                                 </div>
                             </div>
                         </div>
 
                         <div class="row">
                             <div class="col-md-4 mb-3">
-                                <label class="form-label fw-semibold">Grading scale</label>
+                                <label class="form-label fw-semibold">@T["Grading scale"]</label>
                                 <select class="form-select" name="gradingType">
                                     @foreach (var g in Enum.GetValues<SmartSchoolAI.Models.GradingType>())
                                     {
@@ -429,26 +510,26 @@
                                         };
                                         if (g == a.GradingType)
                                         {
-                                            <option value="@g" selected>@label</option>
+                                            <option value="@g" selected>@T[label]</option>
                                         }
                                         else
                                         {
-                                            <option value="@g">@label</option>
+                                            <option value="@g">@T[label]</option>
                                         }
                                     }
                                 </select>
                             </div>
                             <div class="col-md-4 mb-3">
-                                <label class="form-label fw-semibold">Pass mark (%)</label>
+                                <label class="form-label fw-semibold">@T["Pass mark (%)"]</label>
                                 <input type="number" class="form-control" name="passThreshold"
                                        value="@a.PassThreshold" min="1" max="100" />
-                                <div class="form-text">Score needed to pass this assignment.</div>
+                                <div class="form-text">@T["Score needed to pass this assignment."]</div>
                             </div>
                             <div class="col-md-4 mb-3">
-                                <label class="form-label fw-semibold">Attempts</label>
+                                <label class="form-label fw-semibold">@T["Attempts"]</label>
                                 <input type="number" class="form-control" name="maxAttempts"
                                        value="@a.MaxAttempts" min="0" max="50" />
-                                <div class="form-text">0 = unlimited retries.</div>
+                                <div class="form-text">@T["0 = unlimited retries."]</div>
                             </div>
                         </div>
 
@@ -459,10 +540,25 @@
                                            value="true"
                                            id="settingsPasteCheck" @(a.AntiCopyPaste ? "checked" : "") />
                                     <label class="form-check-label" for="settingsPasteCheck">
-                                        Block pasting into answer fields
+                                        @T["Block pasting into answer fields"]
                                         <span class="text-muted small d-block">
-                                            Discourages pasting answers straight from a chatbot. A soft deterrent —
-                                            a determined student can still get around it.
+                                            @T["Discourages pasting answers straight from a chatbot. A soft deterrent — a determined student can still get around it."]
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-12 mb-3">
+                                <input type="hidden" name="aiTutorField" value="1" />
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" name="allowAiTutor" value="true"
+                                           id="settingsAiTutorCheck" @(a.AllowAiTutor ? "checked" : "") />
+                                    <label class="form-check-label" for="settingsAiTutorCheck">
+                                        @T["Students can use the AI Tutor"]
+                                        <span class="text-muted small d-block">
+                                            @T["Hint, Explain and Solution while working and on the result page. Switch off for a test."]
                                         </span>
                                     </label>
                                 </div>
@@ -476,9 +572,9 @@
                                            value="true"
                                            id="settingsRevealCheck" @(a.AllowSolutionReveal ? "checked" : "") />
                                     <label class="form-check-label" for="settingsRevealCheck">
-                                        Let the AI tutor reveal full solutions
+                                        @T["Let the AI tutor reveal full solutions"]
                                         <span class="text-muted small d-block">
-                                            When off, the tutor gives escalating hints but never states the final answer.
+                                            @T["When off, the tutor gives escalating hints but never states the final answer."]
                                         </span>
                                     </label>
                                 </div>
@@ -492,10 +588,9 @@
                                            value="true"
                                            id="settingsInstantCheck" @(a.AllowInstantFeedback ? "checked" : "") />
                                     <label class="form-check-label" for="settingsInstantCheck">
-                                        Let students check each answer while solving
+                                        @T["Let students check each answer while solving"]
                                         <span class="text-muted small d-block">
-                                            Shows right/wrong per question straight away. Always on for classroom
-                                            practice; leave off for graded homework so answers can't be guessed.
+                                            @T["Shows right/wrong per question straight away. Always on for classroom practice; leave off for graded homework so answers can't be guessed."]
                                         </span>
                                     </label>
                                 </div>
@@ -503,8 +598,8 @@
                         </div>
 
                         <div class="d-flex justify-content-end gap-2 mt-2">
-                            <a href="/Assignments" class="btn btn-outline-secondary">Cancel</a>
-                            <button type="submit" class="btn btn-primary"><i class="bx bx-save me-1"></i>Save Settings</button>
+                            <a href="/Assignments" class="btn btn-outline-secondary">@T["Cancel"]</a>
+                            <button type="submit" class="btn btn-primary"><i class="bx bx-save me-1"></i>@T["Save Settings"]</button>
                         </div>
                     </form>
                 </div>
@@ -520,34 +615,52 @@
 <div id="addPanel" class="position-fixed top-0 end-0 h-100 bg-white shadow-lg d-flex flex-column"
      style="width:520px;max-width:96vw;z-index:1050;transform:translateX(100%);transition:transform .25s ease;">
     <div class="d-flex align-items-center justify-content-between p-4 border-bottom">
-        <h5 class="mb-0 fw-bold">Content library</h5>
+        <h5 class="mb-0 fw-bold">@T["Content library"]</h5>
         <button class="btn-close" onclick="closeAddPanel()"></button>
     </div>
     <div class="p-4 overflow-auto flex-grow-1">
 
         <!-- Generate with AI (hero action) -->
         <button type="button" class="btn btn-primary w-100 mb-2 py-2" onclick="openImportModal('generate')">
-            <i class="bx bx-bulb me-1"></i>Generate with AI
+            <i class="bx bx-bulb me-1"></i>@T["Generate with AI"]
         </button>
 
         <!-- Add from content library -->
         <button type="button" class="btn btn-outline-primary w-100 mb-4 py-2" onclick="openLibraryModal()">
-            <i class="bx bx-book-open me-1"></i>Add from content library
+            <i class="bx bx-book-open me-1"></i>@T["Add from content library"]
         </button>
 
         <!-- Create from scratch -->
-        <h6 class="fw-bold mb-3">Create from scratch</h6>
+        <h6 class="fw-bold mb-3">@T["Create from scratch"]</h6>
         <div class="row g-2" id="scratchTypeGrid">
             <!-- filled by JS from SCRATCH_TYPES -->
         </div>
 
+        <!-- A question in parts, as on exam papers: "3. (a) … [3] (b) … [2]" -->
+        <form method="post" asp-action="AddQuestionWithParts" asp-route-id="@a.Id"
+              class="border rounded p-3 mt-3 d-flex align-items-center gap-2 flex-wrap" id="addWithPartsForm">
+            @Html.AntiForgeryToken()
+            <i class="bx bx-list-ol fs-4 text-primary"></i>
+            <div class="flex-grow-1">
+                <div class="fw-semibold">@T["Question with parts (a), (b) …"]</div>
+                <div class="small text-muted">@T["Shared text is optional. Each part gets its own marks."]</div>
+            </div>
+            <select name="parts" class="form-select form-select-sm" style="width:auto;" aria-label="@T["Number of parts"]">
+                @for (var n = 2; n <= 6; n++)
+                {
+                    <option value="@n">@T["{0} parts", n]</option>
+                }
+            </select>
+            <button type="submit" class="btn btn-sm btn-primary">@T["Add"]</button>
+        </form>
+
         <!-- Import from PDF / Image -->
         <div class="border-top mt-4 pt-3 d-flex flex-column gap-2">
             <button class="btn btn-outline-secondary w-100" onclick="openImportModal('pdf')">
-                <i class="bx bx-file-pdf me-1 text-danger"></i>Import from PDF
+                <i class="bx bx-file-pdf me-1 text-danger"></i>@T["Import from PDF"]
             </button>
             <button class="btn btn-outline-secondary w-100" onclick="openImportModal('image')">
-                <i class="bx bx-image-alt me-1 text-info"></i>Import from Image / Photo
+                <i class="bx bx-image-alt me-1 text-info"></i>@T["Import from Image / Photo"]
             </button>
         </div>
     </div>
@@ -561,31 +674,31 @@
             <div class="modal-header border-0 pb-0">
                 <h5 class="modal-title fw-bold">
                     <i id="importModalIcon" class="bx bx-file-pdf text-danger me-2"></i>
-                    <span id="importModalTitleText">Upload questions from PDF</span>
+                    <span id="importModalTitleText">@T["Upload questions from PDF"]</span>
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
 
             <!-- STEP 1: pick file -->
             <div class="modal-body" id="pdfStep1">
-                <p class="text-muted small mb-3" id="importModalDesc">The AI will read your PDF exam / worksheet and create questions automatically.</p>
+                <p class="text-muted small mb-3" id="importModalDesc">@T["The AI will read your PDF exam / worksheet and create questions automatically."]</p>
                 <div id="pdfDropZone"
                      class="border border-2 rounded-3 text-center py-5 px-3 mb-3"
                      style="border-style:dashed!important;border-color:#c8d0da!important;cursor:pointer;"
                      onclick="document.getElementById('pdfFileInput').click()"
                      ondragover="pdfDragOver(event)" ondragleave="pdfDragLeave(event)" ondrop="pdfDrop(event)">
                     <i class="bx bx-cloud-upload text-primary" style="font-size:2.5rem;"></i>
-                    <p class="mb-1 fw-semibold mt-2" id="dropZoneLabel">Drop a PDF here</p>
-                    <p class="text-muted small mb-3">or, if you prefer&hellip;</p>
+                    <p class="mb-1 fw-semibold mt-2" id="dropZoneLabel">@T["Drop a PDF here"]</p>
+                    <p class="text-muted small mb-3">@T["or, if you prefer…"]</p>
                     <button type="button" class="btn btn-primary btn-sm px-4"
                             onclick="event.stopPropagation();document.getElementById('pdfFileInput').click()">
-                        <i class="bx bx-folder-open me-1"></i>Choose a file
+                        <i class="bx bx-folder-open me-1"></i>@T["Choose a file"]
                     </button>
                     <input type="file" id="pdfFileInput" accept=".pdf" class="d-none" onchange="pdfFileSelected(this)">
                 </div>
                 <!-- Image preview (shown only in image mode after selecting a file) -->
                 <div id="imgPreviewWrap" class="d-none mb-3 text-center">
-                    <img id="imgPreview" src="" alt="preview"
+                    <img id="imgPreview" src="" alt="@T["preview"]"
                          style="max-height:260px;max-width:100%;border-radius:8px;border:1px solid #dee2e6;" />
                 </div>
                 <div id="pdfFileChip" class="d-none alert alert-info py-2 d-flex align-items-center gap-2">
@@ -598,58 +711,58 @@
                 <div id="genForm" class="d-none">
                     <div class="mb-3">
                         <label class="form-label fw-semibold">
-                            Topic / instructions <span class="text-danger">*</span>
+                            @T["Topic / instructions"] <span class="text-danger">*</span>
                         </label>
                         <textarea id="genTopic" class="form-control" rows="3"
-                                  placeholder="e.g. Solving two-step linear equations for one variable"
+                                  placeholder="@T["e.g. Solving two-step linear equations for one variable"]"
                                   oninput="genValidate()"></textarea>
                     </div>
                     <div class="row g-3">
                         <div class="col-md-4 mb-3">
-                            <label class="form-label fw-semibold">Number of questions</label>
+                            <label class="form-label fw-semibold">@T["Number of questions"]</label>
                             <input type="number" id="genCount" class="form-control" value="5" min="1" max="20" />
                         </div>
                         <div class="col-md-4 mb-3">
-                            <label class="form-label fw-semibold">Difficulty</label>
+                            <label class="form-label fw-semibold">@T["Difficulty"]</label>
                             <select id="genDifficulty" class="form-select">
-                                <option value="Easy">Easy</option>
-                                <option value="Medium" selected>Medium</option>
-                                <option value="Hard">Hard</option>
+                                <option value="Easy">@T["Easy"]</option>
+                                <option value="Medium" selected>@T["Medium"]</option>
+                                <option value="Hard">@T["Hard"]</option>
                             </select>
                         </div>
                         <div class="col-md-4 mb-3">
-                            <label class="form-label fw-semibold">Grade level</label>
+                            <label class="form-label fw-semibold">@T["Grade level"]</label>
                             <select id="genGrade" class="form-select">
-                                <option value="">Any</option>
+                                <option value="">@T["Any"]</option>
                                 @for (int g = 1; g <= 12; g++)
                                 {
-                                    <option value="@g">Grade @g</option>
+                                    <option value="@g">@T["Grade {0}", g]</option>
                                 }
                             </select>
                         </div>
                     </div>
                     <div class="mb-1">
-                        <label class="form-label fw-semibold">Question types</label>
+                        <label class="form-label fw-semibold">@T["Question types"]</label>
                         <div class="d-flex flex-wrap gap-3">
                             <div class="form-check">
                                 <input class="form-check-input gen-type" type="checkbox" value="MultipleChoice"
                                        id="genTypeMcq" checked>
-                                <label class="form-check-label small" for="genTypeMcq">Multiple choice</label>
+                                <label class="form-check-label small" for="genTypeMcq">@T["Multiple choice"]</label>
                             </div>
                             <div class="form-check">
                                 <input class="form-check-input gen-type" type="checkbox" value="SingleChoice"
                                        id="genTypeSingle">
-                                <label class="form-check-label small" for="genTypeSingle">Single choice</label>
+                                <label class="form-check-label small" for="genTypeSingle">@T["Single choice"]</label>
                             </div>
                             <div class="form-check">
                                 <input class="form-check-input gen-type" type="checkbox" value="ShortAnswer"
                                        id="genTypeShort" checked>
-                                <label class="form-check-label small" for="genTypeShort">Short answer</label>
+                                <label class="form-check-label small" for="genTypeShort">@T["Short answer"]</label>
                             </div>
                             <div class="form-check">
                                 <input class="form-check-input gen-type" type="checkbox" value="OpenText"
                                        id="genTypeOpen">
-                                <label class="form-check-label small" for="genTypeOpen">Open text</label>
+                                <label class="form-check-label small" for="genTypeOpen">@T["Open text"]</label>
                             </div>
                         </div>
                     </div>
@@ -662,7 +775,7 @@
             <div class="modal-body d-none" id="pdfStep2">
                 <div class="text-center py-5">
                     <div class="spinner-border text-primary mb-3" role="status"></div>
-                    <p class="fw-semibold mb-1" id="analysingLabel">Analysing&hellip;</p>
+                    <p class="fw-semibold mb-1" id="analysingLabel">@T["Analysing…"]</p>
                     <p class="text-muted small mb-3" id="analysingPercent">0%</p>
                     <div class="progress mx-auto" style="max-width:280px; height:6px;">
                         <div class="progress-bar" id="analysingProgressBar" role="progressbar" style="width:0%"
@@ -673,24 +786,25 @@
 
             <!-- STEP 3: review -->
             <div class="modal-body d-none" id="pdfStep3">
-                <p class="text-muted small mb-3">Review the questions the AI found. Uncheck any you don't want to add.</p>
+                <p class="text-muted small mb-3">@T["Review the questions the AI found. Uncheck any you don't want to add."]</p>
                 <div id="pdfQuestionList" class="list-group mb-2"></div>
                 <p class="text-muted small mt-2" id="pdfCountLabel"></p>
+                <div id="pdfAddError" class="d-none alert alert-danger py-2 small mb-0" role="alert"></div>
             </div>
 
             <div class="modal-footer">
                 <div id="pdfFooter1" class="w-100 d-flex justify-content-end gap-2">
-                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">@T["Cancel"]</button>
                     <button type="button" class="btn btn-primary" id="pdfAnalyseBtn" onclick="pdfStartAnalysis()" disabled>
-                        <i class="bx bx-brain me-1"></i><span id="analyseLabel">Analyse</span>
+                        <i class="bx bx-brain me-1"></i><span id="analyseLabel">@T["Analyse"]</span>
                     </button>
                 </div>
                 <div id="pdfFooter3" class="w-100 d-flex justify-content-between align-items-center d-none">
                     <button type="button" class="btn btn-outline-secondary" onclick="pdfBackToStep1()">
-                        <i class="bx bx-arrow-back me-1"></i>Back
+                        <i class="bx bx-arrow-back me-1"></i>@T["Back"]
                     </button>
                     <button type="button" class="btn btn-success" id="pdfAddBtn" onclick="pdfAddSelected()">
-                        <i class="bx bx-plus me-1"></i>Add selected questions
+                        <i class="bx bx-plus me-1"></i>@T["Add selected questions"]
                     </button>
                 </div>
             </div>
@@ -705,7 +819,7 @@
         <div class="modal-content">
             <div class="modal-header pb-2">
                 <h5 class="modal-title fw-bold">
-                    <i class="bx bx-book-open text-primary me-2"></i>Import from Content Library
+                    <i class="bx bx-book-open text-primary me-2"></i>@T["Import from Content Library"]
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
@@ -715,36 +829,52 @@
                     <div class="col-md-4">
                         <div class="input-group input-group-sm">
                             <span class="input-group-text"><i class="bx bx-search"></i></span>
-                            <input type="text" class="form-control" id="libSearch" placeholder="Search questions…"
+                            <input type="text" class="form-control" id="libSearch" placeholder="@T["Search questions…"]"
                                    oninput="libDebounceLoad()">
                         </div>
                     </div>
                     <div class="col-md-3">
                         <select class="form-select form-select-sm" id="libSubject" onchange="libLoadQuestions()">
-                            <option value="">All Subjects</option>
+                            <option value="">@T["All Subjects"]</option>
                         </select>
                     </div>
                     <div class="col-md-2">
                         <select class="form-select form-select-sm" id="libGrade" onchange="libLoadQuestions()">
-                            <option value="">All Grades</option>
+                            <option value="">@T["All Grades"]</option>
                             @for (int g = 1; g <= 12; g++)
                             {
-                                <option value="@g">Grade @g</option>
+                                <option value="@g">@T["Grade {0}", g]</option>
                             }
                         </select>
                     </div>
                     <div class="col-md-2">
                         <select class="form-select form-select-sm" id="libDifficulty" onchange="libLoadQuestions()">
-                            <option value="">All Levels</option>
-                            <option value="Easy">Easy</option>
-                            <option value="Medium">Medium</option>
-                            <option value="Hard">Hard</option>
+                            <option value="">@T["All Levels"]</option>
+                            <option value="Easy">@T["Easy"]</option>
+                            <option value="Medium">@T["Medium"]</option>
+                            <option value="Hard">@T["Hard"]</option>
                         </select>
                     </div>
                     <div class="col-md-1 text-end">
-                        <button class="btn btn-sm btn-outline-secondary w-100" onclick="libClearFilters()" title="Clear filters">
+                        <button class="btn btn-sm btn-outline-secondary w-100" onclick="libClearFilters()" title="@T["Clear filters"]">
                             <i class="bx bx-x"></i>
                         </button>
+                    </div>
+                    <!-- Past papers: the paper, its year and the syllabus topic (from imported Cambridge papers). -->
+                    <div class="col-md-3">
+                        <select class="form-select form-select-sm" id="libPaper" onchange="libLoadQuestions()" aria-label="@T["Paper"]">
+                            <option value="">@T["All Papers"]</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <select class="form-select form-select-sm" id="libYear" onchange="libLoadQuestions()" aria-label="@T["Year"]">
+                            <option value="">@T["All Years"]</option>
+                        </select>
+                    </div>
+                    <div class="col-md-7">
+                        <select class="form-select form-select-sm" id="libTopic" onchange="libLoadQuestions()" aria-label="@T["Topic"]">
+                            <option value="">@T["All Topics"]</option>
+                        </select>
                     </div>
                 </div>
 
@@ -752,22 +882,22 @@
                 <div class="d-flex align-items-center gap-3 mb-2">
                     <div class="form-check">
                         <input class="form-check-input" type="checkbox" id="libSelectAll" onchange="libToggleAll()">
-                        <label class="form-check-label small fw-semibold" for="libSelectAll">Select all</label>
+                        <label class="form-check-label small fw-semibold" for="libSelectAll">@T["Select all"]</label>
                     </div>
-                    <span class="text-muted small" id="libCounter">0 questions</span>
-                    <span class="badge bg-primary d-none" id="libSelectedBadge">0 selected</span>
+                    <span class="text-muted small" id="libCounter">@T["0 questions"]</span>
+                    <span class="badge bg-primary d-none" id="libSelectedBadge">@T["0 selected"]</span>
                 </div>
 
                 <!-- Loading spinner -->
                 <div id="libLoading" class="text-center py-5">
                     <div class="spinner-border text-primary" role="status"></div>
-                    <p class="text-muted small mt-2">Loading questions…</p>
+                    <p class="text-muted small mt-2">@T["Loading questions…"]</p>
                 </div>
 
                 <!-- Empty state -->
                 <div id="libEmpty" class="text-center py-5 d-none">
                     <i class="bx bx-search-alt text-muted" style="font-size:2.5rem;"></i>
-                    <p class="text-muted mt-2">No questions found matching your filters.</p>
+                    <p class="text-muted mt-2">@T["No questions found matching your filters."]</p>
                 </div>
 
                 <!-- Question list -->
@@ -776,11 +906,11 @@
             </div>
 
             <div class="modal-footer d-flex justify-content-between">
-                <span class="text-muted small" id="libFooterCount">Select questions to add</span>
+                <span class="text-muted small" id="libFooterCount">@T["Select questions to add"]</span>
                 <div class="d-flex gap-2">
-                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">@T["Cancel"]</button>
                     <button type="button" class="btn btn-primary" id="libAddBtn" onclick="libAddSelected()" disabled>
-                        <i class="bx bx-plus me-1"></i>Add selected (<span id="libAddCount">0</span>)
+                        <i class="bx bx-plus me-1"></i>@T["Add selected"] (<span id="libAddCount">0</span>)
                     </button>
                 </div>
             </div>
@@ -800,47 +930,47 @@
             background:#fff;z-index:1050;transform:translateX(100%);
             transition:transform .3s ease;overflow-y:auto;box-shadow:-4px 0 24px rgba(0,0,0,.12);">
     <div class="d-flex align-items-center justify-content-between px-4 py-3 border-bottom">
-        <h6 class="mb-0 fw-bold"><i class="bx bx-edit me-2 text-primary"></i>Edit question</h6>
+        <h6 class="mb-0 fw-bold"><i class="bx bx-edit me-2 text-primary"></i>@T["Edit question"]</h6>
         <button type="button" class="btn-close" onclick="closeEditDrawer()"></button>
     </div>
     <div class="px-4 py-3">
 
         <!-- Question text -->
         <div class="mb-3">
-            <label class="form-label fw-semibold">Question text <span class="text-danger">*</span></label>
+            <label class="form-label fw-semibold">@T["Question text"] <span class="text-danger">*</span></label>
 
             <!-- Math insert toolbar -->
-            <div class="d-flex flex-wrap gap-1 mb-2" id="mathToolbar">
-                <button type="button" class="btn btn-sm btn-outline-secondary" title="Square root"  onclick="mathInsert('\\sqrt{', '}')">√</button>
-                <button type="button" class="btn btn-sm btn-outline-secondary" title="nth root"      onclick="mathInsert('\\sqrt[3]{', '}')">ⁿ√</button>
-                <button type="button" class="btn btn-sm btn-outline-secondary" title="Fraction"      onclick="mathInsert('\\frac{', '}{}')">a⁄b</button>
-                <button type="button" class="btn btn-sm btn-outline-secondary" title="Power"         onclick="mathInsert('^{', '}')">xⁿ</button>
-                <button type="button" class="btn btn-sm btn-outline-secondary" title="Subscript"     onclick="mathInsert('_{', '}')">xₙ</button>
-                <button type="button" class="btn btn-sm btn-outline-secondary" title="Integral"      onclick="mathInsert('\\int ', '')">∫</button>
-                <button type="button" class="btn btn-sm btn-outline-secondary" title="Multiply"      onclick="mathInsert('\\times ', '')">×</button>
-                <button type="button" class="btn btn-sm btn-outline-secondary" title="Divide"        onclick="mathInsert('\\div ', '')">÷</button>
-                <button type="button" class="btn btn-sm btn-outline-secondary" title="Less or equal" onclick="mathInsert('\\leq ', '')">≤</button>
-                <button type="button" class="btn btn-sm btn-outline-secondary" title="Greater or equal" onclick="mathInsert('\\geq ', '')">≥</button>
-                <button type="button" class="btn btn-sm btn-outline-secondary" title="Pi"            onclick="mathInsert('\\pi ', '')">π</button>
-                <button type="button" class="btn btn-sm btn-outline-secondary" title="Degree"        onclick="mathInsert('^{\\circ} ', '')">°</button>
-                <button type="button" class="btn btn-sm btn-outline-primary"   title="Wrap in math $…$" onclick="mathWrap()">$…$</button>
+            <div class="d-none flex-wrap gap-1 mb-2" id="mathToolbar">
+                <button type="button" class="btn btn-sm btn-outline-secondary" title="@T["Square root"]"  onclick="mathInsert('\\sqrt{', '}')">√</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" title="@T["nth root"]"      onclick="mathInsert('\\sqrt[3]{', '}')">ⁿ√</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" title="@T["Fraction"]"      onclick="mathInsert('\\frac{', '}{}')">a⁄b</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" title="@T["Power"]"         onclick="mathInsert('^{', '}')">xⁿ</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" title="@T["Subscript"]"     onclick="mathInsert('_{', '}')">xₙ</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" title="@T["Integral"]"      onclick="mathInsert('\\int ', '')">∫</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" title="@T["Multiply"]"      onclick="mathInsert('\\times ', '')">×</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" title="@T["Divide"]"        onclick="mathInsert('\\div ', '')">÷</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" title="@T["Less or equal"]" onclick="mathInsert('\\leq ', '')">≤</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" title="@T["Greater or equal"]" onclick="mathInsert('\\geq ', '')">≥</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" title="@T["Pi"]"            onclick="mathInsert('\\pi ', '')">π</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" title="@T["Degree"]"        onclick="mathInsert('^{\\circ} ', '')">°</button>
+                <button type="button" class="btn btn-sm btn-outline-primary"   title="@T["Wrap in math $…$"]" onclick="mathWrap()">$…$</button>
             </div>
 
-            <textarea id="eq_title" class="form-control" rows="3"
-                      placeholder="Enter the question… use the buttons above or $…$ for math"
+            <textarea id="eq_title" class="form-control" rows="3" data-math-editor
+                      placeholder="@T["Type your question here…"]"
                       oninput="mathPreview()"></textarea>
 
-            <div class="mt-1 small text-muted">Preview:</div>
-            <div class="border rounded p-2 bg-light math-render" id="eq_preview" style="min-height:40px;"></div>
+            @* The question is edited with its formulas shown (math-editor.js), so it needs no separate preview. *@
+            <div class="border rounded p-2 bg-light math-render d-none" id="eq_preview" style="min-height:40px;"></div>
         </div>
 
         <!-- Diagram attachment -->
         <div class="mb-3">
-            <label class="form-label fw-semibold">Diagram <span class="text-muted fw-normal small">(optional — attach a screenshot/photo; PDF import can't carry figures)</span></label>
+            <label class="form-label fw-semibold">@T["Diagram"] <span class="text-muted fw-normal small">(@T["optional — attach a screenshot/photo; PDF import can't carry figures"])</span></label>
             <div id="eq_imagePreviewWrap" class="d-none mb-2 position-relative d-inline-block">
                 <img id="eq_imagePreview" src="" class="img-fluid rounded border" style="max-height:160px;" />
                 <button type="button" class="btn btn-sm btn-danger position-absolute top-0 end-0 m-1"
-                        style="padding:.1rem .4rem;" onclick="eqRemoveImage()" title="Remove">
+                        style="padding:.1rem .4rem;" onclick="eqRemoveImage()" title="@T["Remove"]">
                     <i class="bx bx-x"></i>
                 </button>
             </div>
@@ -851,53 +981,70 @@
         <!-- Type + Difficulty row -->
         <div class="row g-3 mb-3">
             <div class="col-7">
-                <label class="form-label fw-semibold">Type</label>
+                <label class="form-label fw-semibold">@T["Type"]</label>
                 <select id="eq_type" class="form-select" onchange="eqTypeChanged()">
-                    <option value="0">Text / Numeric</option>
-                    <option value="4">Single choice</option>
-                    <option value="1">Multiple choice</option>
-                    <option value="3">Open text</option>
-                    <option value="5">Graphing</option>
-                    <option value="6">Geometry drawing</option>
-                    <option value="7">Number line</option>
-                    <option value="8">Dot plot</option>
-                    <option value="9">Table check</option>
-                    <option value="10">Table text</option>
-                    <option value="11">Vertical operation</option>
-                    <option value="12">Protractor</option>
-                    <option value="13">Rectangular fraction model</option>
+                    <option value="0">@T["Text / Numeric"]</option>
+                    <option value="4">@T["Single choice"]</option>
+                    <option value="1">@T["Multiple choice"]</option>
+                    <option value="3">@T["Open text"]</option>
+                    <option value="5">@T["Graphing"]</option>
+                    <option value="6">@T["Geometry drawing"]</option>
+                    <option value="7">@T["Number line"]</option>
+                    <option value="8">@T["Dot plot"]</option>
+                    <option value="9">@T["Table check"]</option>
+                    <option value="10">@T["Table text"]</option>
+                    <option value="11">@T["Vertical operation"]</option>
+                    <option value="12">@T["Protractor"]</option>
+                    <option value="13">@T["Rectangular fraction model"]</option>
                 </select>
             </div>
             <div class="col-5">
-                <label class="form-label fw-semibold">Difficulty</label>
+                <label class="form-label fw-semibold">@T["Difficulty"]</label>
                 <select id="eq_difficulty" class="form-select">
-                    <option value="Easy">Easy</option>
-                    <option value="Medium" selected>Medium</option>
-                    <option value="Hard">Hard</option>
+                    <option value="Easy">@T["Easy"]</option>
+                    <option value="Medium" selected>@T["Medium"]</option>
+                    <option value="Hard">@T["Hard"]</option>
                 </select>
+            </div>
+        </div>
+
+        <!-- Marks and how the student answers -->
+        <div class="row g-2 mb-3 align-items-end">
+            <div class="col-4">
+                <label class="form-label fw-semibold" for="eq_marks">@T["Marks"]</label>
+                <input type="number" id="eq_marks" class="form-control" min="1" max="100" step="1" value="1" />
+            </div>
+            <div class="col-8">
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="checkbox" id="eq_requireDrawing" />
+                    <label class="form-check-label" for="eq_requireDrawing">
+                        @T["Student answers by drawing"]
+                        <span class="d-block small text-muted">@T["They get a sketch pad over the question's diagram."]</span>
+                    </label>
+                </div>
             </div>
         </div>
 
         <!-- Options (shown for Single/Multiple choice) -->
         <div id="eq_optionsSection" class="mb-3 d-none">
-            <label class="form-label fw-semibold">Answer options</label>
+            <label class="form-label fw-semibold">@T["Answer options"]</label>
             <div id="eq_optionsList"></div>
             <button type="button" class="btn btn-outline-secondary btn-sm mt-2" onclick="eqAddOption()">
-                <i class="bx bx-plus me-1"></i>Add option
+                <i class="bx bx-plus me-1"></i>@T["Add option"]
             </button>
         </div>
 
         <!-- Answer key -->
         <div class="mb-4" id="eq_answerSection">
-            <label class="form-label fw-semibold">Answer key <span class="text-muted fw-normal small">(optional)</span></label>
-            <input type="text" id="eq_answerKey" class="form-control" placeholder="Correct answer or option letter…" />
+            <label class="form-label fw-semibold">@T["Answer key"] <span class="text-muted fw-normal small">@T["(optional)"]</span></label>
+            <input type="text" id="eq_answerKey" class="form-control" data-math-editor placeholder="@T["Correct answer or option letter…"]" />
 
             <div class="mt-2">
-                <label class="form-label small text-muted mb-1">Or attach a reference solution image <span class="text-muted">(used to visually compare a student's photographed work)</span></label>
+                <label class="form-label small text-muted mb-1">@T["Or attach a reference solution image"] <span class="text-muted">@T["(used to visually compare a student's photographed work)"]</span></label>
                 <div id="eq_answerKeyImagePreviewWrap" class="d-none mb-2 position-relative d-inline-block">
                     <img id="eq_answerKeyImagePreview" src="" class="img-fluid rounded border" style="max-height:160px;" />
                     <button type="button" class="btn btn-sm btn-danger position-absolute top-0 end-0 m-1"
-                            style="padding:.1rem .4rem;" onclick="eqRemoveAnswerKeyImage()" title="Remove">
+                            style="padding:.1rem .4rem;" onclick="eqRemoveAnswerKeyImage()" title="@T["Remove"]">
                         <i class="bx bx-x"></i>
                     </button>
                 </div>
@@ -906,13 +1053,23 @@
             </div>
         </div>
 
+        <!-- Mark scheme for the AI marker -->
+        <div class="mb-4">
+            <label class="form-label fw-semibold" for="eq_markScheme">@T["Mark scheme"] <span class="text-muted fw-normal small">@T["(optional, used by the AI marker)"]</span></label>
+            <textarea id="eq_markScheme" class="form-control" rows="2" data-math-editor placeholder="@T["e.g. M1 correct method (expands the brackets); A1 x = 3"]"></textarea>
+            <div class="form-text">@T["One mark point per item. Without it the AI gives method marks for a correct method and accuracy marks for correct results."]</div>
+        </div>
+
+        <!-- Optional: aligned to a published syllabus topic (teacher metadata; students do not see it) -->
+        <partial name="_SyllabusTopicPicker" model="(Guid?)null" />
+
         <div id="eq_saveError" class="d-none alert alert-danger py-2 small mb-3"></div>
 
         <div class="d-flex gap-2">
             <button type="button" class="btn btn-primary flex-grow-1" onclick="eqSave()">
-                <i class="bx bx-save me-1"></i>Save changes
+                <i class="bx bx-save me-1"></i>@T["Save changes"]
             </button>
-            <button type="button" class="btn btn-outline-secondary" onclick="closeEditDrawer()">Cancel</button>
+            <button type="button" class="btn btn-outline-secondary" onclick="closeEditDrawer()">@T["Cancel"]</button>
         </div>
     </div>
 </div>
@@ -922,7 +1079,7 @@
     <div class="modal-dialog modal-lg modal-dialog-scrollable">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="scratchModalTitle">New Question</h5>
+                <h5 class="modal-title" id="scratchModalTitle">@T["New Question"]</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body p-0">
@@ -934,10 +1091,76 @@
 </div>
 
 @section Scripts {
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
+<script src="~/js/syllabus-topic-picker.js" asp-append-version="true"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" integrity="sha384-wcIxkf4k558AjM3Yz3BBFQUbk/zgIYC2R0QpeeYb+TwlBVMrlgLqwRjRtGZiK7ww" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js" integrity="sha384-hIoBPJpTUs74ddyc4bFZSM1TVlQDA60VBbJS0oA934VSz82sBx1X7kSx2ATBDIyd" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+<script src="~/js/math-text.js" asp-append-version="true"></script>
+<script src="~/js/math-editor.js" asp-append-version="true"></script>
+@if (a.Status == SmartSchoolAI.Models.AssignmentStatus.Draft)
+{
+    <!-- ══ ASSIGN MODAL ══════════════════════════════════════════════════════ -->
+    <div class="modal fade" id="assignModal" tabindex="-1" aria-labelledby="assignModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" id="assignModalTitle">
+                        @(T[a.Type == SmartSchoolAI.Models.AssignmentType.Homework ? "Assign homework" : "Assign practice"])
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@T["Close"]"></button>
+                </div>
+                <div class="modal-body">
+                    @if (!questions.Any())
+                    {
+                        <div class="alert alert-warning py-2 small mb-3">
+                            <i class="bx bx-info-circle me-1"></i>@T["Add at least one question before assigning."]
+                        </div>
+                    }
+                    @await Html.PartialAsync("_AssignPanel", Model.AssignPanel)
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+      // Back from a failed attempt or from inviting students: show the panel again straight away.
+      document.addEventListener('DOMContentLoaded', function () {
+        if (new URLSearchParams(location.search).get('assign') === 'open' || document.getElementById('assignError')) {
+          bootstrap.Modal.getOrCreateInstance(document.getElementById('assignModal')).show();
+        }
+      });
+    </script>
+}
+
 <script>
+// tr('Upload failed: {0}', msg): the text in the teacher's language (window.t, set in the layout's head).
+const tr = (s, ...a) => window.t ? window.t(s, ...a) : s.replace(/\{(\d+)\}/g, (_, i) => a[i]);
+const isEnglish = (document.documentElement.lang || 'en') === 'en';
+// ── Keep the scroll position across this page's own reloads ─────────────────
+// Every action on a question card (the switches, Dismiss, move, duplicate, remove, add subpoint, saving in
+// the edit drawer) posts and comes back to this same page, which would otherwise open at the top and make
+// the teacher scroll back down to the question they were working on.
+(function () {
+  const key = 'assignmentEditScroll:@a.Id';
+  window.addEventListener('beforeunload', function () {
+    try { sessionStorage.setItem(key, JSON.stringify({ y: window.scrollY, at: Date.now() })); } catch (e) { /* best effort */ }
+  });
+
+  let saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem(key) || 'null'); sessionStorage.removeItem(key); } catch (e) { saved = null; }
+  // Only a reload that just happened counts; arriving here later from elsewhere starts at the top as usual.
+  if (!saved || Date.now() - saved.at > 30000 || !(saved.y > 0)) return;
+  let fromHere = false;
+  try { fromHere = new URL(document.referrer).pathname.toLowerCase() === location.pathname.toLowerCase(); } catch (e) { /* no referrer */ }
+  if (!fromHere && performance.getEntriesByType('navigation')[0]?.type !== 'reload') return;
+
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const restore = () => window.scrollTo(0, saved.y);
+  restore();
+  document.addEventListener('DOMContentLoaded', restore);
+  // Images and rendered maths change the page height while loading; settle on the final layout.
+  window.addEventListener('load', function () { restore(); setTimeout(restore, 150); });
+})();
+
 // crypto.randomUUID requires a secure context (HTTPS or localhost).
 // Fall back to a manual UUIDv4 generator when served over plain HTTP.
 function genUUID() {
@@ -1015,7 +1238,7 @@ function mathPreview() {
   const box = document.getElementById('eq_preview');
   if (!ta || !box) return;
   const text = ta.value.trim();
-  if (!text) { box.innerHTML = '<span class="text-muted">Preview appears here…</span>'; return; }
+  if (!text) { box.innerHTML = '<span class="text-muted">' + tr('Preview appears here…') + '</span>'; return; }
   box.textContent = text;
   renderMath(box);
 }
@@ -1046,7 +1269,7 @@ const SCRATCH_TYPES = [
       <button type="button" class="btn btn-outline-primary w-100 text-start d-flex align-items-center gap-2 p-2"
               style="font-size:.82rem;" onclick="openScratch(${t.val},'${t.label}')">
         <i class="bx ${t.icon} text-${t.color}" style="font-size:1.1rem;flex-shrink:0;"></i>
-        <span>${t.label}</span>
+        <span>${tr(t.label)}</span>
       </button>`;
     grid.appendChild(col);
   });
@@ -1071,7 +1294,7 @@ function closeAddPanel() {
 }
 
 // ── Edit question drawer ──────────────────────────────────────────────────
-const QUESTIONS_DATA = @Html.Raw(a.Questions ?? "[]");
+const QUESTIONS_DATA = @Html.Raw((a.Questions ?? "[]").Replace("<", "\\u003c"));   // a closing script tag inside a question cannot end this script
 let eqCurrentIndex = -1;
 let eqImagePath = null;
 let eqAnswerKeyImagePath = null;
@@ -1084,8 +1307,13 @@ function openEditDrawer(idx) {
   // Populate fields
   document.getElementById('eq_title').value      = q.title      ?? '';
   document.getElementById('eq_answerKey').value  = q.answerKey  ?? '';
+  document.getElementById('eq_markScheme').value = q.markScheme ?? '';
+  const sp = document.getElementById('syllabusPicker');
+  if (sp && window.SyllabusPicker) SyllabusPicker.mount(sp).set(q.syllabusTopicId || '');
   document.getElementById('eq_difficulty').value = q.difficulty ?? 'Medium';
   document.getElementById('eq_type').value       = String(q.type ?? 0);
+  document.getElementById('eq_marks').value      = (parseInt(q.marks, 10) > 0) ? parseInt(q.marks, 10) : 1;
+  document.getElementById('eq_requireDrawing').checked = q.requireDrawing === true;
   document.getElementById('eq_saveError').classList.add('d-none');
 
   // Populate options + math preview
@@ -1152,7 +1380,7 @@ async function eqUploadFile(input, kind) {
   const endpoint = isAnswerKey ? 'UploadAnswerKeyImage' : 'UploadQuestionImage';
 
   if (eqCurrentIndex < 0) {
-    statusEl.textContent = 'Save the question once first, then attach an image.';
+    statusEl.textContent = tr('Save the question once first, then attach an image.');
     input.value = '';
     return;
   }
@@ -1160,7 +1388,7 @@ async function eqUploadFile(input, kind) {
   const original = QUESTIONS_DATA[eqCurrentIndex] ?? {};
   const questionId = original.id;
   if (!questionId) {
-    statusEl.textContent = 'This question needs to be saved once before attaching an image.';
+    statusEl.textContent = tr('This question needs to be saved once before attaching an image.');
     input.value = '';
     return;
   }
@@ -1171,12 +1399,12 @@ async function eqUploadFile(input, kind) {
   fd.append('file', file);
   fd.append('__RequestVerificationToken', token);
 
-  statusEl.textContent = 'Uploading…';
+  statusEl.textContent = tr('Uploading…');
 
   try {
     const res = await fetch(`/Assignments/${endpoint}/@a.Id`, { method: 'POST', body: fd });
     const data = await res.json();
-    if (!res.ok || data.error) throw new Error(data.error || 'Upload failed.');
+    if (!res.ok || data.error) throw new Error(data.error || tr('Upload failed.'));
 
     if (isAnswerKey) {
       eqAnswerKeyImagePath = data.path;
@@ -1187,7 +1415,7 @@ async function eqUploadFile(input, kind) {
     }
     statusEl.textContent = '';
   } catch (err) {
-    statusEl.textContent = 'Upload failed: ' + err.message;
+    statusEl.textContent = tr('Upload failed: {0}', err.message);
   } finally {
     input.value = '';
   }
@@ -1203,6 +1431,7 @@ function eqRenderOptions(opts) {
   const container = document.getElementById('eq_optionsList');
   container.innerHTML = '';
   opts.forEach((o, i) => {
+    o = o ?? '';   // an option field left empty in the question form is stored as null
     const letter = String.fromCharCode(65 + i);
     const row = document.createElement('div');
     row.className = 'input-group mb-2';
@@ -1222,7 +1451,7 @@ function eqAddOption() {
   row.className = 'input-group mb-2';
   row.innerHTML = `
     <span class="input-group-text fw-bold">${letter}</span>
-    <input type="text" class="form-control eq-option" placeholder="Option ${letter}">
+    <input type="text" class="form-control eq-option" placeholder="${tr('Option {0}', letter)}">
     <button type="button" class="btn btn-outline-danger" onclick="eqRemoveOption(this)"><i class="bx bx-x"></i></button>`;
   container.appendChild(row);
   eqRelabelOptions();
@@ -1237,17 +1466,38 @@ function eqRelabelOptions() {
   document.querySelectorAll('#eq_optionsList .input-group').forEach((row, i) => {
     const letter = String.fromCharCode(65 + i);
     row.querySelector('.input-group-text').textContent = letter;
-    row.querySelector('.eq-option').placeholder = `Option ${letter}`;
+    row.querySelector('.eq-option').placeholder = tr('Option {0}', letter);
   });
+}
+
+// UpdateQuestion and AddQuestion answer in JSON. An HTML page instead (whatever its status) comes from a firewall in front of the
+// site that refused the request: say so, with the firewall's event number if it gives one, never the page itself.
+// Returns null when the save went through. A redirect is the app's own (the session ended); the reload shows it.
+async function eqSaveFailure(res) {
+  const isHtml = (res.headers.get('content-type') ?? '').includes('text/html');
+  if (res.ok && (!isHtml || res.redirected)) return null;
+  const body = await res.text();
+  if (!isHtml) return tr('Save failed: {0}', body || 'HTTP ' + res.status);
+  if ([502, 503, 504].includes(res.status)) return tr('Save failed: {0}', 'HTTP ' + res.status);   // the server is down or restarting
+
+  const doc = new DOMParser().parseFromString(body, 'text/html');
+  doc.querySelectorAll('style, script').forEach(el => el.remove());
+  doc.querySelectorAll('*').forEach(el => el.append(' '));   // keeps the texts of neighbouring elements apart
+  const eventId = (doc.body?.textContent ?? '').match(/\b(?:attack|event|message|incident|reference|support)\s+id\s*[:#]?\s*([\w-]*\d[\w-]*)/i)?.[1];
+  const blocked = tr('Your changes were not saved: a network firewall most likely blocked them. Please contact your administrator.');
+  return eventId ? blocked + ' ' + tr('Event number: {0}', eventId) : blocked;
 }
 
 async function eqSave() {
   if (eqCurrentIndex < 0) return;
 
   const title = document.getElementById('eq_title').value.trim();
-  if (!title) {
+  // A question with parts may have no shared text of its own (exam questions often go straight into "(a)").
+  const current = QUESTIONS_DATA[eqCurrentIndex] ?? {};
+  const hasParts = !!current.id && QUESTIONS_DATA.some(x => x.groupId === current.id);
+  if (!title && !hasParts) {
     const err = document.getElementById('eq_saveError');
-    err.textContent = 'Question text is required.';
+    err.textContent = tr('Question text is required.');
     err.classList.remove('d-none');
     return;
   }
@@ -1255,8 +1505,11 @@ async function eqSave() {
   const type       = parseInt(document.getElementById('eq_type').value);
   const difficulty = document.getElementById('eq_difficulty').value;
   const answerKey  = document.getElementById('eq_answerKey').value.trim();
+  const markScheme = document.getElementById('eq_markScheme').value.trim();
   const options    = Array.from(document.querySelectorAll('#eq_optionsList .eq-option'))
                          .map(i => i.value.trim()).filter(Boolean);
+  const marks      = Math.min(100, Math.max(1, parseInt(document.getElementById('eq_marks').value, 10) || 1));
+  const requireDrawing = document.getElementById('eq_requireDrawing').checked;
 
   // Preserve fields this form doesn't expose — an id/groupId/requireWork
   // dropped here would silently un-group a subpoint or reset its toggle.
@@ -1271,6 +1524,12 @@ async function eqSave() {
     imagePath:          eqImagePath,
     answerKeyImagePath: eqAnswerKeyImagePath,
     requireWork:        original.requireWork ?? false,
+    marks,
+    requireDrawing,
+    markScheme:         markScheme || null,
+    syllabusTopicId:    (window.SyllabusPicker && document.getElementById('syllabusPicker'))
+                          ? SyllabusPicker.mount(document.getElementById('syllabusPicker')).get() : (original.syllabusTopicId ?? null),
+    explanation:        original.explanation ?? null,
     groupId:            original.groupId ?? null,
     // A diagram hint is only useful until the real image is attached; a
     // validation warning is only useful until the teacher has reviewed and
@@ -1280,26 +1539,32 @@ async function eqSave() {
   };
 
   const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value ?? '';
-  const fd = new FormData();
+  // A plain form, not FormData: a firewall's file filter takes the parts of a multipart form for uploaded files.
+  const fd = new URLSearchParams();
   fd.append('index', eqCurrentIndex);
   fd.append('questionJson', JSON.stringify(questionObj));
   fd.append('__RequestVerificationToken', token);
 
   const btn = document.querySelector('#editPanel .btn-primary');
   btn.disabled = true;
-  btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Saving…';
+  btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>' + tr('Saving…');
 
+  let failure;
   try {
     const res = await fetch('/Assignments/UpdateQuestion/@a.Id', { method: 'POST', body: fd });
-    if (!res.ok) throw new Error(await res.text());
+    failure = await eqSaveFailure(res);
+  } catch (err) {
+    failure = tr('Save failed: {0}', err.message);
+  }
+  if (!failure) {
     closeEditDrawer();
     location.reload();
-  } catch (err) {
+  } else {
     const errEl = document.getElementById('eq_saveError');
-    errEl.textContent = 'Save failed: ' + err.message;
+    errEl.textContent = failure;
     errEl.classList.remove('d-none');
     btn.disabled = false;
-    btn.innerHTML = '<i class="bx bx-save me-1"></i>Save changes';
+    btn.innerHTML = '<i class="bx bx-save me-1"></i>' + tr('Save changes');
   }
 }
 
@@ -1309,7 +1574,7 @@ async function eqSave() {
 // the controller can auto-attach on save.
 function openScratch(typeVal, typeLabel) {
   closeAddPanel();
-  document.getElementById('scratchModalTitle').textContent = 'New ' + typeLabel + ' question';
+  document.getElementById('scratchModalTitle').textContent = isEnglish ? 'New ' + typeLabel + ' question' : tr('New question: {0}', tr(typeLabel));
   document.getElementById('scratchFrame').src =
     '/ContentLibrary/Create?assignmentId=@a.Id&defaultType=' + typeVal;
   new bootstrap.Modal(document.getElementById('scratchModal')).show();
@@ -1328,6 +1593,8 @@ window.addEventListener('message', function(ev) {
 let pdfFile = null;
 let pdfParsedQuestions = [];
 let pdfModalInstance = null;
+let pdfSharedParents = {};      // groupKey -> id of the shared question already added for it (kept for a retry)
+let pdfReloadOnClose = false;   // some questions were added before others failed: show them once the dialog closes
 let importMode = 'pdf'; // 'pdf' | 'image'
 
 // Accepts mode: 'pdf' or 'image'
@@ -1337,6 +1604,7 @@ function openImportModal(mode) {
   pdfModalInstance = new bootstrap.Modal(document.getElementById('pdfImportModal'));
   pdfModalInstance.show();
   document.getElementById('pdfImportModal').addEventListener('hidden.bs.modal', _stopPolling);
+  document.getElementById('pdfImportModal').addEventListener('hidden.bs.modal', pdfReloadIfAdded);
   document.getElementById('pdfImportModal').addEventListener('shown.bs.modal', function onShown() {
     this.removeEventListener('shown.bs.modal', onShown);
     pdfReset();
@@ -1383,10 +1651,10 @@ function _applyImportMode() {
   const isGen   = importMode === 'generate';
 
   document.getElementById('importModalIcon').className   = cfg.icon;
-  document.getElementById('importModalTitleText').textContent = cfg.title;
-  document.getElementById('importModalDesc').textContent = cfg.desc;
-  document.getElementById('analyseLabel').textContent    = cfg.analyse;
-  document.getElementById('analysingLabel').textContent  = cfg.spinner;
+  document.getElementById('importModalTitleText').textContent = tr(cfg.title);
+  document.getElementById('importModalDesc').textContent = tr(cfg.desc);
+  document.getElementById('analyseLabel').textContent    = tr(cfg.analyse);
+  document.getElementById('analysingLabel').textContent  = tr(cfg.spinner);
 
   // File-upload controls vs. generation form
   document.getElementById('pdfDropZone').classList.toggle('d-none', isGen);
@@ -1395,7 +1663,7 @@ function _applyImportMode() {
   if (isGen) {
     genValidate();
   } else {
-    document.getElementById('dropZoneLabel').textContent = cfg.dropLabel;
+    document.getElementById('dropZoneLabel').textContent = tr(cfg.dropLabel);
     document.getElementById('fileChipIcon').className    = cfg.chipIcon;
     document.getElementById('pdfFileInput').accept       = cfg.accept;
   }
@@ -1447,11 +1715,11 @@ function pdfSetFile(f) {
   const ext = f.name.split('.').pop().toLowerCase();
   const imgExts = ['jpg','jpeg','png','webp','heic','heif','bmp','gif'];
   if (importMode === 'pdf' && ext !== 'pdf') {
-    pdfShowError('Only PDF files are supported.');
+    pdfShowError(tr('Only PDF files are supported.'));
     return;
   }
   if (importMode === 'image' && !imgExts.includes(ext)) {
-    pdfShowError('Please choose an image file (JPG, PNG, WEBP, HEIC, etc.).');
+    pdfShowError(tr('Please choose an image file (JPG, PNG, WEBP, HEIC, etc.).'));
     return;
   }
   pdfFile = f;
@@ -1514,7 +1782,7 @@ async function _pollJob(jobId) {
 
       if (data.status === 'error') {
         pdfShowStep(1);
-        pdfShowError(data.error || 'Something went wrong.');
+        pdfShowError(data.error || tr('Something went wrong.'));
         return;
       }
 
@@ -1524,7 +1792,7 @@ async function _pollJob(jobId) {
       // so go back to the first step with a message instead.
       if (pdfParsedQuestions.length === 0) {
         pdfShowStep(1);
-        pdfShowError('No questions were found. Try a different file, a smaller section of it, or adjust your request.');
+        pdfShowError(tr('No questions were found. Try a different file, a smaller section of it, or adjust your request.'));
         return;
       }
 
@@ -1533,7 +1801,7 @@ async function _pollJob(jobId) {
     } catch (err) {
       _stopPolling();
       pdfShowStep(1);
-      pdfShowError('Network error: ' + err.message);
+      pdfShowError(tr('Network error: {0}', err.message));
     }
   }, 500);
 }
@@ -1564,7 +1832,7 @@ async function pdfStartAnalysis() {
     await _pollJob(data.jobId);
   } catch (err) {
     pdfShowStep(1);
-    pdfShowError('Network error: ' + err.message);
+    pdfShowError(tr('Network error: {0}', err.message));
   }
 }
 
@@ -1580,7 +1848,7 @@ async function genStartGeneration() {
   if (types.length === 0) types.push('MultipleChoice', 'ShortAnswer');
 
   const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value;
-  const fd = new FormData();
+  const fd = new URLSearchParams();   // not FormData, see eqSave
   if (token) fd.append('__RequestVerificationToken', token);
   fd.append('topic',      topic);
   fd.append('count',      document.getElementById('genCount').value || '5');
@@ -1595,7 +1863,7 @@ async function genStartGeneration() {
     await _pollJob(data.jobId);
   } catch (err) {
     pdfShowStep(1);
-    pdfShowError('Network error: ' + err.message);
+    pdfShowError(tr('Network error: {0}', err.message));
   }
 }
 
@@ -1603,9 +1871,14 @@ function pdfEscapeHtml(s) {
   return (s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
+// The import's question types as the teacher reads them (English keeps the type names it always showed).
+const IMPORT_TYPE_NAMES = { MultipleChoice: 'Multiple choice', SingleChoice: 'Single choice', ShortAnswer: 'Short answer', OpenText: 'Open text' };
+
 function pdfBuildReviewList() {
   const list = document.getElementById('pdfQuestionList');
   list.innerHTML = '';
+  pdfSharedParents = {};
+  document.getElementById('pdfAddError').classList.add('d-none');
   pdfParsedQuestions.forEach((q, i) => {
     const badge = { MultipleChoice: 'primary', SingleChoice: 'success', ShortAnswer: 'info', OpenText: 'secondary' }[q.type] ?? 'dark';
     const item = document.createElement('label');
@@ -1614,32 +1887,36 @@ function pdfBuildReviewList() {
       <input class="form-check-input mt-1 flex-shrink-0" type="checkbox" checked value="${i}">
       <div class="flex-grow-1">
         <div class="d-flex gap-2 align-items-center mb-1">
-          <span class="badge bg-${badge}">${q.type}</span>
-          <span class="badge bg-light text-dark">${q.difficulty ?? 'Medium'}</span>
-          ${q.number ? '<span class="text-muted small">Q' + q.number + (q.groupKey && q.part ? '(' + pdfEscapeHtml(q.part) + ')' : '') + '</span>' : ''}
-          ${q.groupKey ? '<span class="badge bg-label-success">part of a shared question</span>' : ''}
+          <span class="badge bg-${badge}">${isEnglish ? q.type : tr(IMPORT_TYPE_NAMES[q.type] ?? q.type)}</span>
+          <span class="badge bg-light text-dark">${tr(q.difficulty ?? 'Medium')}</span>
+          ${q.number ? '<span class="text-muted small">' + tr('Q{0}', q.number) + (q.groupKey && q.part ? '(' + pdfEscapeHtml(q.part) + ')' : '') + '</span>' : ''}
+          ${q.marks > 0 ? '<span class="badge bg-label-info">[' + (isEnglish ? q.marks + (q.marks == 1 ? ' mark' : ' marks') : tr('{0} marks', q.marks)) + ']</span>' : ''}
+          ${q.needsDrawing ? '<span class="badge bg-label-warning"><i class="bx bx-pencil me-1"></i>' + tr('drawing') + '</span>' : ''}
+          ${q.groupKey ? '<span class="badge bg-label-success">' + tr('part of a shared question') + '</span>' : ''}
         </div>
-        ${q.groupKey && q.stem ? '<div class="small text-muted border-start ps-2 mb-1">Shared: ' + pdfEscapeHtml(q.stem) + '</div>' : ''}
+        ${q.groupKey && q.stem ? '<div class="small text-muted border-start ps-2 mb-1">' + tr('Shared:') + ' ' + pdfEscapeHtml(q.stem) + '</div>' : ''}
         <div class="small fw-semibold">${pdfEscapeHtml(q.title)}</div>
         ${q.options?.length ? '<div class="text-muted" style="font-size:.78rem;">' + q.options.slice(0,4).map(pdfEscapeHtml).join(' &bull; ') + '</div>' : ''}
-        ${q.hasDiagram ? '<div class="alert alert-warning py-1 px-2 small mt-1 mb-0"><i class="bx bx-image me-1"></i>Likely has a diagram this import couldn\'t carry over' + (q.diagramHint ? ': ' + pdfEscapeHtml(q.diagramHint) : '') + ' — attach it after adding.</div>' : ''}
-        ${q.validationWarning ? '<div class="alert alert-danger py-1 px-2 small mt-1 mb-0"><i class="bx bx-error-circle me-1"></i>Incorrect question: ' + pdfEscapeHtml(q.validationWarning) + '</div>' : ''}
+        ${q.hasDiagram ? '<div class="alert alert-warning py-1 px-2 small mt-1 mb-0"><i class="bx bx-image me-1"></i>' + (q.diagramHint ? tr('Likely has a diagram this import couldn\'t carry over: {0} — attach it after adding.', pdfEscapeHtml(q.diagramHint)) : tr('Likely has a diagram this import couldn\'t carry over — attach it after adding.')) + '</div>' : ''}
+        ${q.validationWarning ? '<div class="alert alert-danger py-1 px-2 small mt-1 mb-0"><i class="bx bx-error-circle me-1"></i>' + tr('Incorrect question:') + ' ' + pdfEscapeHtml(q.validationWarning) + '</div>' : ''}
       </div>`;
     list.appendChild(item);
   });
   const n = pdfParsedQuestions.length;
-  document.getElementById('pdfCountLabel').textContent = n + ' question' + (n !== 1 ? 's' : '') + ' found';
-  document.getElementById('pdfAddBtn').textContent = 'Add all ' + n + ' questions';
+  document.getElementById('pdfCountLabel').textContent = isEnglish ? n + ' question' + (n !== 1 ? 's' : '') + ' found' : tr('Questions found: {0}', n);
+  document.getElementById('pdfAddBtn').textContent = isEnglish ? 'Add all ' + n + ' questions' : tr('Add all ({0})', n);
   renderMath(list);   // show any $…$ math in the review list rendered
 
   // update button label on check change
   list.addEventListener('change', () => {
     const sel = list.querySelectorAll('input:checked').length;
-    document.getElementById('pdfAddBtn').textContent = 'Add selected (' + sel + ')';
+    document.getElementById('pdfAddBtn').textContent = tr('Add selected') + ' (' + sel + ')';
   });
 }
 
 function pdfBackToStep1() { pdfShowStep(1); }
+
+function pdfReloadIfAdded() { if (pdfReloadOnClose) location.reload(); }
 
 async function pdfAddSelected() {
   const list    = document.getElementById('pdfQuestionList');
@@ -1647,41 +1924,59 @@ async function pdfAddSelected() {
   const toAdd   = checked.map(i => pdfParsedQuestions[i]);
   if (!toAdd.length) return;
 
+  document.getElementById('pdfAddError').classList.add('d-none');
   document.getElementById('pdfAddBtn').disabled = true;
-  document.getElementById('pdfAddBtn').innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Adding…';
+  document.getElementById('pdfAddBtn').innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>' + tr('Adding…');
 
   // Add questions one by one via the existing AddQuestion endpoint
   const typeMap = { MultipleChoice: 1, SingleChoice: 4, ShortAnswer: 0, OpenText: 3 };
   const token   = document.querySelector('input[name="__RequestVerificationToken"]')?.value ?? '';
 
-  const sharedParents = {};   // groupKey -> id of the shared question already added for it
+  const reasons = new Set();   // why questions were not added, each reason once
+  let added = 0;
 
+  // True once the server has stored the question.
   async function addQuestionJson(obj) {
-    const fd = new FormData();
+    const fd = new URLSearchParams();   // not FormData, see eqSave
     fd.append('questionJson', JSON.stringify(obj));
     fd.append('__RequestVerificationToken', token);
-    await fetch('/Assignments/AddQuestion/@a.Id', { method: 'POST', body: fd });
+    let failure;
+    try {
+      const res = await fetch('/Assignments/AddQuestion/@a.Id', { method: 'POST', body: fd });
+      failure = res.redirected
+        ? tr('Your session has ended. Sign in again in another tab, then try again here.')
+        : await eqSaveFailure(res);
+    } catch (err) {
+      failure = tr('Network error: {0}', err.message);
+    }
+    if (failure) reasons.add(failure);
+    return !failure;
   }
 
-  for (const q of toAdd) {
+  for (const i of checked) {
+    const q = pdfParsedQuestions[i];
     // Parts the import clearly identified share one parent question (the stem and its diagram), added once
     // before the first part. Questions the import was unsure about were not grouped and are added as listed.
+    // A question that goes straight into "(a)" has no stem; its parent then carries no text of its own.
     let groupId = null;
-    if (q.groupKey && q.stem) {
-      if (!sharedParents[q.groupKey]) {
+    if (q.groupKey) {
+      if (!pdfSharedParents[q.groupKey]) {
         const sharedHint = toAdd.filter(p => p.groupKey === q.groupKey && p.hasDiagram).map(p => p.diagramHint).find(Boolean) ?? '';
-        sharedParents[q.groupKey] = genUUID();
-        await addQuestionJson({
-          id:         sharedParents[q.groupKey],
-          title:      q.stem,
+        const parentId = genUUID();
+        const parentAdded = await addQuestionJson({
+          id:         parentId,
+          title:      q.stem ?? '',
           type:       0,
           difficulty: q.difficulty ?? 'Medium',
           answerKey:  '',
           options:    [],
           diagramHint: toAdd.some(p => p.groupKey === q.groupKey && p.hasDiagram) ? sharedHint : null
         });
+        if (!parentAdded) continue;   // a part makes no sense without its shared question; both stay in the list
+        pdfSharedParents[q.groupKey] = parentId;
+        pdfReloadOnClose = true;
       }
-      groupId = sharedParents[q.groupKey];
+      groupId = pdfSharedParents[q.groupKey];
     }
 
     // Controller expects a single "questionJson" field with a JSON string
@@ -1693,13 +1988,28 @@ async function pdfAddSelected() {
       difficulty:        q.difficulty ?? 'Medium',
       answerKey:         q.answerKey ?? '',
       options:           q.options ?? [],
+      marks:             q.marks > 0 ? q.marks : 1,
+      requireDrawing:    q.needsDrawing === true,
       diagramHint:       (q.hasDiagram && !groupId) ? (q.diagramHint ?? '') : null,   // a shared diagram belongs to the shared question
       validationWarning: q.validationWarning ?? null
     };
-    const fd = new FormData();
-    fd.append('questionJson', JSON.stringify(questionObj));
-    fd.append('__RequestVerificationToken', token);
-    await fetch('/Assignments/AddQuestion/@a.Id', { method: 'POST', body: fd });
+    if (await addQuestionJson(questionObj)) {
+      added++;
+      pdfReloadOnClose = true;
+      list.querySelector(`input[value="${i}"]`)?.closest('.list-group-item').remove();   // a retry must not add it twice
+    }
+  }
+
+  if (reasons.size) {
+    const left = toAdd.length - added;
+    const errEl = document.getElementById('pdfAddError');
+    errEl.textContent = [tr('Questions added: {0}, not added: {1}. The ones not added are still in the list.', added, left), ...reasons].join(' ');
+    errEl.classList.remove('d-none');
+    errEl.scrollIntoView({ block: 'nearest' });
+    document.getElementById('pdfCountLabel').textContent = '';
+    document.getElementById('pdfAddBtn').disabled = false;
+    document.getElementById('pdfAddBtn').textContent = tr('Add selected') + ' (' + left + ')';
+    return;
   }
 
   pdfModalInstance?.hide();
@@ -1740,8 +2050,33 @@ function openLibraryModal() {
   libModalInstance.show();
   document.getElementById('libraryModal').addEventListener('shown.bs.modal', function onShown() {
     this.removeEventListener('shown.bs.modal', onShown);
+    libLoadFilters();
     libLoadQuestions();
   });
+}
+
+// Paper / Year / Topic choices: only values that some library question has.
+let libFiltersLoaded = false;
+async function libLoadFilters() {
+  if (libFiltersLoaded) return;
+  try {
+    const f = await (await fetch('/ContentLibrary/GetQuestionFilters')).json();
+    const fill = (id, items) => {
+      const sel = document.getElementById(id);
+      items.forEach(([value, label, group]) => {
+        let parent = sel;
+        if (group) {
+          parent = [...sel.querySelectorAll('optgroup')].find(g => g.label === group);
+          if (!parent) { parent = document.createElement('optgroup'); parent.label = group; sel.appendChild(parent); }
+        }
+        const o = document.createElement('option'); o.value = value; o.textContent = label; parent.appendChild(o);
+      });
+    };
+    fill('libPaper', f.papers.map(p => [p, p]));
+    fill('libYear', f.years.map(y => [String(y), String(y)]));
+    fill('libTopic', f.topics.map(t => [t.id, t.label, t.group || tr('Other')]));
+    libFiltersLoaded = true;
+  } catch (e) { console.warn('Library filters could not be loaded', e); }
 }
 
 // Load questions from API with current filters
@@ -1764,6 +2099,10 @@ async function libLoadQuestions() {
   if (grade) params.append('grade', grade);
   if (difficulty) params.append('difficulty', difficulty);
   if (search) params.append('search', search);
+  for (const [id, name] of [['libPaper', 'paper'], ['libYear', 'year'], ['libTopic', 'topicId']]) {
+    const v = document.getElementById(id).value;
+    if (v) params.append(name, v);
+  }
 
   try {
     const res = await fetch('/ContentLibrary/GetQuestions?' + params.toString());
@@ -1790,7 +2129,7 @@ async function libLoadQuestions() {
   } catch (err) {
     loading.classList.add('d-none');
     empty.classList.remove('d-none');
-    alert('Failed to load questions: ' + err.message);
+    alert(tr('Failed to load questions: {0}', err.message));
   }
 }
 
@@ -1850,21 +2189,51 @@ function libRenderQuestionList(questions) {
       <input class="form-check-input mt-1 flex-shrink-0 lib-q-checkbox" type="checkbox" value="${q.id}" onchange="libUpdateSelection()">
       <div class="flex-grow-1">
         <div class="d-flex gap-2 align-items-center mb-1 flex-wrap">
-          <span class="badge bg-${typeInfo.color}">${pdfEscapeHtml(typeInfo.label)}</span>
-          <span class="badge bg-${diffColor}">${pdfEscapeHtml(q.difficulty)}</span>
+          <span class="badge bg-${typeInfo.color}">${pdfEscapeHtml(tr(typeInfo.label))}</span>
+          <span class="badge bg-${diffColor}">${pdfEscapeHtml(tr(q.difficulty))}</span>
           ${q.subject ? '<span class="badge bg-light text-dark">' + pdfEscapeHtml(q.subject) + '</span>' : ''}
-          ${q.gradeLevel ? '<span class="badge bg-light text-dark">Grade ' + pdfEscapeHtml(String(q.gradeLevel)) + '</span>' : ''}
+          ${q.gradeLevel ? '<span class="badge bg-light text-dark">' + pdfEscapeHtml(tr('Grade {0}', q.gradeLevel)) + '</span>' : ''}
         </div>
         <div class="fw-semibold mb-1">${pdfEscapeHtml(q.title)}</div>
+        ${q.sourceLabel || q.topic ? '<div class="text-muted small lib-q-source">' + [q.sourceLabel, q.topic ? tr('Topic {0}', q.topic) : null].filter(Boolean).map(pdfEscapeHtml).join(' · ') + '</div>' : ''}
         ${optionsHtml}
+        <button type="button" class="btn btn-link btn-sm p-0 mt-1 lib-q-details-btn" aria-expanded="false" onclick="libToggleDetails(event, this)">
+          <i class="bx bx-chevron-down"></i> ${tr('Details')}
+        </button>
+        <div class="lib-q-details d-none mt-2 p-2 rounded border bg-light small">${libDetailsHtml(q, options)}</div>
       </div>`;
     list.appendChild(item);
   });
+  renderMath(list);   // $…$ in library questions shown as maths, not LaTeX
+}
+
+// The details of a library question, shown under it on demand: the shared stem, the figure, all options, marks,
+// answer key and mark scheme (teacher-only view; all text escaped, maths rendered with the list).
+function libDetailsHtml(q, options) {
+  const row = (label, html) => `<div class="mb-2"><div class="text-uppercase text-muted fw-semibold" style="font-size:.7rem;">${label}</div>${html}</div>`;
+  const text = s => `<div style="white-space:pre-line;">${pdfEscapeHtml(s)}</div>`;
+  let h = '';
+  if (q.stem) h += row(tr('Shared question'), text(q.stem));
+  if (q.imagePath) h += row(tr('Figure'), `<img src="${pdfEscapeHtml(q.imagePath)}" alt="${pdfEscapeHtml(tr('Figure of the question'))}" class="img-fluid rounded border bg-white" style="max-height:260px;" loading="lazy">`);
+  h += row(tr('Question'), text(q.title));
+  if (options.length) h += row(tr('Options'), '<ol class="mb-0 ps-3">' + options.map(o => '<li>' + pdfEscapeHtml(o) + '</li>').join('') + '</ol>');
+  if (q.marks) h += row(tr('Marks'), String(q.marks));
+  h += row(tr('Answer key'), q.answerKey ? text(q.answerKey) : '<span class="text-muted">—</span>');
+  if (q.markScheme) h += row(tr('Mark scheme'), text(q.markScheme));
+  return h;
+}
+
+// Opens or closes a question's details without ticking its checkbox (the row is a label).
+function libToggleDetails(e, btn) {
+  e.preventDefault(); e.stopPropagation();
+  const box = btn.nextElementSibling, open = box.classList.toggle('d-none') === false;
+  btn.setAttribute('aria-expanded', String(open));
+  btn.innerHTML = `<i class="bx bx-chevron-${open ? 'up' : 'down'}"></i> ${tr(open ? 'Hide details' : 'Details')}`;
 }
 
 // Update counter and badges
 function libUpdateCounter(total) {
-  document.getElementById('libCounter').textContent = total + ' question' + (total !== 1 ? 's' : '');
+  document.getElementById('libCounter').textContent = isEnglish ? total + ' question' + (total !== 1 ? 's' : '') : tr('Questions: {0}', total);
 }
 
 // Update selection state
@@ -1882,15 +2251,15 @@ function libUpdateSelection() {
 
   if (selectedCount > 0) {
     badge.classList.remove('d-none');
-    badge.textContent = selectedCount + ' selected';
+    badge.textContent = tr('{0} selected', selectedCount);
     addBtn.disabled = false;
     addCount.textContent = selectedCount;
-    footerCount.textContent = selectedCount + ' question' + (selectedCount !== 1 ? 's' : '') + ' selected';
+    footerCount.textContent = isEnglish ? selectedCount + ' question' + (selectedCount !== 1 ? 's' : '') + ' selected' : tr('Questions selected: {0}', selectedCount);
   } else {
     badge.classList.add('d-none');
     addBtn.disabled = true;
     addCount.textContent = '0';
-    footerCount.textContent = 'Select questions to add';
+    footerCount.textContent = tr('Select questions to add');
   }
 
   // Update select all checkbox state
@@ -1920,6 +2289,7 @@ function libClearFilters() {
   document.getElementById('libSubject').value = '';
   document.getElementById('libGrade').value = '';
   document.getElementById('libDifficulty').value = '';
+  for (const id of ['libPaper', 'libYear', 'libTopic']) document.getElementById(id).value = '';
   libLoadQuestions();
 }
 
@@ -1932,10 +2302,10 @@ async function libAddSelected() {
 
   const addBtn = document.getElementById('libAddBtn');
   addBtn.disabled = true;
-  addBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Adding…';
+  addBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>' + tr('Adding…');
 
   const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value ?? '';
-  const fd = new FormData();
+  const fd = new URLSearchParams();   // not FormData, see eqSave
   fd.append('questionIds', JSON.stringify(questionIds));
   fd.append('__RequestVerificationToken', token);
 
@@ -1944,18 +2314,18 @@ async function libAddSelected() {
     const data = await res.json();
     
     if (data.error) {
-      alert('Error: ' + data.error);
+      alert(tr('Error: {0}', data.error));
       addBtn.disabled = false;
-      addBtn.innerHTML = '<i class="bx bx-plus me-1"></i>Add selected (<span id="libAddCount">' + questionIds.length + '</span>)';
+      addBtn.innerHTML = '<i class="bx bx-plus me-1"></i>' + tr('Add selected') + ' (<span id="libAddCount">' + questionIds.length + '</span>)';
       return;
     }
 
     libModalInstance?.hide();
     location.reload();
   } catch (err) {
-    alert('Failed to add questions: ' + err.message);
+    alert(tr('Failed to add questions: {0}', err.message));
     addBtn.disabled = false;
-    addBtn.innerHTML = '<i class="bx bx-plus me-1"></i>Add selected (<span id="libAddCount">' + questionIds.length + '</span>)';
+    addBtn.innerHTML = '<i class="bx bx-plus me-1"></i>' + tr('Add selected') + ' (<span id="libAddCount">' + questionIds.length + '</span>)';
   }
 }
 </script>

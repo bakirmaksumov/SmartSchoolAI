@@ -1,0 +1,838 @@
+{
+ "chapter": "ps1-probability",
+ "exercise": "4C",
+ "section": "4.3",
+ "version": 1,
+ "title": "Exercise 4C",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 4,
+  "exercise": "Exercise 4C",
+  "printed": [
+   102,
+   106
+  ],
+  "pdf": [
+   114,
+   118
+  ],
+  "answers": {
+   "printed": [
+    231,
+    232,
+    233,
+    234
+   ],
+   "pdf": [
+    243,
+    244,
+    245,
+    246
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Using a tree diagram, find the probability that exactly one head is obtained when two fair coins are tossed.",
+   "parts": [
+    {
+     "id": "q1",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\frac{1}{2}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Two ordinary fair dice are rolled. Using a possibility diagram, find the probability of obtaining:",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "two 6s",
+     "answer": "$\\frac{1}{36}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/36"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "two even numbers",
+     "answer": "$\\frac{1}{4}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/4"
+      }
+     }
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "two numbers whose product is 6.",
+     "answer": "$\\frac{1}{9}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/9"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "It is known that $8\\%$ of all new FunX cars develop a mechanical fault within a year and that $15\\%$ independently develop an electrical fault within a year. Find the probability that within a year a new FunX car develops:",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "both types of fault",
+     "answer": "0.012",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.012"
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "neither type of fault.",
+     "answer": "0.782",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.782",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "A certain horse has a $70\\%$ chance of winning any particular race. Find the probability that it wins exactly one of its next two races.",
+   "parts": [
+    {
+     "id": "q4",
+     "label": "",
+     "prompt": "",
+     "answer": "0.42",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.42"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "The probabilities that a team wins, draws or loses any particular game are $0.6$, $0.1$ and $0.3$, respectively.",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "Find the probability that the team wins at least one of its next two games.",
+     "answer": "0.84",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.84"
+      }
+     }
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "If $2$ points are awarded for a win, $1$ point for a draw and $0$ points for a loss, find the probability that the team scores a total of more than $1$ point in its next two games.",
+     "answer": "0.85",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.85"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "On any particular day, there is a $30\\%$ chance of snow in Slushly. Find the probability that it snows there on:",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "none of the next $3$ days",
+     "answer": "0.343",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.343",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "exactly one of the next $3$ days.",
+     "answer": "0.441",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.441",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": "M",
+   "stem": "Fatima will enter three sporting events at the weekend.\nHer chances of winning each of them are shown in the following table.\n$$\\begin{array}{|l|c|c|c|}\\hline \\text{Event} & \\text{Shot put} & \\text{Javelin} & \\text{Discus} \\\\ \\hline \\text{Chance of winning} & 85\\% & 40\\% & 64\\% \\\\ \\hline\\end{array}$$",
+   "parts": [
+    {
+     "id": "q7ai",
+     "label": "a i",
+     "prompt": "Assuming that the three events are independent, find the probability that Fatima wins: the shot put and discus",
+     "answer": "0.544",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.544",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q7aii",
+     "label": "a ii",
+     "prompt": "the shot put and discus only",
+     "answer": "0.3264",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.3264"
+      }
+     }
+    },
+    {
+     "id": "q7aiii",
+     "label": "a iii",
+     "prompt": "exactly two of these events.",
+     "answer": "0.4872",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.4872"
+      }
+     }
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "What does 'the three events are independent' mean here? Give a reason why this may not be true in real life.",
+     "answer": "The result in any event has no effect on probabilities in other events.\nE.g. winning one event may increase an athlete's confidence in others.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "A fair six-sided spinner, $P$, has edges marked $0, 1, 2, 2, 3$ and $4$.\nA fair four-sided spinner, $Q$, has edges marked $0, -1, -1$ and $-2$.\nEach spinner is spun once and the numbers on which they come to rest are added together to give the score, $S$. Find:",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "$\\text{P}(S=2)$",
+     "answer": "$\\frac{5}{24}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(S = 2) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "5/24"
+      }
+     }
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "$\\text{P}(S^2=1)$",
+     "answer": "$\\frac{3}{8}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(S^2 = 1) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "3/8"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": "M",
+   "stem": "Letters and packages can take up to $2$ days to be delivered by Speedipost couriers. The following table shows the percentage of items delivered at certain times after sending.\n$$\\begin{array}{|l|c|c|c|}\\hline  & \\text{Same day} & \\text{After 1 day} & \\text{After 2 days} \\\\ \\hline \\text{Letter} & 40\\% & 50\\% & 10\\% \\\\ \\hline \\text{Package} & 15\\% & 55\\% & 30\\% \\\\ \\hline\\end{array}$$",
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "a",
+     "prompt": "Is there any truth in the statement 'If you post $10$ letters on Monday then only nine of them will be delivered before Wednesday'? Give a reason for your answer.",
+     "answer": "Untrue. Any number from $0$ to $10$ may be delivered; $9$ is the average.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q9b",
+     "label": "b",
+     "prompt": "Find the probability that when three letters are posted on Monday, none of them are delivered on Tuesday.",
+     "answer": "0.125",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.125",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q9c",
+     "label": "c",
+     "prompt": "Find the probability that when a letter and a package are posted together, the letter arrives at least $1$ day before the package.",
+     "answer": "0.49",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.49"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "The following histogram represents the results of a national survey on bus departure delay times.\nTwo buses are selected at random. Calculate an estimate of the probability that:",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/4C-q10.png",
+     "alt": "Histogram with Delay time (min) on horizontal axis and Frequency density (% of buses per minute) on vertical axis."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "both departures were delayed by less than $4$ minutes",
+     "answer": "$\\frac{9}{25} \\text{ or } 0.36$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "9/25"
+      }
+     }
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "at least one of the buses departed more than $7$ minutes late.",
+     "answer": "$\\frac{111}{400} \\text{ or } 0.2775$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "111/400"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "Praveen wants to speak on the telephone to his friend. When his friend's phone rings, he answers it with constant probability $0.6$. If Praveen's friend doesn't answer his phone, Praveen will call later, but he will only try four times altogether. Find the probability that Praveen speaks with his friend:",
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "after making fewer than three calls",
+     "answer": "0.84",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.84"
+      }
+     }
+    },
+    {
+     "id": "q11b",
+     "label": "b",
+     "prompt": "on the telephone on this occasion.",
+     "answer": "0.9744",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.9744"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": null,
+   "stem": "Each morning, Ruma randomly selects and buys one of the four newspapers available at her local shop. Find the probability that she buys:",
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "a",
+     "prompt": "the same newspaper on two consecutive mornings",
+     "answer": "$\\frac{1}{4}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/4"
+      }
+     }
+    },
+    {
+     "id": "q12b",
+     "label": "b",
+     "prompt": "three different newspapers on three consecutive mornings.",
+     "answer": "$\\frac{3}{8}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "3/8"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": null,
+   "stem": "A coin is biased such that the probability that three tosses all result in heads is $\\frac{125}{512}$. Find the probability of obtaining no heads with three tosses of the coin.",
+   "parts": [
+    {
+     "id": "q13",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\frac{27}{512}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "27/512"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "tag": null,
+   "stem": "In a group of five men and four women, there are three pairs of male and female business partners and three teachers, where no teacher is in a business partnership. One man and one woman are selected at random.\nFind the probability that they are:",
+   "parts": [
+    {
+     "id": "q14a",
+     "label": "a",
+     "prompt": "both teachers",
+     "answer": "0.1",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.1"
+      }
+     }
+    },
+    {
+     "id": "q14b",
+     "label": "b",
+     "prompt": "in a business partnership with each other",
+     "answer": "0.15",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.15"
+      }
+     }
+    },
+    {
+     "id": "q14c",
+     "label": "c",
+     "prompt": "each in a business partnership but not with each other.",
+     "answer": "0.3",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "tag": "PS",
+   "stem": "A biased die in the shape of a pyramid has five faces marked $1, 2, 3, 4$ and $5$. The possible scores are $1, 2, 3, 4$ and $5$ and $\\text{P}(x) = \\frac{k-x}{25}$, where $k$ is a constant.",
+   "parts": [
+    {
+     "id": "q15ai",
+     "label": "a i",
+     "prompt": "Find, in terms of $k$, the probability of scoring: $5$",
+     "answer": "$\\frac{k-5}{25}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "(k-5)/25"
+      }
+     }
+    },
+    {
+     "id": "q15aii",
+     "label": "a ii",
+     "prompt": "less than $3$.",
+     "answer": "$\\frac{2k-3}{25}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "(2k-3)/25"
+      }
+     }
+    },
+    {
+     "id": "q15b",
+     "label": "b",
+     "prompt": "The die is rolled three times and the scores are added together. Evaluate $k$ and find the probability that the sum of the three scores is less than $5$.",
+     "answer": "$k = 8; \\frac{49}{625}$",
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      },
+      {
+       "id": "prob",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "8"
+      },
+      "prob": {
+       "value": "49/625"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "tag": "PS",
+   "stem": "A game board is shown in the diagram.\nPlayers take turns to roll an ordinary fair die, then move their counters forward from 'start' a number of squares equal to the number rolled with the die. If a player's counter ends its move on a coloured square, then it is moved back to the start.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/4C-q16.png",
+     "alt": "Game board with squares numbered 1 to 18. Squares 2, 7, 12, 16 are coloured red."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q16ai",
+     "label": "a i",
+     "prompt": "Find the probability that a player's counter is on 'start' after rolling the die: once",
+     "answer": "$\\frac{1}{6}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/6"
+      }
+     }
+    },
+    {
+     "id": "q16aii",
+     "label": "a ii",
+     "prompt": "twice.",
+     "answer": "$\\frac{2}{9}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2/9"
+      }
+     }
+    },
+    {
+     "id": "q16bi",
+     "label": "b i",
+     "prompt": "Find the probability that after rolling the die three times, a player's counter is on: $18$",
+     "answer": "0",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0"
+      }
+     }
+    },
+    {
+     "id": "q16bii",
+     "label": "b ii",
+     "prompt": "$17$",
+     "answer": "$\\frac{1}{108}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/108"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

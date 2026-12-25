@@ -20,6 +20,9 @@
 (function () {
   'use strict';
 
+  // tr('Step {0}', 2): the text in the user's language (window.t, set by the layout), English otherwise.
+  function tr(s) { var a = arguments; return window.t ? window.t.apply(null, a) : String(s).replace(/\{(\d+)\}/g, function (m, i) { return a[+i + 1]; }); }
+
   document.addEventListener('DOMContentLoaded', function () {
     var lists = document.querySelectorAll('.type-steps-list');
     if (lists.length === 0) return;
@@ -81,7 +84,7 @@
       '<input type="text" class="form-control type-step-input" autocomplete="off" spellcheck="false" />' +
       '<button type="button" class="btn btn-sm btn-outline-danger type-step-del"><i class="bx bx-trash"></i></button>';
     row.querySelector('.hw-step-num').textContent = number;
-    row.querySelector('.type-step-input').setAttribute('aria-label', 'Step ' + number);
+    row.querySelector('.type-step-input').setAttribute('aria-label', tr('Step {0}', number));
     seedStep(row, stored || '');
 
     row.querySelector('.type-step-del').addEventListener('click', function () {
@@ -126,7 +129,7 @@
   function renumberSteps(list) {
     list.querySelectorAll('.hw-step-row').forEach(function (row, i) {
       row.querySelector('.hw-step-num').textContent = i + 1;
-      row.querySelector('.type-step-input').setAttribute('aria-label', 'Step ' + (i + 1));
+      row.querySelector('.type-step-input').setAttribute('aria-label', tr('Step {0}', i + 1));
     });
   }
 
@@ -174,13 +177,13 @@
     var steps = collectSteps(list);
 
     if (steps.length === 0) {
-      renderError(resultsBox, 'Write your working first — at least one step.');
+      renderError(resultsBox, tr('Write your working first — at least one step.'));
       return;
     }
 
     var original = btn.innerHTML;
     btn.disabled = true;
-    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Checking…';
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>' + tr('Checking…');
     if (resultsBox) resultsBox.innerHTML = '';
 
     var restoreBtn = function () { btn.disabled = false; btn.innerHTML = original; };
@@ -194,7 +197,7 @@
     };
 
     try {
-      var fd = new FormData();
+      var fd = new URLSearchParams();   // text only: a plain form, never FormData (a firewall's file filter blocks it as an upload)
       fd.append('assignmentId', document.getElementById('assignmentId').value);
       fd.append('questionIndex', qIndex);
       fd.append('stepsJson', JSON.stringify(steps));
@@ -203,7 +206,7 @@
 
       var res = await fetch('/Student/SubmitTypedSteps', { method: 'POST', body: fd });
       var data = await res.json();
-      if (!data.success) throw new Error(data.error || 'Evaluation failed.');
+      if (!data.success) throw new Error(data.error || tr('Evaluation failed.'));
 
       // Grading runs in the background (grade + a second-opinion pass). Poll for it,
       // and — since this flow has no loading screen — play a game in the meantime.
@@ -219,7 +222,7 @@
           onError: function (msg) { renderError(resultsBox, msg); restoreBtn(); }
         });
       } else {
-        renderError(resultsBox, 'Could not check your work. Please try again.');
+        renderError(resultsBox, tr('Could not check your work. Please try again.'));
         restoreBtn();
       }
     } catch (err) {
@@ -241,7 +244,7 @@
     // that question's own score.
     var html =
       '<div class="alert alert-' + (correct ? 'success' : 'warning') + ' py-2 px-3">' +
-        '<strong>' + (correct ? '✅ Correct' : '❌ Not correct') + '</strong>' +
+        '<strong>' + (correct ? '✅ ' + tr('Correct') : '❌ ' + tr('Not correct')) + '</strong>' +
         (data.summary ? '<div class="small mt-1">' + escapeHtml(readable(data.summary)) + '</div>' : '') +
       '</div>';
 
@@ -250,14 +253,14 @@
       var ok = (s.status || '').toLowerCase() === 'correct';
       // The reason sits directly under the step as ordinary text, so it reads on a phone
       // (a hover tooltip never does). The first wrong step is marked as where to start.
-      var badge = (!ok && firstMistake) ? ' <span class="badge bg-label-danger hw-first-mistake">First mistake</span>' : '';
+      var badge = (!ok && firstMistake) ? ' <span class="badge bg-label-danger hw-first-mistake">' + tr('First mistake') + '</span>' : '';
       if (!ok) firstMistake = false;
       html +=
         '<div class="hw-result-step ' + (ok ? 'correct' : 'incorrect') + '">' +
-          '<div class="hw-step-text">' + (ok ? '✅' : '❌') + ' Step ' + s.number + ': ' + escapeHtml(readable(s.text)) + badge + '</div>' +
+          '<div class="hw-step-text">' + (ok ? '✅' : '❌') + ' ' + tr('Step {0}:', s.number) + ' ' + escapeHtml(readable(s.text)) + badge + '</div>' +
           (!ok && s.explanation ? '<div class="hw-step-reason">' + escapeHtml(readable(s.explanation)) + '</div>' : '') +
           (!ok ? '<button type="button" class="btn btn-sm btn-outline-primary mt-1 type-step-help" data-step-index="' + i + '">' +
-                   '<i class="bx bx-help-circle me-1"></i>Get help</button>' : '') +
+                   '<i class="bx bx-help-circle me-1"></i>' + tr('Get help') + '</button>' : '') +
         '</div>';
     });
 
@@ -332,11 +335,11 @@
         var qIndex = modalEl.dataset.qindex;
         var message = document.getElementById('reportProblemText').value.trim();
         var status = document.getElementById('reportProblemStatus');
-        if (!message) { status.className = 'small mt-2 text-danger'; status.textContent = 'Please describe the problem.'; return; }
+        if (!message) { status.className = 'small mt-2 text-danger'; status.textContent = tr('Please describe the problem.'); return; }
 
         sendBtn.disabled = true;
         try {
-          var fd = new FormData();
+          var fd = new URLSearchParams();   // text only: a plain form, never FormData (a firewall's file filter blocks it as an upload)
           fd.append('assignmentId', document.getElementById('assignmentId').value);
           fd.append('questionIndex', qIndex);
           fd.append('message', message);
@@ -344,10 +347,10 @@
 
           var res = await fetch('/Student/ReportQuestionProblem', { method: 'POST', body: fd });
           var data = await res.json();
-          if (!data.success) throw new Error(data.error || 'Could not send the report.');
+          if (!data.success) throw new Error(data.error || tr('Could not send the report.'));
 
           status.className = 'small mt-2 text-success';
-          status.textContent = 'Thanks — your teacher will see this.';
+          status.textContent = tr('Thanks — your teacher will see this.');
           setTimeout(function () { if (modal) modal.hide(); }, 900);
         } catch (err) {
           status.className = 'small mt-2 text-danger';

@@ -1,0 +1,100 @@
+{
+  "id": "1.1",
+  "complete": true,
+  "pages": [
+    18,
+    19
+  ],
+  "problem": [
+    {
+      "text": "Experience has shown that drivers on a Formula 1 racetrack simulator crash 40% of the time. Zander decides to run a simulator training programme to reduce the number of crashes. To evaluate the effectiveness of the training programme, Zander allows 20 drivers, one by one, to use the simulator. Zander counts how many of the drivers crash."
+    },
+    {
+      "text": "Four drivers crash. Test the effectiveness of Zander’s simulation training programme at the 5% level of significance."
+    }
+  ],
+  "answer": [
+    {
+      "text": "Let $X$ be ‘the number of drivers that crash’.",
+      "note": "Define a random variable and its parameters. Define the null and alternative hypotheses.\nThe null hypothesis is the current value of $p$; the alternative hypothesis is training is effective, so $p$ is smaller than 0.4.\nThe null hypothesis, $\\mathrm{H}_0$, is the assumption that there is no difference between the usual outcome and what you are testing. The usual outcome is crashing 40% of the time; that is, $p = 0.4$. The alternative hypothesis, $\\mathrm{H}_1$, is $p < 0.4$ since Zander’s training programme aims to reduce the probability of crashes."
+    },
+    {
+      "text": "Then $X \\sim \\mathrm{B}(20, 0.4)$."
+    },
+    {
+      "text": "$\\mathrm{H}_0$: $p = 0.4$",
+      "gap": true
+    },
+    {
+      "text": "$\\mathrm{H}_1$: $p < 0.4$"
+    },
+    {
+      "text": "Four drivers crash; you calculate the test statistic,",
+      "note": "The test statistic is the calculated probability using sample data in a hypothesis test.\nYou compare your calculated test statistic with what is the expected outcome from the null hypothesis.",
+      "gap": true
+    },
+    {
+      "text": "the region $\\mathrm{P}(X \\leqslant 4)$:"
+    },
+    {
+      "text": "$\\mathrm{P}(X \\leqslant 4) = \\binom{20}{0}0.4^0 0.6^{20} + \\binom{20}{1}0.4^1 0.6^{19}$"
+    },
+    {
+      "text": "$+ \\binom{20}{2}0.4^2 0.6^{18} + \\binom{20}{3}0.4^3 0.6^{17} + \\binom{20}{4}0.4^4 0.6^{16}$"
+    },
+    {
+      "text": "$= 0.050952 = 5.10\\%$"
+    },
+    {
+      "text": "$\\mathrm{P}(X \\leqslant 4) > 5\\%$, so 4 is not a critical value.",
+      "note": "Compare the calculated probability with the percentage significance level. Decide to accept or reject the null hypothesis and comment in context.\nIn this case, the calculated probability must be less than the percentage significance level to say there is sufficient evidence to reject the null hypothesis.\nYour conclusion should be in context of the original question.",
+      "gap": true
+    },
+    {
+      "text": "Therefore, accept $\\mathrm{H}_0$. There is insufficient evidence at the"
+    },
+    {
+      "text": "5% significance level to suggest that the proportion"
+    },
+    {
+      "text": "of drivers crashing their simulators has decreased."
+    },
+    {
+      "text": "Consider this alternative scenario: suppose only three of the 20 drivers crashed after attending Zander’s simulator",
+      "gap": true
+    },
+    {
+      "text": "training programme. At the 5% level of significance, what would you conclude?"
+    },
+    {
+      "text": "Answer",
+      "gap": true
+    },
+    {
+      "text": "$\\mathrm{P}(X \\leqslant 3) = \\binom{20}{0}0.4^0 0.6^{20} + \\binom{20}{1}0.4^1 0.6^{19}$",
+      "note": "This is less than the percentage significance level.\nAt the 5% level of significance there is sufficient evidence to reject $\\mathrm{H}_0$ and accept $\\mathrm{H}_1$.\nThe evidence suggests that the proportion of drivers that crash has decreased and the simulator training programme is effective."
+    },
+    {
+      "text": "$+ \\binom{20}{2}0.4^2 0.6^{18} + \\binom{20}{3}0.4^3 0.6^{17} = 0.01596$"
+    },
+    {
+      "text": "$\\mathrm{P}(X \\leqslant 3) = 1.6\\% < 5\\%$",
+      "gap": true
+    },
+    {
+      "text": "Consider this alternative scenario: suppose four drivers crashed and you were testing the effectiveness of Zander’s",
+      "gap": true
+    },
+    {
+      "text": "simulator training programme at the 10% level of significance."
+    },
+    {
+      "text": "Answer",
+      "gap": true
+    },
+    {
+      "text": "$\\mathrm{P}(X \\leqslant 4) = 5.10\\% < 10\\%$",
+      "note": "As this is less than the percentage significance level, you reject $\\mathrm{H}_0$ and accept $\\mathrm{H}_1$. At the 10% significance level you can conclude that there is sufficient evidence to say the simulator training programme is effective."
+    }
+  ]
+}

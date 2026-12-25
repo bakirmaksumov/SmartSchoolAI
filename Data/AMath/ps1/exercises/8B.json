@@ -1,0 +1,859 @@
+{
+ "chapter": "ps1-normal-distribution",
+ "exercise": "8B",
+ "section": "8.2",
+ "version": 1,
+ "title": "Exercise 8B",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 8,
+  "exercise": "Exercise 8B",
+  "printed": [
+   199,
+   202
+  ],
+  "pdf": [
+   211,
+   214
+  ],
+  "answers": {
+   "printed": [
+    242
+   ],
+   "pdf": [
+    254
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Given that $Z \\sim \\text{N}(0, 1)$, find the following probabilities correct to 3 significant figures.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$\\text{P}(Z < 0.567)$",
+     "answer": "$0.715$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.715",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$\\text{P}(Z \\leqslant 2.468)$",
+     "answer": "$0.993$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.993",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$\\text{P}(Z > -1.53)$",
+     "answer": "$0.937$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.937",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "$\\text{P}(Z \\geqslant -0.077)$",
+     "answer": "$0.531$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.531",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q1e",
+     "label": "e",
+     "prompt": "$\\text{P}(Z > 0.817)$",
+     "answer": "$0.207$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.207",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q1f",
+     "label": "f",
+     "prompt": "$\\text{P}(Z \\geqslant 2.009)$",
+     "answer": "$0.0224$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.0224",
+       "sf": 3,
+       "tol": 0.0001
+      }
+     }
+    },
+    {
+     "id": "q1g",
+     "label": "g",
+     "prompt": "$\\text{P}(Z < -1.75)$",
+     "answer": "$0.0401$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.0401",
+       "sf": 3,
+       "tol": 0.0001
+      }
+     }
+    },
+    {
+     "id": "q1h",
+     "label": "h",
+     "prompt": "$\\text{P}(Z \\leqslant -0.013)$",
+     "answer": "$0.495$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.495",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q1i",
+     "label": "i",
+     "prompt": "$\\text{P}(Z < 1.96)$",
+     "answer": "$0.975$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.975",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q1j",
+     "label": "j",
+     "prompt": "$\\text{P}(Z > 2.576)$",
+     "answer": "$0.005$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.005",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "The random variable $Z$ is normally distributed with mean $0$ and variance $1$. Find the following probabilities, correct to 3 significant figures.",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "$\\text{P}(1.5 < Z < 2.5)$",
+     "answer": "$0.0606$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.0606",
+       "sf": 3,
+       "tol": 0.0001
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "$\\text{P}(0.046 < Z < 1.272)$",
+     "answer": "$0.380$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.380",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "$\\text{P}(1.645 < Z < 2.326)$",
+     "answer": "$0.0400$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.0400",
+       "sf": 3,
+       "tol": 0.0001
+      }
+     }
+    },
+    {
+     "id": "q2d",
+     "label": "d",
+     "prompt": "$\\text{P}(-2.807 < Z < -1.282)$",
+     "answer": "$0.0975$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.0975",
+       "sf": 3,
+       "tol": 0.0001
+      }
+     }
+    },
+    {
+     "id": "q2e",
+     "label": "e",
+     "prompt": "$\\text{P}(-1.777 < Z < -0.746)$",
+     "answer": "$0.190$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.190",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q2f",
+     "label": "f",
+     "prompt": "$\\text{P}(-1.008 < Z < -0.337)$",
+     "answer": "$0.211$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.211",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q2g",
+     "label": "g",
+     "prompt": "$\\text{P}(-1.2 < Z < 1.2)$",
+     "answer": "$0.770$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.770",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q2h",
+     "label": "h",
+     "prompt": "$\\text{P}(-1.667 < Z < 2.667)$",
+     "answer": "$0.948$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.948",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q2i",
+     "label": "i",
+     "prompt": "$\\text{P}\\left(-\\frac{3}{4} \\leqslant Z < \\frac{8}{5}\\right)$",
+     "answer": "$0.719$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.719",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q2j",
+     "label": "j",
+     "prompt": "$\\text{P}\\left(\\sqrt{2} \\leqslant Z < \\sqrt{5}\\right)$",
+     "answer": "$0.066$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.066",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Given that $Z \\sim \\text{N}(0, 1)$, find the value of $k$, given that:",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "$\\text{P}(Z < k) = 0.9087$",
+     "answer": "$k = 1.333$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1.333",
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "$\\text{P}(Z < k) = 0.5442$",
+     "answer": "$k = 0.111$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.111",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q3c",
+     "label": "c",
+     "prompt": "$\\text{P}(Z > k) = 0.2743$",
+     "answer": "$k = 0.600$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.600",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q3d",
+     "label": "d",
+     "prompt": "$\\text{P}(Z > k) = 0.0298$",
+     "answer": "$k = 1.884$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1.884",
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q3e",
+     "label": "e",
+     "prompt": "$\\text{P}(Z < k) = 0.25$",
+     "answer": "$k = -0.674$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-0.674",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q3f",
+     "label": "f",
+     "prompt": "$\\text{P}(Z < k) = 0.3552$",
+     "answer": "$k = -0.371$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-0.371",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q3g",
+     "label": "g",
+     "prompt": "$\\text{P}(Z > k) = 0.9296$",
+     "answer": "$k = -1.473$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-1.473",
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q3h",
+     "label": "h",
+     "prompt": "$\\text{P}(Z > k) = 0.648$",
+     "answer": "$k = -0.380$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-0.380",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q3i",
+     "label": "i",
+     "prompt": "$\\text{P}(-k < Z < k) = 0.9128$",
+     "answer": "$k = 1.71$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1.71",
+       "sf": 3,
+       "tol": 0.01
+      }
+     }
+    },
+    {
+     "id": "q3j",
+     "label": "j",
+     "prompt": "$\\text{P}(-k < Z < k) = 0.6994$",
+     "answer": "$k = 1.035$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1.035",
+       "tol": 0.001
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "Find the value of $c$ in each of the following where $Z$ has a normal distribution with $\\mu = 0$ and $\\sigma^2 = 1$.",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "$\\text{P}(c < Z < 1.638) = 0.2673$",
+     "answer": "$c = 0.473$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "c ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.473",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "$\\text{P}(c < Z < 2.878) = 0.4968$",
+     "answer": "$c = 0.003$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "c ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.003",
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q4c",
+     "label": "c",
+     "prompt": "$\\text{P}(1 < Z < c) = 0.1408$",
+     "answer": "$c = 2.10$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "c ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2.10",
+       "sf": 3,
+       "tol": 0.01
+      }
+     }
+    },
+    {
+     "id": "q4d",
+     "label": "d",
+     "prompt": "$\\text{P}(0.109 < Z < c) = 0.35$",
+     "answer": "$c = 1.245$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "c ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1.245",
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q4e",
+     "label": "e",
+     "prompt": "$\\text{P}(c < Z < 2) = 0.6687$",
+     "answer": "$c = -0.500$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "c ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-0.500",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q4f",
+     "label": "f",
+     "prompt": "$\\text{P}(c < Z < 1.85) = 0.9516$",
+     "answer": "$c = -2.14$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "c ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-2.14",
+       "sf": 3,
+       "tol": 0.01
+      }
+     }
+    },
+    {
+     "id": "q4g",
+     "label": "g",
+     "prompt": "$\\text{P}(-1.221 < Z < c) = 0.888$",
+     "answer": "$c = 3.09$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "c ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "3.09",
+       "sf": 3,
+       "tol": 0.01
+      }
+     }
+    },
+    {
+     "id": "q4h",
+     "label": "h",
+     "prompt": "$\\text{P}(-0.674 < Z < c) = 0.725$",
+     "answer": "$c = 1.96$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "c ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1.96",
+       "sf": 3,
+       "tol": 0.01
+      }
+     }
+    },
+    {
+     "id": "q4i",
+     "label": "i",
+     "prompt": "$\\text{P}(-2.63 < Z < c) = 0.6861$",
+     "answer": "$c = 0.497$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "c ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.497",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q4j",
+     "label": "j",
+     "prompt": "$\\text{P}(-2.7 < Z < c) = 0.0252$",
+     "answer": "$c = -1.90$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "c ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-1.90",
+       "sf": 3,
+       "tol": 0.01
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

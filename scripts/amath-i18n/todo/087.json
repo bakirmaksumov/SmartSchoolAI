@@ -1,0 +1,212 @@
+{
+ "glossary": {
+  "simultaneous equations": {
+   "uz": "tenglamalar sistemasi",
+   "ru": "система уравнений"
+  },
+  "completing the square": {
+   "uz": "to‘la kvadrat ajratish",
+   "ru": "выделение полного квадрата"
+  },
+  "normal (to a curve)": {
+   "uz": "normal",
+   "ru": "нормаль"
+  },
+  "normal distribution": {
+   "uz": "normal taqsimot",
+   "ru": "нормальное распределение"
+  },
+  "quadratic formula": {
+   "uz": "kvadrat tenglama ildizlari formulasi",
+   "ru": "формула корней квадратного уравнения"
+  },
+  "fair (coin, die)": {
+   "uz": "simmetrik (tanga, kubik)",
+   "ru": "правильный (монета, кубик)"
+  },
+  "range (of data)": {
+   "uz": "variatsiya kengligi",
+   "ru": "размах"
+  },
+  "random variable": {
+   "uz": "tasodifiy miqdor",
+   "ru": "случайная величина"
+  },
+  "population": {
+   "uz": "bosh to‘plam",
+   "ru": "генеральная совокупность (генеральное множество)"
+  },
+  "factorise": {
+   "uz": "ko‘paytuvchilarga ajratmoq",
+   "ru": "разложить на множители"
+  },
+  "perimeter": {
+   "uz": "perimetr",
+   "ru": "периметр"
+  },
+  "selection": {
+   "uz": "tanlash",
+   "ru": "выбор"
+  },
+  "equation": {
+   "uz": "tenglama",
+   "ru": "уравнение"
+  },
+  "variable": {
+   "uz": "o‘zgaruvchi",
+   "ru": "переменная"
+  },
+  "constant": {
+   "uz": "o‘zgarmas",
+   "ru": "постоянная"
+  },
+  "variance": {
+   "uz": "dispersiya",
+   "ru": "дисперсия"
+  },
+  "biased": {
+   "uz": "nosimmetrik",
+   "ru": "несимметричный"
+  },
+  "sample": {
+   "uz": "tanlanma",
+   "ru": "выборка"
+  },
+  "range": {
+   "uz": "qiymatlar sohasi",
+   "ru": "множество значений"
+  },
+  "curve": {
+   "uz": "egri chiziq",
+   "ru": "кривая"
+  },
+  "root": {
+   "uz": "ildiz",
+   "ru": "корень"
+  },
+  "area": {
+   "uz": "yuza",
+   "ru": "площадь"
+  },
+  "data": {
+   "uz": "ma’lumotlar",
+   "ru": "данные"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t09540": "Exactly normal for a normal population; approximately for large ⟦0⟧.",
+  "t09541": "Central limit theorem",
+  "t09542": "⟦0⟧ large",
+  "t09543": "The mean of a large sample is approximately normal whatever the population.",
+  "t09544": "Normal probabilities and variances of sums.",
+  "t09545": "Find ⟦0⟧.",
+  "t09546": "Find ⟦0⟧, to 3 s.f.",
+  "t09547": "⟦0⟧ has variance 324. Find the variance of the sum of 4 independent values.",
+  "t09548": "Introduction to sampling",
+  "t09549": "A sample should represent the population. Random selection removes the choice — and so the bias — of whoever is sampling.",
+  "t09550": "Biased methods",
+  "t09551": "People at one canteen table, readers who choose to reply, dice sums for children 1–12.",
+  "t09552": "Random numbers",
+  "t09553": "Number the population; read digits in groups; ignore numbers out of range and repeats.",
+  "t09554": "Calculator method",
+  "t09555": "Multiply a random number in ⟦0⟧ by ⟦1⟧ and round up.",
+  "t09556": "Why sample",
+  "t09557": "Cost, time, or because testing destroys the item.",
+  "t09558": "Choose 5 of 82 students using the digits 583104 291776 049228.",
+  "t09559": "Pairs: 58, 31, 04, 29, 17, 76, …",
+  "t09560": "Read two digits at a time.",
+  "t09561": "Students 58, 31, 4, 29, 17",
+  "t09562": "All within 1–82, no repeats.",
+  "t09563": "From 250 students, a random number 0.473 is multiplied by 250 and rounded up. Which student is chosen?",
+  "t09564": "Why is choosing child ⟦0⟧ by the sum of two dice biased for children 1–12?",
+  "t09565": "Child 1 can never be chosen and sums near 7 are more likely",
+  "t09566": "Dice are random, so it is fair",
+  "t09567": "List the possible sums.",
+  "t09568": "Sums 2–12 are not equally likely.",
+  "t09569": "The distribution of sample means",
+  "t09570": "The sample mean varies from sample to sample. Its distribution is centred on ⟦0⟧ with variance ⟦1⟧, and it is normal if the population is — or approximately normal for a large sample anyway.",
+  "t09571": "Normal population",
+  "t09572": "Exact for any ⟦0⟧.",
+  "t09573": "Any population, large ⟦0⟧",
+  "t09574": "Approximately normal (central limit theorem), ⟦0⟧ as a guide.",
+  "t09575": "⟦0⟧: halving it needs four times the sample.",
+  "t09576": "Sums",
+  "t09577": "A total of ⟦0⟧ values: ⟦1⟧.",
+  "t09578": "Mean visit time",
+  "t09579": "Visit times have mean 2.4 h and SD 1.2 h. Find P(the mean of 50 visits exceeds 2.7 h).",
+  "t09580": "Central limit theorem.",
+  "t09581": "A sample of 40 from ⟦0⟧. Find ⟦1⟧.",
+  "t09582": "Dividing the SD by n",
+  "t09583": "⟦0⟧ for ⟦1⟧ from ⟦2⟧ has SD ⟦3⟧.",
+  "t09584": "It is the variance that is divided by ⟦0⟧: SD ⟦1⟧.",
+  "t09585": "SD of ⟦0⟧ for ⟦1⟧, ⟦2⟧?",
+  "t09586": "⟦0⟧ (⟦1⟧ normal, or approximately for large ⟦2⟧)",
+  "t09587": "Sample total",
+  "t09588": "A population is the complete set of items of interest.\nA sample is part of a population.\nA sample should be representative of the population.\nA sampling technique that results in an unrepresentative sample is said to be biased.",
+  "t09589": "Random sampling means that every possible sample of a given size is equally likely to be chosen.\nA sampling technique can be described as biased; the resulting sample is described as unrepresentative.",
+  "t09590": "Random numbers can be used to generate a sample in which you have no control over the selection. However, bear in mind that using a random sampling method does not guarantee that the resulting sample will be representative of the whole population.",
+  "t09591": "If you take many samples and calculate the mean of each sample, these means have a distribution called the distribution of the sample mean. A sample mean can be regarded as a random variable.\nIf a random sample consists of ⟦0⟧ observations of a random variable ⟦1⟧ and the mean ⟦2⟧ is found, then:\n⟦3⟧ where ⟦4⟧ and ⟦5⟧ where ⟦6⟧.",
+  "t09592": "For large sample sizes, the distribution of a sample mean is approximately normal. This normal distribution will have mean ⟦0⟧ and variance ⟦1⟧.\nThis result is true for all distributions of sample means, regardless of whether the underlying population is normal. This is the fundamental property of the central limit theorem.",
+  "t09593": "The central limit theorem is important when samples of data are being explored, because the distribution of means of samples is approximately normal even when the parent population is not normal. The central limit theorem allows the use of the normal distribution to make statistical judgements from sample data from any distribution.",
+  "t09594": "Factorisation",
+  "t09595": "Can you fence a 24 m² garden?",
+  "t09596": "The school has 20 metres of fencing for a rectangular herb garden. All four sides need a fence. Choose the width so the garden covers exactly 24 m².",
+  "t09597": "Garden plan",
+  "t09598": "Drag the blue fence post or use the width slider. Each extra metre of width takes a metre off the length.",
+  "t09599": "Test a garden design",
+  "t09600": "Measure this garden",
+  "t09601": "Half the perimeter is 10 m, so the two different side lengths add to 10. Look for a pair with product 24.",
+  "t09602": "Which factorised equation gives both possible widths?",
+  "t09603": "Either factor can be zero. The two widths give the same garden turned through a right angle.",
+  "t09604": "Putting either bracket equal to zero here gives a negative width. Check the signs in the brackets.",
+  "t09605": "With this length the perimeter grows as the width grows. Use length = 10 − width.",
+  "t09606": "Write ⟦0⟧, giving ⟦1⟧.",
+  "t09607": "Set the area equal to the target, ⟦0⟧. Rearrange to get ⟦1⟧.",
+  "t09608": "Factorise to obtain ⟦0⟧. The two possible widths are 4 m and 6 m.",
+  "t09609": "Completing the square",
+  "t09610": "Rebuild the missing corner",
+  "t09611": "A mosaic maker starts with a square of side x and two strips. The strips must contribute 6x square units altogether. Make them the right width, then calculate the correction for a design of area x² + 6x + 5.",
+  "t09612": "Mosaic workbench",
+  "t09613": "The shaded corner shows the extra area needed to turn the pieces into a square.",
+  "t09614": "Fit both strips",
+  "t09615": "Check the pieces",
+  "t09616": "Each strip has area px. Match 2px to 6x, then compare the corner area with 5.",
+  "t09617": "Fill the gap in ⟦0⟧. What is k?",
+  "t09618": "The new square already contains a corner of area 9. What must you add to 9 to get 5?",
+  "t09619": "The corner contributes 9, so subtracting 4 leaves the required constant 5.",
+  "t09620": "Two equal strips of area ⟦0⟧ supply ⟦1⟧.",
+  "t09621": "A ⟦0⟧ by ⟦1⟧ corner fills the gap, so ⟦2⟧.",
+  "t09622": "Subtract the extra four square units to get ⟦0⟧.",
+  "t09623": "The quadratic formula",
+  "t09624": "When should the camera fire?",
+  "t09625": "A ball is thrown from a 12 m platform. Its height in metres is h(t) = 12 + 10t − 5t², where t is seconds after release. Set the camera to the tenth of a second nearest impact.",
+  "t09626": "Flight recorder",
+  "t09627": "The dashed curve continues the mathematical model beyond the physical flight.",
+  "t09628": "Set the camera timer",
+  "t09629": "Test the shutter",
+  "t09630": "Scan the time until the ball passes ground level. Compare the two neighbouring tenths of a second.",
+  "t09631": "The equation has another root near −0.84. What does that root mean here?",
+  "t09632": "A second impact after the bounce.",
+  "t09633": "A time before release on the extended model.",
+  "t09634": "A height below the ground.",
+  "t09635": "A bounce needs a new model after impact. Look at the sign of the time.",
+  "t09636": "The root is a time before t = 0. Only the positive root describes this recorded flight.",
+  "t09637": "Both roots are values of t when height is zero. Their unit is seconds.",
+  "t09638": "At ground level ⟦0⟧.",
+  "t09639": "The formula gives ⟦0⟧, approximately −0.844 or 2.844 seconds.",
+  "t09640": "The clock starts at release, so the camera should fire at 2.8 s to the nearest tenth.",
+  "t09641": "Simultaneous equations",
+  "t09642": "Pin both crossing points",
+  "t09643": "On a map, a straight path follows y = 2x + 3 and a curved path follows y = x². The surveying team needs both crossings. Inspect grid positions and plant a pin wherever both paths have the same height.",
+  "t09644": "Survey map",
+  "t09645": "The purple curve and green line use the same coordinate axes.",
+  "t09646": "Survey both crossings",
+  "t09647": "Plant a pin",
+  "t09648": "A crossing has one x-coordinate and two matching y-readings. Try positions on both sides of the vertical axis.",
+  "t09649": "A surveyor has written the solution backwards. Tap the three instructions in the order you would use."
+ }
+}

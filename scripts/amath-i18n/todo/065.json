@@ -1,0 +1,210 @@
+{
+ "glossary": {
+  "continuous random variable": {
+   "uz": "uzluksiz tasodifiy miqdor",
+   "ru": "непрерывная случайная величина"
+  },
+  "discrete random variable": {
+   "uz": "diskret tasodifiy miqdor",
+   "ru": "дискретная случайная величина"
+  },
+  "binomial distribution": {
+   "uz": "binomial taqsimot",
+   "ru": "биномиальное распределение"
+  },
+  "continuity correction": {
+   "uz": "uzluksizlik tuzatmasi",
+   "ru": "поправка на непрерывность"
+  },
+  "normal approximation": {
+   "uz": "normal yaqinlashish",
+   "ru": "нормальное приближение"
+  },
+  "significant figures": {
+   "uz": "qiymatli raqamlar",
+   "ru": "значащие цифры"
+  },
+  "normal (to a curve)": {
+   "uz": "normal",
+   "ru": "нормаль"
+  },
+  "normal distribution": {
+   "uz": "normal taqsimot",
+   "ru": "нормальное распределение"
+  },
+  "standard deviation": {
+   "uz": "standart chetlanish",
+   "ru": "стандартное отклонение"
+  },
+  "line of symmetry": {
+   "uz": "simmetriya o‘qi",
+   "ru": "ось симметрии"
+  },
+  "fair (coin, die)": {
+   "uz": "simmetrik (tanga, kubik)",
+   "ru": "правильный (монета, кубик)"
+  },
+  "random variable": {
+   "uz": "tasodifiy miqdor",
+   "ru": "случайная величина"
+  },
+  "probability": {
+   "uz": "ehtimollik",
+   "ru": "вероятность"
+  },
+  "expectation": {
+   "uz": "matematik kutilma",
+   "ru": "математическое ожидание"
+  },
+  "die (dice)": {
+   "uz": "o‘yin kubigi",
+   "ru": "игральная кость"
+  },
+  "fewer than": {
+   "uz": "dan kam",
+   "ru": "меньше"
+  },
+  "show that": {
+   "uz": "ko‘rsating",
+   "ru": "покажите, что"
+  },
+  "deviation": {
+   "uz": "chetlanish",
+   "ru": "отклонение"
+  },
+  "at random": {
+   "uz": "tasodifiy ravishda",
+   "ru": "случайным образом"
+  },
+  "parameter": {
+   "uz": "parametr",
+   "ru": "параметр"
+  },
+  "more than": {
+   "uz": "dan ko‘p",
+   "ru": "больше"
+  },
+  "exit test": {
+   "uz": "yakuniy test",
+   "ru": "итоговый тест"
+  },
+  "variable": {
+   "uz": "o‘zgaruvchi",
+   "ru": "переменная"
+  },
+  "function": {
+   "uz": "funksiya",
+   "ru": "функция"
+  },
+  "variance": {
+   "uz": "dispersiya",
+   "ru": "дисперсия"
+  },
+  "at least": {
+   "uz": "kamida",
+   "ru": "не менее"
+  },
+  "exercise": {
+   "uz": "mashq",
+   "ru": "упражнение"
+  },
+  "at most": {
+   "uz": "ko‘pi bilan",
+   "ru": "не более"
+  },
+  "sketch": {
+   "uz": "eskizini yasang",
+   "ru": "постройте эскиз"
+  },
+  "centre": {
+   "uz": "markaz",
+   "ru": "центр"
+  },
+  "biased": {
+   "uz": "nosimmetrik",
+   "ru": "несимметричный"
+  },
+  "sample": {
+   "uz": "tanlanma",
+   "ru": "выборка"
+  },
+  "state": {
+   "uz": "yozing (ko‘rsating)",
+   "ru": "укажите"
+  },
+  "curve": {
+   "uz": "egri chiziq",
+   "ru": "кривая"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t07387": "Decide whether or not each of the following binomial distributions can be well-approximated by a normal distribution.\n\nFor those that can, state the values of the parameters ⟦0⟧ and ⟦1⟧.\n\nFor those that cannot, state the reason.",
+  "t07388": "Yes; ⟦0⟧",
+  "t07389": "No; ⟦0⟧",
+  "t07390": "Yes; ⟦0⟧",
+  "t07391": "No; ⟦0⟧",
+  "t07392": "Find the smallest possible value of ⟦0⟧ for which the following binomial distributions can be well-approximated by a normal distribution.",
+  "t07393": "Describe the binomial distribution that can be approximated by the normal distribution N(14, 10.5).",
+  "t07394": "By first evaluating ⟦0⟧ and ⟦1⟧, use a suitable approximation and continuity correction to find P(⟦2⟧) for the discrete random variable ⟦3⟧.",
+  "t07395": "The discrete random variable ⟦0⟧. Use a suitable approximation and continuity correction to find P(⟦1⟧).",
+  "t07396": "A biased coin is tossed 160 times. The number of heads obtained, ⟦0⟧, follows a binomial distribution where E(⟦1⟧) = 100. Find:",
+  "t07397": "the value of ⟦0⟧ and the variance of ⟦1⟧",
+  "t07398": "Var(H) =",
+  "t07399": "the approximate probability of obtaining more than 110 heads.",
+  "t07400": "One card is selected at random from each of 40 packs. Each pack contains 52 cards and includes 13 clubs. Let ⟦0⟧ be the number of clubs selected from the 40 packs.",
+  "t07401": "Show that the variance of ⟦0⟧ is 7.5.",
+  "t07402": "Obtain an approximation for the value of P(⟦0⟧), and justify the use of this approximation.",
+  "t07403": "0.292; ⟦0⟧ and ⟦1⟧",
+  "t07404": "In a large survey, 55% of the people questioned are in full-time employment. In a random sample of 80 of these people, find:",
+  "t07405": "the expected number in full-time employment",
+  "t07406": "Expected number =",
+  "t07407": "the standard deviation of the number in full-time employment",
+  "t07408": "the approximate probability that fewer than half of the sample are in full-time employment.",
+  "t07409": "A company manufactures rubber and plastic washers in the ratio 4:1. The washers are randomly packed into boxes of 25.",
+  "t07410": "Find the probability that a randomly selected box contains exactly 21 rubber washers",
+  "t07411": "Find the probability that a randomly selected box contains exactly 10 plastic washers.",
+  "t07412": "A retail pack contains 2000 washers. Find the expectation and variance of the number of rubber washers in a retail pack.",
+  "t07413": "Using a suitable approximation, find the probability that a retail pack contains at most 1620 rubber washers.",
+  "t07414": "In a certain town, 63% of homes have an internet connection.",
+  "t07415": "In a random sample of 20 homes in this town, find the probability that exactly 15 have an internet connection",
+  "t07416": "In a random sample of 20 homes in this town, find the probability that exactly nine do not have an internet connection.",
+  "t07417": "Use a suitable approximation to find the probability that more than 65% of a random sample of 600 homes in this town have an internet connection.",
+  "t07418": "17% of the people interviewed in a survey said they watch more than two hours of TV per day. A random sample of 300 of those who were interviewed is taken. Find an approximate value for the probability that at least one-fifth of those in the sample watch more than two hours of TV per day.",
+  "t07419": "An opinion poll was taken before an election. The table shows the percentage of voters who said they would vote for parties A, B and C.\n\n⟦0⟧\n\nFind an approximation for the probability that, in a random sample of 120 of these voters:",
+  "t07420": "exactly 50 said they would vote for party B",
+  "t07421": "more than 70 but fewer than 90 said they would vote for party B or party C.",
+  "t07422": "Boxes containing 24 floor tiles are loaded into vans for distribution. In a load of 80 boxes there are, on average, three damaged floor tiles. Find, approximately, the probability that:",
+  "t07423": "there are more than 65 damaged tiles in a load of 1600 boxes",
+  "t07424": "in five loads, each containing 1600 boxes, exactly three loads contain more than 65 damaged tiles.",
+  "t07425": "It is known that 2% of the cheapest memory sticks on the market are defective.",
+  "t07426": "In a random sample of 400 of these memory sticks, find approximately the probability that at least five but at most 11 are defective.",
+  "t07427": "Ten samples of 400 memory sticks are tested. Find an approximate value for the probability that there are fewer than 12 defective memory sticks in more than seven of the samples.",
+  "t07428": "Randomly selected members of the public were asked whether they approved of plans to build a new sports centre and 57% said they approved. Find approximately the probability that more than 75 out of 120 people said they approved, given that at least 60 said they approved.",
+  "t07429": "A fair coin is tossed 400 times. Given that it shows a head on more than 205 occasions, find an approximate value for the probability that it shows a head on fewer than 215 occasions.",
+  "t07430": "An ordinary fair die is rolled 450 times. Given that a 6 is rolled on fewer than 80 occasions, find approximately the probability that a 6 is rolled on at least 70 occasions.",
+  "t07431": "Exit test · The normal distribution",
+  "t07432": "The End-of-chapter review exercise of the coursebook. Give answers to 3 significant figures; small differences from normal tables are accepted. The sketch and the reason in 3ii are marked by your teacher.",
+  "t07433": "A continuous random variable, ⟦0⟧, has a normal distribution with mean 8 and standard deviation ⟦1⟧. Given that ⟦2⟧, find ⟦3⟧.",
+  "t07434": "The variable ⟦0⟧ is normally distributed. Given that ⟦1⟧ and ⟦2⟧, find ⟦3⟧.",
+  "t07435": "In Scotland, in November, on average 80% of days are cloudy. Assume that the weather on any one day is independent of the weather on other days.",
+  "t07436": "Use a normal approximation to find the probability of there being fewer than 25 cloudy days in Scotland in November (30 days).",
+  "t07437": "Give a reason why the use of a normal approximation is justified.",
+  "t07438": "Reason…",
+  "t07439": "B1 ⟦0⟧ and ⟦1⟧.",
+  "t07440": "⟦0⟧ and ⟦1⟧.",
+  "t07441": "At a store, it is known that 1 out of every 9 customers uses a gift voucher in part-payment for purchases. A randomly selected sample of 72 customers is taken. Use a suitable approximation and continuity correction to find the probability that at most 6 of these customers use a gift voucher in part-payment for their purchases.",
+  "t07442": "A survey shows that 54% of parents believe mathematics to be the most important subject that their children study. Use a suitable approximation to find the probability that at least 30 out of a sample of 50 parents believe mathematics to be the most important subject studied.",
+  "t07443": "Two normally distributed continuous random variables are ⟦0⟧ and ⟦1⟧. It is given that ⟦2⟧ and that ⟦3⟧. On the same diagram, sketch graphs showing the probability density functions of ⟦4⟧ and of ⟦5⟧. Indicate the line of symmetry of each clearly labelled graph.",
+  "t07444": "Axes for your sketch of the two normal curves",
+  "t07445": "B1 ⟦0⟧: bell centred on 1.5, taller and narrower. B1 ⟦1⟧: bell centred on 2.0, lower and wider. B1 lines of symmetry drawn and the curves labelled.",
+  "t07446": "A tall narrow bell for ⟦0⟧ symmetric about 1.5, and a lower, wider bell for ⟦1⟧ symmetric about 2.0, both labelled.",
+  "t07447": "The random variable ⟦0⟧ is such that ⟦1⟧.",
+  "t07448": "A value of ⟦0⟧ is chosen at random and rounded to the nearest whole number. Find the probability that this whole number is 84.",
+  "t07449": "Five independent observations of ⟦0⟧ are taken. Find the probability that at most one of them is greater than 87.",
+  "t07450": "Find the value of ⟦0⟧ such that ⟦1⟧."
+ }
+}

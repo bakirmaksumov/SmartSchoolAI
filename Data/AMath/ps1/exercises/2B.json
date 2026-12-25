@@ -1,0 +1,776 @@
+{
+ "chapter": "ps1-central-tendency",
+ "exercise": "2B",
+ "section": "2.2",
+ "version": 1,
+ "title": "Exercise 2B",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 2,
+  "exercise": "Exercise 2B",
+  "printed": [
+   34,
+   37
+  ],
+  "pdf": [
+   46,
+   49
+  ],
+  "answers": {
+   "printed": [
+    226
+   ],
+   "pdf": [
+    238
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Calculate the mean of the following sets of numbers:",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$28, 16, 83, 72, 105, 55, 6$ and $35$",
+     "answer": "$50$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Mean ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "50"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$7.3, 8.6, 11.7, 9.1, 1.7$ and $4.2$",
+     "answer": "$7.1$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Mean ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "7.1"
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$3\\frac{1}{2}, 5\\frac{1}{4}, 9\\frac{3}{4}, -4\\frac{1}{4}$ and $7\\frac{3}{8}$.",
+     "answer": "$4\\frac{13}{40}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Mean ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "173/40"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "The mean of $15, 31, 47, 83, 97, 119$ and $p^2$ is $63$. Find the possible values of $p$.",
+     "answer": "$p = \\pm7$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "numbers",
+       "label": "p ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "values": [
+        "7",
+        "-7"
+       ]
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "The mean of $6, 29, 3, 14, q, (q+8), q^2$ and $(10-q)$ is $20$. Find the possible values of $q$.",
+     "answer": "$q = 9$ or $-10$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "numbers",
+       "label": "q ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "values": [
+        "9",
+        "-10"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Given that:",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "$n=14$ and $\\Sigma x=325.5$, find $\\bar{x}$.",
+     "answer": "$23.25$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "x̄ ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "23.25"
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "$n=45$ and $\\bar{y}=23.6$, find the value of $\\Sigma y$.",
+     "answer": "$1062$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Σ y ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1062"
+      }
+     }
+    },
+    {
+     "id": "q3c",
+     "label": "c",
+     "prompt": "$\\Sigma z=4598$ and $\\bar{z}=52.25$, find the number of values in the set of data.",
+     "answer": "$88$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "n ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "88"
+      }
+     }
+    },
+    {
+     "id": "q3d",
+     "label": "d",
+     "prompt": "$\\Sigma xf=86$ and $\\bar{x}=7\\frac{1}{6}$, find the value of $\\Sigma f$.",
+     "answer": "$12$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Σ f ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "12"
+      }
+     }
+    },
+    {
+     "id": "q3e",
+     "label": "e",
+     "prompt": "$\\Sigma f=135$ and $\\bar{x}=0.842$, find the value of $\\Sigma xf$.",
+     "answer": "$113.67$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Σ xf ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "113.67"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "Find the mean of $x$ and of $y$ given in the following tables.",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "x: 18.0, 18.5, 19.0, 19.5, 20.0\nf: 8, 10, 17, 24, 1",
+     "answer": "$19$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "mean of x ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "19"
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "y: 3.62, 3.65, 3.68, 3.71, 3.74\nf: 127, 209, 322, 291, 251",
+     "answer": "$3.68825$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "mean of y ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "3.68825"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "For the data given in the following table, it is given that $\\bar{q}=8\\frac{5}{9}$.\n\nq: 7, 8, 9, 10\nf: 9, 13, $a$, 11\n\nCalculate the value of $a$.",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "",
+     "prompt": "",
+     "answer": "$a = 12$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "a ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "12"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "Calculate an estimate of the mean of $x$ and of $y$ given in the following tables.",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "x: $0\\leqslant x < 2$, $2\\leqslant x < 4$, $4\\leqslant x < 8$, $8\\leqslant x < 14$\nf: 8, 9, 11, 2",
+     "answer": "$4.1$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "mean of x ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "4.1"
+      }
+     }
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "y: $13\\leqslant y < 16$, $16\\leqslant y < 21$, $21\\leqslant y < 28$, $28\\leqslant y < 33$, $33\\leqslant y < 36$\nf: 7, 17, 29, 16, 11",
+     "answer": "$24.925$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "mean of y ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "24.925"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "An examination was taken by 50 students. The 22 boys scored a mean of 71% and the girls scored a mean of 76%. Find the mean score of all the students.",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "",
+     "prompt": "",
+     "answer": "$73.8\\%$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Mean score % ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "73.8",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "A company employs 12 drivers. Their mean monthly salary is $1950. A new driver is employed and the mean monthly salary falls by $8. Find the monthly salary of the new driver.",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\$1846$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1846"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": "M",
+   "stem": "The mean age of the 16 members of a karate club is 26 years and 3 months. One member leaves the club and the mean age of those remaining is 26 years. Find the age of the member who left the club. Give a reason why your answer might not be very accurate.",
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "",
+     "prompt": "",
+     "answer": "$30$ years; the given means may only be accurate to the nearest month.\nActual age could be any from $28$ yr $8.5$ m to $31$ yr $3.5$ m.",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Age ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "30"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": "M",
+   "stem": "The following table shows the hourly rates of pay, in dollars, of a company's employees.\n\n$$\\begin{array}{|l|c|c|c|c|}\\hline \\text{Hourly rate (\\$)} & 6 & 7 & 8 & 109 \\\\ \\hline \\text{No. employees (}f\\text{)} & 8 & 11 & 17 & 1 \\\\ \\hline\\end{array}$$",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "Is the mean a good average to use here? Give a reason for your answer.",
+     "answer": "Mean ($\\$10$) is not a good average; $36$ of the $37$ employees earn less than this.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "Find the mean rate of pay for the majority of the employees.",
+     "answer": "$\\$7.25$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "7.25",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": "P",
+   "stem": "A train makes a non-stop journey from one city to another and back again each day. Over a period of 30 days, the mean number of passengers per journey is exactly 61.5. Exact one-way ticket prices paid by these passengers are given by percentage in the following table.\n\n$$\\begin{array}{|l|c|c|c|}\\hline \\text{Price (\\$)} & 34 & 38 & 45 \\\\ \\hline \\text{Passengers (\\%)} & 30 & 41 & 29 \\\\ \\hline\\end{array}$$",
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "Calculate the total revenue from ticket sales, and explain why your answer is an approximation.",
+     "answer": "$\\$143282$\n$41\\%$ means from $1495$ to $1531$ passengers.\n$29\\%$ means from $1052$ to $1088$ passengers.",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "143282",
+       "tol": 1
+      }
+     }
+    },
+    {
+     "id": "q11b",
+     "label": "b",
+     "prompt": "The minimum and maximum possible revenues differ by $\\$k$. Find the value of $k$.",
+     "answer": "$k = 252$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "252"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": null,
+   "stem": "The heights, in centimetres, of 54 children are represented in the following diagram.\n\nThe children are split into two equal-sized groups: a 'tall half' and a 'short half'.\n\nCalculate an estimate of the difference between the mean heights of these two groups of children.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/2B-q12.png",
+     "alt": "Histogram of children's heights"
+    }
+   ],
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "",
+     "prompt": "",
+     "answer": "$9\\frac{2}{9}$ cm",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Difference ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "83/9"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": "M",
+   "stem": "The following table summarises the number of tomatoes produced by the plants in the plots on a farm.\nNo. tomatoes    20-29    30-49    50-79    80-100\nNo. plots ($f$)   329      413      704       258",
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "a",
+     "prompt": "Calculate an estimate of the mean number of tomatoes produced by these plots.",
+     "answer": "$54.6$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Mean ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "54.6",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q13b",
+     "label": "b",
+     "prompt": "The tomatoes are weighed accurately and their mean mass is found to be 156.50 grams. At market they are sold for $3.20 per kilogram and the total revenue is $50350. Find the actual mean number of tomatoes produced per plot.",
+     "answer": "$59.0$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Actual mean ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "59.0",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q13c",
+     "label": "c",
+     "prompt": "Why could your answer to part b be inaccurate?",
+     "answer": "The scales may have underestimated or overestimated masses. Not all tomatoes may have been sold (i.e. some damaged and not arrived at market).",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "tag": null,
+   "stem": "Twenty boys and girls were each asked how many aunts and uncles they have. The entry 4/5 in the following table, for example, shows that 4 boys and 5 girls each have 3 aunts and 2 uncles.\nB/G      Aunts\n         0    1    2    3\nUncles 0 1/0  0/2  2/1  1/1\n       1 0/0  3/4  0/4  0/0\n       2 0/0  1/0  7/11 4/5\n       3 1/0  0/0  0/1  0/1",
+   "parts": [
+    {
+     "id": "q14a",
+     "label": "a",
+     "prompt": "Find the mean number of uncles that the boys have.",
+     "answer": "$1.5$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Mean uncles ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1.5"
+      }
+     }
+    },
+    {
+     "id": "q14b",
+     "label": "b",
+     "prompt": "For the boys and girls together, calculate the mean number of:\n$(i)$ aunts     $(ii)$ aunts and uncles.",
+     "answer": "$(i) \\ 1.96 \\ (ii) \\ 3.48$",
+     "inputs": [
+      {
+       "id": "ai",
+       "kind": "number",
+       "label": "i ="
+      },
+      {
+       "id": "aii",
+       "kind": "number",
+       "label": "ii ="
+      }
+     ],
+     "key": {
+      "ai": {
+       "value": "1.96",
+       "sf": 3
+      },
+      "aii": {
+       "value": "3.48",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q14c",
+     "label": "c",
+     "prompt": "Suggest an alternative way of presenting the data so that the calculations in parts a and b would be simpler to make.",
+     "answer": "For example, bar chart with four groups of four bars, or separate tables for boys and girls.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "tag": "PS",
+   "stem": "A calculated estimate of the mean capacity of 120 refrigerators stored at a warehouse is 348 litres. The capacities are given in the following table.\nCapacity (litres)     160-   200-   320-   400-p\nNo. refrigerators ($f$)  12     28     48      32\n\nA delivery of $n$ new refrigerators, all with capacities between 200 and 320 litres arrives at the warehouse. This causes the mean capacity to decrease by 8 litres. Find the value of $n$ and state what assumptions you are making in your calculations.",
+   "parts": [
+    {
+     "id": "q15a",
+     "label": "",
+     "prompt": "",
+     "answer": "$n = 12$\nNone of the $120$ refrigerators have been removed from the warehouse.",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "n ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "12"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "tag": "PS",
+   "stem": "A carpet fitter is employed to fit carpet in each of the 72 guest bedrooms at a new hotel. The following table shows how many rooms were completed during the first 10 days of work.\nNo. rooms completed   5    6 or 7\nNo. days ($f$)          2      8\n\nBased on these figures, estimate how many more days it will take to finish the job. What assumptions are you making in your calculations?",
+   "parts": [
+    {
+     "id": "q16a",
+     "label": "",
+     "prompt": "",
+     "answer": "One more day required.\nHe works at the same rate or remaining rooms take a similar amount of time (are of a similar size).",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Days ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "tag": "PS",
+   "stem": "In the figure opposite, a square of side 8 cm is joined edge-to-edge to a semicircle, with centre $O$. $P$ is 2 cm from $O$ on the figure's axis of symmetry.\n\nPoints $X$ and $Y$ are fixed but the position of $Z$ is variable on the shape's perimeter.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/2B-q17.png",
+     "alt": "Diagram of a square joined to a semicircle"
+    }
+   ],
+   "parts": [
+    {
+     "id": "q17a",
+     "label": "a",
+     "prompt": "Find the mean distance from $P$ to $X, Y$ and $Z$ when angle $POZ$ is equal to:\n$(i) \\ 180^\\circ \\ (ii) \\ 135^\\circ$.",
+     "answer": "$(i) \\ 5.89$ cm\n$(ii) \\ 5.76$ cm",
+     "inputs": [
+      {
+       "id": "ai",
+       "kind": "number",
+       "label": "i ="
+      },
+      {
+       "id": "aii",
+       "kind": "number",
+       "label": "ii ="
+      }
+     ],
+     "key": {
+      "ai": {
+       "value": "5.89",
+       "sf": 3
+      },
+      "aii": {
+       "value": "5.76",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q17b",
+     "label": "b",
+     "prompt": "Find obtuse angle $POZ$, so that the mean distance from $P$ to $X, Y$ and $Z$ is identical to the mean distance from $P$ to $X$ and $Y$.",
+     "answer": "$152.0^\\circ$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Angle ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "152.0"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,182 @@
+{
+ "glossary": {
+  "probability distribution table": {
+   "uz": "taqsimot jadvali",
+   "ru": "таблица распределения"
+  },
+  "probability distribution": {
+   "uz": "ehtimolliklar taqsimoti",
+   "ru": "распределение вероятностей"
+  },
+  "binomial distribution": {
+   "uz": "binomial taqsimot",
+   "ru": "биномиальное распределение"
+  },
+  "normal (to a curve)": {
+   "uz": "normal",
+   "ru": "нормаль"
+  },
+  "fair (coin, die)": {
+   "uz": "simmetrik (tanga, kubik)",
+   "ru": "правильный (монета, кубик)"
+  },
+  "range (of data)": {
+   "uz": "variatsiya kengligi",
+   "ru": "размах"
+  },
+  "random variable": {
+   "uz": "tasodifiy miqdor",
+   "ru": "случайная величина"
+  },
+  "worked example": {
+   "uz": "yechilgan misol",
+   "ru": "разобранный пример"
+  },
+  "probability": {
+   "uz": "ehtimollik",
+   "ru": "вероятность"
+  },
+  "expectation": {
+   "uz": "matematik kutilma",
+   "ru": "математическое ожидание"
+  },
+  "show that": {
+   "uz": "ko‘rsating",
+   "ru": "покажите, что"
+  },
+  "at random": {
+   "uz": "tasodifiy ravishda",
+   "ru": "случайным образом"
+  },
+  "parameter": {
+   "uz": "parametr",
+   "ru": "параметр"
+  },
+  "variable": {
+   "uz": "o‘zgaruvchi",
+   "ru": "переменная"
+  },
+  "variance": {
+   "uz": "dispersiya",
+   "ru": "дисперсия"
+  },
+  "outcome": {
+   "uz": "elementar hodisa",
+   "ru": "элементарное событие (исход)"
+  },
+  "working": {
+   "uz": "yechim jarayoni",
+   "ru": "ход решения"
+  },
+  "sketch": {
+   "uz": "eskizini yasang",
+   "ru": "постройте эскиз"
+  },
+  "period": {
+   "uz": "davr",
+   "ru": "период"
+  },
+  "biased": {
+   "uz": "nosimmetrik",
+   "ru": "несимметричный"
+  },
+  "solve": {
+   "uz": "yechmoq",
+   "ru": "решить"
+  },
+  "state": {
+   "uz": "yozing (ko‘rsating)",
+   "ru": "укажите"
+  },
+  "range": {
+   "uz": "qiymatlar sohasi",
+   "ru": "множество значений"
+  },
+  "area": {
+   "uz": "yuza",
+   "ru": "площадь"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t10347": "The critical value at 5% significance occurs where the probability is less than 5%, or 0.05.\nRearrange to solve for ⟦0⟧.\nUse normal tables in reverse.",
+  "t10348": "⟦0⟧, so ⟦1⟧ is the critical value.",
+  "t10349": "In a particular coastal area, on average, 35% of the rocks contain fossils. Jamila selects 12 rocks at random from this area and breaks them open. She finds fossils in two of the rocks.",
+  "t10350": "Test at the 10% level of significance if there is evidence to show the average of 35% is incorrect.",
+  "t10351": "In how many of the 12 rocks would Jamila need to find fossils to reject the null hypothesis?",
+  "t10352": "Would Jamila’s conclusion be different if the test was one-tailed?",
+  "t10353": "Let ⟦0⟧ be the random variable ‘the proportion of rocks containing fossils’. Then ⟦1⟧.",
+  "t10354": "Define the distribution and its parameters.\nDefine ⟦0⟧, ⟦1⟧, the significance level and if the test is one-tailed or two-tailed.\nShow your working for the test statistic.\nCompare with the significance level.\nInterpret the result.\nYou may use a sketch to check your conclusions.\nNotice the acceptance region between the two dotted lines.",
+  "t10355": "Significance level: 10%",
+  "t10356": "Two-tailed test",
+  "t10357": "Therefore, accept the null hypothesis. Jamila must have been unlucky to find so few fossils. She expected to find about four fossils in 12 rocks ⟦0⟧. She found only two fossils, yet this still was too many to provide sufficient evidence to reject the null hypothesis.",
+  "t10358": "Binomial distribution with two dashed critical boundaries",
+  "t10359": "⟦0⟧; ⟦1⟧ and ⟦2⟧.",
+  "t10360": "⟦0⟧ is the critical value for the test.",
+  "t10361": "Since ⟦0⟧ is greater than 5% and ⟦1⟧ is less than 5%, the critical value is 1.",
+  "t10362": "⟦0⟧ and ⟦1⟧",
+  "t10363": "In a two-tailed test there are two critical values.",
+  "t10364": "Since ⟦0⟧ is greater than 5% and ⟦1⟧ is less than 5%, 8 is also a critical value.",
+  "t10365": "Since ⟦0⟧, the answer is still to accept the null hypothesis: there is insufficient evidence to show that the average number of fossils is incorrect.",
+  "t10366": "For a one-tailed test the question becomes ‘Is there any evidence at the 10% significance level to suspect that the percentage of rocks containing fossils is lower than 35%?’.",
+  "t10367": "A football referee uses the same coin for the coin toss at the start of every game he referees. Karam suspects the coin is biased towards heads. He decides to record the result of each coin toss for the next 16 matches, and carry out a hypothesis test at a 5% level of significance.",
+  "t10368": "Find the probability of a Type I error and state what is meant by a Type I error in this context.",
+  "t10369": "Explain why a Type II error is possible if there are 11 tails.",
+  "t10370": "Let ⟦0⟧ be the random variable ‘getting a tail’. Then ⟦1⟧. ⟦2⟧: ⟦3⟧    ⟦4⟧: ⟦5⟧",
+  "t10371": "Define the random variable.",
+  "t10372": "One tailed test at 5% level of significance.",
+  "t10373": "The table shows the probabilities of possible outcomes.",
+  "t10374": "Number of tails, ⟦0⟧",
+  "t10375": "Next, calculate probabilities using ⟦0⟧. You are looking at cumulative probabilities in the upper tail.",
+  "t10376": "⟦0⟧ and ⟦1⟧.",
+  "t10377": "A Type I error assumes ⟦0⟧ is true: you would reject ⟦1⟧ where the probability is less than 5%.\nThe explanation must be given in the context of the question, without mentioning ⟦2⟧ or ⟦3⟧.",
+  "t10378": "A Type I error occurs if there are 12 or more tails, the probability of which is 0.0384.",
+  "t10379": "In this context, a Type I error means the evidence leads you to suspect the coin is biased when in fact it is not.",
+  "t10380": "Ensure you explicitly show results of calculations you are using in your conclusions.",
+  "t10381": "⟦0⟧ would be accepted if there were 11 tails, and if ⟦1⟧ is false this would result in a Type II error.",
+  "t10382": "A blood test is used to determine the level, ⟦0⟧, of a certain protein to determine if a patient has a specific condition. ⟦1⟧ is abnormally high for people with this condition. Records kept over a long period show that for patients with this condition ⟦2⟧, whereas for people without this condition ⟦3⟧.",
+  "t10383": "In a screening test, a doctor decides that anyone with ⟦0⟧ has the condition. If the null hypothesis is a person tested does not have the condition, state the alternative hypothesis and the critical region, and find the probability of the occurrence of:",
+  "t10384": "a Type I error",
+  "t10385": "a Type II error.",
+  "t10386": "Find the range of values of ⟦0⟧ such that the probability that the test does not correctly identify a person who has the condition is less than 0.03.",
+  "t10387": "Find the value of ⟦0⟧ where the probability of a Type I error is equal to the probability of a Type II error.",
+  "t10388": "If ⟦0⟧: a person tested does not have the condition, then ⟦1⟧: a person tested does have the condition.",
+  "t10389": "A two-tailed test is appropriate as people either do or do not have the condition.",
+  "t10390": "Reject ⟦0⟧ if ⟦1⟧.",
+  "t10391": "If ⟦0⟧ is true, then ⟦1⟧.",
+  "t10392": "Type I error: ⟦0⟧ rejected when ⟦1⟧ is true.",
+  "t10393": "If ⟦0⟧ is true, then ⟦1⟧.",
+  "t10394": "Type II error: ⟦0⟧ accepted when ⟦1⟧ is true.",
+  "t10395": "This is a Type II situation. Use ⟦0⟧ and normal tables to find ⟦1⟧ value for ⟦2⟧.",
+  "t10396": "Let the value be ⟦0⟧. Then:",
+  "t10397": "For Type I error use ⟦0⟧.\nFor Type II error use ⟦1⟧.\n⟦2⟧",
+  "t10398": "Given that a random variable ⟦0⟧ has the probability distribution shown in the following table, find:",
+  "t10399": "First, find ⟦0⟧ and ⟦1⟧.",
+  "t10400": "Use the expectation ⟦0⟧ with the general result ⟦1⟧.",
+  "t10401": "Use the variance ⟦0⟧ with the general result ⟦1⟧.",
+  "t10402": "The random variable ⟦0⟧ is the number of tails obtained when three fair coins are tossed.",
+  "t10403": "Construct the probability distribution table for ⟦0⟧ and find ⟦1⟧ and ⟦2⟧.",
+  "t10404": "Use the expectation ⟦0⟧.",
+  "t10405": "Use the variance ⟦0⟧.",
+  "t10406": "Given that the random variable ⟦0⟧, find:",
+  "t10407": "Use the expectation ⟦0⟧.",
+  "t10408": "Use the variance ⟦0⟧.",
+  "t10409": "The following tables give the probability distributions for two independent random variables, ⟦0⟧ and ⟦1⟧.",
+  "t10410": "Draw a probability distribution table for the random variable ⟦0⟧, where ⟦1⟧, and find ⟦2⟧ and ⟦3⟧.",
+  "t10411": "Draw a probability distribution table for the random variable ⟦0⟧, where ⟦1⟧, and find ⟦2⟧ and ⟦3⟧.",
+  "t10412": "⟦0⟧, ⟦1⟧; ⟦2⟧, ⟦3⟧. Comment on your results for expectation and variance of the sum and difference of two independent random variables.",
+  "t10413": "Draw a table showing possible outcomes for ⟦0⟧; then a second table showing probabilities of these outcomes.\nThe probability distribution table for ⟦1⟧ summarises the information from both tables.",
+  "t10414": "Use your knowledge from Probability & Statistics Coursebook 1 to find ⟦0⟧ and ⟦1⟧.",
+  "t10415": "Draw a table showing possible outcomes for ⟦0⟧; then a second table showing probabilities of these outcomes.\nThe probability distribution table for ⟦1⟧ summarises the information from both tables.",
+  "t10416": "When we sum values of independent random variables, we add the expectations and add the variances:",
+  "t10417": "This is the result you should have found in the first part of Explore 3.3.",
+  "t10418": "The random variable ⟦0⟧ and the random variable ⟦1⟧.",
+  "t10419": "The random variable ⟦0⟧. Work out the expectation and variance of ⟦1⟧.",
+  "t10420": "Use your knowledge from Probability & Statistics 1 Coursebook and Chapter 2 to work out the expectation and variance of ⟦0⟧ and ⟦1⟧.",
+  "t10421": "The tip from the previous worked example: will help you to work out the expectation and variance of ⟦0⟧.",
+  "t10422": "The masses, in kilograms, of small bags of rice and large bags of rice are denoted by ⟦0⟧ and ⟦1⟧, respectively, where ⟦2⟧ and ⟦3⟧. Find the probability that the mass of a randomly chosen large bag is greater than three times the mass of a randomly chosen small bag."
+ }
+}

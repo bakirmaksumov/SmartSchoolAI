@@ -1,0 +1,25 @@
+{
+ "id": "3.9",
+ "complete": true,
+ "problem": [
+  {
+   "text": "Given that $n = 25$, $\\Sigma x = 275$ and $\\mathrm{Var}(x) = 7$, find $\\Sigma x^2$."
+  }
+ ],
+ "answer": [
+  {
+   "text": "$\\dfrac{\\Sigma x^2}{25} - \\left(\\dfrac{275}{25}\\right)^2 = 7$",
+   "note": "Substitute the given values into the formula for variance, then rearrange the terms to make $\\Sigma x^2$ the subject."
+  },
+  {
+   "text": "$\\Sigma x^2 = 25 \\times \\left[7 + \\left(\\dfrac{275}{25}\\right)^2\\right]$"
+  },
+  {
+   "text": "$= 3200$"
+  }
+ ],
+ "pages": [
+  84,
+  85
+ ]
+}

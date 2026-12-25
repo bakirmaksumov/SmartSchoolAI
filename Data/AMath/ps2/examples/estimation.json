@@ -1,0 +1,551 @@
+{
+ "chapter": "ps2-estimation",
+ "version": 1,
+ "source": {
+  "book": "ps2",
+  "bookTitle": "Probability & Statistics 2 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 6,
+  "reproduction": "book"
+ },
+ "notes": "The coursebook's worked examples as printed (used with the school's permission): transcribed from the page images, then read line by line against the pages. Figures are cropped from the pages.",
+ "examples": [
+  {
+   "id": "6.1",
+   "section": "6.1",
+   "source": {
+    "printed": [
+     125
+    ],
+    "pdf": [
+     137
+    ]
+   },
+   "problem": [
+    {
+     "text": "A conservationist wishes to estimate the variance of the numbers of eggs laid by Melodious larks. The following data summarise her results for a sample of 30 Melodious larks’ nests ($m$)."
+    },
+    {
+     "text": "$\\Sigma m^2 = 162,\\ \\Sigma m = 66$"
+    },
+    {
+     "text": "Use the data to find an unbiased estimate for the variance of the number of eggs laid by Melodious larks."
+    }
+   ],
+   "answer": [
+    {
+     "text": "$\\dfrac{1}{n-1}\\left(\\Sigma m^2-\\dfrac{(\\Sigma m)^2}{n}\\right)=\\dfrac{1}{30-1}\\left(162-\\dfrac{66^2}{30}\\right)=0.579$",
+     "note": "The summarised data suggest using $\\dfrac{1}{n-1}\\left(\\Sigma x^2-\\dfrac{(\\Sigma x)^2}{n}\\right)$."
+    },
+    {
+     "text": "Note that if the question had stated: ‘The following data summarise the results of number of eggs laid in 30 nests of Melodious larks."
+    },
+    {
+     "text": "$\\Sigma m^2=162,\\ \\Sigma m=66$. Find the variance.’, then the population would be just that group of nests and you would use the variance formula"
+    },
+    {
+     "text": "$\\dfrac{1}{n}\\left(\\Sigma x^2-\\dfrac{(\\Sigma x)^2}{n}\\right)=\\dfrac{1}{30}(162-145.2)=0.56$."
+    },
+    {
+     "text": "Note that $\\dfrac{29}{30}\\times 0.579\\ldots=0.56$"
+    }
+   ]
+  },
+  {
+   "id": "6.2",
+   "section": "6.1",
+   "source": {
+    "printed": [
+     126
+    ],
+    "pdf": [
+     138
+    ]
+   },
+   "problem": [
+    {
+     "text": "A team of conservationists monitoring a tiger population record the number of tiger cubs in a sample of 24 litters."
+    },
+    {
+     "text": "The table shows their findings."
+    },
+    {
+     "rows": [
+      [
+       "Number of cubs, $c$",
+       "1",
+       "2",
+       "3",
+       "4",
+       "$>4$"
+      ],
+      [
+       "Frequency, $f$",
+       "2",
+       "7",
+       "12",
+       "3",
+       "0"
+      ]
+     ],
+     "head": "col"
+    },
+    {
+     "text": "Find unbiased estimates for the mean and variance of the number of tiger cubs in the litters."
+    }
+   ],
+   "answer": [
+    {
+     "text": "$\\bar{c}=\\dfrac{\\Sigma fc}{\\Sigma f}=\\dfrac{(1\\times 2)+(2\\times 7)+(3\\times 12)+(4\\times 3)}{24}$",
+     "note": "Adapt formulae for grouped frequency.\nUnbiased estimate for mean is equal to the sample mean.\nYou can input data into the calculator and use $\\sigma_{n-1}$ or $s_{n-1}$. Show key values in your working."
+    },
+    {
+     "text": "$=\\dfrac{64}{24}=2\\dfrac{2}{3}$"
+    },
+    {
+     "text": "$s^2=\\dfrac{1}{n-1}\\left(\\Sigma fc^2-\\dfrac{(\\Sigma fc)^2}{n}\\right)$",
+     "gap": true
+    },
+    {
+     "text": "$=\\dfrac{1}{24-1}\\left[(2\\times1^2)+(7\\times2^2)+(12\\times3^2)+(3\\times4^2)-\\dfrac{64^2}{24}\\right]$"
+    },
+    {
+     "text": "$=\\dfrac{1}{23}\\left[186-\\dfrac{4096}{24}\\right]=\\dfrac{2}{3}$"
+    }
+   ]
+  },
+  {
+   "id": "6.3",
+   "section": "6.2",
+   "source": {
+    "printed": [
+     128
+    ],
+    "pdf": [
+     140
+    ]
+   },
+   "problem": [
+    {
+     "text": "The masses of cucumbers grown at a smallholding are normally distributed with mean 310 g and standard deviation 22 g. Producers of a new plant food claim that its use increases the masses of cucumbers. To test this claim, some cucumber plants are grown using the new plant food and a random sample of 40 cucumbers from these plants are selected and weighed. The mean mass of these cucumbers is 316 g."
+    },
+    {
+     "text": "Assuming the standard deviation of the masses of the sample is the same as the standard deviation of the population, test the claim at a 5% level of significance.",
+     "gap": true
+    }
+   ],
+   "answer": [
+    {
+     "text": "Answer 1"
+    },
+    {
+     "text": "Let $\\bar{X}$ be the mean mass of cucumbers.",
+     "note": "First set up the test.\nUse a one-tailed test, as you are looking for an increase in weight.\nCalculate the test statistic using $z=\\dfrac{\\bar{x}-\\mu}{\\dfrac{\\sigma}{\\sqrt{n}}}$ and compare to significance level 5%.\nComment on your result in the context of the question."
+    },
+    {
+     "text": "Then $\\bar{X}\\sim\\mathrm{N}\\left(310,\\dfrac{22^2}{40}\\right)$."
+    },
+    {
+     "text": "$\\mathrm{H}_0:\\ \\mu=310$"
+    },
+    {
+     "text": "$\\mathrm{H}_1:\\ \\mu>310$"
+    },
+    {
+     "text": "One-tailed test at 5% level of significance"
+    },
+    {
+     "text": "$\\mathrm{P}(\\bar{X}>316)\\approx\\mathrm{P}\\left(z>\\dfrac{316-310}{\\dfrac{22}{\\sqrt{40}}}\\right)$"
+    },
+    {
+     "text": "$=1-\\Phi(1.725)$"
+    },
+    {
+     "text": "$=0.0423$ or 4.23%."
+    },
+    {
+     "text": "4.23% $<$ 5%, so the masses are in the critical region."
+    },
+    {
+     "text": "We reject $\\mathrm{H}_0$, because there is some evidence to support the plant food producer’s claim."
+    },
+    {
+     "text": "Answer 2",
+     "gap": true
+    },
+    {
+     "text": "Alternative way of writing the solution:",
+     "note": "An alternative approach is to compare the test statistic $z$ with the critical value from tables.\nCalculate the test statistic.\nCompare it with the critical value, which is $z=\\Phi^{-1}(0.95)=1.645$.\nComment on your result in the context of the question."
+    },
+    {
+     "text": "$\\mathrm{H}_0:\\ \\mu=310$"
+    },
+    {
+     "text": "$\\mathrm{H}_1:\\ \\mu>310$"
+    },
+    {
+     "text": "One-tailed test at 5% level of significance, critical value $z$ is 1.645."
+    },
+    {
+     "text": "$z=\\dfrac{316-310}{\\dfrac{22}{\\sqrt{40}}}=1.725$ and $1.725>1.645$."
+    },
+    {
+     "text": "So reject $\\mathrm{H}_0$ and accept $\\mathrm{H}_1$."
+    },
+    {
+     "text": "There is some evidence to accept the plant food producer’s claim."
+    }
+   ]
+  },
+  {
+   "id": "6.4",
+   "section": "6.2",
+   "source": {
+    "printed": [
+     128
+    ],
+    "pdf": [
+     140
+    ]
+   },
+   "problem": [
+    {
+     "text": "The burn time, in minutes, for a certain brand of candle is modelled by a normal distribution with standard deviation 5.7. The manufacturer claims that the mean is 250 minutes. Lanfen randomly selects ten of these candles and finds that their burn times in minutes are as follows:"
+    },
+    {
+     "text": "$245\\quad247\\quad236\\quad255\\quad250\\quad239\\quad241\\quad252\\quad251\\quad243$",
+     "gap": true
+    },
+    {
+     "text": "Stating any assumptions you make, investigate at the 5% level of significance whether the manufacturer’s claim is valid.",
+     "gap": true
+    }
+   ],
+   "answer": [
+    {
+     "text": "Assumptions:",
+     "note": "The assumptions are the conditions that allow you to use a sample to investigate the claim.\nFirst find the mean of the sample.\nState the null and alternative hypotheses.\nThis is a two-tailed test, as Lanfen is not investigating whether the claim is only too high or only too low.\nUse tables to find the critical value, which is $z=\\Phi^{-1}(-0.975)=-1.96$.\nCalculate the test statistic.\nCompare the test statistic with the critical value.\nComment on your result in the context of the question."
+    },
+    {
+     "text": "Random sample chosen."
+    },
+    {
+     "text": "Standard deviation of the sample the same as the population."
+    },
+    {
+     "text": "Mean $=\\dfrac{1}{10}(245+247+236+255+250+239$"
+    },
+    {
+     "text": "$+241+252+251+243)=\\dfrac{2459}{10}=245.9$"
+    },
+    {
+     "text": "$\\mathrm{H}_0:\\ \\mu=250$"
+    },
+    {
+     "text": "$\\mathrm{H}_1:\\ \\mu\\neq250$"
+    },
+    {
+     "text": "Two-tailed test at 5% significance, critical value $z$ is $-1.96$."
+    },
+    {
+     "text": "$\\bar{X}\\sim\\mathrm{N}\\left(250,\\dfrac{5.7^2}{10}\\right)$"
+    },
+    {
+     "text": "$z=\\dfrac{245.9-250}{\\dfrac{5.7}{\\sqrt{10}}}=-2.275$"
+    },
+    {
+     "text": "$\\Phi(-2.275)=1-0.9886=0.0114<2.5$% or"
+    },
+    {
+     "text": "$-2.275<-1.96$"
+    },
+    {
+     "text": "Reject $\\mathrm{H}_0$. There is sufficient evidence to doubt the manufacturer’s claim."
+    }
+   ]
+  },
+  {
+   "id": "6.5",
+   "section": "6.2",
+   "source": {
+    "printed": [
+     130
+    ],
+    "pdf": [
+     142
+    ]
+   },
+   "problem": [
+    {
+     "text": "A researcher believes that students underestimate how long 1 minute is. To test his belief, 42 students are chosen at random. Each student, in turn, closes their eyes and estimates 1 minute. The results for their times, $x$ seconds, are summarised as follows:"
+    },
+    {
+     "text": "$\\Sigma x=2471$ and $\\Sigma x^2=146\\,801$"
+    },
+    {
+     "text": "Investigate at the 10% level of significance if there is any evidence to support the researcher’s claim. What advice would you give to the researcher based on your findings?"
+    }
+   ],
+   "answer": [
+    {
+     "text": "$\\mathrm{H}_0:\\ \\mu=60$",
+     "note": "First, state the null and alternative hypotheses. Use 1 minute = 60 seconds.\nDecide whether a one-tailed or two-tailed test is appropriate and find the critical value using tables.\nFind unbiased estimates for the mean and variance.\nUse $\\dfrac{1}{n-1}\\left(\\Sigma x^2-\\dfrac{(\\Sigma x)^2}{n}\\right)$ to find an unbiased estimate for the variance.\nNext, calculate the test statistic.\nCompare the test statistic with the critical value and comment in context of the question.\nAdvise the researcher of your findings, always in context of the original problem."
+    },
+    {
+     "text": "$\\mathrm{H}_1:\\ \\mu<60$"
+    },
+    {
+     "text": "One-tailed test at 10% level of significance, critical value $z$ is $-1.282$."
+    },
+    {
+     "text": "$\\bar{x}=\\dfrac{\\Sigma x}{n}=\\dfrac{2471}{42}=58.83$"
+    },
+    {
+     "text": "$s^2=\\dfrac{1}{42-1}\\left(146\\,801-\\dfrac{2471^2}{42}\\right)=34.73$"
+    },
+    {
+     "text": "$z=\\dfrac{58.83-60}{\\sqrt{\\dfrac{34.73}{42}}}=-1.287$"
+    },
+    {
+     "text": "$-1.287<-1.282$"
+    },
+    {
+     "text": "Reject $\\mathrm{H}_0$ and accept $\\mathrm{H}_1$. There is evidence to support the researcher’s claim."
+    },
+    {
+     "text": "The value of the test statistic and the critical value are very close; advise the researcher to do more tests.",
+     "gap": true
+    }
+   ]
+  },
+  {
+   "id": "6.6",
+   "section": "6.3",
+   "source": {
+    "printed": [
+     134
+    ],
+    "pdf": [
+     146
+    ]
+   },
+   "problem": [
+    {
+     "text": "Excessive vegetation in pond water can cause the appearance of unwanted organisms. Over a long period of time it has been found that the number of unwanted organisms in 100 ml of pond water is approximately normally distributed with standard deviation 12. Adam takes six random 100 ml samples of water from his pond. The numbers of unwanted organisms in the samples are 56, 102, 48, 74, 88 and 67."
+    },
+    {
+     "part": "a",
+     "text": "Find a 95% confidence interval for the mean number of organisms in 100 ml of the pond water."
+    },
+    {
+     "part": "b",
+     "text": "If the mean number of unwanted organisms in 100 ml of pond water is above 80, vegetation should be removed. Use your results to decide whether Adam needs to remove vegetation from his pond. What advice would you give Adam?"
+    }
+   ],
+   "answer": [
+    {
+     "part": "a",
+     "text": "$\\bar{x}=\\dfrac{1}{6}(56+102+48+74+88+67)=72.5$",
+     "note": "First, find the mean of the sample.\nThen find the standard error.\nUse $\\bar{x}\\pm1.96\\dfrac{\\sigma}{\\sqrt{n}}$ for a 95% confidence interval."
+    },
+    {
+     "text": "$n=6,\\ \\dfrac{\\sigma}{\\sqrt{n}}=\\dfrac{12}{\\sqrt{6}}=4.9$"
+    },
+    {
+     "text": "CI $=72.5\\pm(1.96\\times4.9)$ or $(62.9,82.1)$",
+     "gap": true
+    },
+    {
+     "part": "b",
+     "text": "The upper value of the range of values likely to contain the mean is 82.1. The probability that the mean of 80 organisms lies within this interval is 0.95.",
+     "note": "Use your result to comment in context, to explain and justify the advice.",
+     "gap": true
+    },
+    {
+     "text": "Despite the sample mean 72.5 being less than 80, the true mean could be as high as 82.1. Advise Adam to remove some of the vegetation."
+    },
+    {
+     "text": "Advise Adam to take more samples of pond water.",
+     "gap": true
+    }
+   ]
+  },
+  {
+   "id": "6.7",
+   "section": "6.3",
+   "source": {
+    "printed": [
+     135
+    ],
+    "pdf": [
+     147
+    ]
+   },
+   "problem": [
+    {
+     "text": "The label on a certain packet of sweets states the contents are 100 g. It is known that the standard deviation is 5 g."
+    },
+    {
+     "text": "The mechanism producing these packets of sweets is checked. From a random sample of ten packets, the mean is 103.8 g. Find a 99% confidence interval for the mean contents of the packets of sweets. Use your result to explain whether the mechanism needs adjustment."
+    }
+   ],
+   "answer": [
+    {
+     "text": "$\\bar{x}\\pm2.576\\dfrac{\\sigma}{\\sqrt{n}}=103.8\\pm2.576\\dfrac{5}{\\sqrt{10}}=103.8\\pm4.073$",
+     "note": "Use $\\bar{x}\\pm2.576\\dfrac{\\sigma}{\\sqrt{n}}$.\nComment in context. It is important that consumers do not get less than advertised."
+    },
+    {
+     "text": "The CI is $(99.7,\\ 107.9)$."
+    },
+    {
+     "text": "The confidence interval tells us that it is possible for the true mean to be below 100 g. The mechanism may need adjustment.",
+     "gap": true
+    }
+   ]
+  },
+  {
+   "id": "6.8",
+   "section": "6.3",
+   "source": {
+    "printed": [
+     136
+    ],
+    "pdf": [
+     148
+    ]
+   },
+   "problem": [
+    {
+     "text": "A sample of 60 strawberries is weighed, in grams. The results are summarised as follows:"
+    },
+    {
+     "text": "$\\Sigma x=972$ and $\\Sigma x^2=17\\,304.78$"
+    },
+    {
+     "part": "a",
+     "text": "Find a 90% confidence interval for the mean mass of the strawberries."
+    },
+    {
+     "part": "b",
+     "text": "An $\\alpha$% confidence interval for the population mean, based on this sample, is found to have width of 3.65 grams. Find $\\alpha$."
+    }
+   ],
+   "answer": [
+    {
+     "part": "a",
+     "text": "$\\bar{x}=\\dfrac{\\Sigma x}{n}=\\dfrac{972}{60}=16.2$",
+     "note": "Find unbiased estimates for the mean and variance.\nUse $\\dfrac{1}{n-1}\\left(\\Sigma x^2-\\dfrac{(\\Sigma x)^2}{n}\\right)$ to find an unbiased estimate for the variance.\nThe sample is sufficiently large to use $\\bar{x}\\pm1.645\\dfrac{s}{\\sqrt{n}}$.\nThe confidence interval will be approximate, as the population standard deviation is unknown."
+    },
+    {
+     "text": "$s^2=\\dfrac{1}{60-1}\\left(17\\,304.78-\\dfrac{972^2}{60}\\right)=26.413$, so $s=\\sqrt{26.413}=5.14$"
+    },
+    {
+     "text": "$\\bar{x}\\pm1.645\\dfrac{s}{\\sqrt{n}}=16.2\\pm1.645\\dfrac{5.14}{\\sqrt{60}}=16.2\\pm1.09$"
+    },
+    {
+     "text": "The CI is $(15.1,\\ 17.3)$.",
+     "gap": true
+    },
+    {
+     "part": "b",
+     "text": "$2k\\dfrac{5.14}{\\sqrt{60}}=3.65$",
+     "note": "The width of the CI is $\\pm k\\dfrac{s}{\\sqrt{n}}$ or $2k\\dfrac{s}{\\sqrt{n}}$. Here you can use the value of $s$ from part a.\n$1-p$ gives the percentage in one tail.\n$2(1-p)$ is the percentage in both tails.\n$\\alpha=1-2(1-p)$",
+     "gap": true
+    },
+    {
+     "text": "$k=\\dfrac{3.65\\times\\sqrt{60}}{2\\times5.14}=2.75$"
+    },
+    {
+     "text": "For $z=2.75$, from tables $p=0.997$.",
+     "gap": true
+    },
+    {
+     "text": "so $\\alpha=99.4$%."
+    }
+   ]
+  },
+  {
+   "id": "6.9",
+   "section": "6.4",
+   "source": {
+    "printed": [
+     140
+    ],
+    "pdf": [
+     152
+    ]
+   },
+   "problem": [
+    {
+     "text": "A Sudoku puzzle is classified as ‘easy’ if more than 70% of the people attempting to solve it do so within 10 minutes, and ‘hard’ if less than 20% of people take less than 10 minutes to complete it. Otherwise it is classified as ‘average’. Of 120 people given a Sudoku puzzle, 87 completed it within 10 minutes."
+    },
+    {
+     "part": "a",
+     "text": "Find an approximate 99% confidence interval for the proportion of people completing the puzzle within 10 minutes. Comment on how the Sudoku puzzle should be classified."
+    },
+    {
+     "part": "b",
+     "text": "200 random samples of 120 people were taken and a 99% confidence interval for the proportion was found from each sample. How many of these 200 confidence intervals would be expected to include the true proportion?"
+    }
+   ],
+   "answer": [
+    {
+     "part": "a",
+     "text": "$\\hat{p}=\\dfrac{87}{120}=0.725$",
+     "note": "First, find the sample proportion.\nUse 2.58 for a 99% confidence interval.\nCalculate $\\hat{p}\\pm k\\sqrt{\\dfrac{\\hat{p}(1-\\hat{p})}{n}}$.\nLook where the confidence interval lies with respect to the boundaries of interest."
+    },
+    {
+     "text": "$0.725\\pm2.58\\sqrt{\\dfrac{0.725\\times(1-0.725)}{120}}$"
+    },
+    {
+     "text": "$=0.725\\pm0.105$"
+    },
+    {
+     "text": "CI $=(0.62,\\ 0.83)$"
+    },
+    {
+     "image": "/amath/examples/ps2/ps2-6-9-1.png",
+     "alt": "Double-headed arrow between dashed boundaries at 0.2 and 0.7"
+    },
+    {
+     "text": "The CI crosses the 70% boundary, so although in the sample more than 70% of people completed it in less than 10 minutes, the interval suggests there will be some samples where less than 70% complete it in this time. It could be classified as easy or average.",
+     "gap": true
+    },
+    {
+     "part": "b",
+     "text": "198",
+     "note": "$200\\times0.99$",
+     "gap": true
+    }
+   ]
+  },
+  {
+   "id": "6.10",
+   "section": "6.4",
+   "source": {
+    "printed": [
+     141
+    ],
+    "pdf": [
+     153
+    ]
+   },
+   "problem": [
+    {
+     "text": "Apprentices work four days a week and spend one day a week at college. It is proposed that the college day is changed from a Monday to a Friday. The college will consider changing the day if 80% of apprentices are in favour of the change. In a sample of apprentices, how many should be asked to be 90% certain of gaining 80% support that is not more than 5% wrong."
+    }
+   ],
+   "answer": [
+    {
+     "text": "$\\hat{p}=0.8$",
+     "note": "You want the proportion in favour to be 80% or 0.8. 5% = 0.05\nCalculate $k\\sqrt{\\dfrac{\\hat{p}(1-\\hat{p})}{n}}=0.05$.\nUse 1.645 for 90% confidence interval."
+    },
+    {
+     "text": "$1.645\\sqrt{\\dfrac{0.8\\times(1-0.8)}{n}}=0.05$"
+    },
+    {
+     "text": "$n=\\left(\\dfrac{1.645}{0.05}\\right)^2\\times0.8\\times(1-0.8)=173$"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,590 @@
+{
+  "t02412": {
+    "uz": "Statsionar nuqtalarning koordinatalarini toping va sababini keltirgan holda har bir statsionar nuqtaning turini yozing.",
+    "ru": "Найдите координаты стационарных точек и укажите с обоснованием характер каждой стационарной точки."
+  },
+  "t02413": {
+    "uz": "x = dagi minimum",
+    "ru": "Минимум при x ="
+  },
+  "t02414": {
+    "uz": "x = dagi maksimum",
+    "ru": "Максимум при x ="
+  },
+  "t02415": {
+    "uz": "⟦0⟧: ⟦1⟧ da minimum, chunki ⟦2⟧; ⟦3⟧: ⟦4⟧ sababli maksimum.",
+    "ru": "⟦0⟧: минимум при ⟦1⟧, так как ⟦2⟧; ⟦3⟧: максимум, так как ⟦4⟧."
+  },
+  "t02416": {
+    "uz": "Chizmada tomonlari ⟦0⟧ cm va ⟦1⟧ cm bo‘lgan to‘g‘ri to‘rtburchak hamda radiusi ⟦2⟧ cm bo‘lgan chorak doiradan iborat metall plastinka ko‘rsatilgan. Plastinkaning perimetri 60 cm.",
+    "ru": "На рисунке показана металлическая пластина, состоящая из прямоугольника со сторонами ⟦0⟧ cm и ⟦1⟧ cm и четверти круга радиусом ⟦2⟧ cm. Периметр пластины равен 60 cm."
+  },
+  "t02417": {
+    "uz": "Metall plastinka: x cm ga y cm o‘lchamli to‘g‘ri to‘rtburchakning o‘ng tomoniga radiusi x cm bo‘lgan chorak doira biriktirilgan",
+    "ru": "Металлическая пластина: прямоугольник x cm на y cm, к правой стороне которого примыкает четверть круга радиусом x cm"
+  },
+  "t02418": {
+    "uz": "x cm",
+    "ru": "x cm"
+  },
+  "t02419": {
+    "uz": "y cm",
+    "ru": "y cm"
+  },
+  "t02420": {
+    "uz": "Plastinkaning ⟦0⟧ cm² yuzi ⟦1⟧ bilan berilishini ko‘rsating.",
+    "ru": "Покажите, что площадь пластины, ⟦0⟧ cm², задаётся формулой ⟦1⟧."
+  },
+  "t02421": {
+    "uz": "M1 ⟦0⟧. A1 ⟦1⟧ ni o‘rniga qo‘yib, ⟦2⟧ ni oladi.",
+    "ru": "M1 ⟦0⟧. A1 подставляет ⟦1⟧, получая ⟦2⟧."
+  },
+  "t02422": {
+    "uz": "⟦0⟧ o‘zgarishi mumkinligi ma’lum. ⟦2⟧ statsionar bo‘ladigan ⟦1⟧ qiymatini toping,",
+    "ru": "Учитывая, что ⟦0⟧ может изменяться, найдите значение ⟦1⟧, при котором ⟦2⟧ принимает стационарное значение,"
+  },
+  "t02423": {
+    "uz": "⟦0⟧ ning shu statsionar qiymatini toping va u maksimum yoki minimum qiymat ekanini aniqlang.",
+    "ru": "найдите это стационарное значение ⟦0⟧ и определите, является ли оно максимумом или минимумом."
+  },
+  "t02424": {
+    "uz": "⟦0⟧; ⟦1⟧: maksimum.",
+    "ru": "⟦0⟧; ⟦1⟧: максимум."
+  },
+  "t02425": {
+    "uz": "Egri chiziq tenglamasi ⟦0⟧.",
+    "ru": "Кривая задана уравнением ⟦0⟧."
+  },
+  "t02426": {
+    "uz": "Egri chiziqqa urinmaning burchak koeffitsiyenti 3 dan kichik bo‘ladigan ⟦0⟧ qiymatlar to‘plamini toping.",
+    "ru": "Найдите множество значений ⟦0⟧, при которых угловой коэффициент касательной к кривой меньше 3."
+  },
+  "t02427": {
+    "uz": "Egri chiziqdagi ikkita statsionar nuqtaning koordinatalarini toping va har bir statsionar nuqtaning turini aniqlang.",
+    "ru": "Найдите координаты двух стационарных точек кривой и определите характер каждой стационарной точки."
+  },
+  "t02428": {
+    "uz": "⟦0⟧: ⟦1⟧ da maksimum, ⟦2⟧ da minimum.",
+    "ru": "⟦0⟧: максимум при ⟦1⟧, минимум при ⟦2⟧."
+  },
+  "t02429": {
+    "uz": "Maktab yugurish yo‘lagining ichki yo‘lagi har birining uzunligi ⟦0⟧ metr bo‘lgan ikkita to‘g‘ri qismdan va har birining radiusi ⟦1⟧ metr bo‘lgan ikkita yarim aylanadan iborat, bu chizmada ko‘rsatilgan. To‘g‘ri qismlar yarim aylanalarning diametrlariga perpendikular. Ichki yo‘lakning perimetri 400 metr.",
+    "ru": "Внутренняя дорожка школьного стадиона состоит из двух прямых участков длиной ⟦0⟧ метров каждый и двух полуокружностей радиусом ⟦1⟧ метров каждая, как показано на рисунке. Прямые участки перпендикулярны диаметрам полуокружностей. Периметр внутренней дорожки равен 400 метрам."
+  },
+  "t02430": {
+    "uz": "Yugurish yo‘lagi: har biri x metr uzunlikdagi ikkita to‘g‘ri qism radiusi r metr bo‘lgan ikkita yarim aylana bilan tutashgan",
+    "ru": "Беговая дорожка: два прямых участка длиной x метров, соединённые двумя полуокружностями радиусом r метров"
+  },
+  "t02431": {
+    "uz": "← x metr →",
+    "ru": "← x метров →"
+  },
+  "t02432": {
+    "uz": "r metr",
+    "ru": "r метров"
+  },
+  "t02433": {
+    "uz": "Ichki yo‘lak bilan chegaralangan sohaning ⟦0⟧ m² yuzi ⟦1⟧ bilan berilishini ko‘rsating.",
+    "ru": "Покажите, что площадь области, ⟦0⟧ m², ограниченной внутренней дорожкой, задаётся формулой ⟦1⟧."
+  },
+  "t02434": {
+    "uz": "B1 ⟦0⟧. M1 ⟦1⟧. M1 ⟦2⟧ ni o‘rniga qo‘yadi. A1 ⟦3⟧.",
+    "ru": "B1 ⟦0⟧. M1 ⟦1⟧. M1 подставляет ⟦2⟧. A1 ⟦3⟧."
+  },
+  "t02435": {
+    "uz": "⟦0⟧ va ⟦1⟧ o‘zgarishi mumkinligini hisobga olib, ⟦2⟧ statsionar qiymatga ega bo‘lganda, yo‘lda to‘g‘ri qismlar bo‘lmasligini ko‘rsating. Statsionar qiymat maksimum yoki minimum ekanini aniqlang.",
+    "ru": "Учитывая, что ⟦0⟧ и ⟦1⟧ могут изменяться, покажите, что при стационарном значении ⟦2⟧ прямых участков на дорожке нет. Определите, является ли стационарное значение максимумом или минимумом."
+  },
+  "t02436": {
+    "uz": "M1 ⟦0⟧. A1 ⟦1⟧. A1 ⟦2⟧. M1 ⟦3⟧. A1 maksimum.",
+    "ru": "M1 ⟦0⟧. A1 ⟦1⟧. A1 ⟦2⟧. M1 ⟦3⟧. A1 максимум."
+  },
+  "t02437": {
+    "uz": "⟦0⟧ ⟦1⟧ ni beradi; ⟦2⟧: maksimum.",
+    "ru": "⟦0⟧ даёт ⟦1⟧; ⟦2⟧: максимум."
+  },
+  "t02438": {
+    "uz": "Egri chiziq tenglamasi ⟦0⟧, bu yerda ⟦1⟧ musbat o‘zgarmas.",
+    "ru": "Уравнение кривой имеет вид ⟦0⟧, где ⟦1⟧ — положительная постоянная."
+  },
+  "t02439": {
+    "uz": "Koordinatalar boshi egri chiziqning statsionar nuqtasi ekanini ko‘rsating va boshqa statsionar nuqtaning koordinatalarini ⟦0⟧ orqali ifodalang.",
+    "ru": "Покажите, что начало координат является стационарной точкой кривой, и найдите координаты другой стационарной точки через ⟦0⟧."
+  },
+  "t02440": {
+    "uz": "boshqa nuqta: x =",
+    "ru": "другая точка: x ="
+  },
+  "t02441": {
+    "uz": "⟦0⟧ ⟦1⟧ da (koordinatalar boshida) va ⟦2⟧ da, ⟦3⟧.",
+    "ru": "⟦0⟧ при ⟦1⟧ (в начале координат) и ⟦2⟧, ⟦3⟧."
+  },
+  "t02442": {
+    "uz": "Har bir statsionar nuqtaning turini toping.",
+    "ru": "Найдите характер каждой стационарной точки."
+  },
+  "t02443": {
+    "uz": "koordinatalar boshi:",
+    "ru": "начало координат:"
+  },
+  "t02444": {
+    "uz": "boshqa nuqta:",
+    "ru": "другая точка:"
+  },
+  "t02445": {
+    "uz": "⟦0⟧: koordinatalar boshida ⟦1⟧ (minimum), boshqa nuqtada ⟦2⟧ (maksimum).",
+    "ru": "⟦0⟧: ⟦1⟧ в начале координат (минимум), ⟦2⟧ в другой точке (максимум)."
+  },
+  "t02446": {
+    "uz": "Boshqa egri chiziqning tenglamasi ⟦0⟧. Bu egri chiziq statsionar nuqtalarga ega bo‘lmaydigan ⟦1⟧ qiymatlar to‘plamini toping.",
+    "ru": "Другая кривая задана уравнением ⟦0⟧. Найдите множество значений ⟦1⟧, при которых у этой кривой нет стационарных точек."
+  },
+  "t02447": {
+    "uz": "p > dan",
+    "ru": "от p >"
+  },
+  "t02448": {
+    "uz": "p < gacha",
+    "ru": "до p <"
+  },
+  "t02449": {
+    "uz": "⟦0⟧ ning ildizlari yo‘q: ⟦1⟧, ⟦2⟧.",
+    "ru": "⟦0⟧ не имеет корней: ⟦1⟧, ⟦2⟧."
+  },
+  "t02450": {
+    "uz": "Hosiladan foydalanish: o‘suvchi va kamayuvchi funksiyalar, statsionar nuqtalar va ularning turlari, amaliy maksimum va minimumlar hamda bog‘langan o‘zgarish tezliklari.",
+    "ru": "Использование производной: возрастающие и убывающие функции, стационарные точки и их характер, практические задачи на максимумы и минимумы, связанные скорости изменения."
+  },
+  "t02451": {
+    "uz": "⟦0⟧ ning ishorasi egri chiziq yuqoriga yoki pastga yo‘nalganini bildiradi; uning qiymati nol bo‘lgan joyda egri chiziq buriladi. Shu sababli hosila egri chiziqni chizishda, biror narsaning eng yaxshi qiymatini topishda va bog‘liq miqdorlarning qanchalik tez o‘zgarishini bog‘lashda qo‘l keladi.",
+    "ru": "Знак ⟦0⟧ показывает, возрастает или убывает кривая; в точке, где он равен нулю, кривая поворачивает. Поэтому производная служит инструментом для построения графика, нахождения наилучшего значения величины и установления связи между скоростями изменения связанных величин."
+  },
+  "t02452": {
+    "uz": "funksiya qayerda o‘suvchi yoki kamayuvchi ekanini toping",
+    "ru": "найдите, где функция возрастает или убывает"
+  },
+  "t02453": {
+    "uz": "statsionar nuqtalarni toping va har biri maksimum yoki minimum ekanini aniqlang",
+    "ru": "найдите стационарные точки и определите, является ли каждая из них точкой максимума или точкой минимума"
+  },
+  "t02454": {
+    "uz": "eng katta yoki eng kichik qiymatni topishni talab qiladigan amaliy masalalarni yeching",
+    "ru": "решите практические задачи, в которых требуется найти наибольшее или наименьшее значение"
+  },
+  "t02455": {
+    "uz": "o‘zgarish tezliklarini bog‘lash uchun murakkab funksiya hosilasi qoidasidan foydalaning, ⟦0⟧",
+    "ru": "используйте правило дифференцирования сложной функции, чтобы связать скорости изменения, ⟦0⟧"
+  },
+  "t02456": {
+    "uz": "y = x³ − 3x², (0, 0) da maksimum va (2, −4) da minimum nuqtasi bilan",
+    "ru": "y = x³ − 3x² с точкой максимума в (0, 0) и точкой минимума в (2, −4)"
+  },
+  "t02457": {
+    "uz": "maksimum (0, 0)",
+    "ru": "макс. (0, 0)"
+  },
+  "t02458": {
+    "uz": "minimum (2, −4)",
+    "ru": "мин. (2, −4)"
+  },
+  "t02459": {
+    "uz": "Har ikkala burilish nuqtasida urinma gorizontal: ⟦0⟧.",
+    "ru": "В обеих точках поворота касательная горизонтальна: ⟦0⟧."
+  },
+  "t02460": {
+    "uz": "O‘suvchi",
+    "ru": "Возрастание"
+  },
+  "t02461": {
+    "uz": "⟦0⟧ ortishi bilan ⟦1⟧ ham ortadi.",
+    "ru": "При увеличении ⟦0⟧ увеличивается ⟦1⟧."
+  },
+  "t02462": {
+    "uz": "Kamayuvchi",
+    "ru": "Убывание"
+  },
+  "t02463": {
+    "uz": "⟦0⟧ ortishi bilan ⟦1⟧ kamayadi.",
+    "ru": "При увеличении ⟦0⟧ уменьшается ⟦1⟧."
+  },
+  "t02464": {
+    "uz": "Statsionar (kritik) nuqta",
+    "ru": "Стационарная точка"
+  },
+  "t02465": {
+    "uz": "Burchak koeffitsiyenti nolga teng bo‘lgan nuqta.",
+    "ru": "Точка, в которой угловой коэффициент равен нулю."
+  },
+  "t02466": {
+    "uz": "Maksimum nuqtasi",
+    "ru": "Точка максимума"
+  },
+  "t02467": {
+    "uz": "Burchak koeffitsiyenti musbat qiymatdan nol orqali manfiy qiymatga o‘tadi.",
+    "ru": "Угловой коэффициент меняется с положительного через ноль на отрицательный."
+  },
+  "t02468": {
+    "uz": "Minimum nuqtasi",
+    "ru": "Точка минимума"
+  },
+  "t02469": {
+    "uz": "Burchak koeffitsiyenti manfiy qiymatdan nol orqali musbat qiymatga o‘tadi.",
+    "ru": "Угловой коэффициент меняется с отрицательного через ноль на положительный."
+  },
+  "t02470": {
+    "uz": "O‘zgarish tezligi",
+    "ru": "Скорость изменения"
+  },
+  "t02471": {
+    "uz": "Miqdorning vaqtga nisbatan qanchalik tez o‘zgarishi.",
+    "ru": "Как быстро величина изменяется со временем."
+  },
+  "t02472": {
+    "uz": "Bog‘langan o‘zgarish tezliklari",
+    "ru": "Связанные скорости изменения"
+  },
+  "t02473": {
+    "uz": "Ikki o‘zgarish tezligini bog‘lovchi murakkab funksiya hosilasi qoidasi.",
+    "ru": "Правило дифференцирования сложной функции, связывающее две скорости."
+  },
+  "t02474": {
+    "uz": "So‘nggi boblarda o‘tilgan hosilalar va kvadrat tenglamalar.",
+    "ru": "Производные и квадратные уравнения из предыдущих глав."
+  },
+  "t02475": {
+    "uz": "⟦0⟧ ning hosilasini toping.",
+    "ru": "Найдите производную ⟦0⟧."
+  },
+  "t02476": {
+    "uz": "Daraja qoidasi.",
+    "ru": "Правило дифференцирования степенной функции."
+  },
+  "t02477": {
+    "uz": "⟦0⟧ tenglamani yeching.",
+    "ru": "Решите уравнение ⟦0⟧."
+  },
+  "t02478": {
+    "uz": "Radiusi ⟦0⟧ bo‘lgan doiraning yuzini ⟦1⟧ orqali ifodalang.",
+    "ru": "Найдите площадь круга радиуса ⟦0⟧, выразив её через ⟦1⟧."
+  },
+  "t02479": {
+    "uz": "O‘suvchi va kamayuvchi funksiyalar",
+    "ru": "Возрастающие и убывающие функции"
+  },
+  "t02480": {
+    "uz": "Funksiya grafigi chapdan o‘ngga ko‘tariladigan joylarda — har bir urinmaning burchak koeffitsiyenti musbat bo‘lgan joylarda — u o‘suvchi bo‘ladi.",
+    "ru": "Функция возрастает там, где её график поднимается слева направо, то есть где угловой коэффициент каждой касательной положителен."
+  },
+  "t02481": {
+    "uz": "Oraliqlarni toping",
+    "ru": "Найдите промежутки"
+  },
+  "t02482": {
+    "uz": "⟦0⟧ (yoki ⟦1⟧) tengsizligini yeching; odatda bu kvadrat tengsizlik bo‘ladi.",
+    "ru": "Решите неравенство ⟦0⟧ (или ⟦1⟧), обычно квадратное неравенство."
+  },
+  "t02483": {
+    "uz": "Barcha ⟦0⟧ uchun o‘suvchi",
+    "ru": "Возрастает при всех ⟦0⟧"
+  },
+  "t02484": {
+    "uz": "⟦0⟧ har doim musbat ekanini ko‘rsating — to‘la kvadrat ajratish yordam beradi: ⟦1⟧.",
+    "ru": "Покажите, что ⟦0⟧ всегда положительно — здесь поможет выделение полного квадрата: ⟦1⟧."
+  },
+  "t02485": {
+    "uz": "Oraliqda",
+    "ru": "На промежутке"
+  },
+  "t02486": {
+    "uz": "«⟦0⟧ da o‘suvchi» degani, shu oraliq davomida ⟦1⟧ bo‘lishini anglatadi.",
+    "ru": "«Возрастает при ⟦0⟧» означает, что ⟦1⟧ на всём этом промежутке."
+  },
+  "t02487": {
+    "uz": "Teskari funksiyalar bilan bog‘liqlik",
+    "ru": "Связь с обратными функциями"
+  },
+  "t02488": {
+    "uz": "Doimo o‘suvchi (yoki doimo kamayuvchi) funksiya turli argumentlarga turli qiymatlar mos qo‘yadi, shuning uchun uning teskari funksiyasi mavjud.",
+    "ru": "Функция, которая всегда возрастает (или всегда убывает), является взаимно однозначной, поэтому у неё есть обратная функция."
+  },
+  "t02489": {
+    "uz": "y = x³ − 6x² + 9x + 1 ko‘tariladi, x = 1 va x = 3 orasida pasayadi, so‘ng yana ko‘tariladi",
+    "ru": "y = x³ − 6x² + 9x + 1 возрастает, убывает при x от 1 до 3, а затем снова возрастает"
+  },
+  "t02490": {
+    "uz": "Kubik funksiya qaysi oraliqlarda o‘sadi",
+    "ru": "Где возрастает кубическая функция"
+  },
+  "t02491": {
+    "uz": "⟦1⟧ o‘suvchi bo‘ladigan ⟦0⟧ qiymatlari to‘plamini toping.",
+    "ru": "Найдите множество значений ⟦0⟧, при которых ⟦1⟧ является возрастающей функцией."
+  },
+  "t02492": {
+    "uz": "Hosilasini toping va ko‘paytuvchilarga ajrating.",
+    "ru": "Найдите производную и разложите на множители."
+  },
+  "t02493": {
+    "uz": "Burchak koeffitsiyenti musbat bo‘lgan joylarda funksiya o‘sadi.",
+    "ru": "Функция возрастает там, где угловой коэффициент положителен."
+  },
+  "t02494": {
+    "uz": "⟦0⟧ yoki ⟦1⟧",
+    "ru": "⟦0⟧ или ⟦1⟧"
+  },
+  "t02495": {
+    "uz": "Kvadrat tenglama ildizlaridan tashqarida.",
+    "ru": "Вне корней квадратного уравнения."
+  },
+  "t02496": {
+    "uz": "⟦0⟧ funksiya ⟦1⟧ da o‘suvchi. ⟦2⟧ ni toping.",
+    "ru": "⟦0⟧ возрастает при ⟦1⟧. Найдите ⟦2⟧."
+  },
+  "t02497": {
+    "uz": "⟦0⟧ funksiya ⟦1⟧ da kamayuvchi. ⟦2⟧ va ⟦3⟧ ni toping.",
+    "ru": "⟦0⟧ убывает при ⟦1⟧. Найдите ⟦2⟧ и ⟦3⟧."
+  },
+  "t02498": {
+    "uz": "Ildizlar orasida manfiy: ⟦0⟧.",
+    "ru": "Отрицательно между корнями: ⟦0⟧."
+  },
+  "t02499": {
+    "uz": "Nima uchun ⟦0⟧ barcha ⟦1⟧ uchun o‘suvchi?",
+    "ru": "Почему ⟦0⟧ возрастает при всех ⟦1⟧?"
+  },
+  "t02500": {
+    "uz": "Barcha ⟦1⟧ uchun ⟦0⟧",
+    "ru": "⟦0⟧ при всех ⟦1⟧"
+  },
+  "t02501": {
+    "uz": "Burchak koeffitsiyentining ishorasiga qarang.",
+    "ru": "Рассмотрите знак углового коэффициента."
+  },
+  "t02502": {
+    "uz": "⟦0⟧, demak, ⟦1⟧.",
+    "ru": "⟦0⟧, поэтому ⟦1⟧."
+  },
+  "t02503": {
+    "uz": "Statsionar nuqtalar",
+    "ru": "Стационарные точки"
+  },
+  "t02504": {
+    "uz": "Statsionar nuqtada burchak koeffitsiyenti nolga teng. Nuqtaning maksimum yoki minimum bo‘lishi burchak koeffitsiyentining shu nuqtada qanday o‘zgarishiga bog‘liq.",
+    "ru": "В стационарной точке угловой коэффициент равен нулю. Является ли эта точка точкой максимума или минимума, зависит от того, как меняется угловой коэффициент в этой точке."
+  },
+  "t02505": {
+    "uz": "Toping",
+    "ru": "Найдите"
+  },
+  "t02506": {
+    "uz": "⟦0⟧ ni ⟦1⟧ ga nisbatan yeching, so‘ng koordinatalarni topish uchun ⟦2⟧ ga qo‘ying.",
+    "ru": "Решите ⟦0⟧ относительно ⟦1⟧, затем подставьте в ⟦2⟧, чтобы найти координаты."
+  },
+  "t02507": {
+    "uz": "Ikkinchi tartibli hosila testi",
+    "ru": "Проверка по второй производной"
+  },
+  "t02508": {
+    "uz": "Ikkinchi tartibli hosila manfiy: burchak koeffitsiyenti kamayadi, demak, bu nuqta maksimum nuqtadir.",
+    "ru": "Отрицательная вторая производная: угловой коэффициент убывает, поэтому эта точка является точкой максимума."
+  },
+  "t02509": {
+    "uz": "Burchak koeffitsiyenti ishorasi testi",
+    "ru": "Проверка знака углового коэффициента"
+  },
+  "t02510": {
+    "uz": "⟦0⟧ ning ikki tomonidagi ishorani tekshiring: ⟦1⟧ maksimum, ⟦2⟧ minimum nuqta bo‘ladi; ikkala tomonda ishora bir xil bo‘lsa, bu egilish nuqtasi.",
+    "ru": "Проверьте ⟦0⟧ непосредственно по обе стороны: ⟦1⟧ — точка максимума, ⟦2⟧ — точка минимума; одинаковый знак по обе стороны означает, что это точка перегиба."
+  },
+  "t02511": {
+    "uz": "⟦0⟧ bo‘lganda",
+    "ru": "Если ⟦0⟧"
+  },
+  "t02512": {
+    "uz": "Ikkinchi tartibli hosila testi natija bermaydi; uning o‘rniga burchak koeffitsiyenti ishorasi testidan foydalaning.",
+    "ru": "Проверка по второй производной не даёт результата; вместо неё используйте проверку знака углового коэффициента."
+  },
+  "t02513": {
+    "uz": "Topish va tasniflash",
+    "ru": "Нахождение и классификация"
+  },
+  "t02514": {
+    "uz": "⟦0⟧ funksiyasining statsionar nuqtalarini toping va ularning turini aniqlang.",
+    "ru": "Найдите стационарные точки ⟦0⟧ и определите их характер."
+  },
+  "t02515": {
+    "uz": "⟦0⟧ yoki ⟦1⟧.",
+    "ru": "⟦0⟧ или ⟦1⟧."
+  },
+  "t02516": {
+    "uz": "⟦0⟧ va ⟦1⟧",
+    "ru": "⟦0⟧ и ⟦1⟧"
+  },
+  "t02517": {
+    "uz": "⟦0⟧ ga qo‘ying.",
+    "ru": "Подставьте в ⟦0⟧."
+  },
+  "t02518": {
+    "uz": "Ikkinchi tartibli hosila.",
+    "ru": "Вторая производная."
+  },
+  "t02519": {
+    "uz": "⟦0⟧: ⟦1⟧, maksimum; ⟦2⟧: ⟦3⟧, minimum",
+    "ru": "⟦0⟧: ⟦1⟧, максимум; ⟦2⟧: ⟦3⟧, минимум"
+  },
+  "t02520": {
+    "uz": "Har birini tasniflang.",
+    "ru": "Классифицируйте каждую."
+  },
+  "t02521": {
+    "uz": "⟦0⟧ funksiyaning statsionar nuqtasini toping.",
+    "ru": "Найдите стационарную точку функции ⟦0⟧."
+  },
+  "t02522": {
+    "uz": "⟦1⟧ bo‘lganda ⟦0⟧ funksiyaning statsionar qiymatini toping.",
+    "ru": "Найдите стационарное значение функции ⟦0⟧ при ⟦1⟧."
+  },
+  "t02523": {
+    "uz": "Bu statsionar nuqta qanday turga kiradi?",
+    "ru": "Каков характер этой стационарной точки?"
+  },
+  "t02524": {
+    "uz": "Minimum",
+    "ru": "Минимум"
+  },
+  "t02525": {
+    "uz": "Egilish nuqtasi",
+    "ru": "Точка перегиба"
+  },
+  "t02526": {
+    "uz": "⟦1⟧ da ⟦0⟧: minimum.",
+    "ru": "⟦0⟧ при ⟦1⟧: точка минимума."
+  },
+  "t02527": {
+    "uz": "⟦0⟧ ni egilish nuqtasi deb qarasak",
+    "ru": "Интерпретация ⟦0⟧ как точки перегиба"
+  },
+  "t02528": {
+    "uz": "⟦0⟧: ⟦2⟧ da ⟦1⟧, demak, koordinatalar boshi egilish nuqtasidir.",
+    "ru": "⟦0⟧: ⟦1⟧ при ⟦2⟧, поэтому начало координат является точкой перегиба."
+  },
+  "t02529": {
+    "uz": "Ikkinchi tartibli hosilaning nolga tengligi hech narsani bildirmaydi. Burchak koeffitsiyenti ⟦0⟧ ⟦1⟧ dan oldin manfiy, undan keyin esa musbat, demak, koordinatalar boshi minimum nuqtasidir.",
+    "ru": "Нулевая вторая производная ничего не говорит. Угловой коэффициент ⟦0⟧ отрицателен до ⟦1⟧ и положителен после, поэтому начало координат является точкой минимума."
+  },
+  "t02530": {
+    "uz": "⟦0⟧ dagi koordinatalar boshi qanday nuqta?",
+    "ru": "Чем является начало координат на ⟦0⟧?"
+  },
+  "t02531": {
+    "uz": "Maksimum",
+    "ru": "Максимум"
+  },
+  "t02532": {
+    "uz": "Minimum",
+    "ru": "Минимум"
+  },
+  "t02533": {
+    "uz": "Egilish nuqtasi",
+    "ru": "Точка перегиба"
+  },
+  "t02534": {
+    "uz": "Har ikki tomondagi burchak koeffitsiyenti ishorasi.",
+    "ru": "Знак углового коэффициента по обе стороны."
+  },
+  "t02535": {
+    "uz": "⟦0⟧: minimum.",
+    "ru": "⟦0⟧: точка минимума."
+  },
+  "t02536": {
+    "uz": "Maksimum va minimumga oid amaliy masalalar",
+    "ru": "Практические задачи на максимум и минимум"
+  },
+  "t02537": {
+    "uz": "Haqiqiy kattalikning — yuza, hajm yoki xarajatning — eng katta yoki eng kichik qiymatini topish uchun uni bitta o‘zgaruvchili funksiya sifatida yozing va statsionar nuqtasini toping.",
+    "ru": "Чтобы найти наибольшее или наименьшее значение практической величины — площади, объёма, стоимости, — выразите её через одну переменную и найдите её стационарную точку."
+  },
+  "t02538": {
+    "uz": "Bitta o‘zgaruvchi",
+    "ru": "Одна переменная"
+  },
+  "t02539": {
+    "uz": "Ikkinchi o‘zgaruvchini yo‘qotish uchun shartdan (o‘zgarmas perimetr, o‘zgarmas hajm…) foydalaning.",
+    "ru": "Используйте условие (фиксированный периметр, фиксированный объём…), чтобы исключить вторую переменную."
+  },
+  "t02540": {
+    "uz": "Chizma chizing",
+    "ru": "Начертите схему"
+  },
+  "t02541": {
+    "uz": "Biror formula yozishdan oldin uzunliklarni ⟦0⟧ orqali ifodalang.",
+    "ru": "Обозначьте длины через ⟦0⟧, прежде чем записывать какую-либо формулу."
+  },
+  "t02542": {
+    "uz": "Savolga javob bering",
+    "ru": "Ответьте на вопрос"
+  },
+  "t02543": {
+    "uz": "Sizdan ⟦0⟧ ning qiymati, eng katta qiymat yoki ikkalasi so‘ralishi mumkin.",
+    "ru": "Возможно, требуется найти значение ⟦0⟧, наибольшее значение или оба значения."
+  },
+  "t02544": {
+    "uz": "Maqbul aniqlanish sohasi",
+    "ru": "Допустимая область определения"
+  },
+  "t02545": {
+    "uz": "Uzunliklar musbat bo‘lishi kerak: ⟦0⟧ faqat ⟦1⟧ da ma’noga ega.",
+    "ru": "Длины должны быть положительными: ⟦0⟧ имеет смысл только при ⟦1⟧."
+  },
+  "t02546": {
+    "uz": "V = x(12 − 2x)² hajm x = 2 da 128 maksimum qiymatiga yetguncha ortadi, keyin x = 6 da 0 ga tushguncha kamayadi",
+    "ru": "Объём V = x(12 − 2x)² возрастает до максимума 128 при x = 2, затем уменьшается до 0 при x = 6"
+  },
+  "t02547": {
+    "uz": "⟦0⟧ shaklidagi varaqdan yasalgan quti ⟦1⟧ bo‘lganda eng katta bo‘ladi.",
+    "ru": "Коробка из квадратного листа ⟦0⟧ имеет наибольший объём, когда ⟦1⟧."
+  },
+  "t02548": {
+    "uz": "Eng katta usti ochiq quti",
+    "ru": "Наибольшая коробка без крышки"
+  },
+  "t02549": {
+    "uz": "Tomoni ⟦0⟧ cm bo‘lgan kvadratlar ⟦1⟧ cm li kvadrat varaqning burchaklaridan kesib olinadi, so‘ng usti ochiq quti yasash uchun yon tomonlari yuqoriga buklanadi. Eng katta hajmni toping.",
+    "ru": "Из углов квадратного листа со стороной ⟦1⟧ cm вырезают квадраты со стороной ⟦0⟧ cm, а стороны листа загибают вверх, чтобы сделать коробку без крышки. Найдите наибольший объём."
+  },
+  "t02550": {
+    "uz": "Asosi ⟦0⟧ bo‘lgan kvadrat, balandligi ⟦1⟧.",
+    "ru": "Основание — квадрат ⟦0⟧, высота ⟦1⟧."
+  },
+  "t02551": {
+    "uz": "Qavslarni oching yoki murakkab funksiya hosilasi qoidasidan foydalanib, ko‘paytuvchilarga ajrating.",
+    "ru": "Раскройте скобки или воспользуйтесь правилом дифференцирования сложной функции и разложите на множители."
+  },
+  "t02552": {
+    "uz": "⟦0⟧ (chunki ⟦1⟧ quti hosil qilmaydi)",
+    "ru": "⟦0⟧ (так как при ⟦1⟧ коробка не получается)"
+  },
+  "t02553": {
+    "uz": "Aniqlanish sohasidagi statsionar nuqta.",
+    "ru": "Стационарная точка в области определения."
+  },
+  "t02554": {
+    "uz": "⟦1⟧ da ⟦0⟧: maksimum.",
+    "ru": "⟦0⟧ при ⟦1⟧: точка максимума."
+  },
+  "t02555": {
+    "uz": "Bir tomoni devor bo‘lgan to‘g‘ri to‘rtburchak shaklidagi qo‘raning qolgan uch tomoni uchun ⟦0⟧ m panjara ishlatiladi. Eng katta yuzani toping.",
+    "ru": "Для прямоугольного загона используют стену в качестве одной стороны, а для ограждения остальных трёх сторон имеется ⟦0⟧ m ограды. Найдите наибольшую площадь."
+  },
+  "t02556": {
+    "uz": "⟦1⟧ uchun ⟦0⟧ ning eng kichik qiymatini toping.",
+    "ru": "Найдите наименьшее значение ⟦0⟧ при ⟦1⟧."
+  },
+  "t02557": {
+    "uz": "Eng kichik qiymat =",
+    "ru": "Наименьшее значение ="
+  },
+  "t02558": {
+    "uz": "O‘zgarish tezliklari",
+    "ru": "Скорости изменения"
+  }
+}

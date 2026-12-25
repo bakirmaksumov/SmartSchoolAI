@@ -1,0 +1,20 @@
+{
+  "comment": "The ten investigations of the Quadratics chapter: each control as [lowest, highest, starting value] (whole steps), and the values a student can pin where an investigation asks for several. Read by the page (labs.js) and by the server, which checks saved progress against it. From the A* Math chapter (A-Math/dist/client/quadratics-chapter.html).",
+  "params": {
+    "garden": { "w": [1, 9, 2] },
+    "mosaic": { "p": [1, 5, 1] },
+    "ball": { "time": [0, 32, 12] },
+    "tracks": { "x": [-2, 4, 0] },
+    "speed": { "u": [0, 10, 4] },
+    "tickets": { "p": [2, 18, 6] },
+    "arch": { "left": [1, 7, 1], "right": [1, 7, 7] },
+    "sensor": { "level": [0, 2, 0], "guess": [-1, 2, -1] },
+    "rail": { "b": [-4, 3, 1] },
+    "fountain": { "x": [0, 8, 2] }
+  },
+  "found": {
+    "tracks": [-1, 3],
+    "speed": [1, 9],
+    "sensor": [0, 1, 2]
+  }
+}

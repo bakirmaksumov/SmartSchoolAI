@@ -1,0 +1,703 @@
+{
+ "chapter": "ps1-probability",
+ "exercise": "4F",
+ "section": "4.5",
+ "version": 1,
+ "title": "Exercise 4F",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 4,
+  "exercise": "Exercise 4F",
+  "printed": [
+   115,
+   118
+  ],
+  "pdf": [
+   127,
+   130
+  ],
+  "answers": {
+   "printed": [
+    231,
+    232,
+    233,
+    234
+   ],
+   "pdf": [
+    243,
+    244,
+    245,
+    246
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Two ties are taken at random from a bag of three plain and five striped ties. By use of a tree diagram, or otherwise, find the probability that both ties are:",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "plain",
+     "answer": "$\\frac{3}{28}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "3/28"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "striped.",
+     "answer": "$\\frac{5}{14}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "5/14"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "There are four toffee sweets and seven nutty sweets in a girl's pocket. Find the probability that two sweets, selected at random, one after the other, are not the same type.",
+   "parts": [
+    {
+     "id": "q2",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\frac{28}{55}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "28/55"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "On a library shelf there are seven novels, three dictionaries and two atlases. Two books are randomly selected without replacement from these. Find the probability that the selected books are:",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "both novels",
+     "answer": "$\\frac{7}{22}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "7/22"
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "both dictionaries or both atlases.",
+     "answer": "$\\frac{2}{33}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2/33"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "A woman travels to work by bicycle $70\\%$ of the time and by scooter $30\\%$ of the time. If she uses her bicycle she is late $3\\%$ of the time but if she uses her scooter she is late only $2\\%$ of the time.",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "Find the probability that the woman is late for work on any particular day.",
+     "answer": "$0.027$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.027"
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "Given that the woman expects not to be late on approximately $223$ days in a year, find the number of days in a year on which she works.",
+     "answer": "$229$ or $230$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "values": [
+        "229",
+        "230"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "Two children are randomly selected from a group of five boys and seven girls. Determine which is more likely to be selected:",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "two boys or two girls?",
+     "answer": "Two girls; $\\frac{42}{132} > \\frac{20}{132}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "choice",
+       "label": "",
+       "options": [
+        "two boys",
+        "two girls"
+       ]
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": 1
+      }
+     }
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "the two youngest girls or the two oldest boys?",
+     "answer": "Equally likely; both $\\frac{1}{66}$.",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "choice",
+       "label": "",
+       "options": [
+        "the two youngest girls",
+        "the two oldest boys",
+        "equally likely"
+       ]
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "A boy has five different pairs of shoes mixed up under his bed. Find the probability that when he selects two shoes at random they can be worn as a matching pair.",
+   "parts": [
+    {
+     "id": "q6",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\frac{1}{9}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/9"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "A bag contains five $4\\text{ cm}$ nails, six $7\\text{ cm}$ nails and nine $10\\text{ cm}$ nails. Find the probability that two randomly selected nails:",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "have a total length of $14\\text{ cm}$",
+     "answer": "$\\frac{6}{19}$ or $0.316$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "6/19"
+      }
+     }
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "are both $7\\text{ cm}$ long, given that they have a total length of $14\\text{ cm}$.",
+     "answer": "$\\frac{1}{4}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "Yvonne and Novac play two games of tennis every Saturday. Yvonne has a $65\\%$ chance of winning the first game and, if she wins it, her chances of winning the second game increase to $70\\%$. However, if she loses the first game, then her chances of winning the second game decrease to $55\\%$. Find the probability that Yvonne:",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "loses the second game",
+     "answer": "$\\frac{141}{400}$ or $0.3525$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "141/400"
+      }
+     }
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "wins the first game, given that she loses the second game.",
+     "answer": "$\\frac{26}{47}$ or $0.553$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "26/47"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "a",
+     "prompt": "Given $\\text{P}(X \\cap Y) = 0.13$ and $\\text{P}(X) = 0.65$, find $\\text{P}(Y \\mid X)$.",
+     "answer": "$\\frac{1}{5}$ or $0.2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/5"
+      }
+     }
+    },
+    {
+     "id": "q9b",
+     "label": "b",
+     "prompt": "Given $\\text{P}(M \\cap N) = 0.27$ and $\\text{P}(N \\mid M) = 0.81$, find $\\text{P}(M)$.",
+     "answer": "$\\frac{1}{3}$ or $0.333$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/3"
+      }
+     }
+    },
+    {
+     "id": "q9c",
+     "label": "c",
+     "prompt": "Given $\\text{P}(V \\cap W) = 0.35$ and $\\text{P}(W') = 0.60$, find $\\text{P}(V \\mid W)$.",
+     "answer": "$\\frac{7}{8}$ or $0.875$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "7/8"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "When a customer at a furniture store makes a purchase, there is a $15\\%$ chance that they purchase a bed. Given that $4.2\\%$ of all customers at the store purchase a bed, find the probability that a customer does not make a purchase at the store.",
+   "parts": [
+    {
+     "id": "q10",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\frac{18}{25}$ or $0.72$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "18/25"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "A number between $10$ and $100$ inclusive is selected at random. Find the probability that the number is a multiple of $5$, given that none of its digits is a $5$.",
+   "parts": [
+    {
+     "id": "q11",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\frac{9}{73}$ or $0.123$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "9/73"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": null,
+   "stem": "Three of Mr Jumbillo's seven children, who include one set of twins, are selected at random.",
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "a",
+     "prompt": "Calculate the probability that exactly one of the twins is selected.",
+     "answer": "$\\frac{4}{7}$ or $0.571$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "4/7"
+      }
+     }
+    },
+    {
+     "id": "q12b",
+     "label": "b",
+     "prompt": "Given that exactly three of the children are girls, find the probability that the selection of three children contains more girls than boys.",
+     "answer": "$\\frac{13}{35}$ or $0.371$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "13/35"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": null,
+   "stem": "Anya calls Zara once each evening before she goes to bed. She calls Zara's mobile phone with probability $0.8$ or her landline. The probability that Zara answers her mobile phone is $0.74$, and the probability that she answers her landline is $y$. This information is displayed in the tree diagram shown.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/4F-q13.png",
+     "alt": "Tree diagram showing Anya's calls to Zara."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "a",
+     "prompt": "Given that Zara answers $68\\%$ of Anya's calls, find the value of $y$.",
+     "answer": "$y = 0.44$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.44"
+      }
+     }
+    },
+    {
+     "id": "q13b",
+     "label": "b",
+     "prompt": "Given that Anya's call is not answered, find the probability that it is made to Zara's landline.",
+     "answer": "$\\frac{7}{20}$ or $0.35$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "7/20"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "tag": null,
+   "stem": "Every Friday, Arif offers to take his sons to the beach or to the park. The sons refuse an offer to the beach with probability $0.65$ and accept an offer to the park with probability $0.85$. The probability that Arif offers to take them to the beach is $x$. This information is shown in the tree diagram.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/4F-q14.png",
+     "alt": "Tree diagram showing Arif's offers to his sons."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q14a",
+     "label": "a",
+     "prompt": "Find the value of $x$, given that $33\\%$ of Arif's offers are refused.",
+     "answer": "$x = 0.36$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.36"
+      }
+     }
+    },
+    {
+     "id": "q14b",
+     "label": "b",
+     "prompt": "Given that Arif's offer is accepted, find the probability that he offers to take his sons to the park.",
+     "answer": "$0.812$ or $\\frac{272}{335}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "272/335"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "tag": "PS",
+   "stem": "Two children are selected from a group in which there are $10$ more boys than girls. Given that there are $756$ equiprobable ordered selections that can occur, find the probability that two boys or two girls are selected.",
+   "parts": [
+    {
+     "id": "q15",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\frac{23}{42}$ or $0.548$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "23/42"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "tag": "PS",
+   "stem": "There is a $43\\%$ chance that Riya meets her friend Jasmine when she travels to work. Given that Riya walks to work and does not meet Jasmine $30\\%$ of the time, and that she travels to work by a different method and meets Jasmine $25\\%$ of the time, find the probability that Riya walks to work on any particular day.",
+   "parts": [
+    {
+     "id": "q16",
+     "label": "",
+     "prompt": "",
+     "answer": "$0.48$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.48"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "tag": "PS",
+   "stem": "Aaliyah buys a randomly selected magazine that contains a crossword puzzle on five randomly chosen days of each week. On $84\\%$ of the occasions that she buys a magazine, she attempts its crossword, which she manages to complete $60\\%$ of the time. Find the probability that, on any particular day, Aaliyah does not complete the crossword in a magazine.",
+   "parts": [
+    {
+     "id": "q17",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\frac{16}{25}$ or $0.64$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "16/25"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

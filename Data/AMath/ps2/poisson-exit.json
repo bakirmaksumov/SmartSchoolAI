@@ -1,0 +1,1199 @@
+{
+ "chapter": "ps2-poisson",
+ "version": 2,
+ "title": "Exit test · The Poisson distribution",
+ "intro": "The End-of-chapter review exercise of the coursebook. Give probabilities to 3 significant figures; choose conclusions and meanings from the options; written conditions and comments are marked by your teacher.",
+ "source": {
+  "book": "ps2",
+  "bookTitle": "Probability & Statistics 2 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 2,
+  "exercise": "End-of-chapter review exercise 2",
+  "printed": [
+   47,
+   49
+  ],
+  "pdf": [
+   59,
+   61
+  ],
+  "answers": {
+   "printed": [
+    160,
+    160
+   ],
+   "pdf": [
+    172,
+    172
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Version 2: the review exercise as printed in the coursebook (used with the school's permission), keys from the book's Answers, each recomputed with exact Poisson and normal functions.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "stem": "A shop sells a particular item at the rate of four per week. Assuming that items are sold independently and at random, find the probability of the following events.",
+   "source": {
+    "question": "1",
+    "printed": 47,
+    "pdf": 59
+   },
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "Exactly three items are sold in a randomly chosen week.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.19536681",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "1a"
+     },
+     "solution": "Po(4): $\\mathrm P(X = 3) = 0.195$."
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "Three or more items are sold in a randomly chosen week.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.76189669",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "1b"
+     },
+     "solution": "$1 - \\mathrm P(X \\le 2) = 0.762$."
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "Exactly six items are sold in a randomly chosen 2-week period.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.12213822",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "1c"
+     },
+     "solution": "Po(8): 0.122."
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "Six or more items are sold in a randomly chosen 2-week period.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.80876394",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "1d"
+     },
+     "solution": "$1 - \\mathrm P(X \\le 5) = 0.809$."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "stem": "The numbers of email enquiries received by an online retailer over a period of 160 days are as follows.",
+   "source": {
+    "question": "2",
+    "printed": 47,
+    "pdf": 59
+   },
+   "table": {
+    "rows": [
+     [
+      "Emails per day",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "≥ 9"
+     ],
+     [
+      "Frequency",
+      "7",
+      "18",
+      "24",
+      "36",
+      "32",
+      "22",
+      "13",
+      "6",
+      "2",
+      "0"
+     ]
+    ],
+    "rowHeads": true
+   },
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "Find the mean and variance and use these to comment on whether the data are consistent with a Poisson distribution. What other values could you calculate to help you decide?",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "mean ="
+      },
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "variance ="
+      },
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Comment…"
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "3.42500000",
+       "sf": 4
+      },
+      "v": {
+       "value": "3.20687500",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "2a"
+     },
+     "criteria": "B1 mean 3.425. B1 variance 3.21. B1 close, so Poisson is appropriate. B1 compare expected Poisson frequencies with the data.",
+     "solution": "Mean 3.425, variance 3.21: close, so a Poisson model is reasonable; expected frequencies could be compared."
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "Assuming that the number of emails follows a Poisson distribution with mean 3.4, what is the probability of receiving between four and eight emails, inclusive, on any particular day?",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.43335020",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "2b"
+     },
+     "solution": "$\\mathrm P(X \\le 8) - \\mathrm P(X \\le 3) = 0.433$."
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "stem": "Threats to steal online data are detected by an IT security firm independently and at random at the rate of five per day. Use a suitable approximating distribution where appropriate and find the probability of the following events.",
+   "source": {
+    "question": "3",
+    "printed": 47,
+    "pdf": 59
+   },
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "Exactly 25 threats are detected in a 5-day period.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.07952295",
+       "tol": 0.001
+      }
+     },
+     "source": {
+      "item": "3a"
+     },
+     "solution": "Po(25): 0.0796."
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "More than 60 threats are detected over a 10-day period.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P ≈",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.06878195",
+       "tol": 0.001
+      }
+     },
+     "source": {
+      "item": "3b"
+     },
+     "solution": "N(50, 50): $1 - \\Phi\\left(\\tfrac{60.5 - 50}{\\sqrt{50}}\\right) = 0.0687$."
+    },
+    {
+     "id": "q3c",
+     "label": "c",
+     "prompt": "140 to 152 (inclusive) threats are detected over a 30-day period.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P ≈",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.38523812",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "3c"
+     },
+     "solution": "N(150, 150): $\\mathrm P(139.5 < X < 152.5) = 0.385$."
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "stem": "",
+   "source": {
+    "question": "4",
+    "printed": 47,
+    "pdf": 59
+   },
+   "parts": [
+    {
+     "id": "q4",
+     "label": "",
+     "prompt": "Pairs of denim jeans made at a factory are found to have faults at an average rate of one in every 100. The faults occur independently and at random. In a batch of 300 pairs of denim jeans produced by a new employee, five are found to have faults. Show that at the 5% level of significance the pairs of denim jeans produced by the new employee do not have more faults than expected.",
+     "marks": 6,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P(X ≥ 5) =",
+       "hint": "to 3 s.f."
+      },
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "conclusion",
+       "options": [
+        "Accept H₀: no evidence of more faults",
+        "Reject H₀: more faults than expected"
+       ]
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.18473676",
+       "tol": 0.002
+      },
+      "c": {
+       "value": 0
+      }
+     },
+     "source": {
+      "item": "4"
+     },
+     "solution": "$\\mathrm H_0: \\lambda = 3$, $\\mathrm H_1: \\lambda > 3$; $\\mathrm P(X \\ge 5) = 0.185 > 5\\%$: accept $\\mathrm H_0$."
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "stem": "",
+   "source": {
+    "question": "5",
+    "printed": 47,
+    "pdf": 59
+   },
+   "parts": [
+    {
+     "id": "q5",
+     "label": "",
+     "prompt": "An airline has found, from long experience, that the number of people booked on flights who do not arrive at the airport to catch the flight follows a Poisson distribution at an average rate of 2% per flight. For a flight with 146 available seats, 150 seats are sold. Use a suitable approximating distribution to find the probability that there are sufficient seats available for everyone who arrives to catch the flight.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.35276811",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "5"
+     },
+     "solution": "No-shows Po(3); at least 4 must not arrive: $1 - \\mathrm P(X \\le 3) = 0.353$."
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "stem": "At a certain shop the demand for hair dryers has a Poisson distribution with mean 3.4 per week.",
+   "source": {
+    "question": "6",
+    "printed": 47,
+    "pdf": 59
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 72 Q6 June 2016",
+   "parts": [
+    {
+     "id": "q6i",
+     "label": "i",
+     "prompt": "Find the probability that, in a randomly chosen two-week period, the demand is for exactly 5 hair dryers.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.13494626",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "6i"
+     },
+     "solution": "Po(6.8): 0.135."
+    },
+    {
+     "id": "q6iia",
+     "label": "ii a",
+     "prompt": "At the beginning of a week the shop has a certain number of hair dryers for sale. Find the probability that the shop has enough hair dryers to satisfy the demand for the week if they have 4 hair dryers in the shop",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.74418165",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "6iia"
+     },
+     "solution": "$\\mathrm P(X \\le 4) = 0.744$."
+    },
+    {
+     "id": "q6iib",
+     "label": "ii b",
+     "prompt": "they have 5 hair dryers in the shop.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.87054237",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "6iib"
+     },
+     "solution": "$\\mathrm P(X \\le 5) = 0.870$."
+    },
+    {
+     "id": "q6iii",
+     "label": "iii",
+     "prompt": "Find the smallest number of hair dryers that the shop needs to have at the beginning of a week so that the probability of being able to satisfy the demand that week is at least 0.9.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "6"
+      }
+     },
+     "source": {
+      "item": "6iii"
+     },
+     "solution": "$\\mathrm P(X \\le 5) = 0.870$, $\\mathrm P(X \\le 6) = 0.942$: 6."
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "stem": "A Lost Property office is open 7 days a week. It may be assumed that items are handed in to the office randomly, singly and independently.",
+   "source": {
+    "question": "7",
+    "printed": 48,
+    "pdf": 60
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 73 Q7 June 2014",
+   "parts": [
+    {
+     "id": "q7i",
+     "label": "i",
+     "prompt": "State another condition for the number of items handed in to have a Poisson distribution.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "",
+       "options": [
+        "Items are handed in at a constant mean rate",
+        "At most one item is handed in each day",
+        "Items are handed in on weekdays only"
+       ]
+      }
+     ],
+     "key": {
+      "c": {
+       "value": 0
+      }
+     },
+     "source": {
+      "item": "7i"
+     },
+     "solution": "A constant mean rate."
+    },
+    {
+     "id": "q7ii",
+     "label": "ii",
+     "prompt": "It is now given that the number of items handed in per week has the distribution Po(4.0). Find the probability that exactly 2 items are handed in on a particular day.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.09219888",
+       "tol": 0.001
+      }
+     },
+     "source": {
+      "item": "7ii"
+     },
+     "solution": "Po$\\left(\\tfrac47\\right)$: 0.0922."
+    },
+    {
+     "id": "q7iii",
+     "label": "iii",
+     "prompt": "Find the probability that at least 4 items are handed in during a 10-day period.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.82142230",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "7iii"
+     },
+     "solution": "Po$\\left(\\tfrac{40}{7}\\right)$: $1 - \\mathrm P(X \\le 3) = 0.821$."
+    },
+    {
+     "id": "q7iv",
+     "label": "iv",
+     "prompt": "Find the probability that, during a certain week, 5 items are handed in altogether, but no items are handed in on the first day of the week.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.07231141",
+       "tol": 0.001
+      }
+     },
+     "source": {
+      "item": "7iv"
+     },
+     "solution": "$e^{-4/7} \\times \\mathrm P(\\text{5 in 6 days}) = 0.0723$."
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "stem": "The number of radioactive particles emitted per 150-minute period by some material has a Poisson distribution with mean 0.7.",
+   "source": {
+    "question": "8",
+    "printed": 48,
+    "pdf": 60
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 71 Q4 November 2013",
+   "parts": [
+    {
+     "id": "q8i",
+     "label": "i",
+     "prompt": "Find the probability that at most 2 particles will be emitted during a randomly chosen 10-hour period.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.46945368",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "8i"
+     },
+     "solution": "Po(2.8): 0.469."
+    },
+    {
+     "id": "q8ii",
+     "label": "ii",
+     "prompt": "Find, in minutes, the longest time period for which the probability that no particles are emitted is at least 0.99.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "t",
+       "kind": "number",
+       "label": "t =",
+       "suffix": "minutes"
+      }
+     ],
+     "key": {
+      "t": {
+       "value": "2.15364340",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "8ii"
+     },
+     "solution": "$e^{-0.7t/150} \\ge 0.99$: $t \\le 2.15$ minutes."
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "stem": "Customers arrive at an enquiry desk at a constant average rate of 1 every 5 minutes.",
+   "source": {
+    "question": "9",
+    "printed": 48,
+    "pdf": 60
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 71 Q6 November 2011",
+   "parts": [
+    {
+     "id": "q9i",
+     "label": "i",
+     "prompt": "State one condition for the number of customers arriving in a given period to be modelled by a Poisson distribution.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "",
+       "options": [
+        "Customers arrive independently of each other",
+        "Customers arrive in groups",
+        "The desk is open for exactly 5 minutes"
+       ]
+      }
+     ],
+     "key": {
+      "c": {
+       "value": 0
+      }
+     },
+     "source": {
+      "item": "9i"
+     },
+     "solution": "Customers arrive independently."
+    },
+    {
+     "id": "q9ii",
+     "label": "ii",
+     "prompt": "Assume now that a Poisson distribution is a suitable model. Find the probability that exactly 5 customers will arrive during a randomly chosen 30-minute period.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.16062314",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "9ii"
+     },
+     "solution": "Po(6): 0.161."
+    },
+    {
+     "id": "q9iii",
+     "label": "iii",
+     "prompt": "Find the probability that fewer than 3 customers will arrive during a randomly chosen 12-minute period.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.56970875",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "9iii"
+     },
+     "solution": "Po(2.4): $\\mathrm P(X \\le 2) = 0.570$."
+    },
+    {
+     "id": "q9iv",
+     "label": "iv",
+     "prompt": "Find an estimate of the probability that fewer than 30 customers will arrive during a randomly chosen 2-hour period.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P ≈",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.86921388",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "9iv"
+     },
+     "solution": "N(24, 24): $\\Phi\\left(\\tfrac{29.5 - 24}{\\sqrt{24}}\\right) = 0.869$."
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "stem": "The number of goals scored per match by Everly Rovers is represented by the random variable $X$, which has mean 1.8.",
+   "source": {
+    "question": "10",
+    "printed": 48,
+    "pdf": 60
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 72 Q3 June 2011",
+   "parts": [
+    {
+     "id": "q10i",
+     "label": "i",
+     "prompt": "State two conditions for $X$ to be modelled by a Poisson distribution.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Two conditions…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "10i"
+     },
+     "criteria": "B1 constant average rate. B1 goals scored independently (singly, at random).",
+     "solution": "Goals are scored at a constant average rate, and independently of each other."
+    },
+    {
+     "id": "q10ii",
+     "label": "ii",
+     "prompt": "Assume now that $X \\sim \\mathrm{Po}(1.8)$. Find $\\mathrm P(2 < X < 6)$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.25900088",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "10ii"
+     },
+     "solution": "$\\mathrm P(3) + \\mathrm P(4) + \\mathrm P(5) = 0.259$."
+    },
+    {
+     "id": "q10iii",
+     "label": "iii",
+     "prompt": "The manager promises the team a bonus if they score at least 1 goal in each of the next 10 matches. Find the probability that they win the bonus.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.16417609",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "10iii"
+     },
+     "solution": "$(1 - e^{-1.8})^{10} = 0.164$."
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "stem": "In the past, the number of house sales completed per week by a building company has been modelled by a random variable which has the distribution Po(0.8). Following a publicity campaign, the builders hope that the mean number of sales per week will increase. In order to test at the 5% significance level whether this is the case, the total number of sales during the first 3 weeks after the campaign is noted. It is assumed that a Poisson model is still appropriate.",
+   "source": {
+    "question": "11",
+    "printed": 49,
+    "pdf": 61
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 73 Q7 November 2010",
+   "parts": [
+    {
+     "id": "q11i",
+     "label": "i",
+     "prompt": "Given that the total number of sales during the 3 weeks is 5, carry out the test.",
+     "marks": 6,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P(X ≥ 5) =",
+       "hint": "to 3 s.f."
+      },
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "conclusion",
+       "options": [
+        "Reject H₀: mean sales have increased",
+        "Accept H₀: insufficient evidence that mean sales have increased"
+       ]
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.09586859",
+       "tol": 0.002
+      },
+      "c": {
+       "value": 1
+      }
+     },
+     "source": {
+      "item": "11i"
+     },
+     "solution": "Po(2.4): $\\mathrm P(X \\ge 5) = 0.0959 > 0.05$: insufficient evidence."
+    },
+    {
+     "id": "q11ii",
+     "label": "ii",
+     "prompt": "During the following 3 weeks the same test is carried out again, using the same significance level. Find the probability of a Type I error.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.03567251",
+       "tol": 0.001
+      }
+     },
+     "source": {
+      "item": "11ii"
+     },
+     "solution": "Critical region $X \\ge 6$: $\\mathrm P(X \\ge 6) = 0.0357$."
+    },
+    {
+     "id": "q11iii",
+     "label": "iii",
+     "prompt": "Explain what is meant by a Type I error in this context.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "",
+       "options": [
+        "Concluding that mean sales have increased when they are still 0.8 per week",
+        "Concluding that mean sales have not increased when they have",
+        "Recording the number of sales wrongly"
+       ]
+      }
+     ],
+     "key": {
+      "c": {
+       "value": 0
+      }
+     },
+     "source": {
+      "item": "11iii"
+     },
+     "solution": "Mean sales are still 0.8 per week but 6 or more sales in 3 weeks lead to rejecting this."
+    },
+    {
+     "id": "q11iv",
+     "label": "iv",
+     "prompt": "State what further information would be required in order to find the probability of a Type II error.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "",
+       "options": [
+        "The value of the new mean",
+        "The number of houses for sale",
+        "The significance level"
+       ]
+      }
+     ],
+     "key": {
+      "c": {
+       "value": 0
+      }
+     },
+     "source": {
+      "item": "11iv"
+     },
+     "solution": "The value of the new mean."
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "stem": "A hospital patient’s white blood cell count has a Poisson distribution. Before undergoing treatment the patient had a mean white blood cell count of 5.2. After the treatment a random measurement of the patient’s white blood cell count is made, and is used to test at the 10% significance level whether the mean white blood cell count has decreased.",
+   "source": {
+    "question": "12",
+    "printed": 49,
+    "pdf": 61
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 71 Q7 June 2010",
+   "parts": [
+    {
+     "id": "q12i",
+     "label": "i",
+     "prompt": "State what is meant by a Type I error in the context of the question, and find the probability that the test results in a Type I error.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "A Type I error is",
+       "options": [
+        "concluding the count has decreased when it has not",
+        "concluding the count has not decreased when it has",
+        "measuring the count wrongly"
+       ]
+      },
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "c": {
+       "value": 0
+      },
+      "p": {
+       "value": "0.03420270",
+       "tol": 0.001
+      }
+     },
+     "source": {
+      "item": "12i"
+     },
+     "solution": "Critical region $X \\le 1$: $\\mathrm P(X \\le 1) = 0.0342$."
+    },
+    {
+     "id": "q12ii",
+     "label": "ii",
+     "prompt": "Given that the measured value of the white blood cell count after the treatment is 2, carry out the test.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "conclusion",
+       "options": [
+        "Reject H₀: the count has decreased",
+        "Accept H₀: insufficient evidence of a decrease"
+       ]
+      }
+     ],
+     "key": {
+      "c": {
+       "value": 1
+      }
+     },
+     "source": {
+      "item": "12ii"
+     },
+     "solution": "2 is not in the critical region: insufficient evidence."
+    },
+    {
+     "id": "q12iii",
+     "label": "iii",
+     "prompt": "Find the probability of a Type II error if the mean white blood cell count after the treatment is actually 4.1.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.91547936",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "12iii"
+     },
+     "solution": "$\\mathrm P(X \\ge 2 \\mid \\lambda = 4.1) = 0.915$."
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "stem": "Major avalanches can be regarded as randomly occurring events. They occur at a uniform average rate of 8 per year.",
+   "source": {
+    "question": "13",
+    "printed": 49,
+    "pdf": 61
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 71 Q3 June 2009",
+   "parts": [
+    {
+     "id": "q13i",
+     "label": "i",
+     "prompt": "Find the probability that more than 3 major avalanches occur in a 3-month period.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.14287654",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "13i"
+     },
+     "solution": "Po(2): 0.143."
+    },
+    {
+     "id": "q13ii",
+     "label": "ii",
+     "prompt": "Find the probability that any two separate 4-month periods have a total of 7 major avalanches.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.11757726",
+       "tol": 0.002
+      }
+     },
+     "source": {
+      "item": "13ii"
+     },
+     "solution": "Po$\\left(\\tfrac{16}{3}\\right)$: 0.118."
+    },
+    {
+     "id": "q13iii",
+     "label": "iii",
+     "prompt": "Find the probability that a total of fewer than 137 major avalanches occur in a 20-year period.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P ≈",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.03159600",
+       "tol": 0.001
+      }
+     },
+     "source": {
+      "item": "13iii"
+     },
+     "solution": "N(160, 160): $\\Phi\\left(\\tfrac{136.5 - 160}{\\sqrt{160}}\\right) = 0.0316$."
+    }
+   ]
+  }
+ ]
+}

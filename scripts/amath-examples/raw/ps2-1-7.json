@@ -1,0 +1,92 @@
+{
+  "id": "1.7",
+  "complete": true,
+  "pages": [
+    31
+  ],
+  "problem": [
+    {
+      "text": "A football referee uses the same coin for the coin toss at the start of every game he referees. Karam suspects the coin is biased towards heads. He decides to record the result of each coin toss for the next 16 matches, and carry out a hypothesis test at a 5% level of significance."
+    },
+    {
+      "text": "Find the probability of a Type I error and state what is meant by a Type I error in this context.",
+      "part": "a"
+    },
+    {
+      "text": "Explain why a Type II error is possible if there are 11 tails.",
+      "part": "b"
+    }
+  ],
+  "answer": [
+    {
+      "text": "Let $X$ be the random variable ‘getting a tail’. Then",
+      "note": "Define the random variable."
+    },
+    {
+      "text": "$X \\sim \\mathrm{B}(16, 0.5)$. $\\mathrm{H}_0$: $p = 0.5$    $\\mathrm{H}_1$: $p > 0.5$"
+    },
+    {
+      "text": "One tailed test at 5% level of significance."
+    },
+    {
+      "text": "The table shows the probabilities of possible outcomes.",
+      "gap": true
+    },
+    {
+      "table": [
+        [
+          "Number of tails, $t$",
+          "16",
+          "15",
+          "14",
+          "13",
+          "12",
+          "11"
+        ],
+        [
+          "$\\mathrm{P}(X \\geqslant t)$",
+          "0.000015",
+          "0.0003",
+          "0.0021",
+          "0.0106",
+          "0.0384",
+          "0.1051"
+        ]
+      ],
+      "head": "col",
+      "note": "Next, calculate probabilities using $\\binom{n}{t}p^t(1 - p)^{n-t}$. You are looking at cumulative probabilities in the upper tail."
+    },
+    {
+      "text": "$\\mathrm{P}(X \\geqslant 12) = 3.84\\%$ and $\\mathrm{P}(X \\geqslant 11) = 10.5\\%$.",
+      "part": "a",
+      "note": "A Type I error assumes $\\mathrm{H}_0$ is true: you would reject $\\mathrm{H}_0$ where the probability is less than 5%.\nThe explanation must be given in the context of the question, without mentioning $\\mathrm{H}_0$ or $\\mathrm{H}_1$."
+    },
+    {
+      "text": "A Type I error occurs if there are 12 or more"
+    },
+    {
+      "text": "tails, the probability of which is 0.0384."
+    },
+    {
+      "text": "In this context, a Type I error means the"
+    },
+    {
+      "text": "evidence leads you to suspect the coin is"
+    },
+    {
+      "text": "biased when in fact it is not."
+    },
+    {
+      "text": "$\\mathrm{P}(X \\geqslant 11) = 10.5\\%$",
+      "part": "b",
+      "note": "Ensure you explicitly show results of calculations you are using in your conclusions.",
+      "gap": true
+    },
+    {
+      "text": "$\\mathrm{H}_0$ would be accepted if there were 11 tails, and"
+    },
+    {
+      "text": "if $\\mathrm{H}_0$ is false this would result in a Type II error."
+    }
+  ]
+}

@@ -1,0 +1,766 @@
+{
+ "chapter": "ps1-permutations-combinations",
+ "exercise": "5G",
+ "section": "5.4",
+ "version": 1,
+ "title": "Exercise 5G",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 5,
+  "exercise": "Exercise 5G",
+  "printed": [
+   141,
+   143
+  ],
+  "pdf": [
+   153,
+   155
+  ],
+  "answers": {
+   "printed": [
+    236,
+    237
+   ],
+   "pdf": [
+    248,
+    249
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Two children are selected at random from a group of six boys and four girls. Use combinations to find the probability of selecting:",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "two boys",
+     "answer": "$\\frac{1}{3}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/3"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "two girls",
+     "answer": "$\\frac{2}{15}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2/15"
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "one boy and one girl.",
+     "answer": "$\\frac{8}{15}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "8/15"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Three chocolates are selected at random from a box containing $10$ milk chocolates and $15$ dark chocolates. Find the probability of selecting exactly:",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "two dark chocolates",
+     "answer": "$\\frac{21}{46}$ or $0.457$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "21/46"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "two milk chocolates",
+     "answer": "$\\frac{27}{92}$ or $0.293$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "27/92"
+      }
+     }
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "two dark chocolates or two milk chocolates.",
+     "answer": "$\\frac{3}{4}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "3/4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Four bananas are randomly selected from a crate of $17$ yellow and $23$ green bananas. Find the probability that:",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "no green bananas are selected",
+     "answer": "$0.0260$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.0260",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "less than half of those selected are green.",
+     "answer": "$0.197$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.197",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "A curator has $36$ paintings and $44$ sculptures from which they will randomly select eight items to display in their gallery. Find the probability that the display consists of at least three more paintings than sculptures.",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "",
+     "prompt": "",
+     "answer": "$0.0773$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.0773",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "Five people are randomly selected from a group of $67$ women and $33$ men. Find the probability that the selection consists of an odd number of women.",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "",
+     "prompt": "",
+     "answer": "$0.501$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.501",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "In a toolbox there are $25$ screwdrivers, $16$ drill bits, $38$ spanners and $11$ chisels. Find the probability that a random selection of four tools contains no chisels.",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "",
+     "prompt": "",
+     "answer": "$0.588$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.588",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "Five clowns each have a red wig and a blue wig, which they are all equally likely to wear at any particular time. Find the probability that, at any particular time:",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "exactly two clowns are wearing red wigs",
+     "answer": "$\\frac{5}{16}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "5/16"
+      }
+     }
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "more clowns are wearing blue wigs than red wigs.",
+     "answer": "$\\frac{1}{2}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "A gardener has nine rose bushes to plant: three have red flowers and six have yellow flowers. If they plant them in a row in random order, find the probability that:",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "a yellow rose bush is in the middle of the row",
+     "answer": "$\\frac{2}{3}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2/3"
+      }
+     }
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "the three red rose bushes are not separated",
+     "answer": "$\\frac{1}{12}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/12"
+      }
+     }
+    },
+    {
+     "id": "q8c",
+     "label": "c",
+     "prompt": "no two red rose bushes are next to each other.",
+     "answer": "$\\frac{5}{12}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "5/12"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "A farmer has $50$ animals. They have $24$ sheep, of which three are male, and they have $26$ cattle, of which $20$ are female. A veterinary surgeon wishes to test six randomly selected animals. Find the probability that the selection consists of:",
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "a",
+     "prompt": "equal numbers of cattle and sheep",
+     "answer": "$0.331$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.331",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q9b",
+     "label": "b",
+     "prompt": "more females than males.",
+     "answer": "$0.937$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.937",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "How many distinct arrangements of the letters in the word STATISTICS are there?",
+     "answer": "$50\\,400$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "50400"
+      }
+     }
+    },
+    {
+     "id": "q10bi",
+     "label": "b i",
+     "prompt": "Find the probability that a randomly selected arrangement begins with: three Ts",
+     "answer": "$\\frac{1}{120}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/120"
+      }
+     }
+    },
+    {
+     "id": "q10bii",
+     "label": "b ii",
+     "prompt": "Find the probability that a randomly selected arrangement begins with: three identical letters.",
+     "answer": "$\\frac{1}{60}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/60"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "Three skirts, four blouses and two jackets are hung in random order on a clothes rail. Find the probability that:",
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "the three skirts occupy the middle section of the arrangement",
+     "answer": "$\\frac{1}{84}$ or $0.0119$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/84"
+      }
+     }
+    },
+    {
+     "id": "q11b",
+     "label": "b",
+     "prompt": "the two jackets are not separated.",
+     "answer": "$\\frac{2}{9}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2/9"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": null,
+   "stem": "In a group of $180$ people, there are $88$ males, nine of whom are left-handed, and there are $85$ females who are not left-handed. If six people are selected randomly from the group, find the probability that exactly four of them are left-handed or female.",
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "",
+     "prompt": "",
+     "answer": "$0.290$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.290",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": null,
+   "stem": "A small library holds $1240$ books: $312$ of the $478$ novels ($N$) have hard covers ($H$), and there are $440$ books that do not have hard covers. Some of this information is shown in the Venn diagram opposite.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/5G-q13.png",
+     "alt": "Venn diagram showing two intersecting sets N and H inside a universal set. The intersection is 312. The N-only part is a, the H-only part is c, and the outside region is b. The universal set has total 1240. Set N has total 478."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "a",
+     "prompt": "Find the value of $a$, of $b$ and of $c$.",
+     "answer": "$a=166, b=274, c=488$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      },
+      {
+       "id": "c",
+       "kind": "number",
+       "label": "c ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "166"
+      },
+      "b": {
+       "value": "274"
+      },
+      "c": {
+       "value": "488"
+      }
+     }
+    },
+    {
+     "id": "q13b",
+     "label": "b",
+     "prompt": "A random selection of $25$ of these books is to be donated to a charity group. The charity group hopes that at least $22$ of the books will be novels or hard covers. Calculate the probability that the charity group gets what they hope for.",
+     "answer": "$0.162$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.162",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "tag": "PS",
+   "stem": "A netball team of seven players is to be selected at random from five men and $10$ women. Given that at least five women are selected for the team, find the probability that exactly two men are selected.",
+   "parts": [
+    {
+     "id": "q14a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\frac{28}{41}$ or $0.683$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "28/41"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "tag": "PS",
+   "stem": "Two items are selected at random from a box that contains some tags and some labels.\nSelecting two tags is five times as likely as selecting two labels.\nSelecting one tag and one label is six times as likely as selecting two labels.\nFind the number of tags and the number of labels in the box.",
+   "parts": [
+    {
+     "id": "q15a",
+     "label": "",
+     "prompt": "",
+     "answer": "Six tags and three labels.",
+     "inputs": [
+      {
+       "id": "tags",
+       "kind": "number",
+       "label": "number of tags ="
+      },
+      {
+       "id": "labels",
+       "kind": "number",
+       "label": "number of labels ="
+      }
+     ],
+     "key": {
+      "tags": {
+       "value": "6"
+      },
+      "labels": {
+       "value": "3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "tag": "P",
+   "stem": "A photograph is to be taken of a pasta dish and $n$ pizzas.\nThe items are arranged in a line in random order.\nEvent $X$ is ‘the pasta dish is between two pizzas’.",
+   "parts": [
+    {
+     "id": "q16a",
+     "label": "a",
+     "prompt": "Investigate the value of $\\text{P}(X)$ for values of $n$ from $2$ to $5$.",
+     "answer": "$\\frac{1}{3}, \\frac{1}{2}, \\frac{3}{5}$ and $\\frac{2}{3}$ for $n=2, 3, 4$ and $5$.",
+     "inputs": [
+      {
+       "id": "p2",
+       "kind": "number",
+       "label": "P(X) for n=2 ="
+      },
+      {
+       "id": "p3",
+       "kind": "number",
+       "label": "P(X) for n=3 ="
+      },
+      {
+       "id": "p4",
+       "kind": "number",
+       "label": "P(X) for n=4 ="
+      },
+      {
+       "id": "p5",
+       "kind": "number",
+       "label": "P(X) for n=5 ="
+      }
+     ],
+     "key": {
+      "p2": {
+       "value": "1/3"
+      },
+      "p3": {
+       "value": "1/2"
+      },
+      "p4": {
+       "value": "3/5"
+      },
+      "p5": {
+       "value": "2/3"
+      }
+     }
+    },
+    {
+     "id": "q16b",
+     "label": "b",
+     "prompt": "Hence, express the value of $\\frac{\\text{P}(X')}{\\text{P}(X)}$ in terms of $n$. Can you justify your answer for any value of $n \\geqslant 2$?",
+     "answer": "$\\frac{2}{n-1}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2/(n-1)"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

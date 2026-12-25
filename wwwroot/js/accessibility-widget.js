@@ -2,6 +2,8 @@
 // /Student/Translate, AI-backed) controls shown per-question on TakeAssignment
 // when the class has voice/translation assistance turned on.
 (function () {
+  // tr('Translating…'): the text in the user's language (window.t, set by the layout), English otherwise.
+  function tr(s) { return window.t ? window.t(s) : s; }
   function csrfToken() {
     return document.querySelector('input[name="__RequestVerificationToken"]')?.value || '';
   }
@@ -47,9 +49,9 @@
         if (!source || !target) return;
 
         target.classList.remove('d-none');
-        target.innerHTML = '<span class="text-muted small"><i class="bx bx-loader-alt bx-spin me-1"></i>Translating…</span>';
+        target.innerHTML = '<span class="text-muted small"><i class="bx bx-loader-alt bx-spin me-1"></i>' + tr('Translating…') + '</span>';
 
-        var fd = new FormData();
+        var fd = new URLSearchParams();   // text only: a plain form, never FormData (a firewall's file filter blocks it as an upload)
         fd.append('__RequestVerificationToken', csrfToken());
         fd.append('assignmentId', btn.dataset.assignment);
         fd.append('text', source.textContent.trim());
@@ -61,10 +63,10 @@
           if (data.success) {
             target.textContent = data.translated;
           } else {
-            target.innerHTML = '<span class="text-danger small">' + (data.error || 'Could not translate.') + '</span>';
+            target.innerHTML = '<span class="text-danger small">' + (data.error || tr('Could not translate.')) + '</span>';
           }
         } catch (e) {
-          target.innerHTML = '<span class="text-danger small">Could not translate. Please try again.</span>';
+          target.innerHTML = '<span class="text-danger small">' + tr('Could not translate. Please try again.') + '</span>';
         }
       });
     });

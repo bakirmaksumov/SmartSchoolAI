@@ -1,0 +1,474 @@
+{
+ "chapter": "ps2-continuous-random-variables",
+ "version": 1,
+ "source": {
+  "book": "ps2",
+  "bookTitle": "Probability & Statistics 2 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 4,
+  "reproduction": "book"
+ },
+ "notes": "The coursebook's worked examples as printed (used with the school's permission): transcribed from the page images, then read line by line against the pages. Figures are cropped from the pages.",
+ "examples": [
+  {
+   "id": "4.1",
+   "section": "4.1",
+   "source": {
+    "printed": [
+     80
+    ],
+    "pdf": [
+     92
+    ]
+   },
+   "problem": [
+    {
+     "text": "The height reached by water erupting from a broken water pipe, $X$ metres, is modelled by the following PDF."
+    },
+    {
+     "text": "$\\mathrm{f}(x) = \\begin{cases}\\dfrac{x^2}{k}&1 \\leqslant x \\leqslant 10\\\\0&\\text{otherwise}\\end{cases}$"
+    },
+    {
+     "part": "a",
+     "text": "Show that $k = 333$."
+    },
+    {
+     "part": "b",
+     "text": "Sketch the graph of $\\mathrm{f}(x)$."
+    },
+    {
+     "part": "c",
+     "text": "Find the probability that the water reaches a height of at least 6 m."
+    }
+   ],
+   "answer": [
+    {
+     "part": "a",
+     "text": "$\\int_1^{10}\\dfrac{x^2}{k}\\,\\mathrm{d}x = 1$",
+     "note": "For this to be a PDF, the area under the curve $= 1$."
+    },
+    {
+     "text": "$\\left[\\dfrac{x^3}{3k}\\right]_1^{10} = 1$"
+    },
+    {
+     "text": "$\\dfrac{1000}{3k} - \\dfrac{1}{3k} = 1$"
+    },
+    {
+     "text": "$\\dfrac{999}{3k} = 1$"
+    },
+    {
+     "text": "$k = 333$"
+    },
+    {
+     "part": "b",
+     "image": "/amath/examples/ps2/ps2-4-1-1.png",
+     "alt": "Density curve from x = 1 to x = 10",
+     "note": "You only need to show the part of the graph between the limits. Show relevant values on both axes. For $x = 10$, $\\mathrm{f}(x) = \\dfrac{10^2}{333} = \\dfrac{100}{333}$",
+     "gap": true
+    },
+    {
+     "part": "c",
+     "text": "$\\mathrm{P}(X > 6) = \\int_6^{10}\\dfrac{x^2}{333}\\,\\mathrm{d}x$",
+     "note": "To find the probability, calculate the area of the graph from $x = 6$ to $x = 10$. We can use the result of our integration in part a to save repeated working.",
+     "gap": true
+    },
+    {
+     "text": "$= \\left[\\dfrac{x^3}{999}\\right]_6^{10}$"
+    },
+    {
+     "text": "$= \\dfrac{1000}{999} - \\dfrac{216}{999}$"
+    },
+    {
+     "text": "$= \\dfrac{784}{999}$"
+    }
+   ]
+  },
+  {
+   "id": "4.2",
+   "section": "4.1",
+   "source": {
+    "printed": [
+     81
+    ],
+    "pdf": [
+     93
+    ]
+   },
+   "problem": [
+    {
+     "text": "A brand of laptop battery has a lifetime of $X$ years. It is suggested that the variable $X$ can be modelled by the following PDF."
+    },
+    {
+     "text": "$\\mathrm{f}(x) = \\begin{cases}\\dfrac{2}{x^2}&x \\geqslant 2\\\\0&\\text{otherwise}\\end{cases}$"
+    },
+    {
+     "part": "a",
+     "text": "Sketch the graph of $\\mathrm{f}(x)$."
+    },
+    {
+     "part": "b",
+     "text": "Show that $\\mathrm{f}(x)$ has the properties required of a probability density function."
+    },
+    {
+     "part": "c",
+     "text": "Find the probability that the battery lasts for more than 3 years."
+    },
+    {
+     "part": "d",
+     "text": "Work out the value $m$ such that $\\mathrm{P}(X < m) = \\dfrac{1}{2}$."
+    }
+   ],
+   "answer": [
+    {
+     "part": "a",
+     "image": "/amath/examples/ps2/ps2-4-2-1.png",
+     "alt": "Decreasing density curve beginning at x = 2",
+     "note": "We only need to show the part of the graph between the limits. Show relevant values on both axes. For $x = 10$, $\\mathrm{f}(x) = \\dfrac{2}{2^2} = \\dfrac{1}{2}$"
+    },
+    {
+     "part": "b",
+     "text": "Area $= \\int_2^\\infty \\dfrac{2}{x^2}\\,\\mathrm{d}x = \\left[\\dfrac{-2}{x}\\right]_2^\\infty$",
+     "note": "The PDF can never be negative as $x^2$ is always positive. We also need to show the area under the graph $= 1$."
+    },
+    {
+     "text": "$= \\dfrac{-2}{\\infty} - \\dfrac{-2}{2}$"
+    },
+    {
+     "text": "$= 0 - (-1) = 1$"
+    },
+    {
+     "part": "c",
+     "text": "$\\mathrm{P}(X > 3) = \\int_3^\\infty \\dfrac{2}{x^2}\\,\\mathrm{d}x = \\left[\\dfrac{-2}{x}\\right]_3^\\infty$",
+     "gap": true
+    },
+    {
+     "text": "$= \\dfrac{-2}{\\infty} - \\dfrac{-2}{3}$"
+    },
+    {
+     "text": "$= 0 - \\dfrac{-2}{3} = \\dfrac{2}{3}$"
+    },
+    {
+     "part": "d",
+     "text": "$\\mathrm{P}(X < m) = \\int_2^m \\dfrac{2}{x^2}\\,\\mathrm{d}x = \\left[\\dfrac{-2}{x}\\right]_2^m$",
+     "note": "Use $m$ as the upper limit of the integral."
+    },
+    {
+     "text": "$= \\dfrac{-2}{m} - \\dfrac{-2}{2}$"
+    },
+    {
+     "text": "$= \\dfrac{m - 2}{m} = \\dfrac{1}{2}$"
+    },
+    {
+     "text": "$m = 4$"
+    }
+   ]
+  },
+  {
+   "id": "4.3",
+   "section": "4.2",
+   "source": {
+    "printed": [
+     84
+    ],
+    "pdf": [
+     96
+    ]
+   },
+   "problem": [
+    {
+     "text": "For any given time I arrive at a bus stop, the arrival time of a bus can be modelled by the continuous random variable $X$, whose PDF $\\mathrm{f}(x)$ is given by:"
+    },
+    {
+     "text": "$\\mathrm{f}(x) = \\begin{cases}\\dfrac{x^2}{72}&0 \\leqslant x \\leqslant 6\\\\0&\\text{otherwise}\\end{cases}$"
+    },
+    {
+     "text": "Find the median and interquartile range (IQR) of the arrival time of the bus."
+    }
+   ],
+   "answer": [
+    {
+     "text": "Let $m$ be the median, $\\int_0^m \\dfrac{x^2}{72}\\,\\mathrm{d}x = 0.5$",
+     "note": "The median, 50th percentile, is such that the area up to the median value, $m$, is 50% or 0.5.\nAn alternative calculation for the upper quartile is to look at the last 25% of the area, and you would calculate $\\int_v^6 \\dfrac{x^2}{72}\\,\\mathrm{d}x = 0.25$."
+    },
+    {
+     "text": "$\\left[\\dfrac{x^3}{216}\\right]_0^m = 0.5$"
+    },
+    {
+     "text": "$\\dfrac{m^3}{216} = 0.5$"
+    },
+    {
+     "text": "$m^3 = 108$"
+    },
+    {
+     "text": "$m = 4.76$ (2 decimal places)"
+    },
+    {
+     "text": "Let $t$ be the lower quartile. Then:"
+    },
+    {
+     "text": "$\\int_0^t \\dfrac{x^2}{72}\\,\\mathrm{d}x = 0.25$",
+     "gap": true
+    },
+    {
+     "text": "$\\left[\\dfrac{x^3}{216}\\right]_0^t = 0.25$"
+    },
+    {
+     "text": "$\\dfrac{t^3}{216} = 0.25$"
+    },
+    {
+     "text": "$t^3 = 54$"
+    },
+    {
+     "text": "$t = 3.78$ (2 decimal places)"
+    },
+    {
+     "text": "Let $v$ be the upper quartile. Then:"
+    },
+    {
+     "text": "$\\int_0^v \\dfrac{x^2}{72}\\,\\mathrm{d}x = 0.75$",
+     "gap": true
+    },
+    {
+     "text": "$\\left[\\dfrac{x^3}{216}\\right]_0^v = 0.75$"
+    },
+    {
+     "text": "$\\dfrac{v^3}{216} = 0.75$"
+    },
+    {
+     "text": "$v^3 = 162$"
+    },
+    {
+     "text": "$v = 5.45$ (2 decimal places)"
+    },
+    {
+     "text": "IQR $= \\mathrm{UQ} - \\mathrm{LQ} = 5.45 - 3.78 = 1.67$",
+     "gap": true
+    }
+   ]
+  },
+  {
+   "id": "4.4",
+   "section": "4.2",
+   "source": {
+    "printed": [
+     85
+    ],
+    "pdf": [
+     97
+    ]
+   },
+   "problem": [
+    {
+     "text": "A continuous random variable, $X$, has PDF $\\mathrm{f}(x)$ given by:"
+    },
+    {
+     "text": "$\\mathrm{f}(x) = \\begin{cases}\\dfrac{2}{21}(6 - x)&1 \\leqslant x \\leqslant 4\\\\0&\\text{otherwise}\\end{cases}$"
+    },
+    {
+     "part": "a",
+     "text": "Show that the median value, $m$, is given by $2m^2 - 24m + 43 = 0$."
+    },
+    {
+     "part": "b",
+     "text": "Find the value of $m$, correct to 2 decimal places."
+    }
+   ],
+   "answer": [
+    {
+     "part": "a",
+     "text": "$\\int_1^m \\dfrac{2}{21}(6 - x)\\,\\mathrm{d}x = 0.5$",
+     "note": "Area under graph up to median value $= 0.5$.\nYou must show sufficient working when the result is given in the question.\nAn alternative calculation, using the area beyond/to the right of the median, is: $\\int_m^4 \\dfrac{2}{21}(6 - x)\\,\\mathrm{d}x = 0.5$"
+    },
+    {
+     "text": "$\\left[\\dfrac{2}{21}\\left(6x - \\dfrac{x^2}{2}\\right)\\right]_1^m = 0.5$"
+    },
+    {
+     "text": "$\\dfrac{2}{21}\\left(\\left(6m - \\dfrac{m^2}{2}\\right) - \\left(6 - \\dfrac{1}{2}\\right)\\right) = 0.5$"
+    },
+    {
+     "text": "$12m - m^2 - 11 = 10.5$"
+    },
+    {
+     "text": "$2m^2 - 24m + 43 = 0$, as required."
+    },
+    {
+     "part": "b",
+     "text": "$2m^2 - 24m + 43 = 0$",
+     "note": "Use the quadratic formula or complete the square.\nChoose the solution that falls within the domain of the PDF.",
+     "gap": true
+    },
+    {
+     "text": "$m^2 - 12m + 21.5 = 0$"
+    },
+    {
+     "text": "$(m - 6)^2 - 36 + 21.5 = 0$"
+    },
+    {
+     "text": "$(m - 6)^2 = 14.5$"
+    },
+    {
+     "text": "$m = 6 \\pm \\sqrt{14.5}$"
+    },
+    {
+     "text": "$m = 2.19$"
+    }
+   ]
+  },
+  {
+   "id": "4.5",
+   "section": "4.2",
+   "source": {
+    "printed": [
+     86
+    ],
+    "pdf": [
+     98
+    ]
+   },
+   "problem": [
+    {
+     "text": "A continuous random variable, $X$, has the following PDF:"
+    },
+    {
+     "text": "$\\mathrm{f}(x) = \\begin{cases}\\dfrac{1}{27}x^2&0 \\leqslant x \\leqslant 3\\\\\\dfrac{1}{3}(5 - x)&3 \\leqslant x \\leqslant 5\\\\0&\\text{otherwise}\\end{cases}$"
+    },
+    {
+     "part": "a",
+     "text": "Find the median."
+    },
+    {
+     "part": "b",
+     "text": "Find the lower quartile."
+    }
+   ],
+   "answer": [
+    {
+     "part": "a",
+     "text": "$\\int_0^3 \\dfrac{x^2}{27}\\,\\mathrm{d}x = \\left[\\dfrac{x^3}{81}\\right]_0^3 = \\dfrac{1}{3}$",
+     "note": "The PDF is defined across more than one interval. We need to first work out in which interval the median lies.\nThe alternative integral is: $\\dfrac{1}{3} + \\int_3^m \\dfrac{1}{3}(5 - x)\\,\\mathrm{d}x = 0.5$\nIf you use this, remember to include $\\dfrac{1}{3}$ from the first part of the PDF.\nForm and solve a quadratic equation, choosing the value within the relevant range.\nSometimes a sketch may help us to decide where the relevant value will be."
+    },
+    {
+     "text": "$\\dfrac{1}{3} < \\dfrac{1}{2}$; hence, the median lies in the second part."
+    },
+    {
+     "text": "$\\int_m^5 \\dfrac{1}{3}(5 - x)\\,\\mathrm{d}x = 0.5$"
+    },
+    {
+     "text": "$\\left[\\dfrac{1}{3}\\left(5x - \\dfrac{x^2}{2}\\right)\\right]_m^5 = 0.5$"
+    },
+    {
+     "text": "$\\left(25 - \\dfrac{25}{2}\\right) - \\left(5m - \\dfrac{m^2}{2}\\right) = 1.5$"
+    },
+    {
+     "text": "$m^2 - 10m + 22 = 0$"
+    },
+    {
+     "text": "$(m - 5)^2 - 25 + 22 = 0$"
+    },
+    {
+     "text": "$m = 5 \\pm \\sqrt{3}$"
+    },
+    {
+     "text": "$m = 3.27$"
+    },
+    {
+     "part": "b",
+     "text": "Let $t$ be the lower quartile. Then:",
+     "note": "The lower quartile, 25th percentile, 0.25 or $\\dfrac{1}{4} < \\dfrac{1}{3}$; hence, the value will lie in the first part of the PDF.\nUse the integral you’ve already calculated in part a.",
+     "gap": true
+    },
+    {
+     "text": "$\\left[\\dfrac{x^3}{81}\\right]_0^t = 0.25$"
+    },
+    {
+     "text": "$\\dfrac{t^3}{81} = 0.25$"
+    },
+    {
+     "text": "$t = 2.73$"
+    }
+   ]
+  },
+  {
+   "id": "4.6",
+   "section": "4.3",
+   "source": {
+    "printed": [
+     89
+    ],
+    "pdf": [
+     101
+    ]
+   },
+   "problem": [
+    {
+     "text": "The time, in minutes, taken by students to answer a question in a multiple-choice test has a PDF $\\mathrm{f}(t)$ as follows:"
+    },
+    {
+     "text": "$\\mathrm{f}(t) = \\begin{cases}\\dfrac{1}{99}(40 - t^2)&1 \\leqslant t \\leqslant 4\\\\0&\\text{otherwise}\\end{cases}$"
+    },
+    {
+     "text": "Work out the mean and variance of the time taken."
+    }
+   ],
+   "answer": [
+    {
+     "text": "$\\mathrm{E}(T) = \\int_1^4 \\dfrac{1}{99}(40t - t^3)\\,\\mathrm{d}t = \\dfrac{1}{99}\\left[20t^2 - \\dfrac{t^4}{4}\\right]_1^4$",
+     "note": "To carry out the integration, we need to multiply each term in $\\mathrm{f}(t)$ by $t$ and by $t^2$ to find $\\mathrm{E}(T)$ and $\\mathrm{E}(T^2)$, respectively.\nIf we need to also find the variance, give the answer to the mean as an exact fraction rather than a decimal or work to at least four significant figures."
+    },
+    {
+     "text": "$= \\dfrac{1}{99}\\left(\\left(20 \\times 4^2 - \\dfrac{4^4}{4}\\right) - \\left(20 - \\dfrac{1}{4}\\right)\\right) = 2\\dfrac{17}{44}$"
+    },
+    {
+     "text": "$\\mathrm{E}(T^2) = \\int_1^4 \\dfrac{1}{99}(40t^2 - t^4)\\,\\mathrm{d}t = \\left[\\dfrac{1}{99}\\left(\\dfrac{40}{3}t^3 - \\dfrac{t^5}{5}\\right)\\right]_1^4$",
+     "note": "To find the variance, first calculate $\\mathrm{E}(T^2)$."
+    },
+    {
+     "text": "$= \\dfrac{1}{99}\\left(\\left(\\dfrac{40}{3} \\times 4^3 - \\dfrac{4^5}{5}\\right) - \\left(\\dfrac{40}{3} - \\dfrac{1}{5}\\right)\\right) = 6\\dfrac{23}{55}$"
+    },
+    {
+     "text": "$\\mathrm{Var}(T) = 6\\dfrac{23}{55} - \\left(2\\dfrac{17}{44}\\right)^2 = 0.723$"
+    }
+   ]
+  },
+  {
+   "id": "4.7",
+   "section": "4.3",
+   "source": {
+    "printed": [
+     90
+    ],
+    "pdf": [
+     102
+    ]
+   },
+   "problem": [
+    {
+     "text": "The arrival time, $x$, of a taxi is a continuous random variable $X$, whose PDF $\\mathrm{f}(x)$ is given by:"
+    },
+    {
+     "text": "$\\mathrm{f}(x) = \\begin{cases}\\dfrac{x}{25}&0 \\leqslant x \\leqslant 5\\\\\\dfrac{1}{5}&5 \\leqslant x \\leqslant 7\\\\\\dfrac{(8 - x)}{5}&7 \\leqslant x \\leqslant 8\\\\0&\\text{otherwise}\\end{cases}$"
+    },
+    {
+     "text": "The taxi firm states that, on average, a taxi will arrive within 5 minutes. Is this statement true or false?"
+    }
+   ],
+   "answer": [
+    {
+     "text": "$\\int_0^5 \\dfrac{x^2}{25}\\,\\mathrm{d}x + \\int_5^7 \\dfrac{1}{5}x\\,\\mathrm{d}x + \\int_7^8 \\dfrac{1}{5}(8x - x^2)\\,\\mathrm{d}x$",
+     "note": "Taking the average to be the mean average, we need to calculate $\\mathrm{E}(X)$.\nThe PDF is defined in parts, so we need to multiply each part by $x$ and then integrate each part within its limits."
+    },
+    {
+     "text": "$= \\left[\\dfrac{x^3}{75}\\right]_0^5 + \\left[\\dfrac{1}{10}x^2\\right]_5^7 + \\left[\\dfrac{1}{5}\\left(4x^2 - \\dfrac{x^3}{3}\\right)\\right]_7^8$"
+    },
+    {
+     "text": "$= \\left(\\dfrac{125}{75} - 0\\right) + \\left(\\dfrac{49}{10} - \\dfrac{25}{10}\\right) +$"
+    },
+    {
+     "text": "$\\dfrac{1}{5}\\left(256 - 196 - \\left(\\dfrac{512}{3} - \\dfrac{343}{3}\\right)\\right) = 4.8$"
+    },
+    {
+     "text": "$4.8 < 5$ so the statement is true."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,695 @@
+{
+ "chapter": "pm1-series",
+ "exercise": "6E",
+ "section": "6.5",
+ "version": 1,
+ "title": "Exercise 6E",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 6,
+  "exercise": "Exercise 6E",
+  "printed": [
+   178,
+   181
+  ],
+  "pdf": [
+   190,
+   193
+  ],
+  "answers": {
+   "printed": [
+    307,
+    308
+   ],
+   "pdf": [
+    319,
+    320
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Find the sum to infinity of each of the following geometric series.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$2+\\frac{2}{3}+\\frac{2}{9}+\\frac{2}{27}+\\dots$",
+     "answer": "$3$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Sum ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "3"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$1+0.1+0.01+0.001+\\dots$",
+     "answer": "$1\\frac{1}{9}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Sum ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "10/9"
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$40-20+10-5+\\dots$",
+     "answer": "$26\\frac{2}{3}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Sum ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "80/3"
+      }
+     }
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "$-64+48-36+27-\\dots$",
+     "answer": "$-36\\frac{4}{7}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Sum ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-256/7"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "The first four terms of a geometric progression are $1$, $0.5^2$, $0.5^4$ and $0.5^6$. Find the sum to infinity.",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\frac{4}{3}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Sum ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "4/3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "The first term of a geometric progression is $8$ and the second term is $6$. Find the sum to infinity.",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "",
+     "prompt": "",
+     "answer": "$32$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Sum ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "32"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "The first term of a geometric progression is $270$ and the fourth term is $80$. Find the common ratio and the sum to infinity.",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\frac{2}{3}, 810$",
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "r ="
+      },
+      {
+       "id": "s",
+       "kind": "number",
+       "label": "Sum ="
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "2/3"
+      },
+      "s": {
+       "value": "810"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "Write the recurring decimal $0.\\dot{5}\\dot{7}$ as the sum of a geometric progression.",
+     "answer": "$0.\\dot{5}\\dot{7}=\\frac{57}{100}+\\frac{57}{10000}+\\frac{57}{1000000}+\\dots$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "Use your answer to part a to show that $0.\\dot{5}\\dot{7}$ can be written as $\\frac{19}{33}$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "The first term of a geometric progression is $150$ and the sum to infinity is $200$. Find the common ratio and the sum of the first four terms.",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "",
+     "prompt": "",
+     "answer": "$0.25, 199.21875$",
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "r ="
+      },
+      {
+       "id": "s4",
+       "kind": "number",
+       "label": "S_4 ="
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "0.25"
+      },
+      "s4": {
+       "value": "199.21875"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "The second term of a geometric progression is $4.5$ and the sum to infinity is $18$. Find the common ratio and the first term.",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "",
+     "prompt": "",
+     "answer": "$0.5, 9$",
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "r ="
+      },
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "0.5"
+      },
+      "a": {
+       "value": "9"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "Write the recurring decimal $0.315151515\\dots$ as a fraction.",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\frac{52}{165}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Fraction ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "52/165"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "The second term of a geometric progression is $9$ and the fourth term is $4$. Given that the common ratio is positive, find:",
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "a",
+     "prompt": "the common ratio and the first term",
+     "answer": "$\\frac{2}{3}, 13.5$",
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "r ="
+      },
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "2/3"
+      },
+      "a": {
+       "value": "13.5",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q9b",
+     "label": "b",
+     "prompt": "the sum to infinity.",
+     "answer": "$40.5$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Sum ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "40.5",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "The third term of a geometric progression is $16$ and the sixth term is $-\\frac{1}{4}$.",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "Find the common ratio and the first term.",
+     "answer": "$-0.25, 256$",
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "r ="
+      },
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "-0.25"
+      },
+      "a": {
+       "value": "256"
+      }
+     }
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "Find the sum to infinity.",
+     "answer": "$204.8$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Sum ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "204.8"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "The first three terms of a geometric progression are $135$, $k$ and $60$. Given that all the terms in the progression are positive, find:",
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "the value of $k$",
+     "answer": "$90$",
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "90"
+      }
+     }
+    },
+    {
+     "id": "q11b",
+     "label": "b",
+     "prompt": "the sum to infinity.",
+     "answer": "$405$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Sum ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "405"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": null,
+   "stem": "The first three terms of a geometric progression are $k+12$, $k$ and $k-9$, respectively.",
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "a",
+     "prompt": "Find the value of $k$.",
+     "answer": "$36$",
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "36"
+      }
+     }
+    },
+    {
+     "id": "q12b",
+     "label": "b",
+     "prompt": "Find the sum to infinity.",
+     "answer": "$192$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Sum ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "192"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": null,
+   "stem": "The fourth term of a geometric progression is $48$ and the sum to infinity is five times the first term.\nFind the first term.",
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "",
+     "prompt": "",
+     "answer": "$93.75$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "First term ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "93.75"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "tag": null,
+   "stem": "A geometric progression has first term $a$ and common ratio $r$. The sum of the first three terms is $3.92$ and the sum to infinity is $5$. Find the value of $a$ and the value of $r$.",
+   "parts": [
+    {
+     "id": "q14a",
+     "label": "",
+     "prompt": "",
+     "answer": "$a=2, r=\\frac{3}{5}$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "r ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "2"
+      },
+      "r": {
+       "value": "3/5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "tag": null,
+   "stem": "The first term of a geometric progression is $1$ and the second term is $2\\cos x$, where $0 < x < \\frac{\\pi}{2}$.\nFind the set of values of $x$ for which this progression is convergent.",
+   "parts": [
+    {
+     "id": "q15a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\frac{\\pi}{3} < x < \\frac{\\pi}{2}$",
+     "inputs": [
+      {
+       "id": "min",
+       "kind": "number",
+       "label": "Lower bound ="
+      },
+      {
+       "id": "max",
+       "kind": "number",
+       "label": "Upper bound ="
+      }
+     ],
+     "key": {
+      "min": {
+       "value": "π/3"
+      },
+      "max": {
+       "value": "π/2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "tag": "PS",
+   "stem": "A circle of radius $1\\text{ cm}$ is drawn touching the three edges of an equilateral triangle.\nThree smaller circles are then drawn at each corner to touch the original circle and two edges of the triangle.\nThis process is then repeated an infinite number of times, as shown in the diagram.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/6E-q16.png",
+     "alt": "Triangle with one large inscribed circle and smaller circles nested towards the vertices."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q16a",
+     "label": "a",
+     "prompt": "Find the sum of the circumferences of all the circles.",
+     "answer": "$5\\pi$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Sum ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "5π"
+      }
+     }
+    },
+    {
+     "id": "q16b",
+     "label": "b",
+     "prompt": "Find the sum of the areas of all the circles.",
+     "answer": "$\\frac{11\\pi}{8}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Sum ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "11π/8"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "tag": "P",
+   "stem": "We can construct a Koch snowflake as follows.\nStarting with an equilateral triangle (pattern 1), we perform the following steps to produce pattern 2.\nStep 1: Divide each line segment into three equal segments.\nStep 2: Draw an equilateral triangle, pointing outwards, that has the middle segment from step 1 as its base.\nStep 3: Remove the line segments that were used as the base of the equilateral triangles in step 2.\nThese three steps are then repeated to produce the next pattern.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/6E-q17.png",
+     "alt": "Stages of Koch snowflake generation, labeled pattern 1 to pattern 4."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q17a",
+     "label": "a",
+     "prompt": "Let $p_n$ be the perimeter of pattern $n$. Show that the sequence $p_1, p_2, p_3, \\dots$ tends to infinity.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q17b",
+     "label": "b",
+     "prompt": "Let $A_n$ be the area of pattern $n$. Show that the sequence $A_1, A_2, A_3, \\dots$ tends to $\\frac{8}{5}$ times the area of the original triangle.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q17c",
+     "label": "c",
+     "prompt": "The Koch snowflake is the limit of the patterns. It has infinite perimeter but an area of $\\frac{8}{5}$ of the original triangle, as you have shown. This snowflake pattern is an example of a fractal. Use the internet to find out about the Sierpinski triangle fractal.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,503 @@
+{
+ "chapter": "pm1-coordinate-geometry",
+ "exercise": "3B",
+ "section": "3.2",
+ "version": 1,
+ "title": "Exercise 3B",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 3,
+  "exercise": "Exercise 3B",
+  "printed": [
+   77,
+   79
+  ],
+  "pdf": [
+   89,
+   91
+  ],
+  "answers": {
+   "printed": [
+    296,
+    297
+   ],
+   "pdf": [
+    308,
+    309
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "The coordinates of three points are $A(-6, 4)$, $B(4, 6)$ and $C(10, 7)$.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "Find the gradient of $AB$ and the gradient of $BC$.",
+     "answer": "$\\frac{1}{5}, \\frac{1}{6}$",
+     "inputs": [
+      {
+       "id": "m_AB",
+       "kind": "number",
+       "label": "Gradient of AB ="
+      },
+      {
+       "id": "m_BC",
+       "kind": "number",
+       "label": "Gradient of BC ="
+      }
+     ],
+     "key": {
+      "m_AB": {
+       "value": "1/5"
+      },
+      "m_BC": {
+       "value": "1/6"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "Use your answer to part **a** to decide whether or not the points $A$, $B$ and $C$ are collinear.",
+     "answer": "Not collinear",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "The midpoint of the line segment joining $P(-4, 5)$ and $Q(6, 1)$ is $M$.\nThe point $R$ has coordinates $(-3, -7)$.\nShow that $RM$ is perpendicular to $PQ$.",
+   "parts": [
+    {
+     "id": "q2",
+     "label": "",
+     "prompt": "",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Two vertices of a rectangle, $ABCD$, are $A(-6, -4)$ and $B(4, -8)$.\nFind the gradient of $CD$ and the gradient of $BC$.",
+   "parts": [
+    {
+     "id": "q3",
+     "label": "",
+     "prompt": "",
+     "answer": "$-\\frac{2}{5}, \\frac{5}{2}$",
+     "inputs": [
+      {
+       "id": "m_CD",
+       "kind": "number",
+       "label": "Gradient of CD ="
+      },
+      {
+       "id": "m_BC",
+       "kind": "number",
+       "label": "Gradient of BC ="
+      }
+     ],
+     "key": {
+      "m_CD": {
+       "value": "-2/5"
+      },
+      "m_BC": {
+       "value": "5/2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "The coordinates of three of the vertices of a trapezium, $ABCD$, are $A(3, 5)$, $B(-5, 4)$ and $C(1, -5)$.\n$AD$ is parallel to $BC$ and angle $ADC$ is $90^\\circ$.\nFind the coordinates of $D$.",
+   "parts": [
+    {
+     "id": "q4",
+     "label": "",
+     "prompt": "",
+     "answer": "$(7, -1)$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "7"
+      },
+      "y": {
+       "value": "-1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "The coordinates of three points are $A(5, 8)$, $B(k, 5)$ and $C(-k, 4)$.\nFind the value of $k$ if $A$, $B$ and $C$ are collinear.",
+   "parts": [
+    {
+     "id": "q5",
+     "label": "",
+     "prompt": "",
+     "answer": "$k = \\frac{5}{7}$",
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "5/7"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "The vertices of triangle $ABC$ are $A(-9, 2k - 8)$, $B(6, k)$ and $C(k, 12)$.\nFind the two possible values of $k$ if angle $ABC$ is $90^\\circ$.",
+   "parts": [
+    {
+     "id": "q6",
+     "label": "",
+     "prompt": "",
+     "answer": "$k = 2$ or $k = 3$",
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "numbers",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "values": [
+        "2",
+        "3"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "$A$ is the point $(0, 8)$ and $B$ is the point $(8, 6)$.\nFind the point $C$ on the $y$-axis such that angle $ABC$ is $90^\\circ$.",
+   "parts": [
+    {
+     "id": "q7",
+     "label": "",
+     "prompt": "",
+     "answer": "$(0, -26)$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "0"
+      },
+      "y": {
+       "value": "-26"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "Three points have coordinates $A(7, 4)$, $B(19, 8)$ and $C(k, 2k)$.\nFind the value of the constant $k$ for which:",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "$C$ lies on the line that passes through the points $A$ and $B$",
+     "answer": "$1$",
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "1"
+      }
+     }
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "angle $CAB$ is $90^\\circ$.",
+     "answer": "$5$",
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "The line $\\frac{x}{a} - \\frac{y}{b} = 1$, where $a$ and $b$ are positive constants, meets the $x$-axis at $P$ and the $y$-axis at $Q$.\nThe gradient of the line $PQ$ is $\\frac{2}{5}$ and the length of the line $PQ$ is $2\\sqrt{29}$.\nFind the value of $a$ and the value of $b$.",
+   "parts": [
+    {
+     "id": "q9",
+     "label": "",
+     "prompt": "",
+     "answer": "$a = 10, b = 4$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "10"
+      },
+      "b": {
+       "value": "4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "$P$ is the point $(a, a - 2)$ and $Q$ is the point $(4 - 3a, -a)$.",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "Find the gradient of the line $PQ$.",
+     "answer": "$\\frac{1}{2}$",
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "Gradient ="
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "1/2"
+      }
+     }
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "Find the gradient of a line perpendicular to $PQ$.",
+     "answer": "$-2$",
+     "inputs": [
+      {
+       "id": "m_perp",
+       "kind": "number",
+       "label": "Gradient ="
+      }
+     ],
+     "key": {
+      "m_perp": {
+       "value": "-2"
+      }
+     }
+    },
+    {
+     "id": "q10c",
+     "label": "c",
+     "prompt": "Given that the distance $PQ$ is $10\\sqrt{5}$, find the two possible values of $a$.",
+     "answer": "$a = 6$ or $a = -4$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "numbers",
+       "label": "a ="
+      }
+     ],
+     "key": {
+      "a": {
+       "values": [
+        "6",
+        "-4"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "The diagram shows a rhombus $ABCD$.\n$M$ is the midpoint of $BD$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/3B-q11.png",
+     "alt": "diagram showing a rhombus ABCD with vertices A(a, 1), B(8, 2), C(b, c) and D(4, 10). M is the midpoint of BD."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "Find the coordinates of $M$.",
+     "answer": "$(6, 6)$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "6"
+      },
+      "y": {
+       "value": "6"
+      }
+     }
+    },
+    {
+     "id": "q11b",
+     "label": "b",
+     "prompt": "Find the value of $a$, the value of $b$ and the value of $c$.",
+     "answer": "$a = -4, b = 16, c = 11$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      },
+      {
+       "id": "c",
+       "kind": "number",
+       "label": "c ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "-4"
+      },
+      "b": {
+       "value": "16"
+      },
+      "c": {
+       "value": "11"
+      }
+     }
+    },
+    {
+     "id": "q11c",
+     "label": "c",
+     "prompt": "Find the perimeter of the rhombus.",
+     "answer": "$4\\sqrt{145}$",
+     "inputs": [
+      {
+       "id": "perimeter",
+       "kind": "number",
+       "label": "Perimeter ="
+      }
+     ],
+     "key": {
+      "perimeter": {
+       "value": "4sqrt(145)"
+      }
+     }
+    },
+    {
+     "id": "q11d",
+     "label": "d",
+     "prompt": "Find the area of the rhombus.",
+     "answer": "$100$",
+     "inputs": [
+      {
+       "id": "area",
+       "kind": "number",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "area": {
+       "value": "100"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

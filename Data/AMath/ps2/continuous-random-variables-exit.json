@@ -1,0 +1,3626 @@
+{
+ "chapter": "ps2-continuous-random-variables",
+ "version": 2,
+ "title": "Exit test · Continuous random variables",
+ "intro": "The End-of-chapter review exercise of the coursebook. Give exact answers or answers to 3 significant figures. Sketches, “show that” working and reasons are marked by your teacher; use the sketch tools (segment, curve, line, point, label) to draw a density.",
+ "source": {
+  "book": "ps2",
+  "bookTitle": "Probability & Statistics 2 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 4,
+  "exercise": "End-of-chapter review exercise 4",
+  "printed": [
+   94,
+   98
+  ],
+  "pdf": [
+   106,
+   110
+  ],
+  "answers": {
+   "printed": [
+    164,
+    165
+   ],
+   "pdf": [
+    176,
+    177
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Version 2: the review exercise as printed in the coursebook (used with the school's permission), keys from the book's Answers, each recomputed numerically. Question 6 b iv accepts any value from 2.9 to 5, as in the book.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "stem": "Rahini catches a bus to work from the same bus stop each morning. The arrival time, in minutes, of the bus Rahini catches each morning is modelled by the continuous random variable $T$ (which is measured from the moment that Rahini arrives at the bus stop) having the following probability density function: $$\\mathrm f(t) = \\begin{cases} \\tfrac{1}{144}t^2 & 0 \\le t < 6 \\\\ \\tfrac{1}{16}(10 - t) & 6 \\le t \\le 10 \\\\ 0 & \\text{otherwise} \\end{cases}$$",
+   "source": {
+    "question": "1",
+    "printed": 94,
+    "pdf": 106
+   },
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "Sketch the graph of $\\mathrm f(t)$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "sketch",
+       "kind": "drawing",
+       "label": "Your sketch",
+       "drawing": {
+        "xMin": 0,
+        "xMax": 11,
+        "yMin": 0,
+        "yMax": 0.3,
+        "xStep": 1,
+        "yStep": 0.05,
+        "xLabel": "t",
+        "yLabel": "f(t)",
+        "alt": "Axes for your sketch of f(t)",
+        "base": false,
+        "tools": [
+         "segment",
+         "curve",
+         "line",
+         "point",
+         "label"
+        ]
+       }
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "1a"
+     },
+     "criteria": "B1 increasing curve from $(0, 0)$, concave up. B1 straight line from $\\left(6, \\tfrac14\\right)$ to $(10, 0)$. B1 peak value $\\tfrac14$ at $t = 6$ shown.",
+     "solution": "A curve rising from the origin (like $t^2$) to the peak $\\left(6, \\tfrac14\\right)$, then a straight line down to $(10, 0)$."
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "Find the probability the bus arrives within 7 minutes.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "23/32",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "1b"
+     },
+     "solution": "$\\int_0^6 \\tfrac{t^2}{144}\\,dt + \\int_6^7 \\tfrac{10 - t}{16}\\,dt = \\tfrac12 + \\tfrac{7}{32} = \\tfrac{23}{32}$."
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "What is the expected time, in minutes and seconds, that Rahini will wait at the bus stop?",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "minutes ="
+      },
+      {
+       "id": "s",
+       "kind": "number",
+       "label": "seconds ="
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "5"
+      },
+      "s": {
+       "value": "55",
+       "tol": 1
+      }
+     },
+     "source": {
+      "item": "1c"
+     },
+     "solution": "$\\int_0^6 \\tfrac{t^3}{144}\\,dt + \\int_6^{10} \\tfrac{t(10 - t)}{16}\\,dt = 2.25 + 3.667 = 5.917$ minutes = 5 min 55 s."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "stem": "A continuous random variable, $X$, has probability density function given by: $$\\mathrm f(x) = \\begin{cases} k(x - 3) & 3 \\le x < 7 \\\\ k(11 - x) & 7 \\le x \\le 11 \\\\ 0 & \\text{otherwise} \\end{cases}$$",
+   "source": {
+    "question": "2",
+    "printed": 94,
+    "pdf": 106
+   },
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "Show that $k = \\tfrac{1}{16}$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "2a"
+     },
+     "criteria": "M1 integrates both pieces with correct limits. M1 sets the total equal to 1. A1 $16k = 1$, $k = \\tfrac{1}{16}$.",
+     "solution": "$k\\left[\\tfrac{x^2}{2} - 3x\\right]_3^7 + k\\left[11x - \\tfrac{x^2}{2}\\right]_7^{11} = 8k + 8k = 16k = 1$."
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "Sketch $\\mathrm f(x)$ and use your sketch to show that the median is 7.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "sketch",
+       "kind": "drawing",
+       "label": "Your sketch",
+       "drawing": {
+        "xMin": 0,
+        "xMax": 12,
+        "yMin": 0,
+        "yMax": 0.3,
+        "xStep": 1,
+        "yStep": 0.05,
+        "xLabel": "x",
+        "yLabel": "f(x)",
+        "alt": "Axes for your sketch of f(x)",
+        "base": false,
+        "tools": [
+         "segment",
+         "curve",
+         "line",
+         "point",
+         "label"
+        ]
+       }
+      },
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Use your sketch to explain…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "2b"
+     },
+     "criteria": "B1 triangle with vertices at 3, 7 and 11. B1 maximum $\\tfrac14$ at $x = 7$. B1 symmetry about $x = 7$ stated. B1 so area to the left of 7 is 0.5: median 7.",
+     "solution": "A triangle from $(3, 0)$ up to $\\left(7, \\tfrac14\\right)$ and down to $(11, 0)$; it is symmetrical about $x = 7$, so half the area lies each side and the median is 7."
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "Find the value of $a$ if $\\mathrm P(3 \\le X \\le a) = 0.75$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "11-2sqrt(2)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "2c"
+     },
+     "solution": "$a > 7$: $\\mathrm P(X > a) = \\tfrac{(11 - a)^2}{32} = 0.25$, so $11 - a = 2\\sqrt2$ and $a = 11 - 2\\sqrt2 = 8.17$."
+    },
+    {
+     "id": "q2d",
+     "label": "d",
+     "prompt": "Given that the mean is 7, calculate the variance of $X$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "Var(X) =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "v": {
+       "value": "8/3",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "2d"
+     },
+     "solution": "$\\mathrm E(X^2) = \\int_3^7 \\tfrac{x^2(x - 3)}{16}\\,dx + \\int_7^{11} \\tfrac{x^2(11 - x)}{16}\\,dx = 51\\tfrac23$; $51\\tfrac23 - 49 = \\tfrac83$."
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "stem": "The arrival time, in minutes, of customers at a bank during a 90-minute interval, measured from the start of the time interval, is a continuous random variable $T$ with probability density function as follows: $$\\mathrm f(t) = \\begin{cases} \\tfrac{1}{90} & 0 \\le t \\le 90 \\\\ 0 & \\text{otherwise} \\end{cases}$$",
+   "source": {
+    "question": "3",
+    "printed": 94,
+    "pdf": 106
+   },
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "Find the probability that a customer arrives during the first 30 minutes.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "1/3",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "3a"
+     },
+     "solution": "$\\tfrac{30}{90} = \\tfrac13$."
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "Sketch the graph of $\\mathrm f(t)$ and use your graph to explain why the probability of a customer arriving during any 30-minute interval is equal to your answer to part a.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "sketch",
+       "kind": "drawing",
+       "label": "Your sketch",
+       "drawing": {
+        "xMin": 0,
+        "xMax": 100,
+        "yMin": 0,
+        "yMax": 0.015,
+        "xStep": 10,
+        "yStep": 0.002,
+        "xLabel": "t",
+        "yLabel": "f(t)",
+        "alt": "Axes for your sketch of f(t)",
+        "base": false,
+        "tools": [
+         "segment",
+         "curve",
+         "line",
+         "point",
+         "label"
+        ]
+       }
+      },
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Explain…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "3b"
+     },
+     "criteria": "B1 horizontal line at $\\tfrac{1}{90}$ from 0 to 90, zero elsewhere. B1 probability is the area of a rectangle. B1 every 30-minute rectangle has the same area $\\tfrac{30}{90}$.",
+     "solution": "A horizontal line at height $\\tfrac{1}{90}$ from 0 to 90 (uniform). Any 30-minute interval is a rectangle of width 30 and height $\\tfrac{1}{90}$, area $\\tfrac13$."
+    },
+    {
+     "id": "q3c",
+     "label": "c",
+     "prompt": "State the expected arrival time.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "t",
+       "kind": "number",
+       "label": "E(T) =",
+       "suffix": "min"
+      }
+     ],
+     "key": {
+      "t": {
+       "value": "45"
+      }
+     },
+     "source": {
+      "item": "3c"
+     },
+     "solution": "By symmetry, 45 minutes."
+    },
+    {
+     "id": "q3d",
+     "label": "d",
+     "prompt": "The time in minutes for a customer to be served at the bank is a continuous random variable $X$ with probability density function given by: $$\\mathrm f(x) = \\begin{cases} 0.5\\mathrm e^{-0.5x} & x > 0 \\\\ 0 & \\text{otherwise} \\end{cases}$$ What is the probability that a customer requires between 2 minutes and 5 minutes to be served?",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.28579444",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "3d"
+     },
+     "solution": "$\\left[-\\mathrm e^{-0.5x}\\right]_2^5 = \\mathrm e^{-1} - \\mathrm e^{-2.5} = 0.286$."
+    },
+    {
+     "id": "q3e",
+     "label": "e",
+     "prompt": "What is the probability that a customer arrives in the first 30 minutes and takes between 2 minutes and 5 minutes to be served?",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.09526481",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "3e"
+     },
+     "solution": "$\\tfrac13 \\times 0.2858 = 0.0953$."
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "stem": "The lifespan, in weeks, of a species of moth is a continuous random variable $T$ with probability density function given by: $$\\mathrm f(t) = \\begin{cases} \\tfrac{1}{18}(9 - t^2) & 0 \\le t \\le 3 \\\\ 0 & \\text{otherwise} \\end{cases}$$",
+   "source": {
+    "question": "4",
+    "printed": 95,
+    "pdf": 107
+   },
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "Find the probability that a randomly chosen moth of this species lives for longer than 1 week.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "14/27",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "4a"
+     },
+     "solution": "$\\tfrac{1}{18}\\left[9t - \\tfrac{t^3}{3}\\right]_1^3 = \\tfrac{1}{18}\\left(18 - \\tfrac{26}{3}\\right) = \\tfrac{14}{27}$."
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "Find the mean and variance of the lifespan of this species of moth.",
+     "marks": 7,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "mean =",
+       "hint": "exact or 3 s.f.",
+       "suffix": "weeks"
+      },
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "variance =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "9/8",
+       "sf": 3
+      },
+      "v": {
+       "value": "171/320",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "4b"
+     },
+     "solution": "$\\mathrm E(T) = \\tfrac{1}{18}\\left[\\tfrac{9t^2}{2} - \\tfrac{t^4}{4}\\right]_0^3 = \\tfrac98$; $\\mathrm E(T^2) = \\tfrac{1}{18}\\left[3t^3 - \\tfrac{t^5}{5}\\right]_0^3 = 1.8$; $1.8 - \\tfrac{81}{64} = \\tfrac{171}{320}$."
+    },
+    {
+     "id": "q4c",
+     "label": "c",
+     "prompt": "Show that just over 66% of moths live for 10 days or fewer.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P(T ≤ 10/7) =",
+       "hint": "to 4 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.66029586",
+       "sf": 4
+      }
+     },
+     "source": {
+      "item": "4c"
+     },
+     "solution": "10 days $= \\tfrac{10}{7}$ weeks: $\\tfrac{1}{18}\\left[9t - \\tfrac{t^3}{3}\\right]_0^{10/7} = 0.6603$, just over 66%."
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "stem": "The diagrams show the probability density functions of four random variables $W$, $X$, $Y$ and $Z$. Each of the four variables takes values between $-3$ and 3 only, and their standard deviations are $\\sigma_W$, $\\sigma_X$, $\\sigma_Y$ and $\\sigma_Z$, respectively.",
+   "source": {
+    "question": "5",
+    "printed": 95,
+    "pdf": 107
+   },
+   "figure": {
+    "xMin": -4,
+    "xMax": 29.5,
+    "yMin": -0.35,
+    "yMax": 1.3,
+    "axes": false,
+    "grid": false,
+    "width": 680,
+    "height": 170,
+    "alt": "Four density graphs on −3 to 3: W bell-shaped, X U-shaped (x²) with ends at ±3, Y a triangle peaking at 0, Z a V shape rising to the ends ±3",
+    "segments": [
+     [
+      -3.6,
+      0,
+      3.6,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      1.15
+     ],
+     [
+      4.9,
+      0,
+      12.1,
+      0
+     ],
+     [
+      8.5,
+      0,
+      8.5,
+      1.15
+     ],
+     [
+      13.4,
+      0,
+      20.6,
+      0
+     ],
+     [
+      17,
+      0,
+      17,
+      1.15
+     ],
+     [
+      21.9,
+      0,
+      29.1,
+      0
+     ],
+     [
+      25.5,
+      0,
+      25.5,
+      1.15
+     ]
+    ],
+    "dashes": [
+     [
+      5.5,
+      0,
+      5.5,
+      0.95
+     ],
+     [
+      11.5,
+      0,
+      11.5,
+      0.95
+     ],
+     [
+      22.5,
+      0,
+      22.5,
+      0.8
+     ],
+     [
+      28.5,
+      0,
+      28.5,
+      0.8
+     ]
+    ],
+    "curves": [
+     {
+      "points": [
+       [
+        -3,
+        0
+       ],
+       [
+        -2.9,
+        0
+       ],
+       [
+        -2.8,
+        0.001
+       ],
+       [
+        -2.7,
+        0.001
+       ],
+       [
+        -2.6,
+        0.002
+       ],
+       [
+        -2.5,
+        0.003
+       ],
+       [
+        -2.4,
+        0.005
+       ],
+       [
+        -2.3,
+        0.007
+       ],
+       [
+        -2.2,
+        0.01
+       ],
+       [
+        -2.1,
+        0.015
+       ],
+       [
+        -2,
+        0.022
+       ],
+       [
+        -1.9,
+        0.032
+       ],
+       [
+        -1.8,
+        0.045
+       ],
+       [
+        -1.7,
+        0.061
+       ],
+       [
+        -1.6,
+        0.083
+       ],
+       [
+        -1.5,
+        0.11
+       ],
+       [
+        -1.4,
+        0.143
+       ],
+       [
+        -1.3,
+        0.183
+       ],
+       [
+        -1.2,
+        0.23
+       ],
+       [
+        -1.1,
+        0.283
+       ],
+       [
+        -1,
+        0.342
+       ],
+       [
+        -0.9,
+        0.407
+       ],
+       [
+        -0.8,
+        0.475
+       ],
+       [
+        -0.7,
+        0.544
+       ],
+       [
+        -0.6,
+        0.613
+       ],
+       [
+        -0.5,
+        0.677
+       ],
+       [
+        -0.4,
+        0.735
+       ],
+       [
+        -0.3,
+        0.783
+       ],
+       [
+        -0.2,
+        0.82
+       ],
+       [
+        -0.1,
+        0.842
+       ],
+       [
+        0,
+        0.85
+       ],
+       [
+        0.1,
+        0.842
+       ],
+       [
+        0.2,
+        0.82
+       ],
+       [
+        0.3,
+        0.783
+       ],
+       [
+        0.4,
+        0.735
+       ],
+       [
+        0.5,
+        0.677
+       ],
+       [
+        0.6,
+        0.613
+       ],
+       [
+        0.7,
+        0.544
+       ],
+       [
+        0.8,
+        0.475
+       ],
+       [
+        0.9,
+        0.407
+       ],
+       [
+        1,
+        0.342
+       ],
+       [
+        1.1,
+        0.283
+       ],
+       [
+        1.2,
+        0.23
+       ],
+       [
+        1.3,
+        0.183
+       ],
+       [
+        1.4,
+        0.143
+       ],
+       [
+        1.5,
+        0.11
+       ],
+       [
+        1.6,
+        0.083
+       ],
+       [
+        1.7,
+        0.061
+       ],
+       [
+        1.8,
+        0.045
+       ],
+       [
+        1.9,
+        0.032
+       ],
+       [
+        2,
+        0.022
+       ],
+       [
+        2.1,
+        0.015
+       ],
+       [
+        2.2,
+        0.01
+       ],
+       [
+        2.3,
+        0.007
+       ],
+       [
+        2.4,
+        0.005
+       ],
+       [
+        2.5,
+        0.003
+       ],
+       [
+        2.6,
+        0.002
+       ],
+       [
+        2.7,
+        0.001
+       ],
+       [
+        2.8,
+        0.001
+       ],
+       [
+        2.9,
+        0
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      "accent": true
+     },
+     {
+      "points": [
+       [
+        5.5,
+        0.95
+       ],
+       [
+        5.6,
+        0.888
+       ],
+       [
+        5.7,
+        0.828
+       ],
+       [
+        5.8,
+        0.77
+       ],
+       [
+        5.9,
+        0.714
+       ],
+       [
+        6,
+        0.66
+       ],
+       [
+        6.1,
+        0.608
+       ],
+       [
+        6.2,
+        0.558
+       ],
+       [
+        6.3,
+        0.511
+       ],
+       [
+        6.4,
+        0.465
+       ],
+       [
+        6.5,
+        0.422
+       ],
+       [
+        6.6,
+        0.381
+       ],
+       [
+        6.7,
+        0.342
+       ],
+       [
+        6.8,
+        0.305
+       ],
+       [
+        6.9,
+        0.27
+       ],
+       [
+        7,
+        0.237
+       ],
+       [
+        7.1,
+        0.207
+       ],
+       [
+        7.2,
+        0.178
+       ],
+       [
+        7.3,
+        0.152
+       ],
+       [
+        7.4,
+        0.128
+       ],
+       [
+        7.5,
+        0.106
+       ],
+       [
+        7.6,
+        0.085
+       ],
+       [
+        7.7,
+        0.068
+       ],
+       [
+        7.8,
+        0.052
+       ],
+       [
+        7.9,
+        0.038
+       ],
+       [
+        8,
+        0.026
+       ],
+       [
+        8.1,
+        0.017
+       ],
+       [
+        8.2,
+        0.009
+       ],
+       [
+        8.3,
+        0.004
+       ],
+       [
+        8.4,
+        0.001
+       ],
+       [
+        8.5,
+        0
+       ],
+       [
+        8.6,
+        0.001
+       ],
+       [
+        8.7,
+        0.004
+       ],
+       [
+        8.8,
+        0.009
+       ],
+       [
+        8.9,
+        0.017
+       ],
+       [
+        9,
+        0.026
+       ],
+       [
+        9.1,
+        0.038
+       ],
+       [
+        9.2,
+        0.052
+       ],
+       [
+        9.3,
+        0.068
+       ],
+       [
+        9.4,
+        0.085
+       ],
+       [
+        9.5,
+        0.106
+       ],
+       [
+        9.6,
+        0.128
+       ],
+       [
+        9.7,
+        0.152
+       ],
+       [
+        9.8,
+        0.178
+       ],
+       [
+        9.9,
+        0.207
+       ],
+       [
+        10,
+        0.237
+       ],
+       [
+        10.1,
+        0.27
+       ],
+       [
+        10.2,
+        0.305
+       ],
+       [
+        10.3,
+        0.342
+       ],
+       [
+        10.4,
+        0.381
+       ],
+       [
+        10.5,
+        0.422
+       ],
+       [
+        10.6,
+        0.465
+       ],
+       [
+        10.7,
+        0.511
+       ],
+       [
+        10.8,
+        0.558
+       ],
+       [
+        10.9,
+        0.608
+       ],
+       [
+        11,
+        0.66
+       ],
+       [
+        11.1,
+        0.714
+       ],
+       [
+        11.2,
+        0.77
+       ],
+       [
+        11.3,
+        0.828
+       ],
+       [
+        11.4,
+        0.888
+       ],
+       [
+        11.5,
+        0.95
+       ]
+      ],
+      "accent": true
+     },
+     {
+      "points": [
+       [
+        14,
+        0
+       ],
+       [
+        14.1,
+        0.018
+       ],
+       [
+        14.2,
+        0.037
+       ],
+       [
+        14.3,
+        0.055
+       ],
+       [
+        14.4,
+        0.073
+       ],
+       [
+        14.5,
+        0.092
+       ],
+       [
+        14.6,
+        0.11
+       ],
+       [
+        14.7,
+        0.128
+       ],
+       [
+        14.8,
+        0.147
+       ],
+       [
+        14.9,
+        0.165
+       ],
+       [
+        15,
+        0.183
+       ],
+       [
+        15.1,
+        0.202
+       ],
+       [
+        15.2,
+        0.22
+       ],
+       [
+        15.3,
+        0.238
+       ],
+       [
+        15.4,
+        0.257
+       ],
+       [
+        15.5,
+        0.275
+       ],
+       [
+        15.6,
+        0.293
+       ],
+       [
+        15.7,
+        0.312
+       ],
+       [
+        15.8,
+        0.33
+       ],
+       [
+        15.9,
+        0.348
+       ],
+       [
+        16,
+        0.367
+       ],
+       [
+        16.1,
+        0.385
+       ],
+       [
+        16.2,
+        0.403
+       ],
+       [
+        16.3,
+        0.422
+       ],
+       [
+        16.4,
+        0.44
+       ],
+       [
+        16.5,
+        0.458
+       ],
+       [
+        16.6,
+        0.477
+       ],
+       [
+        16.7,
+        0.495
+       ],
+       [
+        16.8,
+        0.513
+       ],
+       [
+        16.9,
+        0.532
+       ],
+       [
+        17,
+        0.55
+       ],
+       [
+        17.1,
+        0.532
+       ],
+       [
+        17.2,
+        0.513
+       ],
+       [
+        17.3,
+        0.495
+       ],
+       [
+        17.4,
+        0.477
+       ],
+       [
+        17.5,
+        0.458
+       ],
+       [
+        17.6,
+        0.44
+       ],
+       [
+        17.7,
+        0.422
+       ],
+       [
+        17.8,
+        0.403
+       ],
+       [
+        17.9,
+        0.385
+       ],
+       [
+        18,
+        0.367
+       ],
+       [
+        18.1,
+        0.348
+       ],
+       [
+        18.2,
+        0.33
+       ],
+       [
+        18.3,
+        0.312
+       ],
+       [
+        18.4,
+        0.293
+       ],
+       [
+        18.5,
+        0.275
+       ],
+       [
+        18.6,
+        0.257
+       ],
+       [
+        18.7,
+        0.238
+       ],
+       [
+        18.8,
+        0.22
+       ],
+       [
+        18.9,
+        0.202
+       ],
+       [
+        19,
+        0.183
+       ],
+       [
+        19.1,
+        0.165
+       ],
+       [
+        19.2,
+        0.147
+       ],
+       [
+        19.3,
+        0.128
+       ],
+       [
+        19.4,
+        0.11
+       ],
+       [
+        19.5,
+        0.092
+       ],
+       [
+        19.6,
+        0.073
+       ],
+       [
+        19.7,
+        0.055
+       ],
+       [
+        19.8,
+        0.037
+       ],
+       [
+        19.9,
+        0.018
+       ],
+       [
+        20,
+        0
+       ]
+      ],
+      "accent": true
+     },
+     {
+      "points": [
+       [
+        22.5,
+        0.8
+       ],
+       [
+        22.6,
+        0.773
+       ],
+       [
+        22.7,
+        0.747
+       ],
+       [
+        22.8,
+        0.72
+       ],
+       [
+        22.9,
+        0.693
+       ],
+       [
+        23,
+        0.667
+       ],
+       [
+        23.1,
+        0.64
+       ],
+       [
+        23.2,
+        0.613
+       ],
+       [
+        23.3,
+        0.587
+       ],
+       [
+        23.4,
+        0.56
+       ],
+       [
+        23.5,
+        0.533
+       ],
+       [
+        23.6,
+        0.507
+       ],
+       [
+        23.7,
+        0.48
+       ],
+       [
+        23.8,
+        0.453
+       ],
+       [
+        23.9,
+        0.427
+       ],
+       [
+        24,
+        0.4
+       ],
+       [
+        24.1,
+        0.373
+       ],
+       [
+        24.2,
+        0.347
+       ],
+       [
+        24.3,
+        0.32
+       ],
+       [
+        24.4,
+        0.293
+       ],
+       [
+        24.5,
+        0.267
+       ],
+       [
+        24.6,
+        0.24
+       ],
+       [
+        24.7,
+        0.213
+       ],
+       [
+        24.8,
+        0.187
+       ],
+       [
+        24.9,
+        0.16
+       ],
+       [
+        25,
+        0.133
+       ],
+       [
+        25.1,
+        0.107
+       ],
+       [
+        25.2,
+        0.08
+       ],
+       [
+        25.3,
+        0.053
+       ],
+       [
+        25.4,
+        0.027
+       ],
+       [
+        25.5,
+        0
+       ],
+       [
+        25.6,
+        0.027
+       ],
+       [
+        25.7,
+        0.053
+       ],
+       [
+        25.8,
+        0.08
+       ],
+       [
+        25.9,
+        0.107
+       ],
+       [
+        26,
+        0.133
+       ],
+       [
+        26.1,
+        0.16
+       ],
+       [
+        26.2,
+        0.187
+       ],
+       [
+        26.3,
+        0.213
+       ],
+       [
+        26.4,
+        0.24
+       ],
+       [
+        26.5,
+        0.267
+       ],
+       [
+        26.6,
+        0.293
+       ],
+       [
+        26.7,
+        0.32
+       ],
+       [
+        26.8,
+        0.347
+       ],
+       [
+        26.9,
+        0.373
+       ],
+       [
+        27,
+        0.4
+       ],
+       [
+        27.1,
+        0.427
+       ],
+       [
+        27.2,
+        0.453
+       ],
+       [
+        27.3,
+        0.48
+       ],
+       [
+        27.4,
+        0.507
+       ],
+       [
+        27.5,
+        0.533
+       ],
+       [
+        27.6,
+        0.56
+       ],
+       [
+        27.7,
+        0.587
+       ],
+       [
+        27.8,
+        0.613
+       ],
+       [
+        27.9,
+        0.64
+       ],
+       [
+        28,
+        0.667
+       ],
+       [
+        28.1,
+        0.693
+       ],
+       [
+        28.2,
+        0.72
+       ],
+       [
+        28.3,
+        0.747
+       ],
+       [
+        28.4,
+        0.773
+       ],
+       [
+        28.5,
+        0.8
+       ]
+      ],
+      "accent": true
+     }
+    ],
+    "labels": [
+     {
+      "x": -3.4,
+      "y": 1.15,
+      "text": "W"
+     },
+     {
+      "x": -3.2,
+      "y": -0.22,
+      "text": "−3"
+     },
+     {
+      "x": -0.1,
+      "y": -0.22,
+      "text": "0"
+     },
+     {
+      "x": 2.9,
+      "y": -0.22,
+      "text": "3"
+     },
+     {
+      "x": 5.1,
+      "y": 1.15,
+      "text": "X"
+     },
+     {
+      "x": 5.3,
+      "y": -0.22,
+      "text": "−3"
+     },
+     {
+      "x": 8.4,
+      "y": -0.22,
+      "text": "0"
+     },
+     {
+      "x": 11.4,
+      "y": -0.22,
+      "text": "3"
+     },
+     {
+      "x": 13.6,
+      "y": 1.15,
+      "text": "Y"
+     },
+     {
+      "x": 13.8,
+      "y": -0.22,
+      "text": "−3"
+     },
+     {
+      "x": 16.9,
+      "y": -0.22,
+      "text": "0"
+     },
+     {
+      "x": 19.9,
+      "y": -0.22,
+      "text": "3"
+     },
+     {
+      "x": 22.1,
+      "y": 1.15,
+      "text": "Z"
+     },
+     {
+      "x": 22.3,
+      "y": -0.22,
+      "text": "−3"
+     },
+     {
+      "x": 25.4,
+      "y": -0.22,
+      "text": "0"
+     },
+     {
+      "x": 28.4,
+      "y": -0.22,
+      "text": "3"
+     }
+    ]
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 73 Q8 November 2016",
+   "parts": [
+    {
+     "id": "q5i",
+     "label": "i",
+     "prompt": "List $\\sigma_W$, $\\sigma_X$, $\\sigma_Y$ and $\\sigma_Z$ in order of size, starting with the largest.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "Largest first:",
+       "options": [
+        "σW, σY, σZ, σX",
+        "σX, σZ, σY, σW",
+        "σX, σY, σZ, σW",
+        "σZ, σX, σW, σY"
+       ]
+      }
+     ],
+     "key": {
+      "c": {
+       "value": 1
+      }
+     },
+     "source": {
+      "item": "5i"
+     },
+     "solution": "The more of the probability is far from 0, the larger the spread: $X$ (mass at the ends), then $Z$, then $Y$, then $W$ (concentrated near 0)."
+    },
+    {
+     "id": "q5iia",
+     "label": "ii a",
+     "prompt": "The probability density function of $X$ is given by $\\mathrm f(x) = \\tfrac{1}{18}x^2$ for $-3 \\le x \\le 3$, and 0 otherwise. Show that $\\sigma_X = 2.32$, correct to 3 significant figures.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "5iia"
+     },
+     "criteria": "B1 mean 0. M1 $\\int x^2 \\mathrm f(x)\\,dx = 5.4$. A1 $\\sqrt{5.4} = 2.32$.",
+     "solution": "Mean 0 by symmetry; $\\tfrac{1}{18}\\int_{-3}^{3} x^4\\,dx - 0 = \\tfrac{1}{18}\\left[\\tfrac{x^5}{5}\\right]_{-3}^{3} = 5.4$; $\\sqrt{5.4} = 2.32$."
+    },
+    {
+     "id": "q5iib",
+     "label": "ii b",
+     "prompt": "Calculate $\\mathrm P(X > \\sigma_X)$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.26762100",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "5iib"
+     },
+     "solution": "$\\tfrac{1}{18}\\left[\\tfrac{x^3}{3}\\right]_{2.324}^{3} = \\tfrac{27 - 12.55}{54} = 0.268$."
+    },
+    {
+     "id": "q5iic",
+     "label": "ii c",
+     "prompt": "Write down the value of $\\mathrm P(X > 2\\sigma_X)$.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0"
+      }
+     },
+     "source": {
+      "item": "5iic"
+     },
+     "solution": "$2\\sigma_X = 4.65 > 3$, so the probability is 0."
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "stem": "",
+   "source": {
+    "question": "6",
+    "printed": 95,
+    "pdf": 107
+   },
+   "figure": {
+    "xMin": -4.5,
+    "xMax": 6.6,
+    "yMin": -0.03,
+    "yMax": 0.45,
+    "xStep": 1,
+    "yStep": 5,
+    "grid": false,
+    "width": 520,
+    "height": 230,
+    "alt": "A bell-shaped density with long tails, symmetrical about x = 1, peak at x = 1",
+    "curves": [
+     {
+      "points": [
+       [
+        -4.3,
+        0.01
+       ],
+       [
+        -4.212,
+        0.01
+       ],
+       [
+        -4.123,
+        0.011
+       ],
+       [
+        -4.035,
+        0.011
+       ],
+       [
+        -3.947,
+        0.011
+       ],
+       [
+        -3.858,
+        0.012
+       ],
+       [
+        -3.77,
+        0.012
+       ],
+       [
+        -3.682,
+        0.013
+       ],
+       [
+        -3.593,
+        0.013
+       ],
+       [
+        -3.505,
+        0.014
+       ],
+       [
+        -3.417,
+        0.014
+       ],
+       [
+        -3.328,
+        0.015
+       ],
+       [
+        -3.24,
+        0.015
+       ],
+       [
+        -3.152,
+        0.016
+       ],
+       [
+        -3.063,
+        0.017
+       ],
+       [
+        -2.975,
+        0.017
+       ],
+       [
+        -2.887,
+        0.018
+       ],
+       [
+        -2.798,
+        0.019
+       ],
+       [
+        -2.71,
+        0.02
+       ],
+       [
+        -2.622,
+        0.021
+       ],
+       [
+        -2.533,
+        0.022
+       ],
+       [
+        -2.445,
+        0.023
+       ],
+       [
+        -2.357,
+        0.024
+       ],
+       [
+        -2.268,
+        0.025
+       ],
+       [
+        -2.18,
+        0.027
+       ],
+       [
+        -2.092,
+        0.028
+       ],
+       [
+        -2.003,
+        0.03
+       ],
+       [
+        -1.915,
+        0.031
+       ],
+       [
+        -1.827,
+        0.033
+       ],
+       [
+        -1.738,
+        0.035
+       ],
+       [
+        -1.65,
+        0.037
+       ],
+       [
+        -1.562,
+        0.04
+       ],
+       [
+        -1.473,
+        0.042
+       ],
+       [
+        -1.385,
+        0.045
+       ],
+       [
+        -1.297,
+        0.048
+       ],
+       [
+        -1.208,
+        0.052
+       ],
+       [
+        -1.12,
+        0.055
+       ],
+       [
+        -1.032,
+        0.06
+       ],
+       [
+        -0.943,
+        0.064
+       ],
+       [
+        -0.855,
+        0.069
+       ],
+       [
+        -0.767,
+        0.075
+       ],
+       [
+        -0.678,
+        0.082
+       ],
+       [
+        -0.59,
+        0.089
+       ],
+       [
+        -0.502,
+        0.097
+       ],
+       [
+        -0.413,
+        0.106
+       ],
+       [
+        -0.325,
+        0.117
+       ],
+       [
+        -0.237,
+        0.128
+       ],
+       [
+        -0.148,
+        0.142
+       ],
+       [
+        -0.06,
+        0.157
+       ],
+       [
+        0.028,
+        0.173
+       ],
+       [
+        0.117,
+        0.192
+       ],
+       [
+        0.205,
+        0.213
+       ],
+       [
+        0.293,
+        0.237
+       ],
+       [
+        0.382,
+        0.262
+       ],
+       [
+        0.47,
+        0.288
+       ],
+       [
+        0.558,
+        0.315
+       ],
+       [
+        0.647,
+        0.341
+       ],
+       [
+        0.735,
+        0.365
+       ],
+       [
+        0.823,
+        0.383
+       ],
+       [
+        0.912,
+        0.396
+       ],
+       [
+        1,
+        0.4
+       ],
+       [
+        1.088,
+        0.396
+       ],
+       [
+        1.177,
+        0.383
+       ],
+       [
+        1.265,
+        0.365
+       ],
+       [
+        1.353,
+        0.341
+       ],
+       [
+        1.442,
+        0.315
+       ],
+       [
+        1.53,
+        0.288
+       ],
+       [
+        1.618,
+        0.262
+       ],
+       [
+        1.707,
+        0.237
+       ],
+       [
+        1.795,
+        0.213
+       ],
+       [
+        1.883,
+        0.192
+       ],
+       [
+        1.972,
+        0.173
+       ],
+       [
+        2.06,
+        0.157
+       ],
+       [
+        2.148,
+        0.142
+       ],
+       [
+        2.237,
+        0.128
+       ],
+       [
+        2.325,
+        0.117
+       ],
+       [
+        2.413,
+        0.106
+       ],
+       [
+        2.502,
+        0.097
+       ],
+       [
+        2.59,
+        0.089
+       ],
+       [
+        2.678,
+        0.082
+       ],
+       [
+        2.767,
+        0.075
+       ],
+       [
+        2.855,
+        0.069
+       ],
+       [
+        2.943,
+        0.064
+       ],
+       [
+        3.032,
+        0.06
+       ],
+       [
+        3.12,
+        0.055
+       ],
+       [
+        3.208,
+        0.052
+       ],
+       [
+        3.297,
+        0.048
+       ],
+       [
+        3.385,
+        0.045
+       ],
+       [
+        3.473,
+        0.042
+       ],
+       [
+        3.562,
+        0.04
+       ],
+       [
+        3.65,
+        0.037
+       ],
+       [
+        3.738,
+        0.035
+       ],
+       [
+        3.827,
+        0.033
+       ],
+       [
+        3.915,
+        0.031
+       ],
+       [
+        4.003,
+        0.03
+       ],
+       [
+        4.092,
+        0.028
+       ],
+       [
+        4.18,
+        0.027
+       ],
+       [
+        4.268,
+        0.025
+       ],
+       [
+        4.357,
+        0.024
+       ],
+       [
+        4.445,
+        0.023
+       ],
+       [
+        4.533,
+        0.022
+       ],
+       [
+        4.622,
+        0.021
+       ],
+       [
+        4.71,
+        0.02
+       ],
+       [
+        4.798,
+        0.019
+       ],
+       [
+        4.887,
+        0.018
+       ],
+       [
+        4.975,
+        0.017
+       ],
+       [
+        5.063,
+        0.017
+       ],
+       [
+        5.152,
+        0.016
+       ],
+       [
+        5.24,
+        0.015
+       ],
+       [
+        5.328,
+        0.015
+       ],
+       [
+        5.417,
+        0.014
+       ],
+       [
+        5.505,
+        0.014
+       ],
+       [
+        5.593,
+        0.013
+       ],
+       [
+        5.682,
+        0.013
+       ],
+       [
+        5.77,
+        0.012
+       ],
+       [
+        5.858,
+        0.012
+       ],
+       [
+        5.947,
+        0.011
+       ],
+       [
+        6.035,
+        0.011
+       ],
+       [
+        6.123,
+        0.011
+       ],
+       [
+        6.212,
+        0.01
+       ],
+       [
+        6.3,
+        0.01
+       ]
+      ],
+      "accent": true
+     }
+    ]
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 72 Q7 June 2016",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "The diagram shows the graph of the probability density function of a variable $X$. Given that the graph is symmetrical about the line $x = 1$ and that $\\mathrm P(0 < X < 2) = 0.6$, find $\\mathrm P(X > 0)$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.8",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "6a"
+     },
+     "solution": "$\\mathrm P(X > 2) = \\tfrac{1 - 0.6}{2} = 0.2$, so $\\mathrm P(X > 0) = 0.6 + 0.2 = 0.8$."
+    },
+    {
+     "id": "q6bi",
+     "label": "b i",
+     "prompt": "A flower seller wishes to model the length of time that tulips last when placed in a jug of water. She proposes a model using the random variable $X$ (in hundreds of hours) with probability density function $\\mathrm f(x) = k(2.25 - x^2)$ for $0 \\le x \\le 1.5$, and 0 otherwise, where $k$ is a constant. Show that $k = \\tfrac49$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "6bi"
+     },
+     "criteria": "M1 integrates $k(2.25 - x^2)$ from 0 to 1.5. M1 equates to 1. A1 $k = \\tfrac49$.",
+     "solution": "$k\\left[2.25x - \\tfrac{x^3}{3}\\right]_0^{1.5} = 2.25k = 1$, $k = \\tfrac49$."
+    },
+    {
+     "id": "q6bii",
+     "label": "b ii",
+     "prompt": "Use this model to find the mean number of hours that a tulip lasts in a jug of water.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "h",
+       "kind": "number",
+       "label": "hours =",
+       "hint": "whole hours"
+      },
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "minutes ="
+      }
+     ],
+     "key": {
+      "h": {
+       "value": "56"
+      },
+      "m": {
+       "value": "15",
+       "tol": 1
+      }
+     },
+     "source": {
+      "item": "6bii"
+     },
+     "solution": "$\\tfrac49\\int_0^{1.5} (2.25x - x^3)\\,dx = 0.5625$ hundred hours $= 56.25$ h = 56 h 15 min."
+    },
+    {
+     "id": "q6biii",
+     "label": "b iii",
+     "prompt": "The flower seller wishes to create a similar model for daffodils. She places a large number of daffodils in jugs of water and the longest time that any daffodil lasts is found to be 290 hours. Give a reason why $\\mathrm f(x)$ would not be a suitable model for daffodils.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Reason…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "6biii"
+     },
+     "criteria": "B1 the model only allows up to 150 hours, less than 290 hours.",
+     "solution": "The largest value of $x$ in the model is 1.5 (150 hours), but daffodils can last 290 hours."
+    },
+    {
+     "id": "q6biv",
+     "label": "b iv",
+     "prompt": "The flower seller considers a model for daffodils of the form $\\mathrm g(x) = c(a^2 - x^2)$ for $0 \\le x \\le a$, and 0 otherwise, where $a$ and $c$ are constants. State a suitable value for $a$. (There is no need to evaluate $c$.)",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a =",
+       "hint": "x is in hundreds of hours"
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "3.95",
+       "tol": 1.05
+      }
+     },
+     "source": {
+      "item": "6biv"
+     },
+     "solution": "Any value from 2.9 to 5 inclusive: $a$ must be at least 2.9 (290 hours)."
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "stem": "",
+   "source": {
+    "question": "7",
+    "printed": 96,
+    "pdf": 108
+   },
+   "figure": {
+    "xMin": -1.4,
+    "xMax": 1.4,
+    "yMin": -0.1,
+    "yMax": 1.05,
+    "ticks": false,
+    "grid": false,
+    "yLabel": "g(x)",
+    "width": 460,
+    "height": 230,
+    "alt": "A semicircle of radius a centred at the origin, above the x-axis between −a and a",
+    "curves": [
+     {
+      "points": [
+       [
+        -0.798,
+        0
+       ],
+       [
+        -0.778,
+        0.177
+       ],
+       [
+        -0.758,
+        0.249
+       ],
+       [
+        -0.738,
+        0.303
+       ],
+       [
+        -0.718,
+        0.348
+       ],
+       [
+        -0.698,
+        0.386
+       ],
+       [
+        -0.678,
+        0.42
+       ],
+       [
+        -0.658,
+        0.451
+       ],
+       [
+        -0.638,
+        0.479
+       ],
+       [
+        -0.618,
+        0.504
+       ],
+       [
+        -0.598,
+        0.528
+       ],
+       [
+        -0.578,
+        0.55
+       ],
+       [
+        -0.559,
+        0.57
+       ],
+       [
+        -0.539,
+        0.589
+       ],
+       [
+        -0.519,
+        0.606
+       ],
+       [
+        -0.499,
+        0.623
+       ],
+       [
+        -0.479,
+        0.638
+       ],
+       [
+        -0.459,
+        0.653
+       ],
+       [
+        -0.439,
+        0.666
+       ],
+       [
+        -0.419,
+        0.679
+       ],
+       [
+        -0.399,
+        0.691
+       ],
+       [
+        -0.379,
+        0.702
+       ],
+       [
+        -0.359,
+        0.713
+       ],
+       [
+        -0.339,
+        0.722
+       ],
+       [
+        -0.319,
+        0.731
+       ],
+       [
+        -0.299,
+        0.74
+       ],
+       [
+        -0.279,
+        0.747
+       ],
+       [
+        -0.259,
+        0.755
+       ],
+       [
+        -0.239,
+        0.761
+       ],
+       [
+        -0.219,
+        0.767
+       ],
+       [
+        -0.199,
+        0.773
+       ],
+       [
+        -0.18,
+        0.777
+       ],
+       [
+        -0.16,
+        0.782
+       ],
+       [
+        -0.14,
+        0.786
+       ],
+       [
+        -0.12,
+        0.789
+       ],
+       [
+        -0.1,
+        0.792
+       ],
+       [
+        -0.08,
+        0.794
+       ],
+       [
+        -0.06,
+        0.796
+       ],
+       [
+        -0.04,
+        0.797
+       ],
+       [
+        -0.02,
+        0.798
+       ],
+       [
+        0,
+        0.798
+       ],
+       [
+        0.02,
+        0.798
+       ],
+       [
+        0.04,
+        0.797
+       ],
+       [
+        0.06,
+        0.796
+       ],
+       [
+        0.08,
+        0.794
+       ],
+       [
+        0.1,
+        0.792
+       ],
+       [
+        0.12,
+        0.789
+       ],
+       [
+        0.14,
+        0.786
+       ],
+       [
+        0.16,
+        0.782
+       ],
+       [
+        0.18,
+        0.777
+       ],
+       [
+        0.199,
+        0.773
+       ],
+       [
+        0.219,
+        0.767
+       ],
+       [
+        0.239,
+        0.761
+       ],
+       [
+        0.259,
+        0.755
+       ],
+       [
+        0.279,
+        0.747
+       ],
+       [
+        0.299,
+        0.74
+       ],
+       [
+        0.319,
+        0.731
+       ],
+       [
+        0.339,
+        0.722
+       ],
+       [
+        0.359,
+        0.713
+       ],
+       [
+        0.379,
+        0.702
+       ],
+       [
+        0.399,
+        0.691
+       ],
+       [
+        0.419,
+        0.679
+       ],
+       [
+        0.439,
+        0.666
+       ],
+       [
+        0.459,
+        0.653
+       ],
+       [
+        0.479,
+        0.638
+       ],
+       [
+        0.499,
+        0.623
+       ],
+       [
+        0.519,
+        0.606
+       ],
+       [
+        0.539,
+        0.589
+       ],
+       [
+        0.559,
+        0.57
+       ],
+       [
+        0.578,
+        0.55
+       ],
+       [
+        0.598,
+        0.528
+       ],
+       [
+        0.618,
+        0.504
+       ],
+       [
+        0.638,
+        0.479
+       ],
+       [
+        0.658,
+        0.451
+       ],
+       [
+        0.678,
+        0.42
+       ],
+       [
+        0.698,
+        0.386
+       ],
+       [
+        0.718,
+        0.348
+       ],
+       [
+        0.738,
+        0.303
+       ],
+       [
+        0.758,
+        0.249
+       ],
+       [
+        0.778,
+        0.177
+       ],
+       [
+        0.798,
+        0
+       ]
+      ],
+      "accent": true
+     }
+    ],
+    "segments": [
+     [
+      -1.35,
+      0,
+      -0.7978845608028654,
+      0
+     ],
+     [
+      0.7978845608028654,
+      0,
+      1.35,
+      0
+     ]
+    ],
+    "labels": [
+     {
+      "x": -0.8678845608028654,
+      "y": -0.08,
+      "text": "−a"
+     },
+     {
+      "x": 0.7678845608028654,
+      "y": -0.08,
+      "text": "a"
+     }
+    ]
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 72 Q3 November 2014",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "The time for which Lucy has to wait at a certain traffic light each day is $T$ minutes, where $T$ has probability density function $\\mathrm f(t) = \\tfrac32 t - \\tfrac34 t^2$ for $0 \\le t \\le 2$, and 0 otherwise. Find the probability that, on a randomly chosen day, Lucy has to wait for less than half a minute at the traffic light.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "5/32",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "7a"
+     },
+     "solution": "$\\left[\\tfrac34 t^2 - \\tfrac14 t^3\\right]_0^{0.5} = \\tfrac{3}{16} - \\tfrac{1}{32} = \\tfrac{5}{32}$."
+    },
+    {
+     "id": "q7bi",
+     "label": "b i",
+     "prompt": "The diagram shows the graph of the probability density function, g, of a random variable, $X$. The graph of g is a semicircle with centre $(0, 0)$ and radius $a$. Elsewhere $\\mathrm g(x) = 0$. Find the value of $a$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "sqrt(2/pi)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "7bi"
+     },
+     "solution": "Area $\\tfrac12\\pi a^2 = 1$: $a = \\sqrt{\\tfrac{2}{\\pi}} = 0.798$."
+    },
+    {
+     "id": "q7bii",
+     "label": "b ii",
+     "prompt": "State the value of $\\mathrm E(X)$.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "e",
+       "kind": "number",
+       "label": "E(X) ="
+      }
+     ],
+     "key": {
+      "e": {
+       "value": "0"
+      }
+     },
+     "source": {
+      "item": "7bii"
+     },
+     "solution": "Symmetrical about 0: $\\mathrm E(X) = 0$."
+    },
+    {
+     "id": "q7biii",
+     "label": "b iii",
+     "prompt": "Given that $\\mathrm P(X < -c) = 0.2$, find $\\mathrm P(X < c)$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.8",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "7biii"
+     },
+     "solution": "By symmetry $\\mathrm P(X > c) = 0.2$, so $\\mathrm P(X < c) = 0.8$."
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "stem": "",
+   "source": {
+    "question": "8",
+    "printed": 96,
+    "pdf": 108
+   },
+   "figure": {
+    "xMin": -1.3,
+    "xMax": 5.6,
+    "yMin": -0.05,
+    "yMax": 0.65,
+    "xStep": 1,
+    "yStep": 5,
+    "grid": false,
+    "width": 480,
+    "height": 220,
+    "alt": "The density rises in a straight line from (0, 0) to x = 4, then drops (dashed) to zero; zero elsewhere",
+    "segments": [
+     [
+      -1.2,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      4,
+      0.5
+     ],
+     [
+      4,
+      0,
+      5.5,
+      0
+     ]
+    ],
+    "dashes": [
+     [
+      4,
+      0,
+      4,
+      0.5
+     ]
+    ]
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 73 Q2 June 2014",
+   "parts": [
+    {
+     "id": "q8",
+     "label": "",
+     "prompt": "A random variable, $X$, takes values between 0 and 4 only and has probability density function as shown in the diagram. Calculate the median of $X$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "median =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "2sqrt(2)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "8"
+     },
+     "solution": "$\\mathrm f(x) = kx$ with $8k = 1$; $\\tfrac{m^2}{16} = \\tfrac12$: $m = 2\\sqrt2 = 2.83$."
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "stem": "The lifetime, $X$ years, of a certain type of battery has probability density function given by: $$\\mathrm f(x) = \\begin{cases} \\dfrac{k}{x^2} & 1 \\le x \\le a \\\\ 0 & \\text{otherwise} \\end{cases}$$ where $k$ and $a$ are positive constants.",
+   "source": {
+    "question": "9",
+    "printed": 97,
+    "pdf": 109
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 73 Q5 June 2014",
+   "parts": [
+    {
+     "id": "q9i",
+     "label": "i",
+     "prompt": "State what the value of $a$ represents in this context.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Explain…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "9i"
+     },
+     "criteria": "B1 the longest (maximum) lifetime.",
+     "solution": "The longest lifetime of a battery."
+    },
+    {
+     "id": "q9ii",
+     "label": "ii",
+     "prompt": "Show that $k = \\dfrac{a}{a - 1}$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "9ii"
+     },
+     "criteria": "M1 integrates $kx^{-2}$ from 1 to $a$. M1 equates to 1. A1 $k = \\tfrac{a}{a - 1}$.",
+     "solution": "$\\left[-\\tfrac{k}{x}\\right]_1^a = k\\left(1 - \\tfrac1a\\right) = 1$, so $k = \\tfrac{a}{a - 1}$."
+    },
+    {
+     "id": "q9iii",
+     "label": "iii",
+     "prompt": "Experience has shown that the longest that any battery of this type lasts is 2.5 years. Find the mean lifetime of batteries of this type.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "mean =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "1.52715122",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "9iii"
+     },
+     "solution": "$a = 2.5$, $k = \\tfrac53$; $\\int_1^{2.5} \\tfrac53 \\cdot \\tfrac1x\\,dx = \\tfrac53\\ln 2.5 = 1.53$ years."
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "stem": "A random variable, $X$, has probability density function given by: $$\\mathrm f(x) = \\begin{cases} k\\sin x & 0 \\le x \\le \\tfrac23\\pi \\\\ 0 & \\text{otherwise} \\end{cases}$$ where $k$ is a constant, as shown in the diagram.",
+   "source": {
+    "question": "10",
+    "printed": 97,
+    "pdf": 109
+   },
+   "figure": {
+    "xMin": -0.5,
+    "xMax": 3.2,
+    "yMin": -0.08,
+    "yMax": 0.8,
+    "ticks": false,
+    "grid": false,
+    "yLabel": "f(x)",
+    "width": 460,
+    "height": 230,
+    "alt": "f(x) = k sin x from 0 to 2π/3: rises from the origin to a maximum at π/2 and falls slightly to 2π/3, then drops (dashed) to zero",
+    "curves": [
+     {
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        0.035,
+        0.023
+       ],
+       [
+        0.07,
+        0.047
+       ],
+       [
+        0.105,
+        0.07
+       ],
+       [
+        0.14,
+        0.093
+       ],
+       [
+        0.175,
+        0.116
+       ],
+       [
+        0.209,
+        0.139
+       ],
+       [
+        0.244,
+        0.161
+       ],
+       [
+        0.279,
+        0.184
+       ],
+       [
+        0.314,
+        0.206
+       ],
+       [
+        0.349,
+        0.228
+       ],
+       [
+        0.384,
+        0.25
+       ],
+       [
+        0.419,
+        0.271
+       ],
+       [
+        0.454,
+        0.292
+       ],
+       [
+        0.489,
+        0.313
+       ],
+       [
+        0.524,
+        0.333
+       ],
+       [
+        0.559,
+        0.353
+       ],
+       [
+        0.593,
+        0.373
+       ],
+       [
+        0.628,
+        0.392
+       ],
+       [
+        0.663,
+        0.41
+       ],
+       [
+        0.698,
+        0.429
+       ],
+       [
+        0.733,
+        0.446
+       ],
+       [
+        0.768,
+        0.463
+       ],
+       [
+        0.803,
+        0.48
+       ],
+       [
+        0.838,
+        0.495
+       ],
+       [
+        0.873,
+        0.511
+       ],
+       [
+        0.908,
+        0.525
+       ],
+       [
+        0.942,
+        0.539
+       ],
+       [
+        0.977,
+        0.553
+       ],
+       [
+        1.012,
+        0.565
+       ],
+       [
+        1.047,
+        0.577
+       ],
+       [
+        1.082,
+        0.589
+       ],
+       [
+        1.117,
+        0.599
+       ],
+       [
+        1.152,
+        0.609
+       ],
+       [
+        1.187,
+        0.618
+       ],
+       [
+        1.222,
+        0.626
+       ],
+       [
+        1.257,
+        0.634
+       ],
+       [
+        1.292,
+        0.641
+       ],
+       [
+        1.326,
+        0.647
+       ],
+       [
+        1.361,
+        0.652
+       ],
+       [
+        1.396,
+        0.657
+       ],
+       [
+        1.431,
+        0.66
+       ],
+       [
+        1.466,
+        0.663
+       ],
+       [
+        1.501,
+        0.665
+       ],
+       [
+        1.536,
+        0.666
+       ],
+       [
+        1.571,
+        0.667
+       ],
+       [
+        1.606,
+        0.666
+       ],
+       [
+        1.641,
+        0.665
+       ],
+       [
+        1.676,
+        0.663
+       ],
+       [
+        1.71,
+        0.66
+       ],
+       [
+        1.745,
+        0.657
+       ],
+       [
+        1.78,
+        0.652
+       ],
+       [
+        1.815,
+        0.647
+       ],
+       [
+        1.85,
+        0.641
+       ],
+       [
+        1.885,
+        0.634
+       ],
+       [
+        1.92,
+        0.626
+       ],
+       [
+        1.955,
+        0.618
+       ],
+       [
+        1.99,
+        0.609
+       ],
+       [
+        2.025,
+        0.599
+       ],
+       [
+        2.059,
+        0.589
+       ],
+       [
+        2.094,
+        0.577
+       ]
+      ],
+      "accent": true
+     }
+    ],
+    "dashes": [
+     [
+      2.094,
+      0,
+      2.094,
+      0.577
+     ]
+    ],
+    "segments": [
+     [
+      -0.45,
+      0,
+      0,
+      0
+     ],
+     [
+      2.094,
+      0,
+      3.1,
+      0
+     ]
+    ],
+    "labels": [
+     {
+      "x": 2,
+      "y": -0.07,
+      "text": "⅔π"
+     }
+    ]
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 73 Q7 June 2012",
+   "parts": [
+    {
+     "id": "q10i",
+     "label": "i",
+     "prompt": "Show that $k = \\tfrac23$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "10i"
+     },
+     "criteria": "M1 integrates and equates to 1. A1 $k = \\tfrac23$.",
+     "solution": "$k\\left[-\\cos x\\right]_0^{2\\pi/3} = k\\left(\\tfrac12 + 1\\right) = 1$, $k = \\tfrac23$."
+    },
+    {
+     "id": "q10ii",
+     "label": "ii",
+     "prompt": "Show that the median of $X$ is 1.32, correct to 3 significant figures.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "10ii"
+     },
+     "criteria": "M1 $\\tfrac23\\int_0^m \\sin x\\,dx = 0.5$. A1 $\\tfrac23(1 - \\cos m) = 0.5$. M1 $\\cos m = 0.25$. A1 $m = 1.32$.",
+     "solution": "$\\tfrac23(1 - \\cos m) = 0.5$, $\\cos m = 0.25$, $m = 1.32$."
+    },
+    {
+     "id": "q10iii",
+     "label": "iii",
+     "prompt": "Find $\\mathrm E(X)$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "e",
+       "kind": "number",
+       "label": "E(X) =",
+       "hint": "to 3 s.f."
+      }
+     ],
+     "key": {
+      "e": {
+       "value": "1.27548197",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "10iii"
+     },
+     "solution": "By parts: $\\tfrac23\\left[-x\\cos x + \\sin x\\right]_0^{2\\pi/3} = \\tfrac23\\left(\\tfrac\\pi3 + \\tfrac{\\sqrt3}{2}\\right) = 1.28$."
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "stem": "A random variable, $X$, has probability density function given by: $$\\mathrm f(x) = \\begin{cases} k(1 - x) & -1 \\le x \\le 1 \\\\ 0 & \\text{otherwise} \\end{cases}$$ where $k$ is a constant.",
+   "source": {
+    "question": "11",
+    "printed": 97,
+    "pdf": 109
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 72 Q7 June 2011",
+   "parts": [
+    {
+     "id": "q11i",
+     "label": "i",
+     "prompt": "Show that $k = \\tfrac12$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "11i"
+     },
+     "criteria": "M1 integrates and equates to 1. A1 $k = \\tfrac12$.",
+     "solution": "$k\\left[x - \\tfrac{x^2}{2}\\right]_{-1}^{1} = 2k = 1$, $k = \\tfrac12$."
+    },
+    {
+     "id": "q11ii",
+     "label": "ii",
+     "prompt": "Find $\\mathrm P\\left(X > \\tfrac12\\right)$.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "1/16",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "11ii"
+     },
+     "solution": "$\\tfrac12\\left[x - \\tfrac{x^2}{2}\\right]_{1/2}^{1} = \\tfrac{1}{16} = 0.0625$."
+    },
+    {
+     "id": "q11iii",
+     "label": "iii",
+     "prompt": "Find the mean of $X$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "mean =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "-1/3",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "11iii"
+     },
+     "solution": "$\\tfrac12\\int_{-1}^{1} (x - x^2)\\,dx = -\\tfrac13$."
+    },
+    {
+     "id": "q11iv",
+     "label": "iv",
+     "prompt": "Find $a$ such that $\\mathrm P(X < a) = \\tfrac14$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "1-sqrt(3)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "11iv"
+     },
+     "solution": "$\\tfrac12\\left(a - \\tfrac{a^2}{2} + \\tfrac32\\right) = \\tfrac14$: $a^2 - 2a - 2 = 0$, $a = 1 - \\sqrt3$ (in $[-1, 1]$)."
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "stem": "The time in minutes taken by candidates to answer a question in an examination has probability density function given by: $$\\mathrm f(t) = \\begin{cases} k(6t - t^2) & 3 \\le t \\le 6 \\\\ 0 & \\text{otherwise} \\end{cases}$$ where $k$ is a constant.",
+   "source": {
+    "question": "12",
+    "printed": 98,
+    "pdf": 110
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 71 Q5 June 2009",
+   "parts": [
+    {
+     "id": "q12i",
+     "label": "i",
+     "prompt": "Show that $k = \\tfrac{1}{18}$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "12i"
+     },
+     "criteria": "M1 integrates $k(6t - t^2)$. M1 limits 3 and 6, equates to 1. A1 $k = \\tfrac{1}{18}$.",
+     "solution": "$k\\left[3t^2 - \\tfrac{t^3}{3}\\right]_3^6 = k(36 - 18) = 18k = 1$."
+    },
+    {
+     "id": "q12ii",
+     "label": "ii",
+     "prompt": "Find the mean time.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "mean =",
+       "hint": "exact or 3 s.f.",
+       "suffix": "min"
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "33/8",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "12ii"
+     },
+     "solution": "$\\tfrac{1}{18}\\left[2t^3 - \\tfrac{t^4}{4}\\right]_3^6 = \\tfrac{33}{8} = 4.125$."
+    },
+    {
+     "id": "q12iii",
+     "label": "iii",
+     "prompt": "Find the probability that a candidate, chosen at random, takes longer than 5 minutes to answer the question.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "P =",
+       "hint": "exact or 3 s.f."
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "4/27",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "12iii"
+     },
+     "solution": "$\\tfrac{1}{18}\\left[3t^2 - \\tfrac{t^3}{3}\\right]_5^6 = \\tfrac{4}{27} = 0.148$."
+    },
+    {
+     "id": "q12iv",
+     "label": "iv",
+     "prompt": "Is the upper quartile of the times greater than 5 minutes, equal to 5 minutes or less than 5 minutes? Give a reason for your answer.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "The upper quartile is",
+       "options": [
+        "greater than 5 minutes",
+        "equal to 5 minutes",
+        "less than 5 minutes"
+       ]
+      },
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Reason…"
+      }
+     ],
+     "key": {
+      "c": {
+       "value": 2
+      }
+     },
+     "source": {
+      "item": "12iv"
+     },
+     "criteria": "B1 less than 5 minutes. B1 reason: $\\mathrm P(T > 5) = \\tfrac{4}{27} < \\tfrac14$ (from part iii).",
+     "solution": "Less than 5 minutes, because $\\mathrm P(T > 5) = \\tfrac{4}{27} < \\tfrac14$."
+    }
+   ]
+  }
+ ]
+}

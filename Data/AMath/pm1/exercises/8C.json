@@ -1,0 +1,1102 @@
+{
+ "chapter": "pm1-further-differentiation",
+ "exercise": "8C",
+ "section": "8.3",
+ "version": 1,
+ "title": "Exercise 8C",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 8,
+  "exercise": "Exercise 8C",
+  "printed": [
+   224,
+   227
+  ],
+  "pdf": [
+   236,
+   239
+  ],
+  "answers": {
+   "printed": [
+    311,
+    312
+   ],
+   "pdf": [
+    323,
+    324
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "The sum of two real numbers, $x$ and $y$, is $9$.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "Express $y$ in terms of $x$.",
+     "answer": "$y=9-x$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "9-x"
+      }
+     }
+    },
+    {
+     "id": "q1bi",
+     "label": "b i",
+     "prompt": "Given that $P=x^2y$, write down an expression for $P$, in terms of $x$.",
+     "answer": "$P=9x^2-x^3$",
+     "inputs": [
+      {
+       "id": "P",
+       "kind": "expression",
+       "label": "P ="
+      }
+     ],
+     "key": {
+      "P": {
+       "value": "9x^2-x^3"
+      }
+     }
+    },
+    {
+     "id": "q1bii",
+     "label": "ii",
+     "prompt": "Find the maximum value of $P$.",
+     "answer": "$108$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "108"
+      }
+     }
+    },
+    {
+     "id": "q1ci",
+     "label": "c i",
+     "prompt": "Given that $Q=3x^2+2y^2$, write down an expression for $Q$, in terms of $x$.",
+     "answer": "$Q=5x^2-36x+162$",
+     "inputs": [
+      {
+       "id": "Q",
+       "kind": "expression",
+       "label": "Q ="
+      }
+     ],
+     "key": {
+      "Q": {
+       "value": "5x^2-36x+162"
+      }
+     }
+    },
+    {
+     "id": "q1cii",
+     "label": "ii",
+     "prompt": "Find the minimum value of $Q$.",
+     "answer": "$97.2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "97.2",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "A piece of wire, of length $40\\text{ cm}$, is bent to form a sector of a circle with radius $r\\text{ cm}$ and sector angle $\\theta$ radians, as shown in the diagram. The total area enclosed by the shape is $A\\text{ cm}^2$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/8C-q2.png",
+     "alt": "A sector of a circle with radius r and sector angle \theta."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "Express $\\theta$ in terms of $r$.",
+     "answer": "$\\theta=\\dfrac{40-2r}{r}$",
+     "inputs": [
+      {
+       "id": "theta",
+       "kind": "expression",
+       "label": "θ ="
+      }
+     ],
+     "key": {
+      "theta": {
+       "value": "(40-2r)/r"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "Show that $A=20r-r^2$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "Find the value of $r$ for which there is a stationary value of $A$.",
+     "answer": "$r=10$",
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "r ="
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "10"
+      }
+     }
+    },
+    {
+     "id": "q2d",
+     "label": "d",
+     "prompt": "Determine the magnitude and nature of this stationary value.",
+     "answer": "$A=100$, maximum",
+     "inputs": [
+      {
+       "id": "A",
+       "kind": "number",
+       "label": "A ="
+      }
+     ],
+     "key": {
+      "A": {
+       "value": "100"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "The diagram shows a rectangular enclosure for keeping animals.\nThere is a fence on three sides of the enclosure and a wall on its fourth side.\nThe total length of the fence is $50\\text{ m}$ and the area enclosed is $A\\text{ m}^2$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/8C-q3.png",
+     "alt": "A rectangular enclosure with a wall on one side and a fence on three sides. The side parallel to the wall is marked x m and the other two sides are marked y m."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "Express $y$ in terms of $x$.",
+     "answer": "$y=\\dfrac{50-x}{2}$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "(50-x)/2"
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "Show that $A=\\dfrac{1}{2}x(50-x)$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3c",
+     "label": "c",
+     "prompt": "Find the maximum possible area enclosed and the value of $x$ for which this occurs.",
+     "answer": "$A=312.5, x=25$",
+     "inputs": [
+      {
+       "id": "A",
+       "kind": "number",
+       "label": "A ="
+      },
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "A": {
+       "value": "312.5"
+      },
+      "x": {
+       "value": "25"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "The diagram shows a rectangle, $ABCD$, where $AB=20\\text{ cm}$ and $BC=16\\text{ cm}$.\n$PQRS$ is a quadrilateral where $PB=AS=2x\\text{ cm}$, $BQ=x\\text{ cm}$ and $DR=4x\\text{ cm}$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/8C-q4.png",
+     "alt": "A rectangle ABCD with a quadrilateral PQRS inside. PB=2x, AS=2x, BQ=x, DR=4x. The length of AB is the bottom edge, BC is the right edge, CD is the top edge, and DA is the left edge."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "Express the area of $PQRS$ in terms of $x$.",
+     "answer": "$3x^2-10x+160$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "3x^2-10x+160"
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "Given that $x$ can vary, find the value of $x$ for which the area of $PQRS$ is a minimum and find the magnitude of this minimum area.",
+     "answer": "$x=1\\frac{2}{3}, 151\\frac{2}{3}\\text{ cm}^2$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "A",
+       "kind": "number",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "5/3"
+      },
+      "A": {
+       "value": "455/3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "The diagram shows the graph of $3x+2y=30$. $OPQR$ is a rectangle with area $A\\text{ cm}^2$.\nThe point $O$ is the origin, $P$ lies on the $x$-axis, $R$ lies on the $y$-axis and $Q$ has coordinates $(x, y)$ and lies on the line $3x+2y=30$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/8C-q5.png",
+     "alt": "A rectangle OPQR under the line 3x+2y=30. O is the origin, P is on the x-axis, R is on the y-axis, and Q is on the line."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "Show that $A=15x-\\dfrac{3}{2}x^2$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "Given that $x$ can vary, find the stationary value of $A$ and determine its nature.",
+     "answer": "$A=37.5$, maximum",
+     "inputs": [
+      {
+       "id": "A",
+       "kind": "number",
+       "label": "A ="
+      }
+     ],
+     "key": {
+      "A": {
+       "value": "37.5",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "$PQRS$ is a rectangle with base length $2p$ units and area $A\\text{ units}^2$.\nThe points $P$ and $Q$ lie on the $x$-axis and the points $R$ and $S$ lie on the curve $y=9-x^2$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/8C-q6.png",
+     "alt": "A rectangle PQRS inscribed under the parabola y=9-x^2. P and Q are on the x-axis with width 2p, symmetrically around the y-axis. R and S are on the parabola."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "Express $QR$ in terms of $p$.",
+     "answer": "$QR=9-p^2$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "QR ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "9-p^2"
+      }
+     }
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "Show that $A=2p\\left(9-p^2\\right)$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q6c",
+     "label": "c",
+     "prompt": "Find the value of $p$ for which $A$ has a stationary value.",
+     "answer": "$p=\\sqrt{3}$",
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "p ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "sqrt(3)"
+      }
+     }
+    },
+    {
+     "id": "q6d",
+     "label": "d",
+     "prompt": "Find this stationary value and determine its nature.",
+     "answer": "$A=12\\sqrt{3}$, maximum",
+     "inputs": [
+      {
+       "id": "A",
+       "kind": "number",
+       "label": "A ="
+      }
+     ],
+     "key": {
+      "A": {
+       "value": "12sqrt(3)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "The diagram shows a $24\\text{ cm}$ by $15\\text{ cm}$ sheet of metal with a square of side $x\\text{ cm}$ removed from each corner.\nThe metal is then folded to make an open rectangular box of depth $x\\text{ cm}$ and volume $V\\text{ cm}^3$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/8C-q7.png",
+     "alt": "A 24 cm by 15 cm rectangle with x by x squares cut from each corner. An arrow shows it being folded into an open rectangular box of depth x."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "Show that $V=4x^3-78x^2+360x$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "Find the stationary value of $V$ and the value of $x$ for which this occurs.",
+     "answer": "$V=486, x=3$",
+     "inputs": [
+      {
+       "id": "V",
+       "kind": "number",
+       "label": "V ="
+      },
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "V": {
+       "value": "486"
+      },
+      "x": {
+       "value": "3"
+      }
+     }
+    },
+    {
+     "id": "q7c",
+     "label": "c",
+     "prompt": "Determine the nature of this stationary value.",
+     "answer": "Maximum",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "The volume of the solid cuboid shown in the diagram is $576\\text{ cm}^3$ and the surface area is $A\\text{ cm}^2$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/8C-q8.png",
+     "alt": "A solid cuboid with sides 2x cm, x cm and y cm."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "Express $y$ in terms of $x$.",
+     "answer": "$y=\\dfrac{288}{x^2}$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "288/x^2"
+      }
+     }
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "Show that $A=4x^2+\\dfrac{1728}{x}$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q8c",
+     "label": "c",
+     "prompt": "Find the maximum value of $A$ and state the dimensions of the cuboid for which this occurs.",
+     "answer": "$432, 12\\text{ cm}$ by $6\\text{ cm}$ by $8\\text{ cm}$",
+     "inputs": [
+      {
+       "id": "A",
+       "kind": "number",
+       "label": "A ="
+      }
+     ],
+     "key": {
+      "A": {
+       "value": "432"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "The diagram shows a piece of wire, of length $2\\text{ m}$, is bent to form the shape $PQRST$.\n$PQST$ is a rectangle and $QRS$ is a semicircle with diameter $SQ$.\n$PT=x\\text{ m}$ and $PQ=ST=y\\text{ m}$.\nThe total area enclosed by the shape is $A\\text{ m}^2$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/8C-q9.png",
+     "alt": "A shape PQRST formed by a rectangle PQST and a semicircle QRS on the side ST. PT=x m. PQ=y m."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "a",
+     "prompt": "Express $y$ in terms of $x$.",
+     "answer": "$y=1-\\dfrac{1}{2}x-\\dfrac{1}{4}\\pi x$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "1-1/2x-1/4pi x"
+      }
+     }
+    },
+    {
+     "id": "q9b",
+     "label": "b",
+     "prompt": "Show that $A=x-\\dfrac{1}{2}x^2-\\dfrac{1}{8}\\pi x^2$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q9c",
+     "label": "c",
+     "prompt": "Find $\\dfrac{\\text{d}A}{\\text{d}x}$ and $\\dfrac{\\text{d}^2A}{\\text{d}x^2}$.",
+     "answer": "$\\dfrac{\\text{d}A}{\\text{d}x}=1-x-\\dfrac{1}{4}\\pi x, \\dfrac{\\text{d}^2A}{\\text{d}x^2}=-1-\\dfrac{1}{4}\\pi$",
+     "inputs": [
+      {
+       "id": "dA_dx",
+       "kind": "expression",
+       "label": "dA/dx ="
+      },
+      {
+       "id": "d2A_dx2",
+       "kind": "expression",
+       "label": "d^2A/dx^2 ="
+      }
+     ],
+     "key": {
+      "dA_dx": {
+       "value": "1-x-1/4pi x"
+      },
+      "d2A_dx2": {
+       "value": "-1-1/4pi"
+      }
+     }
+    },
+    {
+     "id": "q9d",
+     "label": "d",
+     "prompt": "Find the value for $x$ for which there is a stationary value of $A$.",
+     "answer": "$\\dfrac{4}{4+\\pi}$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "4/(4+pi)"
+      }
+     }
+    },
+    {
+     "id": "q9e",
+     "label": "e",
+     "prompt": "Determine the magnitude and nature of this stationary value.",
+     "answer": "$A=\\dfrac{2}{4+\\pi}$, maximum",
+     "inputs": [
+      {
+       "id": "A",
+       "kind": "number",
+       "label": "A ="
+      }
+     ],
+     "key": {
+      "A": {
+       "value": "2/(4+pi)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "The diagram shows a window made from a rectangle with base $2r\\text{ m}$ and height $h\\text{ m}$ and a semicircle of radius $r\\text{ m}$. The perimeter of the window is $5\\text{ m}$ and the area is $A\\text{ m}^2$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/8C-q10.png",
+     "alt": "A window shaped like a rectangle of width 2r m and height h m, topped with a semicircle of radius r m."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "Express $h$ in terms of $r$.",
+     "answer": "$h=\\dfrac{5-2r-\\pi r}{2}$",
+     "inputs": [
+      {
+       "id": "h",
+       "kind": "expression",
+       "label": "h ="
+      }
+     ],
+     "key": {
+      "h": {
+       "value": "(5-2r-pi r)/2"
+      }
+     }
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "Show that $A=5r-2r^2-\\dfrac{1}{2}\\pi r^2$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q10c",
+     "label": "c",
+     "prompt": "Find $\\dfrac{\\text{d}A}{\\text{d}r}$ and $\\dfrac{\\text{d}^2A}{\\text{d}r^2}$.",
+     "answer": "$\\dfrac{\\text{d}A}{\\text{d}r}=5-4r-\\pi r, \\dfrac{\\text{d}^2A}{\\text{d}r^2}=-4-\\pi$",
+     "inputs": [
+      {
+       "id": "dA_dr",
+       "kind": "expression",
+       "label": "dA/dr ="
+      },
+      {
+       "id": "d2A_dr2",
+       "kind": "expression",
+       "label": "d^2A/dr^2 ="
+      }
+     ],
+     "key": {
+      "dA_dr": {
+       "value": "5-4r-pi r"
+      },
+      "d2A_dr2": {
+       "value": "-4-pi"
+      }
+     }
+    },
+    {
+     "id": "q10d",
+     "label": "d",
+     "prompt": "Find the value for $r$ for which there is a stationary value of $A$.",
+     "answer": "$\\dfrac{5}{4+\\pi}$",
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "r ="
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "5/(4+pi)"
+      }
+     }
+    },
+    {
+     "id": "q10e",
+     "label": "e",
+     "prompt": "Determine the magnitude and nature of this stationary value.",
+     "answer": "$\\dfrac{25}{8+2\\pi}, maximum$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "25/(8+2pi)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "A piece of wire, of length $100\\text{ cm}$, is cut into two pieces.\nOne piece is bent to make a square of side $x\\text{ cm}$ and the other is bent to make a circle of radius $r\\text{ cm}$.\nThe total area enclosed by the two shapes is $A\\text{ cm}^2$.",
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "Express $r$ in terms of $x$.",
+     "answer": "$r=\\dfrac{50-2x}{\\pi}$",
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "expression",
+       "label": "r ="
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "(50-2x)/pi"
+      }
+     }
+    },
+    {
+     "id": "q11b",
+     "label": "b",
+     "prompt": "Show that $A=\\dfrac{(\\pi+4)x^2-200x+2500}{\\pi}$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q11c",
+     "label": "c",
+     "prompt": "Find the value of $x$ for which $A$ has a stationary value and determine the nature and magnitude of this stationary value.",
+     "answer": "$x=\\dfrac{100}{(\\pi+4)}=14.0, A=\\dfrac{2500}{(4+\\pi)}=350$, minimum",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "A",
+       "kind": "number",
+       "label": "A ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "100/(pi+4)",
+       "sf": 3
+      },
+      "A": {
+       "value": "2500/(4+pi)",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": null,
+   "stem": "A solid cylinder has radius $r\\text{ cm}$ and height $h\\text{ cm}$.\nThe volume of this cylinder is $432\\pi\\text{ cm}^3$ and the surface area is $A\\text{ cm}^2$.",
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "a",
+     "prompt": "Express $h$ in terms of $r$.",
+     "answer": "$h=\\dfrac{432}{r^2}$",
+     "inputs": [
+      {
+       "id": "h",
+       "kind": "expression",
+       "label": "h ="
+      }
+     ],
+     "key": {
+      "h": {
+       "value": "432/r^2"
+      }
+     }
+    },
+    {
+     "id": "q12b",
+     "label": "b",
+     "prompt": "Show that $A=2\\pi r^2+\\dfrac{864\\pi}{r}$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q12c",
+     "label": "c",
+     "prompt": "Find the value for $r$ for which there is a stationary value of $A$.",
+     "answer": "$r=6$",
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "r ="
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "6"
+      }
+     }
+    },
+    {
+     "id": "q12d",
+     "label": "d",
+     "prompt": "Determine the magnitude and nature of this stationary value.",
+     "answer": "$A=216\\pi$, minimum",
+     "inputs": [
+      {
+       "id": "A",
+       "kind": "number",
+       "label": "A ="
+      }
+     ],
+     "key": {
+      "A": {
+       "value": "216pi"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": null,
+   "stem": "The diagram shows an open water container in the shape of a triangular prism of length $y\\text{ cm}$.\nThe vertical cross-section is an isosceles triangle with sides $5x\\text{ cm}, 5x\\text{ cm}$ and $6x\\text{ cm}$.\nThe water container is made from $500\\text{ cm}^2$ of sheet metal and has a volume of $V\\text{ cm}^3$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/8C-q13.png",
+     "alt": "An open water container in the shape of a triangular prism. The cross-section is an isosceles triangle with sides 5x cm, 5x cm, and 6x cm. The length of the prism is y cm."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "a",
+     "prompt": "Express $y$ in terms of $x$.",
+     "answer": "$y=\\dfrac{500-24x^2}{10x}$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "(500-24x^2)/(10x)"
+      }
+     }
+    },
+    {
+     "id": "q13b",
+     "label": "b",
+     "prompt": "Show that $V=600x-\\dfrac{144}{5}x^3$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q13c",
+     "label": "c",
+     "prompt": "Find the value of $x$ for which $V$ has a stationary value.",
+     "answer": "$\\dfrac{5\\sqrt{10}}{6}$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "5sqrt(10)/6"
+      }
+     }
+    },
+    {
+     "id": "q13d",
+     "label": "d",
+     "prompt": "Show that the value in part (c) is a maximum value.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "tag": "PS",
+   "stem": "The diagram shows a solid formed by joining a hemisphere of radius $r\\text{ cm}$ to a cylinder of radius $r\\text{ cm}$ and height $h\\text{ cm}$. The surface area of the solid is $320\\pi\\text{ cm}^2$ and the volume is $V\\text{ cm}^3$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/8C-q14.png",
+     "alt": "A solid formed by a hemisphere of radius r joined to a cylinder of radius r and height h."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q14a",
+     "label": "a",
+     "prompt": "Express $h$ in terms of $r$.",
+     "answer": "$h=\\dfrac{160}{r}-\\dfrac{3}{2}r$",
+     "inputs": [
+      {
+       "id": "h",
+       "kind": "expression",
+       "label": "h ="
+      }
+     ],
+     "key": {
+      "h": {
+       "value": "160/r-3/2r"
+      }
+     }
+    },
+    {
+     "id": "q14b",
+     "label": "b",
+     "prompt": "Show that $V=160\\pi r-\\dfrac{5}{6}\\pi r^3$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q14c",
+     "label": "c",
+     "prompt": "Find the exact value of $r$ such that $V$ is a maximum.",
+     "answer": "$r=8$",
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "r ="
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "8"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "tag": "PS",
+   "stem": "The diagram shows a right circular cone of base radius $r\\text{ cm}$ and height $h\\text{ cm}$ cut from a solid sphere of radius $10\\text{ cm}$. The volume of the cone is $V\\text{ cm}^3$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/8C-q15.png",
+     "alt": "A right circular cone of base radius r and height h inside a sphere."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q15a",
+     "label": "a",
+     "prompt": "Express $r$ in terms of $h$.",
+     "answer": "$r=\\sqrt{20h-h^2}$",
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "expression",
+       "label": "r ="
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "sqrt(20h-h^2)"
+      }
+     }
+    },
+    {
+     "id": "q15b",
+     "label": "b",
+     "prompt": "Show that $V=\\dfrac{1}{3}\\pi h^2(20-h)$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q15c",
+     "label": "c",
+     "prompt": "Find the value for $h$ for which there is a stationary value of $V$.",
+     "answer": "$13\\frac{1}{3}$",
+     "inputs": [
+      {
+       "id": "h",
+       "kind": "number",
+       "label": "h ="
+      }
+     ],
+     "key": {
+      "h": {
+       "value": "40/3"
+      }
+     }
+    },
+    {
+     "id": "q15d",
+     "label": "d",
+     "prompt": "Determine the magnitude and nature of this stationary value.",
+     "answer": "$1241$, maximum",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1241",
+       "tol": 0.5
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

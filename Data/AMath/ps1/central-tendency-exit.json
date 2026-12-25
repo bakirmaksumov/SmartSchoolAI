@@ -1,0 +1,1266 @@
+{
+ "chapter": "ps1-central-tendency",
+ "version": 2,
+ "title": "Exit test · Measures of central tendency",
+ "intro": "The End-of-chapter review exercise of the coursebook. Typed answers are marked when you hand in; explanations, histograms and sketches are marked by your teacher.",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 2,
+  "exercise": "End-of-chapter review exercise 2",
+  "printed": [
+   51,
+   53
+  ],
+  "pdf": [
+   63,
+   65
+  ],
+  "answers": {
+   "printed": [
+    228,
+    228
+   ],
+   "pdf": [
+    240,
+    240
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Version 2: the review exercise as printed in the coursebook (used with the school's permission), keys from the book's Answers, each recomputed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "stem": "For each of the following sets of data, decide whether you would expect the mean to be less than, equal to or greater than the median and the mode.",
+   "source": {
+    "question": "1",
+    "printed": 51,
+    "pdf": 63
+   },
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "The ages of patients receiving long-term care at a hospital.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "mean is",
+       "options": [
+        "less than the median and the mode",
+        "equal to the median and the mode",
+        "greater than the median and the mode"
+       ]
+      }
+     ],
+     "key": {
+      "c": {
+       "value": 0
+      }
+     },
+     "source": {
+      "item": "1a"
+     },
+     "solution": "Mostly elderly patients, a tail of younger ones (negative skew): mean < median and mode."
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "The numbers of goals scored in football matches.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "mean is",
+       "options": [
+        "less than the median and the mode",
+        "equal to the median and the mode",
+        "greater than the median and the mode"
+       ]
+      }
+     ],
+     "key": {
+      "c": {
+       "value": 2
+      }
+     },
+     "source": {
+      "item": "1b"
+     },
+     "solution": "Mostly low scores with a few high ones (positive skew): mean > median and mode."
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "The heights of adults living in a particular city.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "mean is",
+       "options": [
+        "less than the median and the mode",
+        "equal to the median and the mode",
+        "greater than the median and the mode"
+       ]
+      }
+     ],
+     "key": {
+      "c": {
+       "value": 1
+      }
+     },
+     "source": {
+      "item": "1c"
+     },
+     "solution": "Roughly symmetrical: mean = median = mode."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "stem": "",
+   "source": {
+    "question": "2",
+    "printed": 51,
+    "pdf": 63
+   },
+   "parts": [
+    {
+     "id": "q2",
+     "label": "",
+     "prompt": "The mean mass of 13 textbooks is 875 grams, and $n$ novels have a total mass of 13 706 grams. Find the mean mass of a novel, given that the textbooks and novels together have a mean mass of 716.6 grams.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "mean mass of a novel =",
+       "suffix": "g"
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "623"
+      }
+     },
+     "source": {
+      "item": "2"
+     },
+     "solution": "$\\tfrac{11375 + 13706}{13 + n} = 716.6$: $n = 22$, mean $\\tfrac{13706}{22} = 623$ g."
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "stem": "Nine values are 7, 13, 28, 36, 13, 29, 31, 13 and $x$.",
+   "source": {
+    "question": "3",
+    "printed": 51,
+    "pdf": 63
+   },
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "Write down the name and the value of the measure of central tendency that can be found without knowing the value of $x$.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "choice",
+       "label": "measure:",
+       "options": [
+        "mode",
+        "median",
+        "mean"
+       ]
+      },
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "value ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": 0
+      },
+      "v": {
+       "value": "13"
+      }
+     },
+     "source": {
+      "item": "3a"
+     },
+     "solution": "Mode = 13."
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "If it is known that $x$ is greater than 40, which other measure of central tendency can be found and what is its value?",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "choice",
+       "label": "measure:",
+       "options": [
+        "mode",
+        "median",
+        "mean"
+       ]
+      },
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "value ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": 1
+      },
+      "v": {
+       "value": "28"
+      }
+     },
+     "source": {
+      "item": "3b"
+     },
+     "solution": "Median = 28 (the 5th of 7, 13, 13, 13, 28, 29, 31, 36, x)."
+    },
+    {
+     "id": "q3c",
+     "label": "c",
+     "prompt": "If the remaining measure of central tendency is 25, find the value of $x$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "55"
+      }
+     },
+     "source": {
+      "item": "3c"
+     },
+     "solution": "$170 + x = 9 \\times 25$: $x = 55$."
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "stem": "For the data shown in the following table, $x$ has a mean of 7.15.",
+   "source": {
+    "question": "4",
+    "printed": 51,
+    "pdf": 63
+   },
+   "table": {
+    "rows": [
+     [
+      "x",
+      "3",
+      "6",
+      "10",
+      "15"
+     ],
+     [
+      "Frequency",
+      "a",
+      "b",
+      "c",
+      "d"
+     ]
+    ],
+    "rowHeads": true
+   },
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "Find the mean value of $y$ given in the following table.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "mean of y ="
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "15.15"
+      }
+     },
+     "source": {
+      "item": "4a"
+     },
+     "solution": "$y = x + 8$: $7.15 + 8 = 15.15$.",
+     "table": {
+      "rows": [
+       [
+        "y",
+        "11",
+        "14",
+        "18",
+        "23"
+       ],
+       [
+        "Frequency",
+        "a",
+        "b",
+        "c",
+        "d"
+       ]
+      ],
+      "rowHeads": true
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "Find a calculated estimate of the mean value of $z$ given in the following table.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "mean of z ≈"
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "13.3"
+      }
+     },
+     "source": {
+      "item": "4b"
+     },
+     "solution": "Mid-values 5, 11, 19, 29 $= 2x - 1$: $2(7.15) - 1 = 13.3$.",
+     "table": {
+      "rows": [
+       [
+        "z",
+        "2–",
+        "8–",
+        "14–",
+        "24–34"
+       ],
+       [
+        "Frequency",
+        "a",
+        "b",
+        "c",
+        "d"
+       ]
+      ],
+      "rowHeads": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "stem": "The table below shows the number of books read last month by a group of children.",
+   "source": {
+    "question": "5",
+    "printed": 51,
+    "pdf": 63
+   },
+   "table": {
+    "rows": [
+     [
+      "No. books",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     [
+      "No. children",
+      "3",
+      "8",
+      "15",
+      "q"
+     ]
+    ],
+    "rowHeads": true
+   },
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "If the mean number of books read is exactly 3.75, find the value of $q$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "q",
+       "kind": "number",
+       "label": "q ="
+      }
+     ],
+     "key": {
+      "q": {
+       "value": "6"
+      }
+     },
+     "source": {
+      "item": "5a"
+     },
+     "solution": "$\\tfrac{90 + 5q}{26 + q} = 3.75$: $q = 6$."
+    },
+    {
+     "id": "q5bi",
+     "label": "b i",
+     "prompt": "Find the greatest possible value of $q$ if the modal number of books read is 4",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "q",
+       "kind": "number",
+       "label": "q ="
+      }
+     ],
+     "key": {
+      "q": {
+       "value": "14"
+      }
+     },
+     "source": {
+      "item": "5bi"
+     },
+     "solution": "$q < 15$: 14."
+    },
+    {
+     "id": "q5bii",
+     "label": "b ii",
+     "prompt": "Find the greatest possible value of $q$ if the median number of books read is 4.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "q",
+       "kind": "number",
+       "label": "q ="
+      }
+     ],
+     "key": {
+      "q": {
+       "value": "25"
+      }
+     },
+     "source": {
+      "item": "5bii"
+     },
+     "solution": "Median position $\\tfrac{27 + q}{2} \\le 26$: $q \\le 25$."
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "stem": "The following table gives the heights, to the nearest 5 cm, of a group of people.",
+   "source": {
+    "question": "6",
+    "printed": 51,
+    "pdf": 63
+   },
+   "table": {
+    "rows": [
+     [
+      "Heights (cm)",
+      "120–135",
+      "140–150",
+      "155–160",
+      "165–170",
+      "175–185"
+     ],
+     [
+      "No. people",
+      "30",
+      "p",
+      "12",
+      "16",
+      "21"
+     ]
+    ],
+    "rowHeads": true
+   },
+   "parts": [
+    {
+     "id": "q6",
+     "label": "",
+     "prompt": "Given that the modal class is 140–150 cm, find the least possible value of $p$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "p ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "25"
+      }
+     },
+     "source": {
+      "item": "6"
+     },
+     "solution": "Frequency densities: $\\tfrac{30}{20}$, $\\tfrac p{15}$, $\\tfrac{12}{10}$, $\\tfrac{16}{10}$, $\\tfrac{21}{15}$; $\\tfrac p{15} > 1.6$: $p = 25$."
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "stem": "The following histogram illustrates the masses, $m$ kilograms, of the 216 sales of hay that a farmer made to customers last year.",
+   "source": {
+    "question": "7",
+    "printed": 52,
+    "pdf": 64
+   },
+   "figure": {
+    "xMin": 0,
+    "xMax": 88,
+    "yMin": 0,
+    "yMax": 8.4,
+    "xStep": 10,
+    "yStep": 1.8,
+    "xLabel": "Mass (m kg)",
+    "yLabel": "Frequency density",
+    "alt": "A histogram of the masses of hay: 30–50 kg at frequency density 5.4, 50–60 kg at 7.2 and 60–80 kg at 1.8",
+    "fills": [
+     {
+      "points": [
+       [
+        30,
+        0
+       ],
+       [
+        30,
+        5.4
+       ],
+       [
+        50,
+        5.4
+       ],
+       [
+        50,
+        0
+       ]
+      ]
+     },
+     {
+      "points": [
+       [
+        50,
+        0
+       ],
+       [
+        50,
+        7.2
+       ],
+       [
+        60,
+        7.2
+       ],
+       [
+        60,
+        0
+       ]
+      ]
+     },
+     {
+      "points": [
+       [
+        60,
+        0
+       ],
+       [
+        60,
+        1.8
+       ],
+       [
+        80,
+        1.8
+       ],
+       [
+        80,
+        0
+       ]
+      ]
+     }
+    ],
+    "segments": [
+     [
+      30,
+      0,
+      30,
+      5.4
+     ],
+     [
+      30,
+      5.4,
+      50,
+      5.4
+     ],
+     [
+      50,
+      0,
+      50,
+      7.2
+     ],
+     [
+      50,
+      7.2,
+      60,
+      7.2
+     ],
+     [
+      60,
+      7.2,
+      60,
+      0
+     ],
+     [
+      60,
+      1.8,
+      80,
+      1.8
+     ],
+     [
+      80,
+      1.8,
+      80,
+      0
+     ]
+    ]
+   },
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "Show that a calculated estimate of the mean is equal to the median.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "7a"
+     },
+     "criteria": "M1 frequencies from areas: 108, 72, 36. M1 mean with mid-values 40, 55, 70. A1 mean = 50. A1 median = 50 (108 values below 50 kg).",
+     "solution": "Frequencies 108, 72, 36: mean $\\tfrac{40(108) + 55(72) + 70(36)}{216} = 50$; the 108th value is at the boundary 50."
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "Estimate the price per kilogram at which the hay was sold, given that these sales generated exactly $\\$1944$. Why is it possible that none of the customers actually paid this amount per kilogram for the hay?",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "price per kg ≈",
+       "suffix": "dollars"
+      },
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Why…"
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.18"
+      }
+     },
+     "source": {
+      "item": "7b"
+     },
+     "criteria": "M1 total mass 10 800 kg. A1 0.18 dollars per kg. B1 B1 it is a mean (estimated) price; individual prices may differ from it.",
+     "solution": "Total mass ≈ $50 \\times 216 = 10800$ kg: $\\tfrac{1944}{10800} = 0.18$; it is an estimate of the mean price, which no customer need have paid."
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "stem": "An internet service provider wants to know how customers rate its services. A questionnaire asks customers to tick one of the following boxes: excellent, good, average, poor, very poor.",
+   "source": {
+    "question": "8",
+    "printed": 52,
+    "pdf": 64
+   },
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "How might the company benefit from knowing each of the available average responses of its customers?",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Explain…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "8a"
+     },
+     "criteria": "B1 mode: the most common response. B1 median: the central response (one option or between two).",
+     "solution": "The mode shows the most common response; the median shows a central response."
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "What additional benefit could the company obtain by using the following set of tick boxes instead? excellent = 5, good = 4, average = 3, poor = 2, very poor = 1",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Explain…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "8b"
+     },
+     "criteria": "B1 a mean can be calculated. B1 interpretation (which response the average is nearest to).",
+     "solution": "Numbers allow a mean to be calculated, showing which option the average is closest to."
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "stem": "The numbers of items returned to the electrical department of a store on each of 100 consecutive days are given in the following table.",
+   "source": {
+    "question": "9",
+    "printed": 52,
+    "pdf": 64
+   },
+   "table": {
+    "rows": [
+     [
+      "No. items",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6–p"
+     ],
+     [
+      "No. days",
+      "49",
+      "16",
+      "10",
+      "9",
+      "7",
+      "5",
+      "4"
+     ]
+    ],
+    "rowHeads": true
+   },
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "a",
+     "prompt": "Write down the median.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "median ="
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "1"
+      }
+     },
+     "source": {
+      "item": "9a"
+     },
+     "solution": "The 50th and 51st values are 1."
+    },
+    {
+     "id": "q9b",
+     "label": "b",
+     "prompt": "Is the mode a good value to use as the average in this case? Give a reason for your answer.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "",
+       "options": [
+        "No: it is the smallest value and not at all central",
+        "Yes: it is the most common value",
+        "Yes: it equals the median"
+       ]
+      }
+     ],
+     "key": {
+      "c": {
+       "value": 0
+      }
+     },
+     "source": {
+      "item": "9b"
+     },
+     "solution": "No — the mode 0 is the smallest value, not central."
+    },
+    {
+     "id": "q9c",
+     "label": "c",
+     "prompt": "Find the value of $p$, given that a calculated estimate of the mean is 1.5.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "p ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "11"
+      }
+     },
+     "source": {
+      "item": "9c"
+     },
+     "solution": "$116 + 4 \\times \\tfrac{6 + p}{2} = 150$: $p = 11$."
+    },
+    {
+     "id": "q9d",
+     "label": "d",
+     "prompt": "Sketch a curve that shows the shape of this set of data, and mark onto it the relative positions of the mode, the mean and the median.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "sketch",
+       "kind": "drawing",
+       "label": "Your sketch",
+       "drawing": {
+        "xMin": 0,
+        "xMax": 10,
+        "yMin": 0,
+        "yMax": 10,
+        "axes": true,
+        "ticks": false,
+        "grid": false,
+        "alt": "Blank axes for your sketch",
+        "base": false,
+        "tools": [
+         "curve",
+         "line",
+         "point",
+         "label"
+        ]
+       }
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "9d"
+     },
+     "criteria": "B1 positively skewed curve. B1 mode, median and mean marked in that order from the left.",
+     "solution": "A positively skewed curve with mode < median < mean."
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "stem": "As part of a data collection exercise, members of a certain school year group were asked how long they spent on their Mathematics homework during one particular week. The times are given to the nearest 0.1 hour. The results are displayed in the following table.",
+   "source": {
+    "question": "10",
+    "printed": 52,
+    "pdf": 64
+   },
+   "table": {
+    "rows": [
+     [
+      "Time spent (t hours)",
+      "0.1 ≤ t ≤ 0.5",
+      "0.6 ≤ t ≤ 1.0",
+      "1.1 ≤ t ≤ 2.0",
+      "2.1 ≤ t ≤ 3.0",
+      "3.1 ≤ t ≤ 4.5"
+     ],
+     [
+      "Frequency",
+      "11",
+      "15",
+      "18",
+      "30",
+      "21"
+     ]
+    ],
+    "rowHeads": true
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 6 Q5 June 2008",
+   "parts": [
+    {
+     "id": "q10i",
+     "label": "i",
+     "prompt": "Draw, on graph paper, a histogram to illustrate this information.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "sketch",
+       "kind": "drawing",
+       "label": "Your histogram",
+       "drawing": {
+        "xMin": 0,
+        "xMax": 5,
+        "yMin": 0,
+        "yMax": 40,
+        "xStep": 0.5,
+        "yStep": 5,
+        "xLabel": "Time (hours)",
+        "yLabel": "Frequency density",
+        "alt": "Axes for your histogram",
+        "base": false,
+        "tools": [
+         "segment",
+         "shade",
+         "point",
+         "label"
+        ]
+       }
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "10i"
+     },
+     "criteria": "B1 class boundaries. M1 frequency density = frequency ÷ width. A1 densities 22, 30, 18, 30, 14. B1 bars drawn with no gaps. B1 axes labelled with a scale.",
+     "solution": "Boundaries 0.05, 0.55, 1.05, 2.05, 3.05, 4.55 h; frequency densities 22, 30, 18, 30, 14."
+    },
+    {
+     "id": "q10ii",
+     "label": "ii",
+     "prompt": "Calculate an estimate of the mean time spent on their Mathematics homework by members of this year group.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "mean ≈",
+       "suffix": "h"
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "2.1",
+       "tol": 0.005
+      }
+     },
+     "source": {
+      "item": "10ii"
+     },
+     "solution": "Mid-values 0.3, 0.8, 1.55, 2.55, 3.8: $\\tfrac{199.5}{95} = 2.1$ h."
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "stem": "",
+   "source": {
+    "question": "11",
+    "printed": 53,
+    "pdf": 65
+   },
+   "parts": [
+    {
+     "id": "q11",
+     "label": "",
+     "prompt": "For 150 values of $x$, it is given that $\\Sigma(x - 1) + \\Sigma(x - 4) = 4170$. Find $\\bar x$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "x̄ ="
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "16.4"
+      }
+     },
+     "source": {
+      "item": "11"
+     },
+     "solution": "$2\\Sigma x - 750 = 4170$: $\\Sigma x = 2460$, $\\bar x = 16.4$."
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "stem": "",
+   "source": {
+    "question": "12",
+    "printed": 53,
+    "pdf": 65
+   },
+   "parts": [
+    {
+     "id": "q12",
+     "label": "",
+     "prompt": "On Monday, a teacher asked eight students to write down a number, which is denoted by $x$. On Tuesday, when one of these students was absent, they asked them to add 1 to yesterday’s number and write it down. Find the number written down on Monday by the student who was absent on Tuesday, given that $\\bar x = 30\\tfrac14$, and that the mean of Monday’s and Tuesday’s numbers combined was $27\\tfrac13$.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "81"
+      }
+     },
+     "source": {
+      "item": "12"
+     },
+     "solution": "Monday total 242; combined total $15 \\times 27\\tfrac13 = 410 = 242 + (242 - a + 7)$: $a = 81$."
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "stem": "A delivery of 150 boxes, each containing 20 items, is made to a retailer. The numbers of damaged items in the boxes are shown in the following table.",
+   "source": {
+    "question": "13",
+    "printed": 53,
+    "pdf": 65
+   },
+   "table": {
+    "rows": [
+     [
+      "No. damaged items",
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6 or more"
+     ],
+     [
+      "No. boxes (f)",
+      "100",
+      "10",
+      "10",
+      "10",
+      "10",
+      "10",
+      "0"
+     ]
+    ],
+    "rowHeads": true
+   },
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "a",
+     "prompt": "Find the mode, the mean and the median number of damaged items.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "mo",
+       "kind": "number",
+       "label": "mode ="
+      },
+      {
+       "id": "me",
+       "kind": "number",
+       "label": "mean ="
+      },
+      {
+       "id": "md",
+       "kind": "number",
+       "label": "median ="
+      }
+     ],
+     "key": {
+      "mo": {
+       "value": "0"
+      },
+      "me": {
+       "value": "1"
+      },
+      "md": {
+       "value": "0"
+      }
+     },
+     "source": {
+      "item": "13a"
+     },
+     "solution": "Mode 0; mean $\\tfrac{150}{150} = 1$; median 0."
+    },
+    {
+     "id": "q13b",
+     "label": "b",
+     "prompt": "Which of the three measures of central tendency would be the most appropriate to use as the average in this case? Explain why using the other two measures could be misleading.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "most appropriate:",
+       "options": [
+        "the mean",
+        "the mode",
+        "the median"
+       ]
+      },
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Explain…"
+      }
+     ],
+     "key": {
+      "c": {
+       "value": 0
+      }
+     },
+     "source": {
+      "item": "13b"
+     },
+     "criteria": "B1 the mean. B1 mode and median of 0 suggest no damaged items.",
+     "solution": "The mean; the mode and median (0) suggest that none of the items are damaged."
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "stem": "The monthly salaries, $w$ dollars, of 10 women are such that $\\Sigma(w - 3000) = -200$. The monthly salaries, $m$ dollars, of 20 men are such that $\\Sigma(m - 4000) = 120$.",
+   "source": {
+    "question": "14",
+    "printed": 53,
+    "pdf": 65
+   },
+   "parts": [
+    {
+     "id": "q14a",
+     "label": "a",
+     "prompt": "Find the difference between the mean monthly salary of the women and the mean monthly salary of the men.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "d",
+       "kind": "number",
+       "label": "difference =",
+       "suffix": "dollars"
+      }
+     ],
+     "key": {
+      "d": {
+       "value": "1026"
+      }
+     },
+     "source": {
+      "item": "14a"
+     },
+     "solution": "$4006 - 2980 = 1026$."
+    },
+    {
+     "id": "q14b",
+     "label": "b",
+     "prompt": "Find the mean monthly salary of all the women and men together.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "mean =",
+       "suffix": "dollars"
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "3664"
+      }
+     },
+     "source": {
+      "item": "14b"
+     },
+     "solution": "$\\tfrac{29800 + 80120}{30} = 3664$."
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "stem": "",
+   "source": {
+    "question": "15",
+    "printed": 53,
+    "pdf": 65
+   },
+   "parts": [
+    {
+     "id": "q15",
+     "label": "",
+     "prompt": "For 90 values of $x$ and 64 values of $y$, it is given that $\\Sigma(x - 1) = 72.9$ and $\\Sigma(y + 1) = 201.6$. Find the mean value of all the values of $x$ and $y$ combined.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "mean ="
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "300.5/154",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "15"
+     },
+     "solution": "$\\Sigma x = 162.9$, $\\Sigma y = 137.6$: $\\tfrac{300.5}{154} = 1.95$."
+    }
+   ]
+  }
+ ]
+}

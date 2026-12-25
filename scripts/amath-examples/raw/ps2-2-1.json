@@ -1,0 +1,71 @@
+{
+  "id": "2.1",
+  "complete": true,
+  "pages": [
+    42,
+    43
+  ],
+  "problem": [
+    {
+      "text": "The number of calls to a consumer hotline is modelled by a Poisson distribution with a mean call rate of six per minute. Calculate the probability that in a given minute there will be:"
+    },
+    {
+      "text": "nine calls",
+      "part": "a"
+    },
+    {
+      "text": "three or fewer calls",
+      "part": "b"
+    },
+    {
+      "text": "more than one call",
+      "part": "c"
+    },
+    {
+      "text": "at least one call.",
+      "part": "d"
+    }
+  ],
+  "answer": [
+    {
+      "text": "$X \\sim \\mathrm{Po}(6)$",
+      "note": "Always state the random variable you are working with."
+    },
+    {
+      "text": "$\\mathrm{P}(X = 9) = \\mathrm{e}^{-6}\\dfrac{6^9}{9!} = 0.0688$",
+      "part": "a",
+      "note": "Apply the formula.",
+      "gap": true
+    },
+    {
+      "text": "$\\mathrm{P}(X \\leqslant 3) = \\mathrm{e}^{-6}\\dfrac{6^0}{0!} + \\mathrm{e}^{-6}\\dfrac{6^1}{1!} + \\mathrm{e}^{-6}\\dfrac{6^2}{2!} + \\mathrm{e}^{-6}\\dfrac{6^3}{3!}$",
+      "part": "b",
+      "gap": true
+    },
+    {
+      "text": "$= \\mathrm{e}^{-6}\\left(1 + 6 + \\dfrac{6^2}{2} + \\dfrac{6^3}{3!}\\right)$",
+      "note": "Note that ‘three or fewer’ includes three.\nFactorise out $\\mathrm{e}^{-6}$ to make the working more straightforward."
+    },
+    {
+      "text": "$= 0.151$"
+    },
+    {
+      "text": "$\\mathrm{P}(X > 1) = 1 - \\left(\\mathrm{e}^{-6}\\dfrac{6^0}{0!} + \\mathrm{e}^{-6}\\dfrac{6^1}{1!}\\right) = 1 - 0.0174$",
+      "part": "c",
+      "note": "Remember that the probability ‘greater than’ $= 1 -$ probability ‘less than or equal to’.",
+      "gap": true
+    },
+    {
+      "text": "$= 0.983$"
+    },
+    {
+      "text": "$\\mathrm{P}(X \\geqslant 1) = 1 - \\mathrm{P}(X = 0) = 1 - \\mathrm{e}^{-6}\\dfrac{6^0}{0!}$",
+      "part": "d",
+      "note": "Remember that $\\mathrm{P}(X \\geqslant 1) = \\mathrm{P}(X > 0)$.",
+      "gap": true
+    },
+    {
+      "text": "$= 1 - 0.00248 = 0.998$"
+    }
+  ]
+}

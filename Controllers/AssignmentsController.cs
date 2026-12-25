@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
+using SmartSchoolAI.Services.I18n;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
@@ -28,13 +29,15 @@ public class AssignmentsController : Controller
     private readonly GenerationJobTracker _jobs;
     private readonly IServiceScopeFactory _scopeFactory;
     private readonly ILogger<AssignmentsController> _logger;
+    private readonly AssignmentDistributionService _distribution;
 
     public AssignmentsController(
         AppDbContext db, PdfImportService pdfImport, IWebHostEnvironment env,
         GenerationJobTracker jobs, IServiceScopeFactory scopeFactory,
-        ILogger<AssignmentsController> logger)
+        ILogger<AssignmentsController> logger, AssignmentDistributionService distribution)
     {
         _db           = db;
+        _distribution = distribution;
         _pdfImport    = pdfImport;
         _env          = env;
         _jobs         = jobs;
@@ -46,7 +49,7 @@ public class AssignmentsController : Controller
         Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
     // GET: /Assignments
-    public async Task<IActionResult> Index(Guid? classId = null, string? status = null)
+    public async Task<IActionResult> Index(Guid? classId = null, string? status = null, int? page = null)
     {
         var query = _db.Assignments
             .Include(a => a.Class)
@@ -60,9 +63,15 @@ public class AssignmentsController : Controller
             Enum.TryParse<AssignmentStatus>(status, ignoreCase: true, out var parsedStatus))
             query = query.Where(a => a.Status == parsedStatus);
 
+        // Ten per page, newest first; Id breaks ties so an item never shows on two pages.
+        var (assignments, pageInfo) = await query
+            .OrderByDescending(a => a.CreatedAt).ThenByDescending(a => a.Id)
+            .ToPageAsync(page);
+
         return View(new AssignmentListViewModel
         {
-            Assignments = await query.OrderByDescending(a => a.CreatedAt).ToListAsync(),
+            Assignments = assignments,
+            Page        = pageInfo,
             Classes = await _db.Classes
                 .AccessibleBy(CurrentUserId)
                 .OrderBy(c => c.Name)
@@ -72,10 +81,10 @@ public class AssignmentsController : Controller
         });
     }
 
-    // GET: /Assignments/Create
-    public async Task<IActionResult> Create()
+    // GET: /Assignments/Create?classId=…  — opened from a class page, that class is filled in.
+    public async Task<IActionResult> Create(Guid? classId = null)
     {
-        await PopulateClassesDropdownAsync();
+        await PopulateClassesDropdownAsync(classId);
         return View();
     }
 
@@ -84,12 +93,12 @@ public class AssignmentsController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(
         string title, string? description, Guid classId,
-        AssignmentType type, DateTime? deadline, bool allowLateSubmission)
+        AssignmentType type, DateTime? deadline, bool allowLateSubmission, DateTime? availableFrom = null)
     {
         if (string.IsNullOrWhiteSpace(title))
         {
-            ViewBag.Error = "Title is required.";
-            await PopulateClassesDropdownAsync();
+            ViewBag.Error = UiText.L("Title is required.");
+            await PopulateClassesDropdownAsync(classId);
             return View();
         }
 
@@ -98,7 +107,7 @@ public class AssignmentsController : Controller
 
         if (cls is null)
         {
-            ViewBag.Error = "Selected class not found.";
+            ViewBag.Error = UiText.L("Selected class not found.");
             await PopulateClassesDropdownAsync();
             return View();
         }
@@ -110,7 +119,8 @@ public class AssignmentsController : Controller
             ClassId             = classId,
             TeacherId           = CurrentUserId,
             Type                = type,
-            Deadline            = deadline?.ToUniversalTime(),
+            Deadline            = SchoolTime.ToUtc(deadline),
+            AvailableFrom       = SchoolTime.ToUtc(availableFrom),
             AllowLateSubmission = allowLateSubmission,
             Status              = AssignmentStatus.Draft,
             Questions           = "[]"
@@ -138,7 +148,8 @@ public class AssignmentsController : Controller
         {
             Assignment       = assignment,
             Classes          = await TeacherClassesAsync(),
-            CanEditQuestions = assignment.AllowsQuestionEditing(await HasSubmissionsAsync(id))
+            CanEditQuestions = assignment.AllowsQuestionEditing(await HasSubmissionsAsync(id)),
+            AssignPanel      = await BuildAssignPanelAsync(assignment, "edit")
         });
     }
 
@@ -149,7 +160,8 @@ public class AssignmentsController : Controller
         Guid id, string title, string? description,
         Guid classId, AssignmentType type, DateTime? deadline,
         bool allowLateSubmission, bool allowSolutionReveal, bool allowInstantFeedback,
-        GradingType gradingType, int passThreshold, int maxAttempts, bool antiCopyPaste)
+        GradingType gradingType, int passThreshold, int maxAttempts, bool antiCopyPaste,
+        DateTime? availableFrom = null, bool allowAiTutor = false, string? aiTutorField = null)
     {
         var assignment = await FindOwnedAssignmentAsync(id);
         if (assignment is null) return NotFound();
@@ -157,7 +169,7 @@ public class AssignmentsController : Controller
         if (string.IsNullOrWhiteSpace(title))
         {
             // Back to the settings tab so the teacher can fix it in place.
-            TempData["Error"] = "Title is required.";
+            TempData["Error"] = UiText.L("Title is required.");
             return RedirectToAction(nameof(Edit), new { id, tab = "settings" });
         }
 
@@ -168,7 +180,17 @@ public class AssignmentsController : Controller
 
         if (!ownsTargetClass)
         {
-            TempData["Error"] = "Selected class not found.";
+            TempData["Error"] = UiText.L("Selected class not found.");
+            return RedirectToAction(nameof(Edit), new { id, tab = "settings" });
+        }
+
+        // Recipients and waiting requests belong to the current class; moving the work elsewhere would
+        // leave them pointing at students of another class.
+        if (classId != assignment.ClassId &&
+            (await _db.AssignmentStudents.AnyAsync(x => x.AssignmentId == id) ||
+             await _db.LateJoinRequests.AnyAsync(r => r.AssignmentId == id)))
+        {
+            TempData["Error"] = UiText.L("This assignment has already been given to students of its class, so it can't be moved to another class.");
             return RedirectToAction(nameof(Edit), new { id, tab = "settings" });
         }
 
@@ -176,9 +198,12 @@ public class AssignmentsController : Controller
         assignment.Description          = description?.Trim();
         assignment.ClassId              = classId;
         assignment.Type                 = type;
-        assignment.Deadline             = deadline?.ToUniversalTime();
+        assignment.Deadline             = SchoolTime.ToUtc(deadline);
+        assignment.AvailableFrom        = SchoolTime.ToUtc(availableFrom);
         assignment.AllowLateSubmission  = allowLateSubmission;
         assignment.AllowSolutionReveal  = allowSolutionReveal;
+        // Only a form that shows the AI Tutor switch changes it (an unchecked box sends nothing).
+        if (aiTutorField == "1") assignment.AllowAiTutor = allowAiTutor;
         assignment.AllowInstantFeedback = allowInstantFeedback;
         assignment.AntiCopyPaste        = antiCopyPaste;
         assignment.GradingType          = gradingType;
@@ -187,7 +212,7 @@ public class AssignmentsController : Controller
         assignment.UpdatedAt            = DateTime.UtcNow;
 
         await _db.SaveChangesAsync();
-        TempData["Success"] = $"Settings for '{assignment.Title}' saved.";
+        TempData["Success"] = UiText.L("Settings for '{0}' saved.", assignment.Title);
         return RedirectToAction(nameof(Index));
     }
 
@@ -227,7 +252,7 @@ public class AssignmentsController : Controller
                    ?? new List<JsonElement>();
 
         if (index < 0 || index >= list.Count)
-            return BadRequest(new { error = "Invalid question index." });
+            return BadRequest(new { error = UiText.L("Invalid question index.") });
 
         if (!TryParseQuestionJson(questionJson, out var replacement, out var parseError))
             return BadRequest(new { error = parseError });
@@ -284,7 +309,7 @@ public class AssignmentsController : Controller
             await _db.SaveChangesAsync();
         }
 
-        TempData["Success"] = "Question removed.";
+        TempData["Success"] = UiText.L("Question removed.");
         return RedirectToAction(nameof(Edit), new { id });
     }
 
@@ -379,7 +404,17 @@ public class AssignmentsController : Controller
     // edit drawer), so it only ever needs to flip one field, not resend everything.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> ToggleRequireWork(Guid id, int index)
+    public Task<IActionResult> ToggleRequireWork(Guid id, int index)
+        => ToggleQuestionFlagAsync(id, index, "requireWork");
+
+    // POST: /Assignments/ToggleRequireDrawing/id — flips whether the student answers this
+    // question by drawing on a sketch pad (e.g. "sketch the graph on this diagram").
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public Task<IActionResult> ToggleRequireDrawing(Guid id, int index)
+        => ToggleQuestionFlagAsync(id, index, "requireDrawing");
+
+    private async Task<IActionResult> ToggleQuestionFlagAsync(Guid id, int index, string flag)
     {
         var assignment = await FindEditableAssignmentAsync(id);
         if (assignment is null) return NotFound();
@@ -390,8 +425,9 @@ public class AssignmentsController : Controller
         if (index >= 0 && index < list.Count)
         {
             var node = System.Text.Json.Nodes.JsonNode.Parse(list[index].GetRawText())!.AsObject();
-            var current = node.TryGetPropertyValue("requireWork", out var rw) && rw is not null && rw.GetValue<bool>();
-            node["requireWork"] = !current;
+            var current = node.TryGetPropertyValue(flag, out var rw) && rw is not null
+                          && rw.GetValueKind() == JsonValueKind.True;
+            node[flag] = !current;
             list[index] = JsonDocument.Parse(node.ToJsonString()).RootElement.Clone();
 
             assignment.Questions = JsonSerializer.Serialize(list);
@@ -487,6 +523,35 @@ public class AssignmentsController : Controller
         return RedirectToAction(nameof(Edit), new { id });
     }
 
+    // POST: /Assignments/AddQuestionWithParts/id — adds a question with parts (a), (b), …
+    // in one step: a parent with no text yet and the given number of empty parts.
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> AddQuestionWithParts(Guid id, int parts = 2)
+    {
+        var assignment = await FindEditableAssignmentAsync(id);
+        if (assignment is null) return NotFound();
+
+        var list = JsonSerializer.Deserialize<List<JsonElement>>(assignment.Questions ?? "[]")
+                   ?? new List<JsonElement>();
+
+        // The parent holds the shared text, which may stay empty: many exam questions go straight into "(a)".
+        var parentId = Guid.NewGuid().ToString();
+        list.Add(JsonSerializer.SerializeToElement(new { id = parentId, title = "", type = "0", answerKey = "" }));
+        for (var p = 0; p < Math.Clamp(parts, 2, 8); p++)
+            list.Add(JsonSerializer.SerializeToElement(new
+            {
+                id = Guid.NewGuid().ToString(), title = "", type = "0", answerKey = "", marks = 1, groupId = parentId
+            }));
+
+        assignment.Questions = JsonSerializer.Serialize(list);
+        assignment.UpdatedAt = DateTime.UtcNow;
+        await _db.SaveChangesAsync();
+
+        TempData["Success"] = UiText.L("Question with parts added. Click Edit on each part to write it and set its marks.");
+        return RedirectToAction(nameof(Edit), new { id });
+    }
+
     // POST: /Assignments/AddSubpoint/id — adds a new subpoint (e.g. "2a") under
     // an existing question, inserted right after that question's last existing
     // subpoint (or right after the question itself if it has none yet).
@@ -559,10 +624,9 @@ public class AssignmentsController : Controller
         return View("~/Views/Student/TakeAssignment.cshtml", questions);
     }
 
-    // GET: /Assignments/Details/id
-    public async Task<IActionResult> Details(Guid id)
-    {
-        var assignment = await _db.Assignments
+    /// <summary>The assignment with everything its page and the live board need, if this teacher may see it.</summary>
+    private Task<Assignment?> LoadForProgressAsync(Guid id)
+        => _db.Assignments
             .Include(a => a.Class)
                 .ThenInclude(c => c.ClassStudents)
                     .ThenInclude(cs => cs.Student)
@@ -572,36 +636,236 @@ public class AssignmentsController : Controller
                 .ThenInclude(sr => sr.StudentAnswers)
             .Include(a => a.AssignmentStudents)
                 .ThenInclude(asn => asn.Student)
+            .AsSplitQuery()
             .FirstOrDefaultAsync(a => a.Id == id && (a.TeacherId == CurrentUserId || a.Class.TeacherId == CurrentUserId || a.Class.CoTeachers.Any(ct => ct.TeacherId == CurrentUserId)));
 
+    // GET: /Assignments/Details/id?tab=students|questions|details&filter=all|submitted|not-submitted|needs-review
+    // With fragment=live, only the counters and student rows (the live board swaps them in place).
+    public async Task<IActionResult> Details(Guid id, string tab = "students", string filter = "all", string? fragment = null)
+    {
+        var assignment = await LoadForProgressAsync(id);
         if (assignment is null) return NotFound();
 
-        var assignedIds  = assignment.AssignmentStudents.Select(a => a.StudentId).ToHashSet();
-        // A draft (opened but never submitted) must not count as "submitted" — it
-        // would otherwise hide a student from NotSubmitted and pool an incomplete
-        // attempt's answers into the class-wide solve-rate stats below.
-        var submittedResults = assignment.StudentResults.Where(r => r.IsSubmitted).ToList();
-        var submittedIds     = submittedResults.Select(r => r.StudentId).ToHashSet();
+        var progress = AssignmentProgress.Build(assignment);
+        var questions = JsonSerializer.Deserialize<List<QuestionDto>>(assignment.Questions) ?? new();
 
-        return View(new AssignmentDetailsViewModel
+        var model = new AssignmentDetailsViewModel
+        {
+            Assignment       = assignment,
+            Progress         = progress,
+            Tab              = tab is "questions" or "details" ? tab : "students",
+            Filter           = filter is "submitted" or "not-submitted" or "needs-review" ? filter : "all",
+            CanEditQuestions = assignment.AllowsQuestionEditing(assignment.StudentResults.Any(r => r.IsSubmitted)),
+            QuestionCount    = questions.Count(q => string.IsNullOrEmpty(q.Id) || !questions.Any(x => x.GroupId == q.Id)),
+            TotalMarks       = GradingService.TotalMarks(questions)
+        };
+
+        if (fragment == "live")
+            return PartialView("_DetailsLive", model);
+
+        var members = assignment.Class.ClassStudents.Select(cs => cs.StudentId).ToHashSet();
+        model.PendingRequests = (await _db.LateJoinRequests
+            .Where(r => r.AssignmentId == id && r.Status == LateJoinRequestStatus.Pending)
+            .Select(r => r.StudentId)
+            .ToListAsync()).Count(members.Contains);
+        model.QuestionStats = BuildQuestionStatsForRecipients(questions, progress);
+        model.AssignPanel   = assignment.Status is AssignmentStatus.Draft or AssignmentStatus.Active
+                                  ? await BuildAssignPanelAsync(assignment, "details")
+                                  : null;
+        return View(model);
+    }
+
+    /// <summary>
+    /// How each question went, over the newest submitted attempt of each current recipient — so every student
+    /// counts once, a retake replaces the earlier try, and former recipients are left out. Shared stems are kept
+    /// as headings (nothing to answer) so parts read in context.
+    /// </summary>
+    public static List<QuestionStatDto> BuildQuestionStatsForRecipients(List<QuestionDto> questions, AssignmentProgress progress)
+    {
+        var layout  = QuestionLayout.Compute(questions);
+        var latest  = progress.Rows.Select(r => r.Latest).Where(r => r is not null).Cast<StudentResult>().ToList();
+
+        return questions.Select((q, idx) =>
+        {
+            var answers = latest
+                .Select(r => r.StudentAnswers.FirstOrDefault(a => a.QuestionIndex == idx))
+                .Where(a => a is not null && (!string.IsNullOrWhiteSpace(a.AnswerValue)
+                                              || !string.IsNullOrEmpty(a.ImagePath) || !string.IsNullOrEmpty(a.SketchPath)))
+                .Cast<StudentAnswer>()
+                .ToList();
+            var correct = answers.Count(a => a.IsCorrect == true);
+            return new QuestionStatDto
+            {
+                Index     = idx,
+                Label     = layout.Labels[idx],
+                IsStem    = layout.IsStem[idx],
+                IsPart    = layout.ParentOf[idx] >= 0,
+                Title     = q.Title,
+                Students  = latest.Count,
+                Answered  = answers.Count,
+                Correct   = correct,
+                NotMarked = answers.Count(a => a.IsCorrect is null),
+                SolveRate = answers.Count > 0 ? (int)Math.Round(correct * 100.0 / answers.Count) : -1
+            };
+        }).ToList();
+    }
+
+    // POST: /Assignments/Assign/id — the single "Assign to N students" action: saves who gets the work and,
+    // for a draft, makes it active, all in one transaction. On an error nothing changes and the teacher's
+    // choices are shown again so they can retry.
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Assign(
+        Guid id, AssignmentAudience audience, List<Guid>? studentIds, LateJoinPolicy lateJoin,
+        DateTime? availableFrom, DateTime? deadline, string returnTo = "edit")
+    {
+        var request = new AssignmentDistributionService.AssignRequest(
+            audience, studentIds ?? new List<Guid>(), lateJoin,
+            SchoolTime.ToUtc(availableFrom), SchoolTime.ToUtc(deadline));
+
+        var outcome = await _distribution.AssignAsync(id, CurrentUserId, request);
+        returnTo = returnTo == "details" ? "details" : "edit";
+
+        if (!outcome.Success)
+        {
+            if (outcome.ClassId == Guid.Empty) return NotFound();
+
+            TempData["AssignError"]   = outcome.Error;
+            TempData["AssignAttempt"] = JsonSerializer.Serialize(new AssignAttemptDto
+            {
+                Audience      = audience,
+                StudentIds    = request.StudentIds.ToList(),
+                LateJoin      = lateJoin,
+                AvailableFrom = request.AvailableFrom,
+                Deadline      = request.Deadline
+            });
+            return Redirect(returnTo == "details"
+                ? $"/Assignments/Details/{id}?assign=open"
+                : $"/Assignments/Edit/{id}?assign=open");
+        }
+
+        ActivityLog.Record(_env, "AssignmentAssigned", "Teacher", CurrentUserId,
+            $"assignment={id} audience={audience} recipients={outcome.Recipients} added={outcome.Added}");
+
+        string message;
+        if (UiText.Current == UiText.English)
+        {
+            var who = outcome.Recipients == 1 ? "1 student" : $"{outcome.Recipients} students";
+            message = outcome.Published
+                ? $"Assigned to {who} from {outcome.ClassName}."
+                : outcome.Added == 0
+                    ? $"No one new to add — it is assigned to {who} from {outcome.ClassName}."
+                    : $"Added {(outcome.Added == 1 ? "1 student" : $"{outcome.Added} students")} — now assigned to {who} from {outcome.ClassName}.";
+        }
+        else
+            message = outcome.Published
+                ? UiText.L("Assigned to students of {1}: {0}.", outcome.Recipients, outcome.ClassName)
+                : outcome.Added == 0
+                    ? UiText.L("No one new to add — students of {1} who have it: {0}.", outcome.Recipients, outcome.ClassName)
+                    : UiText.L("Students added: {0} — students of {2} who have it now: {1}.", outcome.Added, outcome.Recipients, outcome.ClassName);
+        if (outcome.OpensAt is { } opens)
+            message += " " + UiText.L("Students can start on {0} ({1}).", SchoolTime.Show(opens), SchoolTime.Label);
+
+        TempData["Success"] = message;
+        return RedirectToAction(nameof(Details), new { id });
+    }
+
+    // POST: /Assignments/SetLateJoinPolicy/id — the explicit switch for students who join the class later.
+    // Affects future joins only; nobody already in the class is added by it.
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> SetLateJoinPolicy(Guid id, LateJoinPolicy policy)
+    {
+        if (!await _distribution.SetLateJoinPolicyAsync(id, CurrentUserId, policy)) return NotFound();
+
+        TempData["Success"] = policy switch
+        {
+            LateJoinPolicy.AutoAssign      => UiText.L("Students who join the class from now on get this assignment automatically."),
+            LateJoinPolicy.TeacherApproval => UiText.L("Students who join the class from now on wait for your approval for this assignment."),
+            _                              => UiText.L("Students who join the class later are no longer given this assignment.")
+        };
+        return RedirectToAction(nameof(Details), new { id });
+    }
+
+    // GET: /Assignments/Review — submissions needing review: the list behind the dashboard's counter.
+    public async Task<IActionResult> Review()
+        => View(new ReviewQueueViewModel
+        {
+            Results = await ReviewQueueQuery(_db, CurrentUserId)
+                .Include(r => r.Student)
+                .Include(r => r.StudentAnswers)
+                .Include(r => r.Assignment).ThenInclude(a => a.Class)
+                .OrderBy(r => r.SubmittedAt)
+                .ToListAsync()
+        });
+
+    /// <summary>Submissions waiting for this teacher's review; the dashboard counts the same query.</summary>
+    public static IQueryable<StudentResult> ReviewQueueQuery(AppDbContext db, Guid teacherId)
+        => db.StudentResults
+             .Where(ReviewRules.NeedsReview)
+             .Where(r => r.Assignment.DeletedAt == null
+                      && (r.Assignment.TeacherId == teacherId
+                          || r.Assignment.Class.TeacherId == teacherId
+                          || r.Assignment.Class.CoTeachers.Any(ct => ct.TeacherId == teacherId)));
+
+    /// <summary>
+    /// The assign panel's starting state. A draft nobody has been chosen for suggests the whole class and the
+    /// rule matching its type; a draft with chosen students (including one from before this panel existed)
+    /// shows exactly those; an active assignment shows who already has it. After a failed attempt the
+    /// teacher's own choices come back.
+    /// </summary>
+    private async Task<AssignPanelViewModel> BuildAssignPanelAsync(Assignment assignment, string returnTo)
+    {
+        var members = await _db.ClassStudents
+            .Where(cs => cs.ClassId == assignment.ClassId)
+            .Select(cs => cs.Student)
+            .OrderBy(u => u.FullName)
+            .ToListAsync();
+
+        var assigned = (await _db.AssignmentStudents
+            .Where(x => x.AssignmentId == assignment.Id)
+            .Select(x => x.StudentId)
+            .ToListAsync()).ToHashSet();
+
+        var neverAssigned = assignment.Status == AssignmentStatus.Draft && assigned.Count == 0;
+
+        var panel = new AssignPanelViewModel
         {
             Assignment    = assignment,
-            QuestionStats = BuildQuestionStats(assignment, submittedResults.SelectMany(r => r.StudentAnswers)),
-            TotalAssigned = assignment.AssignmentStudents.Count,
+            Members       = members,
+            AssignedIds   = assigned,
+            Audience      = neverAssigned ? AssignmentAudience.EntireClass : assignment.Audience,
+            SelectedIds   = assigned.ToHashSet(),
+            LateJoin      = assignment.LateJoinPolicy == LateJoinPolicy.Manual
+                                ? Assignment.SuggestedLateJoinPolicy(assignment.Type)
+                                : assignment.LateJoinPolicy,
+            AvailableFrom = assignment.AvailableFrom,
+            Deadline      = assignment.Deadline,
+            ReturnTo      = returnTo
+        };
 
-            NotSubmitted = assignment.AssignmentStudents
-                .Where(a => !submittedIds.Contains(a.StudentId))
-                .Select(a => a.Student)
-                .ToList(),
+        if (TempData["AssignError"] is string error)
+        {
+            panel.Error = error;
+            if (TempData["AssignAttempt"] is string json)
+            {
+                try
+                {
+                    var attempt = JsonSerializer.Deserialize<AssignAttemptDto>(json);
+                    if (attempt is not null)
+                    {
+                        panel.Audience      = attempt.Audience;
+                        panel.SelectedIds   = attempt.StudentIds.Concat(assigned).ToHashSet();
+                        panel.LateJoin      = attempt.LateJoin == LateJoinPolicy.Manual ? panel.LateJoin : attempt.LateJoin;
+                        panel.AvailableFrom = attempt.AvailableFrom;
+                        panel.Deadline      = attempt.Deadline;
+                    }
+                }
+                catch (JsonException) { /* fall back to the saved state */ }
+            }
+        }
 
-            // Class members this assignment has not been given to yet.
-            AvailableStudents = assignment.Class.ClassStudents
-                .Where(cs => !assignedIds.Contains(cs.StudentId))
-                .Select(cs => cs.Student)
-                .ToList(),
-
-            CanEditQuestions = assignment.AllowsQuestionEditing(submittedResults.Any())
-        });
+        return panel;
     }
 
     /// <summary>Same breakdown, scoped to a single result — one student's one
@@ -630,46 +894,41 @@ public class AssignmentsController : Controller
         }).ToList();
     }
 
-    // GET: /Assignments/ExportGrades/id  — download a gradebook-ready CSV of results.
+    // GET: /Assignments/ExportGrades/id — a gradebook-ready CSV: one row per current recipient (the same statuses
+    // and counts as the page), then work of students who are no longer recipients, marked as such.
     public async Task<IActionResult> ExportGrades(Guid id)
     {
-        var assignment = await _db.Assignments
-            .Include(a => a.AssignmentStudents)
-                .ThenInclude(asn => asn.Student)
-            .Include(a => a.StudentResults)
-                .ThenInclude(sr => sr.Student)
-            .FirstOrDefaultAsync(a => a.Id == id && (a.TeacherId == CurrentUserId || a.Class.TeacherId == CurrentUserId || a.Class.CoTeachers.Any(ct => ct.TeacherId == CurrentUserId)));
-
+        var assignment = await LoadForProgressAsync(id);
         if (assignment is null) return NotFound();
 
-        // Latest SUBMITTED result per student (highest attempt) — an abandoned
-        // draft (opened but never turned in) must never outrank a real grade just
-        // because its AttemptNumber is higher.
-        var latestByStudent = assignment.StudentResults
-            .Where(r => r.IsSubmitted)
-            .GroupBy(r => r.StudentId)
-            .ToDictionary(g => g.Key, g => g.OrderByDescending(r => r.AttemptNumber).First());
-
+        var p  = AssignmentProgress.Build(assignment);
         var sb = new StringBuilder();
-        sb.AppendLine("Student,Email,Score (%),Status,Submitted At,Graded By");
+        sb.AppendLine($"Student,Email,Recipient,Status,Score (%),Submitted at ({SchoolTime.ZoneId}),Submitted attempts,In progress,Needs review,Graded by,Due ({SchoolTime.ZoneId})");
 
-        foreach (var asn in assignment.AssignmentStudents.OrderBy(a => a.Student.FullName))
+        void Row(ProgressRow r, bool current)
         {
-            latestByStudent.TryGetValue(asn.StudentId, out var result);
-
-            var score       = result is null ? "" : result.Score.ToString();
-            var status      = result is null ? "Not submitted" : result.OverallStatus.ToString();
-            var submittedAt = result is null ? "" : result.SubmittedAt.ToString("yyyy-MM-dd HH:mm");
-            var gradedBy    = result is null ? ""
-                            : result.TeacherReviewedAt.HasValue ? "Teacher" : "AI";
-
-            sb.Append(Csv(asn.Student.FullName)).Append(',')
-              .Append(Csv(asn.Student.Email)).Append(',')
-              .Append(Csv(score)).Append(',')
-              .Append(Csv(status)).Append(',')
-              .Append(Csv(submittedAt)).Append(',')
-              .Append(Csv(gradedBy)).Append('\n');
+            var latest = r.Latest;
+            var status = r.State switch
+            {
+                SubmissionState.Submitted  => "Submitted",
+                SubmissionState.InProgress => "In progress",
+                _                          => "Not started"
+            };
+            sb.Append(Csv(r.Student.FullName)).Append(',')
+              .Append(Csv(r.Student.Email)).Append(',')
+              .Append(current ? "Current" : "Former").Append(',')
+              .Append(status).Append(',')
+              .Append(latest is null ? "" : latest.Score.ToString()).Append(',')
+              .Append(latest is null ? "" : SchoolTime.Show(latest.SubmittedAt, "yyyy-MM-dd HH:mm")).Append(',')
+              .Append(r.Submitted.Count).Append(',')
+              .Append(r.Draft is null ? "No" : "Yes").Append(',')
+              .Append(r.NeedsReview ? "Yes" : "No").Append(',')
+              .Append(latest is null ? "" : latest.TeacherReviewedAt.HasValue ? "Teacher" : latest.GradingPending ? "AI (checking)" : "AI").Append(',')
+              .Append(Csv(SchoolTime.Show(r.Due, "yyyy-MM-dd HH:mm", ""))).Append('\n');
         }
+
+        foreach (var r in p.Rows) Row(r, current: true);
+        foreach (var r in p.Former) Row(r, current: false);
 
         var fileName = $"grades-{Slug(assignment.Title)}-{DateTime.UtcNow:yyyyMMdd}.csv";
         var bytes    = new UTF8Encoding(true).GetBytes(sb.ToString()); // BOM so Excel reads UTF-8
@@ -714,51 +973,84 @@ public class AssignmentsController : Controller
         });
     }
 
-    public async Task<IActionResult> SubmissionDetail(Guid resultId)
+    public async Task<IActionResult> SubmissionDetail(Guid resultId, string? returnUrl = null, string? tab = null,
+                                                      string? kind = null, int? question = null, int page = 1)
     {
+        // Opened from a student's work page or the review queue: "Back" returns there (local paths only).
+        ViewBag.ReturnUrl = !string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null;
+
         var result = await _db.StudentResults
             .Include(r => r.Assignment)
                 .ThenInclude(a => a.Class)
             .Include(r => r.Student)
             .Include(r => r.StudentAnswers)
             .Include(r => r.StepResults)
+            .Include(r => r.ChatSessions)
             .FirstOrDefaultAsync(r => r.Id == resultId && (r.Assignment.TeacherId == CurrentUserId || r.Assignment.Class.TeacherId == CurrentUserId || r.Assignment.Class.CoTeachers.Any(ct => ct.TeacherId == CurrentUserId)));
 
         if (result is null) return NotFound();
 
+        // Activity: only for a teacher of this class (checked above, before anything of the attempt is read).
+        if (tab == "activity")
+        {
+            var log = HttpContext.RequestServices.GetRequiredService<ActivityLogService>();
+            // ("kind", not "action": that name is MVC's own route value.)
+            ViewBag.Activity = await log.TimelineAsync(result, kind is "copy" or "paste" or "hint" or "tutor" ? kind : null, question, page);
+            ViewBag.RetentionDays = log.RetentionDays;
+        }
+        ViewBag.Tab = tab == "activity" ? "activity" : "answers";
+
+        // Reads only what is stored: opening the page never calls the AI.
         return View(new SubmissionDetailViewModel
         {
             Result    = result,
-            Questions = JsonSerializer.Deserialize<List<QuestionDto>>(result.Assignment.Questions) ?? new()
+            Questions = JsonSerializer.Deserialize<List<QuestionDto>>(result.Assignment.Questions) ?? new(),
+            AiCosts   = await AiCostReport.ForResultAsync(_db, result)
         });
     }
 
-    // GET: /Assignments/LiveStatus/id  — lightweight polling for the live classroom board.
-    // Returns a signature the page compares against to auto-refresh when new
-    // submissions or grade changes arrive, plus current progress counts.
+    // POST: /Assignments/RetryAiMarking — runs the AI marking of one photographed / typed-steps answer again when it
+    // did not finish. Only the missing stage is paid for: a stored reading or grading is reused. A teacher's own mark
+    // is never replaced; the result reaches the student as before (nothing is published by this).
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [EnableRateLimiting("ai")]
+    public async Task<IActionResult> RetryAiMarking(Guid resultId, int questionIndex, string? returnUrl = null)
+    {
+        var allowed = await _db.StudentResults.AnyAsync(r => r.Id == resultId &&
+            (r.Assignment.TeacherId == CurrentUserId || r.Assignment.Class.TeacherId == CurrentUserId ||
+             r.Assignment.Class.CoTeachers.Any(ct => ct.TeacherId == CurrentUserId)));
+        if (!allowed) return NotFound();
+
+        using var scope = _scopeFactory.CreateScope();
+        var outcome = await scope.ServiceProvider.GetRequiredService<GradingService>().RegradeAnswerAsync(resultId, questionIndex);
+        if (outcome.Success) TempData["Success"] = UiText.L("AI marking finished: {0} of {1} marks.", $"{outcome.Marks:0.##}", $"{outcome.MaxMarks:0.##}");
+        else                 TempData["Error"]   = outcome.Error ?? "AI marking did not finish. Please try again later.";
+
+        var back = $"/Assignments/SubmissionDetail?resultId={resultId}" +
+                   (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl) ? $"&returnUrl={Uri.EscapeDataString(returnUrl)}" : "");
+        return Redirect(back + $"#q{questionIndex}");
+    }
+
+    // GET: /Assignments/LiveStatus/id — the live board polls this. The signature changes only when something a
+    // teacher sees in a row changes (a hand-in, a new attempt starting, a mark, recipients); saving a draft again
+    // does not, so the board never refreshes in a loop.
     [HttpGet]
     public async Task<IActionResult> LiveStatus(Guid id)
     {
-        var assignment = await _db.Assignments
-            .Include(a => a.StudentResults)
-            .Include(a => a.AssignmentStudents)
-            .FirstOrDefaultAsync(a => a.Id == id && (a.TeacherId == CurrentUserId || a.Class.TeacherId == CurrentUserId || a.Class.CoTeachers.Any(ct => ct.TeacherId == CurrentUserId)));
-
+        var assignment = await LoadForProgressAsync(id);
         if (assignment is null) return NotFound();
 
-        var results  = assignment.StudentResults.Where(r => r.IsSubmitted).ToList();
-        var lastTick = results.Any()
-            ? results.Max(r => (r.UpdatedAt ?? r.SubmittedAt)).Ticks
-            : 0L;
-
-        // Signature changes whenever a submission is added or (re)graded.
-        var signature = $"{results.Count}:{lastTick}";
-
+        var p = AssignmentProgress.Build(assignment);
         return Json(new
         {
-            signature,
-            submitted = results.Count,
-            total     = assignment.AssignmentStudents.Count
+            signature    = p.Signature,
+            assigned     = p.Assigned,
+            submitted    = p.SubmittedStudents,
+            notSubmitted = p.NotSubmitted,
+            attempts     = p.SubmittedAttempts,
+            needsReview  = p.NeedsReviewStudents,
+            total        = p.Assigned
         });
     }
 
@@ -774,11 +1066,11 @@ public class AssignmentsController : Controller
         {
             assignment.Publish();
             await _db.SaveChangesAsync();
-            TempData["Success"] = $"'{assignment.Title}' is now Active.";
+            TempData["Success"] = UiText.L("'{0}' is now Active.", assignment.Title);
         }
         catch (InvalidOperationException ex)
         {
-            TempData["Error"] = ex.Message;
+            TempData["Error"] = UiText.L(ex.Message);
         }
 
         return RedirectToAction(nameof(Details), new { id });
@@ -796,11 +1088,11 @@ public class AssignmentsController : Controller
         {
             assignment.Close();
             await _db.SaveChangesAsync();
-            TempData["Success"] = $"'{assignment.Title}' is now Closed.";
+            TempData["Success"] = UiText.L("'{0}' is now Closed.", assignment.Title);
         }
         catch (InvalidOperationException ex)
         {
-            TempData["Error"] = ex.Message;
+            TempData["Error"] = UiText.L(ex.Message);
         }
 
         return RedirectToAction(nameof(Details), new { id });
@@ -820,12 +1112,12 @@ public class AssignmentsController : Controller
             await _db.SaveChangesAsync();
 
             TempData["Success"] = assignment.Deadline.HasValue && assignment.Deadline.Value < DateTime.UtcNow
-                ? $"'{assignment.Title}' is Active again, but its deadline has passed — set a new one in Settings."
-                : $"'{assignment.Title}' is Active again.";
+                ? UiText.L("'{0}' is Active again, but its deadline has passed — set a new one in Settings.", assignment.Title)
+                : UiText.L("'{0}' is Active again.", assignment.Title);
         }
         catch (InvalidOperationException ex)
         {
-            TempData["Error"] = ex.Message;
+            TempData["Error"] = UiText.L(ex.Message);
         }
 
         return RedirectToAction(nameof(Details), new { id });
@@ -845,11 +1137,11 @@ public class AssignmentsController : Controller
         {
             assignment.SoftDelete(hasSubmissions);
             await _db.SaveChangesAsync();
-            TempData["Success"] = "Assignment deleted.";
+            TempData["Success"] = UiText.L("Assignment deleted.");
         }
         catch (InvalidOperationException ex)
         {
-            TempData["Error"] = ex.Message;
+            TempData["Error"] = UiText.L(ex.Message);
         }
 
         return RedirectToAction(nameof(Index));
@@ -872,7 +1164,7 @@ public class AssignmentsController : Controller
 
         if (!enrolled)
         {
-            TempData["Error"] = "Student is not enrolled in this class.";
+            TempData["Error"] = UiText.L("Student is not enrolled in this class.");
             return RedirectToAction(nameof(Details), new { id = assignmentId });
         }
 
@@ -881,7 +1173,7 @@ public class AssignmentsController : Controller
 
         if (alreadyAssigned)
         {
-            TempData["Error"] = "Student is already assigned to this task.";
+            TempData["Error"] = UiText.L("Student is already assigned to this task.");
             return RedirectToAction(nameof(Details), new { id = assignmentId });
         }
 
@@ -890,12 +1182,12 @@ public class AssignmentsController : Controller
             AssignmentId      = assignmentId,
             StudentId         = studentId,
             AssignedAt        = DateTime.UtcNow,
-            StartDateOverride = startDate,
-            DueDateOverride   = dueDate
+            StartDateOverride = SchoolTime.ToUtc(startDate),
+            DueDateOverride   = SchoolTime.ToUtc(dueDate)
         });
 
         await _db.SaveChangesAsync();
-        TempData["Success"] = "Student assigned to this task.";
+        TempData["Success"] = UiText.L("Student assigned to this task.");
         return RedirectToAction(nameof(Details), new { id = assignmentId });
     }
 
@@ -914,11 +1206,11 @@ public class AssignmentsController : Controller
             .FirstOrDefaultAsync(a => a.AssignmentId == assignmentId && a.StudentId == studentId);
         if (record is null) return NotFound();
 
-        record.StartDateOverride = startDate;
-        record.DueDateOverride   = dueDate;
+        record.StartDateOverride = SchoolTime.ToUtc(startDate);
+        record.DueDateOverride   = SchoolTime.ToUtc(dueDate);
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = "Student's dates updated.";
+        TempData["Success"] = UiText.L("Student's dates updated.");
         return RedirectToAction(nameof(Details), new { id = assignmentId });
     }
 
@@ -935,14 +1227,14 @@ public class AssignmentsController : Controller
 
         if (record is null)
         {
-            TempData["Error"] = "Student is not assigned to this task.";
+            TempData["Error"] = UiText.L("Student is not assigned to this task.");
             return RedirectToAction(nameof(Details), new { id = assignmentId });
         }
 
         _db.AssignmentStudents.Remove(record);
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = "Student removed from this task.";
+        TempData["Success"] = UiText.L("Student removed from this task.");
         return RedirectToAction(nameof(Details), new { id = assignmentId });
     }
 
@@ -977,7 +1269,7 @@ public class AssignmentsController : Controller
         }
 
         await _db.SaveChangesAsync();
-        TempData["Success"] = $"{toAssign.Count} student(s) assigned.";
+        TempData["Success"] = UiText.L("Students assigned: {0}.", toAssign.Count);
         return RedirectToAction(nameof(Details), new { id = assignmentId });
     }
 
@@ -990,19 +1282,19 @@ public class AssignmentsController : Controller
     public async Task<IActionResult> ImportFromPdf(Guid id, IFormFile? pdf)
     {
         if (pdf is null || pdf.Length == 0)
-            return Json(new { error = "No file uploaded." });
+            return Json(new { error = UiText.L("No file uploaded.") });
 
         var ext = Path.GetExtension(pdf.FileName).ToLowerInvariant();
         if (ext != ".pdf")
-            return Json(new { error = "Only PDF files are supported." });
+            return Json(new { error = UiText.L("Only PDF files are supported.") });
 
         const long maxBytes = 20 * 1024 * 1024; // 20 MB
         if (pdf.Length > maxBytes)
-            return Json(new { error = "File is too large (max 20 MB)." });
+            return Json(new { error = UiText.L("File is too large (max 20 MB).") });
 
         var assignment = await FindEditableAssignmentAsync(id);
         if (assignment is null)
-            return Json(new { error = "Assignment not found." });
+            return Json(new { error = UiText.L("Assignment not found.") });
 
         try
         {
@@ -1017,7 +1309,7 @@ public class AssignmentsController : Controller
             }
 
             if (!FileSignature.IsPdf(pdfBytes))
-                return Json(new { error = "File is not a valid PDF." });
+                return Json(new { error = UiText.L("File is not a valid PDF.") });
 
             var parsed = await _pdfImport.ParseQuestionsFromPdfAsync(pdfBytes);
 
@@ -1029,12 +1321,12 @@ public class AssignmentsController : Controller
         }
         catch (InvalidOperationException ex) when (ex.Message.Contains("API key"))
         {
-            return Json(new { error = "OpenRouter API key is not configured on the server." });
+            return Json(new { error = UiText.L("OpenRouter API key is not configured on the server.") });
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "ImportFromPdf failed for assignment {AssignmentId}", id);
-            return Json(new { error = "Import failed. Please try again." });
+            return Json(new { error = UiText.L("Import failed. Please try again.") });
         }
     }
 
@@ -1052,7 +1344,7 @@ public class AssignmentsController : Controller
 
         var assignment = await FindEditableAssignmentAsync(id);
         if (assignment is null)
-            return Json(new { error = "Assignment not found." });
+            return Json(new { error = UiText.L("Assignment not found.") });
 
         try
         {
@@ -1061,12 +1353,12 @@ public class AssignmentsController : Controller
         }
         catch (InvalidOperationException ex) when (ex.Message.Contains("API key"))
         {
-            return Json(new { error = "OpenRouter API key is not configured on the server." });
+            return Json(new { error = UiText.L("OpenRouter API key is not configured on the server.") });
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "ImportFromImage failed for assignment {AssignmentId}", id);
-            return Json(new { error = "Import failed. Please try again." });
+            return Json(new { error = UiText.L("Import failed. Please try again.") });
         }
     }
 
@@ -1090,7 +1382,7 @@ public class AssignmentsController : Controller
         Guid id, string questionId, IFormFile? file, string kind)
     {
         if (!Guid.TryParse(questionId, out _))
-            return Json(new { error = "Invalid question." });
+            return Json(new { error = UiText.L("Invalid question.") });
 
         var (imageBytes, _, validationError) = await ValidateImageUploadAsync(file);
         if (validationError is not null)
@@ -1098,9 +1390,11 @@ public class AssignmentsController : Controller
 
         var assignment = await FindEditableAssignmentAsync(id);
         if (assignment is null)
-            return Json(new { error = "Assignment not found." });
+            return Json(new { error = UiText.L("Assignment not found.") });
 
+        // The stored name never takes the browser's extension as given: only an image extension is kept.
         var ext = Path.GetExtension(file!.FileName).ToLowerInvariant();
+        if (ext is not (".jpg" or ".jpeg" or ".png" or ".webp" or ".heic" or ".heif" or ".bmp" or ".gif")) ext = ".jpg";
         var path = await QuestionAttachmentStorage.SaveAsync(_env, imageBytes!, ext, id, questionId, kind);
         return Json(new { path });
     }
@@ -1174,11 +1468,11 @@ public class AssignmentsController : Controller
         string? difficulty, int count, string? types)
     {
         if (string.IsNullOrWhiteSpace(topic))
-            return Json(new { error = "Please describe what the questions should be about." });
+            return Json(new { error = UiText.L("Please describe what the questions should be about.") });
 
         var assignment = await FindOwnedAssignmentAsync(id);
         if (assignment is null)
-            return Json(new { error = "Assignment not found." });
+            return Json(new { error = UiText.L("Assignment not found.") });
 
         count      = Math.Clamp(count, 1, 20);
         difficulty = string.IsNullOrWhiteSpace(difficulty) ? "Medium" : difficulty.Trim();
@@ -1192,18 +1486,18 @@ public class AssignmentsController : Controller
                 subject, topic.Trim(), gradeLevel, difficulty, count, types);
 
             if (questions.Count == 0)
-                return Json(new { error = "The AI did not return any questions. Try rephrasing the topic." });
+                return Json(new { error = UiText.L("The AI did not return any questions. Try rephrasing the topic.") });
 
             return Json(new { questions });
         }
         catch (InvalidOperationException ex) when (ex.Message.Contains("API key"))
         {
-            return Json(new { error = "OpenRouter API key is not configured on the server." });
+            return Json(new { error = UiText.L("OpenRouter API key is not configured on the server.") });
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "GenerateQuestions failed for assignment {AssignmentId}", id);
-            return Json(new { error = "Generation failed. Please try again." });
+            return Json(new { error = UiText.L("Generation failed. Please try again.") });
         }
     }
 
@@ -1221,19 +1515,19 @@ public class AssignmentsController : Controller
     public async Task<IActionResult> ImportFromPdfStart(Guid id, IFormFile? pdf)
     {
         if (pdf is null || pdf.Length == 0)
-            return Json(new { error = "No file uploaded." });
+            return Json(new { error = UiText.L("No file uploaded.") });
 
         var ext = Path.GetExtension(pdf.FileName).ToLowerInvariant();
         if (ext != ".pdf")
-            return Json(new { error = "Only PDF files are supported." });
+            return Json(new { error = UiText.L("Only PDF files are supported.") });
 
         const long maxBytes = 20 * 1024 * 1024; // 20 MB
         if (pdf.Length > maxBytes)
-            return Json(new { error = "File is too large (max 20 MB)." });
+            return Json(new { error = UiText.L("File is too large (max 20 MB).") });
 
         var assignment = await FindEditableAssignmentAsync(id);
         if (assignment is null)
-            return Json(new { error = "Assignment not found." });
+            return Json(new { error = UiText.L("Assignment not found.") });
 
         byte[] pdfBytes;
         await using (var stream = pdf.OpenReadStream())
@@ -1244,7 +1538,7 @@ public class AssignmentsController : Controller
         }
 
         if (!FileSignature.IsPdf(pdfBytes))
-            return Json(new { error = "File is not a valid PDF." });
+            return Json(new { error = UiText.L("File is not a valid PDF.") });
 
         var job = _jobs.Create(TimeSpan.FromSeconds(20));
         job.OwnerId = CurrentUserId;
@@ -1263,13 +1557,13 @@ public class AssignmentsController : Controller
             }
             catch (InvalidOperationException ex) when (ex.Message.Contains("API key"))
             {
-                job.Error  = "OpenRouter API key is not configured on the server.";
+                job.Error  = UiText.L("OpenRouter API key is not configured on the server.");
                 job.Status = "error";
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "ImportFromPdfStart failed for assignment {AssignmentId}", id);
-                job.Error  = "Import failed. Please try again.";
+                job.Error  = UiText.L("Import failed. Please try again.");
                 job.Status = "error";
             }
         });
@@ -1289,7 +1583,7 @@ public class AssignmentsController : Controller
 
         var assignment = await FindEditableAssignmentAsync(id);
         if (assignment is null)
-            return Json(new { error = "Assignment not found." });
+            return Json(new { error = UiText.L("Assignment not found.") });
 
         var job = _jobs.Create(TimeSpan.FromSeconds(12));
         job.OwnerId = CurrentUserId;
@@ -1308,13 +1602,13 @@ public class AssignmentsController : Controller
             }
             catch (InvalidOperationException ex) when (ex.Message.Contains("API key"))
             {
-                job.Error  = "OpenRouter API key is not configured on the server.";
+                job.Error  = UiText.L("OpenRouter API key is not configured on the server.");
                 job.Status = "error";
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "ImportFromImageStart failed for assignment {AssignmentId}", id);
-                job.Error  = "Import failed. Please try again.";
+                job.Error  = UiText.L("Import failed. Please try again.");
                 job.Status = "error";
             }
         });
@@ -1331,11 +1625,11 @@ public class AssignmentsController : Controller
         string? difficulty, int count, string? types)
     {
         if (string.IsNullOrWhiteSpace(topic))
-            return Json(new { error = "Please describe what the questions should be about." });
+            return Json(new { error = UiText.L("Please describe what the questions should be about.") });
 
         var assignment = await FindOwnedAssignmentAsync(id);
         if (assignment is null)
-            return Json(new { error = "Assignment not found." });
+            return Json(new { error = UiText.L("Assignment not found.") });
 
         count      = Math.Clamp(count, 1, 20);
         difficulty = string.IsNullOrWhiteSpace(difficulty) ? "Medium" : difficulty.Trim();
@@ -1361,7 +1655,7 @@ public class AssignmentsController : Controller
 
                 if (questions.Count == 0)
                 {
-                    job.Error  = "The AI did not return any questions. Try rephrasing the topic.";
+                    job.Error  = UiText.L("The AI did not return any questions. Try rephrasing the topic.");
                     job.Status = "error";
                     return;
                 }
@@ -1371,13 +1665,13 @@ public class AssignmentsController : Controller
             }
             catch (InvalidOperationException ex) when (ex.Message.Contains("API key"))
             {
-                job.Error  = "OpenRouter API key is not configured on the server.";
+                job.Error  = UiText.L("OpenRouter API key is not configured on the server.");
                 job.Status = "error";
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "GenerateQuestionsStart failed for assignment {AssignmentId}", id);
-                job.Error  = "Generation failed. Please try again.";
+                job.Error  = UiText.L("Generation failed. Please try again.");
                 job.Status = "error";
             }
         });
@@ -1393,7 +1687,7 @@ public class AssignmentsController : Controller
     {
         var job = _jobs.Get(id);
         if (job is null || job.OwnerId != CurrentUserId)
-            return Json(new { status = "error", percent = 100, error = "This job has expired. Please try again." });
+            return Json(new { status = "error", percent = 100, error = UiText.L("This job has expired. Please try again.") });
 
         if (job.Status == "running")
             return Json(new { status = "running", percent = job.PercentComplete() });
@@ -1411,48 +1705,33 @@ public class AssignmentsController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ImportFromLibrary(Guid id, [FromForm] string questionIds)
     {
+        // The target: an assignment this teacher owns or co-teaches whose questions may still change.
         var assignment = await FindEditableAssignmentAsync(id);
         if (assignment is null)
-            return Json(new { error = "Assignment not found." });
+            return NotFound(new { error = UiText.L("Assignment not found.") });
 
-        var ids = JsonSerializer.Deserialize<List<Guid>>(questionIds) ?? new();
+        List<Guid> ids;
+        try { ids = (JsonSerializer.Deserialize<List<Guid>>(questionIds ?? "") ?? new()).Distinct().ToList(); }
+        catch (JsonException) { return BadRequest(new { error = UiText.L("No questions selected.") }); }
         if (!ids.Any())
-            return Json(new { error = "No questions selected." });
+            return Json(new { error = UiText.L("No questions selected.") });
 
+        // Every source question must be one the Content Library lets this teacher use (their own, or shared with
+        // all teachers). One that is not — another teacher's private question, deleted, or unknown — refuses the
+        // whole batch before anything is saved, so the assignment never ends up half-imported. Missing and private
+        // look the same, so the answer does not reveal that someone else's question exists.
         var questions = await _db.Questions
-            .Where(q => ids.Contains(q.Id) && q.DeletedAt == null)
+            .UsableBy(_db, User)
+            .Where(q => ids.Contains(q.Id))
             .ToListAsync();
+        if (questions.Count != ids.Count)
+            return NotFound(new { error = UiText.L("Some of the selected questions are not available to you. Nothing was added.") });
+        questions = ids.Select(i => questions.First(q => q.Id == i)).ToList();   // keep the teacher's order
 
         var list = JsonSerializer.Deserialize<List<JsonElement>>(assignment.Questions ?? "[]")
                    ?? new List<JsonElement>();
-
-        // Track existing question IDs to avoid duplicates
-        var existingIds = new HashSet<string>();
-        foreach (var existing in list)
-        {
-            if (existing.TryGetProperty("id", out var idProp))
-                existingIds.Add(idProp.ToString());
-        }
-
-        int added = 0;
-        foreach (var q in questions)
-        {
-            if (existingIds.Contains(q.Id.ToString()))
-                continue;
-
-            var qObj = new
-            {
-                id         = q.Id,
-                title      = q.Title,
-                type       = (int)q.Type,
-                difficulty = q.Difficulty.ToString(),
-                answerKey  = q.AnswerKey,
-                options    = JsonSerializer.Deserialize<List<string>>(q.Options) ?? new List<string>()
-            };
-            using var doc = JsonDocument.Parse(JsonSerializer.Serialize(qObj));
-            list.Add(doc.RootElement.Clone());
-            added++;
-        }
+        // Same path as the library's own "Add to assignment": an exam part comes with its shared stem and figure.
+        var added = await LibraryToAssignment.AddAsync(_env, assignment.Id, list, questions);
 
         assignment.Questions = JsonSerializer.Serialize(list);
         assignment.UpdatedAt = DateTime.UtcNow;
@@ -1476,7 +1755,7 @@ public class AssignmentsController : Controller
 
         if (result is null)
         {
-            TempData["Error"] = "Result not found.";
+            TempData["Error"] = UiText.L("Result not found.");
             return RedirectToAction(nameof(Details), new { id = assignmentId });
         }
 
@@ -1490,7 +1769,7 @@ public class AssignmentsController : Controller
 
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = $"{studentName}'s result has been reset. They can now retake the assignment.";
+        TempData["Success"] = UiText.L("{0}'s result has been reset. They can now retake the assignment.", studentName);
         return RedirectToAction(nameof(Details), new { id = assignmentId });
     }
 
@@ -1498,7 +1777,7 @@ public class AssignmentsController : Controller
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> GradeSubmission(
-        Guid resultId, Guid assignmentId, string? gradesJson, decimal bonusPoints)
+        Guid resultId, Guid assignmentId, string? gradesJson, decimal bonusPoints, string? returnUrl = null)
     {
         var result = await _db.StudentResults
             .Include(r => r.Assignment)
@@ -1507,14 +1786,29 @@ public class AssignmentsController : Controller
 
         if (result is null)
         {
-            TempData["Error"] = "Result not found.";
+            TempData["Error"] = UiText.L("Result not found.");
             return RedirectToAction(nameof(Details), new { id = assignmentId });
         }
 
+        // The page always sends a list ("[]" when only the bonus changed). Nothing at all means its script had not
+        // collected the grades: saving would lose them and still mark the work as reviewed.
+        if (string.IsNullOrWhiteSpace(gradesJson))
+        {
+            TempData["Error"] = UiText.L("Your grades were not saved because the page had not finished loading. Please enter them again.");
+            return RedirectToAction(nameof(SubmissionDetail), new
+            {
+                resultId,
+                returnUrl = !string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null
+            });
+        }
+
         var overrides = JsonSerializer.Deserialize<List<GradeOverrideDto>>(
-                            gradesJson ?? "[]",
+                            gradesJson,
                             new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
                         ?? new();
+
+        var allQuestions = JsonSerializer.Deserialize<List<SmartSchoolAI.Models.Dtos.QuestionDto>>(
+                               result.Assignment.Questions) ?? new();
 
         foreach (var ov in overrides)
         {
@@ -1532,8 +1826,12 @@ public class AssignmentsController : Controller
                 _db.StudentAnswers.Add(answer);
             }
 
+            // Marks stay within what the question is worth; extra credit goes through the bonus below.
+            var maxPoints = ov.QuestionIndex >= 0 && ov.QuestionIndex < allQuestions.Count
+                ? allQuestions[ov.QuestionIndex].MaxPoints : 1m;
+
             answer.IsCorrect         = ov.IsCorrect;
-            answer.PointsAwarded     = ov.Points;
+            answer.PointsAwarded     = Math.Clamp(ov.Points, 0m, maxPoints);
             answer.TeacherComment    = string.IsNullOrWhiteSpace(ov.Comment) ? null : ov.Comment.Trim();
             answer.TeacherOverridden = true;
             answer.UpdatedAt         = DateTime.UtcNow;
@@ -1551,16 +1849,18 @@ public class AssignmentsController : Controller
 
         // Only questions a student can answer count: a stem that other questions point to
         // through GroupId has no answer box and is excluded, exactly as when the work was first graded.
-        var allQuestions = JsonSerializer.Deserialize<List<SmartSchoolAI.Models.Dtos.QuestionDto>>(
-                               result.Assignment.Questions) ?? new();
         var totalQuestions = allQuestions.Count(q =>
             string.IsNullOrEmpty(q.Id) || !allQuestions.Any(x => x.GroupId == q.Id));
-        result.RecomputeScore(totalQuestions, result.Assignment.PassThreshold);
+        result.RecomputeScore(totalQuestions, result.Assignment.PassThreshold, GradingService.TotalMarks(allQuestions));
 
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = "Grades saved.";
-        return RedirectToAction(nameof(SubmissionDetail), new { resultId });
+        TempData["Success"] = UiText.L("Grades saved.");
+        return RedirectToAction(nameof(SubmissionDetail), new
+        {
+            resultId,
+            returnUrl = !string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null
+        });
     }
 
     // ── Private helpers ────────────────────────────────────────────────────────
@@ -1661,7 +1961,7 @@ public class AssignmentsController : Controller
         }
         catch (Exception ex) when (ex is JsonException or InvalidOperationException or FormatException)
         {
-            error = "That question's data is malformed and couldn't be saved.";
+            error = UiText.L("That question's data is malformed and couldn't be saved.");
             return false;
         }
     }
@@ -1673,6 +1973,10 @@ public class AssignmentsController : Controller
             .OrderBy(c => c.Name)
             .ToListAsync();
 
-    private async Task PopulateClassesDropdownAsync()
-        => ViewBag.Classes = await TeacherClassesAsync();
+    private async Task PopulateClassesDropdownAsync(Guid? presetClassId = null)
+    {
+        var classes = await TeacherClassesAsync();
+        ViewBag.Classes     = classes;
+        ViewBag.PresetClass = presetClassId is { } cid ? classes.FirstOrDefault(c => c.Id == cid) : null;
+    }
 }

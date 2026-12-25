@@ -1,0 +1,480 @@
+{
+ "chapter": "pm1-further-differentiation",
+ "exercise": "8E",
+ "section": "8.5",
+ "version": 1,
+ "title": "Exercise 8E",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 8,
+  "exercise": "Exercise 8E",
+  "printed": [
+   232,
+   235
+  ],
+  "pdf": [
+   244,
+   247
+  ],
+  "answers": {
+   "printed": [
+    312,
+    313
+   ],
+   "pdf": [
+    324,
+    325
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "A circle has radius $r\\text{ cm}$ and area $A\\text{ cm}^2$.\nThe radius is increasing at a rate of $0.1\\text{ cm s}^{-1}$.\nFind the rate of increase of $A$ when $r = 4$.",
+   "parts": [
+    {
+     "id": "q1",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\frac{4}{5}\\pi\\text{ cm}^2\\text{ s}^{-1}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Rate of increase ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "4/5*pi"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "A sphere has radius $r\\text{ cm}$ and volume $V\\text{ cm}^3$.\nThe radius is increasing at a rate of $\\frac{1}{2\\pi}\\text{ cm s}^{-1}$.\nFind the rate of increase of the volume when $V = 36\\pi$.",
+   "parts": [
+    {
+     "id": "q2",
+     "label": "",
+     "prompt": "",
+     "answer": "$18\\text{ cm}^3\\text{ s}^{-1}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Rate of increase ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "18"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "A cone has base radius $r\\text{ cm}$ and a fixed height of $30\\text{ cm}$.\nThe radius of the base is increasing at a rate of $0.01\\text{ cm s}^{-1}$.\nFind the rate of change of the volume when $r = 5$.",
+   "parts": [
+    {
+     "id": "q3",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\pi\\text{ cm}^3\\text{ s}^{-1}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Rate of change ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "pi"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "A square has side length $x\\text{ cm}$ and area $A\\text{ cm}^2$.\nThe area is increasing at a constant rate of $0.03\\text{ cm}^2\\text{ s}^{-1}$.\nFind the rate of increase of $x$ when $A = 25$.",
+   "parts": [
+    {
+     "id": "q4",
+     "label": "",
+     "prompt": "",
+     "answer": "$0.003\\text{ cm s}^{-1}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Rate of increase ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.003"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "A cube has sides of length $x\\text{ cm}$ and volume $V\\text{ cm}^3$.\nThe volume is increasing at a rate of $1.5\\text{ cm}^3\\text{ s}^{-1}$.\nFind the rate of increase of $x$ when $V = 8$.",
+   "parts": [
+    {
+     "id": "q5",
+     "label": "",
+     "prompt": "",
+     "answer": "$0.125\\text{ cm s}^{-1}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Rate of increase ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.125",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "A solid metal cuboid has dimensions $x\\text{ cm}$ by $x\\text{ cm}$ by $4x\\text{ cm}$.\nThe cuboid is heated and the volume increases at a rate of $0.15\\text{ cm}^3\\text{ s}^{-1}$.\nFind the rate of increase of $x$ when $x = 2$.",
+   "parts": [
+    {
+     "id": "q6",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\frac{1}{320}\\text{ cm s}^{-1}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Rate of increase ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/320"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "A closed circular cylinder has radius $r\\text{ cm}$ and surface area $A\\text{ cm}^2$, where $A = 2\\pi r^2 + \\frac{400\\pi}{r}$.\nGiven that the radius of the cylinder is increasing at a rate of $0.25\\text{ cm s}^{-1}$, find the rate of change of $A$ when $r = 10$.",
+   "parts": [
+    {
+     "id": "q7",
+     "label": "",
+     "prompt": "",
+     "answer": "$9\\pi\\text{ cm}^2\\text{ s}^{-1}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Rate of change ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "9pi"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "The diagram shows a water container in the shape of a triangular prism of length $120\\text{ cm}$.\nThe vertical cross-section is an equilateral triangle.\nWater is poured into the container at a rate of $24\\text{ cm}^3\\text{ s}^{-1}$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/8E-q8.png",
+     "alt": "A triangular prism with length 120 cm. Water fills the bottom part of the prism to a height h."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "Show that the volume of water in the container, $V\\text{ cm}^3$, is given by $V = 40\\sqrt{3}h^2$, where $h\\text{ cm}$ is the height of the water in the container.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "Find the rate of change of $h$ when $h = 12$.",
+     "answer": "$\\frac{\\sqrt{3}}{120}\\text{ cm s}^{-1}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Rate of change ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "sqrt(3)/120"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "Water is poured into the hemispherical bowl of radius $5\\text{ cm}$ at a rate of $3\\pi\\text{ cm}^3\\text{ s}^{-1}$.\nAfter $t\\text{ seconds}$, the volume of water in the bowl, $V\\text{ cm}^3$, is given by\n$V = 5\\pi h^2 - \\frac{1}{3}\\pi h^3$, where $h\\text{ cm}$ is the height of the water in the bowl.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/8E-q9.png",
+     "alt": "A hemispherical bowl with water filled to a height h."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "a",
+     "prompt": "Find the rate of change of $h$ when $h = 1$.",
+     "answer": "$\\frac{1}{3}\\text{ cm s}^{-1}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Rate of change ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/3"
+      }
+     }
+    },
+    {
+     "id": "q9b",
+     "label": "b",
+     "prompt": "Find the rate of change of $h$ when $h = 3$.",
+     "answer": "$\\frac{1}{7}\\text{ cm s}^{-1}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Rate of change ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/7"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "The diagram shows a right circular cone with radius $10\\text{ cm}$ and height $30\\text{ cm}$.\nThe cone is initially completely filled with water.\nWater leaks out of the cone through a small hole at the vertex at a rate of $4\\text{ cm}^3\\text{ s}^{-1}$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/8E-q10.png",
+     "alt": "An inverted right circular cone of radius 10 cm and height 30 cm, filled with water to a height h."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "Show that the volume of water in the cone, $V\\text{ cm}^3$, when the height of the water is $h\\text{ cm}$ is given by the formula $V = \\frac{\\pi h^3}{27}$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "Find the rate of change of $h$ when $h = 20$.",
+     "answer": "$-\\frac{9}{100\\pi}\\text{ cm s}^{-1}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Rate of change ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "-9/(100pi)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "Oil is poured onto a flat surface and a circular patch is formed.\nThe radius of the patch increases at a rate of $2\\sqrt{r}\\text{ cm s}^{-1}$.\nFind the rate at which the area is increasing when the circumference is $8\\pi\\text{ cm}$.",
+   "parts": [
+    {
+     "id": "q11",
+     "label": "",
+     "prompt": "",
+     "answer": "$32\\pi\\text{ cm}^2\\text{ s}^{-1}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Rate of increase ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "32pi"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": null,
+   "stem": "Paint is poured onto a flat surface and a circular patch is formed.\nThe area of the patch increases at a rate of $5\\text{ cm}^2\\text{ s}^{-1}$.",
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "a",
+     "prompt": "Find, in terms of $\\pi$, the radius of the patch after $8\\text{ seconds}$.",
+     "answer": "$2\\sqrt{\\frac{10}{\\pi}}\\text{ cm}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "r ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2*sqrt(10/pi)"
+      }
+     }
+    },
+    {
+     "id": "q12b",
+     "label": "b",
+     "prompt": "Find, in terms of $\\pi$, the rate of increase of the radius after $8\\text{ seconds}$.",
+     "answer": "$\\frac{5}{4\\pi}\\sqrt{\\frac{\\pi}{10}}\\text{ cm s}^{-1}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Rate of increase ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "5/(4pi)*sqrt(pi/10)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": "PS",
+   "stem": "A cylindrical container of radius $8\\text{ cm}$ and height $25\\text{ cm}$ is completely filled with water.\nThe water is then poured at a constant rate from the cylinder into an empty inverted cone.\nThe cone has radius $15\\text{ cm}$ and height $24\\text{ cm}$ and its axis is vertical.\nIt takes $40\\text{ seconds}$ for all of the water to be transferred.",
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "a",
+     "prompt": "If $V$ represents the volume of water, in $\\text{cm}^3$, in the cone at time $t\\text{ seconds}$, find $\\frac{\\text{d}V}{\\text{d}t}$ in terms of $\\pi$.",
+     "answer": "$40\\pi\\text{ cm}^3\\text{ s}^{-1}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": "dV/dt ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "40pi"
+      }
+     }
+    },
+    {
+     "id": "q13b_i",
+     "label": "b i",
+     "prompt": "When the depth of the water in the cone is $10\\text{ cm}$, find:\nthe rate of change of the height of the water in the cone",
+     "answer": "$1.024\\text{ cm s}^{-1}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Rate of change ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1.024"
+      }
+     }
+    },
+    {
+     "id": "q13b_ii",
+     "label": "b ii",
+     "prompt": "When the depth of the water in the cone is $10\\text{ cm}$, find:\nthe rate of change of the horizontal surface area of the water in the cone.",
+     "answer": "$8\\pi\\text{ cm}^2\\text{ s}^{-1}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Rate of change ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "8pi"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

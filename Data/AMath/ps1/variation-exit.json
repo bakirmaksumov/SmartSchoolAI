@@ -1,0 +1,1408 @@
+{
+ "chapter": "ps1-variation",
+ "version": 2,
+ "title": "Exit test · Measures of variation",
+ "intro": "The End-of-chapter review exercise of the coursebook. Typed answers are marked when you hand in; “show that” answers, explanations and diagrams are marked by your teacher. Answers to 3 significant figures unless stated.",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 3,
+  "exercise": "End-of-chapter review exercise 3",
+  "printed": [
+   83,
+   85
+  ],
+  "pdf": [
+   95,
+   97
+  ],
+  "answers": {
+   "printed": [
+    230,
+    230
+   ],
+   "pdf": [
+    242,
+    242
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Version 2: the review exercise as printed in the coursebook (used with the school's permission), keys from the book's Answers, each recomputed. The box plots of question 5 are read from the book's diagram.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "stem": "Three boys and seven girls are asked how much money they have in their pockets. The boys have $\\$2.50$ each and the mean amount that the 10 children have is $\\$3.90$.",
+   "source": {
+    "question": "1",
+    "printed": 83,
+    "pdf": 95
+   },
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "Show that the girls have a total of $\\$31.50$.",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "1a"
+     },
+     "criteria": "B1 $39.00 - 7.50 = 31.50$.",
+     "solution": "$10 \\times 3.90 - 3 \\times 2.50 = 31.50$."
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "Given that the seven girls have equal amounts of money, find the standard deviation of the amounts that the 10 children have.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "s",
+       "kind": "number",
+       "label": "SD =",
+       "suffix": "dollars"
+      }
+     ],
+     "key": {
+      "s": {
+       "value": "sqrt(0.84)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "1b"
+     },
+     "solution": "Each girl has 4.50: variance $\\tfrac{3(2.5^2) + 7(4.5^2)}{10} - 3.9^2 = 0.84$, SD $= 0.917$."
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "stem": "Jean Luc was asked to record the times of 20 athletes in a long distance race. He started his stopwatch when the race began and then went to sit in the shade, where he fell asleep. On waking, he found that $x$ athletes had already completed the race but he was able to record the times taken by all the others. State the possible value(s) of $x$ if Jean Luc was able to use his data to calculate:",
+   "source": {
+    "question": "2",
+    "printed": 83,
+    "pdf": 95
+   },
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "the variance of the times taken by the 20 athletes",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "0"
+       ]
+      }
+     },
+     "source": {
+      "item": "2a"
+     },
+     "solution": "All 20 times are needed: $x = 0$."
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "the interquartile range of the times taken by the 20 athletes.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x =",
+       "hint": "all possible values"
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+       ]
+      }
+     },
+     "source": {
+      "item": "2b"
+     },
+     "solution": "The lower quartile lies between the 5th and 6th times, so up to 4 may be missing: $x = 0, 1, 2, 3, 4$."
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "stem": "",
+   "source": {
+    "question": "3",
+    "printed": 83,
+    "pdf": 95
+   },
+   "parts": [
+    {
+     "id": "q3",
+     "label": "",
+     "prompt": "The quiz marks of nine students are written down in ascending order and it is found that the range and interquartile range are equal. Find the greatest possible number of distinct marks that were obtained by the nine students.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "number ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "5"
+      }
+     },
+     "source": {
+      "item": "3"
+     },
+     "solution": "Range = IQR means the smallest values equal $Q_1$ and the largest equal $Q_3$: the 1st–3rd (or 2nd–3rd) marks are equal and so are the 7th–9th: at most 5 distinct marks."
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "stem": "Two days before a skiing competition, the depths of snow, $x$ metres, at 32 points on the course were measured and it was discovered that the numerical values of $\\Sigma x$ and $\\Sigma x^2$ were equal.",
+   "source": {
+    "question": "4",
+    "printed": 83,
+    "pdf": 95
+   },
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "Given that the mean depth of snow was 0.885 m, find the standard deviation of $x$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "s",
+       "kind": "number",
+       "label": "SD =",
+       "suffix": "m"
+      }
+     ],
+     "key": {
+      "s": {
+       "value": "sqrt(0.885-0.885^2)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "4a"
+     },
+     "solution": "$\\tfrac{\\Sigma x^2}{32} = 0.885$: SD $= \\sqrt{0.885 - 0.885^2} = 0.319$ m."
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "Snow fell the day before the competition, increasing the depth over the whole course by 1.5 cm. Explain what effect this had on the mean and on the standard deviation of $x$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "",
+       "options": [
+        "The mean increased by 1.5 cm (to 0.9 m); the standard deviation was unchanged",
+        "Both increased by 1.5 cm",
+        "The mean was unchanged; the standard deviation increased",
+        "Both were unchanged"
+       ]
+      }
+     ],
+     "key": {
+      "c": {
+       "value": 0
+      }
+     },
+     "source": {
+      "item": "4b"
+     },
+     "solution": "Adding a constant raises the mean by it and leaves the spread unchanged."
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "stem": "The following box plots summarise the percentage scores of a class of students in the three Mathematics tests they took this term.",
+   "source": {
+    "question": "5",
+    "printed": 83,
+    "pdf": 95
+   },
+   "figure": {
+    "xMin": 28,
+    "xMax": 112,
+    "yMin": 0,
+    "yMax": 4,
+    "xStep": 10,
+    "yTicks": false,
+    "xLabel": "Percentage scores (%)",
+    "alt": "Three box plots of percentage scores: first test 30, 48, 54, 68, 80; second test 37, 45, 61, 70, 92; third test 35, 50, 65, 80, 96",
+    "segments": [
+     [
+      30,
+      3,
+      48,
+      3
+     ],
+     [
+      68,
+      3,
+      80,
+      3
+     ],
+     [
+      30,
+      2.85,
+      30,
+      3.15
+     ],
+     [
+      80,
+      2.85,
+      80,
+      3.15
+     ],
+     [
+      48,
+      2.7,
+      68,
+      2.7
+     ],
+     [
+      48,
+      3.3,
+      68,
+      3.3
+     ],
+     [
+      48,
+      2.7,
+      48,
+      3.3
+     ],
+     [
+      68,
+      2.7,
+      68,
+      3.3
+     ],
+     [
+      54,
+      2.7,
+      54,
+      3.3
+     ],
+     [
+      37,
+      2,
+      45,
+      2
+     ],
+     [
+      70,
+      2,
+      92,
+      2
+     ],
+     [
+      37,
+      1.85,
+      37,
+      2.15
+     ],
+     [
+      92,
+      1.85,
+      92,
+      2.15
+     ],
+     [
+      45,
+      1.7,
+      70,
+      1.7
+     ],
+     [
+      45,
+      2.3,
+      70,
+      2.3
+     ],
+     [
+      45,
+      1.7,
+      45,
+      2.3
+     ],
+     [
+      70,
+      1.7,
+      70,
+      2.3
+     ],
+     [
+      61,
+      1.7,
+      61,
+      2.3
+     ],
+     [
+      35,
+      1,
+      50,
+      1
+     ],
+     [
+      80,
+      1,
+      96,
+      1
+     ],
+     [
+      35,
+      0.85,
+      35,
+      1.15
+     ],
+     [
+      96,
+      0.85,
+      96,
+      1.15
+     ],
+     [
+      50,
+      0.7,
+      80,
+      0.7
+     ],
+     [
+      50,
+      1.3,
+      80,
+      1.3
+     ],
+     [
+      50,
+      0.7,
+      50,
+      1.3
+     ],
+     [
+      80,
+      0.7,
+      80,
+      1.3
+     ],
+     [
+      65,
+      0.7,
+      65,
+      1.3
+     ]
+    ],
+    "labels": [
+     {
+      "x": 98,
+      "y": 2.94,
+      "text": "first test"
+     },
+     {
+      "x": 98,
+      "y": 1.94,
+      "text": "second test"
+     },
+     {
+      "x": 98,
+      "y": 0.94,
+      "text": "third test"
+     }
+    ]
+   },
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "Describe the progress made by the class in Mathematics tests this term.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Describe…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "5a"
+     },
+     "criteria": "B1 marks improving (median increases). B1 more varied (IQR/range increases).",
+     "solution": "Marks are improving (medians rising) and becoming more varied."
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "Which of the tests has produced the least skewed set of scores?",
+     "marks": 1,
+     "inputs": [
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "",
+       "options": [
+        "first test",
+        "second test",
+        "third test"
+       ]
+      }
+     ],
+     "key": {
+      "c": {
+       "value": 2
+      }
+     },
+     "source": {
+      "item": "5b"
+     },
+     "solution": "Third test: the median is in the middle of the box."
+    },
+    {
+     "id": "q5c",
+     "label": "c",
+     "prompt": "What type of skew do the scores in each of the other two tests have?",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "choice",
+       "label": "first test:",
+       "options": [
+        "positive skew",
+        "negative skew",
+        "symmetrical"
+       ]
+      },
+      {
+       "id": "b",
+       "kind": "choice",
+       "label": "second test:",
+       "options": [
+        "positive skew",
+        "negative skew",
+        "symmetrical"
+       ]
+      }
+     ],
+     "key": {
+      "a": {
+       "value": 0
+      },
+      "b": {
+       "value": 1
+      }
+     },
+     "source": {
+      "item": "5c"
+     },
+     "solution": "First test positive; second test negative."
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "stem": "The following table shows the mean and standard deviation of the lengths of 75 adult puff adders (Bitis arietans), which are found in Africa and on the Arabian peninsula.",
+   "source": {
+    "question": "6",
+    "printed": 83,
+    "pdf": 95
+   },
+   "table": {
+    "rows": [
+     [
+      "",
+      "Frequency",
+      "Mean (cm)",
+      "SD (cm)"
+     ],
+     [
+      "African",
+      "60",
+      "102.7",
+      "6.8"
+     ],
+     [
+      "Arabian",
+      "15",
+      "78.8",
+      "4.2"
+     ]
+    ],
+    "rowHeads": true
+   },
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "Find the mean length of the 75 puff adders.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "mean =",
+       "suffix": "cm"
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "97.92"
+      }
+     },
+     "source": {
+      "item": "6a"
+     },
+     "solution": "$\\tfrac{60(102.7) + 15(78.8)}{75} = 97.92$ cm."
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "The lengths of individual African puff adders are denoted by $x_f$ and the lengths of individual Arabian puff adders by $x_b$. By first finding $\\Sigma x_f^2$ and $\\Sigma x_b^2$, calculate the standard deviation of the lengths of all 75 puff adders.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "s",
+       "kind": "number",
+       "label": "SD =",
+       "suffix": "cm"
+      }
+     ],
+     "key": {
+      "s": {
+       "value": "sqrt((60(6.8^2+102.7^2)+15(4.2^2+78.8^2))/75-97.92^2)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "6b"
+     },
+     "solution": "$\\Sigma x_f^2 = 60(6.8^2 + 102.7^2) = 635611.8$, $\\Sigma x_b^2 = 93406.2$: SD $= \\sqrt{\\tfrac{729018}{75} - 97.92^2} = 11.5$ cm."
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "stem": "The scores obtained by 11 people throwing three darts each at a dartboard are 54, 46, 43, 52, 180, 50, 41, 56, 52, 49 and 54.",
+   "source": {
+    "question": "7",
+    "printed": 84,
+    "pdf": 96
+   },
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "Find the range, the interquartile range and the standard deviation of these scores.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "range ="
+      },
+      {
+       "id": "i",
+       "kind": "number",
+       "label": "IQR ="
+      },
+      {
+       "id": "s",
+       "kind": "number",
+       "label": "SD ="
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "139"
+      },
+      "i": {
+       "value": "8"
+      },
+      "s": {
+       "value": "37.727163",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "7a"
+     },
+     "solution": "Range $180 - 41 = 139$; $Q_1 = 46$, $Q_3 = 54$: IQR 8; SD 37.7."
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "Which measure in part a best summarises the variation of the scores? Explain why you have chosen this particular measure.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "c",
+       "kind": "choice",
+       "label": "",
+       "options": [
+        "the interquartile range",
+        "the range",
+        "the standard deviation"
+       ]
+      },
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Explain…"
+      }
+     ],
+     "key": {
+      "c": {
+       "value": 0
+      }
+     },
+     "source": {
+      "item": "7b"
+     },
+     "criteria": "B1 IQR. B1 unaffected by the outlier 180.",
+     "solution": "The IQR: it is not affected by the extreme value 180."
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "stem": "The heights, $x$ cm, of a group of 28 people were measured. The mean height was found to be 172.6 cm and the standard deviation was found to be 4.58 cm. A person whose height was 161.8 cm left the group.",
+   "source": {
+    "question": "8",
+    "printed": 84,
+    "pdf": 96
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 63 Q4 June 2014",
+   "parts": [
+    {
+     "id": "q8i",
+     "label": "i",
+     "prompt": "Find the mean height of the remaining group of 27 people.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "mean =",
+       "suffix": "cm"
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "173"
+      }
+     },
+     "source": {
+      "item": "8i"
+     },
+     "solution": "$\\tfrac{4832.8 - 161.8}{27} = 173$ cm."
+    },
+    {
+     "id": "q8ii",
+     "label": "ii",
+     "prompt": "Find $\\Sigma x^2$ for the original group of 28 people. Hence find the standard deviation of the heights of the remaining group of 27 people.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "s2",
+       "kind": "number",
+       "label": "Σx² ="
+      },
+      {
+       "id": "s",
+       "kind": "number",
+       "label": "SD =",
+       "suffix": "cm"
+      }
+     ],
+     "key": {
+      "s2": {
+       "value": "28(4.58^2+172.6^2)",
+       "sf": 6
+      },
+      "s": {
+       "value": "sqrt((28(4.58^2+172.6^2)-161.8^2)/27-173^2)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "8ii"
+     },
+     "solution": "$\\Sigma x^2 = 28(4.58^2 + 172.6^2) = 834728.6$; SD $= \\sqrt{\\tfrac{834728.6 - 161.8^2}{27} - 173^2} = 4.16$ cm."
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "stem": "120 people were asked to read an article in a newspaper. The times taken, to the nearest second, by the people to read the article are summarised in the following table.",
+   "source": {
+    "question": "9",
+    "printed": 84,
+    "pdf": 96
+   },
+   "table": {
+    "rows": [
+     [
+      "Time (seconds)",
+      "1–25",
+      "26–35",
+      "36–45",
+      "46–55",
+      "56–90"
+     ],
+     [
+      "Number of people",
+      "4",
+      "24",
+      "38",
+      "34",
+      "20"
+     ]
+    ],
+    "rowHeads": true
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 62 Q2 June 2015",
+   "parts": [
+    {
+     "id": "q9",
+     "label": "",
+     "prompt": "Calculate estimates of the mean and standard deviation of the reading times.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "mean ≈",
+       "suffix": "s"
+      },
+      {
+       "id": "s",
+       "kind": "number",
+       "label": "SD ≈",
+       "suffix": "s"
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "45.833333",
+       "sf": 3
+      },
+      "s": {
+       "value": "14.870739",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "9"
+     },
+     "solution": "Mid-values 13, 30.5, 40.5, 50.5, 73: mean 45.8 s, SD 14.9 s."
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "stem": "The weights, in kilograms, of the 15 basketball players in each of two squads, $A$ and $B$, are shown below.",
+   "source": {
+    "question": "10",
+    "printed": 84,
+    "pdf": 96
+   },
+   "table": {
+    "rows": [
+     [
+      "Squad A",
+      "97",
+      "98",
+      "104",
+      "84",
+      "100",
+      "109",
+      "115",
+      "99",
+      "122",
+      "82",
+      "116",
+      "96",
+      "84",
+      "107",
+      "91"
+     ],
+     [
+      "Squad B",
+      "75",
+      "79",
+      "94",
+      "101",
+      "96",
+      "77",
+      "111",
+      "108",
+      "83",
+      "84",
+      "86",
+      "115",
+      "82",
+      "113",
+      "95"
+     ]
+    ],
+    "rowHeads": true
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 62 Q5 November 2015 [Adapted]",
+   "parts": [
+    {
+     "id": "q10i",
+     "label": "i",
+     "prompt": "Represent the data by drawing a back-to-back stem-and-leaf diagram with squad $A$ on the left-hand side of the diagram and squad $B$ on the right-hand side.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Stems 7 to 12; A leaves | stem | B leaves, with a key"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "10i"
+     },
+     "criteria": "B1 stems 7 to 12. B1 squad A leaves correct and ordered from the stem outwards. B1 squad B leaves correct and ordered. B1 key for both sides.",
+     "solution": "Stems 7–12; squad A leaves (right to left): 8 | 4 4 2; 9 | 9 8 7 6 1; 10 | 9 7 4 0; 11 | 6 5; 12 | 2. Squad B: 7 | 5 7 9; 8 | 2 3 4 6; 9 | 4 5 6; 10 | 1 8; 11 | 1 3 5. Key: 1 | 9 | 4 represents 91 kg for A and 94 kg for B."
+    },
+    {
+     "id": "q10ii",
+     "label": "ii",
+     "prompt": "Find the interquartile range of the weights of the players in squad $A$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "i",
+       "kind": "number",
+       "label": "IQR =",
+       "suffix": "kg"
+      }
+     ],
+     "key": {
+      "i": {
+       "value": "18"
+      }
+     },
+     "source": {
+      "item": "10ii"
+     },
+     "solution": "$Q_1 = 91$, $Q_3 = 109$: 18 kg."
+    },
+    {
+     "id": "q10iii",
+     "label": "iii",
+     "prompt": "A new player joins squad $B$. The mean weight of the 16 players in squad $B$ is now 93.9 kg. Find the weight of the new player.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "w",
+       "kind": "number",
+       "label": "weight =",
+       "suffix": "kg"
+      }
+     ],
+     "key": {
+      "w": {
+       "value": "103.4"
+      }
+     },
+     "source": {
+      "item": "10iii"
+     },
+     "solution": "$16 \\times 93.9 - 1399 = 103.4$ kg."
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "stem": "The heights, $x$ cm, of a group of 82 children are summarised as follows. $\\Sigma(x - 130) = -287$, standard deviation of $x = 6.9$.",
+   "source": {
+    "question": "11",
+    "printed": 84,
+    "pdf": 96
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 63 Q2 June 2010",
+   "parts": [
+    {
+     "id": "q11i",
+     "label": "i",
+     "prompt": "Find the mean height.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "mean =",
+       "suffix": "cm"
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "126.5"
+      }
+     },
+     "source": {
+      "item": "11i"
+     },
+     "solution": "$130 - \\tfrac{287}{82} = 126.5$ cm."
+    },
+    {
+     "id": "q11ii",
+     "label": "ii",
+     "prompt": "Find $\\Sigma(x - 130)^2$.",
+     "marks": 2,
+     "inputs": [
+      {
+       "id": "s",
+       "kind": "number",
+       "label": "Σ(x − 130)² ="
+      }
+     ],
+     "key": {
+      "s": {
+       "value": "4908.52"
+      }
+     },
+     "source": {
+      "item": "11ii"
+     },
+     "solution": "$82(6.9^2 + 3.5^2) = 4908.52$."
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "stem": "A sample of 36 data values, $x$, gave $\\Sigma(x - 45) = -148$ and $\\Sigma(x - 45)^2 = 3089$.",
+   "source": {
+    "question": "12",
+    "printed": 84,
+    "pdf": 96
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 62 Q3 June 2011",
+   "parts": [
+    {
+     "id": "q12i",
+     "label": "i",
+     "prompt": "Find the mean and standard deviation of the 36 values.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "mean ="
+      },
+      {
+       "id": "s",
+       "kind": "number",
+       "label": "SD ="
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "45-148/36",
+       "sf": 3
+      },
+      "s": {
+       "value": "sqrt(3089/36-(148/36)^2)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "12i"
+     },
+     "solution": "Mean $45 - \\tfrac{148}{36} = 40.9$; SD $= \\sqrt{\\tfrac{3089}{36} - \\left(\\tfrac{148}{36}\\right)^2} = 8.30$."
+    },
+    {
+     "id": "q12ii",
+     "label": "ii",
+     "prompt": "One extra data value of 29 was added to the sample. Find the standard deviation of all 37 values.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "s",
+       "kind": "number",
+       "label": "SD ="
+      }
+     ],
+     "key": {
+      "s": {
+       "value": "sqrt(3345/37-(164/37)^2)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "12ii"
+     },
+     "solution": "Now $\\Sigma(x - 45) = -164$, $\\Sigma(x - 45)^2 = 3345$: SD 8.41."
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "stem": "",
+   "source": {
+    "question": "13",
+    "printed": 85,
+    "pdf": 97
+   },
+   "citation": "Cambridge International AS & A Level Mathematics 9709 Paper 62 Q1 June 2012",
+   "parts": [
+    {
+     "id": "q13",
+     "label": "",
+     "prompt": "The ages, $x$ years, of 150 cars are summarised by $\\Sigma x = 645$ and $\\Sigma x^2 = 8287.5$. Find $\\Sigma(x - \\bar x)^2$, where $\\bar x$ denotes the mean of $x$.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "s",
+       "kind": "number",
+       "label": "Σ(x − x̄)² ="
+      }
+     ],
+     "key": {
+      "s": {
+       "value": "5514"
+      }
+     },
+     "source": {
+      "item": "13"
+     },
+     "solution": "$8287.5 - \\tfrac{645^2}{150} = 5514$."
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "stem": "A set of data values is 152, 164, 177, 191, 207, 250 and 258.",
+   "source": {
+    "question": "14",
+    "printed": 85,
+    "pdf": 97
+   },
+   "parts": [
+    {
+     "id": "q14",
+     "label": "",
+     "prompt": "Compare the proportional change in the standard deviation with the proportional change in the interquartile range when the value 250 in the data set is increased by 40%.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "sd",
+       "kind": "number",
+       "label": "SD increases by",
+       "suffix": "%"
+      },
+      {
+       "id": "iqr",
+       "kind": "number",
+       "label": "IQR increases by",
+       "suffix": "%"
+      }
+     ],
+     "key": {
+      "sd": {
+       "value": "68.446606",
+       "dp": 1
+      },
+      "iqr": {
+       "values": [
+        "9.302326",
+        "6.9"
+       ],
+       "tol": 0.05
+      }
+     },
+     "source": {
+      "item": "14"
+     },
+     "solution": "SD 38.03 → 64.06: up 68.4%; IQR 86 → 94: up 9.30% (6.90% with another quartile method); the SD changes far more."
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "stem": "",
+   "source": {
+    "question": "15",
+    "printed": 85,
+    "pdf": 97
+   },
+   "parts": [
+    {
+     "id": "q15",
+     "label": "",
+     "prompt": "A shop has in its stock 80 rectangular celebrity posters. All of these posters have a width to height ratio of $1 : \\sqrt2$, and their mean perimeter is 231.8 cm. Given that the sum of the squares of the widths is 200 120 cm², find the standard deviation of the widths of the posters.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "s",
+       "kind": "number",
+       "label": "SD =",
+       "suffix": "cm"
+      }
+     ],
+     "key": {
+      "s": {
+       "value": "sqrt(200120/80-(231.8/(2+2sqrt(2)))^2)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "15"
+     },
+     "solution": "Mean width $\\tfrac{231.8}{2(1 + \\sqrt2)} = 48.0$; SD $= \\sqrt{2501.5 - 48.0^2} = 14.0$ cm."
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "stem": "At a village fair, visitors were asked to guess how many sweets are in a glass jar. The best six guesses were 180, 211, 230, 199, 214 and 166.",
+   "source": {
+    "question": "16",
+    "printed": 85,
+    "pdf": 97
+   },
+   "parts": [
+    {
+     "id": "q16a",
+     "label": "a",
+     "prompt": "Show that the mean of these guesses is 200, and use $\\mathrm{SD} = \\sqrt{\\dfrac{\\Sigma(x - \\bar x)^2}{n}}$ to calculate the standard deviation.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "s",
+       "kind": "number",
+       "label": "SD ="
+      }
+     ],
+     "key": {
+      "s": {
+       "value": "sqrt(2774/6)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "16a"
+     },
+     "solution": "Sum 1200, mean 200; $\\Sigma(x - 200)^2 = 2774$: SD 21.5."
+    },
+    {
+     "id": "q16b",
+     "label": "b",
+     "prompt": "The jar actually contained 202 sweets. Without further calculation, write down the mean and the standard deviation of the errors made by these six visitors. Explain why no further calculations are required to do this.",
+     "marks": 4,
+     "inputs": [
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "mean error ="
+      },
+      {
+       "id": "s",
+       "kind": "number",
+       "label": "SD ="
+      },
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Explain…"
+      }
+     ],
+     "key": {
+      "m": {
+       "value": "-2"
+      },
+      "s": {
+       "value": "sqrt(2774/6)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "16b"
+     },
+     "criteria": "B1 mean $-2$. B1 SD 21.5. B1 B1 subtracting 202 changes the mean by $-202$ and leaves the SD unchanged.",
+     "solution": "Errors $= x - 202$: mean $-2$, SD 21.5 — subtracting a constant shifts the mean only."
+    }
+   ]
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "stem": "The number of women in senior management positions at a number of companies was investigated. The number of women at each of the 25 service companies and at each of the 16 industrial companies are denoted by $w_S$ and $w_I$, respectively. The findings are summarised by the totals: $\\Sigma(w_S - 5)^2 = 28$, $\\Sigma(w_S - 5) = 15$, $\\Sigma(w_I - 3)^2 = 12$ and $\\Sigma(w_I - 3) = -4$.",
+   "source": {
+    "question": "17",
+    "printed": 85,
+    "pdf": 97
+   },
+   "parts": [
+    {
+     "id": "q17a",
+     "label": "a",
+     "prompt": "Show that there are, on average, more than twice as many women in senior management positions at the service companies than at the industrial companies.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "17a"
+     },
+     "criteria": "M1 A1 both means. A1 $5.6 > 5.5$.",
+     "solution": "Means $5 + \\tfrac{15}{25} = 5.6$ and $3 - \\tfrac{4}{16} = 2.75$; $5.6 > 2 \\times 2.75$."
+    },
+    {
+     "id": "q17b",
+     "label": "b",
+     "prompt": "Show that $\\Sigma w_S^2 \\ne (\\Sigma w_S)^2$ and that $\\Sigma w_I^2 \\ne (\\Sigma w_I)^2$.",
+     "marks": 5,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "17b"
+     },
+     "criteria": "M1 expands $\\Sigma(w - a)^2$. A1 $\\Sigma w_S = 140$, $\\Sigma w_S^2 = 803$. A1 $\\Sigma w_I = 44$, $\\Sigma w_I^2 = 132$. A1 A1 compares with the squares of the totals.",
+     "solution": "$\\Sigma w_S^2 = 803 \\ne 140^2$; $\\Sigma w_I^2 = 132 \\ne 44^2$."
+    },
+    {
+     "id": "q17c",
+     "label": "c",
+     "prompt": "Find the standard deviation of the number of women in senior management positions at all of these service and industrial companies together.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "s",
+       "kind": "number",
+       "label": "SD ="
+      }
+     ],
+     "key": {
+      "s": {
+       "value": "sqrt(935/41-(184/41)^2)",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "17c"
+     },
+     "solution": "$n = 41$, $\\Sigma w = 184$, $\\Sigma w^2 = 935$: SD 1.63."
+    }
+   ]
+  },
+  {
+   "id": "q18",
+   "number": 18,
+   "stem": "The ages, $a$ years, of the five members of the boy-band AlphaArise are such that $\\Sigma(a - 21)^2 = 11.46$ and $\\Sigma(a - 21) = -6$. The ages, $b$ years, of the seven members of the boy-band BetaBeat are such that $\\Sigma(b - 18)^2 = 10.12$ and $\\Sigma(b - 18) = 0$.",
+   "source": {
+    "question": "18",
+    "printed": 85,
+    "pdf": 97
+   },
+   "parts": [
+    {
+     "id": "q18a",
+     "label": "a",
+     "prompt": "Show that the difference between the mean ages of the boys in the two bands is 1.8 years.",
+     "marks": 3,
+     "inputs": [
+      {
+       "id": "show",
+       "kind": "text",
+       "placeholder": "Your working…"
+      }
+     ],
+     "key": {},
+     "source": {
+      "item": "18a"
+     },
+     "criteria": "M1 A1 both means. A1 difference 1.8.",
+     "solution": "Means $21 - 1.2 = 19.8$ and 18: difference 1.8."
+    },
+    {
+     "id": "q18b",
+     "label": "b",
+     "prompt": "Find the variance of the ages of the 12 members of these two bands.",
+     "marks": 7,
+     "inputs": [
+      {
+       "id": "v",
+       "kind": "number",
+       "label": "variance ="
+      }
+     ],
+     "key": {
+      "v": {
+       "value": "4242.58/12-(225/12)^2",
+       "sf": 3
+      }
+     },
+     "source": {
+      "item": "18b"
+     },
+     "solution": "$\\Sigma a^2 = 1964.46$, $\\Sigma b^2 = 2278.12$: $\\tfrac{4242.58}{12} - \\left(\\tfrac{225}{12}\\right)^2 = 1.99$."
+    }
+   ]
+  }
+ ]
+}

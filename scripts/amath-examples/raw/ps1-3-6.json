@@ -1,0 +1,60 @@
+{
+ "id": "3.6",
+ "complete": true,
+ "problem": [
+  {
+   "text": "For the set of five numbers $3, 9, 15, 24$ and $29$, find:"
+  },
+  {
+   "part": "a",
+   "text": "the standard deviation"
+  },
+  {
+   "part": "b",
+   "text": "which of the five numbers are more than one standard deviation from the mean."
+  }
+ ],
+ "answer": [
+  {
+   "part": "a",
+   "text": "$\\text{Variance} = \\dfrac{\\Sigma x^2}{n} - \\left(\\dfrac{\\Sigma x}{n}\\right)^2$",
+   "note": "We subtract the square of the mean from the mean of the squares to find the variance."
+  },
+  {
+   "text": "$= \\dfrac{3^2 + 9^2 + 15^2 + 24^2 + 29^2}{5} - \\left(\\dfrac{3 + 9 + 15 + 24 + 29}{5}\\right)^2$"
+  },
+  {
+   "text": "$= \\dfrac{1732}{5} - \\left(\\dfrac{80}{5}\\right)^2$"
+  },
+  {
+   "text": "$= 346.4 - 16^2$"
+  },
+  {
+   "text": "$= 90.4$"
+  },
+  {
+   "text": "$\\text{Standard deviation} = \\sqrt{90.4}$",
+   "note": "We take the square root of the variance to find the standard deviation, correct to 3 significant figures."
+  },
+  {
+   "text": "$= 9.51$"
+  },
+  {
+   "part": "b",
+   "text": "$16 - 9.51 = 6.49$",
+   "note": "We find the values that are $9.51$ below and $9.51$ above, using the mean of $16$.",
+   "gap": true
+  },
+  {
+   "text": "$16 + 9.51 = 25.51$"
+  },
+  {
+   "text": "The numbers are $3$ and $29$.",
+   "note": "Identify which of the five numbers are outside the range $6.49 \\leqslant \\text{number} \\leqslant 25.51$."
+  }
+ ],
+ "pages": [
+  78,
+  79
+ ]
+}

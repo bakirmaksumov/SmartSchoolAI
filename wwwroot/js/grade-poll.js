@@ -19,6 +19,9 @@
 (function () {
   'use strict';
 
+  // tr('Your turn'): the text in the user's language (window.t, set by the layout), English otherwise.
+  function tr(s) { var a = arguments; return window.t ? window.t.apply(null, a) : String(s).replace(/\{(\d+)\}/g, function (m, i) { return a[+i + 1]; }); }
+
   var INTERVAL_MS = 1000;
 
   window.GradePoll = {
@@ -40,7 +43,7 @@
           }
 
           if (data.status === 'error') {
-            if (handlers.onError) handlers.onError(data.error || 'Something went wrong. Please try again.');
+            if (handlers.onError) handlers.onError(data.error || tr('Something went wrong. Please try again.'));
             return;
           }
 
@@ -48,7 +51,7 @@
           if (handlers.onDone) handlers.onDone(data.result);
         } catch (err) {
           if (cancelled) return;
-          if (handlers.onError) handlers.onError('Network error. Please check your connection and try again.');
+          if (handlers.onError) handlers.onError(tr('Network error. Please check your connection and try again.'));
         }
       }
 

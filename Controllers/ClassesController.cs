@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
+using SmartSchoolAI.Services.I18n;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SmartSchoolAI.Data;
@@ -17,13 +18,15 @@ namespace SmartSchoolAI.Controllers;
 [Authorize(Roles = "Teacher")]
 public class ClassesController : Controller
 {
-    private readonly AppDbContext           _db;
-    private readonly ClassStatisticsService _stats;
+    private readonly AppDbContext                  _db;
+    private readonly ClassStatisticsService        _stats;
+    private readonly AssignmentDistributionService _distribution;
 
-    public ClassesController(AppDbContext db, ClassStatisticsService stats)
+    public ClassesController(AppDbContext db, ClassStatisticsService stats, AssignmentDistributionService distribution)
     {
-        _db    = db;
-        _stats = stats;
+        _db           = db;
+        _stats        = stats;
+        _distribution = distribution;
     }
 
     private Guid CurrentUserId =>
@@ -58,7 +61,7 @@ public class ClassesController : Controller
     {
         if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(subject))
         {
-            ViewBag.Error = "Name and subject are required.";
+            ViewBag.Error = UiText.L("Name and subject are required.");
             return View();
         }
 
@@ -69,7 +72,7 @@ public class ClassesController : Controller
 
         if (duplicate)
         {
-            ViewBag.Error = "You already have a class with this name in this academic year.";
+            ViewBag.Error = UiText.L("You already have a class with this name in this academic year.");
             return View();
         }
 
@@ -86,7 +89,7 @@ public class ClassesController : Controller
         _db.Classes.Add(newClass);
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = $"Class '{newClass.Name}' created! Invite code: {newClass.InviteCode}";
+        TempData["Success"] = UiText.L("Class '{0}' created! Invite code: {1}", newClass.Name, newClass.InviteCode);
         return RedirectToAction(nameof(Index));
     }
 
@@ -105,7 +108,7 @@ public class ClassesController : Controller
 
         if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(subject))
         {
-            TempData["Error"] = "Name and subject are required.";
+            TempData["Error"] = UiText.L("Name and subject are required.");
             return RedirectToAction(nameof(Details), new { id, tab = "settings" });
         }
 
@@ -118,7 +121,7 @@ public class ClassesController : Controller
 
         if (duplicate)
         {
-            TempData["Error"] = "You already have a class with this name in this academic year.";
+            TempData["Error"] = UiText.L("You already have a class with this name in this academic year.");
             return RedirectToAction(nameof(Details), new { id, tab = "settings" });
         }
 
@@ -130,7 +133,7 @@ public class ClassesController : Controller
         cls.UpdatedAt    = DateTime.UtcNow;
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = $"Class '{cls.Name}' updated.";
+        TempData["Success"] = UiText.L("Class '{0}' updated.", cls.Name);
         return RedirectToAction(nameof(Details), new { id, tab = "settings" });
     }
 
@@ -145,7 +148,7 @@ public class ClassesController : Controller
         cls.Archive();
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = $"Class '{cls.Name}' archived. Restore it any time from the Archived tab.";
+        TempData["Success"] = UiText.L("Class '{0}' archived. Restore it any time from the Archived tab.", cls.Name);
         return RedirectToAction(nameof(Index));
     }
 
@@ -160,12 +163,12 @@ public class ClassesController : Controller
         cls.Restore();
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = $"Class '{cls.Name}' restored.";
+        TempData["Success"] = UiText.L("Class '{0}' restored.", cls.Name);
         return RedirectToAction(nameof(Index));
     }
 
     // GET: /Classes/Students — every student across the teacher's classes.
-    public async Task<IActionResult> Students(Guid? classId = null, string? search = null)
+    public async Task<IActionResult> Students(Guid? classId = null, string? search = null, int? page = null)
     {
         var classes = await _db.Classes
             .AccessibleBy(CurrentUserId)
@@ -201,9 +204,14 @@ public class ClassesController : Controller
             }
         }
 
+        // Ten per page, by name; the class breaks ties so a student in two classes keeps a stable place.
+        var ordered  = rows.OrderBy(r => r.FullName).ThenBy(r => r.ClassName).ThenBy(r => r.StudentId).ToList();
+        var pageInfo = PageInfo.For(page, ordered.Count);
+
         return View(new StudentRosterViewModel
         {
-            Rows            = rows.OrderBy(r => r.FullName).ThenBy(r => r.ClassName).ToList(),
+            Rows            = ordered.Skip((pageInfo.Page - 1) * pageInfo.PageSize).Take(pageInfo.PageSize).ToList(),
+            Page            = pageInfo,
             Classes         = classes,
             SelectedClassId = classId,
             Search          = search
@@ -216,8 +224,8 @@ public class ClassesController : Controller
         || student.FullName.Contains(search, StringComparison.OrdinalIgnoreCase)
         || student.Email.Contains(search, StringComparison.OrdinalIgnoreCase);
 
-    // GET: /Classes/Details/id?tab=assignments|results|students|settings
-    public async Task<IActionResult> Details(Guid id, string tab = "assignments")
+    // GET: /Classes/Details/id?tab=assignments|results|students|settings[&returnUrl=/Assignments/Edit/…]
+    public async Task<IActionResult> Details(Guid id, string tab = "assignments", string? returnUrl = null)
     {
         var cls = await _db.Classes
             .AccessibleBy(CurrentUserId)
@@ -238,7 +246,151 @@ public class ClassesController : Controller
             Class           = cls,
             Tab             = allowed.Contains(tab) ? tab : "assignments",
             StudentStats    = await _stats.ForStudentsAsync(cls),
-            AssignmentStats = await _stats.ForAssignmentsAsync(cls)
+            AssignmentStats = await _stats.ForAssignmentsAsync(cls),
+            PendingRequests = await _distribution.PendingForClassAsync(cls.Id, CurrentUserId),
+            // Only a path inside this site: the "back to your draft" link must never lead elsewhere.
+            ReturnUrl       = !string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null
+        });
+    }
+
+    // POST: /Classes/DecideRequests — the teacher's answer to students who joined after work was given out.
+    // decision=approve gives each chosen (student, assignment) pair the work, with a personal due date where
+    // the teacher changed it in that row (field "due_{requestId}"); decision=decline closes the chosen
+    // requests without giving the work. Requests not chosen stay waiting ("decide later").
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DecideRequests(Guid classId, List<Guid>? requestIds, string decision)
+    {
+        if (await FindOwnedClassAsync(classId) is null) return NotFound();
+
+        var ids = (requestIds ?? new()).Distinct().ToList();
+        if (ids.Count == 0)
+        {
+            TempData["Error"] = UiText.L("Choose at least one student and assignment.");
+            return RedirectToAction(nameof(Details), new { id = classId, tab = "students" });
+        }
+
+        if (decision == "decline")
+        {
+            var declined = await _distribution.DeclineAsync(classId, CurrentUserId, ids);
+            TempData["Success"] = UiText.Current == UiText.English
+                ? (declined.Declined == 1 ? "1 request declined." : $"{declined.Declined} requests declined.")
+                : UiText.L("Requests declined: {0}.", declined.Declined);
+            return RedirectToAction(nameof(Details), new { id = classId, tab = "students" });
+        }
+
+        var decisions = ids.Select(rid =>
+        {
+            var raw = Request.Form[$"due_{rid}"].ToString();
+            DateTime? due = DateTime.TryParse(raw, System.Globalization.CultureInfo.InvariantCulture,
+                                              System.Globalization.DateTimeStyles.None, out var parsed)
+                ? SchoolTime.ToUtc(parsed) : null;
+            return new AssignmentDistributionService.Decision(rid, due);
+        }).ToList();
+
+        var outcome = await _distribution.ApproveAsync(classId, CurrentUserId, decisions);
+
+        if (outcome.Approved > 0)
+        {
+            var students    = outcome.Students == 1 ? "1 student" : $"{outcome.Students} students";
+            var assignments = outcome.Assignments == 1 ? "1 assignment" : $"{outcome.Assignments} assignments";
+            TempData["Success"] = UiText.Current != UiText.English
+                ? (outcome.Assignments == 1
+                    ? UiText.L("Assigned to students: {0}.", outcome.Students)
+                    : UiText.L("Requests approved: {0} · students: {1} · assignments: {2}.", outcome.Approved, outcome.Students, outcome.Assignments))
+                : outcome.Assignments == 1
+                ? $"Assigned to {students}."
+                : $"Approved {(outcome.Approved == 1 ? "1 request" : $"{outcome.Approved} requests")}: {students} · {assignments}.";
+        }
+        if (outcome.Notes.Count > 0 || outcome.Approved == 0)
+            TempData["Error"] = outcome.Notes.Count > 0
+                ? UiText.L("Not approved:") + " " + string.Join(" ", outcome.Notes)
+                : UiText.L("Nothing was approved.");
+
+        return RedirectToAction(nameof(Details), new { id = classId, tab = "students" });
+    }
+
+    // GET: /Classes/StudentWork?studentId=…[&classId=…][&returnUrl=…] — one student's assignments and work
+    // across the classes this teacher can see.
+    public async Task<IActionResult> StudentWork(Guid studentId, Guid? classId = null, string? returnUrl = null)
+    {
+        var classes = await _db.Classes
+            .AccessibleBy(CurrentUserId)
+            .Where(c => c.ClassStudents.Any(cs => cs.StudentId == studentId))
+            .OrderBy(c => c.Name)
+            .ToListAsync();
+
+        // Only a student in one of this teacher's classes can be looked at.
+        if (classes.Count == 0) return NotFound();
+
+        var student = await _db.Users.FirstOrDefaultAsync(u => u.Id == studentId);
+        if (student is null) return NotFound();
+
+        var classIds = classes.Select(c => c.Id).ToList();
+        if (classId is { } cid && !classIds.Contains(cid)) classId = null;
+        var shownClassIds = classId is { } only ? new List<Guid> { only } : classIds;
+
+        var enrollments = await _db.AssignmentStudents
+            .Include(x => x.Assignment).ThenInclude(a => a.Class)
+            .Where(x => x.StudentId == studentId && shownClassIds.Contains(x.Assignment.ClassId))
+            .ToListAsync();
+
+        var pending = await _db.LateJoinRequests
+            .Include(r => r.Assignment).ThenInclude(a => a.Class)
+            .Where(r => r.StudentId == studentId && r.Status == LateJoinRequestStatus.Pending
+                     && shownClassIds.Contains(r.Assignment.ClassId))
+            .ToListAsync();
+
+        var assignmentIds = enrollments.Select(e => e.AssignmentId).ToList();
+        var results = await _db.StudentResults
+            .Include(r => r.StudentAnswers)
+            .Where(r => r.StudentId == studentId && assignmentIds.Contains(r.AssignmentId))
+            .ToListAsync();
+
+        var now  = DateTime.UtcNow;
+        var rows = enrollments.Select(e =>
+        {
+            var mine      = results.Where(r => r.AssignmentId == e.AssignmentId).OrderByDescending(r => r.AttemptNumber).ToList();
+            var latest    = mine.FirstOrDefault(r => r.IsSubmitted);
+            var needs     = mine.Any(ReviewRules.Needs);
+            var due       = e.DueDateOverride ?? e.Assignment.Deadline;
+            var opens     = e.StartDateOverride ?? e.Assignment.AvailableFrom;
+            var status    = needs                                                   ? "Needs review"
+                          : latest?.TeacherReviewedAt != null                       ? "Reviewed"
+                          : latest is not null                                      ? "Submitted"
+                          : e.Assignment.Status != AssignmentStatus.Active          ? "Closed"
+                          : mine.Any()                                              ? "In progress"
+                          : opens.HasValue && opens.Value > now                     ? "Not open yet"
+                          : due.HasValue && due.Value < now && !e.Assignment.AllowLateSubmission ? "Overdue"
+                          :                                                           "Assigned";
+            return new StudentWorkRow
+            {
+                Assignment  = e.Assignment,
+                Due         = due,
+                PersonalDue = e.DueDateOverride.HasValue,
+                Status      = status,
+                Latest      = latest,
+                NeedsReview = needs
+            };
+        })
+        .Concat(pending.Where(r => !assignmentIds.Contains(r.AssignmentId)).Select(r => new StudentWorkRow
+        {
+            Assignment = r.Assignment,
+            Due        = r.Assignment.Deadline,
+            Status     = "Awaiting approval"
+        }))
+        .OrderByDescending(r => r.Assignment.CreatedAt)
+        .ToList();
+
+        return View(new StudentWorkViewModel
+        {
+            Student   = student,
+            Rows      = rows,
+            Classes   = classes,
+            ClassId   = classId,
+            ReturnUrl = !string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl)
+                            ? returnUrl
+                            : classId is { } back ? $"/Classes/Details/{back}?tab=students" : "/Classes/Students"
         });
     }
 
@@ -256,14 +408,14 @@ public class ClassesController : Controller
 
         if (enrollment is null)
         {
-            TempData["Error"] = "Student not found in this class.";
+            TempData["Error"] = UiText.L("Student not found in this class.");
             return BackToStudents(classId, returnTo);
         }
 
         _db.ClassStudents.Remove(enrollment);
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = "Student removed from the class.";
+        TempData["Success"] = UiText.L("Student removed from the class.");
         return BackToStudents(classId, returnTo);
     }
 
@@ -277,7 +429,7 @@ public class ClassesController : Controller
 
         if (string.IsNullOrWhiteSpace(fullName) || string.IsNullOrWhiteSpace(email))
         {
-            TempData["Error"] = "Name and email are required.";
+            TempData["Error"] = UiText.L("Name and email are required.");
             return BackToStudents(classId, returnTo);
         }
 
@@ -288,7 +440,7 @@ public class ClassesController : Controller
 
         if (emailTaken)
         {
-            TempData["Error"] = "That email is already used by another account.";
+            TempData["Error"] = UiText.L("That email is already used by another account.");
             return BackToStudents(classId, returnTo);
         }
 
@@ -297,7 +449,7 @@ public class ClassesController : Controller
         student.UpdatedAt = DateTime.UtcNow;
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = $"{student.FullName}'s details were updated.";
+        TempData["Success"] = UiText.L("{0}'s details were updated.", student.FullName);
         return BackToStudents(classId, returnTo);
     }
 
@@ -311,7 +463,7 @@ public class ClassesController : Controller
 
         if (string.IsNullOrWhiteSpace(newPassword) || newPassword.Length < 8)
         {
-            TempData["Error"] = "The new password must be at least 8 characters.";
+            TempData["Error"] = UiText.L("The new password must be at least 8 characters.");
             return BackToStudents(classId, returnTo);
         }
 
@@ -319,6 +471,8 @@ public class ClassesController : Controller
         student.MustChangePassword = true;
         student.UpdatedAt          = DateTime.UtcNow;
         await _db.SaveChangesAsync();
+        // The student's open sessions end now: their password fingerprint changed.
+        AccountStatusGuard.Forget(HttpContext.RequestServices.GetRequiredService<Microsoft.Extensions.Caching.Memory.IMemoryCache>(), student.Id);
 
         // Kept out of the generic Success/Error flash keys so the plaintext
         // password isn't casually mixed in with routine "Saved!" banners —
@@ -349,13 +503,13 @@ public class ClassesController : Controller
 
         if (teacher is null)
         {
-            TempData["Error"] = "No teacher account found with that email.";
+            TempData["Error"] = UiText.L("No teacher account found with that email.");
             return RedirectToAction(nameof(Details), new { id = classId, tab = "settings" });
         }
 
         if (teacher.Id == cls.TeacherId)
         {
-            TempData["Error"] = "That teacher already owns this class.";
+            TempData["Error"] = UiText.L("That teacher already owns this class.");
             return RedirectToAction(nameof(Details), new { id = classId, tab = "settings" });
         }
 
@@ -364,14 +518,14 @@ public class ClassesController : Controller
 
         if (alreadyAdded)
         {
-            TempData["Error"] = $"{teacher.FullName} is already a co-teacher on this class.";
+            TempData["Error"] = UiText.L("{0} is already a co-teacher on this class.", teacher.FullName);
             return RedirectToAction(nameof(Details), new { id = classId, tab = "settings" });
         }
 
         _db.ClassTeachers.Add(new ClassTeacher { ClassId = classId, TeacherId = teacher.Id });
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = $"{teacher.FullName} added as a co-teacher.";
+        TempData["Success"] = UiText.L("{0} added as a co-teacher.", teacher.FullName);
         return RedirectToAction(nameof(Details), new { id = classId, tab = "settings" });
     }
 
@@ -390,7 +544,7 @@ public class ClassesController : Controller
         {
             _db.ClassTeachers.Remove(link);
             await _db.SaveChangesAsync();
-            TempData["Success"] = "Co-teacher removed.";
+            TempData["Success"] = UiText.L("Co-teacher removed.");
         }
 
         return RedirectToAction(nameof(Details), new { id = classId, tab = "settings" });
@@ -418,7 +572,7 @@ public class ClassesController : Controller
         cls.UpdatedAt          = DateTime.UtcNow;
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = "Accessibility settings updated.";
+        TempData["Success"] = UiText.L("Accessibility settings updated.");
         return RedirectToAction(nameof(Details), new { id = classId, tab = "settings" });
     }
 
@@ -439,7 +593,7 @@ public class ClassesController : Controller
         cls.UpdatedAt        = DateTime.UtcNow;
         await _db.SaveChangesAsync();
 
-        TempData["Success"] = "Languages updated.";
+        TempData["Success"] = UiText.L("Languages updated.");
         return RedirectToAction(nameof(Details), new { id = classId, tab = "settings" });
     }
 
@@ -450,9 +604,17 @@ public class ClassesController : Controller
     /// action came from there, otherwise the class page's Students tab.
     /// </summary>
     private IActionResult BackToStudents(Guid classId, string? returnTo)
-        => returnTo == "roster"
-            ? RedirectToAction(nameof(Students))
-            : RedirectToAction(nameof(Details), new { id = classId, tab = "students" });
+    {
+        if (returnTo != "roster")
+            return RedirectToAction(nameof(Details), new { id = classId, tab = "students" });
+
+        // Back to the same page and filters of the roster (a page left empty shows the one before it).
+        var back = Request.HasFormContentType ? Request.Form["returnUrl"].ToString() : null;
+        return !string.IsNullOrEmpty(back) && Url.IsLocalUrl(back) &&
+               back.StartsWith("/Classes/Students", StringComparison.OrdinalIgnoreCase)
+            ? LocalRedirect(back)
+            : RedirectToAction(nameof(Students));
+    }
 
     /// <summary>
     /// Loads a student only if they are enrolled in a class this teacher owns or

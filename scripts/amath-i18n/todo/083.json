@@ -1,0 +1,254 @@
+{
+ "glossary": {
+  "continuous random variable": {
+   "uz": "uzluksiz tasodifiy miqdor",
+   "ru": "непрерывная случайная величина"
+  },
+  "significant figures": {
+   "uz": "qiymatli raqamlar",
+   "ru": "значащие цифры"
+  },
+  "normal (to a curve)": {
+   "uz": "normal",
+   "ru": "нормаль"
+  },
+  "normal distribution": {
+   "uz": "normal taqsimot",
+   "ru": "нормальное распределение"
+  },
+  "standard deviation": {
+   "uz": "standart chetlanish",
+   "ru": "стандартное отклонение"
+  },
+  "random variable": {
+   "uz": "tasodifiy miqdor",
+   "ru": "случайная величина"
+  },
+  "combination": {
+   "uz": "guruhlash",
+   "ru": "сочетание"
+  },
+  "probability": {
+   "uz": "ehtimollik",
+   "ru": "вероятность"
+  },
+  "expectation": {
+   "uz": "matematik kutilma",
+   "ru": "математическое ожидание"
+  },
+  "standardise": {
+   "uz": "standartlashtirmoq",
+   "ru": "стандартизировать"
+  },
+  "deviation": {
+   "uz": "chetlanish",
+   "ru": "отклонение"
+  },
+  "at random": {
+   "uz": "tasodifiy ravishda",
+   "ru": "случайным образом"
+  },
+  "parameter": {
+   "uz": "parametr",
+   "ru": "параметр"
+  },
+  "more than": {
+   "uz": "dan ko‘p",
+   "ru": "больше"
+  },
+  "exit test": {
+   "uz": "yakuniy test",
+   "ru": "итоговый тест"
+  },
+  "equation": {
+   "uz": "tenglama",
+   "ru": "уравнение"
+  },
+  "variable": {
+   "uz": "o‘zgaruvchi",
+   "ru": "переменная"
+  },
+  "constant": {
+   "uz": "o‘zgarmas",
+   "ru": "постоянная"
+  },
+  "interval": {
+   "uz": "oraliq",
+   "ru": "промежуток"
+  },
+  "function": {
+   "uz": "funksiya",
+   "ru": "функция"
+  },
+  "distance": {
+   "uz": "masofa",
+   "ru": "расстояние"
+  },
+  "variance": {
+   "uz": "dispersiya",
+   "ru": "дисперсия"
+  },
+  "exercise": {
+   "uz": "mashq",
+   "ru": "упражнение"
+  },
+  "working": {
+   "uz": "yechim jarayoni",
+   "ru": "ход решения"
+  },
+  "period": {
+   "uz": "davr",
+   "ru": "период"
+  },
+  "sample": {
+   "uz": "tanlanma",
+   "ru": "выборка"
+  },
+  "hence": {
+   "uz": "bundan foydalanib",
+   "ru": "отсюда"
+  },
+  "event": {
+   "uz": "hodisa",
+   "ru": "событие"
+  },
+  "root": {
+   "uz": "ildiz",
+   "ru": "корень"
+  },
+  "data": {
+   "uz": "ma’lumotlar",
+   "ru": "данные"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t09144": "The weekly distance, in kilometres, driven by Mr Parry has a normal distribution with mean 512 and standard deviation 62. Independently, the weekly distance, in kilometres, driven by Mrs Parry has a normal distribution with mean 89 and standard deviation 7.4.",
+  "t09145": "Find the probability that, in a randomly chosen week, Mr Parry drives more than five times as far as Mrs Parry.",
+  "t09146": "Find the mean and standard deviation of the total of the weekly distances, in miles, driven by Mr Parry and Mrs Parry. Use the approximation 8 kilometres = 5 miles.",
+  "t09147": "miles",
+  "t09148": "Total 601 km, SD 62.44 km; × ⟦0⟧: 376 miles, 39.0 miles.",
+  "t09149": "Random variables ⟦0⟧ and ⟦1⟧ are related by ⟦2⟧, where ⟦3⟧ and ⟦4⟧ are constants and ⟦5⟧. The standard deviation of ⟦6⟧ is twice the standard deviation of ⟦7⟧. The mean of ⟦8⟧ is 7.92 and is 0.8 more than the mean of ⟦9⟧. Find the values of ⟦10⟧ and ⟦11⟧.",
+  "t09150": "Random variables ⟦0⟧ and ⟦1⟧ are such that ⟦2⟧ and ⟦3⟧. It is given that ⟦4⟧. Find ⟦5⟧.",
+  "t09151": "Hence, find ⟦0⟧.",
+  "t09152": "Expectation and variance of aX + b; sums and differences of independent random variables; linear combinations of normal and of Poisson variables.",
+  "t09153": "Totals, differences and rescalings of random quantities — the mass of a box of eggs, the difference between two jumps, a cost in cents from a time in minutes — have means and variances that follow simple rules. When the parts are normal (or Poisson), so is the combination.",
+  "t09154": "use ⟦0⟧ and ⟦1⟧",
+  "t09155": "use ⟦0⟧ and ⟦1⟧ for independent ⟦2⟧",
+  "t09156": "tell apart ⟦0⟧ and ⟦1⟧",
+  "t09157": "find probabilities for linear combinations of normal variables",
+  "t09158": "add independent Poisson variables",
+  "t09159": "minutes",
+  "t09160": "The distribution of one competitor’s race time, N(154.1, 32.66), and the narrower distribution of the mean of 12 race times",
+  "t09161": "one race time",
+  "t09162": "mean of 12",
+  "t09163": "Variances add for a sum, so the mean of 12 has variance ⟦0⟧.",
+  "t09164": "Linear function",
+  "t09165": "Rescaling and shifting a random variable.",
+  "t09166": "Independent sum",
+  "t09167": "Means add; variances add.",
+  "t09168": "Difference",
+  "t09169": "Means subtract; variances still add.",
+  "t09170": "Repeated observations",
+  "t09171": "Variance ⟦0⟧ — not the same as ⟦1⟧, whose variance is ⟦2⟧.",
+  "t09172": "Poisson sums",
+  "t09173": "Independent Poisson variables combine.",
+  "t09174": "Mean and variance, and the normal table.",
+  "t09175": "⟦0⟧. Find ⟦1⟧.",
+  "t09176": "Multiply by ⟦0⟧.",
+  "t09177": "Find ⟦0⟧ from the table.",
+  "t09178": "Find the standard deviation of a variable with variance 26.44, to 3 s.f.",
+  "t09179": "Square root.",
+  "t09180": "Expectation and variance",
+  "t09181": "Shifting a variable moves its mean but not its spread; scaling multiplies the mean by ⟦0⟧ and the variance by ⟦1⟧.",
+  "t09182": "Unit changes",
+  "t09183": "°F ⟦0⟧°C ⟦1⟧: mean ⟦2⟧ plus 32, SD ⟦3⟧.",
+  "t09184": "Costs",
+  "t09185": "Fixed charge ⟦0⟧ rate × time.",
+  "t09186": "Finding ⟦0⟧ and ⟦1⟧",
+  "t09187": "Two facts about means and SDs give two equations.",
+  "t09188": "Temperatures",
+  "t09189": "Temperatures have mean 22.5 °C and SD 3.5 °C. Find the mean and SD in °F, using ⟦0⟧.",
+  "t09190": "Mean ⟦0⟧",
+  "t09191": "Scale and shift.",
+  "t09192": "SD ⟦0⟧",
+  "t09193": "Shift has no effect.",
+  "t09194": "Hire costs 300 cents plus 4 cents a minute; time has mean 95 and SD 28 minutes. Find the SD of the cost.",
+  "t09195": "⟦0⟧ cents.",
+  "t09196": "Sum and difference of independent random variables",
+  "t09197": "For independent variables, means combine as you would expect, but variances always add — a difference is no less uncertain than a sum.",
+  "t09198": "Independence needed",
+  "t09199": "The variance rule requires independent variables.",
+  "t09200": "Repeated values",
+  "t09201": "⟦0⟧: variance ⟦1⟧.",
+  "t09202": "Multiple",
+  "t09203": "⟦0⟧: variance ⟦1⟧.",
+  "t09204": "Totals of people",
+  "t09205": "Five hirers: mean ⟦0⟧, SD ⟦1⟧.",
+  "t09206": "⟦0⟧, ⟦1⟧. ⟦2⟧ is the sum of four independent values of ⟦3⟧ and ⟦4⟧ (independent of ⟦5⟧). Find ⟦6⟧ and ⟦7⟧.",
+  "t09207": "Four values.",
+  "t09208": "Variances add.",
+  "t09209": "Find the SD of the total amount paid by 5 independent hirers (cost SD 112 cents each), to 3 s.f.",
+  "t09210": "⟦0⟧ cents.",
+  "t09211": "Subtracting variances",
+  "t09212": "Variances add for differences too: ⟦0⟧.",
+  "t09213": "⟦0⟧, ⟦1⟧, independent. ⟦2⟧",
+  "t09214": "Working with normal distributions",
+  "t09215": "Any linear combination of independent normal variables is normal, so find its mean and variance and standardise.",
+  "t09216": "Comparisons",
+  "t09217": "“⟦0⟧ more than twice ⟦1⟧” is ⟦2⟧.",
+  "t09218": "Boxes",
+  "t09219": "Twelve eggs plus packaging: sum of 13 independent masses.",
+  "t09220": "Means of samples",
+  "t09221": "Unknown parameters",
+  "t09222": "Use ⟦0⟧ on the combined distribution.",
+  "t09223": "A large bag versus two small",
+  "t09224": "⟦0⟧ and ⟦1⟧. Find ⟦2⟧.",
+  "t09225": "Eggs are ⟦0⟧ g; packaging ⟦1⟧ g. Find P(a box of 12 eggs with packaging weighs more than 790 g).",
+  "t09226": "Total ⟦0⟧.",
+  "t09227": "Linear combinations of Poisson distributions",
+  "t09228": "The sum of independent Poisson variables is Poisson, with the means added.",
+  "t09229": "Only sums",
+  "t09230": "⟦0⟧ or ⟦1⟧ are not Poisson (values or variances don’t fit).",
+  "t09231": "Different sources",
+  "t09232": "Calls to two lines: add the rates.",
+  "t09233": "Different intervals",
+  "t09234": "Scale each rate first, then add.",
+  "t09235": "Mean and variance of ⟦0⟧ are both ⟦1⟧.",
+  "t09236": "Two kinds of fault",
+  "t09237": "Faults of type A are ⟦0⟧ per metre and type B ⟦1⟧ per metre, independently. Find P(no faults in 1 metre).",
+  "t09238": "Total ⟦0⟧",
+  "t09239": "Add the means.",
+  "t09240": "Zero faults.",
+  "t09241": "Is ⟦0⟧ Poisson when ⟦1⟧?",
+  "t09242": "Yes, Po(6)",
+  "t09243": "No — its variance 12 is not its mean 6",
+  "t09244": "Compare mean and variance.",
+  "t09245": "linear combinations of independent normals are normal",
+  "t09246": "For a random variable ⟦0⟧ and constant ⟦1⟧:\n⟦2⟧ and ⟦3⟧",
+  "t09247": "For a random variable ⟦0⟧ and constant ⟦1⟧:\n⟦2⟧ and ⟦3⟧",
+  "t09248": "For a random variable ⟦0⟧ and constants ⟦1⟧ and ⟦2⟧:\n⟦3⟧ and ⟦4⟧",
+  "t09249": "For two independent random variables ⟦0⟧ and ⟦1⟧:\n⟦2⟧ and ⟦3⟧",
+  "t09250": "For two independent random variables ⟦0⟧ and ⟦1⟧ and constants ⟦2⟧ and ⟦3⟧:\n⟦4⟧ and ⟦5⟧\nThese results can be extended to any number of independent random variables.",
+  "t09251": "If a continuous random variable ⟦0⟧ has a normal distribution, then ⟦1⟧, where ⟦2⟧ and ⟦3⟧ are constants, also has a normal distribution.\nIf continuous random variables ⟦4⟧ and ⟦5⟧ have independent normal distributions, then ⟦6⟧, where ⟦7⟧ and ⟦8⟧ are constants, has a normal distribution.",
+  "t09252": "If ⟦0⟧ and ⟦1⟧ have independent Poisson distributions, then ⟦2⟧ has a Poisson distribution.\nIf ⟦3⟧ and ⟦4⟧, then ⟦5⟧.\nThis result can be extended to any number of independent Poisson distributions.",
+  "t09253": "Exit test · The Poisson distribution",
+  "t09254": "The End-of-chapter review exercise of the coursebook. Give probabilities to 3 significant figures; choose conclusions and meanings from the options; written conditions and comments are marked by your teacher.",
+  "t09255": "A shop sells a particular item at the rate of four per week. Assuming that items are sold independently and at random, find the probability of the following events.",
+  "t09256": "Exactly three items are sold in a randomly chosen week.",
+  "t09257": "Po(4): ⟦0⟧.",
+  "t09258": "Three or more items are sold in a randomly chosen week.",
+  "t09259": "Exactly six items are sold in a randomly chosen 2-week period.",
+  "t09260": "Po(8): 0.122.",
+  "t09261": "Six or more items are sold in a randomly chosen 2-week period.",
+  "t09262": "The numbers of email enquiries received by an online retailer over a period of 160 days are as follows.",
+  "t09263": "Find the mean and variance and use these to comment on whether the data are consistent with a Poisson distribution. What other values could you calculate to help you decide?",
+  "t09264": "Comment…",
+  "t09265": "B1 mean 3.425. B1 variance 3.21. B1 close, so Poisson is appropriate. B1 compare expected Poisson frequencies with the data.",
+  "t09266": "Mean 3.425, variance 3.21: close, so a Poisson model is reasonable; expected frequencies could be compared.",
+  "t09267": "Assuming that the number of emails follows a Poisson distribution with mean 3.4, what is the probability of receiving between four and eight emails, inclusive, on any particular day?"
+ }
+}

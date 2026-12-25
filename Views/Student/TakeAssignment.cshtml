@@ -6,7 +6,11 @@
     var assignment = ViewBag.Assignment as SmartSchoolAI.Models.Assignment;
     var attemptNum = (int)ViewBag.AttemptNumber;
     var isPreview  = ViewBag.IsPreview as bool? ?? false;
+    var isSimulator = ViewBag.IsSimulator is true;
     var instantFeedback = assignment?.ShowsInstantFeedback == true;
+    // The questions in the student's language (StudentController.TakeAssignment); past-paper questions are not in it.
+    var shownText = ViewBag.ShownText as IReadOnlyDictionary<int, (string? Title, string? Explanation)>
+                    ?? new Dictionary<int, (string? Title, string? Explanation)>();
 
     var voiceEnabled       = assignment?.Class?.VoiceEnabled == true;
     var translationEnabled = assignment?.Class?.TranslationEnabled == true;
@@ -34,7 +38,7 @@
     var textTypes = new HashSet<string> { "0", "2", "3", "ShortAnswer", "OpenText", "FillInTheBlank" };
     // Everything else (math, graphing, etc.) falls through to text input
 
-    string GetTypeLabel(string t) => t switch {
+    string GetTypeLabel(string t) => T[t switch {
         "0"  => "Short Answer",
         "1"  => "Multiple Choice",
         "2"  => "Fill in the Blank",
@@ -50,7 +54,7 @@
         "12" => "Protractor",
         "13" => "Fraction Model",
         _    => t
-    };
+    }];
 
     // A question referenced by another question's GroupId (e.g. "Q2" above
     // subpoints "2a"/"2b") is a non-answerable group header — shown for
@@ -114,7 +118,7 @@
   <link rel="stylesheet" href="~/css/take-assignment.css" asp-append-version="true" />
   <link rel="stylesheet" href="~/css/handwriting.css" asp-append-version="true" />
   <link rel="stylesheet" href="~/css/waiting-game.css" asp-append-version="true" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css" integrity="sha384-6LFfkTKLRlzFtgx8xsWyBdKGpcMMQTkv+dB7rAbugeJAu1Ym2q1Aji1cjHBG12Xh" crossorigin="anonymous" />
 }
 
 <!-- WIUT Header with Focus Mode Button -->
@@ -122,11 +126,11 @@
   <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
     <div>
       <h3 class="fw-bold text-white mb-1"><i class="bx bx-pencil me-2"></i>@assignment?.Title</h3>
-      <p class="text-white-50 mb-0">Attempt #@attemptNum · @Model.Count Questions</p>
+      <p class="text-white-50 mb-0">@T["Attempt #{0}", attemptNum] · @T["{0} Questions", Model.Count(q => string.IsNullOrEmpty(q.Id) || !Model.Any(x => x.GroupId == q.Id))]</p>
     </div>
     <div class="d-flex gap-2">
       <button type="button" class="btn btn-outline-light btn-sm" id="btnFocusMode" onclick="toggleFocusMode()">
-        <i class="bx bx-fullscreen me-1"></i> Focus Mode
+        <i class="bx bx-fullscreen me-1"></i> @T["Focus Mode"]
       </button>
     </div>
   </div>
@@ -141,11 +145,11 @@
     if (sidebar && sidebar.style.display !== 'none') {
       sidebar.style.display = 'none';
       if (navbar) navbar.style.display = 'none';
-      btn.innerHTML = '<i class="bx bx-exit-fullscreen me-1"></i> Exit Focus';
+      btn.innerHTML = '<i class="bx bx-exit-fullscreen me-1"></i> ' + window.t('Exit Focus');
     } else if (sidebar) {
       sidebar.style.display = '';
       if (navbar) navbar.style.display = '';
-      btn.innerHTML = '<i class="bx bx-fullscreen me-1"></i> Focus Mode';
+      btn.innerHTML = '<i class="bx bx-fullscreen me-1"></i> ' + window.t('Focus Mode');
     }
   }
 </script>
@@ -155,38 +159,49 @@
   @if (isPreview)
   {
     <a href="/Assignments/Edit/@assignment?.Id" class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1">
-      <i class="bx bx-arrow-back"></i> Back to editor
+      <i class="bx bx-arrow-back"></i> @T["Back to editor"]
     </a>
-    <span class="badge bg-label-warning"><i class="bx bx-show me-1"></i>Preview</span>
+    <span class="badge bg-label-warning"><i class="bx bx-show me-1"></i>@T["Preview"]</span>
   }
   else
   {
     <a asp-action="Index" asp-controller="Student" class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1">
-      <i class="bx bx-arrow-back"></i> Back
+      <i class="bx bx-arrow-back"></i> @T["Back"]
     </a>
   }
   <span class="fw-semibold text-truncate" style="max-width:280px;">@assignment?.Title</span>
   @if (assignment?.Type == SmartSchoolAI.Models.AssignmentType.Homework)
   {
-    <span class="badge bg-label-primary">Homework</span>
+    <span class="badge bg-label-primary">@T["Homework"]</span>
   }
   else
   {
-    <span class="badge bg-label-info">Classroom Practice</span>
+    <span class="badge bg-label-info">@T["Classroom Practice"]</span>
   }
-  <div class="ms-auto">
-    <button type="button" class="btn btn-sm btn-outline-primary" onclick="openTutorial()">
-      <i class="bx bx-help-circle me-1"></i>Tutorial
-    </button>
+  <div class="ms-auto d-flex flex-wrap gap-2">
+    @if (!isPreview && !isSimulator)
+    {
+      <partial name="_StudentSimulatorLaunchButton" model="@("take-assignment")" />
+    }
+    @if (assignment?.AllowAiTutor != false)
+    {
+      <button type="button" class="btn btn-sm btn-outline-primary" onclick="openTutorial()" id="openTutorialBtn">
+        <i class="bx bx-help-circle me-1"></i>@T["Tutorial"]
+      </button>
+    }
+    else
+    {
+      <span class="badge bg-label-secondary" id="aiTutorOff"><i class="bx bx-block me-1"></i>@T["AI Tutor is off for this work"]</span>
+    }
   </div>
 </div>
 
 <!-- Shown when this same assignment is detected open in another browser tab —
      see the 'storage' event listener in take-assignment.js. Hidden by default. -->
 <div id="otherTabWarning" class="alert alert-warning py-2 px-3 mb-3 small d-none d-flex align-items-center justify-content-between gap-2" role="status">
-  <span><i class="bx bx-duplicate me-1"></i>This assignment is also open in another tab. Answering in both at once can overwrite each other's work.</span>
+  <span><i class="bx bx-duplicate me-1"></i>@T["This assignment is also open in another tab. Answering in both at once can overwrite each other's work."]</span>
   <button type="button" class="btn btn-sm btn-outline-warning flex-shrink-0" onclick="location.reload()">
-    Reload to sync
+    @T["Reload to sync"]
   </button>
 </div>
 
@@ -195,34 +210,46 @@
 {
   <div class="alert alert-warning py-2 px-3 mb-3 small d-flex align-items-center gap-2">
     <i class="bx bx-info-circle"></i>
-    <span>Preview mode — this is exactly what students see. Answering and submitting are disabled here.</span>
+    <span>@T["Preview mode — this is exactly what students see. Answering and submitting are disabled here."]</span>
   </div>
 }
 <p class="text-muted mb-3 small">
   @if (assignment?.AllowsUnlimitedAttempts == true)
   {
-    <span><i class="bx bx-refresh me-1"></i>Practice — keep trying until you get it</span>
+    <span><i class="bx bx-refresh me-1"></i>@T["Practice — keep trying until you get it"]</span>
   }
   else
   {
-    <span>Attempt @attemptNum of @assignment?.MaxAttempts</span>
+    <span>@T["Attempt {0} of {1}", attemptNum, assignment?.MaxAttempts]</span>
   }
-  @if (assignment?.Deadline.HasValue == true)
+  @{ var myDue = ViewBag.MyDue as DateTime? ?? assignment?.Deadline; var personalDue = ViewBag.PersonalDue as bool? ?? false; }
+  @if (myDue.HasValue)
   {
-    <span class="ms-2">· Due: @assignment.Deadline.Value.ToString("dd MMM yyyy HH:mm")</span>
+    <span class="ms-2" id="myDue">· @(personalDue ? T["Your deadline:"] + " " : "")@SmartSchoolAI.Services.StudentWork.DueText(myDue, DateTime.UtcNow) <span class="text-muted">(@SmartSchoolAI.Services.SchoolTime.Label)</span></span>
+  }
+  @if (!isPreview)
+  {
+    <span class="ms-2 draft-status" id="draftStatus" role="status" aria-live="polite"></span>
   }
 </p>
+@if (!isPreview)
+{
+  @* Said before the work starts: what the activity log records, and what it never does. *@
+  <p class="small text-muted mb-3" id="activityNotice">
+    <i class="bx bx-info-circle me-1" aria-hidden="true"></i>@T["Your teacher can see when you copy or paste in this assignment and when you ask for hints or use the AI Tutor — not what you copy, paste or write to the tutor."]
+  </p>
+}
 
 <!-- ── QUESTION NAV PILLS ────────────────────────────────────────────── -->
 <div class="card mb-4">
   <div class="card-body py-2 px-3">
     <div class="question-nav">
-      <button type="button" class="nav-btn prev-next-btn" id="prevBtn" disabled>Previous</button>
+      <button type="button" class="nav-btn prev-next-btn" id="prevBtn" disabled>@T["Previous"]</button>
       @foreach (var lead in pageLeads)
       {
         <button type="button" class="nav-btn @(lead == pageLeads[0] ? "active" : "")" data-idx="@lead">@displayLabel[lead]</button>
       }
-      <button type="button" class="nav-btn prev-next-btn" id="nextBtn">Next</button>
+      <button type="button" class="nav-btn prev-next-btn" id="nextBtn">@T["Next"]</button>
     </div>
   </div>
 </div>
@@ -232,12 +259,23 @@
       data-anti-paste="@(assignment?.AntiCopyPaste == true ? "true" : "false")">
   @Html.AntiForgeryToken()
   <input type="hidden" name="assignmentId" value="@assignment?.Id" id="assignmentId" />
+  @* One key per press of Submit: a retry with the same key gets the attempt already saved, never a new one. *@
+  <input type="hidden" name="submissionKey" value="@Guid.NewGuid()" id="submissionKey" />
+  <input type="hidden" id="attemptNumber" value="@attemptNum" />
+  @* The attempt in progress as saved on the server (any device), restored by take-assignment.js. *@
+  <script type="application/json" id="serverDraft">@Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.ServerDraft as Dictionary<string, string> ?? new()))</script>
 
   @* Hidden inputs for all questions — synced by JS *@
   @for (int i = 0; i < Model.Count; i++)
   {
     <input type="hidden" name="q_@i" id="hidden_q_@i" data-header="@(isGroupHeader[i] ? "true" : "false")" value="" />
     <input type="hidden" name="work_@i" id="hidden_work_@i" value="" />
+    @if (Model[i].RequireDrawing && !isGroupHeader[i])
+    {
+      @* The strokes stay in the browser (draft only); the finished picture is what gets submitted. *@
+      <input type="hidden" id="hidden_sketch_@i" value="" />
+      <input type="hidden" name="sketchpng_@i" id="sketchpng_@i" value="" />
+    }
   }
 
   <!-- ── QUESTION PANELS (one per question, only active is visible) ──── -->
@@ -272,24 +310,41 @@
         <!-- Question Header -->
         <div class="question-header">
           <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
-            <span class="fw-semibold">Question @displayLabel[i]</span>
+            <span class="fw-semibold">@T["Question {0}", displayLabel[i]]</span>
             @if (!isGroupHeader[i])
             {
-              <span class="badge bg-label-secondary">@qTypeLabel</span>
+              <span class="d-flex flex-wrap align-items-center gap-2">
+                @if (q.RequireDrawing)
+                {
+                  <span class="badge bg-label-warning"><i class="bx bx-pencil me-1"></i>@T["Draw your answer"]</span>
+                }
+                <span class="badge bg-label-secondary">@qTypeLabel</span>
+                <span class="badge bg-label-primary">[@q.MaxPoints.ToString("0.##") @T[q.MaxPoints == 1 ? "mark" : "marks"]]</span>
+              </span>
             }
           </div>
         </div>
 
-        <!-- Question Title / Body -->
-        <div class="p-4">
+        <!-- Question Title / Body — a parent with no shared text or diagram shows only its header. -->
+        <div class="p-4 @(isGroupHeader[i] && string.IsNullOrWhiteSpace(q.Title) && string.IsNullOrEmpty(q.ImagePath) ? "d-none" : "")">
           <!-- Question Text - Large and prominent -->
           <div class="mb-4">
-            <div class="question-title math-render" id="qtext_@i" style="font-size: 1.125rem; font-weight: 500; color: #566a7f; line-height: 1.6;">
-              @q.Title
+            @{ var translated = shownText.TryGetValue(i, out var st) ? st : default; }
+            <div class="question-title math-render" id="qtext_@i" style="font-size: 1.125rem; font-weight: 500; color: #566a7f; line-height: 1.6;"
+                 lang="@(translated.Title is not null ? SmartSchoolAI.Services.I18n.UiText.Current : null)" data-translated="@(translated.Title is not null ? "true" : null)">
+              @(translated.Title ?? q.Title)
             </div>
+            @if (translated.Title is not null)
+            {
+              @* The teacher's own words, one click away: the translation is the AI's. *@
+              <details class="mt-2 small question-original" data-original-of="@i">
+                <summary class="text-muted" style="cursor:pointer;"><i class="bx bx-globe me-1"></i>@T["Show the original (English)"]</summary>
+                <div class="math-render mt-1 p-2 rounded" lang="en" style="background:#f5f5f9;">@q.Title</div>
+              </details>
+            }
             @if (!string.IsNullOrEmpty(q.ImagePath))
             {
-              <img src="@q.ImagePath" class="img-fluid rounded border mt-3" style="max-height:360px;" alt="Diagram" />
+              <img src="@q.ImagePath" class="img-fluid rounded border mt-3" style="max-height:360px;" alt="@T["Diagram"]" />
             }
 
             @if ((voiceEnabled || translationEnabled) && !isGroupHeader[i])
@@ -298,14 +353,14 @@
                 @if (voiceEnabled)
                 {
                   <button type="button" class="btn btn-sm btn-outline-secondary read-aloud-btn" data-target="qtext_@i">
-                    <i class="bx bx-volume-full me-1"></i> Read aloud
+                    <i class="bx bx-volume-full me-1"></i> @T["Read aloud"]
                   </button>
                 }
                 @if (translationEnabled)
                 {
                   <div class="dropdown">
                     <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
-                      <i class="bx bx-globe me-1"></i> Translate
+                      <i class="bx bx-globe me-1"></i> @T["Translate"]
                     </button>
                     <ul class="dropdown-menu">
                       @foreach (var lang in enabledLanguages)
@@ -317,7 +372,7 @@
                         </li>
                       }
                       <li><hr class="dropdown-divider" /></li>
-                      <li><button type="button" class="dropdown-item translate-clear-btn" data-target="qtranslated_@i">Show original</button></li>
+                      <li><button type="button" class="dropdown-item translate-clear-btn" data-target="qtranslated_@i">@T["Show original"]</button></li>
                     </ul>
                   </div>
                 }
@@ -335,16 +390,16 @@
           {
             <div class="solution-area mb-4 p-3 rounded" style="background:#f5f5f9; border-left: 3px solid #696cff;">
               <div class="solution-label text-primary fw-semibold mb-2" style="font-size: 0.875rem;">
-                <i class="bx bx-info-circle me-1"></i>Solution
+                <i class="bx bx-info-circle me-1"></i>@T["Solution"]
               </div>
-              <div class="math-render" style="font-size: 0.9375rem; color: #566a7f;">@q.Explanation</div>
+              <div class="math-render" style="font-size: 0.9375rem; color: #566a7f;">@(translated.Explanation ?? q.Explanation)</div>
             </div>
           }
           else
           {
             <div class="solution-area mb-4 p-3 rounded" style="background:#f5f5f9;">
-              <div class="solution-label" style="font-size: 0.875rem; color: #a1acb8; font-weight: 600;">Solution</div>
-              <div class="solution-placeholder" style="font-size: 0.875rem; color: #a1acb8; font-style: italic;">No solution provided.</div>
+              <div class="solution-label" style="font-size: 0.875rem; color: #a1acb8; font-weight: 600;">@T["Solution"]</div>
+              <div class="solution-placeholder" style="font-size: 0.875rem; color: #a1acb8; font-style: italic;">@T["No solution provided."]</div>
             </div>
           }
 
@@ -401,16 +456,16 @@
                 hasVisualWidget = true;
                 <div class="answer-block geo-widget mb-3" data-qkey="q_@i" data-gridsize="@geoGridSize">
                   <div class="d-flex flex-wrap gap-1 mb-2">
-                    <button type="button" class="btn btn-sm btn-outline-secondary geo-mode-btn active" data-mode="point">Point</button>
-                    <button type="button" class="btn btn-sm btn-outline-secondary geo-mode-btn" data-mode="segment">Segment</button>
-                    <button type="button" class="btn btn-sm btn-outline-secondary geo-mode-btn" data-mode="line">Line</button>
-                    <button type="button" class="btn btn-sm btn-outline-secondary geo-mode-btn" data-mode="ray">Ray</button>
-                    <button type="button" class="btn btn-sm btn-outline-secondary geo-mode-btn" data-mode="circle">Circle</button>
-                    <button type="button" class="btn btn-sm btn-outline-danger geo-undo-btn ms-auto">Undo</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary geo-mode-btn active" data-mode="point">@T["Point"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary geo-mode-btn" data-mode="segment">@T["Segment"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary geo-mode-btn" data-mode="line">@T["Line"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary geo-mode-btn" data-mode="ray">@T["Ray"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary geo-mode-btn" data-mode="circle">@T["Circle"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-danger geo-undo-btn ms-auto">@T["Undo"]</button>
                   </div>
                   <svg class="geo-widget-svg" viewBox="0 0 480 480" preserveAspectRatio="xMidYMid meet"
                        style="width:100%;max-width:480px;height:auto;background:#fff;border:1px solid #dee2e6;border-radius:8px;cursor:crosshair;"></svg>
-                  <div class="form-text">Pick a mode, then click on the grid. Segment/Line/Ray/Circle need two clicks.</div>
+                  <div class="form-text">@T["Pick a mode, then click on the grid. Segment/Line/Ray/Circle need two clicks."]</div>
                 </div>
               }
 
@@ -437,15 +492,15 @@
                 <div class="answer-block gph-widget mb-3"
                      data-qkey="q_@i" data-xmin="@gphXMin" data-xmax="@gphXMax" data-ymin="@gphYMin" data-ymax="@gphYMax">
                   <div class="d-flex flex-wrap gap-1 mb-2">
-                    <button type="button" class="btn btn-sm btn-outline-secondary gph-mode-btn active" data-mode="point">Point</button>
-                    <button type="button" class="btn btn-sm btn-outline-secondary gph-mode-btn" data-mode="segment">Segment</button>
-                    <button type="button" class="btn btn-sm btn-outline-secondary gph-mode-btn" data-mode="linear">Line</button>
-                    <button type="button" class="btn btn-sm btn-outline-secondary gph-mode-btn" data-mode="circle">Circle</button>
-                    <button type="button" class="btn btn-sm btn-outline-danger gph-undo-btn ms-auto">Undo</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary gph-mode-btn active" data-mode="point">@T["Point"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary gph-mode-btn" data-mode="segment">@T["Segment"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary gph-mode-btn" data-mode="linear">@T["Line"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary gph-mode-btn" data-mode="circle">@T["Circle"]</button>
+                    <button type="button" class="btn btn-sm btn-outline-danger gph-undo-btn ms-auto">@T["Undo"]</button>
                   </div>
                   <svg class="gph-widget-svg" viewBox="0 0 480 480" preserveAspectRatio="xMidYMid meet"
                        style="width:100%;max-width:480px;height:auto;background:#fff;border:1px solid #dee2e6;border-radius:8px;cursor:crosshair;"></svg>
-                  <div class="form-text">Pick a mode, then click on the plane. Segment/Line/Circle need two clicks.</div>
+                  <div class="form-text">@T["Pick a mode, then click on the plane. Segment/Line/Circle need two clicks."]</div>
                 </div>
               }
 
@@ -471,7 +526,7 @@
                      data-qkey="q_@i" data-min="@nlMin" data-max="@nlMax" data-step="@(nlStep ?? 1)">
                   <svg class="nl-widget-svg" viewBox="0 0 480 90" preserveAspectRatio="xMidYMid meet"
                        style="width:100%;max-width:480px;height:auto;background:#fff;border:1px solid #dee2e6;border-radius:8px;cursor:pointer;"></svg>
-                  <div class="form-text">Click on the line to place your answer.</div>
+                  <div class="form-text">@T["Click on the line to place your answer."]</div>
                 </div>
               }
 
@@ -496,7 +551,7 @@
                      data-qkey="q_@i" data-precision="@protPrecision">
                   <svg class="prot-widget-svg" preserveAspectRatio="xMidYMid meet"
                        style="width:100%;max-width:480px;height:auto;background:#fff;border:1px solid #dee2e6;border-radius:8px;cursor:pointer;"></svg>
-                  <div class="form-text">Click inside the protractor to set the angle.</div>
+                  <div class="form-text">@T["Click inside the protractor to set the angle."]</div>
                 </div>
               }
 
@@ -584,7 +639,7 @@
                       }
                     </tbody>
                   </table>
-                  <div class="form-text">Fill in the table.</div>
+                  <div class="form-text">@T["Fill in the table."]</div>
                 </div>
               }
 
@@ -628,7 +683,7 @@
                      data-itemtype="@dpItemType">
                   <svg class="dp-widget-svg" preserveAspectRatio="xMidYMid meet"
                        style="width:100%;max-width:480px;height:auto;background:#fff;border:1px solid #dee2e6;border-radius:8px;cursor:pointer;"></svg>
-                  <div class="form-text">Click a column to stack a mark; click the top mark again to remove it.</div>
+                  <div class="form-text">@T["Click a column to stack a mark; click the top mark again to remove it."]</div>
                 </div>
               }
 
@@ -697,6 +752,48 @@
                 </div>
               }
 
+              // Drawing question: a sketch pad over the question's diagram — its own, or for a part,
+              // the shared question's diagram it refers to ("On this diagram sketch …").
+              string? sketchBg = null;
+              if (q.RequireDrawing)
+              {
+                sketchBg = q.ImagePath;
+                if (string.IsNullOrEmpty(sketchBg) && !string.IsNullOrEmpty(q.GroupId) && idToIndex.TryGetValue(q.GroupId!, out var sketchParent))
+                  sketchBg = Model[sketchParent].ImagePath;
+              }
+              @if (q.RequireDrawing)
+              {
+                <div class="answer-block sketch-widget mb-3" data-qindex="@i" data-bg="@sketchBg">
+                  <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                    <div class="btn-group btn-group-sm" role="group" aria-label="@T["Drawing tool"]">
+                      <button type="button" class="btn btn-outline-secondary sketch-tool active" data-tool="pen" title="@T["Freehand pen"]"><i class="bx bx-pencil me-1"></i>@T["Pen"]</button>
+                      <button type="button" class="btn btn-outline-secondary sketch-tool" data-tool="line" title="@T["Straight line"]"><i class="bx bx-minus me-1"></i>@T["Line"]</button>
+                      <button type="button" class="btn btn-outline-secondary sketch-tool" data-tool="eraser" title="@T["Eraser: touch a line to remove it"]"><i class="bx bx-eraser me-1"></i>@T["Eraser"]</button>
+                    </div>
+                    <div class="btn-group btn-group-sm" role="group" aria-label="@T["Colour"]">
+                      <button type="button" class="btn btn-outline-secondary sketch-color active" data-color="#1d4ed8" title="@T["Blue"]"><span class="sketch-swatch" style="background:#1d4ed8"></span></button>
+                      <button type="button" class="btn btn-outline-secondary sketch-color" data-color="#111827" title="@T["Black"]"><span class="sketch-swatch" style="background:#111827"></span></button>
+                      <button type="button" class="btn btn-outline-secondary sketch-color" data-color="#dc2626" title="@T["Red"]"><span class="sketch-swatch" style="background:#dc2626"></span></button>
+                    </div>
+                    <select class="form-select form-select-sm sketch-width" style="width:auto;" aria-label="@T["Line thickness"]">
+                      <option value="2">@T["Thin"]</option>
+                      <option value="3" selected>@T["Medium"]</option>
+                      <option value="6">@T["Thick"]</option>
+                    </select>
+                    <div class="ms-auto d-flex gap-1">
+                      <button type="button" class="btn btn-sm btn-outline-secondary sketch-undo" disabled><i class="bx bx-undo me-1"></i>@T["Undo"]</button>
+                      <button type="button" class="btn btn-sm btn-outline-danger sketch-clear" disabled><i class="bx bx-trash me-1"></i>@T["Clear"]</button>
+                    </div>
+                  </div>
+                  <canvas class="sketch-canvas" style="width:100%;max-width:800px;height:auto;display:block;background:#fff;border:1px solid #dee2e6;border-radius:8px;cursor:crosshair;touch-action:none;"></canvas>
+                  <div class="form-text">
+                    @T["Draw your answer with the mouse, a finger or a stylus."]
+                    @(string.IsNullOrEmpty(sketchBg) ? "" : T["You are drawing on the question's diagram."])
+                    @T["Your teacher sees exactly this picture."]
+                  </div>
+                </div>
+              }
+
               <!-- Text / Open answer — a live math field, not a raw-LaTeX textarea:
                    what the student sees while typing IS the rendered answer.
                    When a widget above already captures the answer, this stays in
@@ -708,45 +805,56 @@
 
                 <math-field class="answer-textarea form-control"
                             data-qkey="q_@i"
-                            data-placeholder="Type your answer here…"></math-field>
+                            data-placeholder="@T[q.RequireDrawing ? "Optional: write anything you want to add to your drawing…" : "Type your answer here…"]"></math-field>
               </div>
             }
 
-            @if (instantFeedback)
+            @if (instantFeedback && q.RequireDrawing)
+            {
+              <div class="mt-3 pt-3 border-top small text-muted">
+                <i class="bx bx-info-circle me-1"></i>@T["Drawn answers are marked after you submit."]
+              </div>
+            }
+            else if (instantFeedback)
             {
               <!-- Instant per-question feedback -->
               <div class="mt-3 pt-3 border-top">
                 <button type="button" class="btn btn-sm btn-primary check-answer-btn"
                         @(isPreview ? "disabled" : null) data-qindex="@i">
-                  <i class="bx bx-check-circle me-1"></i> Check answer
+                  <i class="bx bx-check-circle me-1"></i> @T["Check answer"]
                 </button>
                 <div class="check-feedback alert d-none mt-2 mb-0 py-2 px-3" role="status"></div>
 
                 <!-- Shown after two wrong checks in a row on this question — a nudge
                      toward the AI tutor, not a forced interruption. -->
-                <div class="check-tutor-nudge alert alert-info d-none mt-2 mb-0 py-2 px-3 d-flex align-items-center justify-content-between gap-2" role="status">
-                  <span><i class="bx bx-bulb me-1"></i>Stuck? The AI Tutor can walk you through it.</span>
+                <div class="check-tutor-nudge alert alert-info d-none mt-2 mb-0 py-2 px-3 d-flex align-items-center justify-content-between gap-2" role="status" @(assignment?.AllowAiTutor == false ? "data-tutor-off" : null)>
+                  <span><i class="bx bx-bulb me-1"></i>@T["Stuck? The AI Tutor can walk you through it."]</span>
                   <button type="button" class="btn btn-sm btn-info flex-shrink-0" onclick="openTutorial()">
-                    Ask the Tutor
+                    @T["Ask the Tutor"]
                   </button>
                 </div>
               </div>
             }
+
+            var savedPhotos = (ViewBag.SavedPhotos as Dictionary<int, List<string>>)?.GetValueOrDefault(i);
+            <!-- The photo saved for this question (from the server), or the one on its way -->
+            <div class="photo-status mt-3 d-none" data-qindex="@i" data-label="@displayLabel[i]" role="status" aria-live="polite"
+                 data-saved="@(savedPhotos is { Count: > 0 } ? System.Text.Json.JsonSerializer.Serialize(savedPhotos) : null)"></div>
 
             <!-- ── Show your work: typed working and/or a photo of it ──────────── -->
             <div class="mt-4 pt-3 border-top work-block">
               <div class="form-check form-switch">
                 <input class="form-check-input work-toggle" type="checkbox" id="workToggle_@i"
                        @(q.RequireWork ? "checked disabled" : null) data-required="@q.RequireWork.ToString().ToLowerInvariant()">
-                <label class="form-check-label fw-semibold" for="workToggle_@i">Show your work</label>
+                <label class="form-check-label fw-semibold" for="workToggle_@i">@T["Show your work"]</label>
                 <div class="text-muted small">
                   @if (q.RequireWork)
                   {
-                    <span class="text-danger fw-semibold">Required</span> <span>— your teacher needs to see how you solved this.</span>
+                    <span class="text-danger fw-semibold">@T["Required"]</span> <span>— @T["your teacher needs to see how you solved this."]</span>
                   }
                   else
                   {
-                    <span>Optional — let your teacher see how you solved it.</span>
+                    <span>@T["Optional — let your teacher see how you solved it."]</span>
                   }
                 </div>
               </div>
@@ -756,12 +864,12 @@
                 <ul class="nav nav-tabs mb-3">
                   <li class="nav-item">
                     <button type="button" class="nav-link active work-tab-btn" data-work-tab="type">
-                      <i class="bx bx-edit me-1"></i>Type solution
+                      <i class="bx bx-edit me-1"></i>@T["Type solution"]
                     </button>
                   </li>
                   <li class="nav-item">
                     <button type="button" class="nav-link work-tab-btn" data-work-tab="upload">
-                      <i class="bx bx-camera me-1"></i>Upload solution
+                      <i class="bx bx-camera me-1"></i>@T["Upload solution"]
                     </button>
                   </li>
                 </ul>
@@ -772,7 +880,7 @@
 
                   <div class="type-steps-list" data-qindex="@i"></div>
                   <button type="button" class="btn btn-sm btn-outline-secondary type-step-add" data-qindex="@i">
-                    <i class="bx bx-plus me-1"></i> Add step
+                    <i class="bx bx-plus me-1"></i> @T["Add step"]
                   </button>
 
                   @* The joined step text is mirrored into the same hidden work_i field the
@@ -785,11 +893,11 @@
                     <div class="d-flex gap-2 mt-3">
                       <button type="button" class="btn btn-success type-step-check"
                               data-qindex="@i" @(isPreview ? "disabled" : null)>
-                        <i class="bx bx-check-circle me-1"></i> Check my work
+                        <i class="bx bx-check-circle me-1"></i> @T["Check my work"]
                       </button>
                       <button type="button" class="btn btn-outline-secondary type-step-report"
                               data-qindex="@i" @(isPreview ? "disabled" : null)>
-                        <i class="bx bx-flag me-1"></i> Report a problem
+                        <i class="bx bx-flag me-1"></i> @T["Report a problem"]
                       </button>
                     </div>
                   }
@@ -798,7 +906,7 @@
                     <div class="mt-3">
                       <button type="button" class="btn btn-outline-secondary type-step-report"
                               data-qindex="@i" @(isPreview ? "disabled" : null)>
-                        <i class="bx bx-flag me-1"></i> Report a problem
+                        <i class="bx bx-flag me-1"></i> @T["Report a problem"]
                       </button>
                     </div>
                   }
@@ -813,16 +921,16 @@
                           data-hw-open
                           data-qindex="@i"
                           data-qtitle="@q.Title">
-                    <i class="bx bx-camera me-1"></i> Take a photo or upload
+                    <i class="bx bx-camera me-1"></i> @T["Take a photo or upload"]
                   </button>
                   <div class="text-muted small mt-2">
                     @if (isChoiceType)
                     {
-                      <span>Attach a photo of your working on paper. Your selected option stays your answer.</span>
+                      <span>@T["Attach a photo of your working on paper. Your selected option stays your answer."]</span>
                     }
                     else
                     {
-                      <span>Take a photo or upload your handwritten solution. The AI will check it step by step.</span>
+                      <span>@T["Take a photo or upload your handwritten solution. The AI will check it step by step."]</span>
                     }
                   </div>
                 </div>
@@ -837,26 +945,27 @@
   }
 
   <!-- ── BOTTOM ACTIONS ──────────────────────────────────────────────── -->
-  <div class="d-flex gap-2 mb-4">
+  @* Wraps on a phone: Previous, Next, Submit and My work do not fit one 390px row. *@
+  <div class="d-flex flex-wrap gap-2 mb-4">
     @if (isPreview)
     {
       <a href="/Assignments/Edit/@assignment?.Id" class="btn btn-outline-secondary">
-        <i class="bx bx-arrow-back me-1"></i> Back to editor
+        <i class="bx bx-arrow-back me-1"></i> @T["Back to editor"]
       </a>
     }
     else
     {
       <button type="button" class="btn btn-outline-secondary" id="bottomPrevBtn">
-        <i class="bx bx-left-arrow-alt me-1"></i> Previous
+        <i class="bx bx-left-arrow-alt me-1"></i> @T["Previous"]
       </button>
       <button type="button" class="btn btn-primary" id="bottomNextBtn">
-        Next <i class="bx bx-right-arrow-alt ms-1"></i>
+        @T["Next"] <i class="bx bx-right-arrow-alt ms-1"></i>
       </button>
       <button type="submit" class="btn btn-success ms-auto" id="submitBtn">
-        <i class="bx bx-send me-1"></i> Submit Assignment
+        <i class="bx bx-send me-1"></i> @T["Submit Assignment"]
       </button>
-      <a asp-action="Index" asp-controller="Student" class="btn btn-outline-secondary">
-        <i class="bx bx-x me-1"></i> Cancel
+      <a href="/Student" class="btn btn-outline-secondary" id="backToMyWork">
+        <i class="bx bx-arrow-back me-1"></i> @T["My work"]
       </a>
     }
   </div>
@@ -869,23 +978,33 @@
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title mb-0"><i class="bx bx-error-circle text-warning me-2"></i>Submit and finish?</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <h5 class="modal-title mb-0"><i class="bx bx-send text-success me-2" aria-hidden="true"></i>@T["Ready to submit?"]</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@T["Close"]"></button>
         </div>
         <div class="modal-body">
-          <p class="mb-2">
-            Once you submit, this attempt is <strong>finished</strong> and your answers are locked.
-            You can still come back anytime afterwards to review your result, see feedback, and get
-            help from the tutor.
+          <p class="fw-semibold mb-1" id="submitSummary"></p>
+          <ul class="small text-danger mb-2 ps-3" id="submitMissing"></ul>
+          <p class="small text-muted mb-2 d-none" id="submitUploads" role="status">
+            <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span><span></span>
+          </p>
+          <p class="small text-muted mb-0">
+            @T["Once you submit, this attempt is finished and your answers are locked. You can open what you handed in at any time."]
           </p>
           <p class="text-danger mb-0" id="submitWarnText"></p>
+          <div class="alert alert-danger mt-3 mb-0 d-none" id="submitError" role="alert">
+            <div class="fw-semibold mb-1"><i class="bx bx-error-circle me-1"></i>@T["Not submitted yet"]</div>
+            <div id="submitErrorText"></div>
+          </div>
+          <div class="text-muted small mt-3 d-none" id="submitProgress" role="status">
+            <span class="spinner-border spinner-border-sm me-1"></span>@T["Saving your work… please keep this page open."]
+          </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
-            <i class="bx bx-arrow-back me-1"></i> Keep working
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" id="backToQuestions">
+            <i class="bx bx-arrow-back me-1"></i> @T["Back to questions"]
           </button>
           <button type="button" class="btn btn-success" id="confirmSubmitBtn">
-            <i class="bx bx-send me-1"></i> Yes, submit
+            <i class="bx bx-send me-1"></i> <span id="confirmSubmitLabel">@T["Submit assignment"]</span>
           </button>
         </div>
       </div>
@@ -902,21 +1021,21 @@
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title mb-0"><i class="bx bx-flag me-2"></i>Report a problem</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <h5 class="modal-title mb-0"><i class="bx bx-flag me-2"></i>@T["Report a problem"]</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@T["Close"]"></button>
         </div>
         <div class="modal-body">
           <p class="text-muted small mb-2">
-            Wrong answer key, a typo, a diagram that didn't load — tell your teacher what's off with this question.
+            @T["Wrong answer key, a typo, a diagram that didn't load — tell your teacher what's off with this question."]
           </p>
           <textarea id="reportProblemText" class="form-control" rows="4"
-                    placeholder="What's wrong with this question?"></textarea>
+                    placeholder="@T["What's wrong with this question?"]"></textarea>
           <div id="reportProblemStatus" class="small mt-2"></div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">@T["Cancel"]</button>
           <button type="button" class="btn btn-primary" id="reportProblemSubmitBtn">
-            <i class="bx bx-send me-1"></i> Send
+            <i class="bx bx-send me-1"></i> @T["Send"]
           </button>
         </div>
       </div>
@@ -931,8 +1050,8 @@
   <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title mb-0"><i class="bx bx-camera me-2"></i>Solve with photo</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <h5 class="modal-title mb-0"><i class="bx bx-camera me-2"></i>@T["Solve with photo"]</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="@T["Close"]"></button>
       </div>
       <div class="modal-body">
         <p class="text-muted small mb-3" id="hwQuestionTitle"></p>
@@ -940,15 +1059,15 @@
         <!-- Stage: upload -->
         <div id="hwStage-upload">
           <div class="hw-tabs">
-            <button type="button" class="hw-tab-btn active" data-hw-tab="file"><i class="bx bx-upload me-1"></i>Upload</button>
-            <button type="button" class="hw-tab-btn" data-hw-tab="webcam"><i class="bx bx-camera me-1"></i>Webcam</button>
+            <button type="button" class="hw-tab-btn active" data-hw-tab="file"><i class="bx bx-upload me-1"></i>@T["Upload"]</button>
+            <button type="button" class="hw-tab-btn" data-hw-tab="webcam"><i class="bx bx-camera me-1"></i>@T["Webcam"]</button>
           </div>
 
           <div id="hwPanel-file">
             <div class="hw-drop-zone" id="hwDropZone">
               <i class="bx bx-cloud-upload" style="font-size:32px;color:#696cff;"></i>
-              <div class="fw-medium mt-1">Drag &amp; drop or click to choose photos</div>
-              <div class="text-muted small">You can add several pages of one solution.</div>
+              <div class="fw-medium mt-1">@T["Drag & drop or click to choose photos"]</div>
+              <div class="text-muted small">@T["You can add several pages of one solution."]</div>
               <input type="file" id="hwFileInput" accept="image/*" multiple class="d-none" />
             </div>
             <div id="hwPreview" class="hw-previews d-none mt-2"></div>
@@ -958,16 +1077,16 @@
             <div class="hw-webcam-stage">
               <video id="hwVideo" class="d-none" playsinline muted></video>
               <canvas id="hwCanvas" class="d-none"></canvas>
-              <span id="hwCamPlaceholder" class="text-muted small">Camera preview</span>
+              <span id="hwCamPlaceholder" class="text-muted small">@T["Camera preview"]</span>
             </div>
             <div class="d-flex gap-2 mt-2">
-              <button type="button" id="hwCamStart" class="btn btn-sm btn-outline-primary"><i class="bx bx-camera me-1"></i>Start camera</button>
-              <button type="button" id="hwCamCapture" class="btn btn-sm btn-success d-none"><i class="bx bx-camera me-1"></i>Capture</button>
+              <button type="button" id="hwCamStart" class="btn btn-sm btn-outline-primary"><i class="bx bx-camera me-1"></i>@T["Start camera"]</button>
+              <button type="button" id="hwCamCapture" class="btn btn-sm btn-success d-none"><i class="bx bx-camera me-1"></i>@T["Capture"]</button>
             </div>
           </div>
 
           <button type="button" id="hwAnalyzeBtn" class="btn btn-primary w-100 mt-3" disabled>
-            <i class="bx bx-scan me-1"></i> Recognize my solution
+            <i class="bx bx-scan me-1"></i> @T["Recognize my solution"]
           </button>
         </div>
 
@@ -976,18 +1095,17 @@
              or a phone's status bar means the AI reads only the actual working. -->
         <div id="hwStage-crop" class="d-none">
           <p class="text-muted small mb-2">
-            Drag the corners to keep just your working — page <span id="hwCropPageNum">1</span> of
-            <span id="hwCropPageTotal">1</span>.
+            @Html.Raw(T["Drag the corners to keep just your working — page {0} of {1}.", "<span id=\"hwCropPageNum\">1</span>", "<span id=\"hwCropPageTotal\">1</span>"])
           </p>
           <div class="hw-crop-stage">
-            <img id="hwCropImage" alt="Photo to crop" />
+            <img id="hwCropImage" alt="@T["Photo to crop"]" />
           </div>
           <div class="d-flex gap-2 mt-3">
             <button type="button" id="hwCropUseFullBtn" class="btn btn-outline-secondary">
-              <i class="bx bx-image me-1"></i> Use full photo
+              <i class="bx bx-image me-1"></i> @T["Use full photo"]
             </button>
             <button type="button" id="hwCropConfirmBtn" class="btn btn-primary flex-grow-1">
-              <i class="bx bx-crop me-1"></i> Crop &amp; continue
+              <i class="bx bx-crop me-1"></i> @T["Crop & continue"]
             </button>
           </div>
         </div>
@@ -995,23 +1113,23 @@
         <!-- Stage: loading -->
         <div id="hwStage-loading" class="d-none hw-loading py-4">
           <div class="d-flex justify-content-between align-items-baseline mb-1">
-            <span class="fw-semibold" id="hwProgressLabel">AI is working…</span>
+            <span class="fw-semibold" id="hwProgressLabel">@T["AI is working…"]</span>
             <span class="text-muted small"><span id="hwProgressPct">0%</span> · <span id="hwProgressElapsed">0s</span></span>
           </div>
           <div class="progress" style="height:8px;">
             <div class="progress-bar progress-bar-striped progress-bar-animated" id="hwProgressBar"
                  role="progressbar" style="width:0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
           </div>
-          <div class="text-muted small mt-2">This usually takes 15–30 seconds. Please keep this window open.</div>
+          <div class="text-muted small mt-2">@T["This usually takes 15–30 seconds. Please keep this window open."]</div>
 
           <!-- A round of tic-tac-toe to fill the wait (see waiting-game.js). -->
           <div class="hw-wait-game mt-4 pt-3 border-top">
-            <p class="text-muted text-center small mb-2">Play a quick game while you wait</p>
+            <p class="text-muted text-center small mb-2">@T["Play a quick game while you wait"]</p>
             <div class="wg-board" id="hwWaitBoard"></div>
             <div class="wg-game-status" id="hwWaitStatus"></div>
             <div class="text-center mt-2">
               <button type="button" class="btn btn-sm btn-outline-secondary" id="hwWaitNewGame">
-                <i class="bx bx-refresh me-1"></i> New game
+                <i class="bx bx-refresh me-1"></i> @T["New game"]
               </button>
             </div>
           </div>
@@ -1020,14 +1138,15 @@
         <!-- Stage: edit -->
         <div id="hwStage-edit" class="d-none">
           <div class="alert alert-info py-2 px-3 small">
-            <i class="bx bx-info-circle me-1"></i> Check the recognized steps and fix any mistakes before submitting.
+            <i class="bx bx-info-circle me-1"></i> @T["Check the recognized steps and fix any mistakes before submitting."]
           </div>
           <div id="hwStepsList"></div>
+          <div id="hwInsertEdit"></div>
           <button type="button" id="hwAddStepBtn" class="btn btn-sm btn-outline-secondary mb-3">
-            <i class="bx bx-plus me-1"></i> Add step
+            <i class="bx bx-plus me-1"></i> @T["Add step"]
           </button>
           <button type="button" id="hwSubmitBtn" class="btn btn-success w-100">
-            <i class="bx bx-check-circle me-1"></i> Submit for checking
+            <i class="bx bx-check-circle me-1"></i> @T["Submit for checking"]
           </button>
         </div>
 
@@ -1052,7 +1171,7 @@
   <div class="tutorial-header">
     <div class="d-flex align-items-center gap-2">
       <i class="bx bx-bot" style="font-size:22px;"></i>
-      <span class="tutor-title">AI Tutor</span>
+      <span class="tutor-title">@T["AI Tutor"]</span>
     </div>
     <button type="button" class="close-btn" onclick="closeTutorial()">
       <i class="bx bx-x"></i>
@@ -1062,13 +1181,13 @@
   <!-- Mode tabs -->
   <div class="tutorial-modes">
     <button type="button" class="mode-btn active" data-mode="hint" onclick="setTutorialMode('hint')">
-      <i class="bx bx-bulb me-1"></i>Hint
+      <i class="bx bx-bulb me-1"></i>@T["Hint"]
     </button>
     <button type="button" class="mode-btn" data-mode="concept" onclick="setTutorialMode('concept')">
-      <i class="bx bx-book-reader me-1"></i>Explain
+      <i class="bx bx-book-reader me-1"></i>@T["Explain"]
     </button>
     <button type="button" class="mode-btn" data-mode="solution" onclick="setTutorialMode('solution')">
-      <i class="bx bx-check-circle me-1"></i>Solution
+      <i class="bx bx-check-circle me-1"></i>@T["Solution"]
     </button>
   </div>
 
@@ -1077,7 +1196,7 @@
 
   <!-- Input -->
   <div class="tutorial-input-wrap">
-    <input type="text" id="tutorialInput" placeholder="Ask a follow-up..." autocomplete="off" />
+    <input type="text" id="tutorialInput" placeholder="@T["Ask a follow-up..."]" autocomplete="off" />
     <button type="button" class="send-btn" id="tutorialSendBtn" onclick="sendTutorialMessage()">
       <i class="bx bx-send"></i>
     </button>
@@ -1091,12 +1210,12 @@
     <div class="modal-content">
       <div class="modal-header pb-2">
         <h5 class="modal-title">
-          <i class="bx bx-game me-1"></i> While you wait…
+          <i class="bx bx-game me-1"></i> @T["While you wait…"]
         </h5>
       </div>
       <div class="modal-body pt-2">
         <p class="text-muted text-center small mb-3">
-          We're checking your answer. Play a quick game while it works.
+          @T["We're checking your answer. Play a quick game while it works."]
         </p>
 
         <div class="wg-board"></div>
@@ -1104,21 +1223,21 @@
 
         <div class="text-center mt-2">
           <button type="button" class="btn btn-sm btn-outline-secondary wg-newgame-btn">
-            <i class="bx bx-refresh me-1"></i> New game
+            <i class="bx bx-refresh me-1"></i> @T["New game"]
           </button>
         </div>
       </div>
       <div class="modal-footer d-flex justify-content-center py-3">
         <div class="wg-checking d-flex align-items-center gap-2">
           <span class="spinner-border spinner-border-sm"></span>
-          <span>Checking your answer…</span>
+          <span>@T["Checking your answer…"]</span>
         </div>
         <div class="wg-ready d-none text-center">
           <div class="text-success fw-semibold mb-2">
-            <i class="bx bx-check-circle me-1"></i> Your answer is ready!
+            <i class="bx bx-check-circle me-1"></i> @T["Your answer is ready!"]
           </div>
           <button type="button" class="btn btn-primary wg-reveal-btn">
-            See result
+            @T["See result"]
           </button>
         </div>
       </div>
@@ -1127,21 +1246,23 @@
 </div>
 
 @section Scripts {
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js" integrity="sha384-hIoBPJpTUs74ddyc4bFZSM1TVlQDA60VBbJS0oA934VSz82sBx1X7kSx2ATBDIyd" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
   @* Registers the <math-field> custom element every .math-input now uses — a
      live, WYSIWYG math editor (click a toolbar button, type into the slot you
      land in) instead of a plain textarea holding raw LaTeX source next to a
      separate read-only preview. *@
-  <script src="https://cdn.jsdelivr.net/npm/mathlive/mathlive.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathlive@0.111.4/mathlive.min.js" integrity="sha384-hj519vrYDxB1rjur97NMghN5V5lnd9OiU+oQfErACNlTzHfjseG1isF/qtuWQ8fs" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.js" integrity="sha384-jrOgQzBlDeUNdmQn3rUt/PZD+pdcRBdWd/HWRqRo+n2OR2QtGyjSaJC0GiCeH+ir" crossorigin="anonymous"></script>
   @if (instantFeedback)
   {
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" integrity="sha384-sPwMflxqfAN+Q5mvlkLmHiX3PORGbZSXHiSGPTXT9VHCD/AB+b+r+vJWsqprv+7k" crossorigin="anonymous"></script>
   }
   <script src="~/js/waiting-game.js" asp-append-version="true"></script>
   <script src="~/js/grade-poll.js" asp-append-version="true"></script>
   <script src="~/js/math-text.js" asp-append-version="true"></script>
+  <script src="~/js/photo-status.js" asp-append-version="true"></script>
+  <script src="~/js/activity-log.js" asp-append-version="true"></script>
   <script src="~/js/take-assignment.js" asp-append-version="true"></script>
   <script src="~/js/number-line-widget.js" asp-append-version="true"></script>
   <script src="~/js/dot-plot-widget.js" asp-append-version="true"></script>
@@ -1149,9 +1270,14 @@
   <script src="~/js/table-widget.js" asp-append-version="true"></script>
   <script src="~/js/graphing-widget.js" asp-append-version="true"></script>
   <script src="~/js/geometry-widget.js" asp-append-version="true"></script>
+  <script src="~/js/sketch-widget.js" asp-append-version="true"></script>
   <script src="~/js/accessibility-widget.js" asp-append-version="true"></script>
   <script src="~/js/handwriting.js" asp-append-version="true"></script>
   <script src="~/js/type-steps.js" asp-append-version="true"></script>
+  @if (isSimulator)
+  {
+    <partial name="_StudentSimulatorPlayer" model="@(SmartSchoolAI.Services.StudentSimulatorScripts.For("take-assignment"))" />
+  }
   @if (isPreview)
   {
     <text>

@@ -1,0 +1,36 @@
+{
+ "id": "3.10",
+ "complete": true,
+ "problem": [
+  {
+   "text": "The heights, $x\\text{ cm}$, of $10$ boys are summarised by $\\Sigma x = 1650$ and $\\Sigma x^2 = 275\\,490$."
+  },
+  {
+   "text": "The heights, $y\\text{ cm}$, of $15$ girls are summarised by $\\Sigma y = 2370$ and $\\Sigma y^2 = 377\\,835$."
+  },
+  {
+   "text": "Calculate, to $3$ significant figures, the standard deviation of the heights of all $25$ children together."
+  }
+ ],
+ "answer": [
+  {
+   "text": "$\\Sigma x^2 + \\Sigma y^2 = 275\\,490 + 377\\,835 = 653\\,325$",
+   "note": "For the $25$ children, we find the sum of the squares of their heights and the sum of their heights."
+  },
+  {
+   "text": "$\\Sigma x + \\Sigma y = 1650 + 2370 = 4020$"
+  },
+  {
+   "text": "$\\text{Standard deviation} = \\sqrt{\\dfrac{653\\,325}{25} - \\left(\\dfrac{4020}{25}\\right)^2}$",
+   "note": "We substitute the three sums into the formula for standard deviation and evaluate this to the required degree of accuracy.",
+   "gap": true
+  },
+  {
+   "text": "$= 16.6\\text{ cm}$"
+  }
+ ],
+ "pages": [
+  84,
+  85
+ ]
+}

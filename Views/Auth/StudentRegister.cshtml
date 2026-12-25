@@ -22,8 +22,8 @@
             </a>
           </div>
 
-          <h4 class="mb-2">Join Your Class 🎒</h4>
-          <p class="mb-4 text-muted">Enter your invite code from your teacher to register</p>
+          <h4 class="mb-2">@T["Join Your Class 🎒"]</h4>
+          <p class="mb-4 text-muted">@T["Enter your invite code from your teacher to register"]</p>
 
           @if (!string.IsNullOrEmpty(ViewBag.Error?.ToString()))
           {
@@ -36,29 +36,29 @@
             @Html.AntiForgeryToken()
 
             <div class="mb-3">
-              <label class="form-label">Invite Code</label>
+              <label class="form-label">@T["Invite Code"]</label>
               <input type="text" name="inviteCode" class="form-control text-uppercase"
-                     placeholder="e.g. AB3XY7" maxlength="6" required autofocus />
-              <div class="form-text">6-character code provided by your teacher</div>
+                     placeholder="@T["e.g. AB3XY7"]" maxlength="6" required autofocus />
+              <div class="form-text">@T["6-character code provided by your teacher"]</div>
             </div>
 
             <div class="mb-3">
-              <label class="form-label">Full Name</label>
+              <label class="form-label">@T["Full Name"]</label>
               <input type="text" name="fullName" class="form-control"
-                     placeholder="Your full name" required />
+                     placeholder="@T["Your full name"]" required />
             </div>
 
             <div class="mb-3">
-              <label class="form-label">Email</label>
+              <label class="form-label">@T["Email"]</label>
               <input type="email" name="email" class="form-control"
                      placeholder="your@@email.com" required />
             </div>
 
             <div class="mb-3">
-              <label class="form-label">Password</label>
+              <label class="form-label">@T["Password"]</label>
               <div class="input-group input-group-merge">
                 <input type="password" name="password" class="form-control"
-                       placeholder="Min 8 characters" required />
+                       placeholder="@T["Min 8 characters"]" required />
                 <span class="input-group-text cursor-pointer">
                   <i class="bx bx-hide"></i>
                 </span>
@@ -66,10 +66,10 @@
             </div>
 
             <div class="mb-4">
-              <label class="form-label">Confirm Password</label>
+              <label class="form-label">@T["Confirm Password"]</label>
               <div class="input-group input-group-merge">
                 <input type="password" name="confirmPassword" class="form-control"
-                       placeholder="Repeat password" required />
+                       placeholder="@T["Repeat password"]" required />
                 <span class="input-group-text cursor-pointer">
                   <i class="bx bx-hide"></i>
                 </span>
@@ -77,13 +77,13 @@
             </div>
 
             <button class="btn btn-primary d-grid w-100" type="submit">
-              Create Account &amp; Join Class
+              @T["Create Account & Join Class"]
             </button>
           </form>
 
           <p class="text-center mt-3">
-            <span>Already have an account?</span>
-            <a href="/Auth/Login"> Sign in</a>
+            <span>@T["Already have an account?"]</span>
+            <a href="/Auth/Login"> @T["Sign in"]</a>
           </p>
 
         </div>

@@ -1,0 +1,785 @@
+{
+ "chapter": "ps1-probability",
+ "exercise": "4B",
+ "section": "4.2",
+ "version": 1,
+ "title": "Exercise 4B",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 4,
+  "exercise": "Exercise 4B",
+  "printed": [
+   98,
+   102
+  ],
+  "pdf": [
+   110,
+   114
+  ],
+  "answers": {
+   "printed": [
+    231,
+    232,
+    233,
+    234
+   ],
+   "pdf": [
+    243,
+    244,
+    245,
+    246
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Find the probability that the number rolled with an ordinary fair die is:",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "a prime number or a $4$",
+     "answer": "$\\frac{2}{3}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2/3"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "a square number or a multiple of $3$",
+     "answer": "$\\frac{2}{3}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2/3"
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "more than $3$ or a factor of $8$.",
+     "answer": "$\\frac{5}{6}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "5/6"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "A group of $40$ students took a test in Economics. The following Venn diagram shows that $19$ boys ($B$) took the test and that seven students failed the test ($F$).",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/4B-q2.png",
+     "alt": "Venn diagram showing two intersecting sets B and F inside a universal set. Set B contains 16 and 3 in the intersection. Set F contains 4. The region outside both sets contains 17. The number 40 is outside the box to the left."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "Describe the $21$ students who are members of the set $B'$.",
+     "answer": "Girls who took the test.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "Find the probability that a randomly selected student is a boy or someone who failed the test.",
+     "answer": "$\\frac{23}{40}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "23/40"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "The following table gives information about all the animals on a farm.\n\n$$\\begin{array}{|l|c|c|}\\hline  & \\text{Male} & \\text{Female} \\\\ \\hline \\text{Goats} & 5 & 25 \\\\ \\hline \\text{Sheep} & 3 & 22 \\\\ \\hline\\end{array}$$",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "Find the probability that a randomly selected animal is:\n\n(i) male or a goat\n\n(ii) a sheep or female.",
+     "answer": "(i) $\\frac{3}{5}$ (ii) $\\frac{10}{11}$",
+     "inputs": [
+      {
+       "id": "i",
+       "kind": "number",
+       "label": "i ="
+      },
+      {
+       "id": "ii",
+       "kind": "number",
+       "label": "ii ="
+      }
+     ],
+     "key": {
+      "i": {
+       "value": "3/5"
+      },
+      "ii": {
+       "value": "10/11"
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "Find a different way of describing each of the two types of animal in part a.",
+     "answer": "Not a female sheep. Not a male goat.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "Two ordinary fair dice are rolled and three events are:\n\n$X$: the sum of the two numbers rolled is $6$.\n\n$Y$: the difference between the two numbers rolled is zero.\n\n$Z$: both of the numbers rolled are even.",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "List the outcomes that are favourable to:\n\n(i) $X$ and $Y$\n\n(ii) $X$ and $Z$\n\n(iii) $Y$ and $Z$.",
+     "answer": "(i) $(3, 3)$\n\n(ii) $(2, 4)$ and $(4, 2)$\n\n(iii) $(2, 2)$, $(4, 4)$, $(6, 6)$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "What do your answers to part a tell you about the events $X$, $Y$ and $Z$?",
+     "answer": "$X$, $Y$ and $Z$ are not mutually exclusive.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "The letters A, B, B, B, C, D, D and E are written onto eight cards and placed in a bag. Find the probability that the letter on a randomly selected card is:",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "a vowel or in the word DOMAIN",
+     "answer": "$\\frac{1}{2}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1/2"
+      }
+     }
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "a consonant or in the word DOUBLE.",
+     "answer": "$\\frac{7}{8}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "7/8"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "In a group of $25$ boys, nine are members of the chess club ($C$), eight are members of the debating club ($D$) and $10$ are members of neither of these clubs. This information is shown in the Venn diagram.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/4B-q6.png",
+     "alt": "Venn diagram showing two intersecting sets C and D inside a universal set. Set C has a and b in the intersection. Set D has b in the intersection and c. A line crosses the universal set box horizontally through the sets, with 25 and 9 outside on the left, and 8 outside on the right. 10 is inside the universal set but outside C and D."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "Find the values of $a, b$ and $c$.",
+     "answer": "$a = 7, b = 2, c = 6$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      },
+      {
+       "id": "c",
+       "kind": "number",
+       "label": "c ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "7"
+      },
+      "b": {
+       "value": "2"
+      },
+      "c": {
+       "value": "6"
+      }
+     }
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "Find the probability that a randomly selected boy is:\n\n(i) a member of the chess club or the debating club\n\n(ii) a member of exactly one of these clubs.",
+     "answer": "(i) $\\frac{3}{5}$\n\n(ii) $\\frac{13}{25}$",
+     "inputs": [
+      {
+       "id": "i",
+       "kind": "number",
+       "label": "i ="
+      },
+      {
+       "id": "ii",
+       "kind": "number",
+       "label": "ii ="
+      }
+     ],
+     "key": {
+      "i": {
+       "value": "3/5"
+      },
+      "ii": {
+       "value": "13/25"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "Forty girls were asked to name the capital of Cuba and of Hungary; $19$ knew the capital of Cuba, $20$ knew the capital of Hungary and seven knew both.",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "Draw a Venn diagram showing the number of girls who knew each of these capitals.",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "Find the probability that a randomly selected girl knew:\n\n(i) the capital of Cuba but not of Hungary\n\n(ii) just one of these capitals.",
+     "answer": "(i) $\\frac{3}{10}$ (ii) $\\frac{5}{8}$",
+     "inputs": [
+      {
+       "id": "i",
+       "kind": "number",
+       "label": "i ="
+      },
+      {
+       "id": "ii",
+       "kind": "number",
+       "label": "ii ="
+      }
+     ],
+     "key": {
+      "i": {
+       "value": "3/10"
+      },
+      "ii": {
+       "value": "5/8"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "In a survey on pet ownership, $36\\%$ of the participants own a cat, $20\\%$ own a hamster but not a cat, and $8\\%$ own a hamster and a cat. What percentage of the participants owns neither a hamster nor a cat?",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "",
+     "prompt": "",
+     "answer": "$44\\%$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "%"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "44"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "A garage repaired $132$ vehicles last month. The number of vehicles that required electrical ($E$), mechanical ($M$) and bodywork ($B$) repairs are given in the diagram opposite.\n\nFind the probability that a randomly selected vehicle required:",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/4B-q9.png",
+     "alt": "Venn diagram showing three intersecting sets E, M, and B. E has 12 only in E. M has 47 only in M. B has 26 only in B. Intersection of E and M is 13. Intersection of M and B is 18. Intersection of E and B is 11. Intersection of all three is 5."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "a",
+     "prompt": "mechanical or bodywork repairs",
+     "answer": "$\\frac{10}{11}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "10/11"
+      }
+     }
+    },
+    {
+     "id": "q9b",
+     "label": "b",
+     "prompt": "no bodywork repairs",
+     "answer": "$\\frac{6}{11}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "6/11"
+      }
+     }
+    },
+    {
+     "id": "q9c",
+     "label": "c",
+     "prompt": "exactly two types of repair.",
+     "answer": "$\\frac{7}{22}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "7/22"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "The $100$ students at a technical college must study at least one subject from Pure Mathematics ($P$), Statistics ($S$) and Mechanics ($M$). The numbers studying these subjects are given in the diagram opposite.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/4B-q10.png",
+     "alt": "Venn diagram showing three sets P, S, and M. P and S intersect. M intersects with S but not P. Number in P only is 33. Intersection of P and S is 17. Number in S only is 32. Intersection of S and M is 7. Number in M only is 11."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "Who does the number $17$ in the diagram refer to?",
+     "answer": "Students who study Pure Mathematics and Statistics but not Mechanics.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "Find the probability that a randomly selected student studies:\n\n(i) Pure Mathematics or Mechanics\n\n(ii) exactly two of these subjects.",
+     "answer": "(i) $\\frac{89}{100}$ (ii) $\\frac{6}{25}$",
+     "inputs": [
+      {
+       "id": "i",
+       "kind": "number",
+       "label": "i ="
+      },
+      {
+       "id": "ii",
+       "kind": "number",
+       "label": "ii ="
+      }
+     ],
+     "key": {
+      "i": {
+       "value": "89/100"
+      },
+      "ii": {
+       "value": "6/25"
+      }
+     }
+    },
+    {
+     "id": "q10c",
+     "label": "c",
+     "prompt": "List the three subjects in ascending order of popularity.",
+     "answer": "Mechanics, Statistics, Pure Mathematics",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "Events $X$ and $Y$ are such that $\\text{P}(X) = 0.5, \\text{P}(Y) = 0.6$ and $\\text{P}(X \\cap Y) = 0.2$.",
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "State, giving a reason, whether events $X$ and $Y$ are mutually exclusive.",
+     "answer": "No; $\\text{P}(X \\cap Y) \\neq 0$ or equivalent.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q11b",
+     "label": "b",
+     "prompt": "Using a Venn diagram, or otherwise, find $\\text{P}(X \\cup Y)$.",
+     "answer": "$0.9$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.9"
+      }
+     }
+    },
+    {
+     "id": "q11c",
+     "label": "c",
+     "prompt": "Find the probability that $X$ or $Y$, but not both, occurs.",
+     "answer": "$0.7$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.7"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": null,
+   "stem": "$A, B$ and $C$ are events where $\\text{P}(A) = 0.3, \\text{P}(B) = 0.4, \\text{P}(C) = 0.3, \\text{P}(A \\cap B) = 0.12, \\text{P}(A \\cap C) = 0$ and $\\text{P}(B \\cap C) = 0.1$.",
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "a",
+     "prompt": "State which pair of events from $A, B$ and $C$ is mutually exclusive.",
+     "answer": "$A$ and $C$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q12b",
+     "label": "b",
+     "prompt": "Using a Venn diagram, or otherwise, find $\\text{P}[(A \\cup B \\cup C)']$, which is the probability that neither $A$ nor $B$ nor $C$ occurs.",
+     "answer": "$0.22$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.22"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": null,
+   "stem": "The diagram opposite shows a $30\\text{ cm}$ square board with two rectangular cards attached. The $15\\text{ cm}$ by $20\\text{ cm}$ card covers one-quarter of the $8\\text{ cm}$ by $12\\text{ cm}$ card.\n\nA dart is randomly thrown at the board, so that it sticks within its perimeter. Use areas to calculate the probability that the dart pierces:",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/4B-q13.png",
+     "alt": "A square board labeled 30 on two sides. Inside are two rectangles. One is labeled 8 and 12. The other is labeled 15 and 20. They overlap."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "a",
+     "prompt": "both cards",
+     "answer": "$\\frac{2}{75}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2/75"
+      }
+     }
+    },
+    {
+     "id": "q13b",
+     "label": "b",
+     "prompt": "at least one of the cards",
+     "answer": "$\\frac{31}{75}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "31/75"
+      }
+     }
+    },
+    {
+     "id": "q13c",
+     "label": "c",
+     "prompt": "exactly one of the cards.",
+     "answer": "$\\frac{29}{75}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "29/75"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "tag": null,
+   "stem": "Given that $\\text{P}(A) = 0.4$, $\\text{P}(B) = 0.7$ and that $\\text{P}(A \\cup B) = 0.8$, find:",
+   "parts": [
+    {
+     "id": "q14a",
+     "label": "a",
+     "prompt": "$\\text{P}(A \\cup B')$",
+     "answer": "$0.6$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.6"
+      }
+     }
+    },
+    {
+     "id": "q14b",
+     "label": "b",
+     "prompt": "$\\text{P}(A' \\cap B)$",
+     "answer": "$0.4$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "tag": "PS",
+   "stem": "Each of $27$ tourists was asked which of the countries Angola ($A$), Burundi ($B$) and Cameroon ($C$) they had visited. Of the group, $15$ had visited Angola; $8$ had visited Burundi; $12$ had visited Cameroon; $2$ had visited all three countries; and $21$ had visited only one. Of those who had visited Angola, $4$ had visited only one other country. Of those who had not visited Angola, $5$ had visited Burundi only. All of the tourists had visited at least one of these countries.",
+   "parts": [
+    {
+     "id": "q15a",
+     "label": "a",
+     "prompt": "Draw a fully labelled Venn diagram to illustrate this information.",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q15b",
+     "label": "b",
+     "prompt": "Find the number of tourists in set $B'$ and describe them.",
+     "answer": "$19$; they had not visited Burundi.",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "Number of tourists ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "19"
+      }
+     }
+    },
+    {
+     "id": "q15c",
+     "label": "c",
+     "prompt": "Describe the tourists in set $(A \\cup B) \\cap C'$ and state how many there are.",
+     "answer": "They had visited Angola or Burundi but not Cameroon; $15$.",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "Number of tourists ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "15"
+      }
+     }
+    },
+    {
+     "id": "q15d",
+     "label": "d",
+     "prompt": "Find the probability that a randomly selected tourist from this group had visited at least two of these three countries.",
+     "answer": "$\\frac{2}{9}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2/9"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

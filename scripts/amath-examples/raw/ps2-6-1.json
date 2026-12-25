@@ -1,0 +1,45 @@
+{
+  "id": "6.1",
+  "complete": true,
+  "pages": [
+    137
+  ],
+  "problem": [
+    {
+      "text": "A conservationist wishes to estimate the variance of the numbers of eggs laid by Melodious larks. The following"
+    },
+    {
+      "text": "data summarise her results for a sample of 30 Melodious larks’ nests ($m$)."
+    },
+    {
+      "text": "$\\Sigma m^2 = 162,\\ \\Sigma m = 66$"
+    },
+    {
+      "text": "Use the data to find an unbiased estimate for the variance of the number of eggs laid by Melodious larks."
+    }
+  ],
+  "answer": [
+    {
+      "text": "$\\dfrac{1}{n-1}\\left(\\Sigma m^2-\\dfrac{(\\Sigma m)^2}{n}\\right)=\\dfrac{1}{30-1}\\left(162-\\dfrac{66^2}{30}\\right)=0.579$",
+      "note": "The summarised data suggest using $\\dfrac{1}{n-1}\\left(\\Sigma x^2-\\dfrac{(\\Sigma x)^2}{n}\\right)$."
+    },
+    {
+      "text": "Note that if the question had stated: ‘The following data summarise"
+    },
+    {
+      "text": "the results of number of eggs laid in 30 nests of Melodious larks."
+    },
+    {
+      "text": "$\\Sigma m^2=162,\\ \\Sigma m=66$. Find the variance.’, then the population would"
+    },
+    {
+      "text": "be just that group of nests and you would use the variance formula"
+    },
+    {
+      "text": "$\\dfrac{1}{n}\\left(\\Sigma x^2-\\dfrac{(\\Sigma x)^2}{n}\\right)=\\dfrac{1}{30}(162-145.2)=0.56$."
+    },
+    {
+      "text": "Note that $\\dfrac{29}{30}\\times 0.579\\ldots=0.56$"
+    }
+  ]
+}

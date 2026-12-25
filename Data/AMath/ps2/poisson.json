@@ -1,0 +1,162 @@
+{
+  "key": "ps2-poisson",
+  "title": "The Poisson distribution",
+  "summary": "The Poisson distribution for random events in time or space, scaling the rate for different intervals, approximating the binomial by the Poisson and the Poisson by the normal, and hypothesis tests for a Poisson mean.",
+  "overview": {
+    "lead": "Events that happen singly, independently and at a constant average rate — emails arriving, faults in cloth, goals in a match — are counted by the Poisson distribution. One number, the mean $\\lambda$, describes it completely.",
+    "goals": [
+      "use $X \\sim \\text{Po}(\\lambda)$: $P(X = r) = e^{-\\lambda}\\dfrac{\\lambda^r}{r!}$, with mean and variance $\\lambda$",
+      "scale $\\lambda$ for a different interval",
+      "approximate $B(n, p)$ by $\\text{Po}(np)$ when $n$ is large and $p$ small",
+      "approximate $\\text{Po}(\\lambda)$ by $N(\\lambda, \\lambda)$ when $\\lambda > 15$",
+      "test a hypothesis about a Poisson mean"
+    ],
+    "figures": [
+      { "xMin": -0.5, "xMax": 12.5, "yMin": -0.01, "yMax": 0.25, "yStep": 0.05, "xLabel": "r", "yLabel": "P(X = r)", "alt": "The distribution Po(3.2), highest at 3, with a long right tail",
+        "segments": [ [ 0, 0, 0, 0.0408 ], [ 1, 0, 1, 0.1304 ], [ 2, 0, 2, 0.2087 ], [ 3, 0, 3, 0.2226 ], [ 4, 0, 4, 0.1781 ], [ 5, 0, 5, 0.1140 ], [ 6, 0, 6, 0.0608 ], [ 7, 0, 7, 0.0278 ], [ 8, 0, 8, 0.0111 ], [ 9, 0, 9, 0.0040 ], [ 10, 0, 10, 0.0013 ] ],
+        "curves": [ { "points": [ [ 0, 0.0408 ], [ 1, 0.1304 ], [ 2, 0.2087 ], [ 3, 0.2226 ], [ 4, 0.1781 ], [ 5, 0.1140 ], [ 6, 0.0608 ], [ 7, 0.0278 ], [ 8, 0.0111 ], [ 9, 0.0040 ], [ 10, 0.0013 ] ], "dashed": true } ],
+        "caption": "$\\text{Po}(3.2)$: mean = variance = 3.2." }
+    ]
+  },
+  "vocab": [
+    [ "Poisson distribution", "$X \\sim \\text{Po}(\\lambda)$", "Counts of random events at a constant average rate." ],
+    [ "Conditions", "singly, independently, randomly, constant rate", "What must hold for a Poisson model." ],
+    [ "Mean and variance", "$E(X) = \\operatorname{Var}(X) = \\lambda$", "A check on whether data fit a Poisson model." ],
+    [ "Scaling", "4 per week → 8 per fortnight", "The mean is proportional to the length of the interval." ],
+    [ "Approximations", "$B(n, p) \\approx \\text{Po}(np)$; $\\text{Po}(\\lambda) \\approx N(\\lambda, \\lambda)$", "For large $n$ with small $p$; for $\\lambda > 15$." ]
+  ],
+  "warmupBrief": "Exponentials and factorials.",
+  "warmup": [
+    { "prompt": "Evaluate $e^{-2}$ to 4 d.p.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "exp(-2)", "dp": 4 } ], "hint": "Calculator.", "solution": "$0.1353$." },
+    { "prompt": "Evaluate $\\dfrac{3^4}{4!}$.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "3.375" } ], "hint": "$\\tfrac{81}{24}$.", "solution": "$3.375$." },
+    { "prompt": "Events occur at 6 per hour. What is the mean number in 20 minutes?", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "2" } ], "hint": "A third of an hour.", "solution": "$2$." }
+  ],
+  "sections": [
+    {
+      "id": "2.1", "title": "Introduction to the Poisson distribution",
+      "theory": {
+        "lead": "If events occur singly, independently and at random at a constant average rate, the number in an interval has a Poisson distribution.",
+        "rule": "$P(X = r) = e^{-\\lambda}\\dfrac{\\lambda^r}{r!}, \\quad r = 0, 1, 2, \\dots; \\qquad E(X) = \\operatorname{Var}(X) = \\lambda$",
+        "ideas": [
+          [ "Cumulative", "$P(X \\le 3)$: add the first four terms, or use tables." ],
+          [ "“Or more”", "$P(X \\ge 4) = 1 - P(X \\le 3)$." ],
+          [ "Data check", "Mean and variance about equal suggests a Poisson model; also compare expected and observed frequencies." ],
+          [ "No upper limit", "Unlike the binomial, any count is possible." ]
+        ]
+      },
+      "worked": {
+        "title": "Sales in a week",
+        "problem": "A shop sells 5 of an item per week on average. Find P(exactly 4 sold) and P(4 or more sold) in a week.",
+        "steps": [ [ "$e^{-5}\\dfrac{5^4}{24} = 0.1755$", "Formula." ], [ "$1 - P(X \\le 3) = 1 - 0.2650 = 0.7350$", "Complement." ] ]
+      },
+      "practice": [
+        { "prompt": "$X \\sim \\text{Po}(3.2)$. Find $P(3 \\le X \\le 7)$ to 3 s.f.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "0.603266", "sf": 3 } ], "hint": "$P(X \\le 7) - P(X \\le 2)$.", "solution": "$\\approx 0.603$." }
+      ]
+    },
+    {
+      "id": "2.2", "title": "Adapting the Poisson distribution for different intervals",
+      "theory": {
+        "lead": "A constant rate means the mean is proportional to the length of the interval.",
+        "rule": "$\\text{rate } \\lambda \\text{ per unit} \\Rightarrow \\text{Po}(k\\lambda) \\text{ in } k \\text{ units}$",
+        "ideas": [
+          [ "Shorter intervals", "3.5 per week is 0.5 per day." ],
+          [ "Independent intervals", "Counts in separate intervals add: $\\text{Po}(a) + \\text{Po}(b) = \\text{Po}(a + b)$." ],
+          [ "Combined conditions", "None on day 1 and 4 in the week: $P(0 \\text{ on day } 1) \\times P(4 \\text{ in the other 6 days})$." ],
+          [ "Longest time", "Solve $e^{-\\lambda t} \\ge 0.98$ for $t$." ]
+        ]
+      },
+      "worked": {
+        "title": "Two-week demand",
+        "problem": "Weekly demand is $\\text{Po}(2.8)$. Find P(exactly 6 demanded in two weeks).",
+        "steps": [ [ "$\\text{Po}(5.6)$", "Double the rate." ], [ "$e^{-5.6}\\dfrac{5.6^6}{720} \\approx 0.158$", "Formula." ] ]
+      },
+      "practice": [
+        { "prompt": "Particles are emitted at 0.6 per 120 minutes. Find the longest time $t$ minutes with P(no particles) at least 0.98, to 3 s.f.", "inputs": [ { "label": "t =", "kind": "number" } ], "answers": [ { "value": "4.04054", "sf": 3 } ], "hint": "$e^{-0.005t} \\ge 0.98$.", "solution": "$t \\le 4.04$ minutes." }
+      ]
+    },
+    {
+      "id": "2.3", "title": "The Poisson distribution as an approximation to the binomial distribution",
+      "theory": {
+        "lead": "With many trials and a small success probability, $B(n, p)$ is close to $\\text{Po}(np)$ — and much easier to use.",
+        "rule": "$B(n, p) \\approx \\text{Po}(np) \\quad \\text{when } n > 50 \\text{ and } np < 5$",
+        "ideas": [
+          [ "Why", "Both have mean $np$, and $npq \\approx np$ when $q \\approx 1$." ],
+          [ "No-shows", "3% of 200 passengers: $\\text{Po}(6)$." ],
+          [ "Faults", "1 in 200 of 400 items: $\\text{Po}(2)$." ],
+          [ "Check", "State the conditions when you use the approximation." ]
+        ]
+      },
+      "worked": {
+        "title": "Overbooking",
+        "problem": "Each of 200 passengers fails to turn up with probability 0.03. With 195 seats, find P(enough seats).",
+        "steps": [ [ "No-shows $\\approx \\text{Po}(6)$", "$n = 200$, $p = 0.03$." ], [ "Need at least 5 no-shows: $1 - P(X \\le 4) \\approx 0.715$", "Complement." ] ]
+      },
+      "practice": [
+        { "prompt": "1 in 200 items is faulty; 400 items are made. Use a Poisson approximation to find $P(X \\ge 5)$, to 3 s.f.", "inputs": [ { "label": "=", "kind": "number" } ], "answers": [ { "value": "0.052653", "sf": 3 } ], "hint": "$\\text{Po}(2)$.", "solution": "$\\approx 0.0527$." }
+      ]
+    },
+    {
+      "id": "2.4", "title": "Using the normal distribution as an approximation to the Poisson distribution",
+      "theory": {
+        "lead": "For a large mean the Poisson distribution is nearly symmetric, so a normal distribution with the same mean and variance approximates it — with a continuity correction.",
+        "rule": "$\\text{Po}(\\lambda) \\approx N(\\lambda, \\lambda) \\quad \\text{when } \\lambda > 15, \\text{ with a continuity correction}$",
+        "ideas": [
+          [ "Continuity correction", "$P(X > 45) \\to P(Y > 45.5)$; $P(110 \\le X \\le 125) \\to P(109.5 < Y < 125.5)$." ],
+          [ "Variance = mean", "So $\\sigma = \\sqrt\\lambda$." ],
+          [ "Long periods", "20 years at 6 per year is $\\text{Po}(120)$ — use the normal." ],
+          [ "Exact for small λ", "For $\\lambda \\le 15$ use the Poisson formula or tables." ]
+        ]
+      },
+      "worked": {
+        "title": "More than 45 threats",
+        "problem": "Threats occur at 4 per day. Estimate P(more than 45 in 10 days).",
+        "steps": [ [ "$\\text{Po}(40) \\approx N(40, 40)$", "$\\lambda > 15$." ], [ "$1 - \\Phi\\left(\\tfrac{45.5 - 40}{\\sqrt{40}}\\right) = 1 - \\Phi(0.870) \\approx 0.192$", "Correct for continuity." ] ]
+      },
+      "practice": [
+        { "prompt": "Customers arrive at 1 every 4 minutes. Estimate P(fewer than 25 in 2 hours), to 3 s.f.", "inputs": [ { "label": "≈", "kind": "number" } ], "answers": [ { "value": "0.1577", "tol": 0.003 } ], "hint": "$\\text{Po}(30) \\approx N(30, 30)$, $P(Y < 24.5)$.", "solution": "$\\Phi(-1.004) \\approx 0.158$." }
+      ],
+      "mistake": {
+        "title": "Using σ = λ",
+        "work": "$\\text{Po}(40) \\approx N(40, 40)$, so $z = \\tfrac{45.5 - 40}{40}$.",
+        "fix": "The second parameter is the variance: divide by $\\sqrt{40}$.",
+        "question": { "prompt": "For $N(40, 40)$, what is σ?", "inputs": [ { "kind": "choice", "options": [ "40", "√40 ≈ 6.32", "20" ] } ], "answers": [ { "value": 1 } ], "hint": "Square root of the variance.", "solution": "$\\sqrt{40}$." }
+      }
+    },
+    {
+      "id": "2.5", "title": "Hypothesis testing with the Poisson distribution",
+      "theory": {
+        "lead": "Test a claimed rate by scaling it to the observation period and finding how extreme the observed count is.",
+        "rule": "$H_0: \\lambda = \\lambda_0; \\quad \\text{reject if } P(X \\ge x_{\\text{obs}} \\mid \\lambda_0) < \\alpha \\ (\\text{upper tail})$",
+        "ideas": [
+          [ "Scale first", "0.6 per week over 4 weeks: $\\text{Po}(2.4)$ under $H_0$." ],
+          [ "Critical region", "Smallest $c$ with $P(X \\ge c) \\le \\alpha$ (upper), or largest with $P(X \\le c) \\le \\alpha$ (lower)." ],
+          [ "Type I", "$P(\\text{critical region} \\mid H_0)$." ],
+          [ "Type II", "Needs the actual mean: $P(\\text{not in critical region} \\mid \\lambda_1)$." ]
+        ]
+      },
+      "worked": {
+        "title": "Sales after a campaign",
+        "problem": "Sales were $\\text{Po}(0.6)$ per week. After a campaign, 6 sales occur in 4 weeks. Test at 5% whether sales have increased.",
+        "steps": [ [ "$H_0: \\lambda = 2.4$ (4 weeks), $H_1: \\lambda > 2.4$", "Scale." ], [ "$P(X \\ge 6) = 0.0357 < 0.05$", "Upper tail." ], [ "Reject $H_0$: evidence of increased sales", "Conclude." ] ]
+      },
+      "practice": [
+        { "prompt": "$H_0: \\lambda = 6.1$, $H_1: \\lambda < 6.1$, 10% level. Find the largest $c$ in the critical region $X \\le c$.", "inputs": [ { "label": "c =", "kind": "number" } ], "answers": [ { "value": "2" } ], "hint": "$P(X \\le 2) = 0.0577$, $P(X \\le 3) = 0.1425$.", "solution": "$c = 2$." }
+      ]
+    }
+  ],
+  "formulas": [
+    [ "Poisson", "$P(X = r) = e^{-\\lambda}\\dfrac{\\lambda^r}{r!}$", "2.1" ],
+    [ "Mean and variance", "$\\lambda$", "2.1" ],
+    [ "Binomial approximation", "$B(n, p) \\approx \\text{Po}(np)$, $n > 50$, $np < 5$", "2.3" ],
+    [ "Normal approximation", "$\\text{Po}(\\lambda) \\approx N(\\lambda, \\lambda)$, $\\lambda > 15$, continuity correction", "2.4" ]
+  ],
+  "keyPointsSource": "Probability & Statistics 2 Coursebook (Cambridge University Press, 2018), chapter 2",
+  "keyPoints": [
+    {"n":"2.1","text":"A Poisson distribution can be used to model a discrete probability distribution in which the events occur singly, at random and independently, in a given interval of space or time. The mean and variance of a Poisson distribution are equal; hence, a Poisson distribution has only one parameter."},
+    {"n":"2.2","text":"When modelling data using a Poisson distribution:\n• Work out the mean and variance and check if they are approximately equal.\nIf the mean and variance are not approximately equal, the Poisson distribution is not a suitable model to use with the data.\n• Use the mean to calculate probabilities and expected frequencies.\n• Compare expected frequencies with observed frequencies."},
+    {"n":"2.3","text":"If the random variable $X$ has a Poisson distribution with parameter $\\lambda$, where $\\lambda > 0$, we write $X \\sim \\text{Po}(\\lambda)$ and:\n• $\\mathrm P(X = r) = \\mathrm e^{-\\lambda}\\dfrac{\\lambda^r}{r!}$, where $r = 0, 1, 2, \\dots$\n• $\\mathrm E(X) = \\lambda$\n• $\\text{Var}(X) = \\lambda$"},
+    {"n":"2.4","text":"In a Poisson distribution, events occur at a constant rate; the mean average number of events in a given interval is proportional to that interval."},
+    {"n":"2.5","text":"For a binomial distribution when the value of $n$ is large and $p$ is small (implying occurrence of the event is rare), such that $np$ is moderate (as a guide, $n > 50$ and $np < 5$), the Poisson distribution with mean $np$ can be used as an approximation for the binomial distribution."},
+    {"n":"2.6","text":"For $\\lambda > 15$, the Poisson distribution with mean $\\lambda$ can be reasonably approximated by the normal distribution with mean $\\lambda$ and variance $\\lambda$, with a continuity correction applied. The accuracy of this approximation improves as $\\lambda$ increases."}
+  ]
+}

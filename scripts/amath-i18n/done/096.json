@@ -1,0 +1,202 @@
+{
+ "t10297": {
+  "uz": "Tasodifiy miqdorni va uning parametrlarini aniqlang. Nol va muqobil gipotezalarni aniqlang.\nNol gipoteza — ⟦0⟧ ning hozirgi qiymati; muqobil gipoteza — mashg‘ulot samarali, ya’ni ⟦1⟧ 0.4 dan kichik.\nNol gipoteza ⟦2⟧ — odatdagi natija bilan siz tekshirayotgan narsa o‘rtasida farq yo‘q, degan faraz. Odatdagi natija — 40% hollarda halokat, ya’ni ⟦3⟧. Muqobil gipoteza ⟦4⟧ — ⟦5⟧, chunki Zanderning o‘quv dasturi halokatlar ehtimolligini kamaytirishga qaratilgan.",
+  "ru": "Определите случайную величину и её параметры. Сформулируйте нулевую и альтернативную гипотезы.\nНулевая гипотеза — текущее значение ⟦0⟧; альтернативная гипотеза — обучение эффективно, то есть ⟦1⟧ меньше 0.4.\nНулевая гипотеза ⟦2⟧ — это предположение, что между обычным результатом и тем, что вы проверяете, нет разницы. Обычный результат — авария в 40% случаев, то есть ⟦3⟧. Альтернативная гипотеза ⟦4⟧ — это ⟦5⟧, так как программа обучения Зандера направлена на уменьшение вероятности аварий."
+ },
+ "t10298": {
+  "uz": "U holda ⟦0⟧.",
+  "ru": "Тогда ⟦0⟧."
+ },
+ "t10299": {
+  "uz": "To‘rt nafar haydovchi halokatga uchraydi; test statistikasini, ya’ni ⟦0⟧ sohaning ehtimolligini hisoblaysiz:",
+  "ru": "В аварию попадают четыре водителя; вычисляете статистику критерия — вероятность области ⟦0⟧:"
+ },
+ "t10300": {
+  "uz": "Test statistikasi — gipotezani tekshirishda tanlanma ma’lumotlari bo‘yicha hisoblangan ehtimollik.\nHisoblangan test statistikasini nol gipotezadan kelib chiqadigan kutilgan natija bilan solishtirasiz.",
+  "ru": "Статистика критерия — это вероятность, вычисленная по данным выборки при проверке гипотезы.\nВычисленную статистику критерия сравнивают с результатом, ожидаемым при нулевой гипотезе."
+ },
+ "t10301": {
+  "uz": "⟦0⟧, demak, 4 kritik qiymat emas.",
+  "ru": "⟦0⟧, значит, 4 не является критическим значением."
+ },
+ "t10302": {
+  "uz": "Hisoblangan ehtimollikni foizlarda ifodalangan ahamiyatlilik darajasi bilan solishtiring. Nol gipotezani qabul qilish yoki rad etishni hal qiling va masala mazmunida izoh bering.\nBu holda nol gipotezani rad etish uchun dalillar yetarli deyish uchun hisoblangan ehtimollik foizlardagi ahamiyatlilik darajasidan kichik bo‘lishi kerak.\nXulosangiz dastlabki savol mazmunida bo‘lishi kerak.",
+  "ru": "Сравните вычисленную вероятность с уровнем значимости в процентах. Решите, принять или отклонить нулевую гипотезу, и прокомментируйте в контексте задачи.\nВ этом случае, чтобы сказать, что есть достаточные основания отклонить нулевую гипотезу, вычисленная вероятность должна быть меньше уровня значимости в процентах.\nВывод должен быть сформулирован в контексте исходного вопроса."
+ },
+ "t10303": {
+  "uz": "Demak, ⟦0⟧ ni qabul qilamiz. 5% ahamiyatlilik darajasida trenajyorda halokatga uchragan haydovchilar ulushi kamaygan deyish uchun dalillar yetarli emas.",
+  "ru": "Следовательно, принимаем ⟦0⟧. На уровне значимости 5% недостаточно оснований считать, что доля водителей, попадающих в аварию на симуляторе, уменьшилась."
+ },
+ "t10304": {
+  "uz": "Boshqa holatni ko‘rib chiqing: faraz qilaylik, Zanderning trenajyordagi o‘quv dasturidan so‘ng 20 nafar haydovchidan faqat uchtasi halokatga uchradi. 5% ahamiyatlilik darajasida qanday xulosaga kelasiz?",
+  "ru": "Рассмотрите другой сценарий: пусть после программы обучения Зандера на симуляторе в аварию попали только трое из 20 водителей. Какой вывод вы сделаете на уровне значимости 5%?"
+ },
+ "t10305": {
+  "uz": "Javob",
+  "ru": "Ответ"
+ },
+ "t10306": {
+  "uz": "Bu foizlardagi ahamiyatlilik darajasidan kichik.\n5% ahamiyatlilik darajasida ⟦0⟧ ni rad etib, ⟦1⟧ ni qabul qilish uchun dalillar yetarli.\nDalillar halokatga uchraydigan haydovchilar ulushi kamayganini va trenajyordagi o‘quv dasturi samarali ekanini ko‘rsatadi.",
+  "ru": "Это меньше уровня значимости в процентах.\nНа уровне значимости 5% есть достаточные основания отклонить ⟦0⟧ и принять ⟦1⟧.\nДанные указывают на то, что доля водителей, попадающих в аварию, уменьшилась и программа обучения на симуляторе эффективна."
+ },
+ "t10307": {
+  "uz": "Boshqa holatni ko‘rib chiqing: faraz qilaylik, to‘rt nafar haydovchi halokatga uchradi va siz Zanderning trenajyordagi o‘quv dasturi samaradorligini 10% ahamiyatlilik darajasida tekshiryapsiz.",
+  "ru": "Рассмотрите другой сценарий: пусть в аварию попали четыре водителя, а эффективность программы обучения Зандера на симуляторе вы проверяете на уровне значимости 10%."
+ },
+ "t10308": {
+  "uz": "Bu foizlardagi ahamiyatlilik darajasidan kichik bo‘lgani uchun ⟦0⟧ ni rad etib, ⟦1⟧ ni qabul qilasiz. 10% ahamiyatlilik darajasida trenajyordagi o‘quv dasturi samarali deyish uchun dalillar yetarli, degan xulosaga kelish mumkin.",
+  "ru": "Так как это меньше уровня значимости в процентах, вы отклоняете ⟦0⟧ и принимаете ⟦1⟧. На уровне значимости 10% можно сделать вывод, что есть достаточные основания считать программу обучения на симуляторе эффективной."
+ },
+ "t10309": {
+  "uz": "Tadqiqotlar dunyo aholisining 10% i chapaqay ekanini ko‘rsatadi. Beylin basketbolchilar orasida chapaqaylik kamroq uchraydi, deb gumon qiladi va buni 50 nafar basketbolchidan iborat tasodifiy tanlanmadan chapaqay ekanligini so‘rab tekshirmoqchi.",
+  "ru": "Исследования показывают, что 10% населения мира — левши. Бейлин подозревает, что среди баскетболистов левши встречаются реже, и собирается проверить это, спросив случайную выборку из 50 баскетболистов, левши ли они."
+ },
+ "t10310": {
+  "uz": "5% ahamiyatlilik darajasida rad etish sohasini toping va kritik qiymatni yozing.",
+  "ru": "Найдите область отклонения на уровне значимости 5% и укажите критическое значение."
+ },
+ "t10311": {
+  "uz": "Agar kritik qiymat 2 bo‘lsa, Beylinning gumoni to‘g‘ri degan xulosaga kelish uchun foizlarda ifodalangan ahamiyatlilik darajasining eng kichik butun qiymati qancha bo‘lishi kerak?",
+  "ru": "Если критическое значение равно 2, каким должен быть наименьший целый уровень значимости в процентах, чтобы сделать вывод, что подозрение Бейлина верно?"
+ },
+ "t10312": {
+  "uz": "⟦0⟧ — «basketbolchilar soni» tasodifiy miqdori, ⟦1⟧ — chapaqay bo‘lish ehtimolligi bo‘lsin; u holda ⟦2⟧.",
+  "ru": "Пусть ⟦0⟧ — случайная величина «число баскетболистов», а ⟦1⟧ — вероятность быть левшой; тогда ⟦2⟧."
+ },
+ "t10313": {
+  "uz": "Taqsimotni va uning parametrlarini aniqlang; bu binomial taqsimot, chunki sinovlar soni belgilangan va faqat ikkita natija bor.\n⟦0⟧, ⟦1⟧ va testning ahamiyatlilik darajasini yozing.",
+  "ru": "Определите распределение и его параметры; это биномиальное распределение, так как число испытаний фиксировано и исходов только два.\nЗапишите ⟦0⟧, ⟦1⟧ и уровень значимости критерия."
+ },
+ "t10314": {
+  "uz": "Ahamiyatlilik darajasi: 5%",
+  "ru": "Уровень значимости: 5%"
+ },
+ "t10315": {
+  "uz": "Rad etish sohasi — ⟦0⟧, bunda ⟦1⟧ va ⟦2⟧.",
+  "ru": "Область отклонения — ⟦0⟧, такая что ⟦1⟧ и ⟦2⟧."
+ },
+ "t10316": {
+  "uz": "Ehtimolliklarni jadvalda ko‘rsatish foydali bo‘lishi mumkin.\nEhtimolliklarni hisoblash uchun ⟦0⟧ dan foydalaning.\nSavolga to‘liq javob berilganiga ishonch hosil qiling.\nBeylin nol gipotezani rad etishi uchun soha ehtimolligi ahamiyatlilik darajasidan kichik bo‘lishi kerak.",
+  "ru": "Полезно показать вероятности в таблице.\nДля вычисления вероятностей используйте ⟦0⟧.\nУбедитесь, что на вопрос дан полный ответ.\nЧтобы Бейлин отклонил нулевую гипотезу, вероятность области должна быть меньше уровня значимости."
+ },
+ "t10317": {
+  "uz": "Rad etish sohasi ⟦0⟧; kritik qiymat 1.",
+  "ru": "Область отклонения ⟦0⟧; критическое значение равно 1."
+ },
+ "t10318": {
+  "uz": "⟦0⟧, demak, kritik qiymat 2 bo‘lganda nol gipotezani rad etish uchun ahamiyatlilik darajasi 12% bo‘lishi kerak.",
+  "ru": "⟦0⟧, значит, при критическом значении 2 для отклонения нулевой гипотезы уровень значимости должен быть 12%."
+ },
+ "t10319": {
+  "uz": "Muntazam beshburchakli aylanuvchi strelka o‘n marta aylantiriladi. U besh marta qizil sektorda to‘xtaydi.",
+  "ru": "Правильную пятиугольную вертушку вращают десять раз. Пять раз она останавливается на красном."
+ },
+ "t10320": {
+  "uz": "Strelka qizil sektorga to‘xtashga moyil (nosimmetrik) ekanini 4% ahamiyatlilik darajasida tekshiring.",
+  "ru": "Проверьте на уровне значимости 4%, несимметрична ли вертушка в пользу красного."
+ },
+ "t10321": {
+  "uz": "Qizil, ko‘k, qora, to‘q sariq va yashil sektorli beshburchakli aylanuvchi strelka",
+  "ru": "Пятиугольная вертушка с красным, синим, чёрным, оранжевым и зелёным секторами"
+ },
+ "t10322": {
+  "uz": "⟦0⟧ tasodifiy miqdor — «qizil sektorda to‘xtagan aylantirishlar soni» bo‘lsin. U holda ⟦1⟧.",
+  "ru": "Пусть случайная величина ⟦0⟧ — «число вращений, при которых вертушка остановилась на красном». Тогда ⟦1⟧."
+ },
+ "t10323": {
+  "uz": "4% ahamiyatlilik darajasi",
+  "ru": "Уровень значимости 4%"
+ },
+ "t10324": {
+  "uz": "Tasodifiy miqdorni va uning parametrlarini aniqlang.\nNol va muqobil gipotezalarni aniqlang.\nEhtimolligi 0.04 dan kichik bo‘lgan sohani izlayapsiz.\nTest statistikasini hisoblang.\nAhamiyatlilik darajasi bilan solishtiring.\nNatijani masala mazmunida izohlang.",
+  "ru": "Определите случайную величину и её параметры.\nСформулируйте нулевую и альтернативную гипотезы.\nВы ищете область с вероятностью меньше 0.04.\nВычислите статистику критерия.\nСравните с уровнем значимости.\nИстолкуйте результат в контексте задачи."
+ },
+ "t10325": {
+  "uz": "Demak, nol gipotezani rad etamiz. Strelka qizil sektorga to‘xtashga moyil ekanini ko‘rsatuvchi dalillar bor.",
+  "ru": "Следовательно, отклоняем нулевую гипотезу. Есть основания считать, что вертушка несимметрична в пользу красного."
+ },
+ "t10326": {
+  "uz": "Grafikda strelka o‘n marta aylantirilganda qizil sektorda to‘xtashlar sonining taqsimoti ko‘rsatilgan.",
+  "ru": "На графике показано распределение числа остановок вертушки на красном при десяти вращениях."
+ },
+ "t10327": {
+  "uz": "Rad etish sohasi belgilangan qizil sektorda to‘xtashlar soni taqsimoti",
+  "ru": "Распределение числа остановок на красном с отмеченной областью отклонения"
+ },
+ "t10328": {
+  "uz": "0.328 yoki 3.28% ehtimollik to‘liq grafikning 4% li dumida, ya’ni kritik soha (rad etish sohasi)da yotadi; nol gipoteza rad etiladi va muqobil gipoteza qabul qilinadi.",
+  "ru": "Вероятность 0.328, или 3.28%, целиком лежит в 4%-м хвосте графика, то есть в критической области (области отклонения); нулевая гипотеза отклоняется, а альтернативная принимается."
+ },
+ "t10329": {
+  "uz": "E’tibor bering: agar strelka o‘n marta aylantirilganda to‘rt marta qizil sektorda to‘xtaganida, ⟦0⟧ bo‘lardi va nol gipoteza qabul qilinardi; strelka nosimmetrik deyish uchun dalillar yetarli bo‘lmasdi.",
+  "ru": "Заметим: если бы вертушка остановилась на красном четыре раза из десяти, то ⟦0⟧, и нулевая гипотеза была бы принята; оснований считать вертушку несимметричной было бы недостаточно."
+ },
+ "t10330": {
+  "uz": "Arra klub a’zolarining 52% i qo‘llab-quvvatlashi bilan klub prezidenti etib saylandi. Bir yildan so‘ng klub a’zolari Arrani endi avvalgidek qo‘llab-quvvatlashmaydi, deb da’vo qilishadi. Klubning 200 nafar a’zosi o‘rtasida o‘tkazilgan so‘rovda 91 kishi Arraga ovoz berishini aytdi. Mos yaqinlashtiruvchi taqsimotdan foydalanib, bu da’voni 5% ahamiyatlilik darajasida tekshiring.",
+  "ru": "Арру избрали президентом клуба при поддержке 52% членов клуба. Через год члены клуба утверждают, что у Арры уже нет прежней поддержки. В опросе 200 членов клуба 91 человек сказал, что проголосовал бы за Арру. Используя подходящее приближённое распределение, проверьте это утверждение на уровне значимости 5%."
+ },
+ "t10331": {
+  "uz": "⟦0⟧ — «Arraga ovoz beradigan kishilar soni» bo‘lsin. U holda ⟦1⟧.",
+  "ru": "Пусть ⟦0⟧ — «число людей, которые проголосовали бы за Арру». Тогда ⟦1⟧."
+ },
+ "t10332": {
+  "uz": "Binomial taqsimot shartlari uni normal taqsimot bilan yaqinlashtirishga imkon beradi.\nNol va muqobil gipotezalarni yozishda ⟦0⟧ yoki ⟦1⟧ parametridan foydalanish mumkin, ammo ⟦2⟧ uchun ham, ⟦3⟧ uchun ham bir xil parametrni olish kerak.",
+  "ru": "Условия биномиального распределения позволяют приблизить его нормальным распределением.\nПри записи нулевой и альтернативной гипотез можно использовать параметр ⟦0⟧ или ⟦1⟧, но для ⟦2⟧ и ⟦3⟧ он должен быть одним и тем же."
+ },
+ "t10333": {
+  "uz": "⟦0⟧: ⟦1⟧ yoki ⟦2⟧: ⟦3⟧",
+  "ru": "⟦0⟧: ⟦1⟧ или ⟦2⟧: ⟦3⟧"
+ },
+ "t10334": {
+  "uz": "⟦0⟧: ⟦1⟧ yoki ⟦2⟧: ⟦3⟧",
+  "ru": "⟦0⟧: ⟦1⟧ или ⟦2⟧: ⟦3⟧"
+ },
+ "t10335": {
+  "uz": "Test statistikasi ⟦0⟧.\nEhtimollikni topish uchun normal taqsimot jadvallaridan foydalaning.\nAhamiyatlilik darajasi bilan solishtiring.\nNatijani izohlang.\nModelingiz va xulosalaringizni tekshirish uchun eskizdan foydalanishingiz mumkin.",
+  "ru": "Статистика критерия: ⟦0⟧.\nДля нахождения вероятности используйте таблицы нормального распределения.\nСравните с уровнем значимости.\nИстолкуйте результат.\nДля проверки модели и выводов можно сделать эскиз."
+ },
+ "t10336": {
+  "uz": "Demak, nol gipotezani rad etamiz. Arrani avvalgidek qo‘llab-quvvatlashmaydi, deyish uchun ma’lum dalillar bor.",
+  "ru": "Следовательно, отклоняем нулевую гипотезу. Есть определённые основания считать, что у Арры уже нет прежней поддержки."
+ },
+ "t10337": {
+  "uz": "Chap tomondagi rad etish sohasi bo‘yalgan normal egri chiziq",
+  "ru": "Нормальная кривая с заштрихованной левой областью отклонения"
+ },
+ "t10338": {
+  "uz": "O‘tgan qaydlar teri kasalligini davolash uchun mo‘ljallangan kremga aholining 60% i ijobiy javob berishini ko‘rsatadi. Bu kasallikni davolovchi yangi krem ishlab chiqaruvchilari yangi kremga aholining ko‘proq qismi ijobiy javob beradi, deb da’vo qilishadi. 120 kishidan iborat tasodifiy tanlanma tekshiriladi va 79 kishi ijobiy javob bergani aniqlanadi.",
+  "ru": "Прошлые данные показывают, что 60% населения положительно реагируют на крем для лечения кожного заболевания. Производители нового крема от этого заболевания утверждают, что на новый крем положительно отреагирует большая часть населения. Проверяют случайную выборку из 120 человек, и оказывается, что 79 человек реагируют положительно."
+ },
+ "t10339": {
+  "uz": "Bu yangi davo usuliga ijobiy javob beradigan aholi foizi oshganiga 5% ahamiyatlilik darajasida dalil bo‘ladimi?",
+  "ru": "Даёт ли это основания на уровне значимости 5% считать, что процент населения, положительно реагирующего на новое средство, увеличился?"
+ },
+ "t10340": {
+  "uz": "⟦0⟧ — «yangi kremga ijobiy javob beradigan kishilar soni» bo‘lsin. U holda ⟦1⟧.",
+  "ru": "Пусть ⟦0⟧ — «число людей, положительно реагирующих на новый крем». Тогда ⟦1⟧."
+ },
+ "t10341": {
+  "uz": "Binomial taqsimot shartlari uni normal taqsimot bilan yaqinlashtirishga imkon beradi.\n⟦0⟧ yoki ⟦1⟧ dan foydalanish mumkin, ammo ⟦2⟧ uchun ham, ⟦3⟧ uchun ham bir xil parametrni olish kerak.\nBinomial taqsimotni normal taqsimot bilan yaqinlashtirganda uzluksizlik tuzatmasidan foydalanishni unutmang.\nTest statistikasi ⟦4⟧.\nEhtimollikni topish uchun normal taqsimot jadvallaridan foydalaning.\nAhamiyatlilik darajasi bilan solishtiring.\nNatijani izohlang.\nModelingiz va xulosalaringizni tekshirish uchun eskizdan foydalanishingiz mumkin.",
+  "ru": "Условия биномиального распределения позволяют приблизить его нормальным распределением.\nМожно использовать ⟦0⟧ или ⟦1⟧, но для ⟦2⟧ и ⟦3⟧ параметр должен быть одним и тем же.\nНе забудьте о поправке на непрерывность при приближении биномиального распределения нормальным.\nСтатистика критерия: ⟦4⟧.\nДля нахождения вероятности используйте таблицы нормального распределения.\nСравните с уровнем значимости.\nИстолкуйте результат.\nДля проверки модели и выводов можно сделать эскиз."
+ },
+ "t10342": {
+  "uz": "⟦0⟧: ⟦1⟧ yoki ⟦2⟧: ⟦3⟧",
+  "ru": "⟦0⟧: ⟦1⟧ или ⟦2⟧: ⟦3⟧"
+ },
+ "t10343": {
+  "uz": "⟦0⟧: ⟦1⟧ yoki ⟦2⟧: ⟦3⟧",
+  "ru": "⟦0⟧: ⟦1⟧ или ⟦2⟧: ⟦3⟧"
+ },
+ "t10344": {
+  "uz": "Demak, nol gipotezani qabul qilamiz. Ishlab chiqaruvchining da’vosini tasdiqlash uchun dalillar yetarli emas.",
+  "ru": "Следовательно, принимаем нулевую гипотезу. Недостаточно оснований поддержать утверждение производителя."
+ },
+ "t10345": {
+  "uz": "Qabul qilish va rad etish sohalari belgilangan normal egri chiziq",
+  "ru": "Нормальная кривая с отмеченными областями принятия и отклонения"
+ },
+ "t10346": {
+  "uz": "Agar ⟦0⟧ kritik qiymat bo‘lsa, u holda:",
+  "ru": "Если ⟦0⟧ — критическое значение, то:"
+ }
+}

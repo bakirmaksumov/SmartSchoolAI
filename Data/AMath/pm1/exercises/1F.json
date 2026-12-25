@@ -1,0 +1,519 @@
+{
+ "chapter": "pm1-quadratics",
+ "exercise": "1F",
+ "section": "1.6",
+ "version": 1,
+ "title": "Exercise 1F",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 1,
+  "exercise": "Exercise 1F",
+  "printed": [
+   20,
+   23
+  ],
+  "pdf": [
+   32,
+   35
+  ],
+  "answers": {
+   "printed": [
+    287,
+    288
+   ],
+   "pdf": [
+    299,
+    300
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Use the symmetry of each quadratic function to find the maximum or minimum points.\nSketch each graph, showing all axes crossing points.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$y = x^2 - 6x + 8$",
+     "answer": "$\\cup$-shaped curve, minimum point: $(3, -1)$, axes crossing points: $(2, 0)$, $(4, 0)$, $(0, 8)$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$y = x^2 + 5x - 14$",
+     "answer": "$\\cup$-shaped curve, minimum point: $\\left(-2\\frac{1}{2}, -20\\frac{1}{4}\\right)$, axes crossing points: $(-7, 0)$, $(2, 0)$, $(0, -14)$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$y = 2x^2 + 7x - 15$",
+     "answer": "$\\cup$-shaped curve, minimum point: $\\left(-1\\frac{3}{4}, -21\\frac{1}{8}\\right)$, axes crossing points: $(-5, 0)$, $\\left(1\\frac{1}{2}, 0\\right)$, $(0, -15)$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "$y = 12 + x - x^2$",
+     "answer": "$\\cap$-shaped curve, maximum point: $\\left(\\frac{1}{2}, 12\\frac{1}{4}\\right)$, axes crossing points: $(-3, 0)$, $(4, 0)$, $(0, 12)$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "Express $2x^2 - 8x + 5$ in the form $a(x + b)^2 + c$, where $a$, $b$ and $c$ are integers.",
+     "answer": "$2(x - 2)^2 - 3$",
+     "inputs": [
+      {
+       "id": "expr",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "expr": {
+       "value": "2*(x - 2)^2 - 3"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "Write down the equation of the line of symmetry for the graph of $y = 2x^2 - 8x + 1$.",
+     "answer": "$x = 2$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "Express $7 + 5x - x^2$ in the form $a - (x + b)^2$, where $a$, and $b$ are constants.",
+     "answer": "$\\frac{53}{4} - \\left(x - \\frac{5}{2}\\right)^2$",
+     "inputs": [
+      {
+       "id": "expr",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "expr": {
+       "value": "53/4 - (x - 5/2)^2"
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "Find the coordinates of the turning point of the curve $y = 7 + 5x - x^2$, stating whether it is a maximum or a minimum point.",
+     "answer": "$\\left(2\\frac{1}{2}, 13\\frac{1}{4}\\right)$, maximum",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "5/2"
+      },
+      "y": {
+       "value": "53/4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "Express $2x^2 + 9x + 4$ in the form $a(x + b)^2 + c$, where $a$, $b$ and $c$ are constants.",
+     "answer": "$2\\left(x + \\frac{9}{4}\\right)^2 - \\frac{49}{8}$",
+     "inputs": [
+      {
+       "id": "expr",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "expr": {
+       "value": "2*(x + 9/4)^2 - 49/8"
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "Write down the coordinates of the vertex of the curve $y = 2x^2 + 9x + 4$, and state whether this is a maximum or a minimum point.",
+     "answer": "$\\left(-2\\frac{1}{4}, -6\\frac{1}{8}\\right)$, minimum",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "-9/4"
+      },
+      "y": {
+       "value": "-49/8"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "Find the minimum value of $x^2 - 7x + 8$ and the corresponding value of $x$.",
+   "parts": [
+    {
+     "id": "q5",
+     "label": "",
+     "prompt": "",
+     "answer": "$-4\\frac{1}{4}$ when $x = 3\\frac{1}{2}$",
+     "inputs": [
+      {
+       "id": "min",
+       "kind": "number",
+       "label": "minimum value ="
+      },
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "min": {
+       "value": "-17/4"
+      },
+      "x": {
+       "value": "7/2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "Write $1 + x - 2x^2$ in the form $p - 2(x - q)^2$.",
+     "answer": "$\\frac{9}{8} - 2\\left(x - \\frac{1}{4}\\right)^2$",
+     "inputs": [
+      {
+       "id": "expr",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "expr": {
+       "value": "9/8 - 2*(x - 1/4)^2"
+      }
+     }
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "Sketch the graph of $y = 1 + x - 2x^2$.",
+     "answer": "$\\cap$-shaped curve, maximum point: $\\left(\\frac{1}{4}, 1\\frac{1}{8}\\right)$, axes crossing points: $\\left(-\\frac{1}{2}, 0\\right)$, $(1, 0)$, $(0, 1)$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "Prove that the graph of $y = 4x^2 + 2x + 5$ does not intersect the $x$-axis.",
+   "parts": [
+    {
+     "id": "q7",
+     "label": "",
+     "prompt": "",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": "PS",
+   "stem": "Find the equations of parabolas A, B and C.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/1F-q8.png",
+     "alt": "Graph showing three parabolas labelled A, B and C on a Cartesian coordinate system. Parabola A is green, parabola B is red, and parabola C is blue."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q8",
+     "label": "",
+     "prompt": "",
+     "answer": "A: $y = (x - 4)^2 + 2$ or $x^2 - 8x + 18$\nB: $y = 4(x + 2)^2 - 6$ or $4x^2 + 16x + 10$\nC: $y = 8 - \\frac{1}{2}(x - 2)^2$ or $6 + 2x - \\frac{1}{2}x^2$",
+     "inputs": [
+      {
+       "id": "A",
+       "kind": "expression",
+       "label": "A: y ="
+      },
+      {
+       "id": "B",
+       "kind": "expression",
+       "label": "B: y ="
+      },
+      {
+       "id": "C",
+       "kind": "expression",
+       "label": "C: y ="
+      }
+     ],
+     "key": {
+      "A": {
+       "value": "x^2 - 8x + 18"
+      },
+      "B": {
+       "value": "4x^2 + 16x + 10"
+      },
+      "C": {
+       "value": "6 + 2x - 1/2*x^2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": "PS",
+   "stem": "The diagram shows eight parabolas.\nThe equations of two of the parabolas are $y = x^2 - 6x + 13$ and $y = -x^2 - 6x - 5$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/1F-q9.png",
+     "alt": "Graph showing eight parabolas labelled A through H."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "a",
+     "prompt": "Identify these two parabolas and find the equation of each of the other parabolas.",
+     "answer": "A: $y = x^2 - 6x + 13$\nB: $y = x^2 - 6x + 5$\nC: $y = -x^2 + 6x - 5$\nD: $y = -x^2 + 6x - 13$\nE: $y = x^2 + 6x + 13$\nF: $y = x^2 + 6x + 5$\nG: $y = -x^2 - 6x - 5$\nH: $y = -x^2 - 6x - 13$",
+     "inputs": [
+      {
+       "id": "A",
+       "kind": "expression",
+       "label": "A: y ="
+      },
+      {
+       "id": "B",
+       "kind": "expression",
+       "label": "B: y ="
+      },
+      {
+       "id": "C",
+       "kind": "expression",
+       "label": "C: y ="
+      },
+      {
+       "id": "D",
+       "kind": "expression",
+       "label": "D: y ="
+      },
+      {
+       "id": "E",
+       "kind": "expression",
+       "label": "E: y ="
+      },
+      {
+       "id": "F",
+       "kind": "expression",
+       "label": "F: y ="
+      },
+      {
+       "id": "G",
+       "kind": "expression",
+       "label": "G: y ="
+      },
+      {
+       "id": "H",
+       "kind": "expression",
+       "label": "H: y ="
+      }
+     ],
+     "key": {
+      "A": {
+       "value": "x^2 - 6x + 13"
+      },
+      "B": {
+       "value": "x^2 - 6x + 5"
+      },
+      "C": {
+       "value": "-x^2 + 6x - 5"
+      },
+      "D": {
+       "value": "-x^2 + 6x - 13"
+      },
+      "E": {
+       "value": "x^2 + 6x + 13"
+      },
+      "F": {
+       "value": "x^2 + 6x + 5"
+      },
+      "G": {
+       "value": "-x^2 - 6x - 5"
+      },
+      "H": {
+       "value": "-x^2 - 6x - 13"
+      }
+     }
+    },
+    {
+     "id": "q9b",
+     "label": "b",
+     "prompt": "Use graphing software to create your own parabola pattern.",
+     "answer": "Student's own answers",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": "PS",
+   "stem": "A parabola passes through the points $(0, -24)$, $(-2, 0)$ and $(4, 0)$.\nFind the equation of the parabola.",
+   "parts": [
+    {
+     "id": "q10",
+     "label": "",
+     "prompt": "",
+     "answer": "$y = 3x^2 - 6x - 24$",
+     "inputs": [
+      {
+       "id": "expr",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "expr": {
+       "value": "3x^2 - 6x - 24"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": "PS",
+   "stem": "A parabola passes through the points $(-2, -3)$, $(2, 9)$ and $(6, 5)$.\nFind the equation of the parabola.",
+   "parts": [
+    {
+     "id": "q11",
+     "label": "",
+     "prompt": "",
+     "answer": "$y = 5 + 3x - \\frac{1}{2}x^2$",
+     "inputs": [
+      {
+       "id": "expr",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "expr": {
+       "value": "5 + 3x - 1/2*x^2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": "P",
+   "stem": "Prove that any quadratic that has its vertex at $(p, q)$ has an equation of the form $y = ax^2 - 2apx + ap^2 + q$ for some non-zero real number $a$.",
+   "parts": [
+    {
+     "id": "q12",
+     "label": "",
+     "prompt": "",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  }
+ ]
+}

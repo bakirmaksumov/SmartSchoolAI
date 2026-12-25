@@ -1,0 +1,758 @@
+{
+ "chapter": "ps1-binomial-geometric",
+ "exercise": "7C",
+ "section": "7.2",
+ "version": 1,
+ "title": "Exercise 7C",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 7,
+  "exercise": "Exercise 7C",
+  "printed": [
+   178,
+   181
+  ],
+  "pdf": [
+   190,
+   193
+  ],
+  "answers": {
+   "printed": [
+    240
+   ],
+   "pdf": [
+    252
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Given the discrete random variable $X \\sim \\text{Geo}(0.2)$, find:",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$\\text{P}(X = 7)$",
+     "answer": "$0.0524$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(X=7) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.0524",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$\\text{P}(X \\neq 5)$",
+     "answer": "$0.91808$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(X≠5) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.91808"
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$\\text{P}(X > 4)$.",
+     "answer": "$0.4096$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(X>4) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.4096"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Given that $T \\sim \\text{Geo}(0.32)$, find:",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "$\\text{P}(T = 3)$",
+     "answer": "$0.148$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(T=3) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.148",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "$\\text{P}(T \\leqslant 6)$",
+     "answer": "$0.901$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(T≤6) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.901",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "$\\text{P}(T > 7)$.",
+     "answer": "$0.0672$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(T>7) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.0672",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "The probability that Mike is shown a yellow card in any football match that he plays is $\\dfrac{1}{2}$. Find the probability that Mike is next shown a yellow card:",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "in the third match that he plays",
+     "answer": "$0.125$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.125",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "before the fourth match that he plays.",
+     "answer": "$0.875$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.875",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "On average, Diya concedes one penalty in every six hockey matches that she plays. Find the probability that Diya next concedes a penalty:",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "in the eighth match that she plays",
+     "answer": "$0.0465$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.0465",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "after the fourth match that she plays.",
+     "answer": "$0.482$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.482",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "The sides of a fair 5-sided spinner are marked 1, 1, 2, 3 and 4. It is spun until the first score of 1 is obtained. Find the probability that it is spun:",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "exactly twice",
+     "answer": "$0.24$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.24"
+      }
+     }
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "at most five times",
+     "answer": "$0.922$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.922",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q5c",
+     "label": "c",
+     "prompt": "at least eight times.",
+     "answer": "$0.0280$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.0280",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "It is known that 80% of the customers at a DIY store own a discount card. Customers queuing at a checkout are asked if they own a discount card.",
+   "parts": [
+    {
+     "id": "q6a_i",
+     "label": "a i",
+     "prompt": "Find the probability that the first customer who owns a discount card is: the third customer asked",
+     "answer": "$0.032$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.032"
+      }
+     }
+    },
+    {
+     "id": "q6a_ii",
+     "label": "a ii",
+     "prompt": "Find the probability that the first customer who owns a discount card is: not one of the first four customers asked.",
+     "answer": "$0.0016$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.0016"
+      }
+     }
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "Given that 10% of the customers with discount cards forget to bring them to the store, find the probability that the first customer who owns a discount card and remembered to bring it to the store is the second customer asked.",
+     "answer": "$0.2016$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.2016"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "In a manufacturing process, the probability that an item is faulty is 0.07. Items from those produced are selected at random and tested.",
+   "parts": [
+    {
+     "id": "q7a_i",
+     "label": "a i",
+     "prompt": "Find the probability that the first faulty item is: the 12th item tested",
+     "answer": "$0.0315$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.0315",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q7a_ii",
+     "label": "a ii",
+     "prompt": "Find the probability that the first faulty item is: not one of the first 10 items tested",
+     "answer": "$0.484$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.484",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q7a_iii",
+     "label": "a iii",
+     "prompt": "Find the probability that the first faulty item is: one of the first eight items tested.",
+     "answer": "$0.440$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.440",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "What assumptions have you made about the occurrence of faults in the items so that you can calculate the probabilities in part a?",
+     "answer": "Faults occur independently and at random.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "Two independent random variables are $X \\sim \\text{Geo}(0.3)$ and $Y \\sim \\text{Geo}(0.7)$. Find:",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "$\\text{P}(X = 2)$",
+     "answer": "$0.21$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(X=2) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.21"
+      }
+     }
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "$\\text{P}(Y = 2)$",
+     "answer": "$0.21$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(Y=2) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.21"
+      }
+     }
+    },
+    {
+     "id": "q8c",
+     "label": "c",
+     "prompt": "$\\text{P}(X = 1 \\text{ and } Y = 1)$.",
+     "answer": "$0.21$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(X=1 and Y=1) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.21"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "On average, 14% of the vehicles being driven along a stretch of road are heavy goods vehicles (HGVs). A girl stands on a footbridge above the road and counts the number of vehicles, up to and including the first HGV that passes. Find the probability that she counts:",
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "a",
+     "prompt": "at most three vehicles",
+     "answer": "$0.364$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.364",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q9b",
+     "label": "b",
+     "prompt": "at least five vehicles.",
+     "answer": "$0.547$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.547",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "The probability that a woman can connect to her home Wi-Fi at each attempt is 0.44. Find the probability that she fails to connect until her fifth attempt.",
+   "parts": [
+    {
+     "id": "q10",
+     "label": "",
+     "prompt": "",
+     "answer": "$0.0433$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.0433",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "Decide whether or not it would be appropriate to model the distribution of $X$ by a geometric distribution in the following situations. In those cases for which it is not appropriate, give a reason.",
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "A bag contains two red sweets and many more green sweets. A child selects a sweet at random and eats it, selects another and eats it, and so on. $X$ is the number of sweets selected and eaten, up to and including the first red sweet.",
+     "answer": "Not suitable; trials not identical ($p$ not constant).",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q11b",
+     "label": "b",
+     "prompt": "A monkey sits in front of a laptop with a blank word processing document on its screen. $X$ is the number of keys pressed by the monkey, up to and including the first key pressed that completes a row of three letters that form a meaningful three-letter word.",
+     "answer": "Not suitable; success dependent on previous two letters typed or $X$ cannot be equal to 1 or 2 or $p$ is not constant.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q11c",
+     "label": "c",
+     "prompt": "$X$ is the number of times that a grain of rice is dropped from a height of 2 metres onto a chessboard, up to and including the first time that it comes to rest on a white square.",
+     "answer": "It is suitable.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q11d",
+     "label": "d",
+     "prompt": "$X$ is the number of races in which an athlete competes during a year, up to and including the first race that he wins.",
+     "answer": "Not suitable; trials not identical ($p$ not constant).",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": null,
+   "stem": "The random variable $T$ has a geometric distribution and it is given that $\\dfrac{\\text{P}(T = 2)}{\\text{P}(T = 5)} = 15.625$. Find $\\text{P}(T = 3)$.",
+   "parts": [
+    {
+     "id": "q12",
+     "label": "",
+     "prompt": "",
+     "answer": "$0.096$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(T=3) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.096"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": "PS",
+   "stem": "$X \\sim \\text{Geo}(p)$ and $\\text{P}(X = 2) = 0.2464$. Given that $p < 0.5$, find $\\text{P}(X > 3)$.",
+   "parts": [
+    {
+     "id": "q13",
+     "label": "",
+     "prompt": "",
+     "answer": "$0.176$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(X>3) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.176",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "tag": "PS",
+   "stem": "Given that $X \\sim \\text{Geo}(p)$ and that $\\text{P}(X \\leqslant 4) = \\dfrac{2385}{2401}$, find $\\text{P}(1 \\leqslant X < 4)$.",
+   "parts": [
+    {
+     "id": "q14",
+     "label": "",
+     "prompt": "",
+     "answer": "$0.977$ or $\\dfrac{335}{343}$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "tag": "PS",
+   "stem": "Two ordinary fair dice are rolled simultaneously. Find the probability of obtaining:",
+   "parts": [
+    {
+     "id": "q15a",
+     "label": "a",
+     "prompt": "the first double on the fourth roll",
+     "answer": "$0.0965$ or $\\dfrac{125}{1296}$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q15b",
+     "label": "b",
+     "prompt": "the first pair of numbers with a sum of more than 10 before the 10th roll.",
+     "answer": "$0.543$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.543",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "tag": "PS",
+   "stem": "$X \\sim \\text{Geo}(0.24)$ and $Y \\sim \\text{Geo}(0.25)$ are two independent random variables. Find the probability that $X + Y = 4$.",
+   "parts": [
+    {
+     "id": "q16",
+     "label": "",
+     "prompt": "",
+     "answer": "$0.103$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.103",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

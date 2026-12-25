@@ -1,0 +1,694 @@
+{
+  "t04350": {
+    "uz": "B1 bo‘lishni bajaradi: ⟦0⟧. M1 A1 A1 sodda kasrlarga ajratadi. M1 A1 A1 integrallaydi. M1 chegaralar. M1 logarifm xossalari. A1 ⟦1⟧.",
+    "ru": "B1 выполняет деление: ⟦0⟧. M1 A1 A1 разложение на простейшие дроби. M1 A1 A1 интегрирует. M1 пределы интегрирования. M1 свойства логарифмов. A1 ⟦1⟧."
+  },
+  "t04351": {
+    "uz": "Diagrammada ⟦0⟧ egri chizig‘i va uning ⟦1⟧ minimum nuqtasi tasvirlangan.",
+    "ru": "На диаграмме показана кривая ⟦0⟧ и её точка минимума ⟦1⟧."
+  },
+  "t04352": {
+    "uz": "x = 2 va x o‘qi bilan egri chiziq orasidagi soha bo‘yalgan; y = x³ ln x egri chizig‘ining M minimum nuqtasi x o‘qidan pastda joylashgan",
+    "ru": "Кривая y = x³ ln x с точкой минимума M ниже оси Ox; область между кривой, осью Ox и прямой x = 2 заштрихована"
+  },
+  "t04353": {
+    "uz": "⟦0⟧ ning aniq koordinatalarini toping.",
+    "ru": "Найдите точные координаты ⟦0⟧."
+  },
+  "t04354": {
+    "uz": "Egri chiziq, ⟦0⟧ o‘qi va ⟦1⟧ to‘g‘ri chizig‘i bilan chegaralangan bo‘yalgan sohaning aniq yuzini toping.",
+    "ru": "Найдите точное значение площади заштрихованной области, ограниченной кривой, осью ⟦0⟧ и прямой ⟦1⟧."
+  },
+  "t04355": {
+    "uz": "Diagrammada ⟦0⟧ egri chizig‘i ⟦1⟧ uchun va uning ⟦2⟧ maksimum nuqtasi ko‘rsatilgan. ⟦3⟧ bo‘yalgan soha egri chiziq, ⟦4⟧-o‘qi hamda ⟦5⟧ va ⟦6⟧ to‘g‘ri chiziqlar bilan chegaralangan.",
+    "ru": "На рисунке изображена кривая ⟦0⟧ при ⟦1⟧ и её точка максимума ⟦2⟧. Заштрихованная область ⟦3⟧ ограничена кривой, осью ⟦4⟧ и прямыми ⟦5⟧ и ⟦6⟧."
+  },
+  "t04356": {
+    "uz": "x ≥ 0 uchun y = x²/(1 + x³) egri chizig‘i va uning M maksimum nuqtasi; x = 1 dan x = p gacha egri chiziq ostidagi R soha bo‘yalgan",
+    "ru": "Кривая y = x²/(1 + x³) при x ≥ 0 с точкой максимума M; область R под кривой от x = 1 до x = p заштрихована"
+  },
+  "t04357": {
+    "uz": "⟦1⟧ ning ⟦0⟧-koordinatasining aniq qiymatini toping.",
+    "ru": "Найдите точное значение координаты ⟦0⟧ точки ⟦1⟧."
+  },
+  "t04358": {
+    "uz": "⟦1⟧ yuzasi 1 ga teng bo‘ladigan ⟦0⟧ ning qiymatini hisoblang. Javobingizni 3 ta qiymatli raqamgacha aniqlikda bering.",
+    "ru": "Вычислите значение ⟦0⟧, при котором площадь ⟦1⟧ равна 1. Ответ дайте с точностью до 3 значащих цифр."
+  },
+  "t04359": {
+    "uz": "tan⁻¹ x ning hosilasi va 1/(x² + a²) ning integrali; k f′(x)/f(x) ko‘rinishidagi integrallar; o‘rniga qo‘yish, sodda kasrlarga ajratish va bo‘laklab integrallash usullari bilan integrallash.",
+    "ru": "Производная tan⁻¹ x и интеграл 1/(x² + a²); интегралы вида k f′(x)/f(x); интегрирование методом подстановки, разложением на простейшие дроби и по частям."
+  },
+  "t04360": {
+    "uz": "Ushbu bob 3-imtihon ishi uchun integrallash usullari to‘plamini to‘ldiradi: ⟦0⟧ ni tanib olish, soddalashtirish uchun o‘rniga qo‘yish, sodda kasrlarga ajratish va ko‘paytmalarni bo‘laklab integrallash. Muhimi — to‘g‘ri usulni tanlash.",
+    "ru": "В этой главе завершается изучение методов интегрирования для экзаменационной работы 3: распознавания ⟦0⟧, подстановки для упрощения, разложения на простейшие дроби и интегрирования произведений по частям. Главное — выбрать подходящий метод."
+  },
+  "t04361": {
+    "uz": "⟦0⟧ ning hosilasini topish va ⟦1⟧ ni integrallash",
+    "ru": "находить производную ⟦0⟧ и интегрировать ⟦1⟧"
+  },
+  "t04362": {
+    "uz": "⟦0⟧ ni ⟦1⟧ ko‘rinishida integrallash",
+    "ru": "интегрировать ⟦0⟧, представляя его как ⟦1⟧"
+  },
+  "t04363": {
+    "uz": "berilgan o‘rniga qo‘yishdan foydalanish va chegaralarni o‘zgartirish",
+    "ru": "использовать заданную подстановку, изменяя пределы интегрирования"
+  },
+  "t04364": {
+    "uz": "Ratsional funksiyalarni sodda kasrlarga ajratish usulidan foydalanib integrallash",
+    "ru": "интегрировать рациональные функции, используя разложение на простейшие дроби"
+  },
+  "t04365": {
+    "uz": "⟦0⟧ ni ham o‘z ichiga olgan holda, bo‘laklab integrallash, shu jumladan usulni takroran qo‘llash",
+    "ru": "интегрировать по частям, в том числе используя ⟦0⟧ и применяя этот метод повторно"
+  },
+  "t04366": {
+    "uz": "y = tan⁻¹ x, y = −π/2 va y = π/2 asimptotalari orasida o‘suvchi",
+    "ru": "y = tan⁻¹ x возрастает между асимптотами y = −π/2 и y = π/2"
+  },
+  "t04367": {
+    "uz": "y = tan⁻¹ x",
+    "ru": "y = tan⁻¹ x"
+  },
+  "t04368": {
+    "uz": "Uning ⟦0⟧ burchak koeffitsiyenti ⟦1⟧ da eng katta bo‘ladi va uzoqda ⟦2⟧ ga intiladi.",
+    "ru": "Её угловой коэффициент ⟦0⟧ наибольший при ⟦1⟧ и стремится к ⟦2⟧ при больших значениях аргумента."
+  },
+  "t04369": {
+    "uz": "Teskari tangens",
+    "ru": "Арктангенс"
+  },
+  "t04370": {
+    "uz": "⟦0⟧ ni hisoblash imkonini beradigan hosila.",
+    "ru": "Производная, благодаря которой возможно ⟦0⟧."
+  },
+  "t04371": {
+    "uz": "Logarifmik ko‘rinish",
+    "ru": "Логарифмический вид"
+  },
+  "t04372": {
+    "uz": "Surat maxraj hosilasiga (yoki uning karralisiga) teng bo‘lganda.",
+    "ru": "Когда числитель равен производной знаменателя (или кратен ей)."
+  },
+  "t04373": {
+    "uz": "O‘rniga qo‘yish",
+    "ru": "Подстановка"
+  },
+  "t04374": {
+    "uz": "Integralni soddalashtirish uchun o‘zgaruvchini almashtirish.",
+    "ru": "Замена переменной, упрощающая интеграл."
+  },
+  "t04375": {
+    "uz": "Bo‘laklab integrallash",
+    "ru": "Интегрирование по частям"
+  },
+  "t04376": {
+    "uz": "Ko‘paytmaning hosilasini topish qoidasiga teskari amal.",
+    "ru": "Обратное применение правила дифференцирования произведения."
+  },
+  "t04377": {
+    "uz": "Integrallash chegaralarini o‘zgartirish",
+    "ru": "Изменение пределов"
+  },
+  "t04378": {
+    "uz": "O‘rniga qo‘yishda chegaralarni ham o‘zgartirish kerak.",
+    "ru": "При подстановке пределы также необходимо изменить."
+  },
+  "t04379": {
+    "uz": "Avvalgi boblardan olingan hosilalar va sodda kasrlarga ajratish.",
+    "ru": "Производные и разложение на простейшие дроби из предыдущих глав."
+  },
+  "t04380": {
+    "uz": "⟦0⟧ ning hosilasini toping.",
+    "ru": "Найдите производную ⟦0⟧."
+  },
+  "t04381": {
+    "uz": "⟦0⟧ ning hosilasini toping.",
+    "ru": "Найдите производную ⟦0⟧."
+  },
+  "t04382": {
+    "uz": "⟦0⟧ ni ⟦1⟧ ko‘rinishida yozing. ⟦2⟧ ni toping.",
+    "ru": "Представьте ⟦0⟧ в виде ⟦1⟧. Найдите ⟦2⟧."
+  },
+  "t04383": {
+    "uz": "⟦0⟧ (va ⟦1⟧).",
+    "ru": "⟦0⟧ (и ⟦1⟧)."
+  },
+  "t04384": {
+    "uz": "tan⁻¹ x ning hosilasi",
+    "ru": "Производная tan⁻¹ x"
+  },
+  "t04385": {
+    "uz": "Agar ⟦0⟧ bo‘lsa, ⟦1⟧; oshkormas differensiallash natijasida ⟦2⟧ hosil bo‘ladi.",
+    "ru": "Если ⟦0⟧, то ⟦1⟧; неявное дифференцирование даёт ⟦2⟧."
+  },
+  "t04386": {
+    "uz": "⟦0⟧, radianlarda.",
+    "ru": "⟦0⟧, в радианах."
+  },
+  "t04387": {
+    "uz": "Kiritish",
+    "ru": "Ввод"
+  },
+  "t04388": {
+    "uz": "Javoblarda arctan yoki tan^-1 dan foydalanish mumkin.",
+    "ru": "В ответах можно использовать arctan или tan^-1."
+  },
+  "t04389": {
+    "uz": "Murakkab funksiya hosilasi qoidasiga misol",
+    "ru": "Пример применения правила дифференцирования сложной функции"
+  },
+  "t04390": {
+    "uz": "⟦0⟧ ning hosilasini toping.",
+    "ru": "Найдите производную ⟦0⟧."
+  },
+  "t04391": {
+    "uz": "Avval tashqi, so‘ng ichki.",
+    "ru": "Сначала внешняя функция, затем внутренняя."
+  },
+  "t04392": {
+    "uz": "⟦1⟧ bo‘lganda ⟦0⟧ egri chiziqqa urinmaning burchak koeffitsiyentini toping.",
+    "ru": "Найдите угловой коэффициент касательной к кривой ⟦0⟧ при ⟦1⟧."
+  },
+  "t04393": {
+    "uz": "⟦0⟧ ning hosilasini toping.",
+    "ru": "Найдите производную ⟦0⟧."
+  },
+  "t04394": {
+    "uz": "1/(x² + a²) ni integrallash",
+    "ru": "Интегрирование 1/(x² + a²)"
+  },
+  "t04395": {
+    "uz": "Oxirgi natijani teskari tartibda, ⟦0⟧ cho‘zish koeffitsiyenti bilan o‘qing.",
+    "ru": "Читая последний результат в обратном порядке, с коэффициентом растяжения ⟦0⟧."
+  },
+  "t04396": {
+    "uz": "⟦0⟧ ni aniqlang",
+    "ru": "Распознайте ⟦0⟧"
+  },
+  "t04397": {
+    "uz": "⟦0⟧ da ⟦1⟧ bor.",
+    "ru": "В ⟦0⟧ содержится ⟦1⟧."
+  },
+  "t04398": {
+    "uz": "⟦0⟧ ning koeffitsiyenti",
+    "ru": "Коэффициент при ⟦0⟧"
+  },
+  "t04399": {
+    "uz": "⟦0⟧: avval uni qavsdan tashqariga chiqaring.",
+    "ru": "⟦0⟧: сначала вынесите его за знак интеграла."
+  },
+  "t04400": {
+    "uz": "Logarifm emas",
+    "ru": "Это не логарифм"
+  },
+  "t04401": {
+    "uz": "⟦0⟧: surat maxrajning hosilasi emas.",
+    "ru": "⟦0⟧: числитель не является производной знаменателя."
+  },
+  "t04402": {
+    "uz": "y = 1/(1 + x²) egri chizig‘i ostidagi, 0 dan √3 gacha bo‘lgan va π/3 ga teng yuza",
+    "ru": "Площадь под графиком y = 1/(1 + x²) от 0 до √3 равна π/3"
+  },
+  "t04403": {
+    "uz": "Teskari tangensli integral",
+    "ru": "Интеграл, приводящий к арктангенсу"
+  },
+  "t04404": {
+    "uz": "⟦0⟧ ni hisoblang.",
+    "ru": "Вычислите ⟦0⟧."
+  },
+  "t04405": {
+    "uz": "⟦0⟧ ni hisoblang.",
+    "ru": "Вычислите ⟦0⟧."
+  },
+  "t04406": {
+    "uz": "⟦0⟧ ni hisoblang.",
+    "ru": "Вычислите ⟦0⟧."
+  },
+  "t04407": {
+    "uz": "k f′(x)/f(x) ni integrallash",
+    "ru": "Интегрирование k f′(x)/f(x)"
+  },
+  "t04408": {
+    "uz": "Surat maxraj hosilasining karralisi bo‘lsa, integral logarifmga teng bo‘ladi.",
+    "ru": "Если числитель кратен производной знаменателя, интеграл является логарифмом."
+  },
+  "t04409": {
+    "uz": "O‘zgarmasni tuzating",
+    "ru": "Подберите постоянную"
+  },
+  "t04410": {
+    "uz": "Trigonometrik holatlar",
+    "ru": "Тригонометрические случаи"
+  },
+  "t04411": {
+    "uz": "⟦0⟧, demak, ⟦1⟧.",
+    "ru": "⟦0⟧, поэтому ⟦1⟧."
+  },
+  "t04412": {
+    "uz": "Avval tekshiring",
+    "ru": "Сначала проверьте"
+  },
+  "t04413": {
+    "uz": "Agar surat ⟦0⟧ ning karralisi bo‘lmasa, boshqa usul kerak bo‘ladi.",
+    "ru": "Если числитель не кратен ⟦0⟧, нужен другой метод."
+  },
+  "t04414": {
+    "uz": "Tangens integrali",
+    "ru": "Интеграл тангенса"
+  },
+  "t04415": {
+    "uz": "⟦0⟧ ni hisoblang.",
+    "ru": "Вычислите ⟦0⟧."
+  },
+  "t04416": {
+    "uz": "⟦0⟧ — ⟦1⟧ ning hosilasi.",
+    "ru": "⟦0⟧ является производной ⟦1⟧."
+  },
+  "t04417": {
+    "uz": "⟦0⟧ ning aniq qiymatini 3 ta verguldan keyingi xonagacha toping.",
+    "ru": "Найдите точное значение ⟦0⟧ с точностью до 3 знаков после запятой."
+  },
+  "t04418": {
+    "uz": "⟦0⟧ ni 3 ta verguldan keyingi xonagacha hisoblang.",
+    "ru": "Вычислите ⟦0⟧ с точностью до 3 знаков после запятой."
+  },
+  "t04419": {
+    "uz": "Keraksiz logarifmlar",
+    "ru": "Логарифмы там, где им не место"
+  },
+  "t04420": {
+    "uz": "⟦0⟧ ning hosilasi ⟦1⟧ ga teng, ⟦2⟧ ga emas. Bu holda ⟦3⟧.",
+    "ru": "Производная ⟦0⟧ равна ⟦1⟧, а не ⟦2⟧. Здесь ⟦3⟧."
+  },
+  "t04421": {
+    "uz": "Qaysi integral ⟦0⟧ ga teng?",
+    "ru": "Какой интеграл равен ⟦0⟧?"
+  },
+  "t04422": {
+    "uz": "Surat = maxrajning hosilasi.",
+    "ru": "Числитель = производная знаменателя."
+  },
+  "t04423": {
+    "uz": "O‘rniga qo‘yish orqali integrallash",
+    "ru": "Интегрирование подстановкой"
+  },
+  "t04424": {
+    "uz": "Murakkab qismni yangi ⟦0⟧ o‘zgaruvchi bilan almashtiring, har bir ⟦1⟧ va ⟦2⟧ ni qayta yozing hamda integrallash chegaralarini o‘zgartiring.",
+    "ru": "Замените неудобное выражение новой переменной ⟦0⟧, перепишите все ⟦1⟧ и ⟦2⟧ и измените пределы интегрирования."
+  },
+  "t04425": {
+    "uz": "Uchta almashtirish",
+    "ru": "Три замены"
+  },
+  "t04426": {
+    "uz": "Funksiya, ⟦0⟧ (⟦1⟧ dan) va integrallash chegaralari.",
+    "ru": "Функция, ⟦0⟧ (из ⟦1⟧) и пределы интегрирования."
+  },
+  "t04427": {
+    "uz": "⟦0⟧ qolmaydi",
+    "ru": "Никаких ⟦0⟧ не осталось"
+  },
+  "t04428": {
+    "uz": "O‘rniga qo‘ygandan so‘ng integral faqat ⟦0⟧ orqali ifodalangan bo‘lishi kerak.",
+    "ru": "После подстановки в интеграле должна остаться только ⟦0⟧."
+  },
+  "t04429": {
+    "uz": "Trigonometrik o‘rniga qo‘yishlar",
+    "ru": "Тригонометрические подстановки"
+  },
+  "t04430": {
+    "uz": "⟦0⟧ ⟦1⟧ ni yo‘qotadi.",
+    "ru": "⟦0⟧ устраняет ⟦1⟧."
+  },
+  "t04431": {
+    "uz": "Berilgan o‘rniga qo‘yish",
+    "ru": "Заданная подстановка"
+  },
+  "t04432": {
+    "uz": "Imtihon savollarida odatda o‘rniga qo‘yish ko‘rsatiladi.",
+    "ru": "В экзаменационных заданиях подстановка обычно указана."
+  },
+  "t04433": {
+    "uz": "Ko‘phadli o‘rniga qo‘yish",
+    "ru": "Подстановка многочлена"
+  },
+  "t04434": {
+    "uz": "⟦1⟧ ni hisoblash uchun ⟦0⟧ dan foydalaning.",
+    "ru": "Используя ⟦0⟧, вычислите ⟦1⟧."
+  },
+  "t04435": {
+    "uz": "Almashtiring.",
+    "ru": "Замените."
+  },
+  "t04436": {
+    "uz": "⟦0⟧ bo‘yicha integrallang.",
+    "ru": "Интегрируйте по ⟦0⟧."
+  },
+  "t04437": {
+    "uz": "⟦0⟧ dan foydalanib, ⟦1⟧ ning aniq qiymatini toping.",
+    "ru": "Используя ⟦0⟧, найдите точное значение ⟦1⟧."
+  },
+  "t04438": {
+    "uz": "⟦1⟧ ni hisoblash uchun ⟦0⟧ dan foydalaning.",
+    "ru": "Используя ⟦0⟧, вычислите ⟦1⟧."
+  },
+  "t04439": {
+    "uz": "⟦0⟧; chegaralari ⟦1⟧.",
+    "ru": "⟦0⟧; пределы интегрирования ⟦1⟧."
+  },
+  "t04440": {
+    "uz": "Integrallashda sodda kasrlardan foydalanish",
+    "ru": "Использование простейших дробей при интегрировании"
+  },
+  "t04441": {
+    "uz": "Ratsional funksiyani sodda kasrlarga ajrating; har bir qismning integrali logarifm yoki darajali funksiya bo‘ladi.",
+    "ru": "Разложите рациональную функцию на простейшие дроби; интеграл каждого слагаемого сводится к логарифму или степенной функции."
+  },
+  "t04442": {
+    "uz": "Avval noto‘g‘ri kasrni bo‘ling",
+    "ru": "Сначала — неправильная дробь"
+  },
+  "t04443": {
+    "uz": "Surat darajasi maxraj darajasidan kichik bo‘lmasa, kasrni sodda kasrlarga ajratishdan oldin bo‘ling.",
+    "ru": "Если степень числителя не меньше степени знаменателя, выполните деление до разложения на простейшие дроби."
+  },
+  "t04444": {
+    "uz": "Takroriy ko‘paytuvchilar",
+    "ru": "Повторяющиеся множители"
+  },
+  "t04445": {
+    "uz": "Logarifmlarni birlashtiring",
+    "ru": "Объединение логарифмов"
+  },
+  "t04446": {
+    "uz": "Bitta aniq javob hosil qilish uchun logarifm xossalaridan foydalaning.",
+    "ru": "Используя свойства логарифмов, запишите ответ в виде одного точного значения."
+  },
+  "t04447": {
+    "uz": "Chiziqli ko‘paytuvchidagi koeffitsiyent",
+    "ru": "Коэффициент линейного множителя"
+  },
+  "t04448": {
+    "uz": "Sodda kasrlarga ajratib, so‘ng integrallash",
+    "ru": "Сначала разложение, затем интегрирование"
+  },
+  "t04449": {
+    "uz": "⟦0⟧ ni hisoblang.",
+    "ru": "Вычислите ⟦0⟧."
+  },
+  "t04450": {
+    "uz": "⟦0⟧ ni aniq hisoblang.",
+    "ru": "Вычислите ⟦0⟧ точно."
+  },
+  "t04451": {
+    "uz": "Ko‘paytma uchun ko‘paytuvchilardan birini integrallab, ikkinchisining hosilasini toping, shunda yangi integral soddaroq bo‘ladi.",
+    "ru": "Для произведения проинтегрируйте один множитель и найдите производную другого, чтобы новый интеграл был проще."
+  },
+  "t04452": {
+    "uz": "⟦0⟧ ni tanlang",
+    "ru": "Выберите ⟦0⟧"
+  },
+  "t04453": {
+    "uz": "⟦0⟧ ni hosilasini topganda soddalashadigan ko‘paytuvchi qilib tanlang: ⟦1⟧ ning darajasi yoki ⟦2⟧.",
+    "ru": "Выберите в качестве множителя ⟦0⟧ тот, который упрощается, если найти его производную: степень ⟦1⟧ или ⟦2⟧."
+  },
+  "t04454": {
+    "uz": "Faqat ⟦0⟧",
+    "ru": "⟦0⟧ отдельно"
+  },
+  "t04455": {
+    "uz": "⟦0⟧ ni ⟦1⟧, ⟦2⟧ yordamida yozing.",
+    "ru": "Запишите ⟦0⟧, используя ⟦1⟧ и ⟦2⟧."
+  },
+  "t04456": {
+    "uz": "Ikki marta",
+    "ru": "Дважды"
+  },
+  "t04457": {
+    "uz": "⟦0⟧ ni bo‘laklab integrallash usulini ikki marta qo‘llash kerak.",
+    "ru": "Для ⟦0⟧ нужно дважды применить интегрирование по частям."
+  },
+  "t04458": {
+    "uz": "Aniq integral",
+    "ru": "Определённый интеграл"
+  },
+  "t04459": {
+    "uz": "Ikkita klassik misol",
+    "ru": "Два классических примера"
+  },
+  "t04460": {
+    "uz": "⟦0⟧ va ⟦1⟧ ni hisoblang.",
+    "ru": "Вычислите ⟦0⟧ и ⟦1⟧."
+  },
+  "t04461": {
+    "uz": "⟦0⟧ ni hisoblang.",
+    "ru": "Вычислите ⟦0⟧."
+  },
+  "t04462": {
+    "uz": "⟦0⟧ ning aniq qiymatini toping.",
+    "ru": "Найдите точное значение ⟦0⟧."
+  },
+  "t04463": {
+    "uz": "u ni noto‘g‘ri tanlash",
+    "ru": "Неправильный выбор u"
+  },
+  "t04464": {
+    "uz": "⟦0⟧ uchun ⟦1⟧, ⟦2⟧ deb oling: shunda ⟦3⟧ hosil bo‘ladi.",
+    "ru": "Для ⟦0⟧ возьмите ⟦1⟧, ⟦2⟧: тогда появляется ⟦3⟧."
+  },
+  "t04465": {
+    "uz": "Yangi integralni hisoblash qiyinroq. ⟦0⟧ deb oling, shunda ⟦1⟧ bo‘ladi va daraja yo‘qoladi.",
+    "ru": "Новый интеграл сложнее. Возьмите ⟦0⟧, чтобы ⟦1⟧ и степень исчезла."
+  },
+  "t04466": {
+    "uz": "⟦0⟧ da qaysi ko‘paytuvchi ⟦1⟧ deb olinadi?",
+    "ru": "Что в ⟦0⟧ следует взять за ⟦1⟧?"
+  },
+  "t04467": {
+    "uz": "Qaysi funksiyaning hosilasini topish oson, ammo integrallash qiyin?",
+    "ru": "Что легко дифференцировать, но трудно интегрировать?"
+  },
+  "t04468": {
+    "uz": "Integrallashni davom ettirish",
+    "ru": "Дальнейшее интегрирование"
+  },
+  "t04469": {
+    "uz": "Integrallashdan oldin qaysi usul mos kelishini aniqlang.",
+    "ru": "Прежде чем интегрировать, определите, какой метод подходит."
+  },
+  "t04470": {
+    "uz": "Aniqlash",
+    "ru": "Распознавание"
+  },
+  "t04471": {
+    "uz": "⟦0⟧: ⟦1⟧ ning hosilasi bor, shuning uchun ⟦2⟧.",
+    "ru": "⟦0⟧: здесь есть производная ⟦1⟧, поэтому ⟦2⟧."
+  },
+  "t04472": {
+    "uz": "Standart ko‘rinishga keltirish uchun trigonometrik ayniyatlardan foydalaning.",
+    "ru": "Используйте тригонометрические тождества, чтобы привести выражение к стандартному виду."
+  },
+  "t04473": {
+    "uz": "Ratsional funksiyalar",
+    "ru": "Рациональные функции"
+  },
+  "t04474": {
+    "uz": "Sodda kasrlarga ajratish yoki ⟦0⟧ yoki ⟦1⟧.",
+    "ru": "Разложение на простейшие дроби, или ⟦0⟧, или ⟦1⟧."
+  },
+  "t04475": {
+    "uz": "Bo‘laklab integrallash — agar bir ko‘paytuvchi ikkinchisining ichki ifodasining hosilasi bo‘lmasa.",
+    "ru": "Интегрирование по частям — если только один множитель не является производной внутреннего выражения другого."
+  },
+  "t04476": {
+    "uz": "⟦0⟧ ni hisoblang.",
+    "ru": "Вычислите ⟦0⟧."
+  },
+  "t04477": {
+    "uz": "Murakkab funksiya hosilasi qoidasining teskarisi.",
+    "ru": "Обратное правило дифференцирования сложной функции."
+  },
+  "t04478": {
+    "uz": "⟦0⟧ uchun qaysi usul mos keladi?",
+    "ru": "Какой метод подходит для ⟦0⟧?"
+  },
+  "t04479": {
+    "uz": "⟦0⟧ ko‘rinish",
+    "ru": "Форма ⟦0⟧"
+  },
+  "t04480": {
+    "uz": "Chiziqli ko‘paytuvchilarga ega ratsional funksiya.",
+    "ru": "Рациональная функция с линейными множителями."
+  },
+  "t04481": {
+    "uz": "⟦0⟧ uchun qaysi usul mos keladi?",
+    "ru": "Какой метод подходит для ⟦0⟧?"
+  },
+  "t04482": {
+    "uz": "⟦0⟧ ni o‘rniga qo‘yish",
+    "ru": "Подстановка ⟦0⟧"
+  },
+  "t04483": {
+    "uz": "⟦0⟧ bilan bo‘laklab integrallash",
+    "ru": "Интегрирование по частям с ⟦0⟧"
+  },
+  "t04484": {
+    "uz": "⟦0⟧ ni o‘z ichiga olgan ko‘paytma.",
+    "ru": "Произведение, включающее ⟦0⟧."
+  },
+  "t04485": {
+    "uz": "Bo‘laklab integrallab, ⟦0⟧.",
+    "ru": "Интегрированием по частям, ⟦0⟧."
+  },
+  "t04486": {
+    "uz": "Standart integral",
+    "ru": "Табличный интеграл"
+  },
+  "t04487": {
+    "uz": "Bo‘laklab integrallash",
+    "ru": "Интегрирование по частям"
+  },
+  "t04488": {
+    "uz": "⟦0⟧\nBuni quyidagigacha umumlashtirish mumkin:\n⟦1⟧",
+    "ru": "⟦0⟧\nЭто можно обобщить на:\n⟦1⟧"
+  },
+  "t04489": {
+    "uz": "⟦0⟧\nBuni quyidagigacha umumlashtirish mumkin:\n⟦1⟧",
+    "ru": "⟦0⟧\nЭто можно обобщить на:\n⟦1⟧"
+  },
+  "t04490": {
+    "uz": "Darslikdagi bob yakunidagi takrorlash mashqi. Javoblaringizni topshirganingizda, terib yozilgan javoblaringiz tekshiriladi; «ko‘rsating» topshiriqlariga yozilgan javoblarni o‘qituvchingiz tekshiradi. So‘ralgan joylarda aniq javoblarni bering; aniqmas integral uchun «+ c» ni yozishingiz yoki yozmasligingiz mumkin.",
+    "ru": "Упражнение для повторения в конце главы учебника. Ответы, введённые с клавиатуры, проверяются после отправки; ответы на задания «покажите, что» проверяет учитель. Если требуется, давайте точные ответы; в неопределённом интеграле «+ c» можно написать или опустить."
+  },
+  "t04491": {
+    "uz": "⟦0⟧ ekanini ko‘rsating.",
+    "ru": "Покажите, что ⟦0⟧."
+  },
+  "t04492": {
+    "uz": "M1 ⟦0⟧ dan foydalanadi. A1 integrallash natijasida ⟦1⟧ ni oladi. M1 chegaralarni qo‘yadi. A1 berilgan aniq qiymatni oladi.",
+    "ru": "M1 применяет ⟦0⟧. A1 получает интегрированием ⟦1⟧. M1 подставляет пределы. A1 — указанное точное значение."
+  },
+  "t04493": {
+    "uz": "⟦0⟧ ning aniq qiymatini toping va javobingizni ⟦1⟧ ko‘rinishida bering, bunda ⟦2⟧, ⟦3⟧ va ⟦4⟧ butun sonlardir.",
+    "ru": "Найдите точное значение ⟦0⟧, выразив ответ в виде ⟦1⟧, где ⟦2⟧, ⟦3⟧ и ⟦4⟧ — целые числа."
+  },
+  "t04494": {
+    "uz": "logarifm ichidagi kasr",
+    "ru": "дробь под знаком логарифма"
+  },
+  "t04495": {
+    "uz": "Chizmada ⟦0⟧ egri chizig‘ining bir qismi ko‘rsatilgan. ⟦1⟧ bo‘yalgan soha egri chiziq va ⟦2⟧, ⟦3⟧ hamda ⟦4⟧ to‘g‘ri chiziqlar bilan chegaralangan.",
+    "ru": "На рисунке показана часть кривой ⟦0⟧. Заштрихованная область ⟦1⟧ ограничена кривой и прямыми ⟦2⟧, ⟦3⟧ и ⟦4⟧."
+  },
+  "t04496": {
+    "uz": "y = 2 − x² ln(x + 1) egri chizig‘i (0, 2) nuqtadan pasayib boradi; uning ostidagi x = 0 dan x = 1 gacha bo‘lgan R soha bo‘yalgan",
+    "ru": "Кривая y = 2 − x² ln(x + 1), убывающая от точки (0, 2); область R под ней от x = 0 до x = 1 заштрихована"
+  },
+  "t04497": {
+    "uz": "4 ta oraliqli trapetsiyalar qoidasidan foydalanib, ⟦0⟧ yuzini taqriban hisoblang va javobingizni verguldan keyingi 2 ta xonagacha aniqlikda bering. Sababini aytib, trapetsiyalar qoidasi ⟦1⟧ yuzining haqiqiy qiymatini kam yoki ortiqcha baholashini yozing.",
+    "ru": "Используя формулу трапеций с 4 промежутками, оцените площадь ⟦0⟧, округлив ответ до 2 знаков после запятой. Укажите, с объяснением, является ли эта оценка площади ⟦1⟧ заниженной или завышенной по сравнению с истинным значением."
+  },
+  "t04498": {
+    "uz": "yuza ≈",
+    "ru": "площадь ≈"
+  },
+  "t04499": {
+    "uz": "Taqribiy qiymat",
+    "ru": "Оценка является"
+  },
+  "t04500": {
+    "uz": "kam baho: trapetsiyalarning yuqori tomonlari egri chiziqdan pastda joylashgan",
+    "ru": "заниженной: верхние стороны полос расположены ниже кривой"
+  },
+  "t04501": {
+    "uz": "ortiqcha baho: trapetsiyalarning yuqori tomonlari egri chiziqdan yuqorida joylashgan",
+    "ru": "завышенной: верхние стороны полос расположены выше кривой"
+  },
+  "t04502": {
+    "uz": "⟦0⟧; egri chiziq pastga qarab egiladi, shuning uchun trapetsiyalar uning ostida joylashadi: kam baho.",
+    "ru": "⟦0⟧; кривая изгибается вниз, поэтому трапеции лежат под ней: оценка заниженная."
+  },
+  "t04503": {
+    "uz": "⟦0⟧ ning aniq qiymatini toping.",
+    "ru": "Найдите точное значение ⟦0⟧."
+  },
+  "t04504": {
+    "uz": "⟦0⟧ ekanini ko‘rsating.",
+    "ru": "Покажите, что ⟦0⟧."
+  },
+  "t04505": {
+    "uz": "M1 qavslarni ochadi. A1 A1 har bir hadni integrallaydi. M1 chegaralarni qo‘yadi. A1 berilgan qiymatni oladi.",
+    "ru": "M1 раскрывает скобки. A1 A1 интегрирует каждый член. M1 подставляет пределы. A1 — указанное значение."
+  },
+  "t04506": {
+    "uz": "⟦0⟧ ni toping, bunda ⟦1⟧ musbat o‘zgarmas.",
+    "ru": "Найдите ⟦0⟧, где ⟦1⟧ — положительная постоянная."
+  },
+  "t04507": {
+    "uz": "k orqali ifodalang",
+    "ru": "через k"
+  },
+  "t04508": {
+    "uz": "Bundan foydalanib, ⟦0⟧ ning aniq qiymatini toping.",
+    "ru": "Отсюда найдите точное значение ⟦0⟧."
+  },
+  "t04509": {
+    "uz": "⟦0⟧ bo‘lgani uchun: ⟦1⟧.",
+    "ru": "При ⟦0⟧: ⟦1⟧."
+  },
+  "t04510": {
+    "uz": "⟦0⟧ ekanini ko‘rsating.",
+    "ru": "Покажите, что ⟦0⟧."
+  },
+  "t04511": {
+    "uz": "M1 ⟦0⟧. A1 ⟦1⟧. M1 chegaralarni qo‘yadi. M1 ⟦2⟧. A1 natijani oladi.",
+    "ru": "M1 ⟦0⟧. A1 ⟦1⟧. M1 подставляет пределы. M1 ⟦2⟧. A1 — результат."
+  },
+  "t04512": {
+    "uz": "⟦1⟧ bo‘ladigan ⟦0⟧ o‘zgarmasning qiymatini toping.",
+    "ru": "Найдите значение постоянной ⟦0⟧, при котором ⟦1⟧."
+  },
+  "t04513": {
+    "uz": "Bundan foydalanib, ⟦0⟧ ekanini ko‘rsating.",
+    "ru": "Отсюда покажите, что ⟦0⟧."
+  },
+  "t04514": {
+    "uz": "M1 ⟦0⟧ ni integrallaydi. A1 ⟦1⟧. M1 chegaralarni qo‘yadi. M1 logarifm xossasini qo‘llaydi. A1 natijani oladi.",
+    "ru": "M1 интегрирует ⟦0⟧. A1 ⟦1⟧. M1 подставляет пределы. M1 использует свойства логарифмов. A1 — результат."
+  },
+  "t04515": {
+    "uz": "⟦0⟧ ekanini ko‘rsating.",
+    "ru": "Покажите, что ⟦0⟧."
+  },
+  "t04516": {
+    "uz": "M1 ⟦0⟧. M1 ⟦1⟧. A1 ayniyat.",
+    "ru": "M1 ⟦0⟧. M1 ⟦1⟧. A1 тождество."
+  },
+  "t04517": {
+    "uz": "Bundan foydalanib, ⟦0⟧ ekanini ko‘rsating.",
+    "ru": "Отсюда покажите, что ⟦0⟧."
+  },
+  "t04518": {
+    "uz": "M1 integralni topadi. M1 aniq qiymatli chegaralarni qo‘llaydi. A1 natija.",
+    "ru": "M1 интегрирует. M1 пределы с точными значениями. A1 результат."
+  },
+  "t04519": {
+    "uz": "⟦0⟧ ni toping.",
+    "ru": "Найдите ⟦0⟧."
+  },
+  "t04520": {
+    "uz": "⟦0⟧ ekanini ko‘rsating.",
+    "ru": "Покажите, что ⟦0⟧."
+  },
+  "t04521": {
+    "uz": "M1 ⟦0⟧. A1 ⟦1⟧. M1 chegaralarni qo‘llaydi. A1 natija.",
+    "ru": "M1 ⟦0⟧. A1 ⟦1⟧. M1 пределы. A1 результат."
+  },
+  "t04522": {
+    "uz": "⟦0⟧ ni ⟦1⟧ ko‘rinishida yozish mumkinligini ko‘rsating.",
+    "ru": "Покажите, что ⟦0⟧ можно записать в виде ⟦1⟧."
+  }
+}

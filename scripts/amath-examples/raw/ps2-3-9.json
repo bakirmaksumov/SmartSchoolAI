@@ -1,0 +1,21 @@
+{
+  "id": "3.9",
+  "complete": true,
+  "pages": [
+    75
+  ],
+  "problem": [
+    {
+      "text": "A gift package contains a set of three bars of soap. The mass, in grams, of each bar of soap is given by $S \\sim \\mathrm{N}(50, 4^2)$ and the packaging by $T \\sim \\mathrm{N}(90, 5^2)$. The gift package can be posted at a cheap rate if the mass is under 250 g. Assuming that $S$ and $T$ are independent, find the probability that a randomly chosen gift package can be posted at the cheap rate."
+    }
+  ],
+  "answer": [
+    {
+      "text": "$3S + T \\sim \\mathrm{N}(240, 13^2)$",
+      "note": "The gift package comprises three bars of soap, $3S$, and the packaging, $T$. So $3S + T$ is the random variable for the total mass of the gift package, mean $= 150 + 90$.\n$\\mathrm{Var}(3S + T) = 3^2\\mathrm{Var}(S) + \\mathrm{Var}(T)$\n$= 144 + 25$\n$= 169$\nTo complete the solution, find $\\mathrm{P}(3S + T < 250)$."
+    },
+    {
+      "text": "$\\Phi\\left(\\dfrac{250 - 240}{13}\\right) = \\Phi(0.769) = 0.779$"
+    }
+  ]
+}

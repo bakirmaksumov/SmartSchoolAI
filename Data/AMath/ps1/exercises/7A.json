@@ -1,0 +1,1052 @@
+{
+ "chapter": "ps1-binomial-geometric",
+ "exercise": "7A",
+ "section": "7.1",
+ "version": 1,
+ "title": "Exercise 7A",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 7,
+  "exercise": "Exercise 7A",
+  "printed": [
+   170,
+   173
+  ],
+  "pdf": [
+   182,
+   185
+  ],
+  "answers": {
+   "printed": [
+    239,
+    240
+   ],
+   "pdf": [
+    251,
+    252
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "The variable $X$ has a binomial distribution with $n=4$ and $p=0.2$. Find:",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$P(X=4)$",
+     "answer": "0.0016",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(X=4) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.0016"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$P(X=0)$",
+     "answer": "0.4096",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(X=0) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.4096"
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$P(X=3)$",
+     "answer": "0.0256",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(X=3) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.0256",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "$P(X=3 \\text{ or } 4)$.",
+     "answer": "0.0272",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(X=3 or 4) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.0272",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Given that $Y \\sim \\text{B}(7, 0.6)$, find:",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "$P(Y=7)$",
+     "answer": "0.0280",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(Y=7) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.0280",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "$P(Y=5)$",
+     "answer": "0.261",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(Y=5) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.261",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "$P(Y \\neq 4)$",
+     "answer": "0.710",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(Y ≠ 4) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.710",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q2d",
+     "label": "d",
+     "prompt": "$P(3<Y<6)$.",
+     "answer": "0.552",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(3<Y<6) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.552",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Given that $W \\sim \\text{B}(9, 0.32)$, find:",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "$P(W=5)$",
+     "answer": "0.0904",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(W=5) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.0904",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "$P(W \\neq 5)$",
+     "answer": "0.910",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(W ≠ 5) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.910",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q3c",
+     "label": "c",
+     "prompt": "$P(W<2)$",
+     "answer": "0.163",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(W<2) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.163",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q3d",
+     "label": "d",
+     "prompt": "$P(0<W<9)$.",
+     "answer": "0.969",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(0<W<9) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.969",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "Given that $V \\sim \\text{B}\\left(8, \\dfrac{2}{7}\\right)$, find:",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "$P(V=4)$",
+     "answer": "0.121",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(V=4) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.121",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "$P(V \\geqslant 7)$",
+     "answer": "0.000933",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(V ≥ 7) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.000933",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q4c",
+     "label": "c",
+     "prompt": "$P(V \\leqslant 2)$",
+     "answer": "0.588",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(V ≤ 2) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.588",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q4d",
+     "label": "d",
+     "prompt": "$P(3 \\leqslant V<6)$",
+     "answer": "0.403",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(3 ≤ V<6) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.403",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q4e",
+     "label": "e",
+     "prompt": "$P(V \\text{ is an odd number})$.",
+     "answer": "0.499",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "P(V is an odd number) ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.499",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "Find the probability that each of the following events occur.",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "Exactly five heads are obtained when a fair coin is tossed nine times.",
+     "answer": "0.246",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.246",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "Exactly two 6s are obtained with $11$ rolls of a fair die.",
+     "answer": "0.296",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.296",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "A man has five packets and each contains three brown sugar cubes and one white sugar cube. He randomly selects one cube from each packet. Find the probability that he selects exactly one brown sugar cube.",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "",
+     "prompt": "",
+     "answer": "0.0146",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.0146",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "A driving test is passed by $70\\%$ of people at their first attempt. Find the probability that exactly five out of eight randomly selected people pass at their first attempt.",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "",
+     "prompt": "",
+     "answer": "0.254",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.254",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "Research shows that the owners of $63\\%$ of all saloon cars are male. Find the probability that exactly $20$ out of $30$ randomly selected saloon cars are owned by:",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "males",
+     "answer": "0.140",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.140",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "females.",
+     "answer": "0.000684",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.000684",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "In a particular country, $58\\%$ of the adult population is married. Find the probability that exactly $12$ out of $20$ randomly selected adults are married.",
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "",
+     "prompt": "",
+     "answer": "0.177",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.177",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "A footballer has a $95\\%$ chance of scoring each penalty kick that she takes. Find the probability that she:",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "scores from all of her next $10$ penalty kicks",
+     "answer": "0.599",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.599",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "fails to score from exactly one of her next seven penalty kicks.",
+     "answer": "0.257",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.257",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "On average, $13\\%$ of all tomato seeds of a particular variety fail to germinate within $10$ days of planting. Find the probability that $34$ or $35$ out of $40$ randomly selected seeds succeed in germinating within $10$ days of planting.",
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "",
+     "prompt": "",
+     "answer": "0.349",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.349",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": null,
+   "stem": "There is a $15\\%$ chance of rain on any particular day during the next $14$ days. Find the probability that, during the next $14$ days, it rains on:",
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "a",
+     "prompt": "exactly $2$ days",
+     "answer": "0.291",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.291",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q12b",
+     "label": "b",
+     "prompt": "at most $2$ days.",
+     "answer": "0.648",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.648",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": null,
+   "stem": "A factory makes electronic circuit boards and, on average, $0.3\\%$ of them have a minor fault. Find the probability that a random sample of $200$ circuit boards contains:",
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "a",
+     "prompt": "exactly one with a minor fault",
+     "answer": "0.330",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.330",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q13b",
+     "label": "b",
+     "prompt": "fewer than two with a minor fault.",
+     "answer": "0.878",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.878",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "tag": null,
+   "stem": "There is a $50\\%$ chance that a six-year-old child drops an ice cream that they are eating. Ice creams are given to $5$ six-year-old children.",
+   "parts": [
+    {
+     "id": "q14a",
+     "label": "a",
+     "prompt": "Find the probability that exactly one ice cream is dropped.",
+     "answer": "$0.15625 \\text{ or } \\frac{5}{32}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "5/32"
+      }
+     }
+    },
+    {
+     "id": "q14b",
+     "label": "b",
+     "prompt": "$45$ six-year-old children are divided into nine groups of five and each child is given an ice cream. Calculate the probability that exactly one of the children in at most one of the groups drops their ice cream.",
+     "answer": "0.578",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.578",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "tag": null,
+   "stem": "A coin is biased such that heads is three times as likely as tails on each toss. The coin is tossed $12$ times. The variables $H$ and $T$ are, respectively, the number of heads and the number of tails obtained. Find the value of $\\dfrac{P(H=7)}{P(T=7)}$.",
+   "parts": [
+    {
+     "id": "q15a",
+     "label": "",
+     "prompt": "",
+     "answer": "9",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Value ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "9"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "tag": null,
+   "stem": "Given that $Q \\sim \\text{B}(n, 0.3)$ and that $P(Q=0)>0.1$, find the greatest possible value of $n$.",
+   "parts": [
+    {
+     "id": "q16a",
+     "label": "",
+     "prompt": "",
+     "answer": "6",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "n ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "6"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "tag": null,
+   "stem": "The variable $T \\sim \\text{B}(n, 0.96)$ and it is given that $P(T=n)>0.5$. Find the greatest possible value of $n$.",
+   "parts": [
+    {
+     "id": "q17a",
+     "label": "",
+     "prompt": "",
+     "answer": "16",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "n ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "16"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q18",
+   "number": 18,
+   "tag": null,
+   "stem": "Given that $R \\sim \\text{B}(n, 0.8)$ and that $P(R>n-1)<0.006$, find the least possible value of $n$.",
+   "parts": [
+    {
+     "id": "q18a",
+     "label": "",
+     "prompt": "",
+     "answer": "23",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "n ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "23"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q19",
+   "number": 19,
+   "tag": "M",
+   "stem": "The number of damaged eggs, $D$, in cartons of six eggs have been recorded by an inspector at a packing depot. The following table shows the frequency distribution of some of the numbers of damaged eggs in $150\\,000$ boxes.\n\n\n$$\\begin{array}{|l|c|c|c|c|c|c|c|}\\hline \\text{No. damaged eggs (}D\\text{)} & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\\\ \\hline \\text{No. cartons (}f\\text{)} & 141\\,393 & 8396 & a & b & 0 & 0 & 0 \\\\ \\hline\\end{array}$$\n\nThe distribution of $D$ is to be modelled by $D \\sim \\text{B}(6, p)$.",
+   "parts": [
+    {
+     "id": "q19a",
+     "label": "a",
+     "prompt": "Estimate a suitable value for $p$, correct to $4$ decimal places.",
+     "answer": "0.0098",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "p ≈"
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.0098",
+       "dp": 4
+      }
+     }
+    },
+    {
+     "id": "q19b",
+     "label": "b",
+     "prompt": "Calculate estimates for the value of $a$ and of $b$.",
+     "answer": "a=208, b=3",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ≈"
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ≈"
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "208"
+      },
+      "b": {
+       "value": "3"
+      }
+     }
+    },
+    {
+     "id": "q19c",
+     "label": "c",
+     "prompt": "Calculate an estimate for the least number of additional cartons that would need to be inspected for there to be at least $8400$ cartons containing one damaged egg.",
+     "answer": "68",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Number of additional cartons ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "68"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q20",
+   "number": 20,
+   "tag": "M",
+   "stem": "The number of months during the $4$-month monsoon season (June to September) in which the total rainfall was greater than $5\\text{ metres}$, $R$, has been recorded at a location in Meghalaya for the past $32$ years, and is shown in the following table.\n\n\n$$\\begin{array}{|l|c|c|c|c|c|}\\hline \\text{No. months} & 0 & 1 & 2 & 3 & 4 \\\\ \\hline \\text{No. years (}f\\text{)} & 2 & 8 & 12 & 8 & 2 \\\\ \\hline\\end{array}$$\n\nThe distribution of $R$ is to be modelled by $R \\sim \\text{B}(4, p)$.",
+   "parts": [
+    {
+     "id": "q20a",
+     "label": "a",
+     "prompt": "Find the value of $p$, and state clearly what this value represents.",
+     "answer": "$p=0.5$; the probability of more than $5\\text{ m}$ of rainfall in any given month of the monsoon season.",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "p ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.5"
+      }
+     }
+    },
+    {
+     "id": "q20b",
+     "label": "b",
+     "prompt": "Give a reason why, in real life, it is unlikely that a binomial distribution could be used to model these data accurately.",
+     "answer": "The probability of more than $5\\text{ m}$ of rainfall in any given month in the monsoon season is unlikely to be constant or Whether one month has more than $5\\text{ m}$ of rainfall is unlikely to be independent of whether another has.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q21",
+   "number": 21,
+   "tag": null,
+   "stem": "In a particular country, $90\\%$ of both females and males drink tea. Of those who drink tea, $40\\%$ of the females and $60\\%$ of the males drink it with sugar. Find the probability that in a random selection of two females and two males:",
+   "parts": [
+    {
+     "id": "q21a",
+     "label": "a",
+     "prompt": "all four people drink tea",
+     "answer": "0.6561",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.6561"
+      }
+     }
+    },
+    {
+     "id": "q21b",
+     "label": "b",
+     "prompt": "an equal number of females and males drink tea with sugar.",
+     "answer": "0.227",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.227",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q22",
+   "number": 22,
+   "tag": "PS",
+   "stem": "It is estimated that $0.5\\%$ of all left-handed people and $0.4\\%$ of all right-handed people suffer from some form of colour-blindness. A random sample of $200$ left-handed and $300$ right-handed people is taken. Find the probability that there is exactly one person in the sample that suffers from colour-blindness.",
+   "parts": [
+    {
+     "id": "q22a",
+     "label": "",
+     "prompt": "",
+     "answer": "0.244",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.244",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

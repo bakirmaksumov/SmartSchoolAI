@@ -1,0 +1,148 @@
+{
+ "glossary": {
+  "tangent (to a curve)": {
+   "uz": "urinma",
+   "ru": "касательная"
+  },
+  "line of symmetry": {
+   "uz": "simmetriya o‘qi",
+   "ru": "ось симметрии"
+  },
+  "repeated root": {
+   "uz": "karrali ildiz",
+   "ru": "кратный корень"
+  },
+  "turning point": {
+   "uz": "burilish nuqtasi",
+   "ru": "точка поворота"
+  },
+  "tangent (tan)": {
+   "uz": "tangens",
+   "ru": "тангенс"
+  },
+  "maximum point": {
+   "uz": "maksimum nuqtasi",
+   "ru": "точка максимума"
+  },
+  "minimum point": {
+   "uz": "minimum nuqtasi",
+   "ru": "точка минимума"
+  },
+  "discriminant": {
+   "uz": "diskriminant",
+   "ru": "дискриминант"
+  },
+  "coefficient": {
+   "uz": "koeffitsiyent",
+   "ru": "коэффициент"
+  },
+  "y-intercept": {
+   "uz": "Oy o‘qi bilan kesishish nuqtasi",
+   "ru": "точка пересечения с осью Oy"
+  },
+  "inequality": {
+   "uz": "tengsizlik",
+   "ru": "неравенство"
+  },
+  "expression": {
+   "uz": "ifoda",
+   "ru": "выражение"
+  },
+  "real roots": {
+   "uz": "haqiqiy ildizlar",
+   "ru": "действительные корни"
+  },
+  "intercept": {
+   "uz": "o‘q bilan kesishish nuqtasi",
+   "ru": "точка пересечения с осью"
+  },
+  "equation": {
+   "uz": "tenglama",
+   "ru": "уравнение"
+  },
+  "constant": {
+   "uz": "o‘zgarmas",
+   "ru": "постоянная"
+  },
+  "parabola": {
+   "uz": "parabola",
+   "ru": "парабола"
+  },
+  "distance": {
+   "uz": "masofa",
+   "ru": "расстояние"
+  },
+  "integer": {
+   "uz": "butun son",
+   "ru": "целое число"
+  },
+  "expand": {
+   "uz": "qavslarni ochmoq",
+   "ru": "раскрыть скобки"
+  },
+  "vertex": {
+   "uz": "uch (parabola uchi)",
+   "ru": "вершина"
+  },
+  "domain": {
+   "uz": "aniqlanish sohasi",
+   "ru": "область определения"
+  },
+  "x-axis": {
+   "uz": "Ox o‘qi (abssissalar o‘qi)",
+   "ru": "ось Ox (ось абсцисс)"
+  },
+  "state": {
+   "uz": "yozing (ko‘rsating)",
+   "ru": "укажите"
+  },
+  "root": {
+   "uz": "ildiz",
+   "ru": "корень"
+  },
+  "term": {
+   "uz": "had",
+   "ru": "член"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t10046": "The second equation is ⟦0⟧. The two graphs touch at (1,2), above the x-axis.",
+  "t10047": "Find b so that ⟦0⟧ touches ⟦1⟧.",
+  "t10048": "Require a double root of their difference.",
+  "t10049": "The difference is ⟦0⟧ and its discriminant ⟦1⟧ vanishes at b = 3.",
+  "t10050": "Expand ⟦0⟧. What is the coefficient of x?",
+  "t10051": "Coefficient",
+  "t10052": "Combine the two cross-products.",
+  "t10053": "The cross-products are 4x and −2x. Their sum is 2x.",
+  "t10054": "Evaluate ⟦0⟧.",
+  "t10055": "Value",
+  "t10056": "Square the negative number in brackets before subtracting.",
+  "t10057": "The expression is 9 − (−8) = 17.",
+  "t10058": "Find two positive integers with sum 7 and product 12.",
+  "t10059": "One integer",
+  "t10060": "Other integer",
+  "t10061": "List the factor pairs of 12.",
+  "t10062": "3 × 4 = 12 and 3 + 4 = 7.",
+  "t10063": "A root r is an input that makes the expression zero. On the graph it gives the point (r,0).",
+  "t10064": "Factor",
+  "t10065": "A factor is one of the expressions multiplied together. Either factor being zero makes the product zero.",
+  "t10066": "Vertex",
+  "t10067": "The vertex is the turning point. Here it is (3,2), where the squared distance from 3 vanishes.",
+  "t10068": "Its sign counts distinct real roots. For a quadratic, zero means one repeated root.",
+  "t10069": "A tangent meets a parabola at a repeated solution of the intersection equation. Here the contact is (1,1).",
+  "t10070": "The domain states which inputs a model admits. A root outside the domain cannot answer the modelling question.",
+  "t10071": "At x = 0 the terms involving x vanish. The constant 3 gives the y-intercept (0,3).",
+  "t10072": "Factorised form",
+  "t10073": "At x = 1 or x = 3 one factor is zero. The intercepts (1,0) and (3,0) are equally far from x = 2.",
+  "t10074": "Vertex form",
+  "t10075": "The square is smallest at x = 2. The vertex (2,−1) gives the minimum and the line x = 2 is the symmetry axis.",
+  "t10076": "⟦0⟧ and ⟦1⟧",
+  "t10077": "If ⟦0⟧ is written in the form ⟦1⟧, then:\n• the line of symmetry is ⟦2⟧\n• if ⟦3⟧, there is a minimum point at ⟦4⟧\n• if ⟦5⟧, there is a maximum point at ⟦6⟧.",
+  "t10078": "If we multiply or divide both sides of an inequality by a negative number, then the inequality sign must be reversed.",
+  "t10079": "The discriminant of ⟦0⟧ is ⟦1⟧."
+ }
+}

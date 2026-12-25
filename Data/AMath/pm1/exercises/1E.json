@@ -1,0 +1,596 @@
+{
+ "chapter": "pm1-quadratics",
+ "exercise": "1E",
+ "section": "1.5",
+ "version": 1,
+ "title": "Exercise 1E",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 1,
+  "exercise": "Exercise 1E",
+  "printed": [
+   16,
+   19
+  ],
+  "pdf": [
+   28,
+   31
+  ],
+  "answers": {
+   "printed": [
+    287
+   ],
+   "pdf": [
+    299
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Find the real values of $x$ that satisfy the following equations.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$x^4 - 13x^2 + 36 = 0$",
+     "answer": "$\\pm 2, \\pm 3$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "2",
+        "-2",
+        "3",
+        "-3"
+       ]
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$x^6 - 7x^3 - 8 = 0$",
+     "answer": "$-1, 2$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "-1",
+        "2"
+       ]
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$x^4 - 6x^2 + 5 = 0$",
+     "answer": "$\\pm \\sqrt{5}, \\pm 1$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "sqrt(5)",
+        "-sqrt(5)",
+        "1",
+        "-1"
+       ]
+      }
+     }
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "$2x^4 - 11x^2 + 5 = 0$",
+     "answer": "$\\pm \\dfrac{\\sqrt{2}}{2}, \\pm \\sqrt{5}$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "sqrt(2)/2",
+        "-sqrt(2)/2",
+        "sqrt(5)",
+        "-sqrt(5)"
+       ]
+      }
+     }
+    },
+    {
+     "id": "q1e",
+     "label": "e",
+     "prompt": "$3x^4 + x^2 - 4 = 0$",
+     "answer": "$\\pm 1$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "1",
+        "-1"
+       ]
+      }
+     }
+    },
+    {
+     "id": "q1f",
+     "label": "f",
+     "prompt": "$8x^6 - 9x^3 + 1 = 0$",
+     "answer": "$1, \\dfrac{1}{2}$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "1",
+        "1/2"
+       ]
+      }
+     }
+    },
+    {
+     "id": "q1g",
+     "label": "g",
+     "prompt": "$x^4 + 2x^2 - 15 = 0$",
+     "answer": "$\\pm \\sqrt{3}$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "sqrt(3)",
+        "-sqrt(3)"
+       ]
+      }
+     }
+    },
+    {
+     "id": "q1h",
+     "label": "h",
+     "prompt": "$x^4 + 9x^2 + 14 = 0$",
+     "answer": "No solutions",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1i",
+     "label": "i",
+     "prompt": "$x^8 - 15x^4 - 16 = 0$",
+     "answer": "$\\pm 2$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "2",
+        "-2"
+       ]
+      }
+     }
+    },
+    {
+     "id": "q1j",
+     "label": "j",
+     "prompt": "$32x^{10} - 31x^5 - 1 = 0$",
+     "answer": "$-\\dfrac{1}{2}, 1$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "-1/2",
+        "1"
+       ]
+      }
+     }
+    },
+    {
+     "id": "q1k",
+     "label": "k",
+     "prompt": "$\\dfrac{9}{x^4} + \\dfrac{5}{x^2} = 4$",
+     "answer": "$\\pm \\dfrac{3}{2}$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "3/2",
+        "-3/2"
+       ]
+      }
+     }
+    },
+    {
+     "id": "q1l",
+     "label": "l",
+     "prompt": "$\\dfrac{8}{x^6} + \\dfrac{7}{x^3} = 1$",
+     "answer": "$-1, 2$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "-1",
+        "2"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Solve:",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "$2x - 9\\sqrt{x} + 10 = 0$",
+     "answer": "$4, 6\\frac{1}{4}$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "4",
+        "25/4"
+       ]
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "$\\sqrt{x}(\\sqrt{x} + 1) = 6$",
+     "answer": "$4$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "4"
+      }
+     }
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "$6x - 17\\sqrt{x} + 5 = 0$",
+     "answer": "$\\frac{1}{9}, 6\\frac{1}{4}$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "1/9",
+        "25/4"
+       ]
+      }
+     }
+    },
+    {
+     "id": "q2d",
+     "label": "d",
+     "prompt": "$10x + \\sqrt{x} - 2 = 0$",
+     "answer": "$\\frac{4}{25}$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "4/25"
+      }
+     }
+    },
+    {
+     "id": "q2e",
+     "label": "e",
+     "prompt": "$8x + 5 = 14\\sqrt{x}$",
+     "answer": "$\\frac{1}{4}, 1\\frac{9}{16}$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "1/4",
+        "25/16"
+       ]
+      }
+     }
+    },
+    {
+     "id": "q2f",
+     "label": "f",
+     "prompt": "$3\\sqrt{x} + \\dfrac{5}{\\sqrt{x}} = 16$",
+     "answer": "$\\frac{1}{9}, 25$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "1/9",
+        "25"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "The curve $y = 2\\sqrt{x}$ and the line $3y = x + 8$ intersect at the points $A$ and $B$.",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "Write down an equation satisfied by the $x$-coordinates of $A$ and $B$.",
+     "answer": "$x - 6\\sqrt{x} + 8 = 0$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "Solve your equation in part a and, hence, find the coordinates of $A$ and $B$.",
+     "answer": "$(4, 4), (16, 8)$",
+     "inputs": [
+      {
+       "id": "x1",
+       "kind": "number",
+       "label": "A: x ="
+      },
+      {
+       "id": "y1",
+       "kind": "number",
+       "label": "y ="
+      },
+      {
+       "id": "x2",
+       "kind": "number",
+       "label": "B: x ="
+      },
+      {
+       "id": "y2",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x1": {
+       "value": "4"
+      },
+      "y1": {
+       "value": "4"
+      },
+      "x2": {
+       "value": "16"
+      },
+      "y2": {
+       "value": "8"
+      }
+     },
+     "anyOrder": [
+      [
+       "x1",
+       "y1"
+      ],
+      [
+       "x2",
+       "y2"
+      ]
+     ]
+    },
+    {
+     "id": "q3c",
+     "label": "c",
+     "prompt": "Find the length of the line $AB$.",
+     "answer": "$4\\sqrt{10}$",
+     "inputs": [
+      {
+       "id": "l",
+       "kind": "number",
+       "label": "AB ="
+      }
+     ],
+     "key": {
+      "l": {
+       "value": "4sqrt(10)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": "PS",
+   "stem": "The graph shows $y = ax + b\\sqrt{x} + c$ for $x \\geqslant 0$. The graph crosses the $x$-axis at the points $(1, 0)$ and $\\left(\\dfrac{49}{4}, 0\\right)$ and it meets the $y$-axis at the point $(0, 7)$.\nFind the value of $a$, the value of $b$ and the value of $c$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/1E-q4.png",
+     "alt": "A graph crossing the y-axis at (0, 7) and the x-axis at (1, 0) and (49/4, 0)."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "",
+     "prompt": "",
+     "answer": "$a = 2, b = -9, c = 7$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      },
+      {
+       "id": "c",
+       "kind": "number",
+       "label": "c ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "2"
+      },
+      "b": {
+       "value": "-9"
+      },
+      "c": {
+       "value": "7"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": "PS",
+   "stem": "The graph shows $y = a(2^{2x}) + b(2^x) + c$.\nThe graph crosses the axes at the points $(2, 0)$, $(4, 0)$ and $(0, 90)$.\nFind the value of $a$, the value of $b$ and the value of $c$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/1E-q5.png",
+     "alt": "A graph crossing the y-axis at 90 and the x-axis at 2 and 4."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "",
+     "prompt": "",
+     "answer": "$a = 2, b = -40, c = 128$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      },
+      {
+       "id": "c",
+       "kind": "number",
+       "label": "c ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "2"
+      },
+      "b": {
+       "value": "-40"
+      },
+      "c": {
+       "value": "128"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1105 @@
+{
+ "chapter": "pm1-further-differentiation",
+ "exercise": "8B",
+ "section": "8.2",
+ "version": 1,
+ "title": "Exercise 8B",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 8,
+  "exercise": "Exercise 8B",
+  "printed": [
+   220,
+   223
+  ],
+  "pdf": [
+   232,
+   235
+  ],
+  "answers": {
+   "printed": [
+    311
+   ],
+   "pdf": [
+    323
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Find the coordinates of the stationary points on each of the following curves and determine the nature of each stationary point. Sketch the graph of each function and use graphing software to check your graphs.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$y = x^2 - 4x + 8$",
+     "answer": "$(2, 4)$ minimum",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "2"
+      },
+      "y": {
+       "value": "4"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$y = (3 + x)(2 - x)$",
+     "answer": "$(-0.5, 6.25)$ maximum",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "-0.5"
+      },
+      "y": {
+       "value": "6.25",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$y = x^3 - 12x + 6$",
+     "answer": "$(-2, 22)$ maximum; $(2, -10)$ minimum",
+     "inputs": [
+      {
+       "id": "x1",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y1",
+       "kind": "number",
+       "label": "y ="
+      },
+      {
+       "id": "x2",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y2",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x1": {
+       "value": "-2"
+      },
+      "y1": {
+       "value": "22"
+      },
+      "x2": {
+       "value": "2"
+      },
+      "y2": {
+       "value": "-10"
+      }
+     },
+     "anyOrder": [
+      [
+       "x1",
+       "y1"
+      ],
+      [
+       "x2",
+       "y2"
+      ]
+     ]
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "$y = 10 + 9x - 3x^2 - x^3$",
+     "answer": "$(-3, -17)$ minimum; $(1, 15)$ maximum",
+     "inputs": [
+      {
+       "id": "x1",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y1",
+       "kind": "number",
+       "label": "y ="
+      },
+      {
+       "id": "x2",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y2",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x1": {
+       "value": "-3"
+      },
+      "y1": {
+       "value": "-17"
+      },
+      "x2": {
+       "value": "1"
+      },
+      "y2": {
+       "value": "15"
+      }
+     },
+     "anyOrder": [
+      [
+       "x1",
+       "y1"
+      ],
+      [
+       "x2",
+       "y2"
+      ]
+     ]
+    },
+    {
+     "id": "q1e",
+     "label": "e",
+     "prompt": "$y = x^4 + 4x - 1$",
+     "answer": "$(-1, -4)$ minimum",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "-1"
+      },
+      "y": {
+       "value": "-4"
+      }
+     }
+    },
+    {
+     "id": "q1f",
+     "label": "f",
+     "prompt": "$y = (2x - 3)^3 - 6x$",
+     "answer": "$(1, -7)$ maximum; $(2, -11)$ minimum",
+     "inputs": [
+      {
+       "id": "x1",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y1",
+       "kind": "number",
+       "label": "y ="
+      },
+      {
+       "id": "x2",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y2",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x1": {
+       "value": "1"
+      },
+      "y1": {
+       "value": "-7"
+      },
+      "x2": {
+       "value": "2"
+      },
+      "y2": {
+       "value": "-11"
+      }
+     },
+     "anyOrder": [
+      [
+       "x1",
+       "y1"
+      ],
+      [
+       "x2",
+       "y2"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Find the coordinates of the stationary points on each of the following curves and determine the nature of each stationary point.",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "$y = \\sqrt{x} + \\dfrac{9}{\\sqrt{x}}$",
+     "answer": "$(9, 6)$ minimum",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "9"
+      },
+      "y": {
+       "value": "6"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "$y = 4x^2 + \\dfrac{8}{x}$",
+     "answer": "$(1, 12)$ minimum",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "1"
+      },
+      "y": {
+       "value": "12"
+      }
+     }
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "$y = \\dfrac{(x - 3)^2}{x}$",
+     "answer": "$(-3, -12)$ maximum; $(3, 0)$ minimum",
+     "inputs": [
+      {
+       "id": "x1",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y1",
+       "kind": "number",
+       "label": "y ="
+      },
+      {
+       "id": "x2",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y2",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x1": {
+       "value": "-3"
+      },
+      "y1": {
+       "value": "-12"
+      },
+      "x2": {
+       "value": "3"
+      },
+      "y2": {
+       "value": "0"
+      }
+     },
+     "anyOrder": [
+      [
+       "x1",
+       "y1"
+      ],
+      [
+       "x2",
+       "y2"
+      ]
+     ]
+    },
+    {
+     "id": "q2d",
+     "label": "d",
+     "prompt": "$y = x^3 + \\dfrac{48}{x} + 4$",
+     "answer": "$(-2, -28)$ maximum; $(2, 36)$ minimum",
+     "inputs": [
+      {
+       "id": "x1",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y1",
+       "kind": "number",
+       "label": "y ="
+      },
+      {
+       "id": "x2",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y2",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x1": {
+       "value": "-2"
+      },
+      "y1": {
+       "value": "-28"
+      },
+      "x2": {
+       "value": "2"
+      },
+      "y2": {
+       "value": "36"
+      }
+     },
+     "anyOrder": [
+      [
+       "x1",
+       "y1"
+      ],
+      [
+       "x2",
+       "y2"
+      ]
+     ]
+    },
+    {
+     "id": "q2e",
+     "label": "e",
+     "prompt": "$y = 4\\sqrt{x} - x$",
+     "answer": "$(4, 4)$ maximum",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "4"
+      },
+      "y": {
+       "value": "4"
+      }
+     }
+    },
+    {
+     "id": "q2f",
+     "label": "f",
+     "prompt": "$y = 2x + \\dfrac{8}{x^2}$",
+     "answer": "$(2, 6)$ minimum",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "2"
+      },
+      "y": {
+       "value": "6"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "The equation of a curve is $y = \\dfrac{x^2 - 9}{x^2}$.\nFind $\\dfrac{\\text{d}y}{\\text{d}x}$ and, hence, explain why the curve does not have a stationary point.",
+   "parts": [
+    {
+     "id": "q3",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\dfrac{18}{x^3}, \\dfrac{18}{x^3} \\neq 0$",
+     "inputs": [
+      {
+       "id": "dydx",
+       "kind": "expression",
+       "label": "dy/dx ="
+      }
+     ],
+     "key": {
+      "dydx": {
+       "value": "18/x^3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "A curve has equation $y = 2x^3 - 3x^2 - 36x + k$.",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "Find the $x$-coordinates of the two stationary points on the curve.",
+     "answer": "$-2, 3$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "-2",
+        "3"
+       ]
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "Hence, find the two values of $k$ for which the curve has a stationary point on the $x$-axis.",
+     "answer": "$-44, 81$",
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "numbers",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "values": [
+        "-44",
+        "81"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "The curve $y = x^3 + ax^2 - 9x + 2$ has a maximum point at $x = -3$.",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "Find the value of $a$.",
+     "answer": "$a = 3$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "3"
+      }
+     }
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "Find the range of values of $x$ for which the curve is a decreasing function.",
+     "answer": "$-3 < x < 1$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "The curve $y = 2x^3 + ax^2 + bx - 30$ has a stationary point when $x = 3$.\nThe curve passes through the point $(4, 2)$.",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "Find the value of $a$ and the value of $b$.",
+     "answer": "$a = -15, b = 36$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "-15"
+      },
+      "b": {
+       "value": "36"
+      }
+     }
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "Find the coordinates of the other stationary point on the curve and determine the nature of this point.",
+     "answer": "$(2, -2)$, maximum",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "2"
+      },
+      "y": {
+       "value": "-2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "The curve $y = 2x^3 + ax^2 + bx - 30$ has no stationary points.\nShow that $a^2 < 6b$.",
+   "parts": [
+    {
+     "id": "q7",
+     "label": "",
+     "prompt": "",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "A curve has equation $y = 1 + 2x + \\dfrac{k^2}{2x - 3}$, where $k$ is a positive constant. Find, in terms of $k$, the values of $x$ for which the curve has stationary points and determine the nature of each stationary point.",
+   "parts": [
+    {
+     "id": "q8",
+     "label": "",
+     "prompt": "",
+     "answer": "$x = \\dfrac{3 + k}{2}$, minimum; $x = \\dfrac{3 - k}{2}$, maximum",
+     "inputs": [
+      {
+       "id": "x1",
+       "kind": "expression",
+       "label": "x ="
+      },
+      {
+       "id": "x2",
+       "kind": "expression",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x1": {
+       "value": "(3+k)/2"
+      },
+      "x2": {
+       "value": "(3-k)/2"
+      }
+     },
+     "anyOrder": [
+      [
+       "x1"
+      ],
+      [
+       "x2"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "Find the coordinates of the stationary points on the curve $y = x^4 - 4x^3 + 4x^2 + 1$ and determine the nature of each of these points. Sketch the graph of the curve.",
+   "parts": [
+    {
+     "id": "q9",
+     "label": "",
+     "prompt": "",
+     "answer": "$(0, 1)$, minimum; $(1, 2)$, maximum; $(2, 1)$, minimum",
+     "inputs": [
+      {
+       "id": "x1",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y1",
+       "kind": "number",
+       "label": "y ="
+      },
+      {
+       "id": "x2",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y2",
+       "kind": "number",
+       "label": "y ="
+      },
+      {
+       "id": "x3",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y3",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x1": {
+       "value": "0"
+      },
+      "y1": {
+       "value": "1"
+      },
+      "x2": {
+       "value": "1"
+      },
+      "y2": {
+       "value": "2"
+      },
+      "x3": {
+       "value": "2"
+      },
+      "y3": {
+       "value": "1"
+      }
+     },
+     "anyOrder": [
+      [
+       "x1",
+       "y1"
+      ],
+      [
+       "x2",
+       "y2"
+      ],
+      [
+       "x3",
+       "y3"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "The curve $y = x^3 + ax^2 + b$ has a stationary point at $(4, -27)$.",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "Find the value of $a$ and the value of $b$.",
+     "answer": "$a = -6, b = 5$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "-6"
+      },
+      "b": {
+       "value": "5"
+      }
+     }
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "Determine the nature of the stationary point $(4, -27)$.",
+     "answer": "minimum",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q10c",
+     "label": "c",
+     "prompt": "Find the coordinates of the other stationary point on the curve and determine the nature of this stationary point.",
+     "answer": "$(0, 5)$, maximum",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "0"
+      },
+      "y": {
+       "value": "5"
+      }
+     }
+    },
+    {
+     "id": "q10d",
+     "label": "d",
+     "prompt": "Find the coordinates of the point on the curve where the gradient is minimum and state the value of the minimum gradient.",
+     "answer": "$(2, -11), -12$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      },
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "gradient ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "2"
+      },
+      "y": {
+       "value": "-11"
+      },
+      "m": {
+       "value": "-12"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "The curve $y = ax + \\dfrac{b}{x^2}$ has a stationary point at $(2, 12)$.",
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "Find the value of $a$ and the value of $b$.",
+     "answer": "$a = 4, b = 16$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "4"
+      },
+      "b": {
+       "value": "16"
+      }
+     }
+    },
+    {
+     "id": "q11b",
+     "label": "b",
+     "prompt": "Determine the nature of the stationary point $(2, 12)$.",
+     "answer": "minimum",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q11c",
+     "label": "c",
+     "prompt": "Find the range of values of $x$ for which $ax + \\dfrac{b}{x^2}$ is increasing.",
+     "answer": "$x < 0$ and $x > 2$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": null,
+   "stem": "The curve $y = x^2 + \\dfrac{a}{x} + b$ has a stationary point at $(3, 5)$.",
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "a",
+     "prompt": "Find the value of $a$ and the value of $b$.",
+     "answer": "$a = 54, b = -22$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "54"
+      },
+      "b": {
+       "value": "-22"
+      }
+     }
+    },
+    {
+     "id": "q12b",
+     "label": "b",
+     "prompt": "Determine the nature of the stationary point $(3, 5)$.",
+     "answer": "minimum",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q12c",
+     "label": "c",
+     "prompt": "Find the range of values of $x$ for which $x^2 + \\dfrac{a}{x} + b$ is decreasing.",
+     "answer": "$x < 0$ and $0 < x < 3$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": null,
+   "stem": "The curve $y = 2x^3 + ax^2 + bx + 7$ has a stationary point at the point $(2, -13)$.",
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "a",
+     "prompt": "Find the value of $a$ and the value of $b$.",
+     "answer": "$a = -3, b = -12$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "-3"
+      },
+      "b": {
+       "value": "-12"
+      }
+     }
+    },
+    {
+     "id": "q13b",
+     "label": "b",
+     "prompt": "Find the coordinates of the second stationary point on the curve.",
+     "answer": "$(-1, 14)$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "-1"
+      },
+      "y": {
+       "value": "14"
+      }
+     }
+    },
+    {
+     "id": "q13c",
+     "label": "c",
+     "prompt": "Determine the nature of the two stationary points.",
+     "answer": "$(2, -13) = \\text{minimum}, (-1, 14) = \\text{maximum}$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q13d",
+     "label": "d",
+     "prompt": "Find the coordinates of the point on the curve where the gradient is minimum and state the value of the minimum gradient.",
+     "answer": "$(0.5, 0.5), -13.5$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      },
+      {
+       "id": "m",
+       "kind": "number",
+       "label": "gradient ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "0.5"
+      },
+      "y": {
+       "value": "0.5"
+      },
+      "m": {
+       "value": "-13.5",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

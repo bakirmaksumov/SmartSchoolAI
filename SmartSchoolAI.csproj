@@ -9,8 +9,26 @@
 
   <ItemGroup>
     <Compile Remove="E2E\**\*.cs" />
+    <Compile Remove="scripts\ImportStudents\**" />
+    <Content Remove="scripts\ImportStudents\**" />
+    <None Remove="scripts\ImportStudents\**" />
+    <EmbeddedResource Remove="scripts\ImportStudents\**" />
     <Content Remove="E2E\**\*" />
     <None Remove="E2E\**\*" />
+    <!-- The unit/integration test project lives in this folder too; it is built on its own, never into the web app. -->
+    <Compile Remove="SmartSchoolAI.Tests\**" />
+    <Content Remove="SmartSchoolAI.Tests\**" />
+    <None Remove="SmartSchoolAI.Tests\**" />
+    <EmbeddedResource Remove="SmartSchoolAI.Tests\**" />
+    <!-- Local data (uploads, imports, backups, logs) never goes into a build or a publish. -->
+    <Content Remove="App_Data\**" />
+    <None Remove="App_Data\**" />
+    <!-- The Cambridge syllabus topic lists the app adds on start (SyllabusSeed). -->
+    <Content Update="Data\Seed\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- A* Math chapters: lesson content and the rules of their investigations (AMathCatalog). -->
+    <Content Update="Data\AMath\**\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- Interface translations (UiText) and the maths glossary (EN → UZ → RU) used when content is translated. -->
+    <Content Update="Data\I18n\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>
@@ -24,6 +42,8 @@
     </PackageReference>
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.11" />
     <PackageReference Include="OpenAI" Version="2.1.0" />
+    <!-- The SQLite engine EF Core 8.0.11 brings (2.1.6) has a known vulnerability (GHSA-2m69-gcr7-jv3q). -->
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.14" />
   </ItemGroup>
 
 </Project>

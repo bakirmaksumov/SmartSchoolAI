@@ -1,0 +1,606 @@
+{
+  "t08180": {
+    "uz": "Bindu: ayta olmaymiz — gistogrammalarda qaysi kunlari quyosh charaqlagani ko‘rsatilmagan. Janet: to‘g‘ri — A hududida ko‘pi bilan 106 soat, B hududida esa kamida 138 soat quyosh charaqlagan.",
+    "ru": "Бинду: мы не можем сказать — гистограммы не показывают, в какие дни светило солнце. Джанет: верно — в регионе A было не более 106 часов, в регионе B не менее 138 часов."
+  },
+  "t08181": {
+    "uz": "Mehmonxonada 90 ta xona bor. Jadvalda 200 kunlik davr mobaynida har kuni band bo‘lgan xonalar soni haqidagi ma’lumotlar jamlangan.",
+    "ru": "В отеле 90 номеров. В таблице обобщена информация о количестве занятых номеров каждый день за период в 200 дней."
+  },
+  "t08182": {
+    "uz": "Ushbu ma’lumotlarni ko‘rsatish uchun millimetrli qog‘ozga jamlangan chastota grafigini chizing.",
+    "ru": "Постройте график накопленных частот на миллиметровой бумаге, чтобы проиллюстрировать эту информацию."
+  },
+  "t08183": {
+    "uz": "Sizning jamlangan chastota grafigingiz",
+    "ru": "Ваш график накопленных частот"
+  },
+  "t08184": {
+    "uz": "Band xonalar soni",
+    "ru": "Занятые номера"
+  },
+  "t08185": {
+    "uz": "Jamlangan chastota",
+    "ru": "Накопленная частота"
+  },
+  "t08186": {
+    "uz": "Jamlangan chastota grafigingiz uchun o‘qlar",
+    "ru": "Оси для вашего графика накопленных частот"
+  },
+  "t08187": {
+    "uz": "M1 jamlangan chastotalar: 10, 42, 104, 154, 182, 200. M1 nuqtalar intervalning yuqori chegaralarida qo‘yilgan (20.5, 40.5, …). A1 barcha nuqtalar to‘g‘ri qo‘yilgan. A1 nuqtalar tutashtirilgan, o‘qlarga nom berilgan.",
+    "ru": "M1 накопленные частоты 10, 42, 104, 154, 182, 200. M1 отмечены на верхних границах интервала (20.5, 40.5, …). A1 все точки верны. A1 соединены, оси подписаны."
+  },
+  "t08188": {
+    "uz": "(20.5, 10), (40.5, 42), (50.5, 104), (60.5, 154), (70.5, 182), (90.5, 200) nuqtalarni belgilang va ularni silliq egri chiziq yoki to‘g‘ri chiziqlar bilan tutashtiring.",
+    "ru": "Отметьте точки (20.5, 10), (40.5, 42), (50.5, 104), (60.5, 154), (70.5, 182), (90.5, 200) и соедините их плавной кривой или прямыми."
+  },
+  "t08189": {
+    "uz": "30 dan ko‘p xona band bo‘lgan kunlar sonini taxmin qiling.",
+    "ru": "Оцените количество дней, когда было занято больше 30 номеров."
+  },
+  "t08190": {
+    "uz": "Taxminan ⟦0⟧ (174 dan 180 gacha).",
+    "ru": "Около ⟦0⟧ (от 174 до 180)."
+  },
+  "t08191": {
+    "uz": "Kunlarning 75% ida ko‘pi bilan ⟦0⟧ ta xona band bo‘lgan. ⟦1⟧ ning qiymatini taxmin qiling.",
+    "ru": "В 75% дней было занято не более ⟦0⟧ номеров. Оцените значение ⟦1⟧."
+  },
+  "t08192": {
+    "uz": "Jamlangan chastota 150 bo‘lganda: ⟦0⟧ (58 dan 60 gacha).",
+    "ru": "При накопленной частоте 150: ⟦0⟧ (от 58 до 60)."
+  },
+  "t08193": {
+    "uz": "Ma’lumotlar turlari; poya va barg diagrammalari; chastota zichligi ko‘rsatilgan gistogrammalar; jamlangan chastota grafiklari; tasvirlash usullarini tanlash va taqqoslash.",
+    "ru": "Типы данных; диаграммы «ствол и листья»; гистограммы с плотностью частоты; графики накопленных частот; выбор и сравнение представлений."
+  },
+  "t08194": {
+    "uz": "Hisoblashni boshlashdan oldin ma’lumotlarga qarang. Poya va barg diagrammasida har bir qiymat saqlanadi; gistogramma guruhlangan uzluksiz ma’lumotlarning shaklini ko‘rsatadi, bunda yuza chastotani ifodalaydi; jamlangan chastota grafigidan medianalar, kvartillar va «berilgan qiymatdan nechtasi ko‘p» ekanini aniqlash mumkin.",
+    "ru": "Прежде чем что-либо вычислять, посмотрите на данные. Диаграмма «ствол и листья» сохраняет каждое значение; гистограмма показывает форму сгруппированных непрерывных данных, где площадь обозначает частоту; график накопленных частот позволяет считывать медианы, квартили и «сколько значений больше заданного»."
+  },
+  "t08195": {
+    "uz": "ma’lumotlarni sifat yoki miqdoriy, diskret yoki uzluksiz deb tasniflash",
+    "ru": "классифицировать данные как качественные или количественные, дискретные или непрерывные"
+  },
+  "t08196": {
+    "uz": "poya va barg diagrammalarini, jumladan, ikki tomonlamalarini chizish va o‘qish",
+    "ru": "строить и читать диаграммы «ствол и листья», включая двусторонние"
+  },
+  "t08197": {
+    "uz": "gistogrammalarni chizish uchun interval chegaralari va chastota zichligidan foydalanish",
+    "ru": "использовать границы интервала и плотность частоты для построения гистограмм"
+  },
+  "t08198": {
+    "uz": "jamlangan chastota grafiklarini chizish va ulardan qiymatlarni taxmin qilish",
+    "ru": "строить графики накопленных частот и делать по ним оценки"
+  },
+  "t08199": {
+    "uz": "mos tasvirlash usulini tanlash va ma’lumotlar to‘plamlarini taqqoslash",
+    "ru": "выбирать подходящее представление и сравнивать наборы данных"
+  },
+  "t08200": {
+    "uz": "massa (g)",
+    "ru": "масса (g)"
+  },
+  "t08201": {
+    "uz": "chastota zichligi",
+    "ru": "плотность частоты"
+  },
+  "t08202": {
+    "uz": "Interval kengliklari teng bo‘lmagan gistogramma: 20–30, 30–40, 40–45, 45–50, 50–60 va 60–70 gramm",
+    "ru": "Гистограмма с неравными ширинами интервалов: 20–30, 30–40, 40–45, 45–50, 50–60 и 60–70 граммов"
+  },
+  "t08203": {
+    "uz": "Ustunning balandligi chastota zichligini bildiradi, shuning uchun har bir ustunning yuzasi uning chastotasiga teng: kengligi kichik bo‘lgan 40–45 g intervalda ⟦0⟧ ta qiymat bor.",
+    "ru": "Высота — это плотность частоты, поэтому площадь каждого столбца — это его частота: узкий интервал 40–45 g содержит ⟦0⟧ элементов."
+  },
+  "t08204": {
+    "uz": "Sifat / miqdoriy",
+    "ru": "Качественные / количественные"
+  },
+  "t08205": {
+    "uz": "rang / massa",
+    "ru": "цвет / масса"
+  },
+  "t08206": {
+    "uz": "Tavsiflovchi toifalar yoki sonli qiymatlar.",
+    "ru": "Описательные категории или числовые значения."
+  },
+  "t08207": {
+    "uz": "Diskret / uzluksiz",
+    "ru": "Дискретные / непрерывные"
+  },
+  "t08208": {
+    "uz": "kiritilgan gollar soni / vaqt",
+    "ru": "забитые голы / время"
+  },
+  "t08209": {
+    "uz": "Alohida qiymatlar yoki oraliqdagi istalgan qiymat.",
+    "ru": "Отдельные значения или любое значение из некоторого промежутка."
+  },
+  "t08210": {
+    "uz": "Interval chegaralari",
+    "ru": "Границы интервала"
+  },
+  "t08211": {
+    "uz": "⟦0⟧ dan ⟦1⟧ gacha",
+    "ru": "⟦0⟧ до ⟦1⟧"
+  },
+  "t08212": {
+    "uz": "Yaxlitlashni hisobga olganda, bir interval tugab, keyingisi boshlanadigan joy.",
+    "ru": "Где заканчивается один интервал и начинается следующий, с учетом округления."
+  },
+  "t08213": {
+    "uz": "Gistogramma ustunining balandligi.",
+    "ru": "Высота столбца гистограммы."
+  },
+  "t08214": {
+    "uz": "Har bir yuqori interval chegarasi uchun ⟦0⟧ qiymatlar soni",
+    "ru": "количество значений ⟦0⟧ каждой верхней границы"
+  },
+  "t08215": {
+    "uz": "Yig‘ilib boruvchi jami; intervalning yuqori chegaralarida belgilanadi.",
+    "ru": "Нарастающий итог, отмеченный на верхних границах интервала."
+  },
+  "t08216": {
+    "uz": "Poya va barg diagrammasi",
+    "ru": "Диаграмма «ствол и листья»"
+  },
+  "t08217": {
+    "uz": "Har bir qiymat poya va bargga ajratiladi hamda shartli belgi bilan ko‘rsatiladi.",
+    "ru": "Каждое значение разделено на ствол и лист, с ключом (условным обозначением)."
+  },
+  "t08218": {
+    "uz": "Jadvallardan olingan jami miqdorlar va tezliklar.",
+    "ru": "Итоги и показатели из таблиц."
+  },
+  "t08219": {
+    "uz": "Intervalda 24 ta qiymat bor va uning kengligi 4. Chastota zichligi qancha?",
+    "ru": "Интервал содержит 24 значения и имеет ширину 4. Какова его плотность частоты?"
+  },
+  "t08220": {
+    "uz": "Jamlangan chastotalar 12 (20 dan kichik) va 42 (40 dan kichik). 20 va 40 orasida nechta qiymat bor?",
+    "ru": "Накопленные частоты равны 12 (меньше 20) и 42 (меньше 40). Сколько значений находится между 20 и 40?"
+  },
+  "t08221": {
+    "uz": "⟦0⟧ intervalining o‘rta nuqtasi nima?",
+    "ru": "Какова середина интервала ⟦0⟧?"
+  },
+  "t08222": {
+    "uz": "Chegaralarning o‘rtacha qiymati.",
+    "ru": "Среднее значение границ."
+  },
+  "t08223": {
+    "uz": "Ma’lumotlar turlari",
+    "ru": "Типы данных"
+  },
+  "t08224": {
+    "uz": "Ma’lumotlar turi qaysi diagrammalar va hisoblashlar o‘rinli ekanini belgilaydi.",
+    "ru": "Тип данных определяет, какие диаграммы и вычисления уместны."
+  },
+  "t08225": {
+    "uz": "Diskret",
+    "ru": "Дискретные"
+  },
+  "t08226": {
+    "uz": "Sanoq natijalari: avtomobillar soni, oyoq kiyim o‘lchamlari.",
+    "ru": "Подсчёты: количество автомобилей, размеры обуви."
+  },
+  "t08227": {
+    "uz": "Uzluksiz",
+    "ru": "Непрерывные"
+  },
+  "t08228": {
+    "uz": "O‘lchovlar: uzunliklar, vaqtlar, massalar — qayd etilganda har doim yaxlitlanadi.",
+    "ru": "Измерения: длины, время, массы — при записи их всегда округляют."
+  },
+  "t08229": {
+    "uz": "«1.86 litr 2 ta o‘nli xonagacha» degani ⟦0⟧.",
+    "ru": "«1.86 литра с точностью до 2 знаков после запятой» означает ⟦0⟧."
+  },
+  "t08230": {
+    "uz": "Guruhlash",
+    "ru": "Группировка"
+  },
+  "t08231": {
+    "uz": "Katta ma’lumotlar to‘plamlari intervallarga guruhlanadi, bunda alohida qiymatlar yo‘qoladi.",
+    "ru": "Большие наборы данных группируют по интервалам, теряя отдельные значения."
+  },
+  "t08232": {
+    "uz": "Uzunliklar eng yaqin cm gacha yaxlitlanib, ⟦0⟧, ⟦1⟧, … intervallarida qayd etiladi. ⟦2⟧ ning chegaralarini, kengligini va interval o‘rtasini toping.",
+    "ru": "Длины записывают с точностью до ближайшего cm и распределяют по интервалам ⟦0⟧, ⟦1⟧, …. Найдите границы, ширину и середину интервала ⟦2⟧."
+  },
+  "t08233": {
+    "uz": "Chegaralari ⟦0⟧ va ⟦1⟧",
+    "ru": "Границы ⟦0⟧ и ⟦1⟧"
+  },
+  "t08234": {
+    "uz": "Intervallar orasidagi o‘rta nuqta.",
+    "ru": "Посередине между интервалами."
+  },
+  "t08235": {
+    "uz": "Kengligi ⟦0⟧, interval o‘rtasi ⟦1⟧",
+    "ru": "Ширина ⟦0⟧, середина интервала ⟦1⟧"
+  },
+  "t08236": {
+    "uz": "Ayirma va o‘rtacha qiymat.",
+    "ru": "Разность и среднее значение."
+  },
+  "t08237": {
+    "uz": "Vaqtlar eng yaqin sekundgacha yaxlitlanib, ⟦0⟧, ⟦1⟧, … intervallarida qayd etiladi. ⟦2⟧ ning yuqori chegarasini toping.",
+    "ru": "Время записывают с точностью до ближайшей секунды и распределяют по интервалам ⟦0⟧, ⟦1⟧, …. Найдите верхнюю границу ⟦2⟧."
+  },
+  "t08238": {
+    "uz": "Keyingi intervalgacha bo‘lgan masofaning yarmi.",
+    "ru": "Посередине до следующего интервала."
+  },
+  "t08239": {
+    "uz": "Sinfdagi o‘quvchilar soni:",
+    "ru": "Количество учеников в классе — это:"
+  },
+  "t08240": {
+    "uz": "Sifat ma’lumotlari",
+    "ru": "Качественные"
+  },
+  "t08241": {
+    "uz": "Diskret miqdoriy",
+    "ru": "Дискретные количественные"
+  },
+  "t08242": {
+    "uz": "Uzluksiz miqdoriy",
+    "ru": "Непрерывные количественные"
+  },
+  "t08243": {
+    "uz": "Sanoq natijasi.",
+    "ru": "Подсчёт."
+  },
+  "t08244": {
+    "uz": "Diskret.",
+    "ru": "Дискретные."
+  },
+  "t08245": {
+    "uz": "Diskret ma’lumotlarni tasvirlash: poya va barg diagrammalari",
+    "ru": "Представление дискретных данных: диаграммы «ствол и листья»"
+  },
+  "t08246": {
+    "uz": "Poya va barg diagrammasi yonboshlab chizilgan tartiblangan ro‘yxatdir: u ma’lumotlarning shaklini ko‘rsatadi va har bir qiymatni saqlab qoladi.",
+    "ru": "Диаграмма «ствол и листья» — это упорядоченный список, изображённый горизонтально: он показывает форму распределения и сохраняет каждое значение."
+  },
+  "t08247": {
+    "uz": "Har doim shartli belgi (kalit)",
+    "ru": "Обязательно указывайте ключ"
+  },
+  "t08248": {
+    "uz": "Busiz ⟦0⟧ 21, 2.1 yoki 210 ni anglatishi mumkin.",
+    "ru": "Без него ⟦0⟧ может означать 21, 2.1 или 210."
+  },
+  "t08249": {
+    "uz": "Tartiblangan barglar",
+    "ru": "Упорядоченные листья"
+  },
+  "t08250": {
+    "uz": "Barglar poyadan uzoqlashgan sari ortib boradi.",
+    "ru": "Значения листьев возрастают по мере удаления от ствола."
+  },
+  "t08251": {
+    "uz": "Poyalarni ajratish",
+    "ru": "Разделённые стволы"
+  },
+  "t08252": {
+    "uz": "0–4 va 5–9 barglari uchun qatorlar zich joylashgan ma’lumotlarni yoyib ko‘rsatadi; bo‘sh qatorlar ham ko‘rsatilishi kerak.",
+    "ru": "Строки для листьев 0–4 и 5–9 помогают наглядно представить перегруженные данные; пустые строки всё равно необходимо показывать."
+  },
+  "t08253": {
+    "uz": "Ikki tomonlama",
+    "ru": "Общий ствол"
+  },
+  "t08254": {
+    "uz": "Ikki ma’lumotlar to‘plami bitta poyadan foydalanadi, barglar esa chapga va o‘ngga qarab joylashadi.",
+    "ru": "Два набора данных используют один ствол, а листья располагаются слева и справа."
+  },
+  "t08255": {
+    "uz": "Diagrammani o‘qish",
+    "ru": "Чтение диаграммы"
+  },
+  "t08256": {
+    "uz": "⟦0⟧; ⟦1⟧; ⟦2⟧; ⟦3⟧ (Shartli belgi ⟦4⟧ = 15). 10 dan ko‘p, lekin ko‘pi bilan 15 bo‘lgan nechta qiymat bor?",
+    "ru": "⟦0⟧; ⟦1⟧; ⟦2⟧; ⟦3⟧ (ключ: ⟦4⟧ = 15). Сколько значений больше 10, но не более 15?"
+  },
+  "t08257": {
+    "uz": "Qatorlar bo‘ylab o‘qing.",
+    "ru": "Читайте по строкам."
+  },
+  "t08258": {
+    "uz": "⟦0⟧ ta qiymat",
+    "ru": "⟦0⟧ значений"
+  },
+  "t08259": {
+    "uz": "Sanang.",
+    "ru": "Подсчитайте."
+  },
+  "t08260": {
+    "uz": "Ushbu diagrammadagi eng katta qiymat qaysi?",
+    "ru": "В этой диаграмме какое наибольшее значение?"
+  },
+  "t08261": {
+    "uz": "Oxirgi qatordagi oxirgi barg.",
+    "ru": "Последний лист последней строки."
+  },
+  "t08262": {
+    "uz": "Diagrammada nechta qiymat bor?",
+    "ru": "Сколько значений представлено на диаграмме?"
+  },
+  "t08263": {
+    "uz": "Barglarni sanang.",
+    "ru": "Посчитайте листья."
+  },
+  "t08264": {
+    "uz": "Uzluksiz ma’lumotlarni tasvirlash: gistogrammalar",
+    "ru": "Представление непрерывных данных: гистограммы"
+  },
+  "t08265": {
+    "uz": "Gistogrammada har bir ustunning yuzasi chastotani ifodalaydi. Interval kengliklari teng bo‘lmaganda, ustun balandligi chastota zichligiga teng bo‘lishi kerak.",
+    "ru": "В гистограмме площадь каждого столбца соответствует частоте. При неодинаковой ширине интервалов высота должна соответствовать плотности частоты."
+  },
+  "t08266": {
+    "uz": "Interval chegaralaridan foydalaning",
+    "ru": "Используйте границы интервалов"
+  },
+  "t08267": {
+    "uz": "Ustunlar interval chegaralari orasida, bo‘shliqlarsiz joylashadi.",
+    "ru": "Столбцы располагаются между границами интервалов без промежутков."
+  },
+  "t08268": {
+    "uz": "Masshtab bilan bog‘liq masalalar",
+    "ru": "Проблемы с масштабом"
+  },
+  "t08269": {
+    "uz": "Agar balandligi ⟦0⟧ bo‘lgan ustun chastotaning ma’lum qiymatini ifodalasa, chastota zichligining har bir birligiga necha cm to‘g‘ri kelishini toping.",
+    "ru": "Если столбец высотой ⟦0⟧ соответствует известной частоте, найдите, сколько cm приходится на единицу плотности частоты."
+  },
+  "t08270": {
+    "uz": "Jamlangan ma’lumotlardan",
+    "ru": "По накопленным данным"
+  },
+  "t08271": {
+    "uz": "Avval ketma-ket jamlangan chastotalarni ayiring.",
+    "ru": "Сначала вычтите соседние накопленные частоты."
+  },
+  "t08272": {
+    "uz": "Gistogrammalar qiyshayish va tarqalishni bir qarashda ko‘rsatadi.",
+    "ru": "Гистограммы позволяют сразу увидеть асимметрию и разброс данных."
+  },
+  "t08273": {
+    "uz": "Chastota zichliklari",
+    "ru": "Плотности частоты"
+  },
+  "t08274": {
+    "uz": "⟦0⟧ g (40 ta qiymat) va ⟦1⟧ g (40 ta qiymat) intervallari uchun chastota zichliklarini toping.",
+    "ru": "Интервалы ⟦0⟧ g (40 предметов) и ⟦1⟧ g (40 предметов). Найдите их плотности частоты."
+  },
+  "t08275": {
+    "uz": "⟦0⟧ va ⟦1⟧",
+    "ru": "⟦0⟧ и ⟦1⟧"
+  },
+  "t08276": {
+    "uz": "Tor interval ustuni ikki baravar baland.",
+    "ru": "Столбец узкого интервала вдвое выше."
+  },
+  "t08277": {
+    "uz": "⟦0⟧ intervalining chastotasi 12 ga teng. Gistogrammada ⟦1⟧ intervalining (chastotasi 40) balandligi 8 cm. ⟦2⟧ intervalining balandligini toping.",
+    "ru": "Интервал ⟦0⟧ имеет частоту 12. В гистограмме столбец интервала ⟦1⟧ (частота 40) имеет высоту 8 cm. Найдите высоту столбца для ⟦2⟧."
+  },
+  "t08278": {
+    "uz": "Balandlik (cm) =",
+    "ru": "высота (cm) ="
+  },
+  "t08279": {
+    "uz": "Chastota zichliklari 40 va 4.",
+    "ru": "Плотности частоты равны 40 и 4."
+  },
+  "t08280": {
+    "uz": "⟦0⟧ cm.",
+    "ru": "⟦0⟧ cm."
+  },
+  "t08281": {
+    "uz": "Kengligi 5 va balandligi 3.2 (chastota zichligi) bo‘lgan ustun qanday chastotani ifodalaydi?",
+    "ru": "Столбец шириной 5 и высотой 3.2 (плотность частоты). Какую частоту он представляет?"
+  },
+  "t08282": {
+    "uz": "Yuza.",
+    "ru": "Площадь."
+  },
+  "t08283": {
+    "uz": "Chastota zichligi o‘rniga chastotani belgilash",
+    "ru": "Построение гистограммы с частотой вместо плотности частоты"
+  },
+  "t08284": {
+    "uz": "0–10 (chastotasi 20) va 10–40 (chastotasi 30) intervallari: balandliklari 20 va 30 bo‘lgan ustunlar.",
+    "ru": "Интервалы 0–10 (частота 20) и 10–40 (частота 30): столбцы высотой 20 и 30."
+  },
+  "t08285": {
+    "uz": "Keng ustun aslidan ancha katta ko‘rinadi. Yuzalari 20 va 30 bo‘lishi uchun balandliklar ⟦0⟧ va ⟦1⟧ bo‘lishi kerak.",
+    "ru": "Широкий столбец тогда выглядит намного больше, чем на самом деле. Высоты должны быть ⟦0⟧ и ⟦1⟧, чтобы площади были равны 20 и 30."
+  },
+  "t08286": {
+    "uz": "10–40 intervalining (chastotasi 30) balandligi qanday bo‘lishi kerak?",
+    "ru": "Какой высоты должен быть столбец для интервала 10–40 (частота 30)?"
+  },
+  "t08287": {
+    "uz": "Uzluksiz ma’lumotlarni tasvirlash: jamlangan chastota grafigi",
+    "ru": "Представление непрерывных данных: графики накопленных частот"
+  },
+  "t08288": {
+    "uz": "Abssissa o‘qida yuqori interval chegaralarini, ordinata o‘qida jamlangan chastotani belgilang va ularni silliq egri chiziq (yoki to‘g‘ri chiziqlar) bilan tutashtiring. Qiymatni taxmin qilish uchun chastotadan gorizontal bo‘ylab o‘qing yoki sonni taxmin qilish uchun qiymatdan vertikal yuqoriga qarab o‘qing.",
+    "ru": "Постройте график накопленной частоты в зависимости от верхних границ интервалов и соедините точки плавной кривой (или прямыми отрезками). Отложите от частоты горизонталь, чтобы оценить значение, или от значения вертикаль, чтобы оценить количество."
+  },
+  "t08289": {
+    "uz": "Noldan boshlang",
+    "ru": "Начните с нуля"
+  },
+  "t08290": {
+    "uz": "⟦0⟧ ni belgilang.",
+    "ru": "Нанесите ⟦0⟧ на график."
+  },
+  "t08291": {
+    "uz": "«Dan ko‘p»",
+    "ru": "«Больше»"
+  },
+  "t08292": {
+    "uz": "O‘qilgan qiymatni jamidan ayiring.",
+    "ru": "Вычтите считанное значение из общего количества."
+  },
+  "t08293": {
+    "uz": "Protsentillar",
+    "ru": "Процентили"
+  },
+  "t08294": {
+    "uz": "75-protsentil ⟦0⟧ da o‘qiladi.",
+    "ru": "75-й процентиль считывается при ⟦0⟧."
+  },
+  "t08295": {
+    "uz": "Taxminiy qiymatlar",
+    "ru": "Оценки"
+  },
+  "t08296": {
+    "uz": "Grafikdan o‘qilgan qiymatlar intervallar ichida qiymatlar teng taqsimlangan degan farazga asoslanadi.",
+    "ru": "Считается, что значения равномерно распределены внутри интервалов."
+  },
+  "t08297": {
+    "uz": "Band xonalar soni",
+    "ru": "занятые номера"
+  },
+  "t08298": {
+    "uz": "Jamlangan chastota",
+    "ru": "накопленная частота"
+  },
+  "t08299": {
+    "uz": "200 kun uchun jamlangan chastota egri chizig‘i; u 40 va 60 ta xona oralig‘ida tik ko‘tariladi",
+    "ru": "Кривая накопленной частоты для 200 дней, круто возрастающая между 40 и 60 занятыми номерами"
+  },
+  "t08300": {
+    "uz": "Kvartilni o‘qish",
+    "ru": "Считывание квартиля"
+  },
+  "t08301": {
+    "uz": "⟦0⟧ va ⟦1⟧ yuqori chegaralaridagi jamlangan chastotalar ⟦2⟧ va ⟦3⟧ ga teng (200 tadan). Yuqori kvartilni taxmin qiling.",
+    "ru": "Накопленные частоты на верхних границах ⟦0⟧ и ⟦1⟧ равны ⟦2⟧ и ⟦3⟧ (из 200). Оцените верхний квартиль."
+  },
+  "t08302": {
+    "uz": "⟦1⟧ da ⟦0⟧",
+    "ru": "при ⟦1⟧ получаем ⟦0⟧"
+  },
+  "t08303": {
+    "uz": "Interval ichida interpolyatsiya qiling.",
+    "ru": "Интерполируйте внутри интервала."
+  },
+  "t08304": {
+    "uz": "20.5 dagi jamlangan chastota 12 va 40.5 dagisi 42 (200 tadan) bo‘lsa, 30.5 dan katta qiymatlar sonini taxmin qiling.",
+    "ru": "Накопленные частоты при значениях 20.5 и 40.5 равны 12 и 42 (из 200). Оцените, сколько значений превышают 30.5."
+  },
+  "t08305": {
+    "uz": "30.5 dan kichik qiymatlar taxminan 27 ta.",
+    "ru": "Примерно 27 значений меньше 30.5."
+  },
+  "t08306": {
+    "uz": "80 ta qiymat uchun medianani qaysi jamlangan chastotada o‘qiysiz?",
+    "ru": "Для 80 значений при какой накопленной частоте следует считывать медиану?"
+  },
+  "t08307": {
+    "uz": "Ma’lumotlarni turlicha tasvirlash usullarini taqqoslash",
+    "ru": "Сравнение различных способов представления данных"
+  },
+  "t08308": {
+    "uz": "Har bir diagramma ayrim savollarga javob beradi, boshqalariga esa javob bera olmaydi.",
+    "ru": "Каждая диаграмма подходит для одних вопросов, но не позволяет ответить на другие."
+  },
+  "t08309": {
+    "uz": "Kichik ma’lumotlar to‘plamlari",
+    "ru": "Небольшие наборы данных"
+  },
+  "t08310": {
+    "uz": "Poya va barg diagrammalari aniq qiymatlarni saqlaydi.",
+    "ru": "Диаграммы «ствол и листья» сохраняют точные значения."
+  },
+  "t08311": {
+    "uz": "Gistogrammalar va jamlangan chastota grafiklarida alohida qiymatlar saqlanmaydi.",
+    "ru": "Гистограммы и графики накопленных частот не показывают отдельные значения."
+  },
+  "t08312": {
+    "uz": "Diagramma nimani ko‘rsata olmaydi",
+    "ru": "Что нельзя показать с помощью диаграммы"
+  },
+  "t08313": {
+    "uz": "Kunlik quyoshli soatlar gistogrammasi qaysi kunlar quyoshli bo‘lganini ko‘rsata olmaydi.",
+    "ru": "По гистограмме продолжительности солнечного сияния по дням нельзя определить, в какие дни было солнечно."
+  },
+  "t08314": {
+    "uz": "Jami",
+    "ru": "Итоговые значения"
+  },
+  "t08315": {
+    "uz": "Hech narsa tushib qolmaganini tekshirish uchun yuzalarni (yoki yakuniy jamlangan chastotalarni) solishtiring.",
+    "ru": "Сравните площади (или последние значения накопленной частоты), чтобы убедиться, что ничего не пропущено."
+  },
+  "t08316": {
+    "uz": "Gistogrammani tekshirish",
+    "ru": "Проверка гистограммы"
+  },
+  "t08317": {
+    "uz": "Avgust oyi uchun gistogramma (31 kun) kengligi 2 bo‘lgan ustunlar va chastota zichliklari 1, 2, 4, 7 dan iborat. Ma’lumotlarning birortasi tushib qolganmi?",
+    "ru": "На гистограмме за август (31 день) столбцы имеют ширину 2, а плотности частоты равны 1, 2, 4, 7. Пропущены ли какие-либо данные?"
+  },
+  "t08318": {
+    "uz": "Yuza ⟦0⟧",
+    "ru": "Площадь ⟦0⟧"
+  },
+  "t08319": {
+    "uz": "Chastotalar.",
+    "ru": "Частоты."
+  },
+  "t08320": {
+    "uz": "⟦0⟧: uch kun yetishmaydi",
+    "ru": "⟦0⟧: пропущены данные за три дня"
+  },
+  "t08321": {
+    "uz": "Jami bilan solishtiring.",
+    "ru": "Сравните с общей суммой."
+  },
+  "t08322": {
+    "uz": "15 ta qiymatning aniq medianasini topish imkonini beradigan tasvirlash usuli qaysi?",
+    "ru": "Какой способ представления позволяет найти точную медиану 15 значений?"
+  },
+  "t08323": {
+    "uz": "Gistogramma",
+    "ru": "Гистограмма"
+  },
+  "t08324": {
+    "uz": "Jamlangan chastota grafigi",
+    "ru": "График накопленных частот"
+  },
+  "t08325": {
+    "uz": "Qaysi usul har bir qiymatni saqlaydi?",
+    "ru": "Какая диаграмма сохраняет все значения?"
+  },
+  "t08326": {
+    "uz": "Poya va barg diagrammasi.",
+    "ru": "Диаграмма «ствол и листья»."
+  },
+  "t08327": {
+    "uz": "ustun yuzasi ⟦0⟧ chastota",
+    "ru": "площадь столбца ⟦0⟧ частота"
+  },
+  "t08328": {
+    "uz": "Jamlangan chastotadan kvartillar",
+    "ru": "Квартили по накопленной частоте"
+  },
+  "t08329": {
+    "uz": "⟦1⟧ da ⟦0⟧",
+    "ru": "при ⟦1⟧ получаем ⟦0⟧"
+  },
+  "t08330": {
+    "uz": "Diskret ma’lumotlar faqat ma’lum qiymatlarni qabul qilishi mumkin.\nUzluksiz ma’lumotlar, ehtimol cheklangan oraliqda, istalgan qiymatni qabul qilishi mumkin.",
+    "ru": "Дискретные данные могут принимать только определённые значения.\nНепрерывные данные могут принимать любые значения, возможно, в ограниченном промежутке."
+  }
+}

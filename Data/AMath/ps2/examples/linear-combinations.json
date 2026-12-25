@@ -1,0 +1,763 @@
+{
+ "chapter": "ps2-linear-combinations",
+ "version": 1,
+ "source": {
+  "book": "ps2",
+  "bookTitle": "Probability & Statistics 2 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 3,
+  "reproduction": "book"
+ },
+ "notes": "The coursebook's worked examples as printed (used with the school's permission): transcribed from the page images, then read line by line against the pages. Figures are cropped from the pages.",
+ "examples": [
+  {
+   "id": "3.1",
+   "section": "3.1",
+   "source": {
+    "printed": [
+     54
+    ],
+    "pdf": [
+     66
+    ]
+   },
+   "problem": [
+    {
+     "text": "Given that a random variable $X$ has the probability distribution shown in the following table, find:"
+    },
+    {
+     "part": "a",
+     "text": "$\\mathrm{E}(2X + 3)$"
+    },
+    {
+     "part": "b",
+     "text": "$\\mathrm{Var}(2X + 3)$"
+    },
+    {
+     "rows": [
+      [
+       "$x$",
+       "2",
+       "3",
+       "5",
+       "7"
+      ],
+      [
+       "$\\mathrm{P}(X = x)$",
+       "0.4",
+       "0.1",
+       "0.3",
+       "0.2"
+      ]
+     ],
+     "head": "col"
+    }
+   ],
+   "answer": [
+    {
+     "text": "$\\mathrm{E}(X) = (2 \\times 0.4) + (3 \\times 0.1) + (5 \\times 0.3) + (7 \\times 0.2) = 4$",
+     "note": "First, find $\\mathrm{E}(X)$ and $\\mathrm{Var}(X)$."
+    },
+    {
+     "text": "$\\mathrm{Var}(X) = (2^2 \\times 0.4) + (3^2 \\times 0.1) + (5^2 \\times 0.3) + (7^2 \\times 0.2) - 4^2$"
+    },
+    {
+     "text": "$= 19.8 - 16 = 3.8$"
+    },
+    {
+     "part": "a",
+     "text": "$\\mathrm{E}(2X + 3) = 2\\mathrm{E}(X) + 3 = 2 \\times 4 + 3 = 11$",
+     "note": "Use the expectation $\\mathrm{E}(X) = 4$ with the general result $\\mathrm{E}(aX + b) = a\\mathrm{E}(X) + b$.",
+     "gap": true
+    },
+    {
+     "part": "b",
+     "text": "$\\mathrm{Var}(2X + 3) = 2^2\\mathrm{Var}(X) = 4 \\times 3.8 = 15.2$",
+     "note": "Use the variance $\\mathrm{Var}(X) = 3.8$ with the general result $\\mathrm{Var}(aX + b) = a^2\\mathrm{Var}(X)$.",
+     "gap": true
+    }
+   ]
+  },
+  {
+   "id": "3.2",
+   "section": "3.1",
+   "source": {
+    "printed": [
+     54
+    ],
+    "pdf": [
+     66
+    ]
+   },
+   "problem": [
+    {
+     "text": "The random variable $X$ is the number of tails obtained when three fair coins are tossed."
+    },
+    {
+     "part": "a",
+     "text": "Construct the probability distribution table for $X$ and find $\\mathrm{E}(X)$ and $\\mathrm{Var}(X)$."
+    },
+    {
+     "part": "b",
+     "text": "Find:"
+    },
+    {
+     "part": "i",
+     "text": "$\\mathrm{E}(2X + 1)$"
+    },
+    {
+     "part": "ii",
+     "text": "$\\mathrm{Var}(2X + 1)$"
+    }
+   ],
+   "answer": [
+    {
+     "part": "a",
+     "rows": [
+      [
+       "$x$",
+       "0",
+       "1",
+       "2",
+       "3"
+      ],
+      [
+       "$\\mathrm{P}(X = x)$",
+       "$\\dfrac{1}{8}$",
+       "$\\dfrac{3}{8}$",
+       "$\\dfrac{3}{8}$",
+       "$\\dfrac{1}{8}$"
+      ]
+     ],
+     "head": "col"
+    },
+    {
+     "text": "$\\mathrm{E}(X) = \\dfrac{3}{8} + \\dfrac{6}{8} + \\dfrac{3}{8} = 1\\dfrac{1}{2}$",
+     "gap": true
+    },
+    {
+     "text": "$\\mathrm{Var}(X) = \\dfrac{3}{8} + \\dfrac{12}{8} + \\dfrac{9}{8} - \\left(1\\dfrac{1}{2}\\right)^2 = \\dfrac{3}{4}$"
+    },
+    {
+     "part": "b i",
+     "text": "$\\mathrm{E}(2X + 1) = 2\\mathrm{E}(X) + 1 = \\left(2 \\times 1\\dfrac{1}{2}\\right) + 1 = 4$",
+     "note": "Use the expectation $\\mathrm{E}(X) = 1\\dfrac{1}{2}$.",
+     "gap": true
+    },
+    {
+     "part": "ii",
+     "text": "$\\mathrm{Var}(2X + 1) = 2^2\\mathrm{Var}(X) = 4 \\times \\dfrac{3}{4} = 3$",
+     "note": "Use the variance $\\mathrm{Var}(X) = \\dfrac{3}{4}$.",
+     "gap": true
+    }
+   ]
+  },
+  {
+   "id": "3.3",
+   "section": "3.1",
+   "source": {
+    "printed": [
+     55
+    ],
+    "pdf": [
+     67
+    ]
+   },
+   "problem": [
+    {
+     "text": "Given that the random variable $X \\sim \\mathrm{B}(8, 0.3)$, find:"
+    },
+    {
+     "part": "a",
+     "text": "$\\mathrm{E}(4X - 1)$"
+    },
+    {
+     "part": "b",
+     "text": "$\\mathrm{Var}(4X - 1)$"
+    }
+   ],
+   "answer": [
+    {
+     "text": "$\\mathrm{E}(X) = np = 8 \\times 0.3 = 2.4$",
+     "note": "First, find $\\mathrm{E}(X)$ and $\\mathrm{Var}(X)$."
+    },
+    {
+     "text": "$\\mathrm{Var}(X) = npq = 8 \\times 0.3 \\times (1 - 0.3) = 1.68$"
+    },
+    {
+     "part": "a",
+     "text": "$\\mathrm{E}(4X - 1) = 4\\mathrm{E}(X) - 1 = (4 \\times 2.4) - 1 = 8.6$",
+     "note": "Use the expectation $\\mathrm{E}(X) = 2.4$.",
+     "gap": true
+    },
+    {
+     "part": "b",
+     "text": "$\\mathrm{Var}(4X - 1) = 4^2\\mathrm{Var}(X) = 16 \\times 1.68 = 26.88$",
+     "note": "Use the variance $\\mathrm{Var}(X) = 1.68$."
+    }
+   ]
+  },
+  {
+   "id": "3.4",
+   "section": "3.2",
+   "source": {
+    "printed": [
+     58
+    ],
+    "pdf": [
+     70
+    ]
+   },
+   "problem": [
+    {
+     "text": "The following tables give the probability distributions for two independent random variables, $X$ and $Y$."
+    },
+    {
+     "rows": [
+      [
+       "$x$",
+       "2",
+       "3",
+       "5"
+      ],
+      [
+       "$\\mathrm{P}(X = x)$",
+       "0.2",
+       "0.3",
+       "0.5"
+      ]
+     ],
+     "head": "col"
+    },
+    {
+     "rows": [
+      [
+       "$y$",
+       "0",
+       "1"
+      ],
+      [
+       "$\\mathrm{P}(Y = y)$",
+       "0.6",
+       "0.4"
+      ]
+     ],
+     "head": "col"
+    },
+    {
+     "part": "a",
+     "text": "Draw a probability distribution table for the random variable $S$, where $S = X + Y$, and find $\\mathrm{E}(S)$ and $\\mathrm{Var}(S)$."
+    },
+    {
+     "part": "b",
+     "text": "Draw a probability distribution table for the random variable $T$, where $T = X - Y$, and find $\\mathrm{E}(T)$ and $\\mathrm{Var}(T)$."
+    },
+    {
+     "part": "c",
+     "text": "$\\mathrm{E}(X) = 3.8$, $\\mathrm{Var}(X) = 1.56$; $\\mathrm{E}(Y) = 0.4$, $\\mathrm{Var}(Y) = 0.24$. Comment on your results for expectation and variance of the sum and difference of two independent random variables."
+    }
+   ],
+   "answer": [
+    {
+     "part": "a",
+     "rows": [
+      [
+       "+",
+       "2",
+       "3",
+       "5"
+      ],
+      [
+       "0",
+       "2",
+       "3",
+       "5"
+      ],
+      [
+       "1",
+       "3",
+       "4",
+       "6"
+      ]
+     ],
+     "head": "row"
+    },
+    {
+     "rows": [
+      [
+       "",
+       "2",
+       "3",
+       "5"
+      ],
+      [
+       "0",
+       "$0.6 \\times 0.2$",
+       "$0.6 \\times 0.3$",
+       "$0.6 \\times 0.5$"
+      ],
+      [
+       "1",
+       "$0.4 \\times 0.2$",
+       "$0.4 \\times 0.3$",
+       "$0.4 \\times 0.5$"
+      ]
+     ],
+     "head": "row",
+     "note": "Draw a table showing possible outcomes for $X + Y$; then a second table showing probabilities of these outcomes.\nThe probability distribution table for $S$ summarises the information from both tables."
+    },
+    {
+     "rows": [
+      [
+       "$s$",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      [
+       "$\\mathrm{P}(S = s)$",
+       "0.12",
+       "0.26",
+       "0.12",
+       "0.3",
+       "0.2"
+      ]
+     ],
+     "head": "col"
+    },
+    {
+     "text": "$\\mathrm{E}(S) = (2 \\times 0.12) + (3 \\times 0.26) + (4 \\times 0.12) +$",
+     "note": "Use your knowledge from Probability & Statistics Coursebook 1 to find $\\mathrm{E}(S)$ and $\\mathrm{Var}(S)$.",
+     "gap": true
+    },
+    {
+     "text": "$(5 \\times 0.3) + (6 \\times 0.2) = 4.2$"
+    },
+    {
+     "text": "$\\mathrm{Var}(S) = (2^2 \\times 0.12) + (3^2 \\times 0.26) + (4^2 \\times 0.12) +$"
+    },
+    {
+     "text": "$(5^2 \\times 0.3) + (6^2 \\times 0.2) - 4.2^2$"
+    },
+    {
+     "text": "$= 19.44 - 17.64 = 1.8$"
+    },
+    {
+     "part": "b",
+     "rows": [
+      [
+       "-",
+       "2",
+       "3",
+       "5"
+      ],
+      [
+       "0",
+       "2",
+       "3",
+       "5"
+      ],
+      [
+       "1",
+       "1",
+       "2",
+       "4"
+      ]
+     ],
+     "head": "row",
+     "gap": true
+    },
+    {
+     "rows": [
+      [
+       "",
+       "2",
+       "3",
+       "5"
+      ],
+      [
+       "0",
+       "$0.6 \\times 0.2$",
+       "$0.6 \\times 0.3$",
+       "$0.6 \\times 0.5$"
+      ],
+      [
+       "1",
+       "$0.4 \\times 0.2$",
+       "$0.4 \\times 0.3$",
+       "$0.4 \\times 0.5$"
+      ]
+     ],
+     "head": "row",
+     "note": "Draw a table showing possible outcomes for $X - Y$; then a second table showing probabilities of these outcomes.\nThe probability distribution table for $T$ summarises the information from both tables."
+    },
+    {
+     "rows": [
+      [
+       "$t$",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ],
+      [
+       "$\\mathrm{P}(T = t)$",
+       "0.08",
+       "0.24",
+       "0.18",
+       "0.2",
+       "0.3"
+      ]
+     ],
+     "head": "col"
+    },
+    {
+     "text": "$\\mathrm{E}(T) = (1 \\times 0.08) + (2 \\times 0.24) + (3 \\times 0.18) + (4 \\times 0.2) + (5 \\times 0.3) = 3.4$"
+    },
+    {
+     "text": "$\\mathrm{Var}(T) = (1^2 \\times 0.08) + (2^2 \\times 0.24) + (3^2 \\times 0.18) + (4^2 \\times 0.2) + (5^2 \\times 0.3) - 3.4^2$"
+    },
+    {
+     "text": "$= 13.36 - 11.56 = 1.8$"
+    },
+    {
+     "part": "c",
+     "text": "When we sum values of independent random variables, we add the expectations and add the variances:",
+     "note": "This is the result you should have found in the first part of Explore 3.3.",
+     "gap": true
+    },
+    {
+     "text": "$\\mathrm{E}(S) = \\mathrm{E}(X + Y) = \\mathrm{E}(X) + \\mathrm{E}(Y)$,"
+    },
+    {
+     "text": "$\\mathrm{Var}(S) = \\mathrm{Var}(X + Y) = \\mathrm{Var}(X) + \\mathrm{Var}(Y)$."
+    },
+    {
+     "text": "$\\mathrm{E}(T) = \\mathrm{E}(X - Y) = \\mathrm{E}(X) - \\mathrm{E}(Y)$",
+     "gap": true
+    },
+    {
+     "text": "$\\mathrm{Var}(T) = \\mathrm{Var}(X - Y) = \\mathrm{Var}(X) + \\mathrm{Var}(Y)$"
+    }
+   ]
+  },
+  {
+   "id": "3.5",
+   "section": "3.2",
+   "source": {
+    "printed": [
+     59
+    ],
+    "pdf": [
+     71
+    ]
+   },
+   "problem": [
+    {
+     "text": "The random variable $X \\sim \\mathrm{B}(12, 0.2)$ and the random variable $Y \\sim \\mathrm{B}(2, 0.8)$."
+    },
+    {
+     "text": "The random variable $W = X - Y$. Work out the expectation and variance of $W$."
+    }
+   ],
+   "answer": [
+    {
+     "text": "$\\mathrm{E}(X) = 12 \\times 0.2 = 2.4$",
+     "note": "Use your knowledge from Probability & Statistics 1 Coursebook and Chapter 2 to work out the expectation and variance of $X$ and $Y$."
+    },
+    {
+     "text": "$\\mathrm{Var}(X) = 12 \\times 0.2 \\times (1 - 0.2) = 1.92$"
+    },
+    {
+     "text": "$\\mathrm{E}(Y) = 2 \\times 0.8 = 1.6$"
+    },
+    {
+     "text": "$\\mathrm{Var}(Y) = 2 \\times 0.8 \\times 0.2 = 0.32$"
+    },
+    {
+     "text": "$\\mathrm{E}(W) = \\mathrm{E}(X - Y) = \\mathrm{E}(X) - \\mathrm{E}(Y)$",
+     "note": "The tip from the previous worked example: will help you to work out the expectation and variance of $W$.",
+     "gap": true
+    },
+    {
+     "text": "$= 2.4 - 1.6 = 0.8$"
+    },
+    {
+     "text": "$\\mathrm{Var}(W) = \\mathrm{Var}(X - Y)$"
+    },
+    {
+     "text": "$= \\mathrm{Var}(X) + \\mathrm{Var}(Y)$"
+    },
+    {
+     "text": "$= 1.92 + 0.32 = 2.24$"
+    }
+   ]
+  },
+  {
+   "id": "3.6",
+   "section": "3.3",
+   "source": {
+    "printed": [
+     62
+    ],
+    "pdf": [
+     74
+    ]
+   },
+   "problem": [
+    {
+     "text": "The masses, in kilograms, of small bags of rice and large bags of rice are denoted by $X$ and $Y$, respectively, where $X \\sim \\mathrm{N}(2.1, 0.2^2)$ and $Y \\sim \\mathrm{N}(6.6, 0.4^2)$. Find the probability that the mass of a randomly chosen large bag is greater than three times the mass of a randomly chosen small bag."
+    }
+   ],
+   "answer": [
+    {
+     "text": "$Y - 3X \\sim \\mathrm{N}(6.6 - 3(2.1), 0.4^2 + 3^2 0.2^2)$",
+     "note": "If $Y > 3X$, then $Y - 3X > 0$. So we need $Y - 3X$ to be greater than zero if the large bag is greater than three smaller bags.\nUse Key point 3.6 to find the mean and variance of $Y - 3X$."
+    },
+    {
+     "text": "$Y - 3X \\sim \\mathrm{N}(0.3, 0.52)$"
+    },
+    {
+     "text": "$\\mathrm{P}(Y - 3X > 0) = 1 - \\Phi\\left(\\dfrac{0 - 0.3}{\\sqrt{0.52}}\\right)$"
+    },
+    {
+     "text": "$= 1 - \\Phi(-0.416)$"
+    },
+    {
+     "text": "$= 0.6613$"
+    },
+    {
+     "text": "$= 0.661$ (to 3 significant figures)"
+    }
+   ]
+  },
+  {
+   "id": "3.7",
+   "section": "3.3",
+   "source": {
+    "printed": [
+     62
+    ],
+    "pdf": [
+     74
+    ]
+   },
+   "problem": [
+    {
+     "text": "The lifetime, in months, of Conti batteries and Thrift batteries have the independent distributions $C \\sim \\mathrm{N}(25, 1.1^2)$ and $T \\sim \\mathrm{N}(7, 2.3^2)$, respectively."
+    },
+    {
+     "part": "a i",
+     "text": "What is the expected total lifetime and variance of four randomly chosen Thrift batteries?"
+    },
+    {
+     "part": "ii",
+     "text": "Find the probability that the total lifetime of four randomly chosen Thrift batteries is longer than 30 months."
+    },
+    {
+     "part": "b",
+     "text": "What is the probability that the lifetime of a randomly chosen Conti battery is at least four times that of a Thrift battery?"
+    }
+   ],
+   "answer": [
+    {
+     "text": "Let $S$ represent the sum of the lifetimes of four independent Thrift batteries.",
+     "note": "In this question you have the sum of four independent observations of the random variable $T$; look back at the Tip included in the section ‘When is $2X \\neq X + X$?’."
+    },
+    {
+     "part": "a i",
+     "text": "$\\mathrm{E}(S) = 7 + 7 + 7 + 7 = 28$"
+    },
+    {
+     "text": "$\\mathrm{Var}(S) = 2.3^2 + 2.3^2 + 2.3^2 + 2.3^2 = 21.16$"
+    },
+    {
+     "part": "ii",
+     "text": "$1 - \\Phi\\left(\\dfrac{30 - 28}{\\sqrt{21.16}}\\right) = 1 - \\Phi(0.435)$",
+     "note": "Remember to use normal tables.",
+     "gap": true
+    },
+    {
+     "text": "$= 1 - 0.6682$"
+    },
+    {
+     "text": "$= 0.332$ (to 3 s.f.)"
+    },
+    {
+     "part": "b",
+     "text": "$\\mathrm{E}(C - 4T) = \\mathrm{E}(C) - 4\\mathrm{E}(T) = 25 - 4 \\times 7 = -3$",
+     "note": "In this question you have four times the size of the random variable $T$; look back at the Tip included in the section ‘When is $2X \\neq X + X$?’."
+    },
+    {
+     "text": "$\\mathrm{Var}(C - 4T) = \\mathrm{Var}(C) + 4^2\\mathrm{Var}(T)$"
+    },
+    {
+     "text": "$= 1.1^2 + 16 \\times 2.3^2$"
+    },
+    {
+     "text": "$= 85.9$"
+    },
+    {
+     "text": "$\\mathrm{P}(C - 4T > 0) = 1 - \\Phi\\left(\\dfrac{0 - (-3)}{\\sqrt{85.9}}\\right)$"
+    },
+    {
+     "text": "$= 1 - \\Phi(0.324)$"
+    },
+    {
+     "text": "$= 1 - 0.6270$"
+    },
+    {
+     "text": "$= 0.373$"
+    }
+   ]
+  },
+  {
+   "id": "3.8",
+   "section": "3.3",
+   "source": {
+    "printed": [
+     63
+    ],
+    "pdf": [
+     75
+    ]
+   },
+   "problem": [
+    {
+     "text": "A melamine worktop is made by joining sheets of melamine and chipboard. The distribution of the thickness of the chipboard, $C$, in mm, is $C \\sim \\mathrm{N}(37, 0.3^2)$ and the distribution of the thickness of the melamine, $M$, in mm, is $M \\sim \\mathrm{N}(1, 0.01^2)$. Assuming the distributions are independent, find the mean and variance of the thickness of the worktop if the melamine sheet is added to:"
+    },
+    {
+     "part": "a",
+     "text": "just the top surface of the chipboard"
+    },
+    {
+     "part": "b",
+     "text": "both the top and bottom surfaces of the chipboard."
+    }
+   ],
+   "answer": [
+    {
+     "part": "a",
+     "text": "Mean $= 37 + 1 = 38$",
+     "note": "Use the result from Key point 3.5."
+    },
+    {
+     "text": "Variance $= 0.3^2 + 0.01^2 = 0.0901$"
+    },
+    {
+     "part": "b",
+     "text": "Mean $= 37 + 1 + 1 = 39$",
+     "note": "Note that there are two layers of melamine and these are independent.",
+     "gap": true
+    },
+    {
+     "text": "Variance $= 0.3^2 + 0.01^2 + 0.01^2 = 0.0902$"
+    }
+   ]
+  },
+  {
+   "id": "3.9",
+   "section": "3.3",
+   "source": {
+    "printed": [
+     63
+    ],
+    "pdf": [
+     75
+    ]
+   },
+   "problem": [
+    {
+     "text": "A gift package contains a set of three bars of soap. The mass, in grams, of each bar of soap is given by $S \\sim \\mathrm{N}(50, 4^2)$ and the packaging by $T \\sim \\mathrm{N}(90, 5^2)$. The gift package can be posted at a cheap rate if the mass is under 250 g. Assuming that $S$ and $T$ are independent, find the probability that a randomly chosen gift package can be posted at the cheap rate."
+    }
+   ],
+   "answer": [
+    {
+     "text": "$3S + T \\sim \\mathrm{N}(240, 13^2)$",
+     "note": "The gift package comprises three bars of soap, $3S$, and the packaging, $T$. So $3S + T$ is the random variable for the total mass of the gift package, mean $= 150 + 90$.\n$\\mathrm{Var}(3S + T) = 3^2\\mathrm{Var}(S) + \\mathrm{Var}(T)$\n$= 144 + 25$\n$= 169$\nTo complete the solution, find $\\mathrm{P}(3S + T < 250)$."
+    },
+    {
+     "text": "$\\Phi\\left(\\dfrac{250 - 240}{13}\\right) = \\Phi(0.769) = 0.779$"
+    }
+   ]
+  },
+  {
+   "id": "3.10",
+   "section": "3.4",
+   "source": {
+    "printed": [
+     65
+    ],
+    "pdf": [
+     77
+    ]
+   },
+   "problem": [
+    {
+     "text": "Two brothers, Josh and Reuben, keep in touch with their parents by text. The numbers of text messages sent by Josh and Reuben are independent. The number of text messages sent each week by Josh has a Poisson distribution with mean 3.2. The number of text messages sent by Reuben each week has a Poisson distribution with mean 2.5."
+    },
+    {
+     "part": "a",
+     "text": "Write down the distribution for $T$, where $T$ is a random variable defined as ‘the number of text messages sent each week by Josh and Reuben’."
+    },
+    {
+     "part": "b",
+     "text": "Calculate $\\mathrm{P}(T > 5)$."
+    }
+   ],
+   "answer": [
+    {
+     "part": "a",
+     "text": "$T \\sim \\mathrm{Po}(5.7)$",
+     "note": "$3.2 + 2.5 = 5.7$. Write the distribution fully, do not write just ‘Poisson’ or ‘$\\lambda = 5.7$’."
+    },
+    {
+     "part": "b",
+     "text": "$\\mathrm{P}(T > 5) = 1 - \\mathrm{P}(T \\leqslant 4)$",
+     "note": "Remember, the probability of ‘greater than’ is the same as the probability ‘1 – less than or equal to’.",
+     "gap": true
+    },
+    {
+     "text": "$= 1 - \\mathrm{e}^{-5.7}\\left(1 + 5.7 + \\dfrac{5.7^2}{2!} + \\dfrac{5.7^3}{3!} + \\dfrac{5.7^4}{4!}\\right)$"
+    },
+    {
+     "text": "$= 1 - 0.327 = 0.673$"
+    }
+   ]
+  },
+  {
+   "id": "3.11",
+   "section": "3.4",
+   "source": {
+    "printed": [
+     65
+    ],
+    "pdf": [
+     77
+    ]
+   },
+   "problem": [
+    {
+     "text": "The independent random variables $X$ and $Y$ are given by $X \\sim \\mathrm{Po}(2.4)$ and $Y \\sim \\mathrm{Po}(3.6)$. The random variable $T = 2X - Y$. Work out the expectation and variance of $T$. Explain why the random variable $T$ does not follow a Poisson distribution."
+    }
+   ],
+   "answer": [
+    {
+     "text": "$\\mathrm{E}(T) = \\mathrm{E}(2X - Y) = 2\\mathrm{E}(X) - \\mathrm{E}(Y) = 2 \\times 2.4 - 3.6 = 1.2$"
+    },
+    {
+     "text": "$\\mathrm{Var}(T) = \\mathrm{Var}(2X - Y) = 2^2\\mathrm{Var}(X) + (-1)^2\\mathrm{Var}(Y)$"
+    },
+    {
+     "text": "$= 4 \\times 2.4 + 3.6 = 13.2$"
+    },
+    {
+     "text": "The random variable $T$ does not follow a Poisson distribution because the mean and variance are not equal.",
+     "note": "For a random variable to follow a Poisson distribution the mean and variance have to be equal."
+    }
+   ]
+  }
+ ]
+}

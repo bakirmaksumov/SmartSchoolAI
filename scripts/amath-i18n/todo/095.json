@@ -1,0 +1,116 @@
+{
+ "glossary": {
+  "standard deviation": {
+   "uz": "standart chetlanish",
+   "ru": "стандартное отклонение"
+  },
+  "range (of data)": {
+   "uz": "variatsiya kengligi",
+   "ru": "размах"
+  },
+  "probability": {
+   "uz": "ehtimollik",
+   "ru": "вероятность"
+  },
+  "population": {
+   "uz": "bosh to‘plam",
+   "ru": "генеральная совокупность (генеральное множество)"
+  },
+  "deviation": {
+   "uz": "chetlanish",
+   "ru": "отклонение"
+  },
+  "at random": {
+   "uz": "tasodifiy ravishda",
+   "ru": "случайным образом"
+  },
+  "more than": {
+   "uz": "dan ko‘p",
+   "ru": "больше"
+  },
+  "interval": {
+   "uz": "oraliq",
+   "ru": "промежуток"
+  },
+  "variance": {
+   "uz": "dispersiya",
+   "ru": "дисперсия"
+  },
+  "period": {
+   "uz": "davr",
+   "ru": "период"
+  },
+  "sample": {
+   "uz": "tanlanma",
+   "ru": "выборка"
+  },
+  "solve": {
+   "uz": "yechmoq",
+   "ru": "решить"
+  },
+  "state": {
+   "uz": "yozing (ko‘rsating)",
+   "ru": "укажите"
+  },
+  "range": {
+   "uz": "qiymatlar sohasi",
+   "ru": "множество значений"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t10247": "The assumptions are the conditions that allow you to use a sample to investigate the claim.\nFirst find the mean of the sample.\nState the null and alternative hypotheses.\nThis is a two-tailed test, as Lanfen is not investigating whether the claim is only too high or only too low.\nUse tables to find the critical value, which is ⟦0⟧.\nCalculate the test statistic.\nCompare the test statistic with the critical value.\nComment on your result in the context of the question.",
+  "t10248": "Random sample chosen.",
+  "t10249": "Standard deviation of the sample the same as the population.",
+  "t10250": "Mean ⟦0⟧",
+  "t10251": "Two-tailed test at 5% significance, critical value ⟦0⟧ is ⟦1⟧.",
+  "t10252": "⟦0⟧% or",
+  "t10253": "Reject ⟦0⟧. There is sufficient evidence to doubt the manufacturer’s claim.",
+  "t10254": "A researcher believes that students underestimate how long 1 minute is. To test his belief, 42 students are chosen at random. Each student, in turn, closes their eyes and estimates 1 minute. The results for their times, ⟦0⟧ seconds, are summarised as follows:",
+  "t10255": "⟦0⟧ and ⟦1⟧",
+  "t10256": "Investigate at the 10% level of significance if there is any evidence to support the researcher’s claim. What advice would you give to the researcher based on your findings?",
+  "t10257": "First, state the null and alternative hypotheses. Use 1 minute = 60 seconds.\nDecide whether a one-tailed or two-tailed test is appropriate and find the critical value using tables.\nFind unbiased estimates for the mean and variance.\nUse ⟦0⟧ to find an unbiased estimate for the variance.\nNext, calculate the test statistic.\nCompare the test statistic with the critical value and comment in context of the question.\nAdvise the researcher of your findings, always in context of the original problem.",
+  "t10258": "One-tailed test at 10% level of significance, critical value ⟦0⟧ is ⟦1⟧.",
+  "t10259": "Reject ⟦0⟧ and accept ⟦1⟧. There is evidence to support the researcher’s claim.",
+  "t10260": "The value of the test statistic and the critical value are very close; advise the researcher to do more tests.",
+  "t10261": "Excessive vegetation in pond water can cause the appearance of unwanted organisms. Over a long period of time it has been found that the number of unwanted organisms in 100 ml of pond water is approximately normally distributed with standard deviation 12. Adam takes six random 100 ml samples of water from his pond. The numbers of unwanted organisms in the samples are 56, 102, 48, 74, 88 and 67.",
+  "t10262": "Find a 95% confidence interval for the mean number of organisms in 100 ml of the pond water.",
+  "t10263": "If the mean number of unwanted organisms in 100 ml of pond water is above 80, vegetation should be removed. Use your results to decide whether Adam needs to remove vegetation from his pond. What advice would you give Adam?",
+  "t10264": "First, find the mean of the sample.\nThen find the standard error.\nUse ⟦0⟧ for a 95% confidence interval.",
+  "t10265": "CI ⟦0⟧ or ⟦1⟧",
+  "t10266": "The upper value of the range of values likely to contain the mean is 82.1. The probability that the mean of 80 organisms lies within this interval is 0.95.",
+  "t10267": "Use your result to comment in context, to explain and justify the advice.",
+  "t10268": "Despite the sample mean 72.5 being less than 80, the true mean could be as high as 82.1. Advise Adam to remove some of the vegetation.",
+  "t10269": "Advise Adam to take more samples of pond water.",
+  "t10270": "The label on a certain packet of sweets states the contents are 100 g. It is known that the standard deviation is 5 g.",
+  "t10271": "The mechanism producing these packets of sweets is checked. From a random sample of ten packets, the mean is 103.8 g. Find a 99% confidence interval for the mean contents of the packets of sweets. Use your result to explain whether the mechanism needs adjustment.",
+  "t10272": "Use ⟦0⟧.\nComment in context. It is important that consumers do not get less than advertised.",
+  "t10273": "The CI is ⟦0⟧.",
+  "t10274": "The confidence interval tells us that it is possible for the true mean to be below 100 g. The mechanism may need adjustment.",
+  "t10275": "A sample of 60 strawberries is weighed, in grams. The results are summarised as follows:",
+  "t10276": "⟦0⟧ and ⟦1⟧",
+  "t10277": "Find a 90% confidence interval for the mean mass of the strawberries.",
+  "t10278": "An ⟦0⟧% confidence interval for the population mean, based on this sample, is found to have width of 3.65 grams. Find ⟦1⟧.",
+  "t10279": "Find unbiased estimates for the mean and variance.\nUse ⟦0⟧ to find an unbiased estimate for the variance.\nThe sample is sufficiently large to use ⟦1⟧.\nThe confidence interval will be approximate, as the population standard deviation is unknown.",
+  "t10280": "⟦0⟧, so ⟦1⟧",
+  "t10281": "The CI is ⟦0⟧.",
+  "t10282": "The width of the CI is ⟦0⟧ or ⟦1⟧. Here you can use the value of ⟦2⟧ from part a.\n⟦3⟧ gives the percentage in one tail.\n⟦4⟧ is the percentage in both tails.\n⟦5⟧",
+  "t10283": "For ⟦0⟧, from tables ⟦1⟧.",
+  "t10284": "so ⟦0⟧%.",
+  "t10285": "A Sudoku puzzle is classified as ‘easy’ if more than 70% of the people attempting to solve it do so within 10 minutes, and ‘hard’ if less than 20% of people take less than 10 minutes to complete it. Otherwise it is classified as ‘average’. Of 120 people given a Sudoku puzzle, 87 completed it within 10 minutes.",
+  "t10286": "Find an approximate 99% confidence interval for the proportion of people completing the puzzle within 10 minutes. Comment on how the Sudoku puzzle should be classified.",
+  "t10287": "200 random samples of 120 people were taken and a 99% confidence interval for the proportion was found from each sample. How many of these 200 confidence intervals would be expected to include the true proportion?",
+  "t10288": "First, find the sample proportion.\nUse 2.58 for a 99% confidence interval.\nCalculate ⟦0⟧.\nLook where the confidence interval lies with respect to the boundaries of interest.",
+  "t10289": "CI ⟦0⟧",
+  "t10290": "Double-headed arrow between dashed boundaries at 0.2 and 0.7",
+  "t10291": "The CI crosses the 70% boundary, so although in the sample more than 70% of people completed it in less than 10 minutes, the interval suggests there will be some samples where less than 70% complete it in this time. It could be classified as easy or average.",
+  "t10292": "Apprentices work four days a week and spend one day a week at college. It is proposed that the college day is changed from a Monday to a Friday. The college will consider changing the day if 80% of apprentices are in favour of the change. In a sample of apprentices, how many should be asked to be 90% certain of gaining 80% support that is not more than 5% wrong.",
+  "t10293": "You want the proportion in favour to be 80% or 0.8. 5% = 0.05\nCalculate ⟦0⟧.\nUse 1.645 for 90% confidence interval.",
+  "t10294": "Experience has shown that drivers on a Formula 1 racetrack simulator crash 40% of the time. Zander decides to run a simulator training programme to reduce the number of crashes. To evaluate the effectiveness of the training programme, Zander allows 20 drivers, one by one, to use the simulator. Zander counts how many of the drivers crash.",
+  "t10295": "Four drivers crash. Test the effectiveness of Zander’s simulation training programme at the 5% level of significance.",
+  "t10296": "Let ⟦0⟧ be ‘the number of drivers that crash’."
+ }
+}

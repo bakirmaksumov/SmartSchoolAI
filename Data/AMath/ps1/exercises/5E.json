@@ -1,0 +1,565 @@
+{
+ "chapter": "ps1-permutations-combinations",
+ "exercise": "5E",
+ "section": "5.2",
+ "version": 1,
+ "title": "Exercise 5E",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 5,
+  "exercise": "Exercise 5E",
+  "printed": [
+   133,
+   136
+  ],
+  "pdf": [
+   145,
+   148
+  ],
+  "answers": {
+   "printed": [
+    235
+   ],
+   "pdf": [
+    247
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Find how many permutations there are of:",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "five from seven distinct objects",
+     "answer": "$2520$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "2520"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "four from nine distinct objects.",
+     "answer": "$3024$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "3024"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "From $12$ books, how many ways are there to select and arrange exactly half of them in a row on a shelf?",
+   "parts": [
+    {
+     "id": "q2",
+     "label": "",
+     "prompt": "",
+     "answer": "$665280$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "665280"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "In how many ways can gold, silver and bronze medals be awarded for first, second and third places in a race between $20$ athletes? You may assume that no two athletes tie in these positions.",
+   "parts": [
+    {
+     "id": "q3",
+     "label": "",
+     "prompt": "",
+     "answer": "$6840$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "6840"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "Find the number of ways in which Alvaro can paint his back door and his front door in a different colour if he has $14$ colours of paint to choose from.",
+     "answer": "$182$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "182"
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "In how many ways could Alvaro do this if he also considered painting them the same colour?",
+     "answer": "$196$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "196"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "Find how many of the arrangements of four letters from A, B, C, D, E and F:",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "begin with the letter A",
+     "answer": "$60$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "60"
+      }
+     }
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "contain the letter A.",
+     "answer": "$240$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "240"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "From a group of $10$ boys and seven girls, two are to be chosen to act as the hero and the villain in the school play. Find in how many ways this can be done if these two roles are to be played by:",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "any of the children",
+     "answer": "$272$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "272"
+      }
+     }
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "two girls or two boys",
+     "answer": "$132$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "132"
+      }
+     }
+    },
+    {
+     "id": "q6c",
+     "label": "c",
+     "prompt": "a boy and a girl.",
+     "answer": "$140$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "140"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "From a set of $10$ rings, a jeweller wishes to display seven of them in their shop window. The formation of the display is shown in the diagram opposite.\nFind the number of possible displays if, from the set of $10$:",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/5E-q7.png",
+     "alt": "Seven rings arranged in an inverted V shape"
+    }
+   ],
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "the ring with the largest diamond must go at the top of the display",
+     "answer": "$60480$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "60480"
+      }
+     }
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "the most expensive ring must go at the top with the two least expensive rings adjacent to it.",
+     "answer": "$1680$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1680"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "Using each digit not more than once, how many even four-digit numbers can be made from the digits $1$, $2$, $3$, $4$, $5$, $6$ and $7$?",
+   "parts": [
+    {
+     "id": "q8",
+     "label": "",
+     "prompt": "",
+     "answer": "$360$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "360"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "Find how many three-digit numbers can be made from the digits $0$, $1$, $2$, $3$ and $4$, used at most once each, if the three-digit number:",
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "a",
+     "prompt": "must be a multiple of $10$",
+     "answer": "$12$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "12"
+      }
+     }
+    },
+    {
+     "id": "q9b",
+     "label": "b",
+     "prompt": "cannot begin with zero.",
+     "answer": "$48$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "48"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "Give an example of a practical situation where the calculation $^n P_r = 120$ might arise.",
+   "parts": [
+    {
+     "id": "q10",
+     "label": "",
+     "prompt": "",
+     "answer": "$120$ ways for $(r=)3$ passengers to sit in $(n=)6$ empty seats on a train, or use of $^5P_5$, $^5P_4$, or $^{120}P_1$.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": "P",
+   "stem": "",
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "Under what condition is $^n P_r > {}^n P_{n-r}$?",
+     "answer": "$r > \\dfrac{1}{2}n$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q11b",
+     "label": "b",
+     "prompt": "Given that $^n P_r \\times {}^n P_{n-r} = k \\times {}^n P_n$, find an expression for $k$ in terms of $n$ and $r$.",
+     "answer": "$k = \\dfrac{n!}{r!(n-r)!}$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": null,
+   "stem": "Five playing cards are randomly selected from a standard deck of $52$ cards. These five cards are shuffled, and then the top three cards are placed in a row on a table. How many different arrangements of three of the $52$ cards are possible?",
+   "parts": [
+    {
+     "id": "q12",
+     "label": "",
+     "prompt": "",
+     "answer": "$132600$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "132600"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": "PS",
+   "stem": "Seven chairs, A to G, are arranged as shown.\nIn how many ways can the chairs be occupied by $7$ of a group of $12$ people if three particular people are asked to sit on chairs B, D and F, in any order?",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/5E-q13.png",
+     "alt": "Seven chairs labeled A to G, arranged in a U-shape around a table"
+    }
+   ],
+   "parts": [
+    {
+     "id": "q13",
+     "label": "",
+     "prompt": "",
+     "answer": "$18144$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "18144"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "tag": "PS",
+   "stem": "A minibus has $11$ passenger seats. There are six seats in a row on the sunny side and five seats in a row on the shady side, as shown in the following diagram.\nFind how many ways eight passengers can be arranged in these seats if:",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/5E-q14.png",
+     "alt": "Layout of minibus seats: a row of 6 on the sunny side and a row of 5 on the shady side"
+    }
+   ],
+   "parts": [
+    {
+     "id": "q14a",
+     "label": "a",
+     "prompt": "there are no restrictions",
+     "answer": "$6652800$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "6652800"
+      }
+     }
+    },
+    {
+     "id": "q14b",
+     "label": "b",
+     "prompt": "one particular passenger refuses to sit on the sunny side",
+     "answer": "$3024000$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "3024000"
+      }
+     }
+    },
+    {
+     "id": "q14c",
+     "label": "c",
+     "prompt": "two particular passengers refuse to sit in seats that are either next to each other or one directly in front of the other.",
+     "answer": "$4959360$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "4959360"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

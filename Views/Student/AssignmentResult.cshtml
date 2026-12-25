@@ -6,6 +6,14 @@
     var questions  = ViewBag.Questions as List<QuestionDto> ?? new();
     var layout     = SmartSchoolAI.Services.QuestionLayout.Compute(questions);   // "2a", "2b"; shared stems are context only
     string LabelOf(int index) => index >= 0 && index < layout.Labels.Length ? layout.Labels[index] : (index + 1).ToString();
+    // The questions in the student's language (StudentController.AssignmentResult); past-paper questions are not in it.
+    var shownText = ViewBag.ShownText as IReadOnlyDictionary<int, (string? Title, string? Explanation)>
+                    ?? new Dictionary<int, (string? Title, string? Explanation)>();
+    string? TitleOf(int index, QuestionDto question) => shownText.TryGetValue(index, out var st) && st.Title is not null ? st.Title : question.Title;
+    // The AI's feedback in the student's language (StudentController.AssignmentResult); the English when not translated.
+    var aiText = ViewBag.AiText as IReadOnlyDictionary<string, string> ?? new Dictionary<string, string>();
+    string? Ai(string? text) => SmartSchoolAI.Services.I18n.UiText.ScoreSummary(text) is var score && score != text ? score
+                                 : text is not null && aiText.TryGetValue(text, out var t) ? t : text;
 
     var voiceEnabled       = Model.Assignment.Class?.VoiceEnabled == true;
     var translationEnabled = Model.Assignment.Class?.TranslationEnabled == true;
@@ -36,10 +44,10 @@
 
     var (cheerIcon, cheerText) = Model.Score switch
     {
-        >= 90 => ("🎉", "Excellent! You understand this topic very well."),
-        >= 70 => ("💪", "Well done! You know this topic well."),
-        >= 40 => ("🌱", "Good progress. Keep practicing to improve your score."),
-        _     => ("💡", "Do not worry. Read the correct answers below, then try again.")
+        >= 90 => ("🎉", T["Excellent! You understand this topic very well."]),
+        >= 70 => ("💪", T["Well done! You know this topic well."]),
+        >= 40 => ("🌱", T["Good progress. Keep practicing to improve your score."]),
+        _     => ("💡", T["Do not worry. Read the correct answers below, then try again."])
     };
 }
 
@@ -52,16 +60,39 @@
 <div class="wiut-hero-card mb-4 d-print-none">
   <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
     <div>
-      <h3 class="fw-bold text-white mb-1"><i class="bx bx-award me-2"></i>Academic Result Summary</h3>
-      <p class="text-white-50 mb-0">@Model.Assignment.Title · Attempt #@Model.AttemptNumber</p>
+      <h3 class="fw-bold text-white mb-1"><i class="bx bx-award me-2"></i>@T["Academic Result Summary"]</h3>
+      <p class="text-white-50 mb-0">@Model.Assignment.Title · @T["Attempt #{0}", Model.AttemptNumber]</p>
     </div>
     <div class="d-flex gap-2">
       <button class="btn btn-danger shadow-sm" onclick="window.print();">
-        <i class="bx bx-printer me-1"></i> Print / Download Certificate PDF
+        <i class="bx bx-printer me-1"></i> @T["Print / Download Certificate PDF"]
       </button>
     </div>
   </div>
 </div>
+
+<!-- The hand-in is confirmed: this page only exists for a saved submission. -->
+<div class="alert alert-success d-flex align-items-start gap-2 mb-3" id="submittedConfirmation" role="status">
+  <i class="bx bx-check-circle fs-4"></i>
+  <div>
+    <strong>@T["Submitted."]</strong> @T["Your work was handed in on {0}", SmartSchoolAI.Services.SchoolTime.Show(Model.SubmittedAt)]
+    (@SmartSchoolAI.Services.SchoolTime.Label) — @T["attempt {0}.", Model.AttemptNumber]
+    @if (Model.GradingPending)
+    {
+      <div class="mt-1" id="markingPending">
+        <span class="spinner-border spinner-border-sm me-1"></span>
+        @T["Some answers are still being checked. The score below may still change — this page updates by itself."]
+      </div>
+    }
+  </div>
+</div>
+@if (Model.GradingPending)
+{
+  <script>
+    // Checks again shortly; the submission itself is already saved, only marks can still change.
+    setTimeout(function () { location.reload(); }, 8000);
+  </script>
+}
 
 <!-- STATS METRICS ROW -->
 <div class="row mb-4">
@@ -70,13 +101,21 @@
     <div class="card card-hover text-center h-100">
       <div class="card-body py-4 d-flex flex-column align-items-center justify-content-center">
         <div class="avatar avatar-xl mb-3" style="width: 80px; height: 80px;">
-          <span class="avatar-initial rounded-circle bg-label-@scoreColor fw-bold fs-2 border border-@scoreColor">
-            @Model.Assignment.FormatGrade(Model.Score)
+          @{ var unmarked = Model.StudentAnswers.Any(SmartSchoolAI.Services.GradingService.IsUnfinished); }
+          <span class="avatar-initial rounded-circle bg-label-@(unmarked ? "secondary" : scoreColor) fw-bold fs-2 border border-@(unmarked ? "secondary" : scoreColor)">
+            @(unmarked ? "—" : Model.Assignment.FormatGrade(Model.Score))
           </span>
         </div>
-        <h5 class="card-title fw-bold text-primary mb-1">Overall Score</h5>
-        <span class="badge bg-@scoreColor px-3 py-2 fs-6">@Model.OverallStatus</span>
-        <small class="text-muted mt-2">Attempt @Model.AttemptNumber of @Model.Assignment.MaxAttempts</small>
+        <h5 class="card-title fw-bold text-primary mb-1">@T["Overall Score"]</h5>
+        @if (unmarked)
+        {
+          <span class="badge bg-label-warning px-3 py-2 fs-6" data-score-pending>@T["Your work is saved · marking not finished yet"]</span>
+        }
+        else
+        {
+          <span class="badge bg-@scoreColor px-3 py-2 fs-6">@T[Model.OverallStatus.ToString()]</span>
+        }
+        <small class="text-muted mt-2">@T["Attempt {0} of {1}", Model.AttemptNumber, Model.Assignment.MaxAttempts]</small>
       </div>
     </div>
   </div>
@@ -86,41 +125,41 @@
     <div class="card card-hover h-100">
       <div class="card-header bg-transparent d-flex align-items-center justify-content-between py-3">
         <h5 class="mb-0 fw-bold text-primary">
-          <i class="bx bx-comment-detail me-2 text-danger"></i>@(Model.TeacherReviewedAt.HasValue ? "Instructor Feedback" : "AI Academic Feedback")
+          <i class="bx bx-comment-detail me-2 text-danger"></i>@T[Model.TeacherReviewedAt.HasValue ? "Instructor Feedback" : "AI Academic Feedback"]
         </h5>
         @if (Model.TeacherReviewedAt.HasValue)
         {
-          <span class="badge bg-label-primary"><i class="bx bx-user-check me-1"></i>Reviewed by Instructor</span>
+          <span class="badge bg-label-primary"><i class="bx bx-user-check me-1"></i>@T["Reviewed by Instructor"]</span>
         }
       </div>
       <div class="card-body d-flex flex-column justify-content-between">
         <div>
           <div class="d-flex gap-3 mb-3">
             <div class="p-2 bg-label-success rounded text-center flex-grow-1">
-              <span class="d-block small text-muted fw-semibold">Correct</span>
+              <span class="d-block small text-muted fw-semibold">@T["Correct"]</span>
               <h5 class="mb-0 text-success fw-bold">@correctCount / @totalQuestions</h5>
             </div>
             <div class="p-2 bg-label-danger rounded text-center flex-grow-1">
-              <span class="d-block small text-muted fw-semibold">Incorrect</span>
+              <span class="d-block small text-muted fw-semibold">@T["Incorrect"]</span>
               <h5 class="mb-0 text-danger fw-bold">@incorrectCount / @totalQuestions</h5>
             </div>
           </div>
           <p class="fw-semibold mb-1"><span style="font-size:1.2rem;">@cheerIcon</span> @cheerText</p>
-          <p class="mb-3 text-muted small" id="overallFeedback">@Model.AiSummary</p>
+          <p class="mb-3 text-muted small" id="overallFeedback">@Ai(Model.AiSummary)</p>
           @if ((voiceEnabled || translationEnabled) && !string.IsNullOrWhiteSpace(Model.AiSummary))
           {
             <div class="d-flex flex-wrap align-items-center gap-2 mb-3 d-print-none">
               @if (voiceEnabled)
               {
                 <button type="button" class="btn btn-sm btn-outline-secondary read-aloud-btn" data-target="overallFeedback">
-                  <i class="bx bx-volume-full me-1"></i> Read aloud
+                  <i class="bx bx-volume-full me-1"></i> @T["Read aloud"]
                 </button>
               }
               @if (translationEnabled)
               {
                 <div class="dropdown">
                   <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
-                    <i class="bx bx-globe me-1"></i> Translate
+                    <i class="bx bx-globe me-1"></i> @T["Translate"]
                   </button>
                   <ul class="dropdown-menu">
                     @foreach (var lang in enabledLanguages)
@@ -132,7 +171,7 @@
                       </li>
                     }
                     <li><hr class="dropdown-divider" /></li>
-                    <li><button type="button" class="dropdown-item translate-clear-btn" data-target="overallFeedback_translated">Show original</button></li>
+                    <li><button type="button" class="dropdown-item translate-clear-btn" data-target="overallFeedback_translated">@T["Show original"]</button></li>
                   </ul>
                 </div>
               }
@@ -146,22 +185,25 @@
           {
             <a asp-action="TakeAssignment" asp-route-assignmentId="@Model.AssignmentId"
                class="btn btn-sm btn-primary">
-              <i class="bx bx-edit me-1"></i> Continue Quiz
+              <i class="bx bx-edit me-1"></i> @T["Continue Quiz"]
             </a>
           }
-          <a asp-action="Chat" asp-route-resultId="@Model.Id" asp-route-mode="hint"
-             class="btn btn-sm btn-outline-primary">
-            <i class="bx bx-bulb me-1"></i> Get AI Hint
-          </a>
-          <a asp-action="Chat" asp-route-resultId="@Model.Id" asp-route-mode="explain"
-             class="btn btn-sm btn-outline-info">
-            <i class="bx bx-book-reader me-1"></i> Explain Steps
-          </a>
+          @if (Model.Assignment.AllowAiTutor)
+          {
+            <a asp-action="Chat" asp-route-resultId="@Model.Id" asp-route-mode="hint"
+               class="btn btn-sm btn-outline-primary">
+              <i class="bx bx-bulb me-1"></i> @T["Get AI Hint"]
+            </a>
+            <a asp-action="Chat" asp-route-resultId="@Model.Id" asp-route-mode="explain"
+               class="btn btn-sm btn-outline-info">
+              <i class="bx bx-book-reader me-1"></i> @T["Explain Steps"]
+            </a>
+          }
           @if (Model.Assignment.MaxAttempts > Model.AttemptNumber)
           {
             <a asp-action="TakeAssignment" asp-route-assignmentId="@Model.AssignmentId"
                class="btn btn-sm btn-outline-warning">
-              <i class="bx bx-refresh me-1"></i> Try Again
+              <i class="bx bx-refresh me-1"></i> @T["Try Again"]
             </a>
           }
         </div>
@@ -173,7 +215,7 @@
 <!-- QUESTION BREAKDOWN CARDS -->
 <div class="card card-hover mb-4">
   <div class="card-header bg-transparent py-3">
-    <h5 class="mb-0 fw-bold text-primary"><i class="bx bx-list-check me-2 text-danger"></i>Question Breakdown</h5>
+    <h5 class="mb-0 fw-bold text-primary"><i class="bx bx-list-check me-2 text-danger"></i>@T["Question Breakdown"]</h5>
   </div>
   <div class="card-body p-0">
     <div class="list-group list-group-flush">
@@ -184,43 +226,50 @@
         {
           @* A shared stem: context for the parts that follow, with nothing to answer or mark. *@
           <div class="list-group-item p-4 border-bottom bg-light">
-            <span class="badge bg-label-primary fs-6 px-3 py-1 mb-2">Question @LabelOf(i)</span>
-            <div class="fs-6 fw-semibold text-dark mb-2 math-render">@q.Title</div>
+            <span class="badge bg-label-primary fs-6 px-3 py-1 mb-2">@T["Question {0}", LabelOf(i)]</span>
+            <div class="fs-6 fw-semibold text-dark mb-2 math-render">@TitleOf(i, q)</div>
             @if (!string.IsNullOrEmpty(q.ImagePath))
             {
-              <img src="@q.ImagePath" class="img-fluid rounded border shadow-sm" style="max-height:220px;" alt="Question diagram" />
+              <img src="@q.ImagePath" class="img-fluid rounded border shadow-sm" style="max-height:220px;" alt="@T["Question diagram"]" />
             }
           </div>
           continue;
         }
         var answer = Model.StudentAnswers.FirstOrDefault(a => a.QuestionIndex == i);
         var res    = answer?.IsCorrect == true ? "success" : answer?.IsCorrect == false ? "danger" : "secondary";
-        var resLbl = answer?.IsCorrect == true ? "Correct" : answer?.IsCorrect == false ? "Incorrect" : "N/A";
+        var resLbl = T[answer?.IsCorrect == true ? "Correct" : answer?.IsCorrect == false ? "Incorrect" : "N/A"];
         var resIcon= answer?.IsCorrect == true ? "bx-check-circle" : answer?.IsCorrect == false ? "bx-x-circle" : "bx-minus-circle";
 
         <div class="list-group-item p-4 border-bottom">
           <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
             <div class="d-flex align-items-center gap-2">
-              <span class="badge bg-label-primary fs-6 px-3 py-1">Question @LabelOf(i)</span>
+              <span class="badge bg-label-primary fs-6 px-3 py-1">@T["Question {0}", LabelOf(i)]</span>
               <span class="badge bg-label-@res fs-6 px-3 py-1"><i class="bx @resIcon me-1"></i>@resLbl</span>
+              <span class="badge bg-label-info fs-6 px-3 py-1" data-marks>
+                @((answer?.PointsAwarded ?? 0m).ToString("0.##")) / @q.MaxPoints.ToString("0.##") @T[q.MaxPoints == 1 ? "mark" : "marks"]
+              </span>
+              @if (answer?.TeacherOverridden == true)
+              {
+                <span class="badge bg-label-primary fs-6 px-3 py-1" data-source="teacher-reviewed"><i class="bx bx-user-check me-1" aria-hidden="true"></i>@T["Reviewed by teacher"]</span>
+              }
             </div>
           </div>
 
           <!-- Question Content -->
-          <div class="fs-6 fw-semibold text-dark mb-3 math-render">@q.Title</div>
+          <div class="fs-6 fw-semibold text-dark mb-3 math-render">@TitleOf(i, q)</div>
 
           @if (!string.IsNullOrEmpty(q.ImagePath))
           {
             <div class="mb-3">
-              <img src="@q.ImagePath" class="img-fluid rounded border shadow-sm" style="max-height:220px;" alt="Question diagram" />
+              <img src="@q.ImagePath" class="img-fluid rounded border shadow-sm" style="max-height:220px;" alt="@T["Question diagram"]" />
             </div>
           }
 
           <div class="row g-3">
             <div class="col-md-6">
               <div class="p-3 bg-light rounded border">
-                <small class="text-muted d-block mb-1 fw-semibold">Your Answer:</small>
-                <div class="fw-bold @(answer?.IsCorrect == true ? "text-success" : answer?.IsCorrect == false ? "text-danger" : "text-muted") math-render">
+                <small class="text-muted d-block mb-1 fw-semibold">@T["Your Answer:"]</small>
+                <div class="fw-bold @(answer?.IsCorrect == true ? "text-success" : answer?.IsCorrect == false ? "text-danger" : "text-muted") math-text" data-student-answer>
                   @(string.IsNullOrWhiteSpace(answer?.AnswerValue) ? "—" : answer.AnswerValue)
                 </div>
               </div>
@@ -228,26 +277,77 @@
 
             <div class="col-md-6">
               <div class="p-3 bg-light rounded border">
-                <small class="text-muted d-block mb-1 fw-semibold">Correct Solution:</small>
-                <div class="fw-bold text-success math-render">
+                <small class="text-muted d-block mb-1 fw-semibold">@T["Correct Solution:"]</small>
+                <div class="fw-bold text-success math-text">
                   @(string.IsNullOrWhiteSpace(q.AnswerKey) ? "—" : q.AnswerKey)
                 </div>
               </div>
             </div>
           </div>
 
-          @if (!string.IsNullOrEmpty(answer?.TeacherComment))
+          @if (!string.IsNullOrEmpty(answer?.ImagePath))
           {
-            <div class="alert alert-info mt-3 mb-0 d-flex align-items-center">
-              <i class="bx bx-user-voice fs-4 me-2"></i>
-              <div><strong>Instructor Comment:</strong> @answer.TeacherComment</div>
+            var qSteps = Model.StepResults.Where(s => s.QuestionIndex == i).OrderBy(s => s.StepNumber).ToList();
+            <div class="row g-3 mt-1" data-photo-work>
+              <div class="col-md-4">
+                <small class="text-muted d-block mb-1 fw-semibold"><i class="bx bx-camera me-1" aria-hidden="true"></i>@T["Your photo:"]</small>
+                <div class="d-flex flex-column gap-2">
+                  @foreach (var photo in SmartSchoolAI.Services.SubmissionMedia.Paths(answer.ImagePath))
+                  {
+                    <a href="@photo" target="_blank" rel="noopener" data-submitted-photo>
+                      <img src="@photo" class="img-fluid rounded border shadow-sm" style="max-height:280px; object-fit:contain;" alt="@T["Your photo for question {0}", LabelOf(i)]" />
+                    </a>
+                  }
+                </div>
+              </div>
+              <div class="col-md-8">
+                <small class="text-muted d-block mb-1 fw-semibold"><i class="bx bx-list-ol me-1" aria-hidden="true"></i>@T["Your steps:"]</small>
+                @foreach (var st in qSteps)
+                {
+                  var ok = st.Status == SmartSchoolAI.Models.ResultStatus.Correct;
+                  <div class="border rounded p-2 mb-2" style="border-left:4px solid @(ok ? "#71dd37" : "#ff3e1d") !important;">
+                    <div class="small fw-semibold"><span class="visually-hidden">@T[ok ? "Correct step." : "Step with a mistake."]</span><span aria-hidden="true">@(ok ? "✅" : "❌")</span> @T["Step {0}:", st.StepNumber] <span class="math-text" data-step-text>@st.StepText</span></div>
+                    @if (!ok && !string.IsNullOrEmpty(st.Explanation))
+                    {
+                      <div class="small text-muted mt-1">💡 <span class="math-text">@Ai(st.Explanation)</span></div>
+                    }
+                  </div>
+                }
+              </div>
             </div>
           }
-          else if (answer is not null && !string.IsNullOrEmpty(answer.AiSummary) && string.IsNullOrEmpty(answer.ImagePath))
+          else if (!string.IsNullOrWhiteSpace(answer?.WorkText))
           {
-            <div class="alert alert-lighter border mt-3 mb-2 d-flex align-items-center">
-              <i class="bx bx-bot fs-4 text-primary me-2"></i>
-              <div class="small"><strong>AI Analysis:</strong> <span id="qFeedback_@i">@answer.AiSummary</span></div>
+            <div class="mt-3">
+              <small class="text-muted d-block mb-1 fw-semibold"><i class="bx bx-edit me-1" aria-hidden="true"></i>@T["Your working:"]</small>
+              <div class="p-3 bg-light rounded border math-text math-block" style="line-height:2;">@answer.WorkText</div>
+            </div>
+          }
+
+          @if (!string.IsNullOrEmpty(answer?.SketchPath))
+          {
+            <div class="mt-3">
+              <small class="text-muted d-block mb-1 fw-semibold"><i class="bx bx-pencil me-1"></i>@T["Your drawing:"]</small>
+              <img src="@answer.SketchPath" class="img-fluid rounded border shadow-sm" style="max-height:360px;" alt="@T["Your drawing"]" />
+              @if (answer.NeedsReview)
+              {
+                <div class="small text-muted mt-1"><i class="bx bx-time-five me-1"></i>@T["Your teacher will check this drawing and may change the mark."]</div>
+              }
+            </div>
+          }
+
+          @if (!string.IsNullOrEmpty(answer?.TeacherComment))
+          {
+            <div class="alert alert-info mt-3 mb-0 d-flex align-items-center" data-source="teacher-comment">
+              <i class="bx bx-user-voice fs-4 me-2" aria-hidden="true"></i>
+              <div><strong>@T["Teacher comment:"]</strong> @answer.TeacherComment</div>
+            </div>
+          }
+          @if (answer is not null && !string.IsNullOrEmpty(answer.AiSummary))
+          {
+            <div class="alert alert-lighter border mt-3 mb-2 d-flex align-items-center" data-source="ai-feedback">
+              <i class="bx bx-bot fs-4 text-primary me-2" aria-hidden="true"></i>
+              <div class="small"><strong>@T["AI feedback:"]</strong> <span id="qFeedback_@i" class="math-text">@Ai(answer.AiSummary)</span></div>
             </div>
             @if (voiceEnabled || translationEnabled)
             {
@@ -255,14 +355,14 @@
                 @if (voiceEnabled)
                 {
                   <button type="button" class="btn btn-sm btn-outline-secondary read-aloud-btn" data-target="qFeedback_@i">
-                    <i class="bx bx-volume-full me-1"></i> Read aloud
+                    <i class="bx bx-volume-full me-1"></i> @T["Read aloud"]
                   </button>
                 }
                 @if (translationEnabled)
                 {
                   <div class="dropdown">
                     <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
-                      <i class="bx bx-globe me-1"></i> Translate
+                      <i class="bx bx-globe me-1"></i> @T["Translate"]
                     </button>
                     <ul class="dropdown-menu">
                       @foreach (var lang in enabledLanguages)
@@ -274,7 +374,7 @@
                         </li>
                       }
                       <li><hr class="dropdown-divider" /></li>
-                      <li><button type="button" class="dropdown-item translate-clear-btn" data-target="qFeedback_@(i)_translated">Show original</button></li>
+                      <li><button type="button" class="dropdown-item translate-clear-btn" data-target="qFeedback_@(i)_translated">@T["Show original"]</button></li>
                     </ul>
                   </div>
                 }
@@ -288,112 +388,18 @@
   </div>
 </div>
 
-<!-- YOUR WORKING SECTION (LaTeX Formatted) -->
-@{
-  var workedOut = Model.StudentAnswers
-      .Where(a => !string.IsNullOrWhiteSpace(a.WorkText))
-      .OrderBy(a => a.QuestionIndex)
-      .ToList();
-}
-@if (workedOut.Any())
-{
-  <div class="card card-hover mb-4">
-    <div class="card-header bg-transparent py-3">
-      <h5 class="mb-0 fw-bold text-primary"><i class="bx bx-edit me-2 text-danger"></i>Your Step-by-Step Working</h5>
-    </div>
-    <div class="card-body">
-      @foreach (var ans in workedOut)
-      {
-        var qTitle = ans.QuestionIndex < questions.Count
-            ? questions[ans.QuestionIndex].Title
-            : $"Question {LabelOf(ans.QuestionIndex)}";
-        var qImagePath = ans.QuestionIndex < questions.Count ? questions[ans.QuestionIndex].ImagePath : null;
-        <div class="mb-4 p-3 border rounded bg-white shadow-sm">
-          <div class="fw-bold text-primary mb-2">
-            Question @LabelOf(ans.QuestionIndex): <span class="math-render text-dark fw-normal">@qTitle</span>
-          </div>
-          @if (!string.IsNullOrEmpty(qImagePath))
-          {
-            <img src="@qImagePath" class="img-fluid rounded border mb-3" style="max-height:220px;" alt="Diagram" />
-          }
-          <div class="p-3 bg-light rounded border math-render"
-               style="font-family: 'Public Sans', monospace; line-height: 2; font-size: 0.95rem; white-space: pre-wrap;">@ans.WorkText</div>
-        </div>
-      }
-    </div>
-  </div>
-}
-
-<!-- HANDWRITTEN SOLUTIONS SECTION -->
-@{
-  var handwritten = Model.StudentAnswers
-      .Where(a => !string.IsNullOrEmpty(a.ImagePath))
-      .OrderBy(a => a.QuestionIndex)
-      .ToList();
-}
-@if (handwritten.Any())
-{
-  <div class="card card-hover mb-4">
-    <div class="card-header bg-transparent py-3">
-      <h5 class="mb-0 fw-bold text-primary"><i class="bx bx-camera me-2 text-danger"></i>Handwritten Solutions</h5>
-    </div>
-    <div class="card-body">
-      @foreach (var ans in handwritten)
-      {
-        var steps  = Model.StepResults.Where(s => s.QuestionIndex == ans.QuestionIndex).OrderBy(s => s.StepNumber).ToList();
-        var qTitle = ans.QuestionIndex < questions.Count ? questions[ans.QuestionIndex].Title : $"Question {LabelOf(ans.QuestionIndex)}";
-        var qImagePath = ans.QuestionIndex < questions.Count ? questions[ans.QuestionIndex].ImagePath : null;
-        <div class="mb-4 p-3 border rounded bg-white shadow-sm">
-          <div class="fw-bold text-primary mb-2">Question @LabelOf(ans.QuestionIndex): <span class="math-render text-dark fw-normal">@qTitle</span></div>
-          @if (!string.IsNullOrEmpty(qImagePath))
-          {
-            <img src="@qImagePath" class="img-fluid rounded border mb-2" style="max-height:220px;" alt="Diagram" />
-          }
-          <div class="row g-3">
-            <div class="col-md-4">
-              <div class="d-flex flex-column gap-2">
-                @foreach (var photo in SmartSchoolAI.Services.SubmissionMedia.Paths(ans.ImagePath))
-                {
-                  <a href="@photo" target="_blank">
-                    <img src="@photo" class="img-fluid rounded border shadow-sm" style="max-height:280px; object-fit:contain;" alt="Solution photo" />
-                  </a>
-                }
-              </div>
-            </div>
-            <div class="col-md-8">
-              @if (!string.IsNullOrEmpty(ans.AiSummary))
-              {
-                <div class="small text-muted mb-2 bg-light p-2 rounded border"><i class="bx bx-bot text-primary me-1"></i>@ans.AiSummary</div>
-              }
-              @foreach (var s in steps)
-              {
-                var ok = s.Status == SmartSchoolAI.Models.ResultStatus.Correct;
-                <div class="border rounded p-2 mb-2" style="border-left:4px solid @(ok ? "#71dd37" : "#ff3e1d") !important;">
-                  <div class="small fw-semibold">@(ok ? "✅" : "❌") Step @s.StepNumber: @s.StepText</div>
-                  @if (!ok && !string.IsNullOrEmpty(s.Explanation))
-                  {
-                    <div class="small text-muted mt-1">💡 @s.Explanation</div>
-                  }
-                </div>
-              }
-            </div>
-          </div>
-        </div>
-      }
-    </div>
-  </div>
-}
-
 <div class="mt-3 mb-4">
-  <a asp-action="Index" asp-controller="Student" class="btn btn-outline-secondary">
-    <i class="bx bx-arrow-back me-1"></i> Back to Dashboard
+  <a href="/Student" class="btn btn-outline-secondary" id="backToMyWork">
+    <i class="bx bx-arrow-back me-1"></i> @T["Back to my work"]
   </a>
 </div>
 
 @section Scripts {
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" integrity="sha384-wcIxkf4k558AjM3Yz3BBFQUbk/zgIYC2R0QpeeYb+TwlBVMrlgLqwRjRtGZiK7ww" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js" integrity="sha384-hIoBPJpTUs74ddyc4bFZSM1TVlQDA60VBbJS0oA934VSz82sBx1X7kSx2ATBDIyd" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+  <script src="~/js/math-text.js" asp-append-version="true"></script>
+  <script src="~/js/math-display.js" asp-append-version="true"></script>
   <script src="~/js/accessibility-widget.js" asp-append-version="true"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {

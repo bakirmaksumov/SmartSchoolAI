@@ -1,0 +1,320 @@
+{
+ "glossary": {
+  "significant figures": {
+   "uz": "qiymatli raqamlar",
+   "ru": "значащие цифры"
+  },
+  "disguised quadratic": {
+   "uz": "kvadrat tenglamaga keltiriladigan tenglama",
+   "ru": "уравнение, сводящееся к квадратному"
+  },
+  "key (of a diagram)": {
+   "uz": "shartli belgi (kalit)",
+   "ru": "ключ (условное обозначение)"
+  },
+  "inverse function": {
+   "uz": "teskari funksiya",
+   "ru": "обратная функция"
+  },
+  "decimal places": {
+   "uz": "verguldan keyingi xonalar",
+   "ru": "знаки после запятой"
+  },
+  "straight line": {
+   "uz": "to‘g‘ri chiziq",
+   "ru": "прямая"
+  },
+  "substitution": {
+   "uz": "o‘rniga qo‘yish",
+   "ru": "подстановка"
+  },
+  "coefficient": {
+   "uz": "koeffitsiyent",
+   "ru": "коэффициент"
+  },
+  "exact value": {
+   "uz": "aniq qiymat",
+   "ru": "точное значение"
+  },
+  "in terms of": {
+   "uz": "orqali ifodalang",
+   "ru": "через (выразите через)"
+  },
+  "coordinates": {
+   "uz": "koordinatalar",
+   "ru": "координаты"
+  },
+  "inequality": {
+   "uz": "tengsizlik",
+   "ru": "неравенство"
+  },
+  "reflection": {
+   "uz": "simmetrik aks ettirish",
+   "ru": "отражение"
+  },
+  "show that": {
+   "uz": "ko‘rsating",
+   "ru": "покажите, что"
+  },
+  "asymptote": {
+   "uz": "asimptota",
+   "ru": "асимптота"
+  },
+  "intercept": {
+   "uz": "o‘q bilan kesishish nuqtasi",
+   "ru": "точка пересечения с осью"
+  },
+  "exit test": {
+   "uz": "yakuniy test",
+   "ru": "итоговый тест"
+  },
+  "equation": {
+   "uz": "tenglama",
+   "ru": "уравнение"
+  },
+  "variable": {
+   "uz": "o‘zgaruvchi",
+   "ru": "переменная"
+  },
+  "constant": {
+   "uz": "o‘zgarmas",
+   "ru": "постоянная"
+  },
+  "simplify": {
+   "uz": "soddalashtirmoq",
+   "ru": "упростить"
+  },
+  "function": {
+   "uz": "funksiya",
+   "ru": "функция"
+  },
+  "gradient": {
+   "uz": "burchak koeffitsiyenti",
+   "ru": "угловой коэффициент"
+  },
+  "midpoint": {
+   "uz": "o‘rta nuqta",
+   "ru": "середина отрезка"
+  },
+  "integer": {
+   "uz": "butun son",
+   "ru": "целое число"
+  },
+  "solve": {
+   "uz": "yechmoq",
+   "ru": "решить"
+  },
+  "root": {
+   "uz": "ildiz",
+   "ru": "корень"
+  },
+  "term": {
+   "uz": "had",
+   "ru": "член"
+  },
+  "data": {
+   "uz": "ma’lumotlar",
+   "ru": "данные"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t04680": "Use logarithms to solve the equation ⟦0⟧, giving your answer correct to 3 decimal places.",
+  "t04681": "Using the substitution ⟦0⟧, solve the equation ⟦1⟧ giving your answer correct to 3 significant figures.",
+  "t04682": "The variables ⟦0⟧ and ⟦1⟧ satisfy the equation ⟦2⟧.",
+  "t04683": "By taking natural logarithms, show that the graph of ⟦0⟧ against ⟦1⟧ is a straight line and find the exact value of the gradient of this line.",
+  "t04684": "exact, e.g. ln 7/ln 2",
+  "t04685": "⟦0⟧: ⟦1⟧, a straight line with gradient ⟦2⟧.",
+  "t04686": "This line intersects the ⟦0⟧-axis at ⟦1⟧ and the ⟦2⟧-axis at ⟦3⟧. Find the exact coordinates of the midpoint of ⟦4⟧.",
+  "t04687": "⟦0⟧, ⟦1⟧: midpoint ⟦2⟧.",
+  "t04688": "The variables ⟦0⟧ and ⟦1⟧ satisfy the equation ⟦2⟧, where ⟦3⟧ and ⟦4⟧ are constants. The graph of ⟦5⟧ against ⟦6⟧ is a straight line passing through the points ⟦7⟧ and ⟦8⟧, as shown in the diagram.",
+  "t04689": "A straight line graph of ln y against x through (2.3, 1.7) and (3.1, 2.1)",
+  "t04690": "Find the values of ⟦0⟧ and ⟦1⟧, correct to 2 decimal places.",
+  "t04691": "⟦0⟧: gradient ⟦1⟧, ⟦2⟧; ⟦3⟧, ⟦4⟧.",
+  "t04692": "Logarithms to any base and the laws of logarithms; solving logarithmic and exponential equations and inequalities; natural logarithms; reducing relationships to linear form.",
+  "t04693": "A logarithm answers the question “what power?”: ⟦0⟧ because ⟦1⟧. Logarithms turn powers into products and products into sums, which is how exponential equations are solved and how curved data are straightened into lines.",
+  "t04694": "convert between ⟦0⟧ and ⟦1⟧",
+  "t04695": "use the laws of logarithms, including change of base",
+  "t04696": "solve logarithmic equations and exponential equations and inequalities",
+  "t04697": "work with ⟦0⟧ and ⟦1⟧",
+  "t04698": "reduce ⟦0⟧ and ⟦1⟧ to straight-line form and read off constants",
+  "t04699": "y = eˣ and y = ln x, reflections of each other in y = x",
+  "t04700": "y = ln x",
+  "t04701": "⟦0⟧ undoes ⟦1⟧: each graph is the other reflected in ⟦2⟧.",
+  "t04702": "The power to which the base must be raised to give the number.",
+  "t04703": "Base",
+  "t04704": "The number being raised to the power.",
+  "t04705": "Common logarithm",
+  "t04706": "A logarithm to base 10.",
+  "t04707": "Natural logarithm",
+  "t04708": "A logarithm to base ⟦0⟧.",
+  "t04709": "Exponential function",
+  "t04710": "A function with the variable in the power.",
+  "t04711": "Change of base",
+  "t04712": "How to evaluate a logarithm to any base on a calculator.",
+  "t04713": "Linear form",
+  "t04714": "Rewriting a relationship so that a graph of suitable variables is a straight line.",
+  "t04715": "Indices — logarithms are powers in disguise.",
+  "t04716": "Evaluate ⟦0⟧.",
+  "t04717": "Solve ⟦0⟧.",
+  "t04718": "Simplify ⟦0⟧.",
+  "t04719": "Subtract powers.",
+  "t04720": "Logarithms to base 10",
+  "t04721": "Every positive number can be written as a power of ⟦0⟧. That power is its common logarithm.",
+  "t04722": "Simple values",
+  "t04723": "Only positive numbers",
+  "t04724": "⟦0⟧ always, so ⟦1⟧ of zero or a negative number is not defined.",
+  "t04725": "Solving ⟦0⟧",
+  "t04726": "⟦0⟧ — use the calculator’s log key.",
+  "t04727": "⟦0⟧ and ⟦1⟧.",
+  "t04728": "Base-10 equations",
+  "t04729": "Find ⟦0⟧, and solve ⟦1⟧.",
+  "t04730": "⟦0⟧, so ⟦1⟧",
+  "t04731": "The power of 10.",
+  "t04732": "Take ⟦0⟧ of both sides.",
+  "t04733": "Evaluate ⟦0⟧.",
+  "t04734": "⟦0⟧, so ⟦1⟧.",
+  "t04735": "Solve ⟦0⟧, to 3 decimal places.",
+  "t04736": "Logarithms to base a",
+  "t04737": "The same idea works for any positive base other than ⟦0⟧.",
+  "t04738": "Special values",
+  "t04739": "Fractional answers",
+  "t04740": "⟦0⟧ since ⟦1⟧.",
+  "t04741": "Inverses",
+  "t04742": "⟦0⟧ and ⟦1⟧.",
+  "t04743": "Rewrite both sides",
+  "t04744": "To find ⟦0⟧, write ⟦1⟧, ⟦2⟧: ⟦3⟧, ⟦4⟧.",
+  "t04745": "Evaluating logarithms",
+  "t04746": "Evaluate ⟦0⟧ and ⟦1⟧.",
+  "t04747": "⟦0⟧, so ⟦1⟧",
+  "t04748": "Power of 2.",
+  "t04749": "⟦0⟧, so ⟦1⟧",
+  "t04750": "A square root is the power ⟦0⟧.",
+  "t04751": "Evaluate ⟦0⟧.",
+  "t04752": "Evaluate ⟦0⟧.",
+  "t04753": "Evaluate ⟦0⟧.",
+  "t04754": "The laws of logarithms",
+  "t04755": "Because logarithms are powers, the laws of indices become laws of logarithms.",
+  "t04756": "Combining",
+  "t04757": "Powers first",
+  "t04758": "Move coefficients in as powers before combining: ⟦0⟧.",
+  "t04759": "No law for sums",
+  "t04760": "⟦0⟧ cannot be split.",
+  "t04761": "Simplifying",
+  "t04762": "Express ⟦0⟧ as a single number.",
+  "t04763": "Power law.",
+  "t04764": "Division law.",
+  "t04765": "Evaluate ⟦0⟧.",
+  "t04766": "Write ⟦0⟧ as a single logarithm ⟦1⟧. Find ⟦2⟧.",
+  "t04767": "Splitting a log of a sum",
+  "t04768": "The law is for a product: ⟦0⟧. There is no law for ⟦1⟧.",
+  "t04769": "Which is equal to ⟦0⟧?",
+  "t04770": "Solving logarithmic equations",
+  "t04771": "Combine the logarithms into one on each side, then remove them — and reject any answer that would need the log of a non-positive number.",
+  "t04772": "Collect logs",
+  "t04773": "Use the laws to make a single logarithm.",
+  "t04774": "Remove the log",
+  "t04775": "⟦0⟧ means ⟦1⟧.",
+  "t04776": "Each argument must be positive for the solution to stand.",
+  "t04777": "Numbers as logs",
+  "t04778": "⟦0⟧, ⟦1⟧ — useful for putting both sides in one form.",
+  "t04779": "A product of arguments",
+  "t04780": "Solve ⟦0⟧.",
+  "t04781": "Product law.",
+  "t04782": "Remove the log: ⟦0⟧.",
+  "t04783": "⟦0⟧ (reject ⟦1⟧)",
+  "t04784": "⟦0⟧ is not defined.",
+  "t04785": "Solve ⟦0⟧.",
+  "t04786": "Solve ⟦0⟧.",
+  "t04787": "⟦0⟧; check each root.",
+  "t04788": "⟦0⟧; ⟦1⟧ is rejected, so ⟦2⟧.",
+  "t04789": "Keeping an impossible root",
+  "t04790": "⟦0⟧ gives ⟦1⟧ or ⟦2⟧.",
+  "t04791": "At ⟦0⟧ both arguments are negative, and logarithms of negative numbers are not defined. Only ⟦1⟧.",
+  "t04792": "Which values solve the equation?",
+  "t04793": "⟦0⟧ only",
+  "t04794": "⟦0⟧ only",
+  "t04795": "Substitute and check.",
+  "t04796": "Solving exponential equations",
+  "t04797": "When the unknown is in a power, take logarithms of both sides to bring it down.",
+  "t04798": "Different bases",
+  "t04799": "⟦0⟧: ⟦1⟧, then collect the ⟦2⟧ terms.",
+  "t04800": "Disguised quadratics",
+  "t04801": "⟦0⟧: let ⟦1⟧.",
+  "t04802": "Reject impossible values",
+  "t04803": "⟦0⟧ has no solution, since ⟦1⟧.",
+  "t04804": "Exact form",
+  "t04805": "“In terms of logarithms” means leave ⟦0⟧ unevaluated.",
+  "t04806": "A disguised quadratic",
+  "t04807": "Solve ⟦0⟧.",
+  "t04808": "Since ⟦0⟧.",
+  "t04809": "⟦0⟧ or ⟦1⟧: ⟦2⟧ or ⟦3⟧",
+  "t04810": "Back to ⟦0⟧.",
+  "t04811": "Solve ⟦0⟧, to 3 decimal places.",
+  "t04812": "Solve ⟦0⟧, to 3 decimal places.",
+  "t04813": "Solve ⟦0⟧.",
+  "t04814": "⟦0⟧ or ⟦1⟧.",
+  "t04815": "Solving exponential inequalities",
+  "t04816": "Take logarithms as for equations — but dividing by the logarithm of a number less than ⟦0⟧ divides by a negative, which reverses the inequality.",
+  "t04817": "Growth",
+  "t04818": "Decay",
+  "t04819": "⟦0⟧: ⟦1⟧, then divide by ⟦2⟧: ⟦3⟧.",
+  "t04820": "Smallest integer",
+  "t04821": "Round up to the next whole number.",
+  "t04822": "Check with a value",
+  "t04823": "Substitute the answer and the integer below it.",
+  "t04824": "A decaying quantity",
+  "t04825": "Find the smallest integer ⟦0⟧ with ⟦1⟧.",
+  "t04826": "Take logs.",
+  "t04827": "⟦0⟧ reverses the sign.",
+  "t04828": "Smallest integer.",
+  "t04829": "Solve ⟦0⟧, giving ⟦1⟧ with ⟦2⟧ to 3 decimal places.",
+  "t04830": "Find the smallest integer ⟦0⟧ for which ⟦1⟧.",
+  "t04831": "⟦0⟧, so ⟦1⟧.",
+  "t04832": "Natural logarithms",
+  "t04833": "The number ⟦0⟧ is the base for which the gradient of ⟦1⟧ equals ⟦2⟧ itself. Logarithms to base ⟦3⟧ are natural logarithms, ⟦4⟧.",
+  "t04834": "Same laws",
+  "t04835": "⟦0⟧ obeys every law of logarithms.",
+  "t04836": "Solving",
+  "t04837": "Undoing ⟦0⟧",
+  "t04838": "⟦0⟧ passes through ⟦1⟧ and has the ⟦2⟧-axis as an asymptote; ⟦3⟧ is its reflection in ⟦4⟧.",
+  "t04839": "Two natural-log equations",
+  "t04840": "Solve (a) ⟦0⟧ and (b) ⟦1⟧.",
+  "t04841": "Take ⟦0⟧.",
+  "t04842": "Exponentiate.",
+  "t04843": "Solve ⟦0⟧, to 3 decimal places.",
+  "t04844": "Solve ⟦0⟧, to 3 decimal places.",
+  "t04845": "Transforming a relationship to linear form",
+  "t04846": "Taking logarithms turns a power law or an exponential law into a straight line. Plot the right variables, read the gradient and intercept, and recover the constants.",
+  "t04847": "Power law",
+  "t04848": "Plot ⟦0⟧ against ⟦1⟧: gradient ⟦2⟧, intercept ⟦3⟧.",
+  "t04849": "Exponential law",
+  "t04850": "Plot ⟦0⟧ against ⟦1⟧: gradient ⟦2⟧, intercept ⟦3⟧.",
+  "t04851": "Recover constants",
+  "t04852": "The gradient from two points on the line, then the intercept from either point.",
+  "t04853": "A straight line of ln y against ln x through (0, 0.7) and (3, 6.7)",
+  "t04854": "Gradient ⟦0⟧; intercept ⟦1⟧, so ⟦2⟧.",
+  "t04855": "Finding k and n",
+  "t04856": "⟦0⟧. The graph of ⟦1⟧ against ⟦2⟧ is a line through ⟦3⟧ and ⟦4⟧. Find ⟦5⟧ and ⟦6⟧.",
+  "t04857": "Intercept.",
+  "t04858": "⟦0⟧. The graph of ⟦1⟧ against ⟦2⟧ is a line through ⟦3⟧ and ⟦4⟧. Find ⟦5⟧ and ⟦6⟧ to 2 decimal places.",
+  "t04859": "Gradient ⟦0⟧; intercept ⟦1⟧.",
+  "t04860": "For ⟦0⟧, which graph is a straight line?",
+  "t04861": "⟦0⟧ against ⟦1⟧",
+  "t04862": "⟦0⟧ against ⟦1⟧",
+  "t04863": "⟦0⟧ against ⟦1⟧",
+  "t04864": "Take logs of both sides.",
+  "t04865": "Definition",
+  "t04866": "Product and quotient",
+  "t04867": "Power",
+  "t04868": "Linear forms",
+  "t04869": "The rule for base 10 is:\nIf ⟦0⟧ then ⟦1⟧\nThis rule can be described in words as:\n⟦2⟧ is the power that 10 must be raised to in order to obtain ⟦3⟧.\nFor example, ⟦4⟧ since ⟦5⟧.\n⟦6⟧ and ⟦7⟧ are inverse functions.\nWe say that ⟦8⟧.\nThis is read as: ⟦9⟧ is equivalent to saying that ⟦10⟧.",
+  "t04870": "If ⟦0⟧ then ⟦1⟧\n⟦2⟧\n⟦3⟧",
+  "t04871": "**Multiplication law** ⟦0⟧\n**Division law** ⟦1⟧\n**Power law** ⟦2⟧",
+  "t04872": "If ⟦0⟧ then ⟦1⟧",
+  "t04873": "Exit test · Numerical solutions of equations"
+ }
+}

@@ -1,0 +1,450 @@
+{
+ "chapter": "pm1-integration",
+ "exercise": "9G",
+ "section": "9.7",
+ "version": 1,
+ "title": "Exercise 9G",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 9,
+  "exercise": "Exercise 9G",
+  "printed": [
+   262,
+   265
+  ],
+  "pdf": [
+   274,
+   277
+  ],
+  "answers": {
+   "printed": [
+    315
+   ],
+   "pdf": [
+    327
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Find the area of the region bounded by the curve $y = 5 + 6x - x^2$, the line $x = 4$ and the line $y = 5$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/9G-q1.png",
+     "alt": "A graph showing the curve y = 5 + 6x - x^2, the line y = 5, and the line x = 4. The region bounded by these three lines is shaded."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q1",
+     "label": "",
+     "prompt": "",
+     "answer": "$26\\frac{2}{3}$",
+     "inputs": [
+      {
+       "id": "area",
+       "kind": "number",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "area": {
+       "value": "80/3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "The diagram shows the curve $y = (x - 3)^2$ and the line $y = 2x - 3$ that intersect at points $A$ and $B$. Find the area of the shaded region.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/9G-q2.png",
+     "alt": "A graph showing the curve y = (x - 3)^2 and the line y = 2x - 3 intersecting at points A and B. The region between the curve and the line is shaded."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q2",
+     "label": "",
+     "prompt": "",
+     "answer": "$10\\frac{2}{3}$",
+     "inputs": [
+      {
+       "id": "area",
+       "kind": "number",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "area": {
+       "value": "32/3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "The diagram shows the curve $y = -x^2 + 11x - 18$ and the line $2x + y = 12$. Find the area of the shaded region.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/9G-q3.png",
+     "alt": "A graph showing the curve y = -x^2 + 11x - 18 and the line 2x + y = 12 intersecting at points A and B. The region between the curve and the line is shaded."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q3",
+     "label": "",
+     "prompt": "",
+     "answer": "$57\\frac{1}{6}$",
+     "inputs": [
+      {
+       "id": "area",
+       "kind": "number",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "area": {
+       "value": "343/6"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "Sketch the following curves and lines and find the area enclosed between their graphs.",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "$y = x^2 - 3$ and $y = 6$",
+     "answer": "$36$",
+     "inputs": [
+      {
+       "id": "area",
+       "kind": "number",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "area": {
+       "value": "36"
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "$y = -x^2 + 12x - 20$ and $y = 2x + 1$",
+     "answer": "$10\\frac{2}{3}$",
+     "inputs": [
+      {
+       "id": "area",
+       "kind": "number",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "area": {
+       "value": "32/3"
+      }
+     }
+    },
+    {
+     "id": "q4c",
+     "label": "c",
+     "prompt": "$y = x^2 - 4x + 4$ and $2x + y = 12$",
+     "answer": "$36$",
+     "inputs": [
+      {
+       "id": "area",
+       "kind": "number",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "area": {
+       "value": "36"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "Sketch the curves $y = x^2$ and $y = x(2 - x)$ and find the area enclosed between the two curves.",
+   "parts": [
+    {
+     "id": "q5",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\frac{1}{3}$",
+     "inputs": [
+      {
+       "id": "area",
+       "kind": "number",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "area": {
+       "value": "1/3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "The diagram shows the curve $y = \\sqrt{x + 4}$ and the line $y = \\frac{1}{2}x + 2$ meeting at the points $(-4, 0)$ and $(0, 2)$.\nFind the area of the shaded region.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/9G-q6.png",
+     "alt": "A graph showing the curve y = sqrt(x + 4) and the line y = 1/2 x + 2 meeting at the points (-4, 0) and (0, 2). The region bounded by the curve and the line is shaded."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q6",
+     "label": "",
+     "prompt": "",
+     "answer": "$1\\frac{1}{3}$",
+     "inputs": [
+      {
+       "id": "area",
+       "kind": "number",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "area": {
+       "value": "4/3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "The curve $y = \\sqrt{2x + 3}$ meets the $y$-axis at the point $Q$.\nThe tangent at the point $P(3, 3)$ to this curve meets the $y$-axis at the point $R$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/9G-q7.png",
+     "alt": "A graph showing the curve y = sqrt(2x + 3) meeting the y-axis at point Q. A tangent line touches the curve at point P(3, 3) and meets the y-axis at point R. The region bounded by the curve, the tangent line, and the y-axis is shaded."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "Find the equation of the tangent to the curve at $P$.",
+     "answer": "$y = \\frac{1}{3}x + 2$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "x/3 + 2"
+      }
+     }
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "Find the exact value of the area of the shaded region $PQR$.",
+     "answer": "$\\frac{1}{2}\\left(2\\sqrt{3} - 3\\right)$",
+     "inputs": [
+      {
+       "id": "area",
+       "kind": "number",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "area": {
+       "value": "(2*sqrt(3) - 3)/2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "The diagram shows the curve $y = 10 + 9x - x^2$. Points $P(6, 28)$ and $Q(10, 0)$ lie on the curve. The tangent at $P$ intersects the $x$-axis at $R$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/9G-q8.png",
+     "alt": "A graph showing the curve y = 10 + 9x - x^2. Points P(6, 28) and Q(10, 0) are on the curve. A tangent line touches the curve at P and intersects the x-axis at R. The region bounded by the curve, the tangent line, and the x-axis is shaded."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "Find the equation of the tangent to the curve at $P$.",
+     "answer": "$y = -3x + 46$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "-3x + 46"
+      }
+     }
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "Find the area of the shaded region.",
+     "answer": "$64$",
+     "inputs": [
+      {
+       "id": "area",
+       "kind": "number",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "area": {
+       "value": "64"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "The diagram shows the curve $y = 4x - x^3$.\nThe point $P$ has coordinates $(2, 0)$ and the point $Q$ has coordinates $(-4, 48)$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/9G-q9.png",
+     "alt": "A graph showing the curve y = 4x - x^3. Point P is at (2, 0) and point Q is at (-4, 48). A line connects Q and P. The region between the curve and the line QP is shaded."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "a",
+     "prompt": "Find the equation of the tangent to the curve at $P$.",
+     "answer": "$y = -8x + 16$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "-8x + 16"
+      }
+     }
+    },
+    {
+     "id": "q9b",
+     "label": "b",
+     "prompt": "Find the area of the shaded region.",
+     "answer": "$108$",
+     "inputs": [
+      {
+       "id": "area",
+       "kind": "number",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "area": {
+       "value": "108"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "The diagram shows part of the curve $y = 5 - \\sqrt{10 - x}$ and the tangent to the curve at $P(9, 4)$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/9G-q10.png",
+     "alt": "A graph showing part of the curve y = 5 - sqrt(10 - x) and the tangent to the curve at P(9, 4). The region bounded by the curve, the tangent, and the y-axis is shaded."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "Find the equation of the tangent to the curve at $P$.",
+     "answer": "$2y = x - 1$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "(x - 1)/2"
+      }
+     }
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "Find the area of the shaded region. Give your answer correct to 3 significant figures.",
+     "answer": "$8.83$",
+     "inputs": [
+      {
+       "id": "area",
+       "kind": "number",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "area": {
+       "value": "8.83",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

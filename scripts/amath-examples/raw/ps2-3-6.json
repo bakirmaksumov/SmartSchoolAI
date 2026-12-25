@@ -1,0 +1,33 @@
+{
+  "id": "3.6",
+  "complete": true,
+  "pages": [
+    74
+  ],
+  "problem": [
+    {
+      "text": "The masses, in kilograms, of small bags of rice and large bags of rice are denoted by $X$ and $Y$, respectively, where $X \\sim \\mathrm{N}(2.1, 0.2^2)$ and $Y \\sim \\mathrm{N}(6.6, 0.4^2)$. Find the probability that the mass of a randomly chosen large bag is greater than three times the mass of a randomly chosen small bag."
+    }
+  ],
+  "answer": [
+    {
+      "text": "$Y - 3X \\sim \\mathrm{N}(6.6 - 3(2.1), 0.4^2 + 3^2 0.2^2)$",
+      "note": "If $Y > 3X$, then $Y - 3X > 0$. So we need $Y - 3X$ to be greater than zero if the large bag is greater than three smaller bags.\nUse Key point 3.6 to find the mean and variance of $Y - 3X$."
+    },
+    {
+      "text": "$Y - 3X \\sim \\mathrm{N}(0.3, 0.52)$"
+    },
+    {
+      "text": "$\\mathrm{P}(Y - 3X > 0) = 1 - \\Phi\\left(\\dfrac{0 - 0.3}{\\sqrt{0.52}}\\right)$"
+    },
+    {
+      "text": "$= 1 - \\Phi(-0.416)$"
+    },
+    {
+      "text": "$= 0.6613$"
+    },
+    {
+      "text": "$= 0.661$ (to 3 significant figures)"
+    }
+  ]
+}

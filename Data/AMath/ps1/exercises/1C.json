@@ -1,0 +1,664 @@
+{
+ "chapter": "ps1-representation-of-data",
+ "exercise": "1C",
+ "section": "1.4",
+ "version": 1,
+ "title": "Exercise 1C",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 1,
+  "exercise": "Exercise 1C",
+  "printed": [
+   16,
+   19
+  ],
+  "pdf": [
+   28,
+   31
+  ],
+  "answers": {
+   "printed": [
+    223,
+    224
+   ],
+   "pdf": [
+    235,
+    236
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "The reaction times, $t$ seconds, of 66 participants were measured in an experiment and presented below.\n\n$$\\begin{array}{|c|c|}\\hline \\text{Time (}t\\text{ seconds)} & \\text{No. participants (}cf\\text{)} \\\\ \\hline t < 1.5 & \\text{0} \\\\ \\hline t < 3.0 & \\text{3} \\\\ \\hline t < 4.5 & \\text{8} \\\\ \\hline t < 6.5 & \\text{32} \\\\ \\hline t < 8.5 & \\text{54} \\\\ \\hline t < 11.0 & \\text{62} \\\\ \\hline t < 13.0 & \\text{66} \\\\ \\hline\\end{array}$$",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "Draw a cumulative frequency polygon to represent the data.",
+     "answer": "Points plotted at $(1.5, 0)$, $(3, 3)$, $(4.5, 8)$, $(6.5, 32)$, $(8.5, 54)$, $(11, 62)$, $(13, 66)$.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1bi",
+     "label": "b i",
+     "prompt": "Use your graph to estimate:\nthe number of participants with reaction times between 5.5 and 7.5 seconds",
+     "answer": "23",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "23"
+      }
+     }
+    },
+    {
+     "id": "q1bii",
+     "label": "b ii",
+     "prompt": "Use your graph to estimate:\nthe lower boundary of the slowest 20 reaction times.",
+     "answer": "$7.8\\text{s}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "7.8"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "The following table shows the widths of the 70 books in one section of a library, given to the nearest centimetre.\n\n$$\\begin{array}{|l|c|c|c|c|c|}\\hline \\text{Width (cm)} & \\text{10--14} & \\text{15--19} & \\text{20--29} & \\text{30--39} & \\text{40--44} \\\\ \\hline \\text{No. books (}f\\text{)} & \\text{3} & \\text{13} & \\text{25} & \\text{24} & \\text{5} \\\\ \\hline\\end{array}$$",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "Given that the upper boundary of the first class is $14.5\\text{ cm}$, write down the upper boundary of the second class.",
+     "answer": "$19.5\\text{ cm}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "19.5",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "Draw up a cumulative frequency table for the data and construct a cumulative frequency graph.",
+     "answer": "$$\\begin{array}{|l|c|c|c|c|c|c|}\\hline \\text{Width (cm)} & <9.5 & <14.5 & <19.5 & <29.5 & <39.5 & <44.5 \\\\ \\hline \\text{No. books (}cf\\text{)} & \\text{0} & \\text{3} & \\text{16} & \\text{41} & \\text{65} & \\text{70} \\\\ \\hline\\end{array}$$\n\nPoints plotted at $(9.5, 0)$, $(14.5, 3)$, $(19.5, 16)$, $(29.5, 41)$, $(39.5, 65)$, $(44.5, 70)$.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q2ci",
+     "label": "c i",
+     "prompt": "Use your graph to estimate:\nthe number of books that have widths of less than $27\\text{ cm}$",
+     "answer": "$34$ or $35$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q2cii",
+     "label": "c ii",
+     "prompt": "Use your graph to estimate:\nthe widths of the widest 20 books.",
+     "answer": "$\\approx 33.25$ to $44.5\\text{ cm}$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Measurements of the distances, $x\\text{ mm}$, between two moving parts inside car engines were recorded and are summarised in the following table. There were 156 engines of type A and 156 engines of type B.\n\n$$\\begin{array}{|l|c|c|c|c|c|}\\hline \\text{Distance (}x\\text{ mm}\\text{)} & x < 0.10 & x < 0.35 & x < 0.60 & x < 0.85 & x < 1.20 \\\\ \\hline \\text{Engine A (}cf\\text{)} & \\text{0} & \\text{16} & \\text{84} & \\text{134} & \\text{156} \\\\ \\hline \\text{Engine B (}cf\\text{)} & \\text{0} & \\text{8} & \\text{52} & \\text{120} & \\text{156} \\\\ \\hline\\end{array}$$",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "Draw and label two cumulative frequency curves on the same axes.",
+     "answer": "Points plotted at $(0.10, 0)$, $(0.35, 16)$, $(0.60, 84)$, $(0.85, 134)$, $(1.20, 156)$ for A.\n\nPoints plotted at $(0.10, 0)$, $(0.35, 8)$, $(0.60, 52)$, $(0.85, 120)$, $(1.20, 156)$ for B.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3bi",
+     "label": "b i",
+     "prompt": "Use your graphs to estimate:\nthe number of engines of each type with measurements between 0.30 and $0.70\\text{ mm}$",
+     "answer": "$\\approx 107$ for engine A; $\\approx 87$ for engine B.",
+     "inputs": [
+      {
+       "id": "A",
+       "kind": "number",
+       "label": "Engine A ≈"
+      },
+      {
+       "id": "B",
+       "kind": "number",
+       "label": "Engine B ≈"
+      }
+     ],
+     "key": {
+      "A": {
+       "value": "107",
+       "tol": 3
+      },
+      "B": {
+       "value": "87",
+       "tol": 3
+      }
+     }
+    },
+    {
+     "id": "q3bii",
+     "label": "b ii",
+     "prompt": "Use your graphs to estimate:\nthe total number of engines with measurements that were less than $0.55\\text{ mm}$.",
+     "answer": "$\\approx 108$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "108",
+       "tol": 3
+      }
+     }
+    },
+    {
+     "id": "q3c",
+     "label": "c",
+     "prompt": "Both types of engine must be repaired if the distance between these moving parts is more than a certain fixed amount. Given that 16 type A engines need repairing, estimate the number of type B engines that need repairing.",
+     "answer": "$\\approx 42$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "42",
+       "tol": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "The diameters, $d\\text{ cm}$, of 60 cylindrical electronic components are represented in the following cumulative frequency graph.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/1C-q4.png",
+     "alt": "A cumulative frequency graph showing the diameter of electronic components. The x-axis represents Diameter (d cm) ranging from 0 to 0.6 with intervals of 0.1. The y-axis represents Cumulative frequency (No. components) ranging from 0 to 60 with intervals of 20."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "Find the number of components such that $0.2 \\leqslant d < 0.4$, and explain why your answer is not an estimate.",
+     "answer": "17; $cfs$ 20 and 37 are precise.",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "17"
+      }
+     }
+    },
+    {
+     "id": "q4bi",
+     "label": "b i",
+     "prompt": "Estimate the number of components that have:\na diameter of less than $0.15\\text{ cm}$",
+     "answer": "12",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "12"
+      }
+     }
+    },
+    {
+     "id": "q4bii",
+     "label": "b ii",
+     "prompt": "Estimate the number of components that have:\na radius of $0.16\\text{ cm}$ or more.",
+     "answer": "28",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "28"
+      }
+     }
+    },
+    {
+     "id": "q4c",
+     "label": "c",
+     "prompt": "Estimate the value of $k$, given that 20% of the components have diameters of $k\\text{ mm}$ or more.",
+     "answer": "$k=4.7$ to $4.8$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q4d",
+     "label": "d",
+     "prompt": "Give the reason why 0.1--0.2 cm is the modal class.",
+     "answer": "It has the highest frequency density.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "The following cumulative frequency graph shows the masses, $m\\text{ grams}$, of 152 uncut diamonds.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/1C-q5.png",
+     "alt": "A cumulative frequency graph showing the mass of uncut diamonds. The x-axis represents Mass (m grams) ranging from 0 to 24 with intervals of 4. The y-axis represents Cumulative frequency (No. diamonds) ranging from 0 to 160 with intervals of 40. A point P is marked at approximately (24, 152)."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q5ai",
+     "label": "a i",
+     "prompt": "Estimate the number of uncut diamonds with masses such that:\n$9 \\leqslant m < 17$",
+     "answer": "64",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "64"
+      }
+     }
+    },
+    {
+     "id": "q5aii",
+     "label": "a ii",
+     "prompt": "Estimate the number of uncut diamonds with masses such that:\n$7.2 \\leqslant m < 15.6$.",
+     "answer": "76",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "76"
+      }
+     }
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "The lightest 40 diamonds are classified as small. The heaviest 40 diamonds are classified as large. Estimate the difference between the mass of the heaviest small diamond and the lightest large diamond.",
+     "answer": "$\\approx 7.4\\text{ g}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "7.4"
+      }
+     }
+    },
+    {
+     "id": "q5c",
+     "label": "c",
+     "prompt": "The point marked at $P(24, 152)$ on the graph indicates that the 152 uncut diamonds all have masses of less than 24 grams.\n\nEach diamond is now cut into two parts of equal mass. Assuming that there is no wastage of material, write down the coordinates of the point corresponding to $P$ on a cumulative frequency graph representing the masses of these cut diamonds.",
+     "answer": "$(12, 304)$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "12"
+      },
+      "y": {
+       "value": "304"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "The densities, $d\\text{ g/cm}^3$, of 125 chemical compounds are given in the following table.\n\n$$\\begin{array}{|l|c|c|c|c|c|}\\hline \\text{Density (}d\\text{ g/cm}^3\\text{)} & d < 1.30 & d < 1.38 & d < 1.42 & d < 1.58 & d < 1.70 \\\\ \\hline \\text{No. compounds (}cf\\text{)} & \\text{32} & \\text{77} & \\text{92} & \\text{107} & \\text{125} \\\\ \\hline\\end{array}$$\n\nFind the frequencies $a$, $b$, $c$ and $d$ given in the table below.\n\n$$\\begin{array}{|l|c|c|c|c|}\\hline \\text{Density (}d\\text{ g/cm}^3\\text{)} & \\text{0--} & \\text{1.30--} & \\text{1.38--} & \\text{1.42--1.70} \\\\ \\hline \\text{No. compounds (}f\\text{)} & a & b & c & d \\\\ \\hline\\end{array}$$",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "",
+     "prompt": "",
+     "answer": "$a=32, b=45, c=15, d=33$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      },
+      {
+       "id": "c",
+       "kind": "number",
+       "label": "c ="
+      },
+      {
+       "id": "d",
+       "kind": "number",
+       "label": "d ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "32"
+      },
+      "b": {
+       "value": "45"
+      },
+      "c": {
+       "value": "15"
+      },
+      "d": {
+       "value": "33"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": "PS",
+   "stem": "The daily journey times for 80 bank staff to get to work are given in the following table.\n\n$$\\begin{array}{|l|c|c|c|c|c|c|c|}\\hline \\text{Time (}t\\text{ min}\\text{)} & t < 10 & t < 15 & t < 20 & t < 25 & t < 30 & t < 45 & t < 60 \\\\ \\hline \\text{No. staff (}cf\\text{)} & \\text{3} & \\text{11} & \\text{24} & \\text{56} & \\text{68} & \\text{76} & \\text{80} \\\\ \\hline\\end{array}$$",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "How many staff take between 15 and 45 minutes to get to work?",
+     "answer": "65",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "65"
+      }
+     }
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "Find the exact number of staff who take $\\dfrac{x+y}{2}$ minutes or more to get to work, given that 85% of the staff take less than $x$ minutes and that 70% of the staff take $y$ minutes or more.",
+     "answer": "24",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "24"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": "M",
+   "stem": "A fashion company selected 100 12-year-old boys and 100 12-year-old girls to audition as models. The heights, $h\\text{ cm}$, of the selected children are represented in the following graph.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/1C-q8.png",
+     "alt": "A cumulative frequency graph showing heights. The x-axis represents Height (h cm) from 140 to 180. The y-axis represents Cumulative frequency from 0 to 100. Two lines are shown, a solid line labelled Boys and a dashed line labelled Girls."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "What features of the data suggest that the children were not selected at random?",
+     "answer": "Ratio of under $155\\text{ cm}$ to over $155\\text{ cm}$ is $3:1$ for boys and $1:3$ for girls.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "Estimate the number of girls who are taller than the shortest 50 boys.",
+     "answer": "81 or 82",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q8c",
+     "label": "c",
+     "prompt": "What is the significance of the value of $h$ where the graphs intersect?",
+     "answer": "There are equal numbers of boys and girls below and above this height.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q8d",
+     "label": "d",
+     "prompt": "The shortest 75 boys and tallest 75 girls were recalled for a second audition. On a cumulative frequency graph, show the heights of the children who were not recalled.",
+     "answer": "Polygon or curve through $(140, 0)$, $(155, 25)$, $(175, 50)$.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "The following table shows the ages of the students currently at a university, given by percentage. Ages are rounded down to the number of whole years.\n\n$$\\begin{array}{|l|c|c|c|c|c|c|c|}\\hline \\text{Age (years)} & <18 & \\text{18--19} & \\text{20--21} & \\text{22--24} & \\text{25--28} & \\text{29--35} & \\text{36--44} \\\\ \\hline \\text{Students (\\%)} & \\text{0} & \\text{27} & \\text{51} & \\text{11} & \\text{5} & \\text{4} & \\text{2} \\\\ \\hline\\end{array}$$",
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "a",
+     "prompt": "Represent the data in a percentage cumulative frequency polygon.",
+     "answer": "Points plotted at $(18, 0)$, $(20, 27)$, $(22, 78)$, $(25, 89)$, $(29, 94)$, $(36, 98)$, $(45, 100)$.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q9b",
+     "label": "b",
+     "prompt": "The oldest 8% of these students qualify as 'mature'. Use your polygon to estimate the minimum age requirement for a student to be considered mature. Give your answer to the nearest month.",
+     "answer": "27 years and 4 or 5 months",
+     "inputs": [
+      {
+       "id": "years",
+       "kind": "number",
+       "label": "years ="
+      }
+     ],
+     "key": {
+      "years": {
+       "value": "27"
+      }
+     }
+    },
+    {
+     "id": "q9ci",
+     "label": "c i",
+     "prompt": "Of the 324 students who are 18--19 years old, 54 are not expected to find employment within 3 months of finishing their course.\n\nCalculate an estimate of the number of current students who are expected to find employment within 3 months of finishing their course.",
+     "answer": "1000",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1000"
+      }
+     }
+    },
+    {
+     "id": "q9cii",
+     "label": "c ii",
+     "prompt": "Of the 324 students who are 18--19 years old, 54 are not expected to find employment within 3 months of finishing their course.\n\nWhat assumptions must be made to justify your calculations in part c i? Are these assumptions reasonable? Do you expect your estimate to be an overestimate or an underestimate?",
+     "answer": "All age groups are equally likely to find employment.\n\nEither with valid reasoning; e.g. underestimate because older graduates with work experience are more attractive to employers.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": "PS",
+   "stem": "The distances, in km, that 80 new cars can travel on 1 litre of fuel are shown in the table.\n\n$$\\begin{array}{|l|c|c|c|c|c|}\\hline \\text{Distance (km)} & \\text{4.4--} & \\text{6.6--} & \\text{8.8--} & \\text{12.1--} & \\text{15.4--18.7} \\\\ \\hline \\text{No. cars (}f\\text{)} & \\text{5} & \\text{7} & \\text{52} & \\text{12} & \\text{4} \\\\ \\hline\\end{array}$$\n\nThese distances are 10% greater than the distances the cars will be able to travel after they have covered more than $100\\,000\\text{ km}$.\n\nEstimate how many of the cars can travel $10.5\\text{ km}$ or more on 1 litre of fuel when new, but not after they have covered more than $100\\,000\\text{ km}$.",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "",
+     "prompt": "",
+     "answer": "Points plotted at $(4.4, 0)$, $(6.6, 5)$, $(8.8, 12)$, $(12.1, 64)$, $(15.4, 76)$, $(18.7, 80)$ for new cars.\n\nPoints plotted at $(4, 0)$, $(6, 5)$, $(8, 12)$, $(11, 64)$, $(14, 76)$, $(17, 80)$ for $\\geqslant 100\\,000\\text{ km}$.\n\nPolygons 17 cars; curves $\\approx 16$ cars.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": "M",
+   "stem": "A small company produces cylindrical wooden pegs for making garden chairs. The lengths and diameters of the 242 pegs produced yesterday have been measured independently by two employees, and their results are given in the following table.\n\n$$\\begin{array}{|l|c|c|c|c|c|c|c|}\\hline \\text{Length (}l\\text{ cm}\\text{)} & l < 1.0 & l < 2.0 & l < 2.5 & l < 3.0 & l < 3.5 & l < 4.0 & l < 4.5 \\\\ \\hline \\text{No. pegs (}cf\\text{)} & \\text{0} & \\text{0} & \\text{8} & \\text{40} & \\text{110} & \\text{216} & \\text{242} \\\\ \\hline\\end{array}$$\n\n$$\\begin{array}{|l|c|c|c|c|c|}\\hline \\text{Diameter (}d\\text{ cm}\\text{)} & d < 1.0 & d < 1.5 & d < 2.0 & d < 2.5 & d < 3.0 \\\\ \\hline \\text{No. pegs (}cf\\text{)} & \\text{0} & \\text{60} & \\text{182} & \\text{222} & \\text{242} \\\\ \\hline\\end{array}$$",
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "On the same axes, draw two cumulative frequency graphs: one for lengths and one for diameters.",
+     "answer": "Points plotted at $(1.0, 0)$, $(1.5, 60)$, $(2.0, 182)$, $(2.5, 222)$, $(3.0, 242)$ for diameters.\n\nPoints plotted at $(2.0, 0)$, $(2.5, 8)$, $(3.0, 40)$, $(3.5, 110)$, $(4.0, 216)$, $(4.5, 242)$ for lengths.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q11b",
+     "label": "b",
+     "prompt": "Correct to the nearest millimetre, the lengths and diameters of $n$ of these pegs are equal. Find the least and greatest possible value of $n$.",
+     "answer": "Least $n=0$; greatest $n=28$.",
+     "inputs": [
+      {
+       "id": "least",
+       "kind": "number",
+       "label": "Least n ="
+      },
+      {
+       "id": "greatest",
+       "kind": "number",
+       "label": "Greatest n ="
+      }
+     ],
+     "key": {
+      "least": {
+       "value": "0"
+      },
+      "greatest": {
+       "value": "28"
+      }
+     }
+    },
+    {
+     "id": "q11c",
+     "label": "c",
+     "prompt": "A peg is acceptable for use when it satisfies both $l \\geqslant 2.8$ and $d < 2.2$.\n\nExplain why you cannot obtain from your graphs an accurate estimate of the number of these 242 pegs that are acceptable. Suggest what the company could do differently so that an accurate estimate of the proportion of acceptable pegs could be obtained.",
+     "answer": "Diameter and length for individual pegs are not shown.\n\nBest estimate is 'between 171 and 198 inclusive'.\n\nThe length and diameter of each peg should be recorded together, then the company can decide whether each is acceptable or not.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  }
+ ]
+}

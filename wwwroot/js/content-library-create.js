@@ -2,6 +2,9 @@
 //  EDITOR SETUP
 // ════════════════════════════════════════════
 const editor = document.getElementById('questionEditor');
+// tr('Option {0}', 'A'): the text in the teacher's language (window.t, set by the layout), English otherwise.
+// Chart labels (Data, Frequency, …) stay as they are: they become part of the question's figure.
+const tr = (s, ...a) => window.t ? window.t(s, ...a) : s.replace(/\{(\d+)\}/g, (_, i) => a[i]);
 
 // Mirror content to hidden input on form submit
 document.getElementById('questionForm').addEventListener('submit', () => {
@@ -12,8 +15,8 @@ document.getElementById('questionForm').addEventListener('submit', () => {
 // rich content (equations, tables, images). This prevents pasted inline styling
 // (font/color/span) from leaking into the saved question title.
 function extractEditorTitle() {
-  const hasRich = editor.querySelector('.eq-chip, table, img');
-  return hasRich ? editor.innerHTML.trim() : editor.textContent.trim();
+  if (editor.querySelector('table, img')) return editor.innerHTML.trim();
+  return MathEditor.textOf(editor).trim();
 }
 
 // Paste as plain text — strips source formatting (font/color/span) so the
@@ -770,55 +773,37 @@ function appendLatex(fragment) {
 function updateEqPreview() {
   const raw = document.getElementById('eqInput').value.trim();
   const prev = document.getElementById('eqPreview');
-  if (!raw) { prev.innerHTML = '<span class="text-muted small">Preview will appear here</span>'; return; }
+  if (!raw) { prev.innerHTML = '<span class="text-muted small">' + tr('Preview will appear here') + '</span>'; return; }
   try {
     prev.innerHTML = katex.renderToString(raw, { throwOnError: false, displayMode: true });
   } catch(e) {
-    prev.innerHTML = `<span class="text-danger small">${e.message}</span>`;
+    prev.innerHTML = '<span class="text-danger small"></span>'; prev.firstChild.textContent = e.message;
   }
 }
 
+// The formula window (math-editor.js): the teacher builds the formula with buttons and the keyboard, no LaTeX.
+// The caret in the question is kept while the window is open, and the formula goes in there.
+function eqCaret() {
+  const sel = window.getSelection();
+  if (sel.rangeCount && editor.contains(sel.getRangeAt(0).commonAncestorContainer)) return sel.getRangeAt(0).cloneRange();
+  const r = document.createRange(); r.selectNodeContents(editor); r.collapse(false); return r;
+}
 function openEqModal() {
-  document.getElementById('eqInput').value = '';
-  updateEqPreview();
-  new bootstrap.Modal(document.getElementById('eqModal')).show();
+  const at = eqCaret();
+  MathEditor.formula('', latex => {
+    if (!latex) return;
+    editor.focus();
+    const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(at);
+    document.execCommand('insertHTML', false, MathEditor.eqChipHtml(latex));
+  });
 }
+function insertEquation() { openEqModal(); }
 
-function insertEquation() {
-  const raw = document.getElementById('eqInput').value.trim();
-  if (!raw) return;
-  let rendered = '';
-  try {
-    rendered = katex.renderToString(raw, { throwOnError: false, displayMode: false });
-  } catch(e) { rendered = raw; }
-  // contenteditable=false makes the chip atomic — treated as one unit by the browser
-  const chip = `<span class="eq-chip" contenteditable="false" data-latex="${raw.replace(/"/g,"&quot;")}"
-    onclick="editEquation(this)" title="Click to edit">${rendered}</span>`;
-  editor.focus();
-  document.execCommand('insertHTML', false, chip);
-  bootstrap.Modal.getInstance(document.getElementById('eqModal')).hide();
-}
-
-// Re-open equation for editing when user clicks on it
+// Click a formula in the question to change or remove it.
 function editEquation(chip) {
-  const latex = chip.dataset.latex;
-  document.getElementById('eqInput').value = latex;
-  updateEqPreview();
-  const modal = new bootstrap.Modal(document.getElementById('eqModal'));
-  // On save — replace chip instead of inserting new
-  document.querySelector('#eqModal .btn-primary').onclick = () => {
-    const newLatex = document.getElementById('eqInput').value.trim();
-    if (!newLatex) return;
-    let rendered = '';
-    try { rendered = katex.renderToString(newLatex, { throwOnError: false, displayMode: false }); }
-    catch(e) { rendered = newLatex; }
-    chip.dataset.latex = newLatex;
-    chip.innerHTML = rendered;
-    chip.setAttribute('contenteditable', 'false');
-    modal.hide();
-    document.querySelector('#eqModal .btn-primary').onclick = insertEquation;
-  };
-  modal.show();
+  MathEditor.formula(chip.dataset.latex, latex => {
+    if (!latex) chip.remove(); else { chip.dataset.latex = latex; MathEditor.paint(chip); }
+  });
 }
 
 // ════════════════════════════════════════════
@@ -848,7 +833,7 @@ document.querySelectorAll('.type-opt').forEach(btn => {
     const val = +btn.dataset.val;
     document.getElementById('questionType').value = val;
     const meta = TYPE_META[val];
-    document.getElementById('typeDropLabel').textContent = meta.label;
+    document.getElementById('typeDropLabel').textContent = tr(meta.label);
     document.getElementById('typeDropIcon').innerHTML    = meta.icon;
     // active state
     document.querySelectorAll('.type-opt').forEach(b => b.classList.remove('active'));
@@ -879,7 +864,7 @@ function toggleTypePanels(val) {
   if (val === 9) document.getElementById('tableCardTitle').innerHTML = '<i class="bx bx-grid-alt me-2 text-primary"></i>Table (Check)';
   if (val === 10) document.getElementById('tableCardTitle').innerHTML = '<i class="bx bx-table me-2 text-secondary"></i>Table (Text)';
   if (val === 9 || val === 10) setTimeout(sstInit, 10);
-  if (VISUAL_MSGS[val]) { const vmEl = document.getElementById('panelVisualMsg'); if (vmEl) vmEl.innerHTML = VISUAL_MSGS[val]; }
+  if (VISUAL_MSGS[val]) { const vmEl = document.getElementById('panelVisualMsg'); if (vmEl) vmEl.textContent = tr(VISUAL_MSGS[val]); }
 
   // Vertical op sign sync
   if (val === 11) syncVertOpSign();
@@ -913,12 +898,12 @@ function toggleOptions() {} // kept for back-compat
 function addOption() {
   const list  = document.getElementById('optionsList');
   const count = list.children.length;
-  if (count >= 6) { alert('Maximum 6 options allowed.'); return; }
+  if (count >= 6) { alert(tr('Maximum 6 options allowed.')); return; }
   const div = document.createElement('div');
   div.className = 'input-group mb-2';
   div.innerHTML =
     `<span class="input-group-text fw-bold">${LETTERS[count]}</span>
-     <input type="text" class="form-control" name="options" placeholder="Option ${LETTERS[count]}" />
+     <input type="text" class="form-control" name="options" placeholder="${tr('Option {0}', LETTERS[count])}" />
      <button type="button" class="btn btn-outline-danger" onclick="removeOption(this)">
        <i class="bx bx-x"></i>
      </button>`;
@@ -927,7 +912,7 @@ function addOption() {
 
 function removeOption(btn) {
   const list = document.getElementById('optionsList');
-  if (list.children.length <= 2) { alert('Minimum 2 options required.'); return; }
+  if (list.children.length <= 2) { alert(tr('Minimum 2 options required.')); return; }
   btn.closest('.input-group').remove();
   reindexOptions();
 }
@@ -935,7 +920,7 @@ function removeOption(btn) {
 function reindexOptions() {
   [...document.getElementById('optionsList').children].forEach((row, i) => {
     row.querySelector('.input-group-text').textContent = LETTERS[i];
-    row.querySelector('input').placeholder = `Option ${LETTERS[i]}`;
+    row.querySelector('input').placeholder = tr('Option {0}', LETTERS[i]);
   });
 }
 
@@ -977,7 +962,7 @@ function sstRender() {
     const inp = document.createElement('input');
     inp.type        = 'text';
     inp.className   = 'sst-input sst-header-input';
-    inp.placeholder = `Header ${c + 1}`;
+    inp.placeholder = tr('Header {0}', c + 1);
     inp.name        = 'tableHeaders';
     th.appendChild(inp);
 
@@ -995,7 +980,7 @@ function sstRender() {
     // whatever the teacher has already typed into the grid.
     givenChk.addEventListener('change', () => { sstColGiven[c] = givenChk.checked; });
     givenLabel.appendChild(givenChk);
-    givenLabel.appendChild(document.createTextNode('Given to students'));
+    givenLabel.appendChild(document.createTextNode(tr('Given to students')));
     th.appendChild(givenLabel);
 
     htr.appendChild(th);

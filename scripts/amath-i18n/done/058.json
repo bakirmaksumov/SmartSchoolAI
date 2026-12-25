@@ -1,0 +1,386 @@
+{
+  "t06824": {
+    "uz": "Muayyan yetti harfli so‘zdagi barcha harflarning ⟦0⟧ ta mumkin bo‘lgan o‘rinlashtirishi bor. Bu so‘zdagi harflarni tavsiflang.",
+    "ru": "Существует ⟦0⟧ возможных размещений всех букв некоторого слова из семи букв. Опишите, какие буквы входят в это слово."
+  },
+  "t06825": {
+    "uz": "Bir harf uch marta, boshqa bir harf ikki marta, qolgan yana ikki harf esa bir martadan uchraydi (masalan, pontoon, feeless, seekers, orderer).",
+    "ru": "Одна буква встречается три раза, другая — два раза, а ещё две буквы — по одному разу каждая (например, pontoon, feeless, seekers, orderer)."
+  },
+  "t06826": {
+    "uz": "Quyidagilardan tuzish mumkin bo‘lgan turli besh harfli o‘rinlashtirishlar sonini toping:",
+    "ru": "Найдите число различных размещений из пяти букв, которые можно составить из:"
+  },
+  "t06827": {
+    "uz": "ikkita A va uchta B",
+    "ru": "двух букв A и трёх букв B"
+  },
+  "t06828": {
+    "uz": "ikkita bir xil unli harf va uchta B",
+    "ru": "двух одинаковых гласных и трёх букв B"
+  },
+  "t06829": {
+    "uz": "ikkita bir xil unli harf va istalgan uchta bir xil undosh harf.",
+    "ru": "двух одинаковых гласных и любых трёх одинаковых согласных."
+  },
+  "t06830": {
+    "uz": "2, 3, 4, 5 va 6 raqamlarining har biridan bir martadan foydalanib nechta besh xonali son tuzish mumkinligini toping, agar:",
+    "ru": "Найдите, сколько пятизначных чисел можно составить, используя цифры 2, 3, 4, 5 и 6 по одному разу, если:"
+  },
+  "t06831": {
+    "uz": "hech qanday cheklov bo‘lmasa",
+    "ru": "нет никаких ограничений"
+  },
+  "t06832": {
+    "uz": "usullar =",
+    "ru": "число способов ="
+  },
+  "t06833": {
+    "uz": "besh xonali son quyidagicha bo‘lishi kerak: toq",
+    "ru": "пятизначное число должно быть: нечётным"
+  },
+  "t06834": {
+    "uz": "juft",
+    "ru": "чётным"
+  },
+  "t06835": {
+    "uz": "toq va 40 000 dan kichik.",
+    "ru": "нечётным и меньшим 40 000."
+  },
+  "t06836": {
+    "uz": "To‘rt erkak va ikki ayol bir qatorda turishi mumkin bo‘lgan usullar sonini toping, agar:",
+    "ru": "Найдите, сколькими способами четыре мужчины и две женщины могут встать в ряд, если:"
+  },
+  "t06837": {
+    "uz": "ikki ayol oldinda turishi kerak bo‘lsa",
+    "ru": "две женщины должны стоять в начале ряда"
+  },
+  "t06838": {
+    "uz": "oldinda ayol, oxirida esa erkak turishi kerak bo‘lsa",
+    "ru": "в начале ряда должна стоять женщина, а в конце — мужчина"
+  },
+  "t06839": {
+    "uz": "ikki ayol alohida turishi kerak bo‘lsa",
+    "ru": "две женщины не должны стоять рядом друг с другом"
+  },
+  "t06840": {
+    "uz": "to‘rt erkak yonma-yon turishi kerak bo‘lsa",
+    "ru": "четыре мужчины не должны стоять рядом друг с другом"
+  },
+  "t06841": {
+    "uz": "hech qaysi ikki erkak yonma-yon turmasligi kerak bo‘lsa.",
+    "ru": "никакие два мужчины не должны стоять рядом друг с другом."
+  },
+  "t06842": {
+    "uz": "1, 2, 3, 4, 5 va 7 raqamlaridan tuzish mumkin bo‘lgan toq va juft olti xonali sonlar sonining nisbatini toping.",
+    "ru": "Найдите отношение количества нечётных шестизначных чисел к количеству чётных шестизначных чисел, которые можно составить, используя цифры 1, 2, 3, 4, 5 и 7."
+  },
+  "t06843": {
+    "uz": "10 ta kitobni javonga bir qatorda joylashtirishning nechta usuli borligini toping, agar:",
+    "ru": "Найдите, сколькими способами 10 книг можно расставить в ряд на полке, если:"
+  },
+  "t06844": {
+    "uz": "eng eski ikki kitob o‘rtadagi ikki o‘rinda turishi kerak bo‘lsa",
+    "ru": "две самые старые книги должны стоять на двух средних местах"
+  },
+  "t06845": {
+    "uz": "eng yangi uchta kitob yonma-yon turmasligi kerak bo‘lsa.",
+    "ru": "три самые новые книги не должны стоять рядом друг с другом."
+  },
+  "t06846": {
+    "uz": "Beshta sigir va bir juft egizak buzoq ⟦0⟧ ta usulda yettita alohida molxonaga bir qatorda joylashtirilishi mumkin. Bu o‘rinlashtirishlarning nechtasida quyidagi shartlar bajarilishini toping:",
+    "ru": "Пять коров и одна пара телят-близнецов могут быть размещены по отдельным стойлам в ряд из семи стойл ⟦0⟧ способами. Найдите, в скольких из этих размещений:"
+  },
+  "t06847": {
+    "uz": "ikki buzoq yonma-yon molxonalarda bo‘lmaydi",
+    "ru": "два телёнка не находятся в соседних стойлах"
+  },
+  "t06848": {
+    "uz": "ikki buzoq va ularning onasi (5 ta sigirdan biri) yonma-yon molxonalarda bo‘ladi",
+    "ru": "два телёнка и их мать, которая является одной из 5 коров, находятся в соседних стойлах"
+  },
+  "t06849": {
+    "uz": "har bir buzoq onasiga qo‘shni molxonada bo‘ladi.",
+    "ru": "каждый телёнок находится в стойле, соседнем со стойлом его матери."
+  },
+  "t06850": {
+    "uz": "1, 2, 2, 3, 3 va 3 raqamlaridan tuzish mumkin bo‘lgan olti xonali sonlarning nechtasi:",
+    "ru": "Найдите, сколько шестизначных чисел можно составить из цифр 1, 2, 2, 3, 3 и 3, которые:"
+  },
+  "t06851": {
+    "uz": "2 raqami bilan boshlanadi",
+    "ru": "начинаются с цифры 2"
+  },
+  "t06852": {
+    "uz": "sonlar =",
+    "ru": "число чисел ="
+  },
+  "t06853": {
+    "uz": "2 ga bo‘linmaydi.",
+    "ru": "не делятся на 2."
+  },
+  "t06854": {
+    "uz": "THEATRE so‘zining barcha harflaridan tuzish mumkin bo‘lgan turli o‘rinlashtirishlar sonini toping, agar o‘rinlashtirish:",
+    "ru": "Найдите число различных размещений, которые можно составить из всех букв слова THEATRE, если размещение:"
+  },
+  "t06855": {
+    "uz": "ikkita T harfi bilan boshlanib, ikkita E harfi bilan tugasa",
+    "ru": "начинается с двух букв T и заканчивается двумя буквами E"
+  },
+  "t06856": {
+    "uz": "o‘rinlashtirishlar =",
+    "ru": "число размещений ="
+  },
+  "t06857": {
+    "uz": "o‘rtasida H harfi bo‘lsa",
+    "ru": "имеет букву H посередине"
+  },
+  "t06858": {
+    "uz": "E, A va E uchta unli harfi bilan tugasa.",
+    "ru": "заканчивается тремя гласными E, A и E."
+  },
+  "t06859": {
+    "uz": "Quyidagi diagrammada egalari ismlari ostida yozilgan pochta qutilari bir qatorda ko‘rsatilgan.\n\nHar bir quti egasiga bittadan mo‘ljallangan beshta posilka pochta bo‘limiga keltirildi. Har bir qutiga bittadan posilka tasodifiy joylashtirilsa, quyidagi holatlar uchun usullar sonini toping:",
+    "ru": "На следующей схеме показан ряд почтовых ящиков, под которыми указаны имена их владельцев.\n\nНа почту доставили пять посылок — по одной для владельца каждого ящика. Если случайным образом положить по одной посылке в каждый ящик, найдите, сколькими способами можно:"
+  },
+  "t06860": {
+    "uz": "Bir qatorda turgan, janob A, xonim B, janob C, xonim D va xonim E deb belgilangan 5 ta qizil pochta qutisi.",
+    "ru": "Ряд из 5 красных почтовых ящиков с надписями «мистер A», «мисс B», «мистер C», «мисс D», «миссис E»."
+  },
+  "t06861": {
+    "uz": "beshta posilkaning barchasi to‘g‘ri qutilarga joylashtirilishi mumkin",
+    "ru": "положить все пять посылок в правильные ящики"
+  },
+  "t06862": {
+    "uz": "aynan bitta posilka noto‘g‘ri qutiga joylashtirilishi mumkin",
+    "ru": "положить ровно одну посылку не в тот ящик"
+  },
+  "t06863": {
+    "uz": "faqat janob A va yana bir kishining qutisiga mo‘ljallangan posilkalar to‘g‘ri joylashtirilishi mumkin",
+    "ru": "положить правильные посылки только в ящик мистера A и в ящик ещё одного человека"
+  },
+  "t06864": {
+    "uz": "aynan ikkita posilka to‘g‘ri qutilarga joylashtirilishi mumkin.",
+    "ru": "положить правильные посылки ровно в два ящика."
+  },
+  "t06865": {
+    "uz": "Bir qatorda joylashtirilishi kerak bo‘lgan ⟦0⟧ ta o‘g‘il bola va ⟦1⟧ ta qiz bola bor. Barcha o‘g‘il bolalarni bir-biridan ajratib joylashtirishning imkoni bo‘lmasa, ⟦2⟧ va ⟦3⟧ orasidagi munosabatni toping.",
+    "ru": "⟦0⟧ мальчиков и ⟦1⟧ девочек нужно поставить в ряд. Найдите соотношение между ⟦2⟧ и ⟦3⟧, если невозможно отделить всех мальчиков друг от друга."
+  },
+  "t06866": {
+    "uz": "⟦0⟧ yoki ⟦1⟧ yoki unga teng kuchli javob",
+    "ru": "⟦0⟧ или ⟦1⟧ или эквивалентное выражение"
+  },
+  "t06867": {
+    "uz": "Quyidagilar uchun o‘rin almashtirishlar sonini toping:",
+    "ru": "Найдите число перестановок:"
+  },
+  "t06868": {
+    "uz": "yettita turli predmetdan beshtasi",
+    "ru": "пяти объектов из семи различных объектов"
+  },
+  "t06869": {
+    "uz": "to‘qqizta turli predmetdan to‘rttasi.",
+    "ru": "четырёх объектов из девяти различных объектов."
+  },
+  "t06870": {
+    "uz": "⟦0⟧ ta kitobdan ularning aynan yarmini tanlab, javonga bir qatorda joylashtirishning nechta usuli bor?",
+    "ru": "Сколькими способами можно выбрать ⟦0⟧ книг и расставить ровно половину из них в ряд на полке?"
+  },
+  "t06871": {
+    "uz": "⟦0⟧ nafar sportchi ishtirok etadigan poygada birinchi, ikkinchi va uchinchi o‘rinlar uchun oltin, kumush va bronza medallarini nechta usulda berish mumkin? Bu o‘rinlarda ikki sportchi bir xil natija ko‘rsatmaydi deb hisoblang.",
+    "ru": "Сколькими способами можно вручить золотую, серебряную и бронзовую медали за первое, второе и третье места в гонке между ⟦0⟧ спортсменами? Считайте, что в этих местах не может оказаться двух спортсменов с одинаковым результатом."
+  },
+  "t06872": {
+    "uz": "Alvaro ⟦0⟧ ta bo‘yoq rangidan tanlab, orqa eshigi va old eshigini turli ranglarga bo‘yashi mumkin bo‘lgan usullar sonini toping.",
+    "ru": "Найдите число способов, которыми Альваро может покрасить заднюю и переднюю двери в разные цвета, если на выбор у него есть ⟦0⟧ цветов краски."
+  },
+  "t06873": {
+    "uz": "Agar Alvaro ularni bir xil rangga bo‘yashni ham hisobga olsa, buni necha xil usulda bajarishi mumkin?",
+    "ru": "Сколькими способами Альваро мог бы это сделать, если бы он также рассматривал возможность покрасить двери в один и тот же цвет?"
+  },
+  "t06874": {
+    "uz": "A, B, C, D, E va F harflaridan tuzilgan to‘rtta harfli o‘rinlashtirishlarning nechta ekanini toping:",
+    "ru": "Найдите, сколько размещений четырёх букв из A, B, C, D, E и F:"
+  },
+  "t06875": {
+    "uz": "A harfi bilan boshlanadi",
+    "ru": "начинаются с буквы A"
+  },
+  "t06876": {
+    "uz": "A harfini o‘z ichiga oladi.",
+    "ru": "содержат букву A."
+  },
+  "t06877": {
+    "uz": "⟦0⟧ nafar o‘g‘il bola va yetti nafar qizdan iborat guruhdan maktab spektaklida qahramon va yovuz qahramon rollarini ijro etish uchun ikki kishi tanlanadi. Bu rollarni quyidagilar ijro etishi mumkin bo‘lgan usullar sonini toping:",
+    "ru": "Из группы, состоящей из ⟦0⟧ мальчиков и семи девочек, нужно выбрать двух участников школьного спектакля на роли героя и злодея. Найдите, сколькими способами это можно сделать, если эти роли будут исполнять:"
+  },
+  "t06878": {
+    "uz": "bolalarning istalgan ikkitasi",
+    "ru": "любые двое детей"
+  },
+  "t06879": {
+    "uz": "ikki qiz yoki ikki o‘g‘il bola",
+    "ru": "две девочки или два мальчика"
+  },
+  "t06880": {
+    "uz": "bir o‘g‘il bola va bir qiz.",
+    "ru": "мальчик и девочка."
+  },
+  "t06881": {
+    "uz": "⟦0⟧ ta uzukdan iborat to‘plamdan zargar do‘kon vitrinasida yettitasini namoyish qilmoqchi. Vitrina bezagi qarshi tomondagi diagrammada ko‘rsatilgan.\n⟦1⟧ ta uzukdan iborat to‘plamdan foydalanib, mumkin bo‘lgan bezaklar sonini toping:",
+    "ru": "Из набора из ⟦0⟧ колец ювелир хочет выставить семь в витрине своего магазина. Размещение показано на противоположном рисунке.\nНайдите число возможных вариантов размещения, если из набора из ⟦1⟧:"
+  },
+  "t06882": {
+    "uz": "Teskari V shaklida joylashtirilgan yettita uzuk",
+    "ru": "Семь колец, расположенных в форме перевёрнутой буквы V"
+  },
+  "t06883": {
+    "uz": "eng katta olmosli uzuk bezakning tepasiga joylashtirilishi kerak",
+    "ru": "кольцо с самым большим бриллиантом должно находиться наверху витрины"
+  },
+  "t06884": {
+    "uz": "eng qimmat uzuk tepaga, eng arzon ikkita uzuk esa uning yoniga joylashtirilishi kerak.",
+    "ru": "самое дорогое кольцо должно находиться наверху, а два самых дешёвых кольца — рядом с ним."
+  },
+  "t06885": {
+    "uz": "Har bir raqamdan ko‘pi bilan bir marta foydalanib, ⟦0⟧, ⟦1⟧, ⟦2⟧, ⟦3⟧, ⟦4⟧, ⟦5⟧ va ⟦6⟧ raqamlaridan nechta juft to‘rt xonali son tuzish mumkin?",
+    "ru": "Сколько чётных четырёхзначных чисел можно составить из цифр ⟦0⟧, ⟦1⟧, ⟦2⟧, ⟦3⟧, ⟦4⟧, ⟦5⟧ и ⟦6⟧, используя каждую цифру не более одного раза?"
+  },
+  "t06886": {
+    "uz": "⟦0⟧, ⟦1⟧, ⟦2⟧, ⟦3⟧ va ⟦4⟧ raqamlaridan har birini ko‘pi bilan bir marta ishlatib, nechta uch xonali son tuzish mumkinligini toping, agar bu son:",
+    "ru": "Найдите, сколько трёхзначных чисел можно составить из цифр ⟦0⟧, ⟦1⟧, ⟦2⟧, ⟦3⟧ и ⟦4⟧, используя каждую не более одного раза, если трёхзначное число:"
+  },
+  "t06887": {
+    "uz": "⟦0⟧ ga karrali bo‘lishi kerak",
+    "ru": "должно быть кратно ⟦0⟧"
+  },
+  "t06888": {
+    "uz": "nol bilan boshlanmasligi kerak.",
+    "ru": "не может начинаться с нуля."
+  },
+  "t06889": {
+    "uz": "⟦0⟧ hisoblashga olib kelishi mumkin bo‘lgan amaliy vaziyatga misol keltiring.",
+    "ru": "Приведите пример практической ситуации, в которой может возникнуть вычисление ⟦0⟧."
+  },
+  "t06890": {
+    "uz": "Poyezddagi ⟦2⟧ ta bo‘sh o‘rindiqqa ⟦1⟧ nafar yo‘lovchi o‘tirishining ⟦0⟧ ta usuli yoki ⟦3⟧, ⟦4⟧ yoxud ⟦5⟧ dan foydalanish.",
+    "ru": "⟦0⟧ способов разместить ⟦1⟧ пассажиров на ⟦2⟧ свободных местах в поезде или использования ⟦3⟧, ⟦4⟧ или ⟦5⟧."
+  },
+  "t06891": {
+    "uz": "⟦0⟧ qaysi shartda o‘rinli bo‘ladi?",
+    "ru": "При каком условии ⟦0⟧?"
+  },
+  "t06892": {
+    "uz": "⟦0⟧ ekanligi ma’lum bo‘lsa, ⟦2⟧ va ⟦3⟧ orqali ⟦1⟧ uchun ifoda toping.",
+    "ru": "Если известно, что ⟦0⟧, найдите выражение для ⟦1⟧ через ⟦2⟧ и ⟦3⟧."
+  },
+  "t06893": {
+    "uz": "Standart kolodadagi ⟦0⟧ ta o‘yin kartasidan tasodifiy ravishda beshta karta tanlanadi. Bu beshta karta aralashtiriladi, so‘ngra yuqoridagi uchta karta stol ustiga bir qatorda qo‘yiladi. ⟦1⟧ ta kartadan uchtasini joylashtirishning nechta turli usuli bor?",
+    "ru": "Из стандартной колоды из ⟦0⟧ карт случайным образом выбирают пять игральных карт. Эти пять карт перемешивают, а затем три верхние карты выкладывают в ряд на столе. Сколько различных размещений трёх из ⟦1⟧ карт возможно?"
+  },
+  "t06894": {
+    "uz": "A dan G gacha belgilangan yettita stul ko‘rsatilganidek joylashtirilgan.\n⟦1⟧ kishilik guruhdan ⟦0⟧ nafar kishi stullarga o‘tirishi mumkin bo‘lgan usullar sonini toping, bunda uch nafar muayyan kishidan istalgani B, D va F stullariga o‘tirishi kerak.",
+    "ru": "Семь стульев, обозначенных буквами от A до G, расположены, как показано.\nСколькими способами можно рассадить на стульях ⟦0⟧ человек из группы из ⟦1⟧ человек, если трёх определённых человек попросили сесть на стулья B, D и F в любом порядке?"
+  },
+  "t06895": {
+    "uz": "U shaklida, stol atrofida joylashtirilgan A dan G gacha belgilangan yettita stul",
+    "ru": "Размещение семи стульев с обозначениями от A до G в форме буквы U вокруг стола"
+  },
+  "t06896": {
+    "uz": "Mikroavtobusda ⟦0⟧ ta yo‘lovchi o‘rindig‘i bor. Quyidagi diagrammada ko‘rsatilganidek, quyoshli tomonda bir qatorda oltita, soyali tomonda esa bir qatorda beshta o‘rindiq bor.\nAgar quyidagi shartlar bajarilsa, sakkiz nafar yo‘lovchini bu o‘rindiqlarga joylashtirish usullari sonini toping:",
+    "ru": "В микроавтобусе ⟦0⟧ пассажирских мест. Шесть мест расположены в ряд с солнечной стороны, а пять мест — в ряд с теневой стороны, как показано на следующем рисунке.\nНайдите, сколькими способами можно рассадить на этих местах восемь пассажиров, если:"
+  },
+  "t06897": {
+    "uz": "Mikroavtobus o‘rindiqlarining joylashuvi: quyoshli tomonda bir qatorda 6 ta, soyali tomonda bir qatorda 5 ta o‘rindiq",
+    "ru": "Расположение мест в микроавтобусе: ряд из 6 мест с солнечной стороны и ряд из 5 мест с теневой стороны"
+  },
+  "t06898": {
+    "uz": "muayyan bir yo‘lovchi quyoshli tomonda o‘tirishni istamaydi",
+    "ru": "один определённый пассажир отказывается сидеть с солнечной стороны"
+  },
+  "t06899": {
+    "uz": "muayyan ikki yo‘lovchi yonma-yon yoki biri ikkinchisining ro‘parasida joylashgan o‘rindiqlarda o‘tirishni istamaydi.",
+    "ru": "двое определённых пассажиров отказываются сидеть на местах, расположенных рядом друг с другом или прямо друг напротив друга."
+  },
+  "t06900": {
+    "uz": "Quyidagilardan beshta olma tanlash usullari sonini toping:",
+    "ru": "Найдите число способов выбрать пять яблок из:"
+  },
+  "t06901": {
+    "uz": "sakkizta olma",
+    "ru": "восьми яблок"
+  },
+  "t06902": {
+    "uz": "to‘qqizta olma va ⟦0⟧ ta apelsin.",
+    "ru": "девяти яблок и ⟦0⟧ апельсинов."
+  },
+  "t06903": {
+    "uz": "Yetti nafar erkak va sakkiz nafar ayoldan quyidagilarni tanlash usullari sonini toping:",
+    "ru": "Найдите, сколькими способами можно выбрать из семи мужчин и восьми женщин:"
+  },
+  "t06904": {
+    "uz": "to‘rt nafar erkak va besh nafar ayol",
+    "ru": "четырёх мужчин и пять женщин"
+  },
+  "t06905": {
+    "uz": "uch nafar erkak va olti nafar ayol",
+    "ru": "трёх мужчин и шесть женщин"
+  },
+  "t06906": {
+    "uz": "kamida ⟦0⟧ kishi.",
+    "ru": "не менее ⟦0⟧ человек."
+  },
+  "t06907": {
+    "uz": "Standart kolodadagi 52 ta o‘yin kartasidan beshta kartadan iborat nechta turli to‘plam tarqatish mumkin?",
+    "ru": "Сколько различных наборов из пяти карт можно раздать из стандартной колоды из 52 игральных карт?"
+  },
+  "t06908": {
+    "uz": "To‘plamlar soni =",
+    "ru": "Наборов карт ="
+  },
+  "t06909": {
+    "uz": "(a) banddagi to‘plamlarning nechta biri 26 ta qizil kartadan uchtasi va 26 ta qora kartadan ikkitasidan iborat?",
+    "ru": "Сколько наборов из пункта (a) состоят из трёх красных карт из 26 и двух чёрных карт из 26?"
+  },
+  "t06910": {
+    "uz": "Ingliz alifbosining 26 ta harfidan oltita turli harfni tanlash usullari sonini toping.",
+    "ru": "Найдите, сколькими способами можно выбрать шесть разных букв из 26 букв английского алфавита."
+  },
+  "t06911": {
+    "uz": "Ingliz alifbosining 26 ta harfidan ⟦0⟧ ta turli harfni tanlash usullari sonini toping.",
+    "ru": "Найдите, сколькими способами можно выбрать ⟦0⟧ разных букв из 26 букв английского алфавита."
+  },
+  "t06912": {
+    "uz": "(a) banddagi natijalaringizdan foydalanib, ⟦0⟧ bajariladigan shartni toping, bunda ⟦1⟧ musbat butun son.",
+    "ru": "Используя результаты пункта (a), найдите условие, при котором выполняется ⟦0⟧, где ⟦1⟧ — положительное целое число."
+  },
+  "t06913": {
+    "uz": "Sinf xonasida to‘rtta chiroq bor. Har bir chiroq *yoqilgan* va *o‘chirilgan* holatga ega bo‘lgan kalit bilan boshqariladi. Sinf xonasidagi yoritishning nechta mumkin bo‘lgan o‘rinlashtirilishi bor?",
+    "ru": "В классе есть четыре лампы, каждая из которых управляется выключателем с положениями *включено* и *выключено*. Сколько различных вариантов освещения возможно в классе?"
+  },
+  "t06914": {
+    "uz": "Oltita o‘g‘il bola va yettita qizdan ko‘proq qiz bola bo‘lgan uch nafar boladan iborat guruhni nechta usulda tanlash mumkinligini toping.",
+    "ru": "Из шести мальчиков и семи девочек найдите, сколькими способами можно выбрать группу из трёх детей, в которой девочек больше, чем мальчиков."
+  },
+  "t06915": {
+    "uz": "Xaltada oltita qizil, beshta ko‘k va to‘rtta sariq saqlagich bor. Quyidagilarni nechta usulda tanlash mumkinligini toping:",
+    "ru": "В мешке лежат шесть красных, пять синих и четыре жёлтых предохранителя. Найдите, сколькими способами можно выбрать:"
+  },
+  "t06916": {
+    "uz": "turli rangdagi uchta saqlagichni",
+    "ru": "три предохранителя разных цветов"
+  },
+  "t06917": {
+    "uz": "bir xil rangdagi uchta saqlagichni",
+    "ru": "три предохранителя одного цвета"
+  },
+  "t06918": {
+    "uz": "aniq ikki xil rangdagi ⟦0⟧ ta saqlagichni",
+    "ru": "⟦0⟧ предохранителей ровно двух цветов"
+  },
+  "t06919": {
+    "uz": "aniq ikki xil rangdagi to‘qqizta saqlagichni.",
+    "ru": "девять предохранителей ровно двух цветов."
+  }
+}

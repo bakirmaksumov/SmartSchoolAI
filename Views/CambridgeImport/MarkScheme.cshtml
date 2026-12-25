@@ -1,0 +1,130 @@
+@model SmartSchoolAI.Models.CambridgeImport
+@using SmartSchoolAI.Models
+@using SmartSchoolAI.Services
+@inject CambridgeImportService Imports
+@{
+    ViewData["Title"] = T["Import Cambridge Paper"] + " · " + T["Mark Scheme"];
+    var scheme = CambridgeImportService.SchemeDetailsOf(Model);
+    var paper = Imports.PaperDetailsOf(Model);
+    var (ready, conflicts, needsOk) = Imports.SchemeReadiness(Model);
+    var running = Model.MarkSchemeStage == ImportStage.Running;
+    var unused = Model.MarkSchemeStage == ImportStage.Done ? CambridgeImportService.UnusedRows(Model) : new List<string>();
+    string Show(string? v) => string.IsNullOrWhiteSpace(v) ? T["not readable"] : v;
+    var en = UiText.Current == UiText.English;
+}
+<partial name="_Header" model="Model" />
+<partial name="_Stepper" model="Model" />
+
+<div class="card mb-4">
+  <div class="card-body">
+    <h5 class="card-title">@T["Mark Scheme"]</h5>
+    <p class="small text-muted mb-3">
+      @Html.Raw(T["The mark scheme for {0}. Its code, session, component and variant are checked against the Question Paper before anything is matched. Criteria are linked to subparts by their full number, so the order of pages and rows does not matter.", "<strong>" + Html.Encode(Model.Label) + "</strong>"])
+    </p>
+
+    @if (scheme is not null)
+    {
+      <div class="table-responsive mb-3">
+        <table class="table table-sm mb-0" id="detailsCompare">
+          <thead class="table-light"><tr><th>@T["Detail"]</th><th>@T["Question Paper"]</th><th>@T["Mark Scheme"] (@Model.MarkSchemeFileName)</th></tr></thead>
+          <tbody>
+            @foreach (var (label, a, b) in new[] {
+              ("Syllabus code", paper.Code, scheme.Code), ("Component", paper.Component?.ToString(), scheme.Component?.ToString()),
+              ("Variant", paper.Variant ?? (paper.Session == "Specimen" ? "—" : null), scheme.Variant ?? (scheme.Session == "Specimen" ? "—" : null)),
+              ("Session", paper.Session, scheme.Session), ("Year", paper.Year?.ToString(), scheme.Year?.ToString()) })
+            {
+              var bad = conflicts.Any(c => c.Field == label);
+              <tr class="@(bad ? "table-danger" : "")" data-detail="@label">
+                <th scope="row" class="fw-normal">@T[label]</th>
+                <td>@Show(a)</td>
+                <td>@Show(b) @if (bad) { <span class="badge bg-danger ms-1">@T["differs"]</span> } else if (b is null) { <span class="badge bg-label-warning ms-1">@T["check"]</span> }</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    @if (conflicts.Count > 0)
+    {
+      <div class="alert alert-danger" id="schemeConflict" role="alert">
+        <strong>@T["This mark scheme is for a different paper."]</strong>
+        @string.Join("; ", conflicts.Select(c => T["{0}: paper {1}, mark scheme {2}", T[c.Field], c.Paper, c.Scheme])).
+        @T["Nothing was matched. Replace the PDF with the mark scheme for {0}.", Model.Label]
+      </div>
+    }
+    else if (needsOk)
+    {
+      <div class="alert alert-warning" id="schemeUnreadable" role="alert">
+        @T["Some details of this mark scheme could not be read from the document. Check them against the paper, then confirm."]
+        <form method="post" action="/CambridgeImport/@Model.Id/ConfirmScheme" class="mt-2">
+          @Html.AntiForgeryToken()
+          <button class="btn btn-sm btn-warning" id="confirmSchemeDetails">@T["This mark scheme belongs to {0} — read it", Model.Label]</button>
+        </form>
+      </div>
+    }
+
+    @if (running)
+    {
+      <partial name="_ReadingProgress" model="@(("markScheme", Model.Id, T["Reading the Mark Scheme and matching it to the parts"], Model.MarkSchemePages, ViewBag.Timing as SmartSchoolAI.Services.CambridgeImportService.StageTiming))" />
+    }
+    else if (Model.MarkSchemeStage == ImportStage.Failed)
+    {
+      <div class="alert alert-danger d-flex flex-wrap align-items-center gap-2" id="schemeError" role="alert">
+        <span class="me-auto"><i class="bx bx-error-circle me-1" aria-hidden="true"></i>@T[Model.MarkSchemeError ?? ""]
+          <span class="d-block small">@T["The Question Paper reading is kept; only the mark scheme is read again."]</span></span>
+        <form method="post" action="/CambridgeImport/@Model.Id/RetryMarkScheme">@Html.AntiForgeryToken()<button class="btn btn-sm btn-danger" id="retryScheme">@T["Try again"]</button></form>
+      </div>
+    }
+    else if (Model.MarkSchemeStage == ImportStage.Done)
+    {
+      var matched = Model.Parts.Count(p => p.Status is ImportPartStatus.Matched or ImportPartStatus.Confirmed or ImportPartStatus.Saved);
+      var review = Model.Parts.Count(p => p.Status == ImportPartStatus.NeedsReview);
+      <div class="alert alert-success" id="schemeSummary" role="status">
+        <i class="bx bx-check-circle me-1" aria-hidden="true"></i>
+        @if (en) { @:Matched <strong data-matched>@matched</strong> of @Model.Parts.Count parts · <strong data-needs-review>@review</strong> need@(review == 1 ? "s" : "") review.
+        } else { @Html.Raw(T["Matched: {0} of {1} parts · need review: {2}.", "<strong data-matched>" + matched + "</strong>", Model.Parts.Count, "<strong data-needs-review>" + review + "</strong>"]) }
+        @if (unused.Count > 0) { <span class="d-block small">@T["Mark scheme rows that match no part: {0}.", string.Join(", ", unused)]</span> }
+      </div>
+    }
+
+    @if (!running)
+    {
+      <form method="post" action="/CambridgeImport/@Model.Id/MarkScheme" enctype="multipart/form-data" id="schemeUploadForm" class="row g-2 align-items-end" data-upload-form>
+        @Html.AntiForgeryToken()
+        <div class="col-md-8">
+          <label class="form-label" for="schemeFile">@(scheme is null ? T["Mark Scheme (PDF)"] : T["Replace the Mark Scheme (PDF)"])</label>
+          <div class="ci-drop" data-drop>
+            <i class="bx bx-cloud-upload ci-drop-icon" aria-hidden="true"></i>
+            <div class="fw-semibold">@T["Drag and drop the PDF here"]</div>
+            <div class="small text-muted mb-2">@T["or choose it from your computer"]</div>
+            <input class="form-control" type="file" id="schemeFile" name="markScheme" accept="application/pdf,.pdf" required />
+            <div class="small mt-2" data-drop-note aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="col-md-4"><button type="submit" class="btn btn-@(scheme is null ? "primary" : "outline-primary") w-100" id="uploadScheme">
+          <i class="bx bx-upload me-1" aria-hidden="true"></i>@(scheme is null ? T["Read the mark scheme"] : T["Replace PDF"])</button></div>
+        <div class="col-12"><div class="mt-2" data-upload hidden>
+            <div class="small mb-1" data-upload-text>@T["Uploading…"]</div>
+            <div class="progress" style="height: .5rem" role="progressbar" aria-label="@T["Upload progress"]" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-upload-progress>
+              <div class="progress-bar" data-upload-bar style="width: 0%"></div>
+            </div>
+          </div></div>
+      </form>
+    }
+  </div>
+</div>
+
+<div class="ci-actionbar">
+  <a href="/CambridgeImport/@Model.Id/Paper" class="btn btn-outline-secondary"><i class="bx bx-arrow-back me-1" aria-hidden="true"></i>@T["Back"]</a>
+  <span class="me-auto"></span>
+  <form method="post" action="/CambridgeImport/@Model.Id/Later">@Html.AntiForgeryToken()<button class="btn btn-outline-primary" id="saveDraftLater">@T["Save draft & finish later"]</button></form>
+  @if (Model.MarkSchemeStage == ImportStage.Done)
+  {
+    <a href="/CambridgeImport/@Model.Id/Review" class="btn btn-primary" id="continueToReview">@T["Review answer keys"] <i class="bx bx-right-arrow-alt ms-1" aria-hidden="true"></i></a>
+  }
+</div>
+
+@section Scripts {
+  <partial name="_ImportScripts" />
+}

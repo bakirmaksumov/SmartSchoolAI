@@ -8,9 +8,13 @@ using System.Threading.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Every date is typed and shown on the school's clock, whatever time zone the server runs in.
+SchoolTime.Configure(builder.Configuration["School:TimeZone"]);
+
 // ── Services ──────────────────────────────────────────────────────────────────
 
 builder.Services.AddControllersWithViews();
+builder.Services.AddSingleton<StudentSimulatorMode>();
 
 // Database — SQLite (swap UseSqlite for UseNpgsql to migrate to PostgreSQL later)
 builder.Services.AddDbContext<AppDbContext>(options =>
@@ -19,12 +23,47 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 // Domain services
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<PdfImportService>();
+builder.Services.AddScoped<SyllabusService>();
+builder.Services.AddScoped<ICambridgeAiReader, OpenRouterCambridgeReader>();
+builder.Services.AddScoped<CambridgeImportService>();
+builder.Services.AddScoped<NotificationService>();
+// Checking student work: photo reading (OpenRouter:Grading:RecognitionModel) and marking
+// (OpenRouter:Grading:GradingModel). Every call is logged with its tokens and cost; finished stages are stored.
+builder.Services.AddSingleton<GradingModels>();
+builder.Services.AddSingleton(sp => new AiUsageRecorder(
+    () => new AppDbContext(new DbContextOptionsBuilder<AppDbContext>()
+              .UseSqlite(builder.Configuration.GetConnectionString("Default")).Options),
+    sp.GetRequiredService<ILogger<AiUsageRecorder>>()));
+builder.Services.AddScoped<OpenRouterClient>();
+builder.Services.AddScoped<AiMarkingService>();
 builder.Services.AddScoped<HandwritingAnalysisService>();
 builder.Services.AddScoped<AnswerGradingService>();
 builder.Services.AddScoped<TranslationService>();
+// Interface in English, Uzbek and Russian (Data/I18n/*.json); the language of a request comes from LanguageMiddleware.
+builder.Services.AddSingleton<SmartSchoolAI.Services.I18n.UiText>();
+// Content (questions, exercises, feedback) into Uzbek / Russian by the AI with the maths glossary; kept in the database.
+builder.Services.AddSingleton<SmartSchoolAI.Services.I18n.MathGlossary>();
+builder.Services.AddSingleton<SmartSchoolAI.Services.I18n.MaterialText>();
+builder.Services.AddScoped<SmartSchoolAI.Services.I18n.ContentTranslator>();
 builder.Services.AddScoped<GradingService>();
 builder.Services.AddScoped<AnalyticsService>();
 builder.Services.AddScoped<ClassStatisticsService>();
+builder.Services.AddScoped<AssignmentDistributionService>();
+builder.Services.AddScoped<SubmissionService>();
+// The student's actions per attempt (copy / paste, hints, the AI tutor) for the teacher's Activity tab, and the daily
+// clean-up of details past ActivityLog:DetailRetentionDays.
+builder.Services.AddScoped<ActivityLogService>();
+// The administrator's school-wide numbers, lists and activity feed.
+builder.Services.AddScoped<AdminInsights>();
+// A* Math: the chapters (content loaded once) and students' saved progress.
+builder.Services.AddSingleton<SmartSchoolAI.Services.AMath.AMathCatalog>();
+builder.Services.AddScoped<SmartSchoolAI.Services.AMath.AMathProgressService>();
+builder.Services.AddScoped<SmartSchoolAI.Services.AMath.ExitTestService>();
+builder.Services.AddScoped<SmartSchoolAI.Services.AMath.ExerciseProgressService>();
+builder.Services.AddMemoryCache();
+builder.Services.AddHostedService<ActivityRetentionSweep>();
+// Marks submissions whose AI marking was cut short by a restart (GradingPending still set).
+builder.Services.AddHostedService<PendingMarkingSweep>();
 builder.Services.AddScoped<ReCaptchaService>();
 builder.Services.AddSingleton<GenerationJobTracker>();
 builder.Services.AddHttpClient();
@@ -39,6 +78,8 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.ExpireTimeSpan     = TimeSpan.FromHours(8);
         options.Cookie.HttpOnly    = true;
         options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+        // A deactivated account is signed out on its next request, not when its cookie expires.
+        options.Events.OnValidatePrincipal = AccountStatusGuard.ValidateAsync;
     });
 
 builder.Services.AddAuthorization();
@@ -54,6 +95,34 @@ builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
 
+    // A tutor request refused by the "ai" limit is still a request the student made: it goes to the attempt's
+    // activity as "Limit reached". The page sends the request's id and context in headers for this.
+    options.OnRejected = async (context, _) =>
+    {
+        var http = context.HttpContext;
+        if (!http.Request.Path.StartsWithSegments("/Student/ChatStream") || !http.User.IsInRole("Student")) return;
+        var h = http.Request.Headers;
+        if (!Guid.TryParse(h["X-Activity-Id"], out var requestId) || !Guid.TryParse(h["X-Activity-Assignment"], out var assignmentId)) return;
+        var studentId = Guid.Parse(http.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)!.Value);
+        var log = http.RequestServices.GetRequiredService<ActivityLogService>();
+        var attempt = await log.CurrentAttemptAsync(assignmentId, studentId);
+        int? question = int.TryParse(h["X-Activity-Question"], out var q) ? q : null;
+        var kind = h["X-Activity-Kind"].ToString() switch
+        {
+            "hint" => SmartSchoolAI.Models.ActivityKind.HintRequested,
+            "message" => SmartSchoolAI.Models.ActivityKind.TutorMessage,
+            _ => SmartSchoolAI.Models.ActivityKind.TutorRequest
+        };
+        // Only for work the student was given (checked when the request is stored is the student's own attempt).
+        var db = http.RequestServices.GetRequiredService<AppDbContext>();
+        if (!await db.AssignmentStudents.AnyAsync(x => x.AssignmentId == assignmentId && x.StudentId == studentId)) return;
+        var now = DateTime.UtcNow;
+        if (h["X-Activity-Opened"] == "1")
+            await log.RecordAsync(assignmentId, studentId, attempt, question, SmartSchoolAI.Models.ActivityKind.TutorOpened,
+                                  SmartSchoolAI.Models.ActivityOutcome.Allowed, null, now.AddMilliseconds(-1));
+        await log.RecordAsync(assignmentId, studentId, attempt, question, kind, SmartSchoolAI.Models.ActivityOutcome.LimitReached, requestId, now);
+    };
+
     options.AddPolicy("login", httpContext => RateLimitPartition.GetFixedWindowLimiter(
         partitionKey: httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
         factory: _ => new FixedWindowRateLimiterOptions
@@ -63,8 +132,9 @@ builder.Services.AddRateLimiter(options =>
             QueueLimit  = 0
         }));
 
+    // Keyed by the account id (two students with the same name must not share a budget), else the IP.
     options.AddPolicy("ai", httpContext => RateLimitPartition.GetFixedWindowLimiter(
-        partitionKey: httpContext.User.Identity?.Name
+        partitionKey: httpContext.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value
             ?? httpContext.Connection.RemoteIpAddress?.ToString()
             ?? "unknown",
         factory: _ => new FixedWindowRateLimiterOptions
@@ -73,9 +143,32 @@ builder.Services.AddRateLimiter(options =>
             Window      = TimeSpan.FromMinutes(5),
             QueueLimit  = 0
         }));
+
+    // The browser's activity batches (copy / paste / opening the tutor): small and frequent, per account.
+    options.AddPolicy("activity", httpContext => RateLimitPartition.GetFixedWindowLimiter(
+        partitionKey: httpContext.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value
+            ?? httpContext.Connection.RemoteIpAddress?.ToString()
+            ?? "unknown",
+        factory: _ => new FixedWindowRateLimiterOptions { PermitLimit = 60, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
+
+    // Handing in work is never refused because the student used the answer checker a lot: it has its own budget,
+    // generous enough for retries after a lost connection, per account.
+    options.AddPolicy("submit", httpContext => RateLimitPartition.GetFixedWindowLimiter(
+        partitionKey: httpContext.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value
+            ?? httpContext.Connection.RemoteIpAddress?.ToString()
+            ?? "unknown",
+        factory: _ => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit = builder.Configuration.GetValue("RateLimit:SubmitPermitLimit", 30),
+            Window      = TimeSpan.FromMinutes(1),
+            QueueLimit  = 0
+        }));
 });
 
 // ── Pipeline ──────────────────────────────────────────────────────────────────
+
+// Google's reCAPTCHA test keys pass every visitor: allowed for the browser tests, refused in Production.
+SmartSchoolAI.Services.ReCaptchaGuard.EnsureProductionKeys(builder.Configuration, builder.Environment);
 
 var app = builder.Build();
 
@@ -144,9 +237,11 @@ if (!app.Environment.IsDevelopment())
 // via fetch() to build its crop canvas. img-src already allows blob: — that
 // only covers the <img> tag showing the photo, not Cropper's own internal
 // fetch of that same URL, which connect-src governs.
+// https://www.google.com/recaptcha/: reCAPTCHA v3 on the login page sends its own requests (api2/clr) from the page;
+// blocked, Google sees less of the visit and the score is less reliable.
 var connectSrc = app.Environment.IsDevelopment()
-    ? "connect-src 'self' ws://localhost:* wss://localhost:* http://localhost:* https://cdn.jsdelivr.net blob:; "
-    : "connect-src 'self' https://cdn.jsdelivr.net blob:; ";
+    ? "connect-src 'self' ws://localhost:* wss://localhost:* http://localhost:* https://cdn.jsdelivr.net https://www.google.com/recaptcha/ blob:; "
+    : "connect-src 'self' https://cdn.jsdelivr.net https://www.google.com/recaptcha/ blob:; ";
 
 var cspHeaderValue =
     "default-src 'self'; " +
@@ -189,8 +284,14 @@ app.Use(async (context, next) =>
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
+// The interface language of the request (cookie "lang"; English by default). UI culture only.
+app.UseMiddleware<SmartSchoolAI.Middleware.LanguageMiddleware>();
 app.UseRouting();
 app.UseAuthentication();   // must come before UseAuthorization and the rate limiter
+// Pages for a signed-in user are never kept by the browser, so Back after logout or after another person
+// signs in on the same computer does not show the previous user's page from memory.
+app.UseMiddleware<SmartSchoolAI.Middleware.NoStoreForSignedInMiddleware>();
+app.UseMiddleware<SmartSchoolAI.Middleware.StudentSimulatorGuardMiddleware>();
 // After authentication so the "ai" policy sees the signed-in user and limits each person
 // separately; before it, every request looked anonymous and the whole school shared one IP bucket.
 app.UseRateLimiter();
@@ -209,9 +310,7 @@ app.MapControllerRoute(
 // Anonymous, returns no data, and does no heavy work.
 app.MapGet("/health/ready", async (AppDbContext db, CancellationToken cancellationToken) =>
 {
-    var canConnect = false;
-    try { canConnect = await db.Database.CanConnectAsync(cancellationToken); }
-    catch (Exception) { /* reported as not ready below */ }
+    var canConnect = await Readiness.DatabaseReadyAsync(db, cancellationToken);
 
     return canConnect
         ? Results.Ok(new { status = "ready" })
@@ -230,6 +329,16 @@ using (var scope = app.Services.CreateScope())
         BackupSqliteDatabase(db, app.Environment);
 
     db.Database.Migrate();
+
+    // A first administrator from the server's settings (Admin__BootstrapEmail / Admin__BootstrapPassword), new accounts only.
+    await AdminBootstrap.ApplyAsync(db, app.Configuration,
+        scope.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger("AdminBootstrap"));
+
+    // Cambridge syllabus editions bundled with the app, added only where the database has none for those years.
+    // Syllabus:SeedOnStart=false turns it off (the browser tests start from an empty syllabus library).
+    if (app.Configuration.GetValue("Syllabus:SeedOnStart", true))
+        await SyllabusSeed.ApplyAsync(db, Path.Combine(app.Environment.ContentRootPath, "Data", "Seed"),
+        scope.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger("SyllabusSeed"));
 }
 
 static void BackupSqliteDatabase(AppDbContext db, IWebHostEnvironment env)

@@ -1,0 +1,733 @@
+{
+ "chapter": "ps1-binomial-geometric",
+ "exercise": "7B",
+ "section": "7.1",
+ "version": 1,
+ "title": "Exercise 7B",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 7,
+  "exercise": "Exercise 7B",
+  "printed": [
+   174,
+   177
+  ],
+  "pdf": [
+   186,
+   189
+  ],
+  "answers": {
+   "printed": [
+    240
+   ],
+   "pdf": [
+    252
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Calculate the expectation, variance and standard deviation of each of the following discrete random variables. Give non-exact answers correct to 3 significant figures.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$V \\sim \\mathrm{B}(5, 0.2)$",
+     "answer": "$1, 0.8$ and $0.894$",
+     "inputs": [
+      {
+       "id": "exp",
+       "kind": "number",
+       "label": "E(V) ="
+      },
+      {
+       "id": "var",
+       "kind": "number",
+       "label": "Var(V) ="
+      },
+      {
+       "id": "sd",
+       "kind": "number",
+       "label": "Standard deviation ="
+      }
+     ],
+     "key": {
+      "exp": {
+       "value": "1"
+      },
+      "var": {
+       "value": "0.8"
+      },
+      "sd": {
+       "value": "0.894",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$W \\sim \\mathrm{B}(24, 0.55)$",
+     "answer": "$13.2, 5.94$ and $2.44$",
+     "inputs": [
+      {
+       "id": "exp",
+       "kind": "number",
+       "label": "E(W) ="
+      },
+      {
+       "id": "var",
+       "kind": "number",
+       "label": "Var(W) ="
+      },
+      {
+       "id": "sd",
+       "kind": "number",
+       "label": "Standard deviation ="
+      }
+     ],
+     "key": {
+      "exp": {
+       "value": "13.2",
+       "sf": 3
+      },
+      "var": {
+       "value": "5.94",
+       "sf": 3
+      },
+      "sd": {
+       "value": "2.44",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$X \\sim \\mathrm{B}(365, 0.18)$",
+     "answer": "$65.7, 53.874$ and $7.34$",
+     "inputs": [
+      {
+       "id": "exp",
+       "kind": "number",
+       "label": "E(X) ="
+      },
+      {
+       "id": "var",
+       "kind": "number",
+       "label": "Var(X) ="
+      },
+      {
+       "id": "sd",
+       "kind": "number",
+       "label": "Standard deviation ="
+      }
+     ],
+     "key": {
+      "exp": {
+       "value": "65.7",
+       "sf": 3
+      },
+      "var": {
+       "value": "53.874"
+      },
+      "sd": {
+       "value": "7.34",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "$Y \\sim \\mathrm{B}(20, \\sqrt{0.5})$",
+     "answer": "$14.1, 4.14$ and $2.04$",
+     "inputs": [
+      {
+       "id": "exp",
+       "kind": "number",
+       "label": "E(Y) ="
+      },
+      {
+       "id": "var",
+       "kind": "number",
+       "label": "Var(Y) ="
+      },
+      {
+       "id": "sd",
+       "kind": "number",
+       "label": "Standard deviation ="
+      }
+     ],
+     "key": {
+      "exp": {
+       "value": "14.1",
+       "sf": 3
+      },
+      "var": {
+       "value": "4.14",
+       "sf": 3
+      },
+      "sd": {
+       "value": "2.04",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Given that $X \\sim \\mathrm{B}(8, 0.25)$, calculate:",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "$\\mathrm{E}(X)$ and $\\mathrm{Var}(X)$",
+     "answer": "$2$ and $1.5$",
+     "inputs": [
+      {
+       "id": "exp",
+       "kind": "number",
+       "label": "E(X) ="
+      },
+      {
+       "id": "var",
+       "kind": "number",
+       "label": "Var(X) ="
+      }
+     ],
+     "key": {
+      "exp": {
+       "value": "2"
+      },
+      "var": {
+       "value": "1.5"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "$\\mathrm{P}[X = \\mathrm{E}(X)]$",
+     "answer": "$0.311$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.311",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "$\\mathrm{P}[X < \\mathrm{E}(X)]$.",
+     "answer": "$0.367$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.367",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Given that $Y \\sim \\mathrm{B}(11, 0.23)$, calculate:",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "$\\mathrm{P}(Y \\neq 3)$",
+     "answer": "$0.752$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.752",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "$\\mathrm{P}[Y < \\mathrm{E}(Y)]$.",
+     "answer": "$0.519$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.519",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "Given that $X \\sim \\mathrm{B}(n, p)$, $\\mathrm{E}(X) = 20$ and $\\mathrm{Var}(X) = 12$, find:",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "the value of $n$ and of $p$",
+     "answer": "$n = 50, p = 0.4$",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "n ="
+      },
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "p ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "50"
+      },
+      "p": {
+       "value": "0.4"
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "$\\mathrm{P}(X = 21)$.",
+     "answer": "$0.109$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.109",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "Given that $G \\sim \\mathrm{B}(n, p)$, $\\mathrm{E}(G) = 24\\frac{1}{2}$ and $\\mathrm{Var}(G) = 10\\frac{5}{24}$, find:",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "the parameters of the distribution of $G$",
+     "answer": "$n = 42, p = \\frac{7}{12}$",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "n ="
+      },
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "p ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "42"
+      },
+      "p": {
+       "value": "7/12"
+      }
+     }
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "$\\mathrm{P}(G = 20)$.",
+     "answer": "$0.0462$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.0462",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "$W$ has a binomial distribution, where $\\mathrm{E}(W) = 2.7$ and $\\mathrm{Var}(W) = 0.27$. Find the values of $n$ and $p$ and use them to draw up the probability distribution table for $W$.",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "",
+     "prompt": "",
+     "answer": "$n = 3, p = 0.9$\n\n$$\\begin{array}{|l|c|c|c|c|}\\hline w & 0 & 1 & 2 & 3 \\\\ \\hline \\mathrm{P}(W = w) & 0.001 & 0.027 & 0.243 & 0.729 \\\\ \\hline\\end{array}$$",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "n ="
+      },
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "p ="
+      },
+      {
+       "id": "p0",
+       "kind": "number",
+       "label": "P(W = 0) ="
+      },
+      {
+       "id": "p1",
+       "kind": "number",
+       "label": "P(W = 1) ="
+      },
+      {
+       "id": "p2",
+       "kind": "number",
+       "label": "P(W = 2) ="
+      },
+      {
+       "id": "p3",
+       "kind": "number",
+       "label": "P(W = 3) ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "3"
+      },
+      "p": {
+       "value": "0.9"
+      },
+      "p0": {
+       "value": "0.001"
+      },
+      "p1": {
+       "value": "0.027"
+      },
+      "p2": {
+       "value": "0.243",
+       "sf": 3
+      },
+      "p3": {
+       "value": "0.729",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "Give a reason why a binomial distribution would not be a suitable model for the distribution of $X$ in each of the following situations.",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "$X$ is the height of the tallest person selected when three people are randomly chosen from a group of 10.",
+     "answer": "E.g. $X$ is not a discrete variable or there are more than two possible outcomes.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "$X$ is the number of girls selected when two children are chosen at random from a group containing one girl and three boys.",
+     "answer": "E.g. Selections are not independent.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q7c",
+     "label": "c",
+     "prompt": "$X$ is the number of motorbikes selected when four vehicles are randomly picked from a car park containing 134 cars, 17 buses and nine bicycles.",
+     "answer": "E.g. $X$ can only take the value $0$ or $X$ is not a variable.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "The variable $Q \\sim \\mathrm{B}\\left(n, \\frac{1}{3}\\right)$, and its standard deviation is one-third of its mean. Calculate the non-zero value of $n$ and find $\\mathrm{P}(5 < Q < 8)$.",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "",
+     "prompt": "",
+     "answer": "$n = 18; 0.364$",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "n ="
+      },
+      {
+       "id": "prob",
+       "kind": "number",
+       "label": "P(5 < Q < 8) ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "18"
+      },
+      "prob": {
+       "value": "0.364",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "The random variable $H \\sim \\mathrm{B}(192, p)$, and $\\mathrm{E}(H)$ is 24 times the standard deviation of $H$. Calculate the value of $p$ and find the value of $k$, given that $\\mathrm{P}(H = 2) = k \\times 2^{-379}$.",
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "",
+     "prompt": "",
+     "answer": "$p = 0.75, k = 5157$",
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "p ="
+      },
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "0.75"
+      },
+      "k": {
+       "value": "5157"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "It is estimated that $1.3\\%$ of the matches produced at a factory are damaged in some way. A household box contains 462 matches.",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "Calculate the expected number of damaged matches in a household box.",
+     "answer": "$6.006$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "6.006"
+      }
+     }
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "Find the variance of the number of damaged matches and the variance of the number of undamaged matches in a household box.",
+     "answer": "$5.93$ and $5.93$",
+     "inputs": [
+      {
+       "id": "var_dam",
+       "kind": "number",
+       "label": "Variance (damaged) ="
+      },
+      {
+       "id": "var_undam",
+       "kind": "number",
+       "label": "Variance (undamaged) ="
+      }
+     ],
+     "key": {
+      "var_dam": {
+       "value": "5.93",
+       "sf": 3
+      },
+      "var_undam": {
+       "value": "5.93",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q10c",
+     "label": "c",
+     "prompt": "Show that approximately $10.4\\%$ of the household boxes are expected to contain exactly eight damaged matches.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q10d",
+     "label": "d",
+     "prompt": "Calculate the probability that at least one from a sample of two household boxes contains exactly eight damaged matches.",
+     "answer": "$0.197$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.197",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "On average, $8\\%$ of the candidates sitting an examination are awarded a merit. Groups of 50 candidates are selected at random.",
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "How many candidates in each group are not expected to be awarded a merit?",
+     "answer": "$46$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "46"
+      }
+     }
+    },
+    {
+     "id": "q11b",
+     "label": "b",
+     "prompt": "Calculate the variance of the number of merits in the groups of 50.",
+     "answer": "$3.68$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "3.68",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q11c",
+     "label": "c",
+     "prompt": "Find the probability that:\n\n$\\mathbf{i}$ three, four or five candidates in a group of 50 are awarded merits\n\n$\\mathbf{ii}$ three, four or five candidates in both of two groups of 50 are awarded merits.",
+     "answer": "$\\mathbf{i}\\; 0.566$\n\n$\\mathbf{ii}\\; 0.320$",
+     "inputs": [
+      {
+       "id": "ans_i",
+       "kind": "number",
+       "label": "i ="
+      },
+      {
+       "id": "ans_ii",
+       "kind": "number",
+       "label": "ii ="
+      }
+     ],
+     "key": {
+      "ans_i": {
+       "value": "0.566",
+       "sf": 3
+      },
+      "ans_ii": {
+       "value": "0.320",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

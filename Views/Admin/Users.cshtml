@@ -1,0 +1,100 @@
+@model SmartSchoolAI.ViewModels.AdminUsersViewModel
+@using SmartSchoolAI.Services
+@{
+    ViewData["Title"] = T["Users"];
+    string RoleTone(string r) => r switch { "Admin" => "danger", "Teacher" => "primary", _ => "info" };
+}
+@section Styles { <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" /> }
+
+<div class="admin-head">
+  <div>
+    <h4 class="fw-bold"><a href="/Admin" class="text-muted fw-light">@T["Administration /"]</a> @T["Users"]</h4>
+    <div class="text-muted admin-scope">
+      @string.Join(" · ", Model.RoleCounts.OrderBy(k => k.Key).Select(k => UiText.Current == UiText.English ? $"{k.Value} {k.Key.ToLower()}{(k.Value == 1 ? "" : "s")}" : $"{T[k.Key + "s"]}: {k.Value}"))
+    </div>
+  </div>
+</div>
+
+@if (Model.ActiveInLabel is not null)
+{
+  <div class="alert alert-info py-2 small d-flex justify-content-between align-items-center" id="activeFilter">
+    <span><i class="bx bx-filter-alt me-1"></i>@Model.ActiveInLabel</span>
+    <a href="/Admin/Users?role=Student@(Model.ClassId is { } c0 ? $"&classId={c0}" : "")">@T["Show all students"]</a>
+  </div>
+}
+
+<details class="card card-body mb-3" id="addTeacher">
+  <summary class="fw-semibold"><i class="bx bx-user-plus me-1"></i>@T["Add a teacher"]</summary>
+  <form method="post" action="/Admin/CreateTeacher" class="row g-2 align-items-end mt-1">
+    @Html.AntiForgeryToken()
+    <div class="col-12 col-md-5"><label class="form-label small" for="newTeacherName">@T["Full name"]</label>
+      <input type="text" class="form-control form-control-sm" id="newTeacherName" name="fullName" maxlength="200" required /></div>
+    <div class="col-12 col-md-5"><label class="form-label small" for="newTeacherEmail">@T["Email"]</label>
+      <input type="email" class="form-control form-control-sm" id="newTeacherEmail" name="email" maxlength="200" required /></div>
+    <div class="col-12 col-md-2"><button type="submit" class="btn btn-sm btn-primary w-100">@T["Add"]</button></div>
+    <div class="col-12 small text-muted">@T["The teacher gets a temporary password, shown once, and chooses their own at the first sign-in."]</div>
+  </form>
+</details>
+
+<form method="get" class="card card-body mb-3" id="userFilters">
+  <div class="row g-2 align-items-end">
+    <div class="col-12 col-md-4"><label class="form-label small" for="q">@T["Search name or email"]</label>
+      <input type="search" class="form-control form-control-sm" id="q" name="q" value="@Model.Q" placeholder="@T["e.g. Amira or @school.uz"]" /></div>
+    <div class="col-6 col-md-2"><label class="form-label small" for="role">@T["Role"]</label>
+      <select class="form-select form-select-sm" id="role" name="role">
+        <option value="">@T["All roles"]</option>
+        @foreach (var r in new[] { "Student", "Teacher", "Admin" }) { <option value="@r" selected="@(r == Model.Role)">@T[r]</option> }
+      </select></div>
+    <div class="col-6 col-md-2"><label class="form-label small" for="status">@T["Status"]</label>
+      <select class="form-select form-select-sm" id="status" name="status">
+        <option value="">@T["Any"]</option>
+        <option value="active" selected="@(Model.Status == "active")">@T["Active"]</option>
+        <option value="inactive" selected="@(Model.Status == "inactive")">@T["Deactivated"]</option>
+        <option value="must-change" selected="@(Model.Status == "must-change")">@T["Must change password"]</option>
+      </select></div>
+    <div class="col-12 col-md-2"><label class="form-label small" for="classId">@T["Class"]</label>
+      <select class="form-select form-select-sm" id="classId" name="classId">
+        <option value="">@T["All classes"]</option>
+        @foreach (var c in Model.Classes) { <option value="@c.Id" selected="@(c.Id == Model.ClassId)">@c.Name</option> }
+      </select></div>
+    <div class="col-12 col-md-2 d-flex gap-2">
+      @if (Model.ActiveIn is not null) { <input type="hidden" name="activeIn" value="@Model.ActiveIn" /> }
+      <button class="btn btn-sm btn-primary flex-fill" type="submit">@T["Search"]</button>
+      <a class="btn btn-sm btn-outline-secondary" href="/Admin/Users">@T["Clear"]</a>
+    </div>
+  </div>
+</form>
+
+<div class="card">
+  @if (Model.Rows.Count == 0)
+  {
+    <div class="admin-empty" data-empty><i class="bx bx-user-x"></i>@T["No users match these filters."]</div>
+  }
+  else
+  {
+    <div class="table-responsive">
+      <table class="table admin-table mb-0" id="userTable">
+        <thead><tr><th>@T["Name"]</th><th>@T["Role"]</th><th>@T["Classes"]</th><th>@T["Last sign-in"]</th><th>@T["Status"]</th></tr></thead>
+        <tbody>
+          @foreach (var u in Model.Rows)
+          {
+            <tr data-user="@u.Id" data-email="@u.Email">
+              <td><a href="/Admin/Account/@u.Id" class="fw-semibold">@u.Name</a><div class="small text-muted">@u.Email</div></td>
+              <td><span class="badge bg-label-@RoleTone(u.Role)">@T[u.Role]</span></td>
+              <td class="small">
+                @if (u.Classes.Count == 0) { <span class="text-muted">—</span> }
+                else { @string.Join(", ", u.Classes.Take(3))@(u.Classes.Count > 3 ? $" +{u.Classes.Count - 3}" : "") }
+              </td>
+              <td class="small text-nowrap-sm">@SchoolTime.Show(u.LastLoginAt, "dd MMM yyyy, HH:mm", "Never")</td>
+              <td>
+                @if (u.IsActive) { <span class="badge bg-label-success">@T["Active"]</span> } else { <span class="badge bg-label-secondary">@T["Deactivated"]</span> }
+                @if (u.MustChangePassword) { <span class="badge bg-label-warning ms-1">@T["Must change password"]</span> }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <partial name="_Pager" model="Model.Page" />
+  }
+</div>

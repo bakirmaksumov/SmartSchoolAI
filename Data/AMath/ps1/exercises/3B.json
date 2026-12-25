@@ -1,0 +1,558 @@
+{
+ "chapter": "ps1-variation",
+ "exercise": "3B",
+ "section": "3.3",
+ "version": 1,
+ "title": "Exercise 3B",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 3,
+  "exercise": "Exercise 3B",
+  "printed": [
+   69,
+   72
+  ],
+  "pdf": [
+   81,
+   84
+  ],
+  "answers": {
+   "printed": [
+    229
+   ],
+   "pdf": [
+    241
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Find the mean and the standard deviation for these sets of numbers.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$27, 43, 29, 34, 53, 37, 19$ and $58$.",
+     "answer": "$\\text{Mean} = 37.5$, $\\text{SD} = 12.4$",
+     "inputs": [
+      {
+       "id": "mean",
+       "kind": "number",
+       "label": "Mean ="
+      },
+      {
+       "id": "sd",
+       "kind": "number",
+       "label": "SD ="
+      }
+     ],
+     "key": {
+      "mean": {
+       "value": "37.5",
+       "sf": 3
+      },
+      "sd": {
+       "value": "12.4",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$6.2, -8.5, 7.7, -4.3, 13.5$ and $-11.9$.",
+     "answer": "$\\text{Mean} = 0.45$, $\\text{SD} = 9.23$",
+     "inputs": [
+      {
+       "id": "mean",
+       "kind": "number",
+       "label": "Mean ="
+      },
+      {
+       "id": "sd",
+       "kind": "number",
+       "label": "SD ="
+      }
+     ],
+     "key": {
+      "mean": {
+       "value": "0.45"
+      },
+      "sd": {
+       "value": "9.23",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Last term Abraham sat three tests in each of his science subjects. His raw percentage marks for the tests, in the order they were completed, are listed.\n\n$$\\begin{array}{|c|c|c|}\\hline \\text{Biology} & \\text{Chemistry} & \\text{Physics} \\\\ \\hline 21\\text{ }33\\text{ }45 & 41\\text{ }53\\text{ }65 & 51\\text{ }63\\text{ }75 \\\\ \\hline\\end{array}$$",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "Calculate the variance of Abraham's marks in each of the three subjects.",
+     "answer": "$\\text{Var}(B) = \\text{Var}(C) = \\text{Var}(P) = 96$",
+     "inputs": [
+      {
+       "id": "varB",
+       "kind": "number",
+       "label": "Var(Biology) ="
+      },
+      {
+       "id": "varC",
+       "kind": "number",
+       "label": "Var(Chemistry) ="
+      },
+      {
+       "id": "varP",
+       "kind": "number",
+       "label": "Var(Physics) ="
+      }
+     ],
+     "key": {
+      "varB": {
+       "value": "96"
+      },
+      "varC": {
+       "value": "96"
+      },
+      "varP": {
+       "value": "96"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "Comment on the three values obtained in part a. Do the same comments apply to Abraham's mean mark for the tests in the three subjects? Justify your answer.",
+     "answer": "The three values are identical.\nNo; mean marks are not identical ($B = 33, C = 53$ and $P = 63$).",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "The following table shows the number of pets owned by each of $35$ families.\n\n$$\\begin{array}{|l|c|c|c|c|c|c|}\\hline \\text{No. pets} & 0 & 1 & 2 & 3 & 4 & 5 \\\\ \\hline \\text{No. families (f)} & 6 & 12 & 9 & 4 & 3 & 1 \\\\ \\hline\\end{array}$$\n\nFind the mean and variance of the number of pets.",
+   "parts": [
+    {
+     "id": "q3",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\text{Mean} = 1\\frac{24}{35}$ or $1.69$; $\\text{variance} = 1.64$",
+     "inputs": [
+      {
+       "id": "mean",
+       "kind": "number",
+       "label": "Mean ="
+      },
+      {
+       "id": "var",
+       "kind": "number",
+       "label": "Variance ="
+      }
+     ],
+     "key": {
+      "mean": {
+       "value": "59/35"
+      },
+      "var": {
+       "value": "1.64",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "The numbers of cobs produced by $360$ maize plants are shown in the following table.\n\n$$\\begin{array}{|l|c|c|c|c|c|}\\hline \\text{No. cobs} & 0 & 1 & 2 & 3 & 4 \\\\ \\hline \\text{No. plants (f)} & 11 & 75 & 185 & 81 & 8 \\\\ \\hline\\end{array}$$",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "Calculate the mean and the standard deviation.",
+     "answer": "$\\text{Mean} = 2$; $\\text{SD} = 0.803$",
+     "inputs": [
+      {
+       "id": "mean",
+       "kind": "number",
+       "label": "Mean ="
+      },
+      {
+       "id": "sd",
+       "kind": "number",
+       "label": "SD ="
+      }
+     ],
+     "key": {
+      "mean": {
+       "value": "2"
+      },
+      "sd": {
+       "value": "0.803",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "Find the interquartile range and give an example of what it tells us about this dataset that the standard deviation does not tell us.",
+     "answer": "$Q_1 = Q_3 = 2$, so $\\text{IQR} = 0$.\nThat the middle 50% of the values are identical.",
+     "inputs": [
+      {
+       "id": "iqr",
+       "kind": "number",
+       "label": "IQR ="
+      }
+     ],
+     "key": {
+      "iqr": {
+       "value": "0"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "The times spent, in minutes, by $30$ girls and by $40$ boys on an assignment are detailed in the following table.\n\n$$\\begin{array}{|l|c|c|c|c|}\\hline \\text{Time spent (min)} & 20- & 30- & 40- & 60-80 \\\\ \\hline \\text{No. girls (f)} & 6 & 14 & 7 & 3 \\\\ \\hline \\text{No. boys (f)} & 15 & 11 & 7 & 7 \\\\ \\hline\\end{array}$$",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "For the boys and for the girls, calculate estimates of the mean and standard deviation.",
+     "answer": "Girls: $\\text{mean} = 40$, $\\text{SD} = 13.0 \\text{ min}$\nBoys: $\\text{mean} = 40$, $\\text{SD} = 16.3 \\text{ min}$",
+     "inputs": [
+      {
+       "id": "mean_g",
+       "kind": "number",
+       "label": "Girls' mean ="
+      },
+      {
+       "id": "sd_g",
+       "kind": "number",
+       "label": "Girls' SD ="
+      },
+      {
+       "id": "mean_b",
+       "kind": "number",
+       "label": "Boys' mean ="
+      },
+      {
+       "id": "sd_b",
+       "kind": "number",
+       "label": "Boys' SD ="
+      }
+     ],
+     "key": {
+      "mean_g": {
+       "value": "40"
+      },
+      "sd_g": {
+       "value": "13.0",
+       "sf": 3
+      },
+      "mean_b": {
+       "value": "40"
+      },
+      "sd_b": {
+       "value": "16.3",
+       "sf": 3
+      }
+     }
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "It is required to make a comparison between the times spent by the two groups.\n(i) What do the means tell us about the times spent?\n(ii) Use the standard deviations to compare the times spent by the two groups.",
+     "answer": "i On average, the times spent were very similar.\nii Times spent by boys are more varied than times spent by girls.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "The lengths, correct to the nearest centimetre, of $50$ rods are given in the following table.\n\n$$\\begin{array}{|l|c|c|c|c|}\\hline \\text{Length (cm)} & 15-17 & 18-24 & 25-29 & 30-37 \\\\ \\hline \\text{No. rods (f)} & 13 & 18 & 11 & 8 \\\\ \\hline\\end{array}$$\n\nCalculate an estimate of the standard deviation of the lengths.",
+   "parts": [
+    {
+     "id": "q6",
+     "label": "",
+     "prompt": "",
+     "answer": "$5.94 \\text{ cm}$",
+     "inputs": [
+      {
+       "id": "sd",
+       "kind": "number",
+       "label": "SD ="
+      }
+     ],
+     "key": {
+      "sd": {
+       "value": "5.94",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "For the dataset denoted by $x$ in the following table, $k$ is a constant.\n\n$$\\begin{array}{|l|c|c|c|c|c|c|}\\hline x & 15 & 16 & 17 & 18 & 19 & 20 \\\\ \\hline f & 2k & k+5 & k-3 & 10 & 8 & 3 \\\\ \\hline\\end{array}$$\n\nFind the value of $k$ and calculate the variance of $x$, given that $\\bar{x} = 17$.",
+   "parts": [
+    {
+     "id": "q7",
+     "label": "",
+     "prompt": "",
+     "answer": "$k = 6; \\text{Var}(x) = 2.72$",
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      },
+      {
+       "id": "var",
+       "kind": "number",
+       "label": "Var(x) ="
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "6"
+      },
+      "var": {
+       "value": "2.72",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "The following table illustrates the heights, in centimetres, of $150$ children.\n\n$$\\begin{array}{|c|c|}\\hline \\text{Height (cm)} & \\text{No. children (f)} \\\\ \\hline 140 \\text{ up to } 144 & a \\\\ \\hline 144 \\text{ up to } 150 & b \\\\ \\hline 150 \\text{ up to } 160 & 69 \\\\ \\hline 160 \\text{ up to } 165 & 28 \\\\ \\hline\\end{array}$$",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "Given that a calculated estimate of the mean height is exactly $153.14\\text{ cm}$, show that $142a + 147b = 7726$, and evaluate $a$ and $b$.",
+     "answer": "$a = 13, b = 40$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "13"
+      },
+      "b": {
+       "value": "40"
+      }
+     }
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "Calculate an estimate of the standard deviation of the heights.",
+     "answer": "$6.23 \\text{ cm}$",
+     "inputs": [
+      {
+       "id": "sd",
+       "kind": "number",
+       "label": "SD ="
+      }
+     ],
+     "key": {
+      "sd": {
+       "value": "6.23",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": "PS",
+   "stem": "Kristina plans to raise money for charity. Her plan is to walk $217\\text{ km}$ in $7$ days so that she walks $k + 2n - n^2\\text{ km}$ on the $n$th day. Find the standard deviation of the daily distances she plans to walk, and compare this with the interquartile range.",
+   "parts": [
+    {
+     "id": "q9",
+     "label": "",
+     "prompt": "",
+     "answer": "$k = 43; \\text{SD} = 12.5 \\text{ km}; \\text{IQR} = 24 \\text{ km}; \\text{IQR} \\approx 2 \\times \\text{SD}$",
+     "inputs": [
+      {
+       "id": "sd",
+       "kind": "number",
+       "label": "SD ="
+      },
+      {
+       "id": "iqr",
+       "kind": "number",
+       "label": "IQR ="
+      }
+     ],
+     "key": {
+      "sd": {
+       "value": "12.5",
+       "sf": 3
+      },
+      "iqr": {
+       "value": "24"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": "PS",
+   "stem": "The mass of waste produced by a school during its three $13$-week terms is given in tonnes, correct to 2 decimal places, in the following table.\n\n$$\\begin{array}{|l|c|c|c|c|}\\hline \\text{Mass of waste (tonnes)} & 0.15-0.29 & 0.30-0.86 & 0.87-1.35 & 1.36-2.00 \\\\ \\hline \\text{No. weeks (f)} & 5 & 8 & 20 & 6 \\\\ \\hline\\end{array}$$",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "Calculate estimates of the mean and standard deviation of the mass of waste produced per week, giving both answers correct to 2 decimal places",
+     "answer": "$\\text{Mean} = 0.97 \\text{ t}; \\text{SD} = 0.44 \\text{ t}$",
+     "inputs": [
+      {
+       "id": "mean",
+       "kind": "number",
+       "label": "Mean ="
+      },
+      {
+       "id": "sd",
+       "kind": "number",
+       "label": "SD ="
+      }
+     ],
+     "key": {
+      "mean": {
+       "value": "0.97"
+      },
+      "sd": {
+       "value": "0.44"
+      }
+     }
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "No waste is produced in the $13$ weeks of the year that the school is closed. If this additional data is included in the calculations, what effect does it have on the mean and on the standard deviation?",
+     "answer": "Mean decreases to $0.73 \\text{ t}$; SD increases to $0.57 \\text{ t}$.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": "PS",
+   "stem": "The ages, in whole numbers of years, of a hotel's $50$ staff are given in the following table. Calculated estimates of the mean and variance are $37.32$ and $69.1176$, respectively.\n\n$$\\begin{array}{|l|c|c|c|c|}\\hline \\text{Age (years)} & 23-30 & 31-37 & 38-45 & 46-59 \\\\ \\hline \\text{No. staff (f)} & 14 & x & y & 6 \\\\ \\hline\\end{array}$$\n\nExactly 1 year after these calculations were made, Gudrun became the 51st staff member and the mean age became exactly $38$ years. Find Gudrun's age on the day of her recruitment, and determine what effect this had on the variance of the staff's ages. What assumptions must be made to justify your answers?",
+   "parts": [
+    {
+     "id": "q11",
+     "label": "",
+     "prompt": "",
+     "answer": "$x = 12, y = 18$\nGudrun is $22 \\text{ years old}$.\nVariance increases from $69.12$ to $72.88 \\text{ years}^2$.\nNone of the original $50$ staff have been replaced.",
+     "inputs": [
+      {
+       "id": "age",
+       "kind": "number",
+       "label": "Gudrun's age ="
+      }
+     ],
+     "key": {
+      "age": {
+       "value": "22"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": "P",
+   "stem": "Refer to the following diagram. In position 1, a $10$-metre rod is placed $10$ metres from a fixed point, $P$. Six small discs, $A$ to $F$, are evenly spaced along the length of the rod. The rod is rotated anti-clockwise about its centre by $\\alpha = 30^\\circ$ to position 2. The distances from $P$ to the discs are denoted by $x$.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/3B-q12.png",
+     "alt": "Diagram showing a rod in two positions."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "a",
+     "prompt": "What effect does the $30^\\circ$ rotation have on values of $x$? Investigate this by first considering the effect on the average distance from $P$ to the discs.",
+     "answer": "Mean decreases by $11.6\\text{ cm}$.\nMedian decreases by $40.3\\text{ cm}$.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q12b",
+     "label": "b",
+     "prompt": "Find two values that can be used as measures of the change in the variation of $x$ caused by the rotation.",
+     "answer": "SD increases by $116\\text{ cm}$.\nIQR increases by $216\\text{ cm}$.\n(Range increases by $344\\text{ cm}$.)",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q12c",
+     "label": "c",
+     "prompt": "Use the values obtained in parts a and b to summarise the changes in the distances from $P$ to the discs caused by the rotation.",
+     "answer": "Discs get closer to $P$, but distances become more varied.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q12d",
+     "label": "d",
+     "prompt": "Can you prove that $\\Sigma x^2$ is constant for all values of $\\alpha$? (Hint: to do this, you need only to show that $\\Sigma x^2$ is constant for $0^\\circ < \\alpha < 90^\\circ$).",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  }
+ ]
+}

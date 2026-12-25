@@ -1,11 +1,11 @@
 @{
-    ViewData["Title"] = "Create Class";
+    ViewData["Title"] = T["Create Class"];
 }
 
 <div class="row mb-4">
   <div class="col">
     <h4 class="fw-bold py-3 mb-0">
-      <span class="text-muted fw-light">SmartSchool AI / <a href="/Classes">My Classes</a> /</span> Create
+      <span class="text-muted fw-light">SmartSchool AI / <a href="/Classes">@T["My Classes"]</a> /</span> @T["Create"]
     </h4>
   </div>
 </div>
@@ -14,7 +14,7 @@
   <div class="col-md-8 col-lg-6">
     <div class="card">
       <div class="card-header">
-        <h5 class="mb-0"><i class="bx bx-group me-2"></i>New Class</h5>
+        <h5 class="mb-0"><i class="bx bx-group me-2"></i>@T["New Class"]</h5>
       </div>
       <div class="card-body">
 
@@ -29,30 +29,30 @@
           @Html.AntiForgeryToken()
 
           <div class="mb-3">
-            <label class="form-label">Class Name <span class="text-danger">*</span></label>
+            <label class="form-label">@T["Class Name"] <span class="text-danger">*</span></label>
             <input type="text" class="form-control" name="name"
-                   placeholder="e.g. 8A — Algebra" required autofocus />
+                   placeholder="@T["e.g. 8A — Algebra"]" required autofocus />
           </div>
 
           <div class="row">
             <div class="col-md-6 mb-3">
-              <label class="form-label">Subject <span class="text-danger">*</span></label>
+              <label class="form-label">@T["Subject"] <span class="text-danger">*</span></label>
               <input type="text" class="form-control" name="subject"
-                     placeholder="e.g. Mathematics" required />
+                     placeholder="@T["e.g. Mathematics"]" required />
             </div>
             <div class="col-md-6 mb-3">
-              <label class="form-label">Grade Level</label>
+              <label class="form-label">@T["Grade Level"]</label>
               <select class="form-select" name="gradeLevel">
                 @for (int i = 1; i <= 12; i++)
                 {
-                  <option value="@i">Grade @i</option>
+                  <option value="@i">@T["Grade {0}", i]</option>
                 }
               </select>
             </div>
           </div>
 
           <div class="mb-4">
-            <label class="form-label">Academic Year</label>
+            <label class="form-label">@T["Academic Year"]</label>
             <select class="form-select" name="academicYear">
               <option value="2025-2026">2025–2026</option>
               <option value="2026-2027">2026–2027</option>
@@ -61,9 +61,9 @@
 
           <div class="d-flex gap-2">
             <button type="submit" class="btn btn-primary">
-              <i class="bx bx-save me-1"></i> Create Class
+              <i class="bx bx-save me-1"></i> @T["Create Class"]
             </button>
-            <a href="/Classes" class="btn btn-outline-secondary">Cancel</a>
+            <a href="/Classes" class="btn btn-outline-secondary">@T["Cancel"]</a>
           </div>
         </form>
 

@@ -1,0 +1,321 @@
+{
+ "chapter": "ps1-permutations-combinations",
+ "exercise": "5A",
+ "section": null,
+ "version": 1,
+ "title": "Exercise 5A",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 5,
+  "exercise": "Exercise 5A",
+  "printed": [
+   124,
+   127
+  ],
+  "pdf": [
+   136,
+   139
+  ],
+  "answers": {
+   "printed": [
+    234,
+    235
+   ],
+   "pdf": [
+    246,
+    247
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Without using a calculator, find the value of:",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$\\dfrac{5!}{3!}$",
+     "answer": "$20$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "20"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$\\dfrac{4!}{2!} - 3!$",
+     "answer": "$6$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "6"
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$7 \\times 4! + 21 \\times 3!$",
+     "answer": "$294$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "294"
+      }
+     }
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "$\\dfrac{10!}{8!} + \\dfrac{9!}{7!}$",
+     "answer": "$162$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "162"
+      }
+     }
+    },
+    {
+     "id": "q1e",
+     "label": "e",
+     "prompt": "$\\dfrac{20!}{18!} - \\dfrac{13!}{11!}$",
+     "answer": "$224$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "224"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Use your calculator to find the smallest value of $n$ for which:",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "$n! > 1000\\,000$",
+     "answer": "$10$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "n="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "10"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "$5! \\times 6! < n!$",
+     "answer": "$9$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "n="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "9"
+      }
+     }
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "$(n!)! > 10^{20}$",
+     "answer": "$4$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "n="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Use your calculator to find the largest value of $n$ for which:",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "$\\dfrac{n!}{500\\,000} < 80$",
+     "answer": "$11$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "n="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "11"
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "$1.5 \\times 10^{12} - n! > 0$",
+     "answer": "$15$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "n="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "15"
+      }
+     }
+    },
+    {
+     "id": "q3c",
+     "label": "c",
+     "prompt": "$\\dfrac{n!}{(n - 2)!} < 500$",
+     "answer": "$22$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "n="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "22"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "Express, in as many different ways as possible, the numbers $144$, $252$ and $1\\frac{1}{2}$ in the form $\\dfrac{a! \\times b!}{c!}$, where none of $a$, $b$ or $c$ is equal to $0$ or to $1$.",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "",
+     "prompt": "",
+     "answer": "E.g. $144 = \\dfrac{9! \\times 2!}{7!}$; $252 = \\dfrac{7! \\times 3!}{5!}$; $1\\frac{1}{2} = \\dfrac{15! \\times 4!}{16!}$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "Express the area of a $53\\text{ cm}$ by $52\\text{ cm}$ rectangle using factorials.",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\dfrac{53!}{51!}\\text{ cm}^2$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "Two cubical boxes measure $25\\text{ cm}$ by $24\\text{ cm}$ by $23\\text{ cm}$, and $8\\text{ cm}$ by $7\\text{ cm}$ by $6\\text{ cm}$. Express the difference between their volumes using factorials.",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\dfrac{25!}{22!} - \\dfrac{8!}{5!}\\text{ cm}^3$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "Eight children each have seven boxes of six eggs and each egg is worth $\\$0.09$. Write the total value of all these eggs in dollars, using factorials.",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "",
+     "prompt": "",
+     "answer": "E.g. $\\$\\dfrac{9!}{5!(5! - 4! + 2! + 2!)}$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  }
+ ]
+}

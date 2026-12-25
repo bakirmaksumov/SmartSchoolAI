@@ -1,0 +1,161 @@
+{
+ "glossary": {
+  "simultaneous equations": {
+   "uz": "tenglamalar sistemasi",
+   "ru": "система уравнений"
+  },
+  "fair (coin, die)": {
+   "uz": "simmetrik (tanga, kubik)",
+   "ru": "правильный (монета, кубик)"
+  },
+  "tree diagram": {
+   "uz": "daraxt diagrammasi",
+   "ru": "дерево вероятностей"
+  },
+  "Venn diagram": {
+   "uz": "Venn diagrammasi",
+   "ru": "диаграмма Венна"
+  },
+  "arrangement": {
+   "uz": "o‘rinlashtirish",
+   "ru": "размещение"
+  },
+  "probability": {
+   "uz": "ehtimollik",
+   "ru": "вероятность"
+  },
+  "die (dice)": {
+   "uz": "o‘yin kubigi",
+   "ru": "игральная кость"
+  },
+  "fewer than": {
+   "uz": "dan kam",
+   "ru": "меньше"
+  },
+  "frequency": {
+   "uz": "chastota",
+   "ru": "частота"
+  },
+  "at random": {
+   "uz": "tasodifiy ravishda",
+   "ru": "случайным образом"
+  },
+  "more than": {
+   "uz": "dan ko‘p",
+   "ru": "больше"
+  },
+  "equation": {
+   "uz": "tenglama",
+   "ru": "уравнение"
+  },
+  "at least": {
+   "uz": "kamida",
+   "ru": "не менее"
+  },
+  "outcome": {
+   "uz": "elementar hodisa",
+   "ru": "элементарное событие (исход)"
+  },
+  "circle": {
+   "uz": "aylana",
+   "ru": "окружность"
+  },
+  "solve": {
+   "uz": "yechmoq",
+   "ru": "решить"
+  },
+  "state": {
+   "uz": "yozing (ko‘rsating)",
+   "ru": "укажите"
+  },
+  "event": {
+   "uz": "hodisa",
+   "ru": "событие"
+  },
+  "data": {
+   "uz": "ma’lumotlar",
+   "ru": "данные"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t07889": "Four quality-control officers were asked to test 1214 randomly selected electronic components from a company’s production line, and to report the proportions that they found to be defective. The proportions reported were: ⟦0⟧, ⟦1⟧, ⟦2⟧ and ⟦3⟧. These figures confirm what the manager thought; that about ⟦4⟧ of the components produced are defective.",
+  "t07890": "Of the 7150 components that will be produced next month, approximately how many does the manager expect to be defective?",
+  "t07891": "Three referees are needed at an international tournament and there are 12 to choose from: three from Bosnia, four from Chad and five from Denmark. If the referees are selected at random, find the probability that at least two of them are from the same country.",
+  "t07892": "The diagram opposite gives details about a company’s 115 employees. For example, it employs four unqualified, part-time females. Two employees are selected at random. Find the probability that:",
+  "t07893": "A diagram of 115 employees split into part-time/full-time (columns), male/female (rows), with an inner box for unqualified employees: male part-time 10 qualified and 7 unqualified, male full-time 42 and 3, female part-time 16 and 4, female full-time 33 and 2",
+  "t07894": "Part-time",
+  "t07895": "Full-time",
+  "t07896": "Male",
+  "t07897": "Female",
+  "t07898": "Unqualified",
+  "t07899": "one is a qualified male and the other is an unqualified female",
+  "t07900": "both are unqualified, given that neither is employed part-time.",
+  "t07901": "80 full-time, 5 unqualified: ⟦0⟧.",
+  "t07902": "The numbers of books read in the past 3 months by the members of a reading club are shown in the following table.",
+  "t07903": "Find the probability that three randomly selected members have all read fewer than eight books, given that they have all read more than four books.",
+  "t07904": "32 members read more than four, 22 of them fewer than eight: ⟦0⟧.",
+  "t07905": "When they are switched on, certain small devices independently produce outputs of 1, 2 or 3 volts with respective probabilities of 0.3, 0.6 and 0.1. Find the probability that three of these devices produce an output with a sum of 5 or 6 volts.",
+  "t07906": "Sum 5: (1, 1, 3) and (1, 2, 2) arrangements; sum 6: (2, 2, 2), (1, 2, 3): total 0.675.",
+  "t07907": "One hundred people are attending a conference. The following Venn diagram shows how many are male (⟦0⟧), have brown eyes (⟦1⟧) and are right-handed (⟦2⟧).",
+  "t07908": "A Venn diagram for 100 people with circles M (47 in total), BE (55) and RH (87); 39 are in all three",
+  "t07909": "BE",
+  "t07910": "RH",
+  "t07911": "Given that there are 43 males with brown eyes, 42 right-handed males and 46 right-handed people with brown eyes, copy and complete the Venn diagram.",
+  "t07912": "M only:",
+  "t07913": "M and BE only:",
+  "t07914": "BE only:",
+  "t07915": "M and RH only:",
+  "t07916": "BE and RH only:",
+  "t07917": "RH only:",
+  "t07918": "none:",
+  "t07919": "M∩BE only 4, M∩RH only 3, BE∩RH only 7; then M only 1, BE only 5, RH only 38, none 3.",
+  "t07920": "Two attendees are selected at random. Find the probability that they are both females who are not right-handed",
+  "t07921": "8 such females: ⟦0⟧.",
+  "t07922": "exactly one of them is right-handed, given that neither of them have brown eyes.",
+  "t07923": "45 without brown eyes, 41 right-handed: ⟦0⟧.",
+  "t07924": "A student travels to college by either of two routes, ⟦0⟧ or ⟦1⟧. The probability that they use route ⟦2⟧ is 0.3, and the probability that they are passed by a bus on their way to college on any particular day is 0.034. They are twice as likely to be passed by a bus when they use route ⟦3⟧ as when they use route ⟦4⟧.",
+  "t07925": "A tree diagram: route A with probability 0.3 then Bus with probability x or No bus; route B with probability 0.7 then Bus with probability y or No bus",
+  "t07926": "Bus",
+  "t07927": "No bus",
+  "t07928": "Use the tree diagram opposite to form and solve a pair of simultaneous equations in ⟦0⟧ and ⟦1⟧.",
+  "t07929": "Find the probability that the student uses route ⟦0⟧, given that they are not passed by a bus on their way to college.",
+  "t07930": "Two ordinary fair dice are rolled. If the first shows a number less than 3, then the score is the mean of the numbers obtained; otherwise the score is equal to half the absolute (non-negative) difference between the numbers obtained. Find the probability that the score is:",
+  "t07931": "positive",
+  "t07932": "Zero only for equal numbers with the first die ≥ 3 (4 outcomes): ⟦0⟧.",
+  "t07933": "greater than 1, given that it is less than 2",
+  "t07934": "By listing the 36 outcomes: ⟦0⟧.",
+  "t07935": "less than 2, given that it is greater than 1.",
+  "t07936": "By listing the 36 outcomes: ⟦0⟧.",
+  "t07937": "Three friends, Rick, Brenda and Ali, go to a football match but forget to say which entrance to the ground they will meet at. There are four entrances, ⟦0⟧, ⟦1⟧, ⟦2⟧ and ⟦3⟧. Each friend chooses an entrance independently. The probability that Rick chooses entrance ⟦4⟧ is ⟦5⟧. The probabilities that he chooses entrances ⟦6⟧, ⟦7⟧ or ⟦8⟧ are all equal. Brenda is equally likely to choose any of the four entrances. The probability that Ali chooses entrance ⟦9⟧ is ⟦10⟧ and the probability that he chooses entrance ⟦11⟧ is ⟦12⟧. The probabilities that he chooses the other two entrances are equal.",
+  "t07938": "Find the probability that at least 2 friends will choose entrance ⟦0⟧.",
+  "t07939": "Find the probability that the three friends will all choose the same entrance.",
+  "t07940": "Sum over entrances of the products: ⟦0⟧.",
+  "t07941": "Maria chooses toast for her breakfast with probability 0.85. If she does not choose toast then she has a bread roll. If she chooses toast then the probability that she will have jam on it is 0.8. If she has a bread roll then the probability that she will have jam on it is 0.4.",
+  "t07942": "Draw a fully labelled tree diagram to show this information.",
+  "t07943": "Describe your tree: branches and probabilities",
+  "t07944": "B1 first branches toast 0.85, roll 0.15. B1 second branches with 0.8, 0.2 and 0.4, 0.6, all labelled.",
+  "t07945": "Toast 0.85 / roll 0.15; then jam 0.8 / no jam 0.2 after toast, jam 0.4 / no jam 0.6 after a roll.",
+  "t07946": "Given that Maria did not have jam for breakfast, find the probability that she had toast.",
+  "t07947": "Ronnie obtained data about the gross domestic product (GDP) and the birth rate for 170 countries. He classified each GDP and each birth rate as either ‘low’, ‘medium’ or ‘high’. The table shows the number of countries in each category. One of these countries is chosen at random.",
+  "t07948": "Find the probability that the country chosen has a medium GDP.",
+  "t07949": "Find the probability that the country chosen has a low birth rate, given that it does not have a medium GDP.",
+  "t07950": "State with a reason whether or not the events ‘the country chosen has a high GDP’ and ‘the country chosen has a high birth rate’ are exclusive.",
+  "t07951": "Exclusive: no country has both (frequency 0)",
+  "t07952": "Not exclusive",
+  "t07953": "Independent",
+  "t07954": "Yes: P(high GDP and high birth rate) = 0.",
+  "t07955": "One country is chosen at random from those countries which have a medium GDP and then a different country is chosen at random from those which have a medium birth rate. Find the probability that both countries chosen have a medium GDP and a medium birth rate.",
+  "t07956": "Three boxes, A, B and C, each contain orange balls and blue balls, as shown.",
+  "t07957": "Three boxes of balls: box A has 3 blue and 2 orange, box B has 2 blue and 2 orange, box C has 2 blue and 3 orange (filled = blue, hollow = orange)",
+  "t07958": "box A",
+  "t07959": "box B",
+  "t07960": "box C",
+  "t07961": "● blue   ○ orange",
+  "t07962": "A girl selects a ball at random from a randomly selected box. Given that she selects a blue ball, find the probability that it is from box C.",
+  "t07963": "A boy randomly selects one ball from each box. Given that he selects exactly one blue ball, find the probability that it is from box A."
+ }
+}

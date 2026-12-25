@@ -1,0 +1,257 @@
+{
+ "glossary": {
+  "segment (of a circle)": {
+   "uz": "segment",
+   "ru": "сегмент"
+  },
+  "tangent (to a curve)": {
+   "uz": "urinma",
+   "ru": "касательная"
+  },
+  "quadratic formula": {
+   "uz": "kvadrat tenglama ildizlari formulasi",
+   "ru": "формула корней квадратного уравнения"
+  },
+  "distinct roots": {
+   "uz": "turli ildizlar",
+   "ru": "различные корни"
+  },
+  "repeated root": {
+   "uz": "karrali ildiz",
+   "ru": "кратный корень"
+  },
+  "turning point": {
+   "uz": "burilish nuqtasi",
+   "ru": "точка поворота"
+  },
+  "straight line": {
+   "uz": "to‘g‘ri chiziq",
+   "ru": "прямая"
+  },
+  "tangent (tan)": {
+   "uz": "tangens",
+   "ru": "тангенс"
+  },
+  "discriminant": {
+   "uz": "diskriminant",
+   "ru": "дискриминант"
+  },
+  "substitution": {
+   "uz": "o‘rniga qo‘yish",
+   "ru": "подстановка"
+  },
+  "coefficient": {
+   "uz": "koeffitsiyent",
+   "ru": "коэффициент"
+  },
+  "coordinates": {
+   "uz": "koordinatalar",
+   "ru": "координаты"
+  },
+  "inequality": {
+   "uz": "tengsizlik",
+   "ru": "неравенство"
+  },
+  "expression": {
+   "uz": "ifoda",
+   "ru": "выражение"
+  },
+  "real roots": {
+   "uz": "haqiqiy ildizlar",
+   "ru": "действительные корни"
+  },
+  "factorise": {
+   "uz": "ko‘paytuvchilarga ajratmoq",
+   "ru": "разложить на множители"
+  },
+  "intercept": {
+   "uz": "o‘q bilan kesishish nuqtasi",
+   "ru": "точка пересечения с осью"
+  },
+  "parameter": {
+   "uz": "parametr",
+   "ru": "параметр"
+  },
+  "equation": {
+   "uz": "tenglama",
+   "ru": "уравнение"
+  },
+  "constant": {
+   "uz": "o‘zgarmas",
+   "ru": "постоянная"
+  },
+  "interval": {
+   "uz": "oraliq",
+   "ru": "промежуток"
+  },
+  "distance": {
+   "uz": "masofa",
+   "ru": "расстояние"
+  },
+  "integer": {
+   "uz": "butun son",
+   "ru": "целое число"
+  },
+  "vertex": {
+   "uz": "uch (parabola uchi)",
+   "ru": "вершина"
+  },
+  "domain": {
+   "uz": "aniqlanish sohasi",
+   "ru": "область определения"
+  },
+  "solve": {
+   "uz": "yechmoq",
+   "ru": "решить"
+  },
+  "curve": {
+   "uz": "egri chiziq",
+   "ru": "кривая"
+  },
+  "marks": {
+   "uz": "ballar",
+   "ru": "баллы"
+  },
+  "root": {
+   "uz": "ildiz",
+   "ru": "корень"
+  },
+  "term": {
+   "uz": "had",
+   "ru": "член"
+  }
+ },
+ "texts": {
+  "t09915": "⟦0⟧ gives −2, 0 and 2. The repeated zero counts once.",
+  "t09916": "Read the turning point from a square",
+  "t09917": "Location and value",
+  "t09918": "The squared distance ⟦0⟧ is smallest at x = h. If a is positive the minimum value is k. If a is negative the square is subtracted and the maximum value is k. The axis of symmetry is x = h.",
+  "t09919": "Check the allowed inputs",
+  "t09920": "A practical model may restrict x to a segment or to integers. Check whether h is allowed. On a closed interval compare the vertex, when it lies inside, with both endpoints.",
+  "t09921": "Optimise on a restricted interval",
+  "t09922": "A device has output ⟦0⟧ for ⟦1⟧. Find its maximum and minimum outputs.",
+  "t09923": "Complete the square. The graph opens downwards and its vertex is inside the interval.",
+  "t09924": "At x = 3 the squared distance vanishes, so 23 is the maximum.",
+  "t09925": "With a downward-opening curve the minimum over this interval occurs at an endpoint. Comparing them gives a minimum of 5 at x = 0.",
+  "t09926": "For ⟦0⟧, give the location and value of the minimum.",
+  "t09927": "x at minimum",
+  "t09928": "Minimum value",
+  "t09929": "The bracket must vanish.",
+  "t09930": "At x = −2 the square is zero. All other values increase f.",
+  "t09931": "Find the maximum of ⟦0⟧ on ⟦1⟧.",
+  "t09932": "Which allowed x is nearest to 5?",
+  "t09933": "At x = 3 the squared distance is 4, giving ⟦0⟧.",
+  "t09934": "Two inputs give the same output for a quadratic with axis x = 4. One is x = 1. What is the other?",
+  "t09935": "Reflect the input across the axis.",
+  "t09936": "The input 1 lies three units to the left. Three units to the right gives 7.",
+  "t09937": "Seats are sold in whole rows. If profit is ⟦0⟧, what is the largest possible profit for a whole number of rows?",
+  "t09938": "Profit",
+  "t09939": "Compare the two integers nearest the vertex.",
+  "t09940": "Both 4 and 5 are half a unit from 4.5. The attainable profit is 200 − 0.25 = 199.75.",
+  "t09941": "The sign inside the bracket",
+  "t09942": "“The vertex of ⟦0⟧ is (4,7).”",
+  "t09943": "Which x-coordinate makes the bracket zero?",
+  "t09944": "Solve x + 4 = 0.",
+  "t09945": "At x = −4, y is 7. The negative outside makes this vertex a maximum.",
+  "t09946": "Give the x-coordinate and value of the maximum of ⟦0⟧.",
+  "t09947": "Complete the square or find the symmetry line.",
+  "t09948": "⟦0⟧ reaches 6 at x = 4.",
+  "t09949": "Use roots to divide a number line",
+  "t09950": "Build a sign chart",
+  "t09951": "Move everything to one side. Find the real roots and mark them in increasing order. A continuous quadratic can only change sign at a root, so one test input in each open interval determines the sign throughout that interval.",
+  "t09952": "Decide on the boundary",
+  "t09953": "Include a root when equality is allowed. At a repeated root the graph touches the axis and the sign on the two adjacent intervals is the same. Check the leading coefficient before deciding which intervals work.",
+  "t09954": "A negative coefficient changes the sign pattern",
+  "t09955": "Solve ⟦0⟧ and justify the endpoints.",
+  "t09956": "The roots −2 and 3 divide the line into three intervals.",
+  "t09957": "The middle interval has positive values. The two outer intervals have negative values.",
+  "t09958": "Equality is permitted, so both roots belong to the solution.",
+  "t09959": "Solve ⟦0⟧.",
+  "t09960": "⟦0⟧ or ⟦1⟧",
+  "t09961": "Try x = 0 and check whether equality is allowed.",
+  "t09962": "The factors have opposite signs between the roots. Strict inequality excludes the endpoints.",
+  "t09963": "How many integer x satisfy ⟦0⟧?",
+  "t09964": "Count",
+  "t09965": "Place the boundary values between consecutive integers.",
+  "t09966": "The allowed integers run from −3 through 3, inclusive.",
+  "t09967": "Which x satisfy ⟦0⟧?",
+  "t09968": "Every real x",
+  "t09969": "Only x &gt; 2",
+  "t09970": "Every real x except 2",
+  "t09971": "A square can equal zero at the repeated root.",
+  "t09972": "The square is positive on both sides of 2 and zero at 2.",
+  "t09973": "A machine runs for ⟦0⟧. Its reading exceeds zero when ⟦1⟧. Give the earliest and latest whole-number times with a positive reading.",
+  "t09974": "Earliest",
+  "t09975": "Latest",
+  "t09976": "Intersect the outer intervals with the allowed time domain.",
+  "t09977": "Within the domain the solution is ⟦0⟧ or ⟦1⟧. The only whole-number times are 0 and 5.",
+  "t09978": "Dividing by an unknown sign",
+  "t09979": "“From ⟦0⟧ I divided by x and got ⟦1⟧.”",
+  "t09980": "Which additional interval was lost?",
+  "t09981": "Test x = −1 in the original inequality.",
+  "t09982": "When x is negative both factors are negative, so their product is positive. Division by a negative number reverses an inequality.",
+  "t09983": "Solve ⟦0⟧.",
+  "t09984": "⟦0⟧ or ⟦1⟧",
+  "t09985": "⟦0⟧ or ⟦1⟧",
+  "t09986": "Factorise and test the intervals.",
+  "t09987": "⟦0⟧ is non-negative outside the roots and at both roots.",
+  "t09988": "Count roots before solving",
+  "t09989": "Read the square root",
+  "t09990": "In the quadratic formula, a positive D produces two distinct real roots. At D = 0 the plus and minus branches coincide. A negative D has no real square root, so the graph has no x-intercepts.",
+  "t09991": "Work with a parameter",
+  "t09992": "When a coefficient is unknown, translate the root count into an equation or inequality for D. First check that the leading coefficient is non-zero, since a linear equation needs its own analysis.",
+  "t09993": "Find every parameter giving two distinct roots",
+  "t09994": "For which real k does ⟦0⟧ have two distinct real roots?",
+  "t09995": "The constant term includes both the parameter and 2.",
+  "t09996": "Two distinct real roots require this expression to be strictly positive.",
+  "t09997": "At the excluded boundary k = 7, the quadratic is ⟦0⟧ and the roots coincide.",
+  "t09998": "For ⟦0⟧ to have a repeated root, find p.",
+  "t09999": "Set the discriminant equal to zero.",
+  "t10000": "⟦0⟧ gives 16.",
+  "t10001": "For which k does ⟦0⟧ have no real roots?",
+  "t10002": "No real roots requires a negative discriminant.",
+  "t10003": "⟦0⟧ gives ⟦1⟧.",
+  "t10004": "How many distinct real roots does ⟦0⟧ have?",
+  "t10005": "Find the sign of D.",
+  "t10006": "⟦0⟧, so there are no real roots.",
+  "t10007": "Find both k-values for which ⟦0⟧ has exactly one distinct real solution, including a possible linear case.",
+  "t10008": "One value",
+  "t10009": "Other value",
+  "t10010": "Separate the case k = 0 before using D.",
+  "t10011": "At k = 0 the equation is linear with one root. For non-zero k, ⟦0⟧ gives k = 4.",
+  "t10012": "When a quadratic becomes linear",
+  "t10013": "“At k = 0, ⟦0⟧ has two roots because its discriminant is 4.”",
+  "t10014": "Substitute k = 0 first. What is the resulting root?",
+  "t10015": "Which term disappears?",
+  "t10016": "The equation reduces to ⟦0⟧. Its single root is −1/2.",
+  "t10017": "For ⟦0⟧, which k gives one distinct root?",
+  "t10018": "A repeated root requires D = 0.",
+  "t10019": "⟦0⟧ gives 4, and the equation becomes ⟦1⟧.",
+  "t10020": "Recognise tangency algebraically",
+  "t10021": "Use the difference in heights",
+  "t10022": "At any x, subtracting the line height from the curve height gives their vertical separation with a sign. A zero of this difference marks a point shared by the two graphs.",
+  "t10023": "Classify the contact",
+  "t10024": "For a quadratic curve and a non-vertical straight line, two distinct real roots of their difference give two intersections. A repeated root gives one tangent contact. After finding x, substitute into the line to recover the height.",
+  "t10025": "Choose the intercept for tangency",
+  "t10026": "The line ⟦0⟧ is tangent to ⟦1⟧. Find k and the point of contact.",
+  "t10027": "Equate the heights, bringing the entire line expression to the left.",
+  "t10028": "Tangency requires exactly one distinct solution of this intersection equation.",
+  "t10029": "Substitution leaves the perfect square ⟦0⟧.",
+  "t10030": "The curve gives 2² + 1 = 5 and the line gives 4(2) − 3 = 5.",
+  "t10031": "Find the point of contact of ⟦0⟧ and ⟦1⟧.",
+  "t10032": "Set the heights equal and factorise.",
+  "t10033": "⟦0⟧ gives x = 3 and y = 9.",
+  "t10034": "For which k does ⟦0⟧ cut ⟦1⟧ at two points?",
+  "t10035": "Compare the horizontal line with the vertex.",
+  "t10036": "⟦0⟧ has two real solutions precisely when the right side is positive.",
+  "t10037": "Find the x-coordinates where ⟦0⟧ meets ⟦1⟧.",
+  "t10038": "Subtract the line from the curve.",
+  "t10039": "A line through (0,−4) touches ⟦0⟧. Find both possible slopes.",
+  "t10040": "Write the line as y = mx − 4. Its contact equation must have a repeated root.",
+  "t10041": "The contact equation is ⟦0⟧, so ⟦1⟧ gives slopes −4 and 4.",
+  "t10042": "Using the wrong discriminant",
+  "t10043": "“The curve ⟦0⟧ has no real zeroes, so no line can touch it.”",
+  "t10044": "Which equation tests contact with ⟦0⟧?",
+  "t10045": "Write an equation for equal heights."
+ }
+}

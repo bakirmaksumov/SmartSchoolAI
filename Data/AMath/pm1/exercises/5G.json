@@ -1,0 +1,475 @@
+{
+ "chapter": "pm1-trigonometry",
+ "exercise": "5G",
+ "section": "5.7",
+ "version": 1,
+ "title": "Exercise 5G",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 5,
+  "exercise": "Exercise 5G",
+  "printed": [
+   147,
+   150
+  ],
+  "pdf": [
+   159,
+   162
+  ],
+  "answers": {
+   "printed": [
+    305
+   ],
+   "pdf": [
+    317
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Express $2\\sin^2 x - 7\\cos^2 x + 4$ in terms of $\\sin x$.",
+   "parts": [
+    {
+     "id": "q1",
+     "label": "",
+     "prompt": "",
+     "answer": "$9\\sin^2 x - 3$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Prove each of these identities.",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "$\\cos x \\tan x \\equiv \\sin x$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "$\\dfrac{1 - \\cos^2 x}{\\sin x \\cos x} \\equiv \\tan x$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "$\\dfrac{\\cos^2 x}{1 - \\sin x} \\equiv 1 + \\sin x$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q2d",
+     "label": "d",
+     "prompt": "$\\dfrac{1 + \\sin x - \\sin^2 x}{\\cos x} \\equiv \\cos x + \\tan x$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q2e",
+     "label": "e",
+     "prompt": "$\\dfrac{\\cos^2 x - \\sin^2 x}{\\cos x + \\sin x} + \\sin x \\equiv \\cos x$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q2f",
+     "label": "f",
+     "prompt": "$\\cos^4 x + \\sin^2 x \\cos^2 x \\equiv \\cos^2 x$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Prove each of these identities.",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "$(\\sin x + \\cos x)^2 \\equiv 1 + 2\\sin x \\cos x$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "$2(1 + \\cos x) - (1 + \\cos x)^2 \\equiv \\sin^2 x$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3c",
+     "label": "c",
+     "prompt": "$2 - (\\sin x + \\cos x)^2 \\equiv (\\sin x - \\cos x)^2$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3d",
+     "label": "d",
+     "prompt": "$(\\cos^2 x - 2)^2 - 3\\sin^2 x \\equiv \\cos^4 x + \\sin^2 x$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "Prove each of these identities.",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "$\\cos^2 x - \\sin^2 x \\equiv 2\\cos^2 x - 1$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "$\\cos^2 x - \\sin^2 x \\equiv 1 - 2\\sin^2 x$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q4c",
+     "label": "c",
+     "prompt": "$\\tan^2 x - \\sin^2 x \\equiv \\tan^2 x \\sin^2 x$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q4d",
+     "label": "d",
+     "prompt": "$\\cos^4 x + \\sin^2 x \\equiv \\sin^4 x + \\cos^2 x$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "Prove each of these identities.",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "$\\dfrac{\\cos^2 x - \\sin^2 x}{\\cos x - \\sin x} \\equiv \\cos x + \\sin x$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "$\\sin^4 x - \\cos^4 x \\equiv 2\\sin^2 x - 1$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5c",
+     "label": "c",
+     "prompt": "$\\dfrac{\\cos^4 x - \\sin^4 x}{\\cos^2 x} \\equiv 1 - \\tan^2 x$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5d",
+     "label": "d",
+     "prompt": "$\\dfrac{\\cos x}{\\tan x(1 - \\sin x)} \\equiv 1 + \\dfrac{1}{\\sin x}$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5e",
+     "label": "e",
+     "prompt": "$\\dfrac{\\sin x - \\cos x}{\\sin x + \\cos x} \\equiv \\dfrac{\\tan x - 1}{\\tan x + 1}$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5f",
+     "label": "f",
+     "prompt": "$\\left(\\dfrac{1}{\\sin x} - \\dfrac{1}{\\tan x}\\right)^2 \\equiv \\dfrac{1 - \\cos x}{1 + \\cos x}$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5g",
+     "label": "g",
+     "prompt": "$\\dfrac{\\tan x + 1}{\\sin x \\tan x + \\cos x} \\equiv \\sin x + \\cos x$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5h",
+     "label": "h",
+     "prompt": "$\\dfrac{\\sin^2 x(1 - \\cos^2 x)}{\\cos^2 x(1 - \\sin^2 x)} \\equiv \\tan^4 x$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "Prove each of these identities.",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "$\\dfrac{1}{\\cos x} - \\dfrac{\\cos x}{1 + \\sin x} \\equiv \\tan x$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "$\\tan x + \\dfrac{1}{\\tan x} \\equiv \\dfrac{1}{\\sin x \\cos x}$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q6c",
+     "label": "c",
+     "prompt": "$\\dfrac{1}{\\cos x} - \\cos x \\equiv \\sin x \\tan x$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q6d",
+     "label": "d",
+     "prompt": "$\\dfrac{\\sin x}{1 + \\cos x} + \\dfrac{1 + \\cos x}{\\sin x} \\equiv \\dfrac{2}{\\sin x}$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q6e",
+     "label": "e",
+     "prompt": "$\\dfrac{\\sin x}{1 - \\sin x} + \\dfrac{\\sin x}{1 + \\sin x} \\equiv \\dfrac{2\\tan x}{\\cos x}$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q6f",
+     "label": "f",
+     "prompt": "$\\dfrac{1 + \\cos x}{1 - \\cos x} - \\dfrac{1 - \\cos x}{1 + \\cos x} \\equiv \\dfrac{4}{\\sin x \\tan x}$",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "Show that $(1 + \\cos x)^2 + (1 - \\cos x)^2 + 2\\sin^2 x$ has a constant value for all $x$ and state this value.",
+   "parts": [
+    {
+     "id": "q7",
+     "label": "",
+     "prompt": "",
+     "answer": "$4$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "value ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "Express $7\\sin^2 x + 4\\cos^2 x$ in the form $a + b\\sin^2 x$.",
+     "answer": "$4 + 3\\sin^2 x$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "State the range of the function $\\text{f}(x) = 7\\sin^2 x + 4\\cos^2 x$, for the domain $0 \\leqslant x \\leqslant 2\\pi$.",
+     "answer": "$4 \\leqslant \\text{f}(x) \\leqslant 7$",
+     "inputs": [
+      {
+       "id": "min",
+       "kind": "number",
+       "label": "≤ f(x) ≤"
+      },
+      {
+       "id": "max",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "min": {
+       "value": "4"
+      },
+      "max": {
+       "value": "7"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "a",
+     "prompt": "Express $4\\sin \\theta - \\cos^2 \\theta$ in the form $(\\sin \\theta + a)^2 + b$.",
+     "answer": "$(\\sin \\theta + 2)^2 - 5$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "(sin(theta) + 2)^2 - 5"
+      }
+     }
+    },
+    {
+     "id": "q9b",
+     "label": "b",
+     "prompt": "Hence, state the maximum and minimum values of $4\\sin \\theta - \\cos^2 \\theta$, for the domain $0 \\leqslant \\theta \\leqslant 2\\pi$.",
+     "answer": "$4, -4$",
+     "inputs": [
+      {
+       "id": "max",
+       "kind": "number",
+       "label": "Maximum ="
+      },
+      {
+       "id": "min",
+       "kind": "number",
+       "label": "Minimum ="
+      }
+     ],
+     "key": {
+      "max": {
+       "value": "4"
+      },
+      "min": {
+       "value": "-4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": "PS",
+   "stem": "",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "Given that $a = \\dfrac{1 - \\sin \\theta}{2\\cos \\theta}$, show that $\\dfrac{1}{a} = \\dfrac{2(1 + \\sin \\theta)}{\\cos \\theta}$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "Hence, find $\\sin \\theta$ and $\\cos \\theta$ in terms of $a$.",
+     "answer": "$\\sin \\theta = \\dfrac{1 - 4a^2}{1 + 4a^2}, \\quad \\cos \\theta = \\dfrac{4a}{1 + 4a^2}$",
+     "inputs": [
+      {
+       "id": "sin",
+       "kind": "expression",
+       "label": "sin θ ="
+      },
+      {
+       "id": "cos",
+       "kind": "expression",
+       "label": "cos θ ="
+      }
+     ],
+     "key": {
+      "sin": {
+       "value": "(1 - 4a^2)/(1 + 4a^2)"
+      },
+      "cos": {
+       "value": "(4a)/(1 + 4a^2)"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,927 @@
+{
+ "chapter": "pm1-coordinate-geometry",
+ "exercise": "3C",
+ "section": "3.3",
+ "version": 1,
+ "title": "Exercise 3C",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 3,
+  "exercise": "Exercise 3C",
+  "printed": [
+   80,
+   86
+  ],
+  "pdf": [
+   92,
+   98
+  ],
+  "answers": {
+   "printed": [
+    296,
+    297
+   ],
+   "pdf": [
+    308,
+    309
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Find the equation of the line with:",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "gradient $2$ passing through the point $(4, 9)$",
+     "answer": "$y = 2x + 1$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "2x + 1"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "gradient $-3$ passing through the point $(1, -4)$",
+     "answer": "$y = -3x - 1$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "-3x - 1"
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "gradient $-\\dfrac{2}{3}$ passing through the point $(-4, 3)$.",
+     "answer": "$2x + 3y = 1$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "(1 - 2x)/3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "Find the equation of the line passing through each pair of points.",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "$(1, 0)$ and $(5, 6)$",
+     "answer": "$2y = 3x - 3$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "(3x - 3)/2"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "$(3, -5)$ and $(-2, 4)$",
+     "answer": "$9x + 5y = 2$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "(2 - 9x)/5"
+      }
+     }
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "$(3, -1)$ and $(-3, -5)$",
+     "answer": "$2x - 3y = 9$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "(2x - 9)/3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Find the equation of the line:",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "parallel to the line $y = 3x - 5$, passing through the point $(1, 7)$",
+     "answer": "$y = 3x + 4$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "3x + 4"
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "parallel to the line $x + 2y = 6$, passing through the point $(4, -6)$",
+     "answer": "$x + 2y = -8$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "(-8 - x)/2"
+      }
+     }
+    },
+    {
+     "id": "q3c",
+     "label": "c",
+     "prompt": "perpendicular to the line $y = 2x - 3$, passing through the point $(6, 1)$",
+     "answer": "$x + 2y = 8$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "(8 - x)/2"
+      }
+     }
+    },
+    {
+     "id": "q3d",
+     "label": "d",
+     "prompt": "perpendicular to the line $2x - 3y = 12$, passing through the point $(8, -3)$.",
+     "answer": "$3x + 2y = 18$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "(18 - 3x)/2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "Find the equation of the perpendicular bisector of the line segment joining the points:",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "$(5, 2)$ and $(-3, 6)$",
+     "answer": "$y = 2x + 2$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "2x + 2"
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "$(-2, -5)$ and $(8, 1)$",
+     "answer": "$5x + 3y = 9$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "(9 - 5x)/3"
+      }
+     }
+    },
+    {
+     "id": "q4c",
+     "label": "c",
+     "prompt": "$(-2, -7)$ and $(5, -4)$.",
+     "answer": "$7x + 3y = -6$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "(-6 - 7x)/3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "The line $l_1$ passes through the points $P(-10, 1)$ and $Q(2, 10)$. The line $l_2$ is parallel to $l_1$ and passes through the point $(4, -1)$. The point $R$ lies on $l_2$, such that $QR$ is perpendicular to $l_2$. Find the coordinates of $R$.",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "",
+     "prompt": "",
+     "answer": "$(8, 2)$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "8"
+      },
+      "y": {
+       "value": "2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "$P$ is the point $(-4, 2)$ and $Q$ is the point $(5, -4)$.\n\nA line, $l$, is drawn through $P$ and perpendicular to $PQ$ to meet the $y$-axis at the point $R$.",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "Find the equation of the line $l$.",
+     "answer": "$y = \\dfrac{3}{2}x + 8$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "3/2*x + 8"
+      }
+     }
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "Find the coordinates of the point $R$.",
+     "answer": "$(0, 8)$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "0"
+      },
+      "y": {
+       "value": "8"
+      }
+     }
+    },
+    {
+     "id": "q6c",
+     "label": "c",
+     "prompt": "Find the area of triangle $PQR$.",
+     "answer": "$39$",
+     "inputs": [
+      {
+       "id": "area",
+       "kind": "number",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "area": {
+       "value": "39"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "The line $l_1$ has equation $3x - 2y = 12$ and the line $l_2$ has equation $y = 15 - 2x$. The lines $l_1$ and $l_2$ intersect at the point $A$.",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "Find the coordinates of $A$.",
+     "answer": "$(6, 3)$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "6"
+      },
+      "y": {
+       "value": "3"
+      }
+     }
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "Find the equation of the line through $A$ that is perpendicular to the line $l_1$.",
+     "answer": "$y = -\\dfrac{2}{3}x + 7$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "-2/3*x + 7"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "The perpendicular bisector of the line joining $A(-10, 5)$ and $B(-2, -1)$ intersects the $x$-axis at $P$ and the $y$-axis at $Q$.",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "Find the equation of the line $PQ$.",
+     "answer": "$y = \\dfrac{4}{3}x + 10$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "4/3*x + 10"
+      }
+     }
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "Find the coordinates of $P$ and $Q$.",
+     "answer": "$(-7\\frac{1}{2}, 0), (0, 10)$",
+     "inputs": [
+      {
+       "id": "px",
+       "kind": "number",
+       "label": "P: x ="
+      },
+      {
+       "id": "py",
+       "kind": "number",
+       "label": "P: y ="
+      },
+      {
+       "id": "qx",
+       "kind": "number",
+       "label": "Q: x ="
+      },
+      {
+       "id": "qy",
+       "kind": "number",
+       "label": "Q: y ="
+      }
+     ],
+     "key": {
+      "px": {
+       "value": "-15/2"
+      },
+      "py": {
+       "value": "0"
+      },
+      "qx": {
+       "value": "0"
+      },
+      "qy": {
+       "value": "10"
+      }
+     }
+    },
+    {
+     "id": "q8c",
+     "label": "c",
+     "prompt": "Find the length of $PQ$.",
+     "answer": "$12\\frac{1}{2}$",
+     "inputs": [
+      {
+       "id": "length",
+       "kind": "number",
+       "label": "Length ="
+      }
+     ],
+     "key": {
+      "length": {
+       "value": "12.5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "The line $l_1$ has equation $2x + 5y = 10$.\n\nThe line $l_2$ passes through the point $A(-9, -6)$ and is perpendicular to the line $l_1$.",
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "a",
+     "prompt": "Find the equation of the line $l_2$.",
+     "answer": "$2y = 5x + 33$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "(5x + 33)/2"
+      }
+     }
+    },
+    {
+     "id": "q9b",
+     "label": "b",
+     "prompt": "Given that the lines $l_1$ and $l_2$ intersect at the point $B$, find the area of triangle $ABO$, where $O$ is the origin.",
+     "answer": "$33$",
+     "inputs": [
+      {
+       "id": "area",
+       "kind": "number",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "area": {
+       "value": "33"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "The diagram shows the points $E, F$ and $G$ lying on the line $x + 2y = 16$. The point $G$ lies on the $x$-axis and $EF = FG$. The line $FH$ is perpendicular to $EG$. Find the coordinates of $E$ and $F$.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/3C-q10.png",
+     "alt": "Diagram showing points E, F, G on line x + 2y = 16, and line FH perpendicular to EG."
+    }
+   ],
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "",
+     "prompt": "",
+     "answer": "$E(4, 6), F(10, 3)$",
+     "inputs": [
+      {
+       "id": "ex",
+       "kind": "number",
+       "label": "E: x ="
+      },
+      {
+       "id": "ey",
+       "kind": "number",
+       "label": "E: y ="
+      },
+      {
+       "id": "fx",
+       "kind": "number",
+       "label": "F: x ="
+      },
+      {
+       "id": "fy",
+       "kind": "number",
+       "label": "F: y ="
+      }
+     ],
+     "key": {
+      "ex": {
+       "value": "4"
+      },
+      "ey": {
+       "value": "6"
+      },
+      "fx": {
+       "value": "10"
+      },
+      "fy": {
+       "value": "3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "The coordinates of three points are $A(-4, -1), B(8, -9)$ and $C(k, 7)$.\n$M$ is the midpoint of $AB$ and $MC$ is perpendicular to $AB$. Find the value of $k$.",
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "",
+     "prompt": "",
+     "answer": "$10$",
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "10"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": null,
+   "stem": "The point $P$ is the reflection of the point $(-2, 10)$ in the line $4x - 3y = 12$.\n\nFind the coordinates of $P$.",
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "",
+     "prompt": "",
+     "answer": "$(14, -2)$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "14"
+      },
+      "y": {
+       "value": "-2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": null,
+   "stem": "The coordinates of triangle $ABC$ are $A(-7, 3), B(3, -7)$ and $C(8, 8)$.\n$P$ is the foot of the perpendicular from $B$ to $AC$.",
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "a",
+     "prompt": "Find the equation of the line $BP$.",
+     "answer": "$y = -3x + 2$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "-3x + 2"
+      }
+     }
+    },
+    {
+     "id": "q13b",
+     "label": "b",
+     "prompt": "Find the coordinates of $P$.",
+     "answer": "$(-1, 5)$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "-1"
+      },
+      "y": {
+       "value": "5"
+      }
+     }
+    },
+    {
+     "id": "q13c",
+     "label": "c",
+     "prompt": "Find the lengths of $AC$ and $BP$.",
+     "answer": "$5\\sqrt{10}, 4\\sqrt{10}$",
+     "inputs": [
+      {
+       "id": "ac",
+       "kind": "number",
+       "label": "AC ="
+      },
+      {
+       "id": "bp",
+       "kind": "number",
+       "label": "BP ="
+      }
+     ],
+     "key": {
+      "ac": {
+       "value": "5sqrt(10)"
+      },
+      "bp": {
+       "value": "4sqrt(10)"
+      }
+     }
+    },
+    {
+     "id": "q13d",
+     "label": "d",
+     "prompt": "Use your answers to part **c** to find the area of triangle $ABC$.",
+     "answer": "$100$",
+     "inputs": [
+      {
+       "id": "area",
+       "kind": "number",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "area": {
+       "value": "100"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "tag": null,
+   "stem": "The coordinates of triangle $PQR$ are $P(1, 1), Q(1, 8)$ and $R(6, 6)$.",
+   "parts": [
+    {
+     "id": "q14a",
+     "label": "a",
+     "prompt": "Find the equation of the perpendicular bisectors of:\n\n**i** $PQ$ **ii** $PR$",
+     "answer": "**i** $y = 4\\frac{1}{2}$\n\n**ii** $x + y = 7$",
+     "inputs": [
+      {
+       "id": "y_i",
+       "kind": "expression",
+       "label": "i y ="
+      },
+      {
+       "id": "y_ii",
+       "kind": "expression",
+       "label": "ii y ="
+      }
+     ],
+     "key": {
+      "y_i": {
+       "value": "9/2"
+      },
+      "y_ii": {
+       "value": "7 - x"
+      }
+     }
+    },
+    {
+     "id": "q14b",
+     "label": "b",
+     "prompt": "Find the coordinates of the point that is equidistant from $P, Q$ and $R$.",
+     "answer": "$(2\\frac{1}{2}, 4\\frac{1}{2})$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "5/2"
+      },
+      "y": {
+       "value": "9/2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "tag": "PS",
+   "stem": "The equations of two of the sides of triangle $ABC$ are $x + 2y = 8$ and $2x + y = 1$.\nGiven that $A$ is the point $(2, -3)$ and that angle $ABC = 90^\\circ$, find:",
+   "parts": [
+    {
+     "id": "q15a",
+     "label": "a",
+     "prompt": "the equation of the third side",
+     "answer": "$y = 2x - 7$",
+     "inputs": [
+      {
+       "id": "y",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "y": {
+       "value": "2x - 7"
+      }
+     }
+    },
+    {
+     "id": "q15b",
+     "label": "b",
+     "prompt": "the coordinates of the point $B$.",
+     "answer": "$(4\\frac{2}{5}, 1\\frac{4}{5})$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "22/5"
+      },
+      "y": {
+       "value": "9/5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "tag": "PS",
+   "stem": "Find two straight lines whose $x$-intercepts differ by $7$, whose $y$-intercepts differ by $5$ and whose gradients differ by $2$.\n\nIs your solution unique? Investigate further.\n\n[This question is based upon *Straight line pairs* on the Underground Mathematics website.]",
+   "parts": [
+    {
+     "id": "q16a",
+     "label": "",
+     "prompt": "",
+     "answer": "$x + y = 8, 3x + y = 3$. Other solutions possible.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  }
+ ]
+}

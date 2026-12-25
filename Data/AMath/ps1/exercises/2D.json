@@ -1,0 +1,340 @@
+{
+ "chapter": "ps1-central-tendency",
+ "exercise": "2D",
+ "section": "2.2",
+ "version": 1,
+ "title": "Exercise 2D",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 2,
+  "exercise": "Exercise 2D",
+  "printed": [
+   41,
+   44
+  ],
+  "pdf": [
+   53,
+   56
+  ],
+  "answers": {
+   "printed": [
+    226,
+    227
+   ],
+   "pdf": [
+    238,
+    239
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "The masses, $x$ kg, of $12$ objects are such that $\\bar{x} = 0.475$. Find the value of $\\Sigma1000x$ and state what it represents.",
+   "parts": [
+    {
+     "id": "q1",
+     "label": "",
+     "prompt": "",
+     "answer": "$5700$; the total mass of the objects, in grams.",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Σ 1000x ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "5700"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "The total mass of gold extracted from a mine is denoted by $\\Sigma x$, which is measured in grams. Find an expression in $x$ for the total mass in:",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "carats, given that $1$ carat is equivalent to $200$ milligrams",
+     "answer": "$\\Sigma5x$ or $5\\Sigma x$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "kilograms.",
+     "answer": "$\\Sigma0.001x$ or $0.001\\Sigma x$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "The area of land used for growing wheat in a region is denoted by $\\Sigma w$ hectares. Find an expression in $w$ for the total area in square kilometres, given that $1$ hectare is equivalent to $10\\,000$ m$^2$.",
+   "parts": [
+    {
+     "id": "q3",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\Sigma0.01w$ or $0.01\\Sigma w$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "Speeds, measured in metres per second, are denoted by $x$. Find the constant $k$ such that $kx$ denotes the speeds in kilometres per hour.",
+   "parts": [
+    {
+     "id": "q4",
+     "label": "",
+     "prompt": "",
+     "answer": "$3.6$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "3.6"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "The wind speeds, $x$ miles per hour (mph), were measured at a coastal location at midday on $40$ consecutive days and are presented in the following table.\n\n\n$$\\begin{array}{|l|c|c|c|c|}\\hline \\text{Speed (}x\\text{ mph)} & 15 \\leqslant x < 17 & 17 \\leqslant x < 20 & 20 \\leqslant x < 24 & 24 \\leqslant x < 25 \\\\ \\hline \\text{No. days (}f\\text{)} & 9 & 13 & 14 & 4 \\\\ \\hline\\end{array}$$\n\nAbel wishes to calculate an estimate of the mean wind speed in kilometres per hour (km/h). He knows that a distance of $5$ miles is approximately equal to $8$ km.",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "Explain how Abel can calculate his estimate without converting the given boundary values from miles per hour to kilometres per hour.",
+     "answer": "Calculate estimate in mph, then multiply by $\\frac{8}{5}$ or $1.6$.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "Use the wind speeds in mph to estimate the mean wind speed in km/h.",
+     "answer": "$19.7625 \\times 1.6 = 31.62$ km/h",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "31.62"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "Given that $15$ values of $x$ are such that $\\Sigma(3x - 2) = 528$, find $\\bar{x}$ and find the value of $b$ such that $\\Sigma(0.5x - b) = 138$.",
+   "parts": [
+    {
+     "id": "q6",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\bar{x} = 12.4$; $b = -3$",
+     "inputs": [
+      {
+       "id": "x_bar",
+       "kind": "number",
+       "label": "x̄ ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "x_bar": {
+       "value": "12.4",
+       "sf": 3
+      },
+      "b": {
+       "value": "-3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "For $20$ values of $y$, it is given that $\\Sigma(ax - b) = 400$ and $\\Sigma(bx - a) = 545$. Given also that $\\bar{x} = 6.25$, find the value of $a$ and of $b$.",
+   "parts": [
+    {
+     "id": "q7",
+     "label": "",
+     "prompt": "",
+     "answer": "$a = 4, b = 5$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "4"
+      },
+      "b": {
+       "value": "5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": "P",
+   "stem": "The midpoint of the line segment between $A$ and $B$ is at $(5.2, -1.2)$.\n\nFind the coordinates of the midpoint after the following transformations have been applied to $A$ and to $B$.",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "T: Translation by the vector $\\begin{pmatrix} -7 \\\\ 4 \\end{pmatrix}$.",
+     "answer": "$(-1.8, 2.8)$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "-1.8"
+      },
+      "y": {
+       "value": "2.8"
+      }
+     }
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "E: Enlargement through the origin with scale factor $5$.",
+     "answer": "$(26, -6)$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "26"
+      },
+      "y": {
+       "value": "-6"
+      }
+     }
+    },
+    {
+     "id": "q8c",
+     "label": "c",
+     "prompt": "Transformations T and E are carried out one after the other. Investigate whether the location of the midpoint of $AB$ is independent of the order in which the transformations are carried out.",
+     "answer": "$\\text{TE}(5.2, -1.2) \\rightarrow (19, -2)$\n$\\text{ET}(5.2, -1.2) \\rightarrow (-9, 14)$\nLocation is dependent on order of transformations.",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": "M",
+   "stem": "Five investors are repaid, each with their initial investment increased by $p\\%$ plus a fixed ‘thank you’ bonus of $\\$q$. The woman who invested $\\$20\\,000$ is repaid double her investment and the man who invested $\\$7500$ is repaid triple his investment. Find the total amount that the five people invested, given that the mean amount repaid to them was $\\$33\\,000$.\n\nDo you think the method of repayment is fair? Give a reason for your answer.",
+   "parts": [
+    {
+     "id": "q9",
+     "label": "",
+     "prompt": "",
+     "answer": "$p = 40; q = 12\\,000; \\$75\\,000$\nAppears unfair; the smaller the amount invested, the higher the percentage profit.",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "75000"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": "PS",
+   "stem": "One of the units used to measure pressure is pounds per square inch (psi). The mean pressure in the four tyres of a particular vehicle is denoted by $\\bar{x}$ psi. Given that $1$ pound is approximately equal to $0.4536$ kg and that $1$ metre is approximately equal to $39.37$ inches, express the sum of the pressures in the four tyres of this vehicle in grams per cm$^2$.",
+   "parts": [
+    {
+     "id": "q10",
+     "label": "",
+     "prompt": "",
+     "answer": "$281\\bar{x}$ g/cm$^2$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  }
+ ]
+}

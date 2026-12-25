@@ -1,0 +1,65 @@
+{
+  "id": "2.6",
+  "complete": true,
+  "pages": [
+    54
+  ],
+  "problem": [
+    {
+      "text": "Over the years, a biologist notes that a species of turtle lays on average 60 eggs in each nest. The number of eggs laid in each nest follows a Poisson distribution, and is independent of the number of eggs laid in other nests."
+    },
+    {
+      "text": "Calculate the probability that in a randomly chosen nest there are:"
+    },
+    {
+      "text": "exactly 50 eggs",
+      "part": "a"
+    },
+    {
+      "text": "over 74 eggs",
+      "part": "b"
+    },
+    {
+      "text": "40 eggs or fewer.",
+      "part": "c"
+    }
+  ],
+  "answer": [
+    {
+      "text": "Let $X$ be the random variable ‘number of eggs in a nest’.",
+      "note": "Always state the distribution you are using and any approximating distribution."
+    },
+    {
+      "text": "Then $X \\sim \\mathrm{Po}(60) \\approx \\mathrm{N}(60, 60)$."
+    },
+    {
+      "text": "$\\mathrm{P}(X = 50) \\approx \\mathrm{P}\\left(\\dfrac{50.5 - 60}{\\sqrt{60}} \\leqslant Z \\leqslant \\dfrac{49.5 - 60}{\\sqrt{60}}\\right)$",
+      "part": "a",
+      "note": "You could just use Poisson here; the question is included to highlight the process for a single value.",
+      "gap": true
+    },
+    {
+      "text": "$= \\Phi(-1.226) - \\Phi(-1.356)$"
+    },
+    {
+      "text": "$= (1 - 0.8899) - (1 - 0.9125) = 0.0226$"
+    },
+    {
+      "text": "$\\mathrm{P}(X > 74) = 1 - \\mathrm{P}(X < 75) \\approx 1 - \\mathrm{P}\\left(Z \\leqslant \\dfrac{74.5 - 60}{\\sqrt{60}}\\right)$",
+      "part": "b",
+      "note": "You could have written $1 - \\mathrm{P}(X \\leqslant 74)$.\n74.5 is the value you need to work with from writing either $< 75$ or $\\leqslant 74$.",
+      "gap": true
+    },
+    {
+      "text": "$= 1 - \\Phi(1.872) = 1 - 0.9693 = 0.0307$"
+    },
+    {
+      "text": "$\\mathrm{P}(X \\leqslant 40) \\approx \\mathrm{P}\\left(Z \\leqslant \\dfrac{40.5 - 60}{\\sqrt{60}}\\right)$",
+      "part": "c",
+      "gap": true
+    },
+    {
+      "text": "$= \\Phi(-2.517) = 1 - 0.9941 = 0.0059$"
+    }
+  ]
+}

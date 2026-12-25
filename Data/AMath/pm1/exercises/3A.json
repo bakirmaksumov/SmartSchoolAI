@@ -1,0 +1,549 @@
+{
+ "chapter": "pm1-coordinate-geometry",
+ "exercise": "3A",
+ "section": "3.1",
+ "version": 1,
+ "title": "Exercise 3A",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 3,
+  "exercise": "Exercise 3A",
+  "printed": [
+   74,
+   76
+  ],
+  "pdf": [
+   86,
+   88
+  ],
+  "answers": {
+   "printed": [
+    296,
+    297
+   ],
+   "pdf": [
+    308,
+    309
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Calculate the lengths of the sides of the triangle $PQR$.\nUse your answers to determine whether or not the triangle is right angled.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$P(-4, 6), Q(6, 1), R(2, 9)$",
+     "answer": "$PQ = 5\\sqrt{5}, QR = 4\\sqrt{5}, PR = 3\\sqrt{5}$, right-angled triangle",
+     "inputs": [
+      {
+       "id": "PQ",
+       "kind": "number",
+       "label": "PQ ="
+      },
+      {
+       "id": "QR",
+       "kind": "number",
+       "label": "QR ="
+      },
+      {
+       "id": "PR",
+       "kind": "number",
+       "label": "PR ="
+      }
+     ],
+     "key": {
+      "PQ": {
+       "value": "5sqrt(5)"
+      },
+      "QR": {
+       "value": "4sqrt(5)"
+      },
+      "PR": {
+       "value": "3sqrt(5)"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$P(-5, 2), Q(9, 3), R(-2, 8)$",
+     "answer": "$PQ = \\sqrt{197}, QR = \\sqrt{146}, PR = 3\\sqrt{5}$, not right angled",
+     "inputs": [
+      {
+       "id": "PQ",
+       "kind": "number",
+       "label": "PQ ="
+      },
+      {
+       "id": "QR",
+       "kind": "number",
+       "label": "QR ="
+      },
+      {
+       "id": "PR",
+       "kind": "number",
+       "label": "PR ="
+      }
+     ],
+     "key": {
+      "PQ": {
+       "value": "sqrt(197)"
+      },
+      "QR": {
+       "value": "sqrt(146)"
+      },
+      "PR": {
+       "value": "3sqrt(5)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "$P(1, 6), Q(-2, 1)$ and $R(3, -2)$.\nShow that triangle $PQR$ is a right-angled isosceles triangle and calculate the area of the triangle.",
+   "parts": [
+    {
+     "id": "q2",
+     "label": "",
+     "prompt": "",
+     "answer": "$17$ units$^2$",
+     "inputs": [
+      {
+       "id": "area",
+       "kind": "number",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "area": {
+       "value": "17"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "The distance between two points, $P(a, -1)$ and $Q(-5, a)$, is $4\\sqrt{5}$.\nFind the two possible values of $a$.",
+   "parts": [
+    {
+     "id": "q3",
+     "label": "",
+     "prompt": "",
+     "answer": "$a = 3$ or $a = -9$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "numbers",
+       "label": "a ="
+      }
+     ],
+     "key": {
+      "a": {
+       "values": [
+        "3",
+        "-9"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "The distance between two points, $P(-3, -2)$ and $Q(b, 2b)$, is $10$.\nFind the two possible values of $b$.",
+   "parts": [
+    {
+     "id": "q4",
+     "label": "",
+     "prompt": "",
+     "answer": "$b = 3$ or $b = -5\\frac{4}{5}$",
+     "inputs": [
+      {
+       "id": "b",
+       "kind": "numbers",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "b": {
+       "values": [
+        "3",
+        "-29/5"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "The point $(-2, -3)$ is the midpoint of the line segment joining $P(-6, -5)$ and $Q(a, b)$.\nFind the value of $a$ and the value of $b$.",
+   "parts": [
+    {
+     "id": "q5",
+     "label": "",
+     "prompt": "",
+     "answer": "$a = 2, b = -1$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "2"
+      },
+      "b": {
+       "value": "-1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "Three of the vertices of a parallelogram, $ABCD$, are $A(-7, 3)$, $B(-3, -11)$ and $C(3, -5)$.",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "Find the midpoint of $AC$.",
+     "answer": "$(-2, -1)$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "-2"
+      },
+      "y": {
+       "value": "-1"
+      }
+     }
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "Find the coordinates of $D$.",
+     "answer": "$(-1, 9)$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "-1"
+      },
+      "y": {
+       "value": "9"
+      }
+     }
+    },
+    {
+     "id": "q6c",
+     "label": "c",
+     "prompt": "Find the length of the diagonals $AC$ and $BD$.",
+     "answer": "$2\\sqrt{41}, 2\\sqrt{101}$",
+     "inputs": [
+      {
+       "id": "AC",
+       "kind": "number",
+       "label": "AC ="
+      },
+      {
+       "id": "BD",
+       "kind": "number",
+       "label": "BD ="
+      }
+     ],
+     "key": {
+      "AC": {
+       "value": "2sqrt(41)"
+      },
+      "BD": {
+       "value": "2sqrt(101)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "The point $P(k, 2k)$ is equidistant from $A(8, 11)$ and $B(1, 12)$.\nFind the value of $k$.",
+   "parts": [
+    {
+     "id": "q7",
+     "label": "",
+     "prompt": "",
+     "answer": "$k = 4$",
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "Triangle $ABC$ has vertices at $A(-6, 3), B(3, 5)$ and $C(1, -4)$.\nShow that triangle $ABC$ is isosceles and find the area of this triangle.",
+   "parts": [
+    {
+     "id": "q8",
+     "label": "",
+     "prompt": "",
+     "answer": "$38\\frac{1}{2}$ units$^2$",
+     "inputs": [
+      {
+       "id": "area",
+       "kind": "number",
+       "label": "Area ="
+      }
+     ],
+     "key": {
+      "area": {
+       "value": "77/2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "Triangle $ABC$ has vertices at $A(-7, 8), B(3, k)$ and $C(8, 5)$.\nGiven that $AB = 2BC$, find the value of $k$.",
+   "parts": [
+    {
+     "id": "q9",
+     "label": "",
+     "prompt": "",
+     "answer": "$k = 2$",
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "values": [
+        "2",
+        "6"
+       ]
+      }
+     },
+     "note": "The book's answer is k = 2. k = 6 also satisfies AB = 2BC (AB² = 104 = 4 × 26 = 4BC²), so both are accepted."
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "The line $x + y = 4$ meets the curve $y = 8 - \\frac{5}{x}$ at the points $A$ and $B$.\nFind the coordinates of the midpoint of $AB$.",
+   "parts": [
+    {
+     "id": "q10",
+     "label": "",
+     "prompt": "",
+     "answer": "$(-2, 6)$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "-2"
+      },
+      "y": {
+       "value": "6"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "The line $y = x - 3$ meets the curve $y^2 = 4x$ at the points $A$ and $B$.",
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "Find the coordinates of the midpoint of $AB$.",
+     "answer": "$(5, 2)$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "number",
+       "label": "x ="
+      },
+      {
+       "id": "y",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x": {
+       "value": "5"
+      },
+      "y": {
+       "value": "2"
+      }
+     }
+    },
+    {
+     "id": "q11b",
+     "label": "b",
+     "prompt": "Find the length of the line segment $AB$.",
+     "answer": "$8\\sqrt{2}$",
+     "inputs": [
+      {
+       "id": "len",
+       "kind": "number",
+       "label": "Length ="
+      }
+     ],
+     "key": {
+      "len": {
+       "value": "8sqrt(2)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": "PS",
+   "stem": "In triangle $ABC$, the midpoints of the sides $AB, BC$ and $AC$ are $(1, 4), (2, 0)$ and $(-4, 1)$, respectively.\nFind the coordinates of points $A, B$ and $C$.",
+   "parts": [
+    {
+     "id": "q12",
+     "label": "",
+     "prompt": "",
+     "answer": "$A(-5, 5), B(7, 3), C(-3, -3)$",
+     "inputs": [
+      {
+       "id": "x1",
+       "kind": "number",
+       "label": "A: x ="
+      },
+      {
+       "id": "y1",
+       "kind": "number",
+       "label": "y ="
+      },
+      {
+       "id": "x2",
+       "kind": "number",
+       "label": "B: x ="
+      },
+      {
+       "id": "y2",
+       "kind": "number",
+       "label": "y ="
+      },
+      {
+       "id": "x3",
+       "kind": "number",
+       "label": "C: x ="
+      },
+      {
+       "id": "y3",
+       "kind": "number",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "x1": {
+       "value": "-5"
+      },
+      "y1": {
+       "value": "5"
+      },
+      "x2": {
+       "value": "7"
+      },
+      "y2": {
+       "value": "3"
+      },
+      "x3": {
+       "value": "-3"
+      },
+      "y3": {
+       "value": "-3"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,442 @@
+{
+  "t09540": {
+    "uz": "Bosh to‘plam normal bo‘lsa, aniq normal; ⟦0⟧ katta bo‘lganda taxminan normal.",
+    "ru": "Точно имеет нормальное распределение для нормальной генеральной совокупности; приближённо — при большом ⟦0⟧."
+  },
+  "t09541": {
+    "uz": "Markaziy limit teoremasi",
+    "ru": "Центральная предельная теорема"
+  },
+  "t09542": {
+    "uz": "⟦0⟧ katta",
+    "ru": "⟦0⟧ велико"
+  },
+  "t09543": {
+    "uz": "Bosh to‘plam qanday bo‘lishidan qat’i nazar, katta tanlanmaning o‘rta qiymati taxminan normal taqsimlangan bo‘ladi.",
+    "ru": "Среднее значение большой выборки приблизительно имеет нормальное распределение независимо от генеральной совокупности."
+  },
+  "t09544": {
+    "uz": "Yig‘indilarning normal taqsimot ehtimollari va dispersiyalari.",
+    "ru": "Вероятности нормального распределения и дисперсии сумм."
+  },
+  "t09545": {
+    "uz": "⟦0⟧ ni toping.",
+    "ru": "Найдите ⟦0⟧."
+  },
+  "t09546": {
+    "uz": "⟦0⟧ ni 3 ta qiymatli raqamgacha toping.",
+    "ru": "Найдите ⟦0⟧ с точностью до 3 значащих цифр."
+  },
+  "t09547": {
+    "uz": "⟦0⟧ ning dispersiyasi 324. 4 ta mustaqil qiymat yig‘indisining dispersiyasini toping.",
+    "ru": "⟦0⟧ имеет дисперсию 324. Найдите дисперсию суммы 4 независимых значений."
+  },
+  "t09548": {
+    "uz": "Tanlanma olishga kirish",
+    "ru": "Введение в выборочный метод"
+  },
+  "t09549": {
+    "uz": "Tanlanma bosh to‘plamni ifodalashi kerak. Tasodifiy tanlash tanlanma olayotgan kishining tanlovini, demak, uning noxolisligini bartaraf etadi.",
+    "ru": "Выборка должна представлять генеральную совокупность. Случайный выбор исключает влияние выбора — и, следовательно, смещение — человека, который проводит выбор."
+  },
+  "t09550": {
+    "uz": "Noxolis usullar",
+    "ru": "Смещённые методы"
+  },
+  "t09551": {
+    "uz": "Oshxonadagi bitta stolda o‘tirgan odamlar, javob berishni o‘zlari tanlagan o‘quvchilar, 1–12 raqamli bolalar uchun kubiklar yig‘indilari.",
+    "ru": "Люди за одним столом в столовой, читатели, решившие ответить, суммы очков на кубиках для детей от 1 до 12."
+  },
+  "t09552": {
+    "uz": "Tasodifiy sonlar",
+    "ru": "Случайные числа"
+  },
+  "t09553": {
+    "uz": "Bosh to‘plamdagi obyektlarga raqam bering; raqamlarni guruhlab o‘qing; belgilangan oraliqdan tashqaridagi va takrorlangan raqamlarni hisobga olmang.",
+    "ru": "Пронумеруйте генеральную совокупность; считывайте цифры группами; пропускайте числа, не входящие в нужный диапазон, и повторы."
+  },
+  "t09554": {
+    "uz": "Kalkulyator usuli",
+    "ru": "Метод с калькулятором"
+  },
+  "t09555": {
+    "uz": "⟦0⟧ dagi tasodifiy sonni ⟦1⟧ ga ko‘paytiring va yuqoriga qarab yaxlitlang.",
+    "ru": "Умножьте случайное число из ⟦0⟧ на ⟦1⟧ и округлите в большую сторону."
+  },
+  "t09556": {
+    "uz": "Nima uchun tanlanma olinadi",
+    "ru": "Зачем нужна выборка"
+  },
+  "t09557": {
+    "uz": "Xarajat, vaqt yoki sinov buyumni yo‘q qilishi sababli.",
+    "ru": "Стоимость, время или то, что проверка уничтожает объект."
+  },
+  "t09558": {
+    "uz": "Raqamlari 583104 291776 049228 bo‘lgan ketma-ketlikdan foydalanib, 82 nafar o‘quvchidan 5 nafarini tanlang.",
+    "ru": "Выберите 5 из 82 учащихся, используя цифры 583104 291776 049228."
+  },
+  "t09559": {
+    "uz": "Juftliklar: 58, 31, 04, 29, 17, 76, …",
+    "ru": "Пары: 58, 31, 04, 29, 17, 76, …"
+  },
+  "t09560": {
+    "uz": "Har safar ikki raqamdan o‘qing.",
+    "ru": "Считывайте по две цифры за раз."
+  },
+  "t09561": {
+    "uz": "58, 31, 4, 29, 17-raqamli o‘quvchilar",
+    "ru": "Учащиеся 58, 31, 4, 29, 17"
+  },
+  "t09562": {
+    "uz": "Barchasi 1–82 oralig‘ida va takrorlanmaydi.",
+    "ru": "Все числа находятся в пределах от 1 до 82, повторов нет."
+  },
+  "t09563": {
+    "uz": "250 nafar o‘quvchidan tasodifiy 0.473 soni 250 ga ko‘paytirilib, yuqoriga qarab yaxlitlanadi. Qaysi o‘quvchi tanlanadi?",
+    "ru": "Из 250 учащихся случайное число 0.473 умножают на 250 и округляют в большую сторону. Какой учащийся выбран?"
+  },
+  "t09564": {
+    "uz": "Nima uchun ikkita kubikdagi ochkolar yig‘indisi bo‘yicha ⟦0⟧ bolani tanlash 1–12 raqamli bolalar uchun noxolis?",
+    "ru": "Почему выбор ребёнка ⟦0⟧ по сумме очков двух кубиков является смещённым для детей от 1 до 12?"
+  },
+  "t09565": {
+    "uz": "1-bolani hech qachon tanlab bo‘lmaydi, 7 ga yaqin yig‘indilar esa ko‘proq ehtimolli.",
+    "ru": "Ребёнка 1 выбрать невозможно, а суммы, близкие к 7, выпадают чаще"
+  },
+  "t09566": {
+    "uz": "O‘yin kubiklarini tashlash natijasi tasodifiy, demak, tanlov adolatli",
+    "ru": "Результат броска кубиков случаен, значит, выбор справедливый"
+  },
+  "t09567": {
+    "uz": "Mumkin bo‘lgan yig‘indilarni sanab chiqing.",
+    "ru": "Перечислите возможные суммы."
+  },
+  "t09568": {
+    "uz": "2–12 yig‘indilar bir xil ehtimolli emas.",
+    "ru": "Суммы от 2 до 12 не равновероятны."
+  },
+  "t09569": {
+    "uz": "Tanlanma o‘rta qiymatlarining taqsimoti",
+    "ru": "Распределение выборочных средних значений"
+  },
+  "t09570": {
+    "uz": "Tanlanma o‘rta qiymati tanlanmadan tanlanmaga o‘zgaradi. Uning taqsimoti ⟦0⟧ da markazlashgan bo‘lib, dispersiyasi ⟦1⟧ ga teng; bosh to‘plam normal bo‘lsa, u normal taqsimlangan bo‘ladi, aks holda esa katta tanlanma uchun baribir taxminan normal taqsimlangan bo‘ladi.",
+    "ru": "Выборочное среднее меняется от выборки к выборке. Его распределение центрировано относительно ⟦0⟧ и имеет дисперсию ⟦1⟧; оно имеет нормальное распределение, если генеральная совокупность нормальна, — а для большой выборки в любом случае приблизительно имеет нормальное распределение."
+  },
+  "t09571": {
+    "uz": "Normal bosh to‘plam",
+    "ru": "Нормальная генеральная совокупность"
+  },
+  "t09572": {
+    "uz": "Har qanday ⟦0⟧ uchun aniq.",
+    "ru": "Точно при любом ⟦0⟧."
+  },
+  "t09573": {
+    "uz": "Ixtiyoriy bosh to‘plam, ⟦0⟧ katta",
+    "ru": "Любая генеральная совокупность, большое ⟦0⟧"
+  },
+  "t09574": {
+    "uz": "Taxminan normal (markaziy limit teoremasi); ⟦0⟧ yo‘l-yo‘riq sifatida.",
+    "ru": "Приблизительно нормальное распределение (центральная предельная теорема); ⟦0⟧ — ориентир."
+  },
+  "t09575": {
+    "uz": "⟦0⟧: uni ikki baravar kamaytirish uchun tanlanma hajmini to‘rt baravar oshirish kerak.",
+    "ru": "⟦0⟧: чтобы уменьшить его вдвое, объём выборки нужно увеличить в четыре раза."
+  },
+  "t09576": {
+    "uz": "Yig‘indilar",
+    "ru": "Суммы"
+  },
+  "t09577": {
+    "uz": "Jami ⟦0⟧ ta qiymat: ⟦1⟧.",
+    "ru": "Сумма ⟦0⟧ значений: ⟦1⟧."
+  },
+  "t09578": {
+    "uz": "Tashrif vaqtining o‘rta qiymati",
+    "ru": "Среднее время посещения"
+  },
+  "t09579": {
+    "uz": "Tashriflarning o‘rtacha davomiyligi 2.4 h, standart chetlanishi esa 1.2 h. P(50 ta tashrifning o‘rtacha davomiyligi 2.7 h dan oshadi) ni toping.",
+    "ru": "Средняя продолжительность посещения равна 2.4 h, стандартное отклонение — 1.2 h. Найдите P(средняя продолжительность 50 посещений превышает 2.7 h)."
+  },
+  "t09580": {
+    "uz": "Markaziy limit teoremasi.",
+    "ru": "Центральная предельная теорема."
+  },
+  "t09581": {
+    "uz": "⟦0⟧ dan olingan 40 ta kuzatuvdan iborat tanlanma. ⟦1⟧ ni toping.",
+    "ru": "Выборка объёмом 40 из ⟦0⟧. Найдите ⟦1⟧."
+  },
+  "t09582": {
+    "uz": "Standart chetlanishni n ga bo‘lish",
+    "ru": "Деление стандартного отклонения на n"
+  },
+  "t09583": {
+    "uz": "⟦2⟧ dan olingan ⟦1⟧ uchun ⟦0⟧ ning standart chetlanishi ⟦3⟧ ga teng.",
+    "ru": "⟦0⟧ для ⟦1⟧ из ⟦2⟧ имеет стандартное отклонение ⟦3⟧."
+  },
+  "t09584": {
+    "uz": "Dispersiya ⟦0⟧ ga bo‘linadi: standart chetlanish ⟦1⟧.",
+    "ru": "На ⟦0⟧ делят дисперсию: стандартное отклонение ⟦1⟧."
+  },
+  "t09585": {
+    "uz": "⟦1⟧, ⟦2⟧ uchun ⟦0⟧ ning standart chetlanishi?",
+    "ru": "Стандартное отклонение ⟦0⟧ для ⟦1⟧, ⟦2⟧?"
+  },
+  "t09586": {
+    "uz": "⟦0⟧ (⟦1⟧ normal, yoki ⟦2⟧ katta bo‘lganda taxminan normal)",
+    "ru": "⟦0⟧ (⟦1⟧ — нормальное распределение или приближённо при больших ⟦2⟧)"
+  },
+  "t09587": {
+    "uz": "Tanlanma yig‘indisi",
+    "ru": "Сумма элементов выборки"
+  },
+  "t09588": {
+    "uz": "Bosh to‘plam — o‘rganilayotgan elementlarning to‘liq majmui.\nTanlanma — bosh to‘plamning bir qismi.\nTanlanma bosh to‘plamning vakili bo‘lishi kerak.\nVakillik qilmaydigan tanlanma hosil qiladigan tanlash usuli noxolis deyiladi.",
+    "ru": "Генеральная совокупность — это полный набор интересующих нас объектов.\nВыборка — часть генеральной совокупности.\nВыборка должна быть репрезентативной для генеральной совокупности.\nМетод отбора, приводящий к нерепрезентативной выборке, называется смещённым."
+  },
+  "t09589": {
+    "uz": "Tasodifiy tanlash har bir mumkin bo‘lgan, berilgan hajmdagi tanlanmaning tanlanish ehtimoli bir xil ekanini anglatadi.\nTanlash usuli noxolis deb ta’riflanishi mumkin; natijada hosil bo‘lgan tanlanma esa vakillik qilmaydigan deb ta’riflanadi.",
+    "ru": "Случайный отбор означает, что вероятность выбора каждой возможной выборки заданного объёма одинакова.\nМетод отбора может быть описан как смещённый; полученная выборка называется нерепрезентативной."
+  },
+  "t09590": {
+    "uz": "Tanlanmani hosil qilish uchun tasodifiy sonlardan foydalanish mumkin; bunda tanlash jarayonini nazorat qila olmaysiz. Biroq, tasodifiy tanlash usulidan foydalanish natijada hosil bo‘lgan tanlanma butun bosh to‘plamning vakili bo‘lishini kafolatlamasligini yodda tuting.",
+    "ru": "С помощью случайных чисел можно составить выборку, на отбор которой вы не можете повлиять. Однако помните, что использование метода случайного отбора не гарантирует, что полученная выборка будет репрезентативной для всей генеральной совокупности."
+  },
+  "t09591": {
+    "uz": "Agar ko‘p tanlanmalar olib, har bir tanlanmaning o‘rta qiymatini hisoblasangiz, bu o‘rta qiymatlar tanlanma o‘rta qiymatining taqsimoti deb ataladigan taqsimotga ega bo‘ladi. Tanlanma o‘rta qiymatini tasodifiy miqdor deb qarash mumkin.\nAgar tasodifiy tanlanma ⟦1⟧ tasodifiy miqdorning ⟦0⟧ ta kuzatuvidan iborat bo‘lsa va ⟦2⟧ o‘rta qiymat topilsa, u holda:\n⟦3⟧, bunda ⟦4⟧ va ⟦5⟧, bunda ⟦6⟧.",
+    "ru": "Если взять много выборок и вычислить среднее значение каждой из них, эти средние значения образуют распределение, называемое распределением выборочного среднего. Выборочное среднее можно рассматривать как случайную величину.\nЕсли случайная выборка состоит из ⟦0⟧ наблюдений случайной величины ⟦1⟧ и найдено среднее значение ⟦2⟧, то:\n⟦3⟧, где ⟦4⟧, и ⟦5⟧, где ⟦6⟧."
+  },
+  "t09592": {
+    "uz": "Tanlanma hajmi katta bo‘lganda, tanlanma o‘rta qiymatining taqsimoti taxminan normal bo‘ladi. Bu normal taqsimotning o‘rta qiymati ⟦0⟧ va dispersiyasi ⟦1⟧ bo‘ladi.\nBu natija tanlanma o‘rta qiymatlari taqsimotlarining barchasi uchun, asosiy bosh to‘plam normal taqsimotga ega yoki ega emasligidan qat’i nazar, o‘rinli. Bu markaziy limit teoremasining asosiy xususiyatidir.",
+    "ru": "Для выборок большого объёма распределение выборочного среднего является приблизительно нормальным. Это нормальное распределение имеет среднее значение ⟦0⟧ и дисперсию ⟦1⟧.\nЭтот результат справедлив для всех распределений выборочных средних, независимо от того, является ли исходная генеральная совокупность нормальной. Это фундаментальное свойство центральной предельной теоремы."
+  },
+  "t09593": {
+    "uz": "Ma’lumotlar tanlanmalari o‘rganilayotganda markaziy limit teoremasi muhim ahamiyatga ega, chunki tanlanmalar o‘rta qiymatlarining taqsimoti, asosiy bosh to‘plam normal taqsimotga ega bo‘lmasa ham, taxminan normal bo‘ladi. Markaziy limit teoremasi istalgan taqsimotga ega bosh to‘plamdan olingan tanlanma ma’lumotlari asosida statistik xulosalar chiqarishda normal taqsimotdan foydalanish imkonini beradi.",
+    "ru": "Центральная предельная теорема важна при исследовании выборок данных, поскольку распределение средних значений выборок является приблизительно нормальным, даже если исходная генеральная совокупность не имеет нормального распределения. Центральная предельная теорема позволяет использовать нормальное распределение для статистических выводов по выборочным данным из любого распределения."
+  },
+  "t09594": {
+    "uz": "Ko‘paytuvchilarga ajratish",
+    "ru": "Разложение на множители"
+  },
+  "t09595": {
+    "uz": "24 m² yuzali bog‘ni panjara bilan o‘ray olasizmi?",
+    "ru": "Можно ли огородить сад площадью 24 m²?"
+  },
+  "t09596": {
+    "uz": "Maktabda to‘rtburchak shaklidagi ko‘katlar bog‘i uchun 20 metr panjara bor. To‘rtala tomonga ham panjara kerak. Bog‘ning yuzi aynan 24 m² bo‘lishi uchun enini tanlang.",
+    "ru": "В школе есть 20 метров ограждения для прямоугольного сада с травами. Оградить нужно все четыре стороны. Выберите ширину так, чтобы площадь сада была ровно 24 m²."
+  },
+  "t09597": {
+    "uz": "Bog‘ rejasi",
+    "ru": "План сада"
+  },
+  "t09598": {
+    "uz": "Ko‘k panjara ustunini sudrang yoki eni slayderidan foydalaning. Eni har bir metrga oshganda uzunligi bir metrga kamayadi.",
+    "ru": "Переместите синюю стойку ограждения или воспользуйтесь ползунком ширины. Каждый дополнительный метр ширины уменьшает длину на метр."
+  },
+  "t09599": {
+    "uz": "Bog‘ loyihasini sinab ko‘ring",
+    "ru": "Проверьте план сада"
+  },
+  "t09600": {
+    "uz": "Bu bog‘ni o‘lchang",
+    "ru": "Измерьте этот сад"
+  },
+  "t09601": {
+    "uz": "Perimetrning yarmi 10 m, demak, ikki xil tomon uzunligining yig‘indisi 10 ga teng. Ko‘paytmasi 24 bo‘lgan juftlikni toping.",
+    "ru": "Половина периметра равна 10 m, поэтому длины двух разных сторон в сумме дают 10. Найдите пару чисел, произведение которых равно 24."
+  },
+  "t09602": {
+    "uz": "Qaysi ko‘paytuvchilarga ajratilgan tenglama ikkala mumkin bo‘lgan en qiymatini beradi?",
+    "ru": "Какое разложенное на множители уравнение даёт обе возможные ширины?"
+  },
+  "t09603": {
+    "uz": "Istalgan ko‘paytuvchi nolga teng bo‘lishi mumkin. Ikkala en qiymati bir xil bog‘ni beradi, faqat u to‘g‘ri burchakka burilgan bo‘ladi.",
+    "ru": "Любой из множителей может быть равен нулю. Полученные ширины дают один и тот же сад, повёрнутый на прямой угол."
+  },
+  "t09604": {
+    "uz": "Bu yerda istalgan qavsni nolga tenglashtirsangiz, manfiy en qiymati chiqadi. Qavslar ichidagi ishoralarni tekshiring.",
+    "ru": "Если приравнять любую из этих скобок к нулю, получится отрицательная ширина. Проверьте знаки в скобках."
+  },
+  "t09605": {
+    "uz": "Bu uzunlik qiymatida eni ortishi bilan perimetr ham ortadi. Uzunlik = 10 − eni dan foydalaning.",
+    "ru": "При такой длине периметр увеличивается с ростом ширины. Используйте длину = 10 − ширина."
+  },
+  "t09606": {
+    "uz": "⟦0⟧ ni yozing, natijada ⟦1⟧ hosil bo‘ladi.",
+    "ru": "Запишите ⟦0⟧, получив ⟦1⟧."
+  },
+  "t09607": {
+    "uz": "Yuzani maqsadli qiymatga, ⟦0⟧ ga tenglashtiring. Tenglamani qayta tuzib, ⟦1⟧ ni oling.",
+    "ru": "Приравняйте площадь заданному значению: ⟦0⟧. Преобразуйте уравнение, чтобы получить ⟦1⟧."
+  },
+  "t09608": {
+    "uz": "Ko‘paytuvchilarga ajratib, ⟦0⟧ ni hosil qiling. Mumkin bo‘lgan ikki en qiymati 4 m va 6 m.",
+    "ru": "Разложите на множители и получите ⟦0⟧. Две возможные ширины — 4 m и 6 m."
+  },
+  "t09609": {
+    "uz": "To‘la kvadrat ajratish",
+    "ru": "Выделение полного квадрата"
+  },
+  "t09610": {
+    "uz": "Yetishmayotgan burchakni qayta hosil qiling",
+    "ru": "Восстановите недостающий уголок"
+  },
+  "t09611": {
+    "uz": "Mozaika ustasi tomoni x ga teng kvadrat va ikkita tasma bilan ish boshlaydi. Tasmalarning umumiy yuzi 6x kvadrat birlik bo‘lishi kerak. Ularni kerakli eniga moslang, so‘ng yuzi x² + 6x + 5 bo‘lgan naqsh uchun tuzatish qiymatini hisoblang.",
+    "ru": "Мастер по мозаике берёт квадрат со стороной x и две полосы. Вместе полосы должны составлять 6x квадратных единиц. Подберите для них нужную ширину, а затем вычислите поправку для узора площадью x² + 6x + 5."
+  },
+  "t09612": {
+    "uz": "Mozaika yasash dastgohi",
+    "ru": "Рабочая поверхность для мозаики"
+  },
+  "t09613": {
+    "uz": "Bo‘yalgan burchak bo‘laklardan kvadrat yasash uchun qo‘shilishi kerak bo‘lgan qo‘shimcha yuzani ko‘rsatadi.",
+    "ru": "Заштрихованный уголок показывает, какую дополнительную площадь нужно добавить, чтобы из этих частей сложить квадрат."
+  },
+  "t09614": {
+    "uz": "Ikkala tasmani joylashtiring",
+    "ru": "Разместите обе полосы"
+  },
+  "t09615": {
+    "uz": "Bo‘laklarni tekshiring",
+    "ru": "Проверьте части"
+  },
+  "t09616": {
+    "uz": "Har bir tasmaning yuzi px. 2px ni 6x bilan tenglashtiring, so‘ng burchak qismining yuzini 5 bilan taqqoslang.",
+    "ru": "Площадь каждой полоски равна px. Сопоставьте 2px и 6x, затем сравните площадь уголка с 5."
+  },
+  "t09617": {
+    "uz": "⟦0⟧ dagi bo‘sh joyni to‘ldiring. k nimaga teng?",
+    "ru": "Заполните пропуск в ⟦0⟧. Чему равно k?"
+  },
+  "t09618": {
+    "uz": "Yangi kvadratning burchak qismi yuzi 9 ga teng. 5 hosil qilish uchun 9 ga nima qo‘shish kerak?",
+    "ru": "Новый квадрат уже содержит уголок площадью 9. Что нужно прибавить к 9, чтобы получить 5?"
+  },
+  "t09619": {
+    "uz": "Burchak qismi 9 ni beradi, shuning uchun 4 ni ayirganda kerakli o‘zgarmas 5 qoladi.",
+    "ru": "Уголок даёт 9, поэтому после вычитания 4 остаётся требуемая постоянная 5."
+  },
+  "t09620": {
+    "uz": "Yuzasi ⟦0⟧ bo‘lgan ikkita teng tasma ⟦1⟧ ni beradi.",
+    "ru": "Две одинаковые полоски площадью ⟦0⟧ дают ⟦1⟧."
+  },
+  "t09621": {
+    "uz": "⟦0⟧ ga ⟦1⟧ o‘lchamli burchak bo‘shliqni to‘ldiradi, demak ⟦2⟧.",
+    "ru": "Уголок размером ⟦0⟧ на ⟦1⟧ заполняет пропуск, поэтому ⟦2⟧."
+  },
+  "t09622": {
+    "uz": "⟦0⟧ ni olish uchun ortiqcha to‘rtta kvadrat birlikni ayiring.",
+    "ru": "Вычтите лишние четыре квадратные единицы, чтобы получить ⟦0⟧."
+  },
+  "t09623": {
+    "uz": "Kvadrat tenglama ildizlari formulasi",
+    "ru": "Формула корней квадратного уравнения"
+  },
+  "t09624": {
+    "uz": "Kamera qachon suratga olishi kerak?",
+    "ru": "Когда должна сработать камера?"
+  },
+  "t09625": {
+    "uz": "To‘p 12 m balandlikdagi platformadan uloqtiriladi. Uning metrlardagi balandligi h(t) = 12 + 10t − 5t², bu yerda t — to‘p uloqtirilgandan keyingi vaqt, sekundlarda. Kamerani to‘p yerga urilishiga eng yaqin o‘ndan bir sekundga sozlang.",
+    "ru": "Мяч бросают с платформы высотой 12 m. Его высота в метрах задаётся формулой h(t) = 12 + 10t − 5t², где t — время в секундах после броска. Настройте камеру на ближайшую к моменту падения десятую долю секунды."
+  },
+  "t09626": {
+    "uz": "Parvoz qaydlagichi",
+    "ru": "Регистратор полёта"
+  },
+  "t09627": {
+    "uz": "Punktir egri chiziq matematik modelni haqiqiy parvoz tugaganidan keyin ham davom ettiradi.",
+    "ru": "Пунктирная кривая продолжает математическую модель за пределами реального полёта."
+  },
+  "t09628": {
+    "uz": "Kamera taymerini sozlang",
+    "ru": "Настройте таймер камеры"
+  },
+  "t09629": {
+    "uz": "Kamera zatvorini sinab ko‘ring",
+    "ru": "Проверьте затвор"
+  },
+  "t09630": {
+    "uz": "To‘p yer sathidan o‘tguncha vaqtni kuzating. Bir-biriga qo‘shni bo‘lgan o‘ndan bir sekundlarni taqqoslang.",
+    "ru": "Просмотрите значения времени, пока мяч не достигнет уровня земли. Сравните две соседние десятые доли секунды."
+  },
+  "t09631": {
+    "uz": "Tenglamaning −0.84 ga yaqin yana bir ildizi bor. Bu ildiz bu yerda nimani anglatadi?",
+    "ru": "У уравнения есть ещё один корень, близкий к −0.84. Что означает этот корень в данном случае?"
+  },
+  "t09632": {
+    "uz": "To‘p sakragandan keyin ikkinchi marta yerga urilishi.",
+    "ru": "Второе столкновение с землёй после отскока."
+  },
+  "t09633": {
+    "uz": "Kengaytirilgan model bo‘yicha to‘p uloqtirilishidan oldingi vaqt.",
+    "ru": "Время до броска в продолженной модели."
+  },
+  "t09634": {
+    "uz": "Yer sathidan pastdagi balandlik.",
+    "ru": "Высота ниже уровня земли."
+  },
+  "t09635": {
+    "uz": "To‘p sakrashi uchun urilishdan keyin yangi model kerak. Vaqtning ishorasiga qarang.",
+    "ru": "Для описания отскока после столкновения нужна новая модель. Обратите внимание на знак времени."
+  },
+  "t09636": {
+    "uz": "Bu ildiz t = 0 dan oldingi vaqtni bildiradi. Faqat musbat ildiz qayd etilgan parvozni ifodalaydi.",
+    "ru": "Корень соответствует времени до t = 0. Только положительный корень описывает этот зарегистрированный полёт."
+  },
+  "t09637": {
+    "uz": "Ikkala ildiz ham balandlik nolga teng bo‘ladigan t qiymatlaridir. Ularning o‘lchov birligi sekund.",
+    "ru": "Оба корня — значения t, при которых высота равна нулю. Их единица измерения — секунды."
+  },
+  "t09638": {
+    "uz": "Yer sathida ⟦0⟧.",
+    "ru": "На уровне земли ⟦0⟧."
+  },
+  "t09639": {
+    "uz": "Formula ⟦0⟧ ni beradi; uning qiymatlari taxminan −0.844 yoki 2.844 sekund.",
+    "ru": "Формула даёт ⟦0⟧, приблизительно −0.844 или 2.844 секунды."
+  },
+  "t09640": {
+    "uz": "Vaqtni hisoblash to‘p uloqtirilganda boshlanadi, shuning uchun kamerani eng yaqin o‘ndan bir sekundgacha yaxlitlab, 2.8 s da suratga olishga sozlash kerak.",
+    "ru": "Отсчёт времени начинается в момент броска, поэтому камера должна сработать через 2.8 s с точностью до ближайшей десятой доли секунды."
+  },
+  "t09641": {
+    "uz": "Tenglamalar sistemasi",
+    "ru": "Система уравнений"
+  },
+  "t09642": {
+    "uz": "Ikkala kesishish nuqtasini belgilang",
+    "ru": "Отметьте обе точки пересечения"
+  },
+  "t09643": {
+    "uz": "Xaritada to‘g‘ri yo‘l y = 2x + 3, egri yo‘l esa y = x² tenglamasiga mos keladi. O‘lchov guruhi ikkala kesishish nuqtasini ham topishi kerak. Kataklardagi nuqtalarni tekshiring va ikkala yo‘lning balandligi teng bo‘lgan joyga belgi qo‘ying.",
+    "ru": "На карте прямой путь задаётся уравнением y = 2x + 3, а криволинейный — уравнением y = x². Геодезической группе нужно найти обе точки пересечения. Изучите координаты на сетке и поставьте булавку в каждой точке, где оба пути имеют одинаковую высоту."
+  },
+  "t09644": {
+    "uz": "O‘lchov xaritasi",
+    "ru": "Геодезическая карта"
+  },
+  "t09645": {
+    "uz": "Binafsha egri chiziq va yashil to‘g‘ri chiziq bir xil koordinata o‘qlaridan foydalanadi.",
+    "ru": "Фиолетовая кривая и зелёная прямая построены в одной системе координат."
+  },
+  "t09646": {
+    "uz": "Ikkala kesishish nuqtasini ham aniqlang",
+    "ru": "Найдите обе точки пересечения"
+  },
+  "t09647": {
+    "uz": "Belgi qo‘ying",
+    "ru": "Поставьте булавку"
+  },
+  "t09648": {
+    "uz": "Kesishish nuqtasida bitta x-koordinata va unga mos ikkita y-qiymat bo‘ladi. Vertikal o‘qning ikkala tomonidagi nuqtalarni sinab ko‘ring.",
+    "ru": "У точки пересечения одна координата x и два совпадающих значения y. Попробуйте найти точки по обе стороны от вертикальной оси."
+  },
+  "t09649": {
+    "uz": "O‘lchovchi yechimni teskari tartibda yozib qo‘yibdi. Uchta ko‘rsatmani o‘zingiz bajaradigan tartibda bosing.",
+    "ru": "Геодезист записал решение в обратном порядке. Нажмите на три инструкции в том порядке, в котором вы бы их выполнили."
+  }
+}

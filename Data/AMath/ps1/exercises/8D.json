@@ -1,0 +1,803 @@
+{
+ "chapter": "ps1-normal-distribution",
+ "exercise": "8D",
+ "section": "8.3",
+ "version": 1,
+ "title": "Exercise 8D",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 8,
+  "exercise": "Exercise 8D",
+  "printed": [
+   206,
+   209
+  ],
+  "pdf": [
+   218,
+   221
+  ],
+  "answers": {
+   "printed": [
+    242,
+    243
+   ],
+   "pdf": [
+    254,
+    255
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "The length of a bolt produced by a machine is normally distributed with mean $18.5\\text{ cm}$ and variance $0.7\\text{ cm}^2$.\nFind the probability that a randomly selected bolt is less than $18.85\\text{ cm}$ long.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "",
+     "prompt": "",
+     "answer": "$0.662$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.662",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "The waiting times, in minutes, for patients at a clinic are normally distributed with mean $13$ and variance $16$.",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "Calculate the probability that a randomly selected patient has to wait for more than $16.5$ minutes.",
+     "answer": "$0.191$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.191",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "Last month $468$ patients attended the clinic. Calculate an estimate of the number who waited for less than $9$ minutes.",
+     "answer": "$74$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Estimate ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "74"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Tomatoes from a certain producer have masses which are normally distributed with mean $90\\text{ grams}$ and standard deviation $17.7\\text{ grams}$. The tomatoes are sorted into three categories by mass, as follows:\nSmall: under $80\\text{ g}$;\tMedium: $80\\text{ g}$ to $104\\text{ g}$;\tLarge: over $104\\text{ g}$.",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "Find, correct to 2 decimal places, the percentage of tomatoes in each of the three categories.",
+     "answer": "Small $= 28.60\\%$; medium $= 49.95\\%$; large $= 21.45\\%$",
+     "inputs": [
+      {
+       "id": "small",
+       "kind": "number",
+       "label": "Small ="
+      },
+      {
+       "id": "medium",
+       "kind": "number",
+       "label": "Medium ="
+      },
+      {
+       "id": "large",
+       "kind": "number",
+       "label": "Large ="
+      }
+     ],
+     "key": {
+      "small": {
+       "value": "28.60",
+       "tol": 0.02
+      },
+      "medium": {
+       "value": "49.95",
+       "tol": 0.02
+      },
+      "large": {
+       "value": "21.45",
+       "tol": 0.02
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "Find the value of $k$ such that $\\mathrm{P}(k \\leqslant X < 104) = 0.75$, where $X$ is the mass of a tomato in grams.",
+     "answer": "$k=58.0$ or $58.1$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "The heights, in metres, of the trees in a forest are normally distributed with mean $\\mu$ and standard deviation $3.6$.\nGiven that $75\\%$ of the trees are less than $10\\text{ m}$ high, find the value of $\\mu$.",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\mu=7.57$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "μ ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "7.57",
+       "sf": 3,
+       "tol": 0.01
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "The mass of a certain species of fish caught at sea is normally distributed with mean $5.73\\text{ kg}$ and variance $2.56\\text{ kg}^2$. Find the probability that a randomly selected fish caught at sea has a mass that is:",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "less than $6.0\\text{ kg}$",
+     "answer": "$0.567$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.567",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "more than $3.9\\text{ kg}$",
+     "answer": "$0.874$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.874",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q5c",
+     "label": "c",
+     "prompt": "between $7.0$ and $8.0\\text{ kg}$",
+     "answer": "$0.136$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.136",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "The distance that children at a large school can hop in $15$ minutes is normally distributed with mean $199\\text{ m}$ and variance $3700\\text{ m}^2$.",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "Calculate an estimate of $b$, given that only $25\\%$ of the children hopped further than $b$ metres.",
+     "answer": "$b = 240$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "240",
+       "tol": 0.5
+      }
+     }
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "Find an estimate of the interquartile range of the distances hopped.",
+     "answer": "$82.0\\text{ m}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Estimate ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "82.0",
+       "sf": 3,
+       "tol": 0.1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "The daily percentage change in the value of a company’s shares is expected to be normally distributed with mean $0$ and standard deviation $0.51$. On how many of the next $365$ working days should the company expect the value of its shares to fall by more than $1\\%$?",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "",
+     "prompt": "",
+     "answer": "$9.09 \\to 9\\text{ days}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Number of days ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "9"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "The masses, $w\\text{ grams}$, of a large sample of apples are normally distributed with mean $200$ and variance $169$.\nGiven that the masses of $3413$ apples are in the range $187 \\leqslant w < 213$, calculate an estimate of the number of apples in the sample.",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "",
+     "prompt": "",
+     "answer": "$5000$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Estimate ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "5000"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "The ages of the children in a gymnastics club are normally distributed with mean $15.2\\text{ years}$ and standard deviation $\\sigma$. Find the value of $\\sigma$ given that $30.5\\%$ of the children are less than $13.5\\text{ years}$ of age.",
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\sigma=3.33$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "σ ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "3.33",
+       "sf": 3,
+       "tol": 0.01
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "The speeds, in $\\text{km}\\,\\text{h}^{-1}$, of vehicles passing a particular point on a rural road are normally distributed with mean $\\mu$ and standard deviation $20$. Find the value of $\\mu$ and find what percentage of the vehicles are being driven at under $80\\text{ km}\\,\\text{h}^{-1}$, given that $33\\%$ of the vehicles are being driven at over $100\\text{ km}\\,\\text{h}^{-1}$.",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\mu=91.2$; $28.8\\%$",
+     "inputs": [
+      {
+       "id": "mu",
+       "kind": "number",
+       "label": "μ ="
+      },
+      {
+       "id": "pct",
+       "kind": "number",
+       "label": "% ="
+      }
+     ],
+     "key": {
+      "mu": {
+       "value": "91.2",
+       "sf": 3,
+       "tol": 0.1
+      },
+      "pct": {
+       "value": "28.8",
+       "sf": 3,
+       "tol": 0.1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "Coffee beans are packed into bags by the workers on a farm, and each bag claims to contain $200\\text{ g}$. The actual mass of coffee beans in a bag is normally distributed with mean $210\\text{ g}$ and standard deviation $\\sigma$. The farm owner informs the workers that they must repack any bag containing less than $200\\text{ g}$ of coffee beans. Find the value of $\\sigma$, given that $0.5\\%$ of the bags must be repacked.",
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\sigma=3.88$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "σ ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "3.88",
+       "sf": 3,
+       "tol": 0.01
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": null,
+   "stem": "Colleen exercises at home every day. The length of time she does this is normally distributed with mean $12.8$ minutes and standard deviation $\\sigma$. She exercises for more than $15$ minutes on $42$ days in a year of $365$ days.",
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "a",
+     "prompt": "Calculate the value of $\\sigma$.",
+     "answer": "$\\sigma=1.83$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "σ ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1.83",
+       "sf": 3,
+       "tol": 0.01
+      }
+     }
+    },
+    {
+     "id": "q12b",
+     "label": "b",
+     "prompt": "On how many days in a year would you expect Colleen to exercise for less than $10$ minutes?",
+     "answer": "$23$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Number of days ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "23"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": null,
+   "stem": "The times taken by $15$-year-olds to solve a certain puzzle are normally distributed with mean $\\mu$ and standard deviation $7.42$ minutes.",
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "a",
+     "prompt": "Find the value of $\\mu$, given that three-quarters of all $15$-year-olds take over $20$ minutes to solve the puzzle.",
+     "answer": "$\\mu=25.0$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "μ ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "25.0",
+       "sf": 3,
+       "tol": 0.1
+      }
+     }
+    },
+    {
+     "id": "q13b",
+     "label": "b",
+     "prompt": "Calculate an estimate of the value of $n$, given that $250$ children in a random sample of $n$ $15$-year-olds fail to solve the puzzle in less than $30$ minutes.",
+     "answer": "$n = 1000$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "n ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "1000"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "tag": null,
+   "stem": "The lengths, $X\\text{ cm}$, of the leaves of a particular species of tree are normally distributed with mean $\\mu$ and variance $\\sigma^2$.",
+   "parts": [
+    {
+     "id": "q14a",
+     "label": "a",
+     "prompt": "Find $\\mathrm{P}(\\mu - \\sigma \\leqslant X < \\mu + \\sigma)$.",
+     "answer": "$0.683$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.683",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q14b",
+     "label": "b",
+     "prompt": "Find the probability that a randomly selected leaf from this species has a length that is more than $2$ standard deviations from the mean.",
+     "answer": "$0.0456$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.0456",
+       "sf": 3,
+       "tol": 0.0001
+      }
+     }
+    },
+    {
+     "id": "q14c",
+     "label": "c",
+     "prompt": "Find the value of $\\mu$ and of $\\sigma$, given that $\\mathrm{P}(X < 7.5) = 0.75$ and $\\mathrm{P}(X < 8.5) = 0.90$.",
+     "answer": "$\\sigma=1.64, \\mu=6.39$",
+     "inputs": [
+      {
+       "id": "sigma",
+       "kind": "number",
+       "label": "σ ="
+      },
+      {
+       "id": "mu",
+       "kind": "number",
+       "label": "μ ="
+      }
+     ],
+     "key": {
+      "sigma": {
+       "value": "1.64",
+       "sf": 3,
+       "tol": 0.01
+      },
+      "mu": {
+       "value": "6.39",
+       "sf": 3,
+       "tol": 0.01
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "tag": null,
+   "stem": "The time taken in seconds for Ginger’s computer to open a specific large document is normally distributed with mean $9$ and variance $5.91$.",
+   "parts": [
+    {
+     "id": "q15a",
+     "label": "a",
+     "prompt": "Find the probability that it takes exactly $5$ seconds or more to open the document.",
+     "answer": "$0.950$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.950",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q15b",
+     "label": "b",
+     "prompt": "Ginger opens the document on her computer on $n$ occasions. The probability that it fails to open in less than exactly $5$ seconds on at least one occasion is greater than $0.5$. Find the least possible value of $n$.",
+     "answer": "$n=14$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "n ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "14"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "tag": null,
+   "stem": "The masses of all the different pies sold at a market are normally distributed with mean $400\\text{ g}$ and standard deviation $61\\text{ g}$. Find the probability that:",
+   "parts": [
+    {
+     "id": "q16a",
+     "label": "a",
+     "prompt": "the mass of a randomly selected pie is less than $425\\text{ g}$",
+     "answer": "$0.659$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.659",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q16b",
+     "label": "b",
+     "prompt": "$4$ randomly selected pies all have masses of less than $425\\text{ g}$",
+     "answer": "$0.189$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.189",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q16c",
+     "label": "c",
+     "prompt": "exactly $7$ out of $10$ randomly selected pies have masses of less than $425\\text{ g}$.",
+     "answer": "$0.257$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.257",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q17",
+   "number": 17,
+   "tag": null,
+   "stem": "The height of a female university student is normally distributed with mean $1.74\\text{ m}$ and standard deviation $12.3\\text{ cm}$. Find the probability that:",
+   "parts": [
+    {
+     "id": "q17a",
+     "label": "a",
+     "prompt": "a randomly selected female student is between $1.71$ and $1.80$ metres tall",
+     "answer": "$0.284$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.284",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    },
+    {
+     "id": "q17b",
+     "label": "b",
+     "prompt": "$3$ randomly selected female students are all between $1.71$ and $1.80\\text{ m}$ tall",
+     "answer": "$0.0228$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.0228",
+       "sf": 3,
+       "tol": 0.0001
+      }
+     }
+    },
+    {
+     "id": "q17c",
+     "label": "c",
+     "prompt": "exactly $15$ out of $50$ randomly selected female students are between $1.71$ and $1.80$ metres tall.",
+     "answer": "$0.118$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "number",
+       "label": "Probability ="
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "0.118",
+       "sf": 3,
+       "tol": 0.001
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

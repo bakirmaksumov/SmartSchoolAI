@@ -1,0 +1,140 @@
+{
+ "glossary": {
+  "binomial distribution": {
+   "uz": "binomial taqsimot",
+   "ru": "биномиальное распределение"
+  },
+  "continuity correction": {
+   "uz": "uzluksizlik tuzatmasi",
+   "ru": "поправка на непрерывность"
+  },
+  "normal (to a curve)": {
+   "uz": "normal",
+   "ru": "нормаль"
+  },
+  "normal distribution": {
+   "uz": "normal taqsimot",
+   "ru": "нормальное распределение"
+  },
+  "random variable": {
+   "uz": "tasodifiy miqdor",
+   "ru": "случайная величина"
+  },
+  "probability": {
+   "uz": "ehtimollik",
+   "ru": "вероятность"
+  },
+  "population": {
+   "uz": "bosh to‘plam",
+   "ru": "генеральная совокупность (генеральное множество)"
+  },
+  "show that": {
+   "uz": "ko‘rsating",
+   "ru": "покажите, что"
+  },
+  "parameter": {
+   "uz": "parametr",
+   "ru": "параметр"
+  },
+  "variable": {
+   "uz": "o‘zgaruvchi",
+   "ru": "переменная"
+  },
+  "integer": {
+   "uz": "butun son",
+   "ru": "целое число"
+  },
+  "outcome": {
+   "uz": "elementar hodisa",
+   "ru": "элементарное событие (исход)"
+  },
+  "spinner": {
+   "uz": "aylanuvchi strelka (spinner)",
+   "ru": "вертушка (спиннер)"
+  },
+  "sketch": {
+   "uz": "eskizini yasang",
+   "ru": "постройте эскиз"
+  },
+  "sector": {
+   "uz": "sektor",
+   "ru": "сектор"
+  },
+  "biased": {
+   "uz": "nosimmetrik",
+   "ru": "несимметричный"
+  },
+  "sample": {
+   "uz": "tanlanma",
+   "ru": "выборка"
+  },
+  "state": {
+   "uz": "yozing (ko‘rsating)",
+   "ru": "укажите"
+  },
+  "curve": {
+   "uz": "egri chiziq",
+   "ru": "кривая"
+  },
+  "trial": {
+   "uz": "sinov",
+   "ru": "испытание"
+  },
+  "data": {
+   "uz": "ma’lumotlar",
+   "ru": "данные"
+  }
+ },
+ "texts": {
+  "t10297": "Define a random variable and its parameters. Define the null and alternative hypotheses.\nThe null hypothesis is the current value of ⟦0⟧; the alternative hypothesis is training is effective, so ⟦1⟧ is smaller than 0.4.\nThe null hypothesis, ⟦2⟧, is the assumption that there is no difference between the usual outcome and what you are testing. The usual outcome is crashing 40% of the time; that is, ⟦3⟧. The alternative hypothesis, ⟦4⟧, is ⟦5⟧ since Zander’s training programme aims to reduce the probability of crashes.",
+  "t10298": "Then ⟦0⟧.",
+  "t10299": "Four drivers crash; you calculate the test statistic, the region ⟦0⟧:",
+  "t10300": "The test statistic is the calculated probability using sample data in a hypothesis test.\nYou compare your calculated test statistic with what is the expected outcome from the null hypothesis.",
+  "t10301": "⟦0⟧, so 4 is not a critical value.",
+  "t10302": "Compare the calculated probability with the percentage significance level. Decide to accept or reject the null hypothesis and comment in context.\nIn this case, the calculated probability must be less than the percentage significance level to say there is sufficient evidence to reject the null hypothesis.\nYour conclusion should be in context of the original question.",
+  "t10303": "Therefore, accept ⟦0⟧. There is insufficient evidence at the 5% significance level to suggest that the proportion of drivers crashing their simulators has decreased.",
+  "t10304": "Consider this alternative scenario: suppose only three of the 20 drivers crashed after attending Zander’s simulator training programme. At the 5% level of significance, what would you conclude?",
+  "t10305": "Answer",
+  "t10306": "This is less than the percentage significance level.\nAt the 5% level of significance there is sufficient evidence to reject ⟦0⟧ and accept ⟦1⟧.\nThe evidence suggests that the proportion of drivers that crash has decreased and the simulator training programme is effective.",
+  "t10307": "Consider this alternative scenario: suppose four drivers crashed and you were testing the effectiveness of Zander’s simulator training programme at the 10% level of significance.",
+  "t10308": "As this is less than the percentage significance level, you reject ⟦0⟧ and accept ⟦1⟧. At the 10% significance level you can conclude that there is sufficient evidence to say the simulator training programme is effective.",
+  "t10309": "Studies suggest that 10% of the world’s population is left-handed. Bailin suspects that being left-handed is less common amongst basketball players and plans to test this by asking a random sample of 50 basketball players if they are left-handed.",
+  "t10310": "Find the rejection region at the 5% significance level and state the critical value.",
+  "t10311": "If the critical value is 2, what would be the least integer percentage significance level for you to conclude that Bailin’s suspicion is correct?",
+  "t10312": "Let ⟦0⟧ be the random variable ‘number of basketball players’ and ⟦1⟧ be the probability of being left-handed; then ⟦2⟧.",
+  "t10313": "Define the distribution and its parameters; this is a binomial distribution as there is a fixed number of trials and only two outcomes.\nState ⟦0⟧, ⟦1⟧ and the significance level of the test.",
+  "t10314": "Significance level: 5%",
+  "t10315": "The rejection region is ⟦0⟧ such that ⟦1⟧ and ⟦2⟧.",
+  "t10316": "It can be helpful to show the probabilities in a table.\nTo calculate the probabilities, use ⟦0⟧.\nEnsure that the question is answered fully.\nFor Bailin to reject the null hypothesis the probability of the region must be less than the significance level.",
+  "t10317": "The rejection region is ⟦0⟧; the critical value is 1.",
+  "t10318": "⟦0⟧, so with a critical value of 2 the significance level needs to be 12% to reject the null hypothesis.",
+  "t10319": "A regular pentagonal spinner is spun ten times. It lands on the red five times.",
+  "t10320": "Test at the 4% level of significance if the spinner is biased towards red.",
+  "t10321": "Pentagonal spinner with red, blue, black, orange and green sectors",
+  "t10322": "Let random variable ⟦0⟧ be ‘number of spins landing on red’. Then ⟦1⟧.",
+  "t10323": "4% significance level",
+  "t10324": "Define the random variable and its parameters.\nDefine the null and alternative hypotheses.\nYou are looking for a region with probability less than 0.04.\nCalculate the test statistic.\nCompare with the significance level.\nInterpret the result in the context of the problem.",
+  "t10325": "Therefore, reject the null hypothesis. There is evidence to show the spinner is biased towards red.",
+  "t10326": "The graph shows the distribution of the spinner landing on red when it is spun ten times.",
+  "t10327": "Distribution of red spins with the rejection region marked",
+  "t10328": "The probability 0.328 or 3.28% is completely in the 4% tail of the graph; that is, the critical, or rejection, region; the null hypothesis is rejected and the alternative hypothesis is accepted.",
+  "t10329": "Note that if the spinner had landed on red four times in ten spins, then ⟦0⟧ and the null hypothesis would be accepted; there would not be enough evidence to say the spinner is biased.",
+  "t10330": "Arra is elected club president with the support of 52% of the club members. One year later, the club members claim that Arra does not have as much support any more. In a survey of 200 club members, 91 said they would vote for Arra. Using a suitable approximating distribution, test this claim at the 5% significance level.",
+  "t10331": "Let ⟦0⟧ be ‘the number of people who would vote for Arra’. Then ⟦1⟧.",
+  "t10332": "The conditions for the binomial are suitable to approximate to a normal distribution.\nWhen stating the null and alternative hypotheses you can use either the parameter ⟦0⟧ or ⟦1⟧ but you must be consistent for both ⟦2⟧ and ⟦3⟧.",
+  "t10333": "⟦0⟧: ⟦1⟧ or ⟦2⟧: ⟦3⟧",
+  "t10334": "⟦0⟧: ⟦1⟧ or ⟦2⟧: ⟦3⟧",
+  "t10335": "The test statistic is ⟦0⟧.\nUse normal tables to find the probability.\nCompare with the significance level.\nInterpret the result.\nYou may want to use a sketch to check your model and conclusions.",
+  "t10336": "Therefore, reject the null hypothesis. There is some evidence to suggest that Arra does not have as much support as he used to.",
+  "t10337": "Normal curve with a shaded left rejection region",
+  "t10338": "Past records show that 60% of the population react positively to a cream to treat a skin condition. The manufacturers of a new cream to treat this condition claim that more of the population will react positively to the new cream. A random sample of 120 people is tested and 79 people are found to react positively.",
+  "t10339": "Does this provide evidence at the 5% significance level of an increase in the percentage of the population that react positively to this new treatment?",
+  "t10340": "Let ⟦0⟧ be ‘the number of people who react positively to the new cream’. Then ⟦1⟧.",
+  "t10341": "The conditions for the binomial are suitable to approximate to a normal distribution.\nYou can use ⟦0⟧ or ⟦1⟧ but you must be consistent for both ⟦2⟧ and ⟦3⟧.\nRemember to use a continuity correction when approximating a binomial by a normal.\nThe test statistic is ⟦4⟧.\nUse normal tables to find the probability.\nCompare with the significance level.\nInterpret the result.\nYou may want to use a sketch to check your model and conclusions.",
+  "t10342": "⟦0⟧: ⟦1⟧ or ⟦2⟧: ⟦3⟧",
+  "t10343": "⟦0⟧: ⟦1⟧ or ⟦2⟧: ⟦3⟧",
+  "t10344": "Therefore, accept null hypothesis. There is insufficient evidence to support the manufacturer’s claim.",
+  "t10345": "Normal curve marking acceptance and rejection regions",
+  "t10346": "If ⟦0⟧ is the critical value, then:"
+ }
+}

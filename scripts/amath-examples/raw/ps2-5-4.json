@@ -1,0 +1,39 @@
+{
+  "id": "5.4",
+  "complete": true,
+  "pages": [
+    126
+  ],
+  "problem": [
+    {
+      "text": "A continuous random variable, $X$, has probability density given by:"
+    },
+    {
+      "text": "$\\mathrm{f}(x) = \\begin{cases}\\dfrac{x}{2}&0 \\leqslant x \\leqslant 2\\\\0&\\text{otherwise}\\end{cases}$"
+    },
+    {
+      "text": "Calculate the probability that the mean, $\\bar{X}$, of a random sample of 50 observations of $X$ is less than $\\dfrac{3}{2}$."
+    }
+  ],
+  "answer": [
+    {
+      "text": "Mean $= \\int_0^2 \\dfrac{x^2}{2}\\,\\mathrm{d}x = \\left[\\dfrac{x^3}{6}\\right]_0^2 = \\dfrac{4}{3}$",
+      "note": "First find the mean and variance of $X$.\nUse the CLT to define the distribution of $\\bar{X}$.\nUse normal tables to calculate the probability."
+    },
+    {
+      "text": "Variance $= \\int_0^2 \\dfrac{x^3}{2}\\,\\mathrm{d}x - \\left(\\dfrac{4}{3}\\right)^2$",
+      "gap": true
+    },
+    {
+      "text": "$= \\left[\\dfrac{x^4}{8}\\right]_0^2 - \\dfrac{16}{9} = \\dfrac{2}{9}$"
+    },
+    {
+      "text": "$\\bar{X} \\sim \\mathrm{N}\\left(\\dfrac{4}{3}, \\dfrac{2}{450}\\right)$",
+      "note": "$\\mathrm{Var}(X\\text{ bar}) = \\mathrm{Var}(X) \\div n$\n$= \\dfrac{2}{9} \\div 50$\n$= \\dfrac{2}{450}$",
+      "gap": true
+    },
+    {
+      "text": "$\\mathrm{P}\\left(\\bar{X} < \\dfrac{3}{2}\\right) \\approx \\Phi\\left(\\dfrac{\\dfrac{3}{2} - \\dfrac{4}{3}}{\\sqrt{\\dfrac{2}{450}}}\\right) = \\Phi(2.5) = 0.9938$"
+    }
+  ]
+}

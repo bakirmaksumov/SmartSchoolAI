@@ -1,0 +1,119 @@
+{
+  "id": "1.6",
+  "complete": true,
+  "pages": [
+    27,
+    28
+  ],
+  "problem": [
+    {
+      "text": "In a particular coastal area, on average, 35% of the rocks contain fossils. Jamila selects 12 rocks at random from this area and breaks them open. She finds fossils in two of the rocks."
+    },
+    {
+      "text": "Test at the 10% level of significance if there is evidence to show the average of 35% is incorrect.",
+      "part": "a"
+    },
+    {
+      "text": "In how many of the 12 rocks would Jamila need to find fossils to reject the null hypothesis?",
+      "part": "b"
+    },
+    {
+      "text": "Would Jamila’s conclusion be different if the test was one-tailed?",
+      "part": "c"
+    }
+  ],
+  "answer": [
+    {
+      "text": "Let $X$ be the random variable ‘the proportion of rocks containing",
+      "part": "a"
+    },
+    {
+      "text": "fossils’. Then $X \\sim \\mathrm{B}(12, 0.35)$."
+    },
+    {
+      "text": "$\\mathrm{H}_0$: $p = 0.35$",
+      "note": "Define the distribution and its parameters.\nDefine $\\mathrm{H}_0$, $\\mathrm{H}_1$, the significance level and if the test is one-tailed or two-tailed.\nShow your working for the test statistic.\nCompare with the significance level.\nInterpret the result.\nYou may use a sketch to check your conclusions.\nNotice the acceptance region between the two dotted lines."
+    },
+    {
+      "text": "$\\mathrm{H}_1$: $p \\neq 0.35$"
+    },
+    {
+      "text": "Significance level: 10%"
+    },
+    {
+      "text": "Two-tailed test"
+    },
+    {
+      "text": "$\\mathrm{P}(X \\leqslant 2) = \\binom{12}{0}0.65^{12} + \\binom{12}{1}0.35^1 0.65^{11}$"
+    },
+    {
+      "text": "$+ \\binom{12}{2}0.35^2 0.65^{10}$"
+    },
+    {
+      "text": "$= 0.151 = 15.1\\%$"
+    },
+    {
+      "text": "$15.1\\% > 5\\%$"
+    },
+    {
+      "text": "Therefore, accept the null hypothesis. Jamila must have been unlucky"
+    },
+    {
+      "text": "to find so few fossils. She expected to find about four fossils in 12 rocks"
+    },
+    {
+      "text": "$(12 \\times 0.35 = 4.2)$. She found only two fossils, yet this still was too many"
+    },
+    {
+      "text": "to provide sufficient evidence to reject the null hypothesis."
+    },
+    {
+      "figure": {
+        "file": "ps2-1-6-1.png",
+        "page": 27,
+        "box": [
+          204,
+          628,
+          687,
+          833
+        ]
+      },
+      "alt": "Binomial distribution with two dashed critical boundaries"
+    },
+    {
+      "text": "$X \\sim \\mathrm{B}(12, 0.35)$; $\\mathrm{P}(X \\leqslant 2) = 0.1513 = 15.13\\%$ and",
+      "part": "b",
+      "note": "$X = 1$ is the critical value for the test."
+    },
+    {
+      "text": "$\\mathrm{P}(X \\leqslant 1) = 0.0424 = 4.24\\%$."
+    },
+    {
+      "text": "Since $\\mathrm{P}(X \\leqslant 2)$ is greater than 5% and $\\mathrm{P}(X \\leqslant 1)$ is less than 5%, the"
+    },
+    {
+      "text": "critical value is 1."
+    },
+    {
+      "text": "$\\mathrm{P}(X \\geqslant 7) = 0.0846 = 8.46\\%$ and $\\mathrm{P}(X \\geqslant 8) = 0.0255 = 2.55\\%$",
+      "note": "In a two-tailed test there are two critical values."
+    },
+    {
+      "text": "Since $\\mathrm{P}(X \\geqslant 7)$ is greater than 5% and $\\mathrm{P}(X \\geqslant 8)$ is"
+    },
+    {
+      "text": "less than 5%, 8 is also a critical value."
+    },
+    {
+      "text": "Since $\\mathrm{P}(X \\leqslant 2) = 15.1\\% > 10\\%$, the answer is still to accept the",
+      "part": "c"
+    },
+    {
+      "text": "null hypothesis: there is insufficient evidence to show that the"
+    },
+    {
+      "text": "average number of fossils is incorrect.",
+      "note": "For a one-tailed test the question becomes ‘Is there any evidence at the 10% significance level to suspect that the percentage of rocks containing fossils is lower than 35%?’."
+    }
+  ]
+}

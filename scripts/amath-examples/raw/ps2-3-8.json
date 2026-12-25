@@ -1,0 +1,39 @@
+{
+  "id": "3.8",
+  "complete": true,
+  "pages": [
+    75
+  ],
+  "problem": [
+    {
+      "text": "A melamine worktop is made by joining sheets of melamine and chipboard. The distribution of the thickness of the chipboard, $C$, in mm, is $C \\sim \\mathrm{N}(37, 0.3^2)$ and the distribution of the thickness of the melamine, $M$, in mm, is $M \\sim \\mathrm{N}(1, 0.01^2)$. Assuming the distributions are independent, find the mean and variance of the thickness of the worktop if the melamine sheet is added to:"
+    },
+    {
+      "text": "just the top surface of the chipboard",
+      "part": "a"
+    },
+    {
+      "text": "both the top and bottom surfaces of the chipboard.",
+      "part": "b"
+    }
+  ],
+  "answer": [
+    {
+      "text": "Mean $= 37 + 1 = 38$",
+      "part": "a",
+      "note": "Use the result from Key point 3.5."
+    },
+    {
+      "text": "Variance $= 0.3^2 + 0.01^2 = 0.0901$"
+    },
+    {
+      "text": "Mean $= 37 + 1 + 1 = 39$",
+      "part": "b",
+      "note": "Note that there are two layers of melamine and these are independent.",
+      "gap": true
+    },
+    {
+      "text": "Variance $= 0.3^2 + 0.01^2 + 0.01^2 = 0.0902$"
+    }
+  ]
+}

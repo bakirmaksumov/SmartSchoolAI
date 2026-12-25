@@ -17,11 +17,273 @@ namespace SmartSchoolAI.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "8.0.11");
 
+            modelBuilder.Entity("SmartSchoolAI.Models.AMathExerciseProgress", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ChapterKey")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ExerciseId")
+                        .IsRequired()
+                        .HasMaxLength(8)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Solved")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Tried")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StudentId", "ChapterKey", "ExerciseId")
+                        .IsUnique();
+
+                    b.ToTable("AMathExerciseProgress");
+                });
+
+            modelBuilder.Entity("SmartSchoolAI.Models.AMathExitAttempt", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Answers")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ChapterKey")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("MaxScore")
+                        .HasPrecision(8, 2)
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("NeedsReview")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Number")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Results")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("ReviewedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("ReviewedById")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("Score")
+                        .HasPrecision(8, 2)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("SubmittedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("TestVersion")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NeedsReview");
+
+                    b.HasIndex("StudentId", "ChapterKey")
+                        .IsUnique()
+                        .HasDatabaseName("IX_AMathExitAttempts_OneDraft")
+                        .HasFilter("Status = 0");
+
+                    b.HasIndex("StudentId", "ChapterKey", "Status");
+
+                    b.ToTable("AMathExitAttempts");
+                });
+
+            modelBuilder.Entity("SmartSchoolAI.Models.AMathProgress", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ChapterKey")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Completed")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("LastSlide")
+                        .HasMaxLength(32)
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("Sequence")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<Guid?>("SessionId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("State")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StudentId", "ChapterKey")
+                        .IsUnique();
+
+                    b.ToTable("AMathProgress");
+                });
+
+            modelBuilder.Entity("SmartSchoolAI.Models.AiCallLog", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("AssignmentId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("CacheKey")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("Cost")
+                        .HasPrecision(18, 8)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("DurationMs")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Failure")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("GenerationId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("InputTokens")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Model")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("OutputTokens")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Questions")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("ResultId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Stage")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("StudentId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("Succeeded")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CacheKey");
+
+                    b.HasIndex("ResultId");
+
+                    b.ToTable("AiCallLogs");
+                });
+
+            modelBuilder.Entity("SmartSchoolAI.Models.AiStageResult", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("CacheKey")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Model")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PromptVersion")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ResultJson")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Stage")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CacheKey")
+                        .IsUnique();
+
+                    b.ToTable("AiStageResults");
+                });
+
             modelBuilder.Entity("SmartSchoolAI.Models.Assignment", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT");
+
+                    b.Property<bool>("AllowAiTutor")
+                        .HasColumnType("INTEGER");
 
                     b.Property<bool>("AllowInstantFeedback")
                         .HasColumnType("INTEGER");
@@ -34,6 +296,11 @@ namespace SmartSchoolAI.Migrations
 
                     b.Property<bool>("AntiCopyPaste")
                         .HasColumnType("INTEGER");
+
+                    b.Property<string>("Audience")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("TEXT");
 
                     b.Property<DateTime?>("AvailableFrom")
                         .HasColumnType("TEXT");
@@ -58,6 +325,11 @@ namespace SmartSchoolAI.Migrations
 
                     b.Property<string>("GradingType")
                         .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("LateJoinPolicy")
+                        .IsRequired()
+                        .HasMaxLength(32)
                         .HasColumnType("TEXT");
 
                     b.Property<int>("MaxAttempts")
@@ -128,6 +400,102 @@ namespace SmartSchoolAI.Migrations
                     b.ToTable("AssignmentStudents");
                 });
 
+            modelBuilder.Entity("SmartSchoolAI.Models.AttemptActivity", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<byte[]>("AssignmentId")
+                        .IsRequired()
+                        .HasColumnType("BLOB");
+
+                    b.Property<int>("AttemptNumber")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<byte[]>("ClientId")
+                        .HasColumnType("BLOB");
+
+                    b.Property<byte>("Flags")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<byte>("Kind")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("OccurredAt")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<byte>("Outcome")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<short?>("QuestionIndex")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("ReceivedAt")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<byte[]>("StudentId")
+                        .IsRequired()
+                        .HasColumnType("BLOB");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StudentId", "ClientId")
+                        .IsUnique()
+                        .HasFilter("ClientId IS NOT NULL");
+
+                    b.HasIndex("AssignmentId", "StudentId", "AttemptNumber", "OccurredAt");
+
+                    b.ToTable("AttemptActivities");
+                });
+
+            modelBuilder.Entity("SmartSchoolAI.Models.AttemptActivitySummary", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<Guid>("AssignmentId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("AttemptNumber")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Copies")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("HintsReceived")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("HintsRequested")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Pastes")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("PastesBlocked")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("PurgedBefore")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("TutorOpened")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("TutorRequests")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AssignmentId", "StudentId", "AttemptNumber")
+                        .IsUnique();
+
+                    b.ToTable("AttemptActivitySummaries");
+                });
+
             modelBuilder.Entity("SmartSchoolAI.Models.AuditLog", b =>
                 {
                     b.Property<Guid>("Id")
@@ -172,6 +540,245 @@ namespace SmartSchoolAI.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("AuditLogs");
+                });
+
+            modelBuilder.Entity("SmartSchoolAI.Models.CambridgeImport", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("Component")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("DetailsChecked")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("LastCompletedStep")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("MarkSchemeDetailsConfirmed")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("MarkSchemeDetailsJson")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("MarkSchemeError")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("MarkSchemeFileName")
+                        .HasMaxLength(260)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("MarkSchemeJson")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("MarkSchemePages")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("MarkSchemeSha256")
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("MarkSchemeStage")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("OwnerEmail")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("OwnerId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PaperError")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PaperFileName")
+                        .IsRequired()
+                        .HasMaxLength(260)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PaperJson")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("PaperPages")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("PaperSha256")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PaperStage")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Session")
+                        .HasMaxLength(40)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("StageStartedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Subject")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SyllabusCode")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("SyllabusVersionId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("TopicError")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("TopicStage")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Variant")
+                        .HasMaxLength(4)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("Year")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OwnerId", "PaperSha256")
+                        .IsUnique()
+                        .HasFilter("\"DeletedAt\" IS NULL");
+
+                    b.ToTable("CambridgeImports");
+                });
+
+            modelBuilder.Entity("SmartSchoolAI.Models.CambridgeImportPart", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("AnswerKey")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Criteria")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("EditedByTeacher")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("FigureBox")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("FigureDescription")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("FigureKey")
+                        .HasMaxLength(40)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("FormatQuestion")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("ImportId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("Marks")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("NeedsDrawing")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Number")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Order")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("PaperPage")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("PendingReplacement")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("QuestionNumber")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ReviewReason")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("SavedQuestionId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("SchemeMarks")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("SchemePages")
+                        .HasMaxLength(40)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Stem")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("SyllabusTopicId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("TopicNote")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("TopicSource")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SyllabusTopicId");
+
+                    b.HasIndex("ImportId", "Number")
+                        .IsUnique();
+
+                    b.ToTable("CambridgeImportParts");
                 });
 
             modelBuilder.Entity("SmartSchoolAI.Models.ChatSession", b =>
@@ -361,6 +968,75 @@ namespace SmartSchoolAI.Migrations
                     b.ToTable("ContentItems");
                 });
 
+            modelBuilder.Entity("SmartSchoolAI.Models.ContentTranslation", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Language")
+                        .IsRequired()
+                        .HasMaxLength(5)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SourceHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Language", "SourceHash")
+                        .IsUnique();
+
+                    b.ToTable("ContentTranslations");
+                });
+
+            modelBuilder.Entity("SmartSchoolAI.Models.LateJoinRequest", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("AssignmentId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("DecidedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("DecidedById")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("RequestedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("StudentId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Status");
+
+                    b.HasIndex("StudentId");
+
+                    b.HasIndex("AssignmentId", "StudentId")
+                        .IsUnique();
+
+                    b.ToTable("LateJoinRequests");
+                });
+
             modelBuilder.Entity("SmartSchoolAI.Models.Question", b =>
                 {
                     b.Property<Guid>("Id")
@@ -393,19 +1069,50 @@ namespace SmartSchoolAI.Migrations
                     b.Property<int?>("GradeLevel")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("ImagePath")
+                        .HasMaxLength(300)
+                        .HasColumnType("TEXT");
+
                     b.Property<bool>("IsPublic")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("MarkScheme")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("Marks")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Options")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("RequireDrawing")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("SkillIds")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("SourceGroupKey")
+                        .HasMaxLength(300)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SourceKey")
+                        .HasMaxLength(300)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SourceLabel")
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Stem")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Subject")
                         .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("SyllabusTopicId")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Title")
@@ -428,6 +1135,12 @@ namespace SmartSchoolAI.Migrations
                     b.HasIndex("CreatedByEmail");
 
                     b.HasIndex("Subject");
+
+                    b.HasIndex("SyllabusTopicId");
+
+                    b.HasIndex("CreatedByEmail", "SourceKey")
+                        .IsUnique()
+                        .HasFilter("\"SourceKey\" IS NOT NULL AND \"DeletedAt\" IS NULL");
 
                     b.ToTable("Questions");
                 });
@@ -676,6 +1389,12 @@ namespace SmartSchoolAI.Migrations
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("GradingJson")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("GradingKey")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("ImagePath")
                         .HasColumnType("TEXT");
 
@@ -695,7 +1414,13 @@ namespace SmartSchoolAI.Migrations
                     b.Property<int>("QuestionIndex")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("RecognitionKey")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("ReviewNote")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SketchPath")
                         .HasColumnType("TEXT");
 
                     b.Property<Guid>("StudentResultId")
@@ -745,6 +1470,9 @@ namespace SmartSchoolAI.Migrations
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("GradingPending")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("ImagePath")
                         .IsRequired()
                         .HasColumnType("TEXT");
@@ -760,6 +1488,9 @@ namespace SmartSchoolAI.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<Guid>("StudentId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("SubmissionKey")
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime>("SubmittedAt")
@@ -779,6 +1510,9 @@ namespace SmartSchoolAI.Migrations
                     b.HasIndex("AssignmentId");
 
                     b.HasIndex("StudentId");
+
+                    b.HasIndex("StudentId", "SubmissionKey")
+                        .IsUnique();
 
                     b.HasIndex("AssignmentId", "StudentId", "AttemptNumber")
                         .IsUnique();
@@ -821,6 +1555,147 @@ namespace SmartSchoolAI.Migrations
                     b.ToTable("SupportTickets");
                 });
 
+            modelBuilder.Entity("SmartSchoolAI.Models.SyllabusComponent", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Number")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("SourcePage")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("VersionId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("VersionId", "Number")
+                        .IsUnique();
+
+                    b.ToTable("SyllabusComponents");
+                });
+
+            modelBuilder.Entity("SmartSchoolAI.Models.SyllabusProgram", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.ToTable("SyllabusPrograms");
+                });
+
+            modelBuilder.Entity("SmartSchoolAI.Models.SyllabusTopic", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("ComponentId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Number")
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Order")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("SourcePage")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ComponentId", "Order");
+
+                    b.ToTable("SyllabusTopics");
+                });
+
+            modelBuilder.Entity("SmartSchoolAI.Models.SyllabusVersion", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("DocumentVersion")
+                        .HasMaxLength(40)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("FirstExamYear")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("ImportedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("ImportedById")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("LastExamYear")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<Guid>("ProgramId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("PublishedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SourceName")
+                        .IsRequired()
+                        .HasMaxLength(260)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SourceSha256")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("SourceUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SourceSha256")
+                        .IsUnique();
+
+                    b.HasIndex("ProgramId", "FirstExamYear", "LastExamYear")
+                        .IsUnique();
+
+                    b.ToTable("SyllabusVersions");
+                });
+
             modelBuilder.Entity("SmartSchoolAI.Models.User", b =>
                 {
                     b.Property<Guid>("Id")
@@ -853,11 +1728,17 @@ namespace SmartSchoolAI.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("Language")
+                        .HasColumnType("TEXT");
+
                     b.Property<DateTime?>("LastLoginAt")
                         .HasColumnType("TEXT");
 
                     b.Property<bool>("MustChangePassword")
                         .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("NotificationsSeenAt")
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("PasswordHash")
                         .IsRequired()
@@ -881,6 +1762,39 @@ namespace SmartSchoolAI.Migrations
                     b.HasIndex("RoleId");
 
                     b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("SmartSchoolAI.Models.AMathExerciseProgress", b =>
+                {
+                    b.HasOne("SmartSchoolAI.Models.User", "Student")
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("SmartSchoolAI.Models.AMathExitAttempt", b =>
+                {
+                    b.HasOne("SmartSchoolAI.Models.User", "Student")
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("SmartSchoolAI.Models.AMathProgress", b =>
+                {
+                    b.HasOne("SmartSchoolAI.Models.User", "Student")
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Student");
                 });
 
             modelBuilder.Entity("SmartSchoolAI.Models.Assignment", b =>
@@ -930,6 +1844,24 @@ namespace SmartSchoolAI.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("SmartSchoolAI.Models.CambridgeImportPart", b =>
+                {
+                    b.HasOne("SmartSchoolAI.Models.CambridgeImport", "Import")
+                        .WithMany("Parts")
+                        .HasForeignKey("ImportId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("SmartSchoolAI.Models.SyllabusTopic", "SyllabusTopic")
+                        .WithMany()
+                        .HasForeignKey("SyllabusTopicId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Import");
+
+                    b.Navigation("SyllabusTopic");
                 });
 
             modelBuilder.Entity("SmartSchoolAI.Models.ChatSession", b =>
@@ -1003,6 +1935,35 @@ namespace SmartSchoolAI.Migrations
                     b.Navigation("CreatedBy");
                 });
 
+            modelBuilder.Entity("SmartSchoolAI.Models.LateJoinRequest", b =>
+                {
+                    b.HasOne("SmartSchoolAI.Models.Assignment", "Assignment")
+                        .WithMany()
+                        .HasForeignKey("AssignmentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("SmartSchoolAI.Models.User", "Student")
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Assignment");
+
+                    b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("SmartSchoolAI.Models.Question", b =>
+                {
+                    b.HasOne("SmartSchoolAI.Models.SyllabusTopic", "SyllabusTopic")
+                        .WithMany()
+                        .HasForeignKey("SyllabusTopicId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("SyllabusTopic");
+                });
+
             modelBuilder.Entity("SmartSchoolAI.Models.QuestionReport", b =>
                 {
                     b.HasOne("SmartSchoolAI.Models.Assignment", "Assignment")
@@ -1073,6 +2034,39 @@ namespace SmartSchoolAI.Migrations
                     b.Navigation("Student");
                 });
 
+            modelBuilder.Entity("SmartSchoolAI.Models.SyllabusComponent", b =>
+                {
+                    b.HasOne("SmartSchoolAI.Models.SyllabusVersion", "Version")
+                        .WithMany("Components")
+                        .HasForeignKey("VersionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Version");
+                });
+
+            modelBuilder.Entity("SmartSchoolAI.Models.SyllabusTopic", b =>
+                {
+                    b.HasOne("SmartSchoolAI.Models.SyllabusComponent", "Component")
+                        .WithMany("Topics")
+                        .HasForeignKey("ComponentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Component");
+                });
+
+            modelBuilder.Entity("SmartSchoolAI.Models.SyllabusVersion", b =>
+                {
+                    b.HasOne("SmartSchoolAI.Models.SyllabusProgram", "Program")
+                        .WithMany("Versions")
+                        .HasForeignKey("ProgramId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Program");
+                });
+
             modelBuilder.Entity("SmartSchoolAI.Models.User", b =>
                 {
                     b.HasOne("SmartSchoolAI.Models.Role", "Role")
@@ -1089,6 +2083,11 @@ namespace SmartSchoolAI.Migrations
                     b.Navigation("AssignmentStudents");
 
                     b.Navigation("StudentResults");
+                });
+
+            modelBuilder.Entity("SmartSchoolAI.Models.CambridgeImport", b =>
+                {
+                    b.Navigation("Parts");
                 });
 
             modelBuilder.Entity("SmartSchoolAI.Models.Class", b =>
@@ -1117,6 +2116,21 @@ namespace SmartSchoolAI.Migrations
                     b.Navigation("StepResults");
 
                     b.Navigation("StudentAnswers");
+                });
+
+            modelBuilder.Entity("SmartSchoolAI.Models.SyllabusComponent", b =>
+                {
+                    b.Navigation("Topics");
+                });
+
+            modelBuilder.Entity("SmartSchoolAI.Models.SyllabusProgram", b =>
+                {
+                    b.Navigation("Versions");
+                });
+
+            modelBuilder.Entity("SmartSchoolAI.Models.SyllabusVersion", b =>
+                {
+                    b.Navigation("Components");
                 });
 
             modelBuilder.Entity("SmartSchoolAI.Models.User", b =>

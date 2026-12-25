@@ -1,0 +1,59 @@
+# Cambridge Mathematics 9709 — coverage
+
+Generated from `Data/AMath` by `AMathCoverage` (the test `Coverage_TableIsUpToDate` keeps it current; run it with `AMATH_WRITE_COVERAGE=1` to rewrite this file).
+Pages: printed page in the coursebook, PDF page in brackets. Questions: "book" — the End-of-chapter review exercise as printed in the coursebook (used with the school's permission), keys from the book's Answers; "equivalent" — original questions, one per source item.
+
+## Pure Mathematics 1 — 9 of 9 chapters ready
+
+| Ch | Title | Status | Questions from | Review exercise | Answers | Questions | Parts | Drawing parts | Teacher-marked parts | Marks | Checks |
+|---:|---|---|---|---|---|---:|---:|---:|---:|---:|---|
+| 1 | Quadratics | ready | book | pp. 31–32 (PDF 43–44) | pp. 288–289 (PDF 300–301) | 12 | 24 | 0 | 2 | 79 | keys complete, sources unique |
+| 2 | Functions | ready | book | pp. 67–69 (PDF 79–81) | pp. 295–296 (PDF 307–308) | 13 | 42 | 5 | 6 | 111 | keys complete, sources unique |
+| 3 | Coordinate geometry | ready | book | pp. 92–94 (PDF 104–106) | pp. 297–298 (PDF 309–310) | 17 | 38 | 0 | 5 | 140 | keys complete, sources unique |
+| 4 | Circular measure | ready | book | pp. 112–115 (PDF 124–127) | pp. 300–300 (PDF 312–312) | 10 | 22 | 0 | 2 | 69 | keys complete, sources unique |
+| 5 | Trigonometry | ready | book | pp. 153–154 (PDF 165–166) | pp. 305–305 (PDF 317–317) | 17 | 34 | 3 | 8 | 90 | keys complete, sources unique |
+| 6 | Series | ready | book | pp. 183–185 (PDF 195–197) | pp. 308–308 (PDF 320–320) | 22 | 39 | 0 | 0 | 125 | keys complete, sources unique |
+| 7 | Differentiation | ready | book | pp. 209–210 (PDF 221–222) | pp. 310–311 (PDF 322–323) | 15 | 25 | 0 | 5 | 90 | keys complete, sources unique |
+| 8 | Further differentiation | ready | book | pp. 235–237 (PDF 247–249) | pp. 312–313 (PDF 324–325) | 13 | 26 | 0 | 7 | 87 | keys complete, sources unique |
+| 9 | Integration | ready | book | pp. 276–279 (PDF 288–291) | pp. 315–316 (PDF 327–328) | 15 | 27 | 1 | 4 | 113 | keys complete, sources unique |
+
+## Pure Mathematics 2 & 3 — 11 of 11 chapters ready
+
+| Ch | Title | Status | Questions from | Review exercise | Answers | Questions | Parts | Drawing parts | Teacher-marked parts | Marks | Checks |
+|---:|---|---|---|---|---|---:|---:|---:|---:|---:|---|
+| 1 | Algebra | ready | book | pp. 22–24 (PDF 34–36) | pp. 312–313 (PDF 324–325) | 24 | 44 | 0 | 3 | 143 | keys complete, sources unique |
+| 2 | Logarithmic and exponential functions | ready | book | pp. 50–51 (PDF 62–63) | pp. 315–316 (PDF 327–328) | 15 | 18 | 0 | 1 | 67 | keys complete, sources unique |
+| 3 | Trigonometry | ready | book | pp. 74–75 (PDF 86–87) | pp. 319–319 (PDF 331–331) | 17 | 34 | 1 | 12 | 119 | keys complete, sources unique |
+| 4 | Differentiation | ready | book | pp. 108–110 (PDF 120–122) | pp. 324–324 (PDF 336–336) | 13 | 26 | 0 | 9 | 100 | keys complete, sources unique |
+| 5 | Integration | ready | book | pp. 131–132 (PDF 143–144) | pp. 326–327 (PDF 338–339) | 15 | 26 | 0 | 13 | 95 | keys complete, sources unique |
+| 6 | Numerical solutions of equations | ready | book | pp. 155–157 (PDF 167–169) | pp. 331–332 (PDF 343–344) | 14 | 39 | 3 | 20 | 103 | keys complete, sources unique |
+| 7 | Further algebra | ready | book | pp. 182–183 (PDF 194–195) | pp. 335–335 (PDF 347–347) | 16 | 19 | 0 | 0 | 87 | keys complete, sources unique |
+| 8 | Further calculus | ready | book | pp. 203–204 (PDF 215–216) | pp. 337–337 (PDF 349–349) | 13 | 23 | 0 | 9 | 101 | keys complete, sources unique |
+| 9 | Vectors | ready | book | pp. 240–242 (PDF 252–254) | pp. 341–342 (PDF 353–354) | 12 | 41 | 0 | 15 | 129 | keys complete, sources unique |
+| 10 | Differential equations | ready | book | pp. 262–264 (PDF 274–276) | pp. 343–344 (PDF 355–356) | 17 | 30 | 0 | 2 | 136 | keys complete, sources unique |
+| 11 | Complex numbers | ready | book | pp. 297–299 (PDF 309–311) | pp. 347–349 (PDF 359–361) | 16 | 44 | 8 | 11 | 132 | keys complete, sources unique |
+
+## Probability & Statistics 1 — 8 of 8 chapters ready
+
+| Ch | Title | Status | Questions from | Review exercise | Answers | Questions | Parts | Drawing parts | Teacher-marked parts | Marks | Checks |
+|---:|---|---|---|---|---|---:|---:|---:|---:|---:|---|
+| 1 | Representation of data | ready | book | pp. 24–25 (PDF 36–37) | pp. 225–226 (PDF 237–238) | 9 | 18 | 2 | 6 | 39 | keys complete, sources unique |
+| 2 | Measures of central tendency | ready | book | pp. 51–53 (PDF 63–65) | pp. 228–228 (PDF 240–240) | 15 | 30 | 2 | 7 | 69 | keys complete, sources unique |
+| 3 | Measures of variation | ready | book | pp. 83–85 (PDF 95–97) | pp. 230–230 (PDF 242–242) | 18 | 34 | 0 | 8 | 105 | keys complete, sources unique |
+| 4 | Probability | ready | book | pp. 118–121 (PDF 130–133) | pp. 234–234 (PDF 246–246) | 20 | 38 | 0 | 3 | 107 | keys complete, sources unique |
+| 5 | Permutations and combinations | ready | book | pp. 143–145 (PDF 155–157) | pp. 236–236 (PDF 248–248) | 20 | 38 | 0 | 0 | 107 | keys complete, sources unique |
+| 6 | Probability distributions | ready | book | pp. 162–164 (PDF 174–176) | pp. 239–239 (PDF 251–251) | 15 | 33 | 0 | 4 | 95 | keys complete, sources unique |
+| 7 | The binomial and geometric distributions | ready | book | pp. 185–186 (PDF 197–198) | pp. 241–241 (PDF 253–253) | 14 | 31 | 0 | 1 | 76 | keys complete, sources unique |
+| 8 | The normal distribution | ready | book | pp. 215–216 (PDF 227–228) | pp. 243–243 (PDF 255–255) | 16 | 28 | 1 | 2 | 109 | keys complete, sources unique |
+
+## Probability & Statistics 2 — 6 of 6 chapters ready
+
+| Ch | Title | Status | Questions from | Review exercise | Answers | Questions | Parts | Drawing parts | Teacher-marked parts | Marks | Checks |
+|---:|---|---|---|---|---|---:|---:|---:|---:|---:|---|
+| 1 | Hypothesis testing | ready | book | pp. 23–24 (PDF 35–36) | pp. 158–158 (PDF 170–170) | 12 | 26 | 0 | 3 | 85 | keys complete, sources unique |
+| 2 | The Poisson distribution | ready | book | pp. 47–49 (PDF 59–61) | pp. 160–160 (PDF 172–172) | 13 | 38 | 0 | 2 | 113 | keys complete, sources unique |
+| 3 | Linear combinations of random variables | ready | book | pp. 68–69 (PDF 80–81) | pp. 161–161 (PDF 173–173) | 12 | 19 | 0 | 0 | 75 | keys complete, sources unique |
+| 4 | Continuous random variables | ready | book | pp. 94–98 (PDF 106–110) | pp. 164–165 (PDF 176–177) | 12 | 43 | 3 | 14 | 115 | keys complete, sources unique |
+| 5 | Sampling | ready | book | pp. 118–119 (PDF 130–131) | pp. 165–165 (PDF 177–177) | 10 | 22 | 0 | 10 | 55 | keys complete, sources unique |
+| 6 | Estimation | ready | book | pp. 143–146 (PDF 155–158) | pp. 167–167 (PDF 179–179) | 13 | 31 | 0 | 12 | 97 | keys complete, sources unique |
+

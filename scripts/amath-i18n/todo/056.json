@@ -1,0 +1,155 @@
+{
+ "glossary": {
+  "without replacement": {
+   "uz": "qaytarmasdan",
+   "ru": "без возвращения"
+  },
+  "frequency density": {
+   "uz": "chastota zichligi",
+   "ru": "плотность частоты"
+  },
+  "fair (coin, die)": {
+   "uz": "simmetrik (tanga, kubik)",
+   "ru": "правильный (монета, кубик)"
+  },
+  "tree diagram": {
+   "uz": "daraxt diagrammasi",
+   "ru": "дерево вероятностей"
+  },
+  "Venn diagram": {
+   "uz": "Venn diagrammasi",
+   "ru": "диаграмма Венна"
+  },
+  "probability": {
+   "uz": "ehtimollik",
+   "ru": "вероятность"
+  },
+  "die (dice)": {
+   "uz": "o‘yin kubigi",
+   "ru": "игральная кость"
+  },
+  "show that": {
+   "uz": "ko‘rsating",
+   "ru": "покажите, что"
+  },
+  "frequency": {
+   "uz": "chastota",
+   "ru": "частота"
+  },
+  "histogram": {
+   "uz": "gistogramma",
+   "ru": "гистограмма"
+  },
+  "at random": {
+   "uz": "tasodifiy ravishda",
+   "ru": "случайным образом"
+  },
+  "more than": {
+   "uz": "dan ko‘p",
+   "ru": "больше"
+  },
+  "exercise": {
+   "uz": "mashq",
+   "ru": "упражнение"
+  },
+  "spinner": {
+   "uz": "aylanuvchi strelka (spinner)",
+   "ru": "вертушка (спиннер)"
+  },
+  "x-axis": {
+   "uz": "Ox o‘qi (abssissalar o‘qi)",
+   "ru": "ось Ox (ось абсцисс)"
+  },
+  "y-axis": {
+   "uz": "Oy o‘qi (ordinatalar o‘qi)",
+   "ru": "ось Oy (ось ординат)"
+  },
+  "circle": {
+   "uz": "aylana",
+   "ru": "окружность"
+  },
+  "event": {
+   "uz": "hodisa",
+   "ru": "событие"
+  },
+  "marks": {
+   "uz": "ballar",
+   "ru": "баллы"
+  },
+  "area": {
+   "uz": "yuza",
+   "ru": "площадь"
+  },
+  "data": {
+   "uz": "ma’lumotlar",
+   "ru": "данные"
+  }
+ },
+ "texts": {
+  "t06660": "A fair 8-sided die has faces marked 1, 2, 3, 4, 5, 6, 7 and 8. The score when the die is rolled is the number on the face that the die lands on. The die is rolled twice.\nEvent ⟦0⟧ is 'one of the scores is exactly 4 less than the other score'.\nEvent ⟦1⟧ is 'the product of the scores is less than 13'.\nDetermine whether events ⟦2⟧ and ⟦3⟧ are independent, justifying your answer.",
+  "t06661": "⟦0⟧\nNo; ⟦1⟧",
+  "t06662": "Two hundred children are categorised by gender and by whether or not they own a bicycle. Of the 108 males, 60 own a bicycle, and altogether 90 children do not own a bicycle.",
+  "t06663": "Tabulate these data.",
+  "t06664": "Determine, giving reasons for your answer, whether ownership of a bicycle is independent of gender for these 200 children.",
+  "t06665": "Ownership is not independent of gender;\ne.g. for ⟦0⟧ and ⟦1⟧: ⟦2⟧.",
+  "t06666": "What percentage of the females and what percentage of the males own bicycles?\nExplain how your answers to part c confirm the result obtained in part b.",
+  "t06667": "Females 54.3%, males 55.6%.\nIf ownership were independent of gender, these percentages would be equal.",
+  "t06668": "Females =",
+  "t06669": "Males =",
+  "t06670": "At an election, it was found that people voted for Party X independently of their income group. The following table shows that 12400 people from three income groups voted altogether, and that 7440 of them voted for Party X.\n\n| | Low | Medium | High | Totals |\n| :--- | :--- | :--- | :--- | :--- |\n| Party X | ⟦0⟧ | ⟦1⟧ | ⟦2⟧ | 7440 |\n| Totals | 3100 | 6820 | 2480 | 12400 |\n\nFind the value of ⟦3⟧, of ⟦4⟧ and of ⟦5⟧.",
+  "t06671": "The speed limit at a motorway junction is ⟦0⟧. Information about the speeds and directions in which 207 vehicles were being driven are shown in the following table.\n\n| | North | East | South | West |\n| :--- | :--- | :--- | :--- | :--- |\n| Under limit | 36 | 27 | 36 | 39 |\n| Over limit | 15 | 15 | 18 | 21 |\n\nProviding evidence to support your answer, determine which vehicles' speeds were independent of their direction of travel.",
+  "t06672": "Southbound vehicles; ⟦0⟧ or ⟦1⟧",
+  "t06673": "Exercise 4E",
+  "t06674": "One letter is randomly selected from the six letters in the word BANANA. Find the probability that:",
+  "t06675": "an N is selected, given that an A is not selected",
+  "t06676": "an A is selected, given that an N is not selected.",
+  "t06677": "One hundred children were each asked whether they have brothers (⟦0⟧) and whether they have sisters (⟦1⟧). Their responses are given in the Venn diagram opposite.\nFind the probability that a randomly selected child has:",
+  "t06678": "Venn diagram with sets B and S. Outside: 12. B only: 16. S only: 24. Intersection: 48. Total: 100.",
+  "t06679": "sisters, given that they have brothers",
+  "t06680": "brothers, given that they do not have sisters",
+  "t06681": "sisters or brothers, given that they do not have both.",
+  "t06682": "Two photographs are randomly selected from a pack of ⟦0⟧ colour and eight black and white photographs. Find the probability that the second photograph selected is colour, given that the first is:",
+  "t06683": "colour",
+  "t06684": "black and white.",
+  "t06685": "The Venn diagram opposite shows the responses of ⟦0⟧ girls who were asked if they have an interest in a career in nursing (⟦1⟧), dentistry (⟦2⟧) or human rights (⟦3⟧).",
+  "t06686": "Venn diagram of N, D, H. Universe=40. N only=8, D only=11, H only=5. N and D only=3, D and H only=2, N and H only=4. All three=1. Outside=6.",
+  "t06687": "Find the probability that a randomly selected girl has an interest in: human rights, given that she has an interest in nursing",
+  "t06688": "Find the probability that a randomly selected girl has an interest in: nursing, given that she has no interest in dentistry.",
+  "t06689": "Describe any group of girls for whom dentistry is the least popular career of interest.",
+  "t06690": "Those who expressed an interest in exactly two (or more than one) career, or any other appropriate description.",
+  "t06691": "The quiz marks of ⟦0⟧ students are represented in the following bar chart.\n\nTwo students are selected at random from the group. Find the probability that the second student:",
+  "t06692": "Bar chart. x-axis: Marks 0 to 10. y-axis: No. students. Marks and counts: 0:1, 1:1, 2:2, 3:4, 4:4, 5:8, 6:6, 7:5, 8:5, 9:3, 10:1.",
+  "t06693": "scored more than ⟦0⟧, given that the first student did not score more than ⟦1⟧",
+  "t06694": "scored more than ⟦0⟧, given that the first student scored more than ⟦1⟧.",
+  "t06695": "The histogram shown represents the times taken, in minutes, for ⟦0⟧ men to complete a task.\n\nTwo men are selected at random from the group. Find the probability that the:",
+  "t06696": "Histogram of Time taken (min). y-axis: Frequency density. Rectangles: 0-3 at fd 20; 3-6 at fd 10; 6-10 at fd 5.",
+  "t06697": "first man took less than ⟦0⟧, given that he took less than ⟦1⟧",
+  "t06698": "second man took less than ⟦0⟧, given that the first man took less than ⟦1⟧.",
+  "t06699": "At an insurance company, ⟦0⟧ of the staff are male (⟦1⟧) and ⟦2⟧ work full-time (⟦3⟧). The following Venn diagram shows this and one other piece of information.",
+  "t06700": "Venn diagram with sets M and FT. Left circle M has total 0.60. Right circle FT has total 0.70. Universe is 1. Outside M and FT is 0.10. Regions: M only is a, FT only is c, intersection is b.",
+  "t06701": "What information is given by the value ⟦0⟧ in the Venn diagram?",
+  "t06702": "⟦0⟧ of the staff are part-time females.",
+  "t06703": "Find the value of ⟦0⟧, of ⟦1⟧ and of ⟦2⟧.",
+  "t06704": "An employee is randomly selected. Find: ⟦0⟧",
+  "t06705": "An employee is randomly selected. Find: ⟦0⟧",
+  "t06706": "c iii",
+  "t06707": "An employee is randomly selected. Find: ⟦0⟧",
+  "t06708": "Two fair triangular spinners, both with sides marked ⟦0⟧, ⟦1⟧ and ⟦2⟧, are spun. Given that the sum of the two numbers spun is even, find the probability that the two numbers are the same.",
+  "t06709": "Two ordinary fair dice are rolled and the two numbers rolled are added together to give the score. Given that a player's score is greater than ⟦0⟧, find the probability that it is not greater than ⟦1⟧.",
+  "t06710": "The circular archery target shown, on which ⟦0⟧ or ⟦1⟧ points can be scored, is divided into four parts of unequal area by concentric circles. The radii of the circles are ⟦2⟧.\n\nYou may assume that a randomly fired arrow pierces just one of the four areas and is equally likely to pierce any part of the target.",
+  "t06711": "Concentric circles for an archery target. Innermost scores 5, next 3, next 2, outermost 1.",
+  "t06712": "Show that the probability of scoring ⟦0⟧ points is ⟦1⟧.",
+  "t06713": "Find the probability of scoring ⟦0⟧ points, ⟦1⟧ points and ⟦2⟧ point with an arrow.",
+  "t06714": "Given that an arrow does not score ⟦0⟧ points, find the probability that it scores ⟦1⟧ point.",
+  "t06715": "Given that a total score of ⟦0⟧ points is obtained with two randomly fired arrows, find the probability that neither arrow scores ⟦1⟧ point.",
+  "t06716": "Exercise 4F",
+  "t06717": "Two ties are taken at random from a bag of three plain and five striped ties. By use of a tree diagram, or otherwise, find the probability that both ties are:",
+  "t06718": "plain",
+  "t06719": "striped.",
+  "t06720": "There are four toffee sweets and seven nutty sweets in a girl's pocket. Find the probability that two sweets, selected at random, one after the other, are not the same type.",
+  "t06721": "On a library shelf there are seven novels, three dictionaries and two atlases. Two books are randomly selected without replacement from these. Find the probability that the selected books are:",
+  "t06722": "both novels",
+  "t06723": "both dictionaries or both atlases.",
+  "t06724": "A woman travels to work by bicycle ⟦0⟧ of the time and by scooter ⟦1⟧ of the time. If she uses her bicycle she is late ⟦2⟧ of the time but if she uses her scooter she is late only ⟦3⟧ of the time."
+ }
+}

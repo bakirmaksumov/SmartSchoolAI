@@ -1,0 +1,41 @@
+{
+ "id": "3.2",
+ "complete": true,
+ "problem": [
+  {
+   "text": "Find the interquartile range of the eight ordered values $2$, $5$, $9$, $13$, $29$, $33$, $49$ and $55$."
+  }
+ ],
+ "answer": [
+  {
+   "figure": {
+    "file": "ps1-3-2-1.png",
+    "page": 69,
+    "box": [
+     119,
+     188,
+     540,
+     246
+    ]
+   },
+   "alt": "Ordered values with positions indicated",
+   "note": "The ordered values are shown, with their positions indicated."
+  },
+  {
+   "text": "$\\text{IQR} = Q_3 - Q_1$"
+  },
+  {
+   "text": "$= \\dfrac{33 + 49}{2} - \\dfrac{5 + 9}{2}$"
+  },
+  {
+   "text": "$= 41 - 7$"
+  },
+  {
+   "text": "$= 34$"
+  }
+ ],
+ "pages": [
+  69,
+  70
+ ]
+}

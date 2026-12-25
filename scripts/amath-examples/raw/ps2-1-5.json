@@ -1,0 +1,106 @@
+{
+  "id": "1.5",
+  "complete": true,
+  "pages": [
+    23,
+    24
+  ],
+  "problem": [
+    {
+      "text": "Past records show that 60% of the population react positively to a cream to treat a skin condition. The manufacturers of a new cream to treat this condition claim that more of the population will react positively to the new cream. A random sample of 120 people is tested and 79 people are found to react positively."
+    },
+    {
+      "text": "Does this provide evidence at the 5% significance level of an increase in the percentage of the population that react positively to this new treatment?",
+      "part": "a"
+    },
+    {
+      "text": "Find the critical value.",
+      "part": "b"
+    }
+  ],
+  "answer": [
+    {
+      "text": "Let $X$ be ‘the number of people who",
+      "part": "a",
+      "note": "The conditions for the binomial are suitable to approximate to a normal distribution.\nYou can use $p$ or $\\mu$ but you must be consistent for both $\\mathrm{H}_0$ and $\\mathrm{H}_1$.\nRemember to use a continuity correction when approximating a binomial by a normal.\nThe test statistic is $\\mathrm{P}(X \\geqslant 79) \\sim \\mathrm{P}(X > 78.5)$.\nUse normal tables to find the probability.\nCompare with the significance level.\nInterpret the result.\nYou may want to use a sketch to check your model and conclusions."
+    },
+    {
+      "text": "react positively to the new cream’. Then"
+    },
+    {
+      "text": "$X \\sim \\mathrm{B}(120, 0.6)$."
+    },
+    {
+      "text": "$np = 120 \\times 0.6 = 72$"
+    },
+    {
+      "text": "$npq = 120 \\times 0.6 \\times (1 - 0.6) = 28.8$"
+    },
+    {
+      "text": "$X \\sim \\mathrm{N}(72, 28.8)$"
+    },
+    {
+      "text": "$\\mathrm{H}_0$: $p = 0.6$ or $\\mathrm{H}_0$: $\\mu = 72$"
+    },
+    {
+      "text": "$\\mathrm{H}_1$: $p > 0.6$ or $\\mathrm{H}_1$: $\\mu > 72$"
+    },
+    {
+      "text": "Significance level: 5%"
+    },
+    {
+      "text": "$\\mathrm{P}(X \\geqslant 79) = 1 - \\Phi\\left(\\dfrac{78.5 - 72}{\\sqrt{28.8}}\\right)$"
+    },
+    {
+      "text": "$= 1 - \\Phi(1.211) = 1 - 0.8871$"
+    },
+    {
+      "text": "$= 0.1129 = 11.3\\%$"
+    },
+    {
+      "text": "$11.3\\% > 5\\%$"
+    },
+    {
+      "text": "Therefore, accept null"
+    },
+    {
+      "text": "hypothesis. There is insufficient"
+    },
+    {
+      "text": "evidence to support the manufacturer’s"
+    },
+    {
+      "text": "claim."
+    },
+    {
+      "figure": {
+        "file": "ps2-1-5-1.png",
+        "page": 24,
+        "box": [
+          151,
+          540,
+          625,
+          710
+        ]
+      },
+      "alt": "Normal curve marking acceptance and rejection regions"
+    },
+    {
+      "text": "If $x$ is the critical value, then:",
+      "part": "b",
+      "note": "The critical value at 5% significance occurs where the probability is less than 5%, or 0.05.\nRearrange to solve for $x$.\nUse normal tables in reverse."
+    },
+    {
+      "text": "$1 - \\Phi\\left(\\dfrac{x - 72}{\\sqrt{28.8}}\\right) < 0.05$"
+    },
+    {
+      "text": "$\\Phi\\left(\\dfrac{x - 72}{\\sqrt{28.8}}\\right) > 0.95$"
+    },
+    {
+      "text": "$\\dfrac{x - 72}{\\sqrt{28.8}} > 1.645$"
+    },
+    {
+      "text": "$x > 80.8$, so $x = 81$ is the critical value."
+    }
+  ]
+}

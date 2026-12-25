@@ -1,0 +1,221 @@
+{
+ "glossary": {
+  "back-to-back stem-and-leaf diagram": {
+   "uz": "ikki tomonlama poya va barg diagrammasi",
+   "ru": "двусторонняя диаграмма «ствол и листья»"
+  },
+  "cumulative frequency graph": {
+   "uz": "jamlangan chastota grafigi",
+   "ru": "график накопленных частот"
+  },
+  "stem-and-leaf diagram": {
+   "uz": "poya va barg diagrammasi",
+   "ru": "диаграмма «ствол и листья»"
+  },
+  "cumulative frequency": {
+   "uz": "jamlangan chastota",
+   "ru": "накопленная частота"
+  },
+  "key (of a diagram)": {
+   "uz": "shartli belgi (kalit)",
+   "ru": "ключ (условное обозначение)"
+  },
+  "frequency density": {
+   "uz": "chastota zichligi",
+   "ru": "плотность частоты"
+  },
+  "frequency table": {
+   "uz": "chastotalar jadvali",
+   "ru": "таблица частот"
+  },
+  "grouped data": {
+   "uz": "guruhlangan ma’lumotlar",
+   "ru": "сгруппированные данные"
+  },
+  "modal class": {
+   "uz": "modal interval",
+   "ru": "модальный интервал"
+  },
+  "coded data": {
+   "uz": "kodlangan ma’lumotlar",
+   "ru": "кодированные данные"
+  },
+  "fewer than": {
+   "uz": "dan kam",
+   "ru": "меньше"
+  },
+  "frequency": {
+   "uz": "chastota",
+   "ru": "частота"
+  },
+  "mid-value": {
+   "uz": "interval o‘rtasi",
+   "ru": "середина интервала"
+  },
+  "histogram": {
+   "uz": "gistogramma",
+   "ru": "гистограмма"
+  },
+  "more than": {
+   "uz": "dan ko‘p",
+   "ru": "больше"
+  },
+  "interval": {
+   "uz": "oraliq",
+   "ru": "промежуток"
+  },
+  "at least": {
+   "uz": "kamida",
+   "ru": "не менее"
+  },
+  "outlier": {
+   "uz": "chetga chiqqan qiymat",
+   "ru": "выброс"
+  },
+  "period": {
+   "uz": "davr",
+   "ru": "период"
+  },
+  "median": {
+   "uz": "mediana",
+   "ru": "медиана"
+  },
+  "skewed": {
+   "uz": "asimmetrik",
+   "ru": "асимметричный"
+  },
+  "sample": {
+   "uz": "tanlanma",
+   "ru": "выборка"
+  },
+  "state": {
+   "uz": "yozing (ko‘rsating)",
+   "ru": "укажите"
+  },
+  "data": {
+   "uz": "ma’lumotlar",
+   "ru": "данные"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t05783": "A modal class with unequal widths",
+  "t05784": "Classes of widths 20, 15 and 10 have frequencies 32, ⟦0⟧ and 17. The middle class is modal. Find the least ⟦1⟧.",
+  "t05785": "Densities ⟦0⟧, ⟦1⟧, ⟦2⟧",
+  "t05786": "Frequency ÷ width.",
+  "t05787": "⟦0⟧, so ⟦1⟧",
+  "t05788": "Beat the largest other density.",
+  "t05789": "Classes ⟦0⟧ (frequency 20) and ⟦1⟧ (frequency 12). Which is modal?",
+  "t05790": "Densities 2 and 2.4.",
+  "t05791": "The mean",
+  "t05792": "The mean uses every value. From a frequency table, multiply each value by its frequency; for grouped data, use mid-class values, giving an estimate.",
+  "t05793": "Combined means",
+  "t05794": "Add the totals and divide by the combined number of values.",
+  "t05795": "Coded data",
+  "t05796": "Transforming values",
+  "t05797": "If every value has 8 added, the mean has 8 added; doubling values doubles the mean.",
+  "t05798": "Missing values",
+  "t05799": "A known mean gives the total, and so an unknown value.",
+  "t05800": "Combining two groups",
+  "t05801": "12 jars have mean mass 640 g; ⟦0⟧ packets weigh 9450 g in total; together the mean is 571 g. Find ⟦1⟧.",
+  "t05802": "Totals over numbers.",
+  "t05803": "For 50 values, ⟦0⟧. Find ⟦1⟧.",
+  "t05804": "Estimate the mean: classes ⟦0⟧, ⟦1⟧, ⟦2⟧ with frequencies 5, 10, 5.",
+  "t05805": "Mid-values 5, 15, 30.",
+  "t05806": "Averaging the averages",
+  "t05807": "Groups of 10 and 30 with means 20 and 40: the combined mean is ⟦0⟧.",
+  "t05808": "The larger group counts more: ⟦0⟧.",
+  "t05809": "What is the combined mean?",
+  "t05810": "Weight by size.",
+  "t05811": "The median",
+  "t05812": "The median is the middle of the ordered data, so extreme values hardly affect it.",
+  "t05813": "Even ⟦0⟧",
+  "t05814": "Average the two middle values.",
+  "t05815": "Frequency tables",
+  "t05816": "Use cumulative frequencies to find the middle position.",
+  "t05817": "Grouped data",
+  "t05818": "Interpolate in the median class (⟦0⟧ lower boundary, ⟦1⟧ cumulative frequency before it, ⟦2⟧ its frequency, ⟦3⟧ its width).",
+  "t05819": "Choosing",
+  "t05820": "Skewed data or outliers: the median is usually the better average.",
+  "t05821": "Median from grouped data",
+  "t05822": "216 values: cumulative 72 up to 50, then 72 in ⟦0⟧. Estimate the median.",
+  "t05823": "Middle at ⟦0⟧",
+  "t05824": "Interpolate.",
+  "t05825": "Values 0 (45 times), 1 (18 times), 2 (12 times), … with 100 values in all. Find the median.",
+  "t05826": "50th and 51st values.",
+  "t05827": "Both are 1.",
+  "t05828": "Grouped median",
+  "t05829": "In histograms, the modal class has the greatest column height. If there is no modal class then all classes have the same frequency density.",
+  "t05830": "For ungrouped data, the mean is ⟦0⟧.\nFor grouped data, ⟦1⟧ or ⟦2⟧.",
+  "t05831": "For ungrouped data, ⟦0⟧.\nFor grouped data, ⟦1⟧.\nThese formulae can be summarised by writing ⟦2⟧.",
+  "t05832": "For ungrouped data, ⟦0⟧.\nFor grouped data, ⟦1⟧.\nThese formulae can be summarised by writing ⟦2⟧.",
+  "t05833": "For ⟦0⟧ ordered values, the median is at the ⟦1⟧th value.\nFor even values of ⟦2⟧, the median is the mean of the two middle values.",
+  "t05834": "On a cumulative frequency graph with total frequency ⟦0⟧, the median is at the ⟦1⟧th value.",
+  "t05835": "Twenty people leaving a cinema are each asked, “How many times have you attended the cinema in the past year?” Their responses are:\n⟦0⟧ and ⟦1⟧.\nConstruct a stem-and-leaf diagram for these data and include a key.",
+  "t05836": "A shopkeeper takes ⟦0⟧ bags of coins to the bank. The bags contain the following numbers of coins:\n⟦1⟧ and ⟦2⟧.",
+  "t05837": "Represent this information in a stem-and-leaf diagram.",
+  "t05838": "Each bag contains coins of the same value, and the shopkeeper has at least one bag containing coins with dollar values of ⟦0⟧ and ⟦1⟧ only.\nWhat is the greatest possible value of all the coins in the ⟦2⟧ bags?",
+  "t05839": "This stem-and-leaf diagram shows the number of employees at ⟦0⟧ companies.",
+  "t05840": "Stem and leaf diagram showing employees at 20 companies",
+  "t05841": "What is the most common number of employees?",
+  "t05842": "How many of the companies have fewer than ⟦0⟧ employees?",
+  "t05843": "What percentage of the companies have more than ⟦0⟧ employees?",
+  "t05844": "Determine which of the three rows in the stem-and-leaf diagram contains the smallest number of:\n(i) companies\n(ii) employees.",
+  "t05845": "(i) ⟦0⟧\n(ii) ⟦1⟧",
+  "t05846": "i companies",
+  "t05847": "ii employees",
+  "t05848": "Over a ⟦0⟧-day period, data were collected on the number of passengers travelling on two ferries, A and Z. The results are presented to the right.",
+  "t05849": "Back to back stem and leaf diagram comparing ferry A and Z",
+  "t05850": "How many more passengers travelled on ferry Z than on ferry A?",
+  "t05851": "The cost of a trip on ferry A is ⟦0⟧ and the cost of a trip on ferry Z is ⟦1⟧. The takings on ferry Z were ⟦2⟧ less than the takings on ferry A over this period. Find the value of ⟦3⟧.",
+  "t05852": "Find the least and greatest possible number of days on which the two ferries could have carried exactly the same number of passengers.",
+  "t05853": "⟦0⟧ and ⟦1⟧",
+  "t05854": "The runs scored by two batsmen in ⟦0⟧ cricket matches last season were:\nBatsman P: ⟦1⟧.\nBatsman Q: ⟦2⟧.",
+  "t05855": "Show the data in a diagram that allows easy comparison of the two performances.",
+  "t05856": "Giving a reason for your answer, decide which of the batsmen performed:\n(i) better\n(ii) more consistently.",
+  "t05857": "(i) ⟦0⟧; scored more runs.\n(ii) ⟦1⟧; scores are less spread out.",
+  "t05858": "i better =",
+  "t05859": "ii more consistently =",
+  "t05860": "The total numbers of eggs laid in the nests of two species of bird were recorded over several breeding seasons.\nThe numbers of eggs laid in the nests of ⟦0⟧ wrens and ⟦1⟧ dunnocks are:\nWrens: ⟦2⟧.\nDunnocks: ⟦3⟧.",
+  "t05861": "Represent the data in a back-to-back stem-and-leaf diagram with rows of width ⟦0⟧.",
+  "t05862": "Given that all of these eggs hatched and that the survival rate for dunnock chicks is ⟦0⟧, estimate the number of dunnock chicks that survived.",
+  "t05863": "Find the survival rate for the wren chicks, given that ⟦0⟧ did not survive.",
+  "t05864": "This back-to-back stem-and-leaf diagram shows the percentage scores of the ⟦0⟧ students who were the top performers in an examination.\n\n⟦1⟧\n\nThe ⟦2⟧ students are arranged in a line in the order of their scores. Describe the student in the middle of the line and find the greatest possible number of boys in the line who are not standing next to a girl.",
+  "t05865": "The girl who scored ⟦0⟧; ⟦1⟧ boys.",
+  "t05866": "Student in the middle:",
+  "t05867": "Boy",
+  "t05868": "Girl",
+  "t05869": "score =",
+  "t05870": "number of boys =",
+  "t05871": "In a particular city there are ⟦0⟧ buildings of historical interest. The following table presents the ages of these buildings, given to the nearest ⟦1⟧ years.\n\n⟦2⟧",
+  "t05872": "Write down the lower and upper boundary values of the class containing the greatest number of buildings.",
+  "t05873": "⟦0⟧ and ⟦1⟧ years",
+  "t05874": "lower =",
+  "t05875": "upper =",
+  "t05876": "State the widths of the four class intervals.",
+  "t05877": "All ⟦0⟧ years",
+  "t05878": "Widths =",
+  "t05879": "Illustrate the data in a histogram.",
+  "t05880": "Boundaries at ⟦0⟧ years.\nDensities ⟦1⟧ (such as ⟦2⟧).",
+  "t05881": "Estimate the number of buildings that are between ⟦0⟧ and ⟦1⟧ years old.",
+  "t05882": "The masses, ⟦0⟧ grams, of ⟦1⟧ medical samples are given in the following table.\n\n⟦2⟧",
+  "t05883": "Find the value of ⟦0⟧ that appears in the table.",
+  "t05884": "On graph paper, draw a histogram to represent the data.",
+  "t05885": "Boundaries at ⟦0⟧ grams.\nDensities ⟦1⟧.",
+  "t05886": "Calculate an estimate of the number of samples with masses between ⟦0⟧ and ⟦1⟧ grams.",
+  "t05887": "The table below shows the heights, in metres, of ⟦0⟧ boys and of ⟦1⟧ girls.\n\n⟦2⟧",
+  "t05888": "How many children are between ⟦0⟧ and ⟦1⟧ metres tall?",
+  "t05889": "Draw a histogram to represent the heights of all the boys and girls together.",
+  "t05890": "Boundaries at ⟦0⟧.\nDensities ⟦1⟧.",
+  "t05891": "Estimate the number of children whose heights are ⟦0⟧ metres or more.",
+  "t05892": "The heights of ⟦0⟧ saplings are shown in the following table.\n\n⟦1⟧",
+  "t05893": "Suggest a suitable value for ⟦0⟧, the upper boundary of the data.",
+  "t05894": "Any ⟦0⟧ from ⟦1⟧ to ⟦2⟧.",
+  "t05895": "Boundaries at ⟦0⟧.\nDensities ⟦1⟧.",
+  "t05896": "Calculate an estimate of the number of saplings with heights that are:\nless than ⟦0⟧",
+  "t05897": "Calculate an estimate of the number of saplings with heights that are:\nbetween ⟦0⟧ and ⟦1⟧."
+ }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "5.3",
+  "complete": true,
+  "pages": [
+    126
+  ],
+  "problem": [
+    {
+      "text": "During an exercise session, women will drink, on average, 500 ml of water with a standard deviation of 50 ml. 25 women are taking part in the exercise session. You have available 13 litres of water. What is the probability you will have sufficient water?"
+    }
+  ],
+  "answer": [
+    {
+      "text": "The situation described has $\\mu = 500$ and $\\sigma = 50$.",
+      "note": "You do not know if the situation follows a normal distribution.\nHowever, the distribution of sample means is normal, and its mean is the same as the population.\nUse normal tables to calculate the probability."
+    },
+    {
+      "text": "The probability of sufficient water implies less than"
+    },
+    {
+      "text": "13000 ml will be needed by the group of women."
+    },
+    {
+      "text": "There will be sufficient water if each woman drinks, on"
+    },
+    {
+      "text": "average, less than $\\dfrac{13000}{25} = 520$ ml."
+    },
+    {
+      "text": "$\\bar{X} \\sim \\mathrm{N}\\left(500, \\dfrac{50^2}{25}\\right)$"
+    },
+    {
+      "text": "$\\mathrm{P}(\\bar{X} < 520) = \\mathrm{P}\\left(Z < \\dfrac{520 - 500}{\\dfrac{50}{\\sqrt{25}}}\\right)$"
+    },
+    {
+      "text": "$= \\mathrm{P}(Z < 2) = 0.977$"
+    }
+  ]
+}

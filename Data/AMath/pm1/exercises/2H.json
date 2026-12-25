@@ -1,0 +1,573 @@
+{
+ "chapter": "pm1-functions",
+ "exercise": "2H",
+ "section": "2.8",
+ "version": 1,
+ "title": "Exercise 2H",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 2,
+  "exercise": "Exercise 2H",
+  "printed": [
+   63,
+   66
+  ],
+  "pdf": [
+   75,
+   78
+  ],
+  "answers": {
+   "printed": [
+    293,
+    294,
+    295,
+    296
+   ],
+   "pdf": [
+    305,
+    306,
+    307,
+    308
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "The diagram shows the graph of $y = \\text{g}(x)$.\nSketch the graph of each of the following.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/2H-q1.png",
+     "alt": "Graph of y = g(x)"
+    }
+   ],
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$y = \\text{g}(x + 2) + 3$",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$y = 2\\text{g}(x) + 1$",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$y = 2 - \\text{g}(x)$",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "$y = 2\\text{g}(-x) + 1$",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1e",
+     "label": "e",
+     "prompt": "$y = -2\\text{g}(x) - 1$",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1f",
+     "label": "f",
+     "prompt": "$y = \\text{g}(2x) + 3$",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1g",
+     "label": "g",
+     "prompt": "$y = \\text{g}(2x - 6)$",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1h",
+     "label": "h",
+     "prompt": "$y = \\text{g}(-x + 1)$",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "The diagram shows the graph of $y = \\text{f}(x)$.\nWrite down, in terms of $\\text{f}(x)$, the equation of the graph of each of the following diagrams.",
+   "figures": [
+    {
+     "src": "/amath/figures/pm1/2H-q2.png",
+     "alt": "Graph of y = f(x)"
+    },
+    {
+     "src": "/amath/figures/pm1/2H-q2b.png",
+     "alt": "Graph a"
+    },
+    {
+     "src": "/amath/figures/pm1/2H-q2c.png",
+     "alt": "Graph b"
+    },
+    {
+     "src": "/amath/figures/pm1/2H-q2d.png",
+     "alt": "Graph c"
+    }
+   ],
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "",
+     "answer": "$y = 2\\text{f}(-x)$",
+     "inputs": [
+      {
+       "id": "eqn",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "eqn": {
+       "value": "2f(-x)"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "",
+     "answer": "$y = 2 - \\text{f}(x)$",
+     "inputs": [
+      {
+       "id": "eqn",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "eqn": {
+       "value": "2 - f(x)"
+      }
+     }
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "",
+     "answer": "$y = 2\\text{f}(x - 1) + 1$",
+     "inputs": [
+      {
+       "id": "eqn",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "eqn": {
+       "value": "2f(x - 1) + 1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "Given that $y = x^2$, find the image of the curve $y = x^2$ after each of the following combinations of transformations.",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "a stretch in the $y$-direction with factor $3$ followed by a translation by the vector $\\begin{pmatrix}1\\\\0\\end{pmatrix}$",
+     "answer": "$y = 3(x - 1)^2$",
+     "inputs": [
+      {
+       "id": "eqn",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "eqn": {
+       "value": "3(x - 1)^2"
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "a translation by the vector $\\begin{pmatrix}1\\\\0\\end{pmatrix}$ followed by a stretch in the $y$-direction with factor $3$",
+     "answer": "$y = 3(x - 1)^2$",
+     "inputs": [
+      {
+       "id": "eqn",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "eqn": {
+       "value": "3(x - 1)^2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "Find the equation of the image of the curve $y = x^2$ after each of the following combinations of transformations and, in each case, sketch the graph of the resulting curve.",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "a stretch in the $x$-direction with factor $2$ followed by a translation by the vector $\\begin{pmatrix}5\\\\0\\end{pmatrix}$",
+     "answer": "$y = \\frac{1}{4}(x - 5)^2$",
+     "inputs": [
+      {
+       "id": "eqn",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "eqn": {
+       "value": "1/4 * (x - 5)^2"
+      }
+     }
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "a translation by the vector $\\begin{pmatrix}5\\\\0\\end{pmatrix}$ followed by a stretch in the $x$-direction with factor $2$",
+     "answer": "$y = \\left(\\frac{1}{2}x - 5\\right)^2$",
+     "inputs": [
+      {
+       "id": "eqn",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "eqn": {
+       "value": "(1/2*x - 5)^2"
+      }
+     }
+    },
+    {
+     "id": "q4c",
+     "label": "c",
+     "prompt": "On a graph show the curve $y = x^2$ and each of your answers to parts a and b.",
+     "answer": "",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "Given that $\\text{f}(x) = x^2 + 1$, find the image of $y = \\text{f}(x)$ after each of the following combinations of transformations.",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "translation $\\begin{pmatrix}0\\\\-5\\end{pmatrix}$ followed by a stretch parallel to the $y$-axis with stretch factor $2$",
+     "answer": "$y = 2x^2 - 8$",
+     "inputs": [
+      {
+       "id": "eqn",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "eqn": {
+       "value": "2x^2 - 8"
+      }
+     }
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "translation $\\begin{pmatrix}2\\\\0\\end{pmatrix}$ followed by a reflection in the $x$-axis",
+     "answer": "$y = -x^2 + 4x - 5$",
+     "inputs": [
+      {
+       "id": "eqn",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "eqn": {
+       "value": "-x^2 + 4x - 5"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "The graph of $y = \\text{g}(x)$ is reflected in the $y$-axis and then stretched with stretch factor $2$ parallel to the $y$-axis. Write down the equation of the resulting graph.",
+     "answer": "$y = 2\\text{g}(-x)$",
+     "inputs": [
+      {
+       "id": "eqn",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "eqn": {
+       "value": "2g(-x)"
+      }
+     }
+    },
+    {
+     "id": "q6b",
+     "label": "b",
+     "prompt": "The graph of $y = \\text{f}(x)$ is translated by the vector $\\begin{pmatrix}2\\\\-3\\end{pmatrix}$ and then reflected in the $x$-axis. Write down the equation of the resulting graph.",
+     "answer": "$y = 3 - \\text{f}(x - 2)$",
+     "inputs": [
+      {
+       "id": "eqn",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "eqn": {
+       "value": "3 - f(x - 2)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "Determine the sequence of transformations that maps $y = \\text{f}(x)$ to each of the following functions.",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "$y = \\frac{1}{2}\\text{f}(x) + 3$",
+     "answer": "Stretch parallel to the $y$-axis with stretch factor $\\frac{1}{2}$ followed by a translation $\\begin{pmatrix}0\\\\3\\end{pmatrix}$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "$y = -\\text{f}(x) + 2$",
+     "answer": "Reflection in the $x$-axis followed by a translation $\\begin{pmatrix}0\\\\2\\end{pmatrix}$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q7c",
+     "label": "c",
+     "prompt": "$y = \\text{f}(2x - 6)$",
+     "answer": "Translation $\\begin{pmatrix}6\\\\0\\end{pmatrix}$ followed by a stretch parallel to the $x$-axis with stretch factor $\\frac{1}{2}$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q7d",
+     "label": "d",
+     "prompt": "$y = 2\\text{f}(x) - 8$",
+     "answer": "Stretch parallel to the $y$-axis with stretch factor $2$ followed by a translation $\\begin{pmatrix}0\\\\-8\\end{pmatrix}$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "Determine the sequence of transformations that maps:",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "the curve $y = x^3$ onto the curve $y = \\frac{1}{2}(x + 5)^3$",
+     "answer": "Translation $\\begin{pmatrix}-5\\\\0\\end{pmatrix}$ followed by a stretch parallel to the $y$-axis with stretch factor $\\frac{1}{2}$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "the curve $y = x^3$ onto the curve $y = -\\frac{1}{2}(x + 1)^3 - 2$",
+     "answer": "Translation $\\begin{pmatrix}-1\\\\0\\end{pmatrix}$, stretch parallel to the $y$-axis with stretch factor $\\frac{1}{2}$, reflection in the $x$-axis, translation $\\begin{pmatrix}0\\\\-2\\end{pmatrix}$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q8c",
+     "label": "c",
+     "prompt": "the curve $y = \\sqrt[3]{x}$ onto the curve $y = -2\\sqrt[3]{x - 3} + 4$",
+     "answer": "Translation $\\begin{pmatrix}3\\\\0\\end{pmatrix}$, stretch parallel to the $y$-axis with stretch factor $2$, reflection in the $x$-axis, translation $\\begin{pmatrix}0\\\\4\\end{pmatrix}$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "Given that $\\text{f}(x) = \\sqrt{x}$, write down the equation of the image of $\\text{f}(x)$ after:",
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "a",
+     "prompt": "reflection in the $x$-axis, followed by translation $\\begin{pmatrix}0\\\\3\\end{pmatrix}$, followed by translation $\\begin{pmatrix}1\\\\0\\end{pmatrix}$, followed by a stretch parallel to the $x$-axis with stretch factor $2$",
+     "answer": "$y = -\\frac{1}{\\sqrt{2}}\\sqrt{x - 1} + 3$",
+     "inputs": [
+      {
+       "id": "eqn",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "eqn": {
+       "value": "-1/sqrt(2) * sqrt(x - 1) + 3"
+      }
+     }
+    },
+    {
+     "id": "q9b",
+     "label": "b",
+     "prompt": "translation $\\begin{pmatrix}0\\\\3\\end{pmatrix}$, followed by a stretch parallel to the $x$-axis with stretch factor $2$, followed by a reflection in the $x$-axis, followed by translation $\\begin{pmatrix}1\\\\0\\end{pmatrix}$",
+     "answer": "$y = -\\frac{1}{\\sqrt{2}}\\sqrt{x - 1} - 3$",
+     "inputs": [
+      {
+       "id": "eqn",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "eqn": {
+       "value": "-1/sqrt(2) * sqrt(x - 1) - 3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "Given that $\\text{g}(x) = x^2$, write down the equation of the image of $\\text{g}(x)$ after:",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "translation $\\begin{pmatrix}-4\\\\0\\end{pmatrix}$, followed by a reflection in the $y$-axis, followed by translation $\\begin{pmatrix}0\\\\2\\end{pmatrix}$, followed by a stretch parallel to the $y$-axis with stretch factor $3$",
+     "answer": "$y = 3[(-x + 4)^2 + 2] = 3(4 - x)^2 + 6$",
+     "inputs": [
+      {
+       "id": "eqn",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "eqn": {
+       "value": "3(4 - x)^2 + 6"
+      }
+     }
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "a stretch parallel to the $y$-axis with stretch factor $3$, followed by translation $\\begin{pmatrix}0\\\\2\\end{pmatrix}$, followed by reflection in the $y$-axis, followed by translation $\\begin{pmatrix}-4\\\\0\\end{pmatrix}$",
+     "answer": "$y = 3[(-(x + 4))^2] + 2 = 3(x + 4)^2 + 2$",
+     "inputs": [
+      {
+       "id": "eqn",
+       "kind": "expression",
+       "label": "y ="
+      }
+     ],
+     "key": {
+      "eqn": {
+       "value": "3(x + 4)^2 + 2"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": "PS",
+   "stem": "Find two different ways of describing the combination of transformations that maps the graph of $\\text{f}(x) = \\sqrt{x}$ onto the graph $\\text{g}(x) = \\sqrt{-x - 2}$ and sketch the graphs of $y = \\text{f}(x)$ and $y = \\text{g}(x)$.",
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "",
+     "prompt": "",
+     "answer": "Translation $\\begin{pmatrix}2\\\\0\\end{pmatrix}$ followed by reflection in the $y$-axis or reflection in the $y$-axis followed by translation $\\begin{pmatrix}-2\\\\0\\end{pmatrix}$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": "PS",
+   "stem": "Find two different ways of describing the sequence of transformations that maps the graph of $y = \\text{f}(x)$ onto the graph of $y = \\text{f}(2x + 10)$.",
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "",
+     "prompt": "",
+     "answer": "Translation $\\begin{pmatrix}-10\\\\0\\end{pmatrix}$ followed by a stretch parallel to the $x$-axis with stretch factor $\\frac{1}{2}$ or stretch parallel to the $x$-axis with stretch factor $\\frac{1}{2}$ followed by translation $\\begin{pmatrix}-5\\\\0\\end{pmatrix}$",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  }
+ ]
+}

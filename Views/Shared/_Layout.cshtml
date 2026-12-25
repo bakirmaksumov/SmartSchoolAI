@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="en"
+<html lang="@SmartSchoolAI.Services.I18n.UiText.Current"
       class="layout-menu-fixed"
       dir="ltr"
       data-theme="theme-default"
@@ -8,7 +8,12 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
-    <title>@ViewData["Title"] - EduSchool AI Platform</title>
+    <title>@T[(ViewData["Title"] as string) ?? ""] - EduSchool AI Platform</title>
+    @if (ViewBag.IsSimulator is true)
+    {
+      @* "Show me how": the page's own scripts run in a sandbox (nothing kept, nothing sent). Must load first. *@
+      <script src="~/js/student-simulator-sandbox.js" asp-append-version="true"></script>
+    }
 
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="~/sneat/img/favicon/favicon.ico" />
@@ -34,10 +39,38 @@
     <link rel="stylesheet" href="~/sneat/vendor/libs/apex-charts/apex-charts.css" />
 
     <!-- KaTeX (math rendering) -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" integrity="sha384-wcIxkf4k558AjM3Yz3BBFQUbk/zgIYC2R0QpeeYb+TwlBVMrlgLqwRjRtGZiK7ww" crossorigin="anonymous" />
 
     <!-- Preserve real line breaks in AI-imported / generated question text -->
-    <style>.math-render { white-space: pre-wrap; }</style>
+    <style>
+      .math-render { white-space: pre-wrap; }
+      /* "How students see it" under fields that hold maths as LaTeX (math-preview.js) */
+      .math-preview { border: 1px dashed #d9dee3; border-radius: .375rem; padding: .5rem .75rem; background: #fafbfc; }
+      .math-preview-label { font-size: .75rem; color: #8592a3; margin-bottom: .25rem; }
+      /* One element of a Cambridge "B2,1,0" mark: {Stretch} {factor 3} {in y-direction} */
+      .ms-element { display: inline-block; border: 1px solid #d9dee3; border-radius: .25rem; padding: 0 .3rem; margin: 0 .1rem; background: #fff; line-height: 1.4; }
+      /* The formula editor for teachers (math-editor.js): words typed as usual, every formula a typeset chip */
+      .mx-tools { margin-bottom: .35rem; }
+      .mx-editor { white-space: pre-wrap; overflow-wrap: anywhere; height: auto; cursor: text; line-height: 1.7; }
+      .mx-editor.mx-single { white-space: normal; }
+      .mx-editor.mx-empty::before { content: attr(data-placeholder); color: #a1acb8; pointer-events: none; }
+      .mx-chip { display: inline-block; padding: 0 .25rem; margin: 0 .05rem; border-radius: .3rem; background: rgba(105, 108, 255, .08); cursor: pointer; white-space: nowrap; }
+      .mx-chip:hover, .mx-chip:focus { outline: 2px solid #696cff; outline-offset: 1px; }
+      .mx-math-field { display: block; width: 100%; min-height: 3.2rem; font-size: 1.5rem; }
+      .dropdown-notifications-item.notification-new { background: rgba(105, 108, 255, .06); }
+    </style>
+
+    <script>
+      // The interface texts of this language for the page scripts: t('English text') → translation (English when none).
+      // Set in the head, so even a script that runs while the page body is still loading has them.
+      window.I18N = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(T.All(SmartSchoolAI.Services.I18n.UiText.Current)));
+      // window.t('Question {0}', '2a'): the text in the user's language with its {0}, {1} … filled in.
+      window.t = function (s) {
+        var r = (window.I18N && window.I18N[s]) || s;
+        for (var i = 1; i < arguments.length; i++) r = r.split('{' + (i - 1) + '}').join(String(arguments[i]));
+        return r;
+      };
+    </script>
 
     <!-- Page-specific CSS -->
     @RenderSection("Styles", required: false)
@@ -87,36 +120,80 @@
             <li class="menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Student" && ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")">
               <a href="/Student" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-home-circle"></i>
-                <div>My Dashboard</div>
+                <div>@T["My Dashboard"]</div>
               </a>
             </li>
 
             <li class="menu-header small text-uppercase">
-              <span class="menu-header-text">EduSchool AI Student</span>
+              <span class="menu-header-text">@T["EduSchool AI Student"]</span>
             </li>
 
             <!-- My Classes -->
             <li class="menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Student" && (ViewContext.RouteData.Values["action"]?.ToString() == "Classes" || ViewContext.RouteData.Values["action"]?.ToString() == "Assignments") ? "active" : "")">
               <a href="/Student/Classes" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-book-open"></i>
-                <div>My Classes</div>
+                <div>@T["My Classes"]</div>
               </a>
             </li>
+
+            <!-- A* Math: the interactive course -->
+            <partial name="_MathMenu" model="false" />
           }
           else
           {
-            <!-- ── TEACHER / ADMIN SECTION ── -->
+            var ctrl = ViewContext.RouteData.Values["controller"]?.ToString();
+            var act = ViewContext.RouteData.Values["action"]?.ToString();
+            var isAdmin = User.IsInRole("Admin");
+            if (isAdmin)
+            {
+              <!-- ── ADMINISTRATION (the whole school) ── -->
+              <li class="menu-header small text-uppercase" id="adminMenu">
+                <span class="menu-header-text">@T["Administration"]</span>
+              </li>
+              @foreach (var (action, label, icon, actions) in new (string, string, string, string[])[]
+              {
+                  ("Index", "Overview", "bx-home-circle", new[] { "Index", "Submissions" }),
+                  ("Users", "Users", "bx-user", new[] { "Users", "Account" }),
+                  ("Classes", "Classes", "bx-group", new[] { "Classes" }),
+                  ("Activity", "Student Activity", "bx-line-chart", new[] { "Activity" }),
+                  ("Reports", "Reports", "bx-bar-chart-alt-2", new[] { "Reports" }),
+                  ("System", "System", "bx-cog", new[] { "System" }),
+              })
+              {
+                <li class="menu-item @(ctrl == "Admin" && actions.Contains(act) ? "active" : "")" data-admin-menu="@action">
+                  <a href="@(action == "Index" ? "/Admin" : $"/Admin/{action}")" class="menu-link">
+                    <i class="menu-icon tf-icons bx @icon"></i>
+                    <div>@T[label]</div>
+                  </a>
+                </li>
+              }
+              <!-- Syllabus library (import and publish syllabus topics) -->
+              <li class="menu-item @(ctrl == "Syllabus" ? "active" : "")" data-admin-menu="Syllabus">
+                <a href="/Syllabus" class="menu-link">
+                  <i class="menu-icon tf-icons bx bx-book-bookmark"></i>
+                  <div>@T["Syllabus Library"]</div>
+                </a>
+              </li>
+            }
 
+            @if (isAdmin)
+            {
+              <!-- A* Math: administrators preview the lessons (nothing is saved) -->
+              <partial name="_MathMenu" model="false" />
+            }
+            else
+            {
+            <!-- ── TEACHER SECTION ── an administrator's account is not a teacher's: these pages are the Teacher role's only -->
             <!-- Dashboard -->
-            <li class="menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "active" : "")">
+            <li class="menu-item @(ctrl == "Home" ? "active" : "")">
               <a href="/" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-home-circle"></i>
-                <div>Dashboard</div>
+                <div>@T["Dashboard"]</div>
               </a>
             </li>
 
             <li class="menu-header small text-uppercase">
-              <span class="menu-header-text">Teacher</span>
+              <span class="menu-header-text">@T["Teacher"]</span>
             </li>
 
             <!-- My Classes -->
@@ -124,7 +201,7 @@
                                    && ViewContext.RouteData.Values["action"]?.ToString() != "Students" ? "active" : "")">
               <a href="/Classes" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-group"></i>
-                <div>My Classes</div>
+                <div>@T["My Classes"]</div>
               </a>
             </li>
 
@@ -132,7 +209,7 @@
             <li class="menu-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Students" ? "active" : "")">
               <a href="/Classes/Students" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-user-voice"></i>
-                <div>Students</div>
+                <div>@T["Students"]</div>
               </a>
             </li>
 
@@ -140,7 +217,7 @@
             <li class="menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Assignments" ? "active" : "")">
               <a href="/Assignments" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-task"></i>
-                <div>Assignments</div>
+                <div>@T["Assignments"]</div>
               </a>
             </li>
 
@@ -148,40 +225,33 @@
             <li class="menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "ContentLibrary" ? "active" : "")">
               <a href="/ContentLibrary" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-book-open"></i>
-                <div>Content Library</div>
+                <div>@T["Content Library"]</div>
               </a>
             </li>
+
+            <!-- Cambridge Mathematics 9709 (A* Math): teachers preview the lessons (nothing is saved) and mark drawn answers -->
+            <partial name="_MathMenu" model="true" />
 
             <!-- Analytics -->
             <li class="menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Analytics" ? "active" : "")">
               <a href="/Analytics" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-bar-chart-alt-2"></i>
-                <div>Analytics</div>
+                <div>@T["Analytics"]</div>
               </a>
             </li>
-
-            @if (User.IsInRole("Admin"))
-            {
-              <!-- Admin Panel -->
-              <li class="menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Admin" ? "active" : "")">
-                <a href="/Admin" class="menu-link">
-                  <i class="menu-icon tf-icons bx bx-shield-quarter"></i>
-                  <div>Admin Panel</div>
-                </a>
-              </li>
             }
           }
 
           <!-- ── ACCOUNT SECTION (shared) ── -->
           <li class="menu-header small text-uppercase">
-            <span class="menu-header-text">Account</span>
+            <span class="menu-header-text">@T["Account"]</span>
           </li>
 
           <!-- Profile Settings -->
           <li class="menu-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Profile" ? "active" : "")">
             <a href="/Profile" class="menu-link">
               <i class="menu-icon tf-icons bx bx-user"></i>
-              <div>My Profile</div>
+              <div>@T["My Profile"]</div>
             </a>
           </li>
 
@@ -189,7 +259,7 @@
           <li class="menu-item">
             <a href="/Auth/Logout" class="menu-link">
               <i class="menu-icon tf-icons bx bx-power-off"></i>
-              <div>Log Out</div>
+              <div>@T["Log Out"]</div>
             </a>
           </li>
 
@@ -215,83 +285,41 @@
             <div class="navbar-nav align-items-center">
               <div class="nav-item d-flex align-items-center">
                 <i class="bx bx-search fs-4 lh-0"></i>
-                <input type="text" class="form-control border-0 shadow-none" placeholder="Search..." />
+                <input type="text" class="form-control border-0 shadow-none" placeholder="@T["Search..."]" />
               </div>
             </div>
 
             <ul class="navbar-nav flex-row align-items-center ms-auto">
+              <!-- Interface language: EN / UZ / RU -->
+              <partial name="_LanguageSwitcher" />
+
               <!-- Dark / Light mode toggle -->
               <li class="nav-item me-2">
-                <a class="nav-link theme-toggle-btn" href="javascript:void(0);" title="Toggle dark mode">
+                <a class="nav-link theme-toggle-btn" href="javascript:void(0);" title="@T["Toggle dark mode"]">
                   <i class="bx bx-moon bx-sm theme-icon-moon"></i>
                   <i class="bx bx-sun  bx-sm theme-icon-sun d-none"></i>
                 </a>
               </li>
 
-              <!-- Notifications bell dropdown -->
-              <li class="nav-item dropdown-notifications navbar-dropdown dropdown me-3">
-                <a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);" data-bs-toggle="dropdown" aria-expanded="false">
-                  <i class="bx bx-bell bx-sm"></i>
-                  <span class="badge bg-danger rounded-pill badge-notifications" style="font-size:0.65rem; padding: 0.2em 0.45em; position: absolute; top: 8px; right: 2px;">3</span>
-                </a>
-                <ul class="dropdown-menu dropdown-menu-end py-0 shadow" style="min-width: 320px;">
-                  <li class="dropdown-menu-header border-bottom">
-                    <div class="dropdown-header d-flex align-items-center py-3">
-                      <h6 class="mb-0 me-auto fw-bold text-primary">Notifications</h6>
-                      <span class="badge bg-label-primary rounded-pill">3 New</span>
-                    </div>
-                  </li>
-                  <li class="dropdown-notifications-list scrollable-container">
-                    <ul class="list-group list-group-flush">
-                      <li class="list-group-item list-group-item-action dropdown-notifications-item">
-                        <div class="d-flex">
-                          <div class="flex-shrink-0 me-3">
-                            <div class="avatar avatar-sm">
-                              <span class="avatar-initial rounded-circle bg-label-primary"><i class="bx bx-book-open"></i></span>
-                            </div>
-                          </div>
-                          <div class="flex-grow-1">
-                            <h6 class="mb-1 text-sm fw-semibold">New Assignment Posted</h6>
-                            <p class="mb-0 text-muted small">Math Assignment #4 has been published.</p>
-                            <small class="text-muted">10 mins ago</small>
-                          </div>
-                        </div>
-                      </li>
-                      <li class="list-group-item list-group-item-action dropdown-notifications-item">
-                        <div class="d-flex">
-                          <div class="flex-shrink-0 me-3">
-                            <div class="avatar avatar-sm">
-                              <span class="avatar-initial rounded-circle bg-label-success"><i class="bx bx-check-circle"></i></span>
-                            </div>
-                          </div>
-                          <div class="flex-grow-1">
-                            <h6 class="mb-1 text-sm fw-semibold">Grade Verified</h6>
-                            <p class="mb-0 text-muted small">Your teacher reviewed Quiz #2.</p>
-                            <small class="text-muted">1 hour ago</small>
-                          </div>
-                        </div>
-                      </li>
-                      <li class="list-group-item list-group-item-action dropdown-notifications-item">
-                        <div class="d-flex">
-                          <div class="flex-shrink-0 me-3">
-                            <div class="avatar avatar-sm">
-                              <span class="avatar-initial rounded-circle bg-label-warning"><i class="bx bx-award"></i></span>
-                            </div>
-                          </div>
-                          <div class="flex-grow-1">
-                            <h6 class="mb-1 text-sm fw-semibold">Badge Unlocked!</h6>
-                            <p class="mb-0 text-muted small">You unlocked WIUT Academic Scholar badge.</p>
-                            <small class="text-muted"> Yesterday</small>
-                          </div>
-                        </div>
-                      </li>
-                    </ul>
-                  </li>
-                </ul>
-              </li>
-
-              <!-- User dropdown (avatar loaded from DB via ViewComponent) -->
-              @await Component.InvokeAsync("UserAvatar")
+              <!-- Notifications bell (recent events for this user) -->
+              @if (ViewBag.IsSimulator is true)
+              {
+                <li class="nav-item d-flex align-items-center gap-2 ms-2" aria-label="@T["Fictional demo student"]">
+                  <span class="avatar avatar-online">
+                    <span class="avatar-initial rounded-circle bg-label-primary">S</span>
+                  </span>
+                  <span class="d-none d-md-block">
+                    <span class="d-block fw-semibold">@T["Sample Student"]</span>
+                    <small class="text-muted">@T["Demo account"]</small>
+                  </span>
+                </li>
+              }
+              else
+              {
+                @await Component.InvokeAsync("Notifications")
+                <!-- User dropdown (avatar loaded from DB via ViewComponent) -->
+                @await Component.InvokeAsync("UserAvatar")
+              }
             </ul>
           </div>
         </nav>
@@ -305,25 +333,36 @@
             @if (TempData["Success"] != null)
             {
               <div class="alert alert-success alert-dismissible mb-4" role="alert">
-                <i class="bx bx-check-circle me-1"></i> @TempData["Success"]
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                <i class="bx bx-check-circle me-1"></i> @T[TempData["Success"]?.ToString() ?? ""]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@T["Close"]"></button>
               </div>
             }
             @if (TempData["Error"] != null)
             {
               <div class="alert alert-danger alert-dismissible mb-4" role="alert">
-                <i class="bx bx-error-circle me-1"></i> @TempData["Error"]
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                <i class="bx bx-error-circle me-1"></i> @T[TempData["Error"]?.ToString() ?? ""]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@T["Close"]"></button>
               </div>
             }
             @if (TempData["ResetPasswordPlain"] != null)
             {
               <div class="alert alert-warning alert-dismissible mb-4" role="alert">
                 <i class="bx bx-key me-1"></i>
-                Password reset for <strong>@TempData["ResetPasswordFor"]</strong>.
-                Give them this password now — it will not be shown again:
+                @T["Password reset for"] <strong>@TempData["ResetPasswordFor"]</strong>.
+                @T["Give them this password now — it will not be shown again:"]
                 <code class="ms-1 fw-bold">@TempData["ResetPasswordPlain"]</code>
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@T["Close"]"></button>
+              </div>
+            }
+
+            @if (TempData["NewAccountPlain"] != null)
+            {
+              <div class="alert alert-warning alert-dismissible mb-4" role="alert" data-new-account>
+                <i class="bx bx-user-plus me-1"></i>
+                @T["Teacher account created for"] <strong>@TempData["NewAccountFor"]</strong>.
+                @T["Give them this temporary password now — it will not be shown again:"]
+                <code class="ms-1 fw-bold">@TempData["NewAccountPlain"]</code>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@T["Close"]"></button>
               </div>
             }
 
@@ -336,11 +375,11 @@
           <footer class="content-footer footer bg-footer-theme">
             <div class="container-xxl d-flex flex-wrap justify-content-between py-2 flex-md-row flex-column">
               <div class="mb-2 mb-md-0">
-                © @DateTime.Now.Year <strong>EduSchool AI Platform</strong> — All rights reserved
+                © @DateTime.Now.Year <strong>EduSchool AI Platform</strong> — @T["All rights reserved"]
               </div>
               <div>
-                <a href="#" class="footer-link me-3">Privacy</a>
-                <a href="javascript:void(0);" onclick="toggleHelpChat()" class="footer-link">Support</a>
+                <a href="#" class="footer-link me-3">@T["Privacy"]</a>
+                <a href="javascript:void(0);" onclick="toggleHelpChat()" class="footer-link">@T["Support"]</a>
               </div>
             </div>
           </footer>
@@ -359,8 +398,8 @@
                     <span class="badge rounded-circle bg-success position-absolute bottom-0 end-0" style="width:8px; height:8px; padding:0;"></span>
                   </div>
                   <div>
-                    <h6 class="text-white mb-0 fw-bold">EduSchool Assistant</h6>
-                    <small class="text-white-50" style="font-size:0.72rem;">Online · Support & Help</small>
+                    <h6 class="text-white mb-0 fw-bold">@T["EduSchool Assistant"]</h6>
+                    <small class="text-white-50" style="font-size:0.72rem;">@T["Online · Support & Help"]</small>
                   </div>
                 </div>
                 <button type="button" class="btn-close btn-close-white" onclick="toggleHelpChat()"></button>
@@ -373,30 +412,30 @@
                     <span class="avatar-initial rounded-circle bg-label-primary"><i class="bx bx-bot"></i></span>
                   </div>
                   <div class="bg-lighter text-dark rounded-3 p-2 px-3 small border">
-                    👋 Hello! I am your <strong>EduSchool Assistant</strong>. How can I help you today?
+                    👋 @T["Hello! I am your EduSchool Assistant. How can I help you today?"]
                   </div>
                 </div>
               </div>
 
               <!-- Quick Prompt Pills -->
               <div class="px-3 pb-2 d-flex gap-1 flex-wrap">
-                <span class="badge bg-label-primary cursor-pointer" onclick="sendQuickHelp('How to join a class?')">🔑 Join Class</span>
-                <span class="badge bg-label-primary cursor-pointer" onclick="sendQuickHelp('Where are my grades?')">📊 My Grades</span>
-                <span class="badge bg-label-primary cursor-pointer" onclick="sendQuickHelp('How to ask AI Tutor?')">🤖 AI Tutor</span>
-                <span class="badge bg-label-danger cursor-pointer" onclick="sendQuickHelp('I have a problem / report error')">⚠️ Report Problem</span>
+                <span class="badge bg-label-primary cursor-pointer" onclick="sendQuickHelp(t('How to join a class?'))">🔑 @T["Join Class"]</span>
+                <span class="badge bg-label-primary cursor-pointer" onclick="sendQuickHelp(t('Where are my grades?'))">📊 @T["My Grades"]</span>
+                <span class="badge bg-label-primary cursor-pointer" onclick="sendQuickHelp(t('How to ask AI Tutor?'))">🤖 @T["AI Tutor"]</span>
+                <span class="badge bg-label-danger cursor-pointer" onclick="sendQuickHelp(t('I have a problem / report error'))">⚠️ @T["Report Problem"]</span>
               </div>
 
               <!-- Chat Footer Input -->
               <div class="card-footer p-2 border-top bg-light">
                 <form onsubmit="handleHelpSubmit(event)" class="d-flex gap-2">
-                  <input type="text" id="helpInput" class="form-control form-control-sm border-0 shadow-none bg-white" placeholder="Ask a support question..." autocomplete="off" />
+                  <input type="text" id="helpInput" class="form-control form-control-sm border-0 shadow-none bg-white" placeholder="@T["Ask a support question..."]" autocomplete="off" />
                   <button type="submit" class="btn btn-primary btn-sm px-3"><i class="bx bx-send"></i></button>
                 </form>
               </div>
             </div>
 
             <!-- Trigger Floating Button -->
-            <button id="helpChatTrigger" class="btn btn-primary rounded-circle shadow-lg eduschool-chat-btn" onclick="toggleHelpChat()" title="Need Help? Chat with Us">
+            <button id="helpChatTrigger" class="btn btn-primary rounded-circle shadow-lg eduschool-chat-btn" onclick="toggleHelpChat()" title="@T["Need Help? Chat with Us"]">
               <i class="bx bx-message-rounded-dots fs-3" id="helpIconOpen"></i>
               <i class="bx bx-x fs-3 d-none" id="helpIconClose"></i>
               <span class="badge bg-danger rounded-circle position-absolute top-0 start-100 translate-middle p-1 border border-light" id="helpBadge"></span>
@@ -467,7 +506,8 @@
 
       var lower = userTxt.toLowerCase();
       var isCriticalBug = lower.includes('bug') || lower.includes('error') || lower.includes('crash') || 
-                          lower.includes('ошибк') || lower.includes('не работа') || lower.includes('сломал');
+                          lower.includes('ошибк') || lower.includes('не работа') || lower.includes('сломал') ||
+                          lower.includes('xato') || lower.includes('ishlamay');
 
       fetch('/Home/SubmitSupportTicket', {
         method: 'POST',
@@ -494,19 +534,22 @@
 
     function getBotReply(txt) {
       var t = txt.toLowerCase();
-      if (t.includes('hi') || t.includes('hello') || t.includes('hey') || t.includes('привет') || t.includes('здравствуй')) {
-        return '👋 Hello! How can I help you today? Ask me any question about your classes, assignments, or platform features!';
-      } else if (t.includes('join') || t.includes('class') || t.includes('класс')) {
-        return 'To join a class, click the <strong>"+ Join a Class"</strong> button on your Dashboard and enter the Invite Code provided by your instructor.';
-      } else if (t.includes('grade') || t.includes('result') || t.includes('score') || t.includes('оценк')) {
-        return 'You can view your assignment grades on <strong>My Dashboard</strong> or open the specific assignment to see detailed AI and teacher feedback.';
-      } else if (t.includes('tutor') || t.includes('hint') || t.includes('explain') || t.includes('помощ')) {
-        return 'Click on <strong>"Get a Hint"</strong> or <strong>"Explain Answer"</strong> after submitting any assignment to open a step-by-step chat with your AI Tutor!';
-      } else if (t.includes('error') || t.includes('bug') || t.includes('crash') || t.includes('ошибк') || t.includes('не работа') || t.includes('сломал')) {
-        return '⚠️ <strong>Bug report logged!</strong> We have forwarded your report to the technical team at <code>maksumov1988@gmail.com</code>. Thank you!';
+      // The replies are plain texts from the dictionary (window.t), escaped before they are shown.
+      var reply;
+      if (/\b(hi|hello|hey)\b|привет|здравствуй|salom|assalomu/.test(t)) {
+        reply = window.t('Hello! How can I help you today? Ask me any question about your classes, assignments, or platform features!');
+      } else if (t.includes('error') || t.includes('bug') || t.includes('crash') || t.includes('problem') || t.includes('ошибк') || t.includes('не работа') || t.includes('сломал') || t.includes('проблем') || t.includes('xato') || t.includes('muammo') || t.includes('ishlamay')) {
+        return '⚠️ ' + escapeHtml(window.t('Bug report logged! We have forwarded your report to the technical team at {0}. Thank you!').replace('{0}', 'maksumov1988@gmail.com'));
+      } else if (t.includes('join') || t.includes('class') || t.includes('класс') || t.includes('sinf') || t.includes('qo‘shil') || t.includes("qo'shil")) {
+        reply = window.t('To join a class, click the "+ Join a Class" button on your Dashboard and enter the Invite Code provided by your instructor.');
+      } else if (t.includes('grade') || t.includes('result') || t.includes('score') || t.includes('оценк') || t.includes('баҳо') || t.includes('baho') || t.includes('natija')) {
+        reply = window.t('You can view your assignment grades on My Dashboard or open the specific assignment to see detailed AI and teacher feedback.');
+      } else if (t.includes('tutor') || t.includes('hint') || t.includes('explain') || t.includes('помощ') || t.includes('репетитор') || t.includes('yordam') || t.includes('maslahat')) {
+        reply = window.t('Click on "Get a Hint" or "Explain Answer" after submitting any assignment to open a step-by-step chat with your AI Tutor!');
       } else {
-        return 'I am your EduSchool Assistant! You can ask me how to join a class, check your grades, or use the AI Tutor, or click one of the quick buttons below.';
+        reply = window.t('I am your EduSchool Assistant! You can ask me how to join a class, check your grades, or use the AI Tutor, or click one of the quick buttons below.');
       }
+      return escapeHtml(reply);
     }
 
     function escapeHtml(str) {
@@ -515,6 +558,10 @@
   </script>
 
   <!-- ApexCharts (load on analytics pages only) -->
+  @if (ViewBag.IsSimulator is not true)
+  {
+    <script src="~/js/notifications.js" asp-append-version="true"></script>
+  }
   @RenderSection("Scripts", required: false)
 </body>
 </html>

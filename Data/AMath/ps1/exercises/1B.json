@@ -1,0 +1,828 @@
+{
+ "chapter": "ps1-representation-of-data",
+ "exercise": "1B",
+ "section": "1.3",
+ "version": 1,
+ "title": "Exercise 1B",
+ "source": {
+  "book": "ps1",
+  "bookTitle": "Probability & Statistics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 1,
+  "exercise": "Exercise 1B",
+  "printed": [
+   10,
+   13
+  ],
+  "pdf": [
+   22,
+   25
+  ],
+  "answers": {
+   "printed": [
+    223
+   ],
+   "pdf": [
+    235
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "In a particular city there are $51$ buildings of historical interest. The following table presents the ages of these buildings, given to the nearest $50$ years.\n\n$$\\begin{array}{|l|c|c|c|c|}\\hline \\text{Age (years)} & \\text{50-150} & \\text{200-300} & \\text{350-450} & \\text{500-600} \\\\ \\hline \\text{No. buildings (}f\\text{)} & \\text{15} & \\text{18} & \\text{12} & \\text{6} \\\\ \\hline\\end{array}$$",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "Write down the lower and upper boundary values of the class containing the greatest number of buildings.",
+     "answer": "$175$ and $325$ years",
+     "inputs": [
+      {
+       "id": "lower",
+       "kind": "number",
+       "label": "lower ="
+      },
+      {
+       "id": "upper",
+       "kind": "number",
+       "label": "upper ="
+      }
+     ],
+     "key": {
+      "lower": {
+       "value": "175"
+      },
+      "upper": {
+       "value": "325"
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "State the widths of the four class intervals.",
+     "answer": "All $150$ years",
+     "inputs": [
+      {
+       "id": "width",
+       "kind": "number",
+       "label": "Widths ="
+      }
+     ],
+     "key": {
+      "width": {
+       "value": "150"
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "Illustrate the data in a histogram.",
+     "answer": "Boundaries at $25, 175, 325, 475, 625$ years.\nDensities $\\propto 15, 18, 12, 6$ (such as $0.1, 0.12, 0.08, 0.04$).",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "Estimate the number of buildings that are between $250$ and $400$ years old.",
+     "answer": "$15$",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "15"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "The masses, $m$ grams, of $690$ medical samples are given in the following table.\n\n$$\\begin{array}{|l|c|c|c|}\\hline \\text{Mass (}m\\text{ grams)} & 4 \\leqslant m < 12 & 12 \\leqslant m < 24 & 24 \\leqslant m < 28 \\\\ \\hline \\text{No. medical samples (}f\\text{)} & \\text{224} & \\text{396} & p \\\\ \\hline\\end{array}$$",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "a",
+     "prompt": "Find the value of $p$ that appears in the table.",
+     "answer": "$70$",
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "p ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "70"
+      }
+     }
+    },
+    {
+     "id": "q2b",
+     "label": "b",
+     "prompt": "On graph paper, draw a histogram to represent the data.",
+     "answer": "Boundaries at $4, 12, 24, 28$ grams.\nDensities $\\propto 28, 33, 17.5$.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q2c",
+     "label": "c",
+     "prompt": "Calculate an estimate of the number of samples with masses between $8$ and $18$ grams.",
+     "answer": "$310$",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "310"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "The table below shows the heights, in metres, of $50$ boys and of $50$ girls.\n\n$$\\begin{array}{|l|c|c|c|c|}\\hline \\text{Height (m)} & \\text{1.2-} & \\text{1.3-} & \\text{1.6-} & \\text{1.8-1.9} \\\\ \\hline \\text{No. boys (}f\\text{)} & \\text{7} & \\text{11} & \\text{26} & \\text{6} \\\\ \\hline \\text{No. girls (}f\\text{)} & \\text{10} & \\text{22} & \\text{16} & \\text{2} \\\\ \\hline\\end{array}$$",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "a",
+     "prompt": "How many children are between $1.3$ and $1.6$ metres tall?",
+     "answer": "$33$",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "33"
+      }
+     }
+    },
+    {
+     "id": "q3b",
+     "label": "b",
+     "prompt": "Draw a histogram to represent the heights of all the boys and girls together.",
+     "answer": "Boundaries at $1.2, 1.3, 1.6, 1.8, 1.9\\text{ m}$.\nDensities $\\propto 170, 110, 210, 80$.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q3c",
+     "label": "c",
+     "prompt": "Estimate the number of children whose heights are $1.7$ metres or more.",
+     "answer": "$29$",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "29"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "The heights of $600$ saplings are shown in the following table.\n\n$$\\begin{array}{|l|c|c|c|c|}\\hline \\text{Height (cm)} & \\text{0-} & \\text{5-} & \\text{15-} & 30-u \\\\ \\hline \\text{No. saplings (}f\\text{)} & \\text{64} & \\text{232} & \\text{240} & \\text{64} \\\\ \\hline\\end{array}$$",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "a",
+     "prompt": "Suggest a suitable value for $u$, the upper boundary of the data.",
+     "answer": "Any $u$ from $35$ to $50$.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q4b",
+     "label": "b",
+     "prompt": "Illustrate the data in a histogram.",
+     "answer": "Boundaries at $0, 5, 15, 30, u\\text{ cm}$.\nDensities $\\propto 12.8, 23.2, 16, \\dfrac{64}{u-30}$.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q4ci",
+     "label": "c i",
+     "prompt": "Calculate an estimate of the number of saplings with heights that are:\nless than $25\\text{ cm}$",
+     "answer": "$456$",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "456"
+      }
+     }
+    },
+    {
+     "id": "q4cii",
+     "label": "c ii",
+     "prompt": "Calculate an estimate of the number of saplings with heights that are:\nbetween $7.5$ and $19.5\\text{ cm}$.",
+     "answer": "$246$",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "246"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "Each of the $70$ trainees at a secretarial college was asked to type a copy of a particular document. The times taken are shown, correct to the nearest $0.1$ minutes, in the following table.\n\n$$\\begin{array}{|l|c|c|c|c|}\\hline \\text{Time taken (min)} & \\text{2.6-2.8} & \\text{2.9-3.0} & \\text{3.1-3.2} & \\text{3.3-3.7} \\\\ \\hline \\text{No. trainees (}f\\text{)} & \\text{15} & \\text{25} & \\text{20} & \\text{10} \\\\ \\hline\\end{array}$$",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "a",
+     "prompt": "Explain why the interval for the first class has a width of $0.3$ minutes.",
+     "answer": "$2.85-2.55=0.3$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5b",
+     "label": "b",
+     "prompt": "Represent the times taken in a histogram.",
+     "answer": "Boundaries at $2.55, 2.85, 3.05, 3.25, 3.75\\text{ min}$.\nDensities $\\propto 50, 125, 100, 20$.",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q5c",
+     "label": "c",
+     "prompt": "Estimate, to the nearest second, the upper boundary of the times taken by the fastest $10$ typists.",
+     "answer": "$2\\text{ min } 45\\text{s}$ or $165\\text{s}$.",
+     "inputs": [
+      {
+       "id": "t",
+       "kind": "number",
+       "label": "Time in s ="
+      }
+     ],
+     "key": {
+      "t": {
+       "value": "165"
+      }
+     }
+    },
+    {
+     "id": "q5di",
+     "label": "d i",
+     "prompt": "It is given that $15$ trainees took between $3.15$ and $b$ minutes. Calculate an estimate for the value of $b$ when:\n$b > 3.15$",
+     "answer": "$3.5$",
+     "inputs": [
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "b": {
+       "value": "3.5"
+      }
+     }
+    },
+    {
+     "id": "q5dii",
+     "label": "d ii",
+     "prompt": "It is given that $15$ trainees took between $3.15$ and $b$ minutes. Calculate an estimate for the value of $b$ when:\n$b < 3.15$.",
+     "answer": "$3.01$",
+     "inputs": [
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "b": {
+       "value": "3.01",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "A railway line monitored $15\\%$ of its August train journeys to find their departure delay times. The results are shown below. It is given that $24$ of these journeys were delayed by less than $2$ minutes.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/1B-q6.png",
+     "alt": "Histogram representing delay times"
+    }
+   ],
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "a",
+     "prompt": "How many journeys were monitored?",
+     "answer": "$324$",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "324"
+      }
+     }
+    },
+    {
+     "id": "q6bi",
+     "label": "b i",
+     "prompt": "Calculate an estimate of the number of these journeys that were delayed by:\n$1$ to $3$ minutes",
+     "answer": "$30$",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "30"
+      }
+     }
+    },
+    {
+     "id": "q6bii",
+     "label": "b ii",
+     "prompt": "Calculate an estimate of the number of these journeys that were delayed by:\n$10$ to $15$ minutes.",
+     "answer": "$92$",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "92"
+      }
+     }
+    },
+    {
+     "id": "q6c",
+     "label": "c",
+     "prompt": "Show that a total of $2160$ journeys were provided in August.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q6d",
+     "label": "d",
+     "prompt": "Calculate an estimate of the number of August journeys that were delayed by $3$ to $7$ minutes. State any assumptions that you make in your calculations.",
+     "answer": "$440$; Population and sample proportions are the same.",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "440"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "A university investigated how much space on its computers' hard drives is used for data storage. The results are shown below. It is given that $40$ hard drives use less than $20\\text{ GB}$ for data storage.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/1B-q7.png",
+     "alt": "Histogram representing storage space"
+    }
+   ],
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "a",
+     "prompt": "Find the total number of hard drives represented.",
+     "answer": "$480$",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "480"
+      }
+     }
+    },
+    {
+     "id": "q7b",
+     "label": "b",
+     "prompt": "Calculate an estimate of the number of hard drives that use less than $50\\text{ GB}$.",
+     "answer": "$130$",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "130"
+      }
+     }
+    },
+    {
+     "id": "q7c",
+     "label": "c",
+     "prompt": "Estimate the value of $k$, if $25\\%$ of the hard drives use $k\\text{ GB}$ or more.",
+     "answer": "$110$",
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "number",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "value": "110"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "The lengths of the $575$ items in a candle maker's workshop are represented in the histogram.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/1B-q8.png",
+     "alt": "Histogram representing lengths of items"
+    }
+   ],
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "What proportion of the items are less than $25\\text{ cm}$ long?",
+     "answer": "$\\dfrac{17}{23}$",
+     "inputs": [
+      {
+       "id": "prop",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "prop": {
+       "value": "17/23"
+      }
+     }
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "Estimate the number of items that are between $12.4$ and $36.8\\text{ cm}$ long.",
+     "answer": "$399$",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "399"
+      }
+     }
+    },
+    {
+     "id": "q8c",
+     "label": "c",
+     "prompt": "The shortest $20\\%$ of the workshop's items are to be recycled. Calculate an estimate of the length of the shortest item that will not be recycled.",
+     "answer": "$12.6\\text{ cm}$",
+     "inputs": [
+      {
+       "id": "l",
+       "kind": "number",
+       "label": "Length in cm ="
+      }
+     ],
+     "key": {
+      "l": {
+       "value": "12.6",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "The thicknesses, $k\\text{ mm}$, of some steel sheets are represented in the histogram. It is given that $k < 0.4$ for $180$ sheets.",
+   "figures": [
+    {
+     "src": "/amath/figures/ps1/1B-q9.png",
+     "alt": "Histogram representing thicknesses"
+    }
+   ],
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "a",
+     "prompt": "Find the ratio between the frequencies of the three classes. Give your answer in simplified form.",
+     "answer": "$12 : 8 : 3$",
+     "inputs": [],
+     "key": {}
+    },
+    {
+     "id": "q9b",
+     "label": "b",
+     "prompt": "Find the value of $n$, given that frequency density measures sheets per $n\\text{ mm}$.",
+     "answer": "$n = \\dfrac{1}{150}$",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "n ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "1/150"
+      }
+     }
+    },
+    {
+     "id": "q9ci",
+     "label": "c i",
+     "prompt": "Calculate an estimate of the number of sheets for which:\n$k < 0.5$",
+     "answer": "$210$",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "210"
+      }
+     }
+    },
+    {
+     "id": "q9cii",
+     "label": "c ii",
+     "prompt": "Calculate an estimate of the number of sheets for which:\n$0.75 \\leqslant k < 0.94$.",
+     "answer": "$36$",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": ""
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "36"
+      }
+     }
+    },
+    {
+     "id": "q9d",
+     "label": "d",
+     "prompt": "The sheets are classified as thin, medium or thick in the ratio $1 : 3 : 1$.\nEstimate the thickness of a medium sheet, giving your answer in the form $a \\leqslant k < b$. How accurate are your values for $a$ and $b$?",
+     "answer": "$0.215 \\leqslant k < 0.720\\text{ mm}$\nWe can be certain only that $0.1 \\leqslant a < 0.4$ and that $0.4 \\leqslant b < 0.8$.",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "0.215",
+       "sf": 3
+      },
+      "b": {
+       "value": "0.720",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": "PS",
+   "stem": "The masses, in kilograms, of the animals treated at a veterinary clinic in the past year are illustrated in a histogram. The histogram has four columns of equal height. The following table shows the class intervals and the number of animals in two of the classes.\n\n$$\\begin{array}{|l|c|c|c|c|}\\hline \\text{Mass (kg)} & \\text{3-5} & \\text{6-12} & \\text{13-32} & \\text{33-44} \\\\ \\hline \\text{No. animals (}f\\text{)} & a & \\text{371} & \\text{1060} & b \\\\ \\hline\\end{array}$$",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "Find the value of $a$ and of $b$, and show that a total of $2226$ animals were treated at the clinic.",
+     "answer": "$a=159, b=636$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      },
+      {
+       "id": "b",
+       "kind": "number",
+       "label": "b ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "159"
+      },
+      "b": {
+       "value": "636"
+      }
+     }
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "Calculate an estimate of the lower boundary of the masses of the heaviest $50\\%$ of these animals.",
+     "answer": "$23.5\\text{ kg}$",
+     "inputs": [
+      {
+       "id": "bound",
+       "kind": "number",
+       "label": "Lower boundary in kg ="
+      }
+     ],
+     "key": {
+      "bound": {
+       "value": "23.5",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": "PS",
+   "stem": "The minimum daily temperature at a mountain village was recorded to the nearest $0.5^\\circ\\text{C}$ on $200$ consecutive days. The results are grouped into a frequency table and a histogram is drawn.\n\nThe temperatures ranged from $0.5^\\circ\\text{C}$ to $2^\\circ\\text{C}$ on $n$ days, and this class is represented by a column of height $h\\text{ cm}$.\n\nThe temperatures ranged from $-2.5$ to $-0.5^\\circ\\text{C}$ on $d$ days. Find, in terms of $n, h$ and $d$, the height of the column that represents these temperatures.",
+   "parts": [
+    {
+     "id": "q11",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\dfrac{4hd}{5n}$",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "expression",
+       "label": ""
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": "(4*h*d)/(5*n)"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": "PS",
+   "stem": "The frequency densities of the four classes in a histogram are in the ratio $4 : 3 : 2 : 1$. The frequencies of these classes are in the ratio $10 : 15 : 24 : 8$.\n\nFind the total width of the histogram, given that the narrowest class interval is represented by a column of width $3\\text{ cm}$.",
+   "parts": [
+    {
+     "id": "q12",
+     "label": "",
+     "prompt": "",
+     "answer": "$33\\text{ cm}$",
+     "inputs": [
+      {
+       "id": "w",
+       "kind": "number",
+       "label": "Width in cm ="
+      }
+     ],
+     "key": {
+      "w": {
+       "value": "33"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": "PS",
+   "stem": "The percentage examination scores of $747$ students are given in the following table.\n\n$$\\begin{array}{|l|c|c|c|c|}\\hline \\text{Score (\\%)} & p-50 & \\text{51-70} & \\text{71-80} & 81-q \\\\ \\hline \\text{No. students (}f\\text{)} & \\text{165} & \\text{240} & \\text{195} & \\text{147} \\\\ \\hline\\end{array}$$\n\nGiven that the frequency densities of the four classes of percentage scores are in the ratio $5 : 8 : 13 : 7$, find the value of $p$ and of $q$.",
+   "parts": [
+    {
+     "id": "q13",
+     "label": "",
+     "prompt": "",
+     "answer": "$p=29, q=94$",
+     "inputs": [
+      {
+       "id": "p",
+       "kind": "number",
+       "label": "p ="
+      },
+      {
+       "id": "q",
+       "kind": "number",
+       "label": "q ="
+      }
+     ],
+     "key": {
+      "p": {
+       "value": "29"
+      },
+      "q": {
+       "value": "94"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

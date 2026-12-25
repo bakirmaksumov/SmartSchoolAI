@@ -1,0 +1,254 @@
+{
+  "t08743": {
+    "uz": "B1 ikki tomonlama gipotezalar ⟦0⟧, ⟦1⟧. B1 faraz: dispersiya o‘zgarmagan.",
+    "ru": "B1 двусторонние гипотезы ⟦0⟧, ⟦1⟧. B1 предположение: дисперсия не изменилась."
+  },
+  "t08744": {
+    "uz": "⟦0⟧, ⟦1⟧. ⟦2⟧: ⟦3⟧ ni rad eting. Dispersiya o‘zgarmagan deb faraz qiling (berilganidek, massalar normal taqsimlangan).",
+    "ru": "⟦0⟧, ⟦1⟧. ⟦2⟧: отклонить ⟦3⟧. Предположим, что дисперсия не изменилась (как указано, массы имеют нормальное распределение)."
+  },
+  "t08745": {
+    "uz": "Xodimni noqonuniy ravishda ishdan bo‘shatgani uchun sudga berilgan ish beruvchiga to‘lanadigan tovon puli yoshi o‘xshash xodimlarning mamlakat bo‘yicha o‘rtacha daromadiga asoslanishi haqida maslahat berildi. Tasodifiy tanlab olingan 120 kishining daromadi o‘rta qiymati ⟦0⟧, standart xatoligi esa ⟦1⟧ ga teng.",
+    "ru": "Работодателю, которому предъявлен иск о неправомерном увольнении работника, сообщают, что размер присуждённой компенсации будет основан на среднем национальном заработке работников аналогичного возраста. Случайная выборка из 120 человек имеет средний доход ⟦0⟧ и стандартную ошибку ⟦1⟧."
+  },
+  "t08746": {
+    "uz": "Tovon puli uchun 95% li ishonch oralig‘ini toping.",
+    "ru": "Найдите 95%-й доверительный интервал для размера компенсации."
+  },
+  "t08747": {
+    "uz": "dollar, 3 ta qiymatli raqamgacha",
+    "ru": "долларов, с точностью до 3 значащих цифр"
+  },
+  "t08748": {
+    "uz": "Ish beruvchi tovon pulining oshib ketishi ehtimoli juda kichik bo‘lgan yuqori chegarasini bilmoqchi. Ish beruvchi «ehtimoli kichik» deganda 0.001 ehtimollikni nazarda tutadi. Nima uchun ishonch oralig‘ining talab qilinadigan kattaligi 99.8% ekanini tushuntiring.",
+    "ru": "Работодатель хочет знать верхнюю границу компенсации, вероятность превышения которой очень мала. Работодатель определяет «малую вероятность» как вероятность 0.001. Объясните, почему требуемый уровень доверия равен 99.8%."
+  },
+  "t08749": {
+    "uz": "B1 ⟦0⟧ (simmetrik oraliq, har bir dumda 0.001).",
+    "ru": "B1 ⟦0⟧ (симметричный интервал, по 0.001 в каждом хвосте)."
+  },
+  "t08750": {
+    "uz": "Har bir dumda 0.001: ⟦0⟧.",
+    "ru": "По 0.001 в каждом хвосте: ⟦0⟧."
+  },
+  "t08751": {
+    "uz": "Tovon pulining ehtimoli kichik bo‘lgan yuqori chegarasini hisoblang va javobingizni eng yaqin dollargacha yaxlitlang.",
+    "ru": "Вычислите верхнюю границу компенсации, вероятность превышения которой мала, и округлите ответ до ближайшего доллара."
+  },
+  "t08752": {
+    "uz": "yuqori chegara (dollar) =",
+    "ru": "верхняя граница (в долларах) ="
+  },
+  "t08753": {
+    "uz": "eng yaqin dollargacha",
+    "ru": "до ближайшего доллара"
+  },
+  "t08754": {
+    "uz": "⟦0⟧ dollar.",
+    "ru": "⟦0⟧ долларов."
+  },
+  "t08755": {
+    "uz": "Savdo avtomati tomonidan quyilgan suyuqlik hajmi, ⟦0⟧ ml, 60 ta issiq ichimlikdan iborat tasodifiy tanlanma uchun quyidagicha umumlashtirilgan: ⟦1⟧ va ⟦2⟧.",
+    "ru": "Объём жидкости, ⟦0⟧ ml, выдаваемой автоматом для случайной выборки из 60 горячих напитков, представлен следующими сводными данными: ⟦1⟧ и ⟦2⟧."
+  },
+  "t08756": {
+    "uz": "Bosh to‘plamning o‘rta qiymati va dispersiyasi uchun siljimagan baholarni toping.",
+    "ru": "Найдите несмещённые оценки среднего значения и дисперсии генеральной совокупности."
+  },
+  "t08757": {
+    "uz": "Bosh to‘plam o‘rta qiymati uchun 90% li ishonch oralig‘ini hisoblang.",
+    "ru": "Вычислите 90%-й доверительный интервал для среднего значения генеральной совокупности."
+  },
+  "t08758": {
+    "uz": "Muayyan smartfon ishlab chiqaruvchisi batareyaning o‘rtacha quvvatlanish vaqti standart chetlanishi 2.6 minut bo‘lgan 80 minut ekanini reklama qilmoqda. Bu smartfon egalari quvvatlanish vaqti uzoqroq deb hisoblaydilar. Telefonlarning tasodifiy tanlanmasi 0 dan 100% gacha quvvatlandi va ularning minutlardagi vaqtlari quyidagicha: 88 85 82 77 86 75 80 79",
+    "ru": "Производитель одного смартфона заявляет, что среднее время зарядки аккумулятора составляет 80 минут, а стандартное отклонение — 2.6 минуты. Владельцы этих смартфонов считают, что зарядка занимает больше времени. Случайную выборку смартфонов зарядили от 0 до 100%, и полученные значения времени в минутах таковы: 88 85 82 77 86 75 80 79"
+  },
+  "t08759": {
+    "uz": "O‘zingiz qabul qilgan faraz(lar)ni ko‘rsatib, ishlab chiqaruvchining da’vosi asosli yoki asosli emasligini 5% ahamiyatlilik darajasida tekshiring.",
+    "ru": "Проверьте на уровне значимости 5%, обосновано ли утверждение производителя, указав сделанные предположения."
+  },
+  "t08760": {
+    "uz": "tanlanma o‘rta qiymati =",
+    "ru": "выборочное среднее ="
+  },
+  "t08761": {
+    "uz": "H₀ ni rad eting: quvvatlanish 80 minutdan ko‘proq vaqt oladi",
+    "ru": "Отклонить H₀: зарядка занимает больше 80 минут"
+  },
+  "t08762": {
+    "uz": "H₀ ni qabul qiling: da’voni rad etish uchun dalil yetarli emas",
+    "ru": "Принять H₀: недостаточно оснований для отклонения утверждения"
+  },
+  "t08763": {
+    "uz": "B1 bir tomonlama gipotezalar. B1 farazlar: standart chetlanish o‘zgarmagan va vaqtlar normal taqsimlangan.",
+    "ru": "B1 односторонние гипотезы. B1 предположения: стандартное отклонение не изменилось, время имеет нормальное распределение."
+  },
+  "t08764": {
+    "uz": "⟦0⟧, ⟦1⟧. ⟦2⟧; ⟦3⟧: ⟦4⟧ ni qabul qiling; da’vo asosli. Standart chetlanish o‘zgarmagan va quvvatlanish vaqtlari normal taqsimlangan deb faraz qiling.",
+    "ru": "⟦0⟧, ⟦1⟧. ⟦2⟧; ⟦3⟧: принять ⟦4⟧; утверждение обосновано. Предположим, что стандартное отклонение не изменилось и время зарядки имеет нормальное распределение."
+  },
+  "t08765": {
+    "uz": "Quvvatlangan smartfon batareyasining aytilgan ishlash vaqti o‘rta qiymati 24 soat bo‘lgan normal taqsimotga ega. Batareyaning ishlash vaqtining soat² dagi dispersiyasi 1 ga teng. Sami beshta batareyadan iborat tasodifiy tanlanmani sinaydi; tanlanmaning vaqt bo‘yicha o‘rta qiymati 23.2 soat. Batareyalarning ishlash vaqti aytilgan vaqtdan kammi yoki yo‘qligini o‘zingiz qabul qilgan faraz(lar)ni ko‘rsatib, 5% ahamiyatlilik darajasida tekshiring.",
+    "ru": "Указанная продолжительность работы полностью заряженного аккумулятора смартфона имеет нормальное распределение со средним значением 24 часа. Дисперсия продолжительности работы аккумулятора, в часах в квадрате, равна 1. Сами проверяет случайную выборку из пяти аккумуляторов; среднее время работы в выборке составляет 23.2 часа. Проверьте на уровне значимости 5%, меньше ли продолжительность работы аккумуляторов указанной, указав сделанные предположения."
+  },
+  "t08766": {
+    "uz": "H₀ ni rad eting: batareyalar 24 soatdan kam ishlaydi",
+    "ru": "Отклонить H₀: аккумуляторы работают менее 24 часов"
+  },
+  "t08767": {
+    "uz": "H₀ ni qabul qiling: batareyalar kamroq vaqt ishlashiga dalil yo‘q",
+    "ru": "Принять H₀: нет оснований считать, что аккумуляторы работают меньше"
+  },
+  "t08768": {
+    "uz": "B1 bir tomonlama gipotezalar ⟦0⟧, ⟦1⟧. B1 faraz: dispersiya o‘zgarmagan.",
+    "ru": "B1 односторонние гипотезы ⟦0⟧, ⟦1⟧. B1 предположение: дисперсия не изменилась."
+  },
+  "t08769": {
+    "uz": "⟦0⟧, ⟦1⟧. ⟦2⟧: ⟦3⟧ ni rad eting. Dispersiya o‘zgarmagan deb faraz qiling.",
+    "ru": "⟦0⟧, ⟦1⟧. ⟦2⟧: отклонить ⟦3⟧. Предположим, что дисперсия не изменилась."
+  },
+  "t08770": {
+    "uz": "Bitta tanlanma uchun, I tur xatolik yuz bersa, batareya qancha vaqt ishlashi mumkinligini aniqlang.",
+    "ru": "Для одной выборки определите, как долго мог бы работать аккумулятор, если бы была допущена ошибка первого рода."
+  },
+  "t08771": {
+    "uz": "Yechim jarayoningiz bilan javob…",
+    "ru": "Ваш ответ с ходом решения…"
+  },
+  "t08772": {
+    "uz": "B1 to‘g‘ri usul bilan topilgan kritik qiymat: kitobdagi javob 26.0 h; yechim jarayoni bilan 23.3 h (bir tomonlama, beshtadan ⟦0⟧) yoki 22.4 h (bitta batareya) javoblari ham qabul qilinadi.",
+    "ru": "B1 критическое значение с правильным методом: в книге дан ответ 26.0 h; примите 23.3 h (односторонний критерий, ⟦0⟧ из пяти) или 22.4 h (один аккумулятор) при наличии хода решения."
+  },
+  "t08773": {
+    "uz": "I tur xatolik ⟦0⟧ rost bo‘lganda uni rad etishni anglatadi. Kitobdagi javob 26.0 h (⟦1⟧, bitta batareya uchun ikki tomonlama 5% chegara); b qismidagi bir tomonlama test uchun ⟦2⟧ ⟦3⟧ h bo‘lganda rad etiladi.",
+    "ru": "Ошибка первого рода означает отклонение ⟦0⟧, когда она верна. Ответ в книге — 26.0 h (⟦1⟧, двусторонняя граница 5% для одного аккумулятора); для одностороннего критерия из пункта b гипотеза ⟦2⟧ отклоняется, если ⟦3⟧ h."
+  },
+  "t08774": {
+    "uz": "Planshet kompyuter ishlab chiqaruvchisi batareyaning o‘rtacha ishlash muddati 11 soat ekanini ta’kidlamoqda. Iste’molchilar tashkiloti o‘rta qiymat haqiqatan ham 11 soatdan kattaligini tekshirmoqchi bo‘ldi. Ular tasodifiy tanlangan a’zolaridan planshetlari batareyasining ishlash muddatini bildirishni so‘rashdi. So‘ng tanlanma o‘rta qiymatini hisoblashdi. Afsuski, yong‘in bu sinovga oid hujjatlarni yo‘q qildi, faqat quyidagi qisman hujjat saqlanib qoldi: tanlanma hajmi ⟦0⟧ yo‘qolgan; tanlanma o‘rta qiymati (soat) 11.8; natija 5% ahamiyatlilik darajasida ahamiyatlimi? Ha; natija 2.5% ahamiyatlilik darajasida ahamiyatlimi? Yo‘q. Batareyaning ishlash muddatlari bosh to‘plami standart chetlanishi 1.6 soat bo‘lgan normal taqsimotga ega deb olib, tanlanma hajmi ⟦1⟧ ning mumkin bo‘lgan qiymatlari to‘plamini toping.",
+    "ru": "Производитель планшетного компьютера утверждает, что среднее время работы аккумулятора составляет 11 часов. Организация по защите прав потребителей решила проверить, действительно ли среднее значение больше 11 часов. Она предложила случайной выборке своих членов сообщить время работы аккумуляторов их планшетов. Затем было вычислено выборочное среднее. К сожалению, пожар уничтожил записи об этой проверке, за исключением следующего частичного документа: объём выборки ⟦0⟧ утерян; выборочное среднее (часы) 11.8; является ли результат значимым на уровне 5%? Да; является ли результат значимым на уровне 2.5%? Нет. Считая, что генеральная совокупность времени работы аккумуляторов имеет нормальное распределение со стандартным отклонением 1.6 часа, найдите множество возможных значений объёма выборки, ⟦1⟧."
+  },
+  "t08775": {
+    "uz": "mumkin bo‘lgan n =",
+    "ru": "возможные значения n ="
+  },
+  "t08776": {
+    "uz": "ularni vergullar bilan ajratib yozing",
+    "ru": "перечислите их через запятую"
+  },
+  "t08777": {
+    "uz": "⟦0⟧: ⟦1⟧, demak ⟦2⟧.",
+    "ru": "⟦0⟧: ⟦1⟧, поэтому ⟦2⟧."
+  },
+  "t08778": {
+    "uz": "Muayyan idoraga keladigan posilkalarning og‘irliklari ⟦0⟧ kg, bunda ⟦1⟧ tasodifiy miqdorining o‘rta qiymati ⟦2⟧ va standart chetlanishi 0.2 ga teng. ⟦3⟧ ning qiymati avval 2.60 edi, ammo bu endi to‘g‘ri bo‘lmasligi mumkin degan gumon bor. ⟦4⟧ qiymati oshgan-oshmaganini 5% ahamiyatlilik darajasida tekshirish uchun 75 ta posilkaning tasodifiy tanlanmasi olinadi. ⟦5⟧ ning standart chetlanishi o‘zgarmagan deb olishingiz mumkin.",
+    "ru": "Вес посылок, прибывающих в определенное отделение, составляет ⟦0⟧ kg, где случайная величина ⟦1⟧ имеет среднее значение ⟦2⟧ и стандартное отклонение 0.2. Раньше значение ⟦3⟧ составляло 2.60, но есть подозрение, что теперь это может быть не так. Чтобы проверить на уровне значимости 5%, увеличилось ли значение ⟦4⟧, выбирают случайную выборку из 75 посылок. Можно считать, что стандартное отклонение ⟦5⟧ не изменилось."
+  },
+  "t08779": {
+    "uz": "75 ta posilkaning o‘rtacha og‘irligi 2.64 kg ekani aniqlandi. Sinovni bajaring.",
+    "ru": "Средний вес 75 посылок оказался равен 2.64 kg. Проведите проверку."
+  },
+  "t08780": {
+    "uz": "H₀ ni rad eting: o‘rta qiymat oshgan",
+    "ru": "Отклонить H₀: среднее значение увеличилось"
+  },
+  "t08781": {
+    "uz": "H₀ ni qabul qiling: o‘rta qiymat oshganiga dalil yo‘q",
+    "ru": "Принять H₀: нет оснований считать, что среднее значение увеличилось"
+  },
+  "t08782": {
+    "uz": "⟦0⟧, ⟦1⟧. ⟦2⟧: ⟦3⟧ ni rad eting.",
+    "ru": "⟦0⟧, ⟦1⟧. ⟦2⟧: отклонить ⟦3⟧."
+  },
+  "t08783": {
+    "uz": "Keyin xuddi shu gipotezalarni 5% ahamiyatlilik darajasida tekshirish uchun 75 ta posilkaning boshqa tasodifiy tanlanmasidan foydalanib yana bir sinov o‘tkaziladi. ⟦0⟧ qiymati endi 2.68 ekanini hisobga olib, II tur xatolik ehtimolini hisoblang.",
+    "ru": "Позже проводится другая проверка тех же гипотез на уровне значимости 5% по другой случайной выборке из 75 посылок. Если значение ⟦0⟧ теперь равно 2.68, вычислите вероятность ошибки второго рода."
+  },
+  "t08784": {
+    "uz": "P(II tur xatolik) =",
+    "ru": "P(ошибка второго рода) ="
+  },
+  "t08785": {
+    "uz": "⟦0⟧ bo‘lganda rad eting. ⟦1⟧.",
+    "ru": "Отклонить, если ⟦0⟧. ⟦1⟧."
+  },
+  "t08786": {
+    "uz": "O‘tgan yili Samirning ishga borish yo‘li o‘rtacha 45.7 minut davom etgan, standart chetlanish esa 3.2 minut bo‘lgan. Samir bu yil o‘rtacha yo‘l vaqti oshgan-oshmaganini tekshirmoqchi. U bu yilgi safarlaridan tasodifiy tanlangan 8 tasining davomiyligini minutlarda qayd etdi va quyidagi natijalarni oldi: 46.2 41.7 49.2 47.1 47.2 48.4 53.7 45.5. Bu yilgi yo‘l vaqtlarining bosh to‘plami standart chetlanishi 3.2 minut bo‘lgan normal taqsimotga ega deb olish mumkin.",
+    "ru": "В прошлом году Самир обнаружил, что среднее время его поездки на работу составляло 45.7 минуты, а стандартное отклонение — 3.2 минуты. Самир хочет проверить, увеличилось ли в этом году его среднее время поездки. Он записал время поездки в минутах для случайной выборки из 8 поездок в этом году и получил следующие результаты: 46.2 41.7 49.2 47.1 47.2 48.4 53.7 45.5. Можно считать, что генеральная совокупность времени поездок в этом году имеет нормальное распределение со стандартным отклонением 3.2 минуты."
+  },
+  "t08787": {
+    "uz": "Sababini ko‘rsatib, Samir bir tomonlama yoki ikki tomonlama sinovdan foydalanishi kerakligini yozing.",
+    "ru": "Укажите с обоснованием, следует ли Самиру использовать односторонний или двусторонний критерий."
+  },
+  "t08788": {
+    "uz": "Samir quyidagidan foydalanishi kerak:",
+    "ru": "Самиру следует использовать"
+  },
+  "t08789": {
+    "uz": "ikki tomonlama sinov",
+    "ru": "двусторонний критерий"
+  },
+  "t08790": {
+    "uz": "bir tomonlama sinov",
+    "ru": "односторонний критерий"
+  },
+  "t08791": {
+    "uz": "B1 bir tomonlama. B1 u faqat oshishni tekshirmoqda.",
+    "ru": "B1 односторонний. B1 он проверяет только возможность увеличения."
+  },
+  "t08792": {
+    "uz": "Bir tomonlama, chunki sinov mumkin bo‘lgan oshishga taalluqli.",
+    "ru": "Односторонний критерий, так как проверяется возможное увеличение."
+  },
+  "t08793": {
+    "uz": "5% ahamiyatlilik darajasida Samirning o‘rtacha yo‘l vaqti oshganiga dalil yo‘qligini ko‘rsating.",
+    "ru": "Покажите, что на уровне значимости 5% нет оснований считать, что среднее время поездки Самира увеличилось."
+  },
+  "t08794": {
+    "uz": "H₀ ni qabul qiling: oshganiga dalil yo‘q",
+    "ru": "Принять H₀: нет оснований считать, что среднее значение увеличилось"
+  },
+  "t08795": {
+    "uz": "⟦0⟧; ⟦1⟧, demak oshganiga dalil yo‘q. (Kitobda 1.481 dan 1.503 gacha bo‘lgan qiymatlar qabul qilinadi.)",
+    "ru": "⟦0⟧; ⟦1⟧, поэтому нет оснований считать, что среднее значение увеличилось. (В книге принимаются значения от 1.481 до 1.503.)"
+  },
+  "t08796": {
+    "uz": "ii qismidagi sinovni o‘tkazishda I yoki II tur xatoliklardan qaysi biri yuz bergan bo‘lishi mumkinligini sababini ko‘rsatib yozing.",
+    "ru": "Укажите с обоснованием, какая из ошибок — первого или второго рода — могла быть допущена при проведении проверки в пункте ii."
+  },
+  "t08797": {
+    "uz": "xato",
+    "ru": "ошибка"
+  },
+  "t08798": {
+    "uz": "I turdagi",
+    "ru": "первого рода"
+  },
+  "t08799": {
+    "uz": "II turdagi",
+    "ru": "второго рода"
+  },
+  "t08800": {
+    "uz": "B1 II turdagi. B1, chunki ⟦0⟧ qabul qilindi (rad etilmadi).",
+    "ru": "B1 второго рода. B1 так как ⟦0⟧ была принята (а не отклонена)."
+  },
+  "t08801": {
+    "uz": "II tur xatolik yuz bergan bo‘lishi mumkin, chunki ⟦0⟧ rad etilmadi.",
+    "ru": "Возможна ошибка второго рода, так как ⟦0⟧ не была отклонена."
+  },
+  "t08802": {
+    "uz": "Zavod rahbariyati muayyan vazifani bajarish uchun o‘rtacha 22 minut kerak deb hisoblaydi. Xodimlarning bu vazifani bajarish vaqtlari minutlarda normal taqsimotga ega, o‘rta qiymati ⟦0⟧ va standart chetlanishi 3.5 ga teng. Bir xodim bu vazifani bajarish uchun 22 minut yetarli emasligini da’vo qilmoqda. Bu da’voni tekshirish uchun 12 nafar xodimning tasodifiy tanlanmasidagi vaqtlar asosida 5% ahamiyatlilik darajasida ⟦1⟧ nol gipotezasi ⟦2⟧ muqobil gipotezasiga qarshi tekshiriladi.",
+    "ru": "Руководство фабрики считает, что среднее время, необходимое для выполнения определенной задачи, составляет 22 минуты. Время, затрачиваемое работниками на выполнение этой задачи, имеет нормальное распределение со средним значением ⟦0⟧ и стандартным отклонением 3.5. Один из работников утверждает, что 22 минут для выполнения задачи недостаточно. Чтобы проверить это утверждение, используют время выполнения задачи у случайной выборки из 12 работников и проверяют нулевую гипотезу ⟦1⟧ против альтернативной гипотезы ⟦2⟧ на уровне значимости 5%."
+  },
+  "t08803": {
+    "uz": "Agar ⟦0⟧ bo‘lsa (3 ta qiymatli raqamgacha yaxlitlanganda), bunda ⟦1⟧ — tanlanma o‘rta qiymati, nol gipotezasi muqobil gipoteza foydasiga rad etilishini ko‘rsating.",
+    "ru": "Покажите, что нулевая гипотеза отклоняется в пользу альтернативной гипотезы, если ⟦0⟧ (с точностью до 3 значащих цифр), где ⟦1⟧ — выборочное среднее."
+  },
+  "t08804": {
+    "uz": "M1 ⟦0⟧ yordamida standartlashtirish. M1 1.645 bilan taqqoslash. A1 ⟦1⟧.",
+    "ru": "M1 стандартизация с использованием ⟦0⟧. M1 сравнение с 1.645. A1 ⟦1⟧."
+  },
+  "t08805": {
+    "uz": "Haqiqiy o‘rta vaqt 25.8 minut ekanini hisobga olib, II tur xatolik ehtimolini toping.",
+    "ru": "Найдите вероятность ошибки второго рода, если фактическое среднее время составляет 25.8 минуты."
+  }
+}

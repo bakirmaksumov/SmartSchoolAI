@@ -1,0 +1,30 @@
+@model SmartSchoolAI.Services.SimulatorScript
+@{
+    var returnUrl = ViewBag.SimulatorReturnUrl as string ?? "/Student?reset=1";
+    var camel = new System.Text.Json.JsonSerializerOptions(System.Text.Json.JsonSerializerDefaults.Web);
+}
+
+<link rel="stylesheet" href="~/css/student-simulator.css" asp-append-version="true" />
+<section class="student-simulator-player" id="studentSimulatorPlayer" role="region"
+         aria-label="Page simulator controls" data-page="@Model.Page"
+         data-steps="@System.Text.Json.JsonSerializer.Serialize(Model.Steps, camel)"
+         data-skipped="@System.Text.Json.JsonSerializer.Serialize(Model.Skipped.Keys)"
+         data-exit-url="@Url.Action("ExitSimulator", "Student", new { returnUrl })">
+  <div class="d-flex align-items-center gap-2 mb-2">
+    <span class="badge bg-label-primary">DEMO</span>
+    <span class="small text-muted" id="simulatorStepCount" aria-live="polite"></span>
+  </div>
+  <p class="mb-3" id="simulatorCaption" aria-live="polite"></p>
+  <p class="small text-danger mb-2 d-none" id="simulatorError" role="alert"></p>
+  <p class="small text-success mb-2 d-none" id="simulatorComplete" role="status">
+    That's the end of this walkthrough. Restart it or exit to your real page.
+  </p>
+  <div class="d-flex flex-wrap gap-2">
+    <button class="btn btn-sm btn-primary" type="button" data-simulator-action="play">Pause</button>
+    <button class="btn btn-sm btn-outline-secondary" type="button" data-simulator-action="previous">Previous</button>
+    <button class="btn btn-sm btn-outline-secondary" type="button" data-simulator-action="next">Next</button>
+    <button class="btn btn-sm btn-outline-secondary" type="button" data-simulator-action="restart">Restart</button>
+    <button class="btn btn-sm btn-outline-danger ms-auto" type="button" data-simulator-action="exit">Exit</button>
+  </div>
+</section>
+<script src="~/js/student-page-simulator.js" asp-append-version="true"></script>

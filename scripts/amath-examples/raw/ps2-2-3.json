@@ -1,0 +1,75 @@
+{
+  "id": "2.3",
+  "complete": true,
+  "pages": [
+    46
+  ],
+  "problem": [
+    {
+      "text": "People arrive at random and independently at a post office at an average rate of two people every 5 minutes."
+    },
+    {
+      "text": "Work out the probability of:"
+    },
+    {
+      "text": "three people arriving in a 10-minute period",
+      "part": "a"
+    },
+    {
+      "text": "more than four people arriving in a half-hour period",
+      "part": "b"
+    },
+    {
+      "text": "five people arriving in a 4-minute period",
+      "part": "c"
+    },
+    {
+      "text": "one person arriving in a 1-minute period.",
+      "part": "d"
+    }
+  ],
+  "answer": [
+    {
+      "text": "$X \\sim \\mathrm{Po}(4)$",
+      "part": "a",
+      "note": "First find the value of $\\lambda$; 10 minutes is double 5 minutes so $\\lambda$ is $2 \\times 2$."
+    },
+    {
+      "text": "$\\mathrm{P}(X = 3) = \\mathrm{e}^{-4}\\dfrac{4^3}{3!} = 0.195$"
+    },
+    {
+      "text": "$X \\sim \\mathrm{Po}(12)$",
+      "part": "b",
+      "note": "First find the value of $\\lambda$; half-hour $= 6 \\times 5$ minutes so $\\lambda$ is $6 \\times 2$.\nNote that $> 4$ doesn’t include the value 4.",
+      "gap": true
+    },
+    {
+      "text": "$\\mathrm{P}(X > 4) = 1 - \\mathrm{P}(X \\leqslant 4)$"
+    },
+    {
+      "text": "$= 1 - \\mathrm{e}^{-12}\\left(1 + 12 + \\dfrac{12^2}{2!} + \\dfrac{12^3}{3!} + \\dfrac{12^4}{4!}\\right)$"
+    },
+    {
+      "text": "$= 1 - 0.0076 = 0.9924$ or $0.992$"
+    },
+    {
+      "text": "$X \\sim \\mathrm{Po}(1.6)$",
+      "part": "c",
+      "note": "$\\lambda$ does not need to be either an exact multiple or an integer; here $\\lambda = \\dfrac{4}{5} \\times 2 = 1.6$."
+    },
+    {
+      "text": "$\\mathrm{P}(X = 5) = \\mathrm{e}^{-1.6}\\dfrac{1.6^5}{5!} = 0.0176$"
+    },
+    {
+      "text": "$X \\sim \\mathrm{Po}(0.4)$",
+      "part": "d",
+      "note": "First find the value of $\\lambda$; 1 minute is one-fifth of 5 minutes so $\\lambda = \\dfrac{1}{5} \\times 2 = 0.4$.\nThe time period can be smaller than the original period given.\nRemember the mean does not need to be a whole number."
+    },
+    {
+      "text": "$\\mathrm{P}(X = 1) = \\mathrm{e}^{-0.4}\\dfrac{0.4^1}{1!}$"
+    },
+    {
+      "text": "$= 0.268$"
+    }
+  ]
+}

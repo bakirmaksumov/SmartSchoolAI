@@ -1,0 +1,262 @@
+{
+  "t06660": {
+    "uz": "8 yoqli simmetrik o‘yin toshining yoqlari 1, 2, 3, 4, 5, 6, 7 va 8 deb belgilangan. Natija — tosh tushganda pastda qolgan yoqdagi son. Tosh ikki marta tashlanadi.\n⟦0⟧ hodisasi — natijalardan biri ikkinchisidan aynan 4 ga kichik bo‘lishi.\n⟦1⟧ hodisasi — natijalar ko‘paytmasi 13 dan kichik bo‘lishi.\nJavobingizni asoslab, ⟦2⟧ va ⟦3⟧ hodisalari erkli (bog‘liq bo‘lmagan) hodisalar ekanini aniqlang.",
+    "ru": "У правильной 8-гранной игральной кости на гранях указаны числа 1, 2, 3, 4, 5, 6, 7 и 8. Результат броска кости — число на грани, на которую она упала. Игральную кость бросают дважды.\nСобытие ⟦0⟧ — «один из результатов ровно на 4 меньше другого».\nСобытие ⟦1⟧ — «произведение результатов меньше 13».\nОпределите, являются ли события ⟦2⟧ и ⟦3⟧ независимыми, обосновав ответ."
+  },
+  "t06661": {
+    "uz": "⟦0⟧\nYo‘q; ⟦1⟧",
+    "ru": "⟦0⟧\nНет; ⟦1⟧"
+  },
+  "t06662": {
+    "uz": "Ikki yuz nafar bola jinsi va velosipedga egaligi yoki ega emasligiga ko‘ra guruhlarga ajratildi. 108 nafar o‘g‘il bolaning 60 nafari velosipedga ega, jami 90 nafar bola esa velosipedga ega emas.",
+    "ru": "Двести детей распределены по категориям в зависимости от пола и от того, есть ли у них велосипед. Из 108 мальчиков 60 имеют велосипед, а всего 90 детей не имеют велосипеда."
+  },
+  "t06663": {
+    "uz": "Bu ma’lumotlarni jadvalga kiriting.",
+    "ru": "Представьте эти данные в таблице."
+  },
+  "t06664": {
+    "uz": "Javobingizni asoslab, ushbu 200 nafar bola uchun velosipedga egalik qilish jinsga bog‘liq yoki bog‘liq emasligini aniqlang.",
+    "ru": "Определите, независимо ли наличие велосипеда от пола для этих 200 детей, обосновав ответ."
+  },
+  "t06665": {
+    "uz": "Velosipedga egalik qilish jinsga bog‘liq;\nmasalan, ⟦0⟧ va ⟦1⟧ uchun: ⟦2⟧.",
+    "ru": "Наличие велосипеда зависит от пола;\nнапример, для ⟦0⟧ и ⟦1⟧: ⟦2⟧."
+  },
+  "t06666": {
+    "uz": "Qiz bolalarning necha foizi va o‘g‘il bolalarning necha foizi velosipedga ega?\nc qismdagi javoblaringiz b qismda olingan natijani qanday tasdiqlashini tushuntiring.",
+    "ru": "Какой процент девочек и какой процент мальчиков имеют велосипеды?\nОбъясните, как ваши ответы к пункту c подтверждают результат, полученный в пункте b."
+  },
+  "t06667": {
+    "uz": "Qiz bolalar 54.3%, o‘g‘il bolalar 55.6%.\nAgar velosipedga egalik qilish jinsga bog‘liq bo‘lmaganida, bu foizlar teng bo‘lar edi.",
+    "ru": "Девочки — 54.3%, мальчики — 55.6%.\nЕсли бы наличие велосипеда было независимым от пола, эти проценты были бы равны."
+  },
+  "t06668": {
+    "uz": "Qiz bolalar =",
+    "ru": "Девочки ="
+  },
+  "t06669": {
+    "uz": "O‘g‘il bolalar =",
+    "ru": "Мальчики ="
+  },
+  "t06670": {
+    "uz": "Saylovda odamlarning X partiyasiga ovoz berishi ularning daromad guruhiga bog‘liq emasligi aniqlandi. Quyidagi jadvalda uchta daromad guruhidan jami 12400 kishi ovoz bergani va ulardan 7440 nafari X partiyasiga ovoz bergani ko‘rsatilgan.\n\n| | Past | O‘rta | Yuqori | Jami |\n| :--- | :--- | :--- | :--- | :--- |\n| X partiyasi | ⟦0⟧ | ⟦1⟧ | ⟦2⟧ | 7440 |\n| Jami | 3100 | 6820 | 2480 | 12400 |\n\n⟦3⟧, ⟦4⟧ va ⟦5⟧ qiymatlarini toping.",
+    "ru": "На выборах выяснилось, что люди голосовали за партию X независимо от своей доходной группы. В таблице ниже показано, что всего проголосовали 12400 человек из трёх доходных групп, из них 7440 проголосовали за партию X.\n\n| | Низкий | Средний | Высокий | Итого |\n| :--- | :--- | :--- | :--- | :--- |\n| Партия X | ⟦0⟧ | ⟦1⟧ | ⟦2⟧ | 7440 |\n| Итого | 3100 | 6820 | 2480 | 12400 |\n\nНайдите значения ⟦3⟧, ⟦4⟧ и ⟦5⟧."
+  },
+  "t06671": {
+    "uz": "Avtomagistral chorrahasida tezlik cheklovi ⟦0⟧. 207 ta transport vositasining tezligi va harakat yo‘nalishlari haqidagi ma’lumotlar quyidagi jadvalda ko‘rsatilgan.\n\n| | Shimol | Sharq | Janub | G‘arb |\n| :--- | :--- | :--- | :--- | :--- |\n| Cheklovdan past | 36 | 27 | 36 | 39 |\n| Cheklovdan yuqori | 15 | 15 | 18 | 21 |\n\nJavobingizni dalillar bilan asoslab, qaysi transport vositalarining tezligi harakat yo‘nalishiga bog‘liq bo‘lmaganini aniqlang.",
+    "ru": "Ограничение скорости на развязке автомагистрали составляет ⟦0⟧. В таблице ниже приведены сведения о скорости и направлении движения 207 транспортных средств.\n\n| | Север | Восток | Юг | Запад |\n| :--- | :--- | :--- | :--- | :--- |\n| Ниже ограничения | 36 | 27 | 36 | 39 |\n| Выше ограничения | 15 | 15 | 18 | 21 |\n\nОпределите, для каких транспортных средств скорость не зависела от направления движения. Обоснуйте ответ данными из таблицы."
+  },
+  "t06672": {
+    "uz": "Janubga yo‘nalayotgan transport vositalari; ⟦0⟧ yoki ⟦1⟧",
+    "ru": "Транспортные средства, движущиеся на юг; ⟦0⟧ или ⟦1⟧"
+  },
+  "t06673": {
+    "uz": "4E-mashq",
+    "ru": "Упражнение 4E"
+  },
+  "t06674": {
+    "uz": "BANANA so‘zidagi olti harfdan tasodifiy ravishda bitta harf tanlanadi. Quyidagi ehtimolliklarni toping:",
+    "ru": "Случайным образом выбирают одну букву из шести букв слова BANANA. Найдите вероятность того, что:"
+  },
+  "t06675": {
+    "uz": "A tanlanmaganligi ma’lum bo‘lsa, N tanlanishi ehtimolligini",
+    "ru": "выбрана буква N при условии, что буква A не выбрана"
+  },
+  "t06676": {
+    "uz": "N tanlanmaganligi ma’lum bo‘lsa, A tanlanishi ehtimolligini.",
+    "ru": "выбрана буква A при условии, что буква N не выбрана."
+  },
+  "t06677": {
+    "uz": "Yuzta boladan har biridan aka-ukalari (⟦0⟧) va opa-singillari (⟦1⟧) bor-yo‘qligi so‘raldi. Ularning javoblari yonidagi Venn diagrammasida ko‘rsatilgan.\nTasodifiy tanlangan bolaning quyidagilarga ega bo‘lish ehtimolligini toping:",
+    "ru": "Сто детей спросили, есть ли у них братья (⟦0⟧) и есть ли у них сёстры (⟦1⟧). Их ответы представлены на диаграмме Венна напротив.\nНайдите вероятность того, что у случайно выбранного ребёнка есть:"
+  },
+  "t06678": {
+    "uz": "B va S to‘plamli Venn diagrammasi. To‘plamdan tashqarida: 12. Faqat B: 16. Faqat S: 24. Kesishma: 48. Jami: 100.",
+    "ru": "Диаграмма Венна с множествами B и S. Вне множеств: 12. Только в B: 16. Только в S: 24. В пересечении: 48. Всего: 100."
+  },
+  "t06679": {
+    "uz": "aka-ukalari borligi ma’lum bo‘lsa, opa-singillari bor bo‘lishi ehtimolini",
+    "ru": "сёстры при условии, что у него есть братья"
+  },
+  "t06680": {
+    "uz": "opa-singillari yo‘qligi ma’lum bo‘lsa, aka-ukalari bor bo‘lishi ehtimolini",
+    "ru": "братья при условии, что у него нет сестёр"
+  },
+  "t06681": {
+    "uz": "ikkalasi ham yo‘qligi ma’lum bo‘lsa, opa-singillari yoki aka-ukalari bor bo‘lishi ehtimolini.",
+    "ru": "сёстры или братья при условии, что у него нет одновременно и сестёр, и братьев."
+  },
+  "t06682": {
+    "uz": "⟦0⟧ ta rangli va sakkizta oq-qora fotosuratdan iborat to‘plamdan ikkita fotosurat tasodifiy ravishda tanlanadi. Birinchi tanlangan fotosurat quyidagicha bo‘lsa, ikkinchi fotosuratning rangli bo‘lish ehtimolini toping:",
+    "ru": "Из пачки, содержащей ⟦0⟧ цветных и восемь чёрно-белых фотографий, случайным образом выбирают две фотографии. Найдите вероятность того, что вторая выбранная фотография цветная, если первая фотография:"
+  },
+  "t06683": {
+    "uz": "rangli",
+    "ru": "цветная"
+  },
+  "t06684": {
+    "uz": "oq-qora.",
+    "ru": "чёрно-белая."
+  },
+  "t06685": {
+    "uz": "Yonidagi Venn diagrammasida hamshiralik (⟦1⟧), stomatologiya (⟦2⟧) yoki inson huquqlari (⟦3⟧) sohasidagi kasbga qiziqishi bor-yo‘qligi so‘ralgan ⟦0⟧ nafar qizning javoblari ko‘rsatilgan.",
+    "ru": "На диаграмме Венна напротив представлены ответы ⟦0⟧ девочек, которых спросили, интересует ли их карьера в области ухода за больными (⟦1⟧), стоматологии (⟦2⟧) или прав человека (⟦3⟧)."
+  },
+  "t06686": {
+    "uz": "N, D, H to‘plamli Venn diagrammasi. Universal to‘plam=40. Faqat N=8, faqat D=11, faqat H=5. Faqat N va D=3, faqat D va H=2, faqat N va H=4. Uchalasiga ham tegishli=1. To‘plamdan tashqarida=6.",
+    "ru": "Диаграмма Венна с множествами N, D, H. Универсум = 40. Только в N: 8, только в D: 11, только в H: 5. Только в N и D: 3, только в D и H: 2, только в N и H: 4. Во всех трёх множествах: 1. Вне множеств: 6."
+  },
+  "t06687": {
+    "uz": "Tasodifiy tanlangan qizning hamshiralik sohasidagi kasbga qiziqishi borligi ma’lum bo‘lsa, uning inson huquqlari sohasidagi kasbga qiziqishi bor bo‘lish ehtimolini toping.",
+    "ru": "Найдите вероятность того, что у случайно выбранной девочки есть интерес к правам человека при условии, что она интересуется уходом за больными."
+  },
+  "t06688": {
+    "uz": "Tasodifiy tanlangan qizning stomatologiyaga qiziqishi yo‘qligi ma’lum bo‘lsa, uning hamshiralik sohasidagi kasbga qiziqishi bor bo‘lish ehtimolini toping.",
+    "ru": "Найдите вероятность того, что у случайно выбранной девочки есть интерес к уходу за больными при условии, что она не интересуется стоматологией."
+  },
+  "t06689": {
+    "uz": "Qizlarning qaysi guruhida stomatologiya eng kam qiziqish uyg‘otadigan kasb ekanini tavsiflang.",
+    "ru": "Опишите любую группу девочек, для которой стоматология является наименее популярным направлением карьеры."
+  },
+  "t06690": {
+    "uz": "Aynan ikkita (yoki bittadan ko‘p) kasbga qiziqish bildirganlar yoki boshqa mos tavsif.",
+    "ru": "Девочки, выразившие интерес ровно к двум (или более чем к одному) направлению карьеры, или любое другое подходящее описание."
+  },
+  "t06691": {
+    "uz": "⟦0⟧ nafar o‘quvchining viktorinadagi ballari quyidagi ustunli diagrammada tasvirlangan.\n\nGuruhdan ikkita o‘quvchi tasodifiy ravishda tanlanadi. Ikkinchi o‘quvchining quyidagi holatdagi ehtimolligini toping:",
+    "ru": "Баллы ⟦0⟧ учеников за викторину представлены на следующей столбчатой диаграмме.\n\nИз группы случайным образом выбирают двух учеников. Найдите вероятность того, что второй ученик:"
+  },
+  "t06692": {
+    "uz": "Ustunli diagramma. Gorizontal o‘q: Ballar, 0 dan 10 gacha. Vertikal o‘q: O‘quvchilar soni. Ballar va sonlar: 0:1, 1:1, 2:2, 3:4, 4:4, 5:8, 6:6, 7:5, 8:5, 9:3, 10:1.",
+    "ru": "Столбчатая диаграмма. Ось Ox: баллы от 0 до 10. Ось Oy: число учеников. Баллы и число учеников: 0:1, 1:1, 2:2, 3:4, 4:4, 5:8, 6:6, 7:5, 8:5, 9:3, 10:1."
+  },
+  "t06693": {
+    "uz": "birinchi o‘quvchi ⟦0⟧ dan ko‘p ball olmaganligi ma’lum bo‘lsa, ⟦1⟧ dan ko‘p ball olishi",
+    "ru": "набрал больше ⟦0⟧ баллов при условии, что первый ученик набрал не больше ⟦1⟧ баллов"
+  },
+  "t06694": {
+    "uz": "birinchi o‘quvchi ⟦0⟧ dan ko‘p ball olganligi ma’lum bo‘lsa, ⟦1⟧ dan ko‘p ball olishi.",
+    "ru": "набрал больше ⟦0⟧ баллов при условии, что первый ученик набрал больше ⟦1⟧ баллов."
+  },
+  "t06695": {
+    "uz": "Quyidagi gistogrammada ⟦0⟧ nafar erkakning biror vazifani bajarish uchun sarflagan vaqti, minutlarda, ko‘rsatilgan.\n\nGuruhdan ikkita erkak tasodifiy ravishda tanlanadi. Quyidagi ehtimolliklarni toping:",
+    "ru": "На гистограмме представлены затраты времени, в минутах, ⟦0⟧ мужчин на выполнение задания.\n\nИз группы случайным образом выбирают двух мужчин. Найдите вероятность того, что:"
+  },
+  "t06696": {
+    "uz": "Gistogramma. Sarflangan vaqt (min), vertikal o‘q: Chastota zichligi. To‘g‘ri to‘rtburchaklar: 0–3 da chastota zichligi 20; 3–6 da chastota zichligi 10; 6–10 da chastota zichligi 5.",
+    "ru": "Гистограмма времени выполнения (min). Ось Oy: плотность частоты. Интервалы и плотность частоты: от 0 до 3 — 20; от 3 до 6 — 10; от 6 до 10 — 5."
+  },
+  "t06697": {
+    "uz": "birinchi erkak ⟦1⟧ dan kam vaqt sarflaganligi ma’lum bo‘lsa, ⟦0⟧ dan kam vaqt sarflagani",
+    "ru": "первый мужчина потратил меньше ⟦0⟧ минут при условии, что он потратил меньше ⟦1⟧ минут"
+  },
+  "t06698": {
+    "uz": "birinchi erkak ⟦1⟧ dan kam vaqt sarflaganligi ma’lum bo‘lsa, ikkinchi erkak ⟦0⟧ dan kam vaqt sarflagani.",
+    "ru": "второй мужчина потратил меньше ⟦0⟧ минут при условии, что первый мужчина потратил меньше ⟦1⟧ минут."
+  },
+  "t06699": {
+    "uz": "Sug‘urta kompaniyasi xodimlarining ⟦0⟧ qismi erkaklar (⟦1⟧), ⟦2⟧ qismi esa to‘liq ish kunida ishlaydi (⟦3⟧). Quyidagi Venn diagrammasida bu ma’lumot va yana bitta ma’lumot ko‘rsatilgan.",
+    "ru": "В страховой компании ⟦0⟧ сотрудников — мужчины (⟦1⟧), а ⟦2⟧ работают полный рабочий день (⟦3⟧). На следующей диаграмме Венна это и ещё одна информация."
+  },
+  "t06700": {
+    "uz": "M va FT to‘plamli Venn diagrammasi. M to‘plami jami 0.60. FT to‘plami jami 0.70. Universal to‘plam 1. M va FT dan tashqarida 0.10. Faqat M sohasi a, faqat FT sohasi c, kesishma sohasi b.",
+    "ru": "Диаграмма Венна с множествами M и FT. Круг M содержит 0.60. Круг FT содержит 0.70. Универсум равен 1. Вне M и FT — 0.10. Области: только M — a, только FT — c, пересечение — b."
+  },
+  "t06701": {
+    "uz": "Venn diagrammasidagi ⟦0⟧ qiymati qanday ma’lumotni beradi?",
+    "ru": "Какую информацию на диаграмме Венна обозначает значение ⟦0⟧?"
+  },
+  "t06702": {
+    "uz": "Xodimlarning ⟦0⟧ qismi to‘liq bo‘lmagan ish kunida ishlaydigan ayollardir.",
+    "ru": "⟦0⟧ сотрудников — женщины, работающие неполный рабочий день."
+  },
+  "t06703": {
+    "uz": "⟦0⟧, ⟦1⟧ va ⟦2⟧ qiymatlarini toping.",
+    "ru": "Найдите значения ⟦0⟧, ⟦1⟧ и ⟦2⟧."
+  },
+  "t06704": {
+    "uz": "Xodim tasodifiy ravishda tanlanadi. Toping: ⟦0⟧",
+    "ru": "Случайным образом выбирают сотрудника. Найдите: ⟦0⟧"
+  },
+  "t06705": {
+    "uz": "Xodim tasodifiy ravishda tanlanadi. Toping: ⟦0⟧",
+    "ru": "Случайным образом выбирают сотрудника. Найдите: ⟦0⟧"
+  },
+  "t06706": {
+    "uz": "c iii",
+    "ru": "c iii"
+  },
+  "t06707": {
+    "uz": "Xodim tasodifiy ravishda tanlanadi. Toping: ⟦0⟧",
+    "ru": "Случайным образом выбирают сотрудника. Найдите: ⟦0⟧"
+  },
+  "t06708": {
+    "uz": "Tomonlarida ⟦0⟧, ⟦1⟧ va ⟦2⟧ yozilgan ikkita simmetrik uchburchak shaklidagi aylanuvchi strelka (spinner) aylantiriladi. Ularda chiqqan ikki sonning yig‘indisi juft ekanligi ma’lum bo‘lsa, ikkala strelkada ham bir xil son chiqish ehtimolini toping.",
+    "ru": "Две правильные треугольные вертушки, стороны которых обозначены числами ⟦0⟧, ⟦1⟧ и ⟦2⟧, раскручивают. Найдите вероятность того, что на обеих вертушках выпадут одинаковые числа, если известно, что сумма выпавших чисел чётная."
+  },
+  "t06709": {
+    "uz": "Ikkita oddiy simmetrik kubik tashlanadi va chiqqan sonlar qo‘shilib, natija hisoblanadi. O‘yinchining natijasi ⟦0⟧ dan katta ekanligi ma’lum bo‘lsa, uning ⟦1⟧ dan katta bo‘lmasligi ehtimolini toping.",
+    "ru": "Бросают два обычных правильных кубика и складывают выпавшие числа, получая результат. Найдите вероятность того, что результат не больше ⟦1⟧, если известно, что он больше ⟦0⟧."
+  },
+  "t06710": {
+    "uz": "Ko‘rsatilgan doira shaklidagi kamondan o‘q otish nishoni konsentrik aylanalar yordamida yuzalari har xil bo‘lgan to‘rtta qismga bo‘lingan. Nishonda ⟦0⟧ yoki ⟦1⟧ ball olish mumkin. Aylanalar radiuslari ⟦2⟧ ga teng.\n\nTasodifiy otilgan o‘q nishondagi to‘rtta qismdan faqat bittasini teshib o‘tadi va nishonning istalgan qismiga tegish ehtimoli bir xil deb olishingiz mumkin.",
+    "ru": "Показанная круглая мишень для стрельбы из лука, за попадание в которую можно набрать ⟦0⟧ или ⟦1⟧ баллов, разделена концентрическими окружностями на четыре части неодинаковой площади. Радиусы окружностей равны ⟦2⟧.\n\nМожно считать, что случайно выпущенная стрела пробивает только одну из четырёх областей и с одинаковой вероятностью может попасть в любую часть мишени."
+  },
+  "t06711": {
+    "uz": "Kamondan o‘q otish nishoni uchun konsentrik aylanalar. Eng ichki qismda 5 ball, keyingi qismda 3 ball, undan keyingi qismda 2 ball, eng tashqi qismda 1 ball.",
+    "ru": "Концентрические окружности на мишени для стрельбы из лука. Внутренняя область — 5 баллов, следующая — 3, следующая — 2, внешняя — 1."
+  },
+  "t06712": {
+    "uz": "⟦0⟧ ball olish ehtimolligi ⟦1⟧ ga teng ekanini ko‘rsating.",
+    "ru": "Покажите, что вероятность набрать ⟦0⟧ очков равна ⟦1⟧."
+  },
+  "t06713": {
+    "uz": "O‘q bilan ⟦0⟧ ball, ⟦1⟧ ball va ⟦2⟧ ball olish ehtimolligini toping.",
+    "ru": "Найдите вероятность набрать одной стрелой ⟦0⟧ очков, ⟦1⟧ очков и ⟦2⟧ очко."
+  },
+  "t06714": {
+    "uz": "O‘q ⟦0⟧ ball olmasligi ma’lum bo‘lsa, ⟦1⟧ ball olish ehtimolligini toping.",
+    "ru": "Если стрела не набирает ⟦0⟧ очков, найдите вероятность того, что она наберёт ⟦1⟧ очко."
+  },
+  "t06715": {
+    "uz": "Tasodifiy ravishda otilgan ikkita o‘q bilan jami ⟦0⟧ ball olingani ma’lum bo‘lsa, ikkala o‘q ham ⟦1⟧ ball olmagan bo‘lish ehtimolligini toping.",
+    "ru": "Если двумя стрелами, выпущенными случайным образом, набрано в сумме ⟦0⟧ очков, найдите вероятность того, что ни одна из стрел не наберёт ⟦1⟧ очко."
+  },
+  "t06716": {
+    "uz": "4F-mashq",
+    "ru": "Упражнение 4F"
+  },
+  "t06717": {
+    "uz": "Uchta naqshsiz va beshta yo‘l-yo‘l naqshli galstuk solingan xaltadan ikkita galstuk tasodifiy ravishda olinadi. Daraxt diagrammasidan foydalanib yoki boshqa usulda quyidagi hodisalarning ehtimolligini toping:",
+    "ru": "Случайным образом достают из мешка два галстука из трёх однотонных и пяти полосатых. Используя дерево вероятностей или другим способом, найдите вероятность того, что оба галстука:"
+  },
+  "t06718": {
+    "uz": "naqshsiz;",
+    "ru": "однотонные"
+  },
+  "t06719": {
+    "uz": "yo‘l-yo‘l naqshli.",
+    "ru": "полосатые."
+  },
+  "t06720": {
+    "uz": "Qizning cho‘ntagida to‘rtta irisli konfet va yettita yong‘oqli konfet bor. Tasodifiy ravishda ketma-ket olingan ikkita konfet bir xil turda bo‘lmasligi ehtimolligini toping.",
+    "ru": "В кармане у девочки лежат четыре ириски и семь ореховых конфет. Найдите вероятность того, что две конфеты, выбранные случайным образом одна за другой, будут разных видов."
+  },
+  "t06721": {
+    "uz": "Kutubxona javonida yettita roman, uchta lug‘at va ikkita atlas bor. Ulardan ikkita kitob qaytarmasdan tasodifiy ravishda tanlanadi. Tanlangan kitoblar quyidagicha bo‘lish ehtimolligini toping:",
+    "ru": "На полке в библиотеке стоят семь романов, три словаря и два атласа. Из них случайным образом без возвращения выбирают две книги. Найдите вероятность того, что выбранные книги:"
+  },
+  "t06722": {
+    "uz": "ikkalasi ham roman;",
+    "ru": "оба романа"
+  },
+  "t06723": {
+    "uz": "ikkalasi ham lug‘at yoki ikkalasi ham atlas.",
+    "ru": "оба словаря или оба атласа."
+  },
+  "t06724": {
+    "uz": "Ayol ishga vaqtining ⟦0⟧ qismida velosipedda, ⟦1⟧ qismida esa skuterda boradi. Velosipedda borganda u ⟦2⟧ vaqtida kechikadi, skuterda borganda esa atigi ⟦3⟧ vaqtida kechikadi.",
+    "ru": "Женщина ездит на работу на велосипеде ⟦0⟧ времени, а на мотороллере — ⟦1⟧ времени. Если она едет на велосипеде, то опаздывает в ⟦2⟧ случаев, а если на мотороллере, то опаздывает только в ⟦3⟧ случаев."
+  }
+}

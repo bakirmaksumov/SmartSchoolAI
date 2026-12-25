@@ -1,0 +1,205 @@
+{
+ "glossary": {
+  "continuity correction": {
+   "uz": "uzluksizlik tuzatmasi",
+   "ru": "поправка на непрерывность"
+  },
+  "normal approximation": {
+   "uz": "normal yaqinlashish",
+   "ru": "нормальное приближение"
+  },
+  "normal (to a curve)": {
+   "uz": "normal",
+   "ru": "нормаль"
+  },
+  "normal distribution": {
+   "uz": "normal taqsimot",
+   "ru": "нормальное распределение"
+  },
+  "standard deviation": {
+   "uz": "standart chetlanish",
+   "ru": "стандартное отклонение"
+  },
+  "in terms of": {
+   "uz": "orqali ifodalang",
+   "ru": "через (выразите через)"
+  },
+  "probability": {
+   "uz": "ehtimollik",
+   "ru": "вероятность"
+  },
+  "die (dice)": {
+   "uz": "o‘yin kubigi",
+   "ru": "игральная кость"
+  },
+  "fewer than": {
+   "uz": "dan kam",
+   "ru": "меньше"
+  },
+  "deviation": {
+   "uz": "chetlanish",
+   "ru": "отклонение"
+  },
+  "parameter": {
+   "uz": "parametr",
+   "ru": "параметр"
+  },
+  "diameter": {
+   "uz": "diametr",
+   "ru": "диаметр"
+  },
+  "variance": {
+   "uz": "dispersiya",
+   "ru": "дисперсия"
+  },
+  "at least": {
+   "uz": "kamida",
+   "ru": "не менее"
+  },
+  "at most": {
+   "uz": "ko‘pi bilan",
+   "ru": "не более"
+  },
+  "working": {
+   "uz": "yechim jarayoni",
+   "ru": "ход решения"
+  },
+  "biased": {
+   "uz": "nosimmetrik",
+   "ru": "несимметричный"
+  },
+  "sample": {
+   "uz": "tanlanma",
+   "ru": "выборка"
+  },
+  "hence": {
+   "uz": "bundan foydalanib",
+   "ru": "отсюда"
+  },
+  "state": {
+   "uz": "yozing (ko‘rsating)",
+   "ru": "укажите"
+  },
+  "curve": {
+   "uz": "egri chiziq",
+   "ru": "кривая"
+  },
+  "term": {
+   "uz": "had",
+   "ru": "член"
+  },
+  "data": {
+   "uz": "ma’lumotlar",
+   "ru": "данные"
+  },
+  "mean": {
+   "uz": "o‘rta qiymat",
+   "ru": "среднее значение"
+  }
+ },
+ "texts": {
+  "t08980": "Marie claims that she can predict the winning horse at the local races. There are eight horses in each race. Nadine thinks that Marie is just guessing, so she proposes a test. She asks Marie to predict the winners of the next ten races and, if she is correct in three or more, Nadine will accept Marie’s claim.",
+  "t08981": "State suitable null and alternative hypotheses.",
+  "t08982": "Calculate the probability of a Type I error.",
+  "t08983": "⟦0⟧ for ⟦1⟧.",
+  "t08984": "State the significance level of the test.",
+  "t08985": "significance level =",
+  "t08986": "A machine is designed to generate random digits between 1 and 5 inclusive. Each digit is supposed to appear with the same probability as the others, but Max claims that the digit 5 is appearing less often than it should. To test this claim the manufacturer uses the machine to generate 25 digits and finds that exactly 1 of these digits is a 5.",
+  "t08987": "Carry out a test of Max’s claim at the 2.5% significance level.",
+  "t08988": "Reject H₀: 5 appears less often",
+  "t08989": "Accept H₀: insufficient evidence to support the claim",
+  "t08990": "⟦0⟧: ⟦1⟧: insufficient evidence.",
+  "t08991": "Max carried out a similar hypothesis test by generating 1000 digits between 1 and 5 inclusive. The digit 5 appeared 180 times. Without carrying out the test, state the distribution that Max should use, including the values of any parameters.",
+  "t08992": "distribution:",
+  "t08993": "Poisson",
+  "t08994": "Binomial with n = 25",
+  "t08995": "Normal, ⟦0⟧, ⟦1⟧.",
+  "t08996": "State what is meant by a Type II error in this context.",
+  "t08997": "B1 concluding the machine is working correctly (accepting ⟦0⟧) when 5 really appears less often.",
+  "t08998": "Accepting that the machine produces the correct number of 5s when in fact it does not.",
+  "t08999": "A cereal manufacturer claims that 25% of cereal packets contain a free gift. Lola suspects that the true proportion is less than 25%. To test the manufacturer’s claim at the 5% significance level, she checks a random sample of 20 packets.",
+  "t09000": "Find the critical region for the test.",
+  "t09001": "critical region: X ≤",
+  "t09002": "⟦0⟧, ⟦1⟧: ⟦2⟧ (fewer than 2 packets).",
+  "t09003": "Hence, find the probability of a Type I error.",
+  "t09004": "Lola finds that two packets in her sample contain a free gift. State, with a reason, the conclusion she should draw.",
+  "t09005": "Reject the claim: 2 is in the critical region",
+  "t09006": "Do not reject the claim: 2 is not in the critical region",
+  "t09007": "Two is not in the critical region: insufficient evidence to reject the claim.",
+  "t09008": "An engineering test consists of 100 multiple-choice questions. Each question has five suggested answers, only one of which is correct. Ashok knows nothing about engineering, but he claims that his general knowledge enables him to get more questions correct than just by guessing. Ashok actually gets 27 answers correct. Use a suitable approximating distribution to test at the 5% significance level whether his claim is justified.",
+  "t09009": "Reject H₀: his claim is justified",
+  "t09010": "Accept H₀: insufficient evidence to support his claim",
+  "t09011": "⟦0⟧: ⟦1⟧: insufficient evidence.",
+  "t09012": "Jeevan thinks that a six-sided die is biased in favour of six. To test this, Jeevan throws the die 10 times. If the die shows a six on at least 4 throws out of 10, she will conclude that she is correct.",
+  "t09013": "State appropriate null and alternative hypotheses.",
+  "t09014": "⟦0⟧ for ⟦1⟧.",
+  "t09015": "Explain what is meant by a Type II error in this situation.",
+  "t09016": "B1 the die is biased but fewer than 4 sixes are thrown, so bias is not detected.",
+  "t09017": "The die is biased towards six, but fewer than 4 sixes are thrown, so no bias is concluded.",
+  "t09018": "If the die is actually biased so that the probability of throwing a six is ⟦0⟧, calculate the probability of a Type II error.",
+  "t09019": "⟦0⟧ for ⟦1⟧.",
+  "t09020": "In Europe the diameters of women’s rings have mean 18.5 mm. Researchers claim that women in Jakarta have smaller fingers than women in Europe. The researchers took a random sample of 20 women in Jakarta and measured the diameters of their rings. The mean diameter was found to be 18.1 mm. Assuming that the diameters of women’s rings in Jakarta have a normal distribution with standard deviation 1.1 mm, carry out a hypothesis test at the 2.5% level to determine whether the researchers’ claim is justified.",
+  "t09021": "Reject H₀: women in Jakarta have smaller fingers",
+  "t09022": "⟦0⟧: insufficient evidence.",
+  "t09023": "Null and alternative hypotheses, significance levels and p-values, one- and two-tailed tests using the binomial and normal distributions, critical regions, and Type I and Type II errors.",
+  "t09024": "A hypothesis test asks whether data are surprising if a claim is true. Assume the claim (the null hypothesis), work out how likely a result at least as extreme as the one observed would be, and reject the claim only if that probability is below the significance level.",
+  "t09025": "state null and alternative hypotheses in terms of a parameter",
+  "t09026": "carry out one- and two-tailed tests using binomial and normal distributions",
+  "t09027": "find critical regions and critical values",
+  "t09028": "use the normal approximation for large samples",
+  "t09029": "explain and calculate the probabilities of Type I and Type II errors",
+  "t09030": "The standard normal curve with the lower 5% tail, beyond z = −1.645, marked as the critical region",
+  "t09031": "5% critical region",
+  "t09032": "One-tailed test at 5%: reject ⟦0⟧ if the test statistic falls in the shaded tail.",
+  "t09033": "Null hypothesis",
+  "t09034": "The claim assumed true unless the data give strong evidence against it.",
+  "t09035": "Alternative hypothesis",
+  "t09036": "What the test looks for evidence of.",
+  "t09037": "Significance level",
+  "t09038": "The threshold probability for rejecting ⟦0⟧.",
+  "t09039": "Critical region",
+  "t09040": "The values of the test statistic for which ⟦0⟧ is rejected.",
+  "t09041": "Type I error",
+  "t09042": "reject a true ⟦0⟧",
+  "t09043": "Its probability is the actual significance level.",
+  "t09044": "accept a false ⟦0⟧",
+  "t09045": "Its probability depends on the true parameter value.",
+  "t09046": "Binomial and normal probabilities from PS1.",
+  "t09047": "⟦0⟧. Find ⟦1⟧ to 3 s.f.",
+  "t09048": "⟦0⟧: find the mean and variance of the approximating normal. Give the variance.",
+  "t09049": "Introduction to hypothesis testing",
+  "t09050": "Measure how surprising the observed result is under ⟦0⟧: the probability of a result at least as extreme. If it is less than the significance level, reject ⟦1⟧.",
+  "t09051": "Hypotheses use the parameter",
+  "t09052": "⟦0⟧, not “the clay is no better”.",
+  "t09053": "Conclude in words: “there is evidence that the new clay gives fewer defects”.",
+  "t09054": "Not proof",
+  "t09055": "Failing to reject ⟦0⟧ does not show it is true.",
+  "t09056": "Use ⟦0⟧ with a continuity correction.",
+  "t09057": "A one-tailed binomial test",
+  "t09058": "On average 3 bowls in 20 are faulty. With a new clay, 0 of 20 bowls are faulty. Test at 5% whether the new clay is better.",
+  "t09059": "Hypotheses.",
+  "t09060": "Under ⟦0⟧.",
+  "t09061": "⟦0⟧: reject ⟦1⟧",
+  "t09062": "Evidence the new clay is better.",
+  "t09063": "80 four-option questions, guessing gives ⟦0⟧; a student gets 27 right. Using a normal approximation, find P(27 or more correct by guessing), to 3 s.f.",
+  "t09064": "Is that significant at the 5% level?",
+  "t09065": "Yes — reject H₀",
+  "t09066": "No — do not reject H₀",
+  "t09067": "Compare with 0.05.",
+  "t09068": "One-tailed and two-tailed hypothesis tests",
+  "t09069": "A one-tailed test looks for a change in one stated direction; a two-tailed test for any change, splitting the significance level between the tails.",
+  "t09070": "For ⟦0⟧, the largest ⟦1⟧ with ⟦2⟧.",
+  "t09071": "Critical value",
+  "t09072": "The boundary of the critical region.",
+  "t09073": "Normal mean",
+  "t09074": "Sample mean ⟦0⟧: ⟦1⟧.",
+  "t09075": "Choosing the tail",
+  "t09076": "Read the wording: “more often”, “less than”, “has changed”.",
+  "t09077": "A critical region",
+  "t09078": "⟦0⟧, ⟦1⟧, ⟦2⟧, 5% level. Find the critical region.",
+  "t09079": "Cumulative probabilities.",
+  "t09080": "Critical region ⟦0⟧",
+  "t09081": "Largest region with probability at most 0.05.",
+  "t09082": "25 women in a city have mean ring diameter 18.8 mm; elsewhere ⟦0⟧, ⟦1⟧. Find the test statistic ⟦2⟧."
+ }
+}

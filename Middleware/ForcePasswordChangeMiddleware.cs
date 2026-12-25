@@ -27,7 +27,8 @@ public class ForcePasswordChangeMiddleware
         {
             var path = context.Request.Path;
             var allowed = path.StartsWithSegments("/Auth/ChangePassword")
-                       || path.StartsWithSegments("/Auth/Logout");
+                       || path.StartsWithSegments("/Auth/Logout")
+                       || path.StartsWithSegments("/Language");
 
             if (!allowed)
             {

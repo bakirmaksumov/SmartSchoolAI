@@ -1,0 +1,679 @@
+{
+ "chapter": "pm1-series",
+ "exercise": "6D",
+ "section": "6.4",
+ "version": 1,
+ "title": "Exercise 6D",
+ "source": {
+  "book": "pm1",
+  "bookTitle": "Pure Mathematics 1 Coursebook (Cambridge University Press, 2018)",
+  "chapter": 6,
+  "exercise": "Exercise 6D",
+  "printed": [
+   174,
+   177
+  ],
+  "pdf": [
+   186,
+   189
+  ],
+  "answers": {
+   "printed": [
+    307
+   ],
+   "pdf": [
+    319
+   ]
+  },
+  "reproduction": "book"
+ },
+ "notes": "Transcribed from the coursebook (used with the school's permission) by google/gemini-3.1-pro-preview; keys from the book's Answers, checked by an independent solution (openai/gpt-5.5) and by recomputation where they differed.",
+ "questions": [
+  {
+   "id": "q1",
+   "number": 1,
+   "tag": null,
+   "stem": "Identify whether the following sequences are geometric.\nIf they are geometric, write down the common ratio and the eighth term.",
+   "parts": [
+    {
+     "id": "q1a",
+     "label": "a",
+     "prompt": "$2, 4, 8, 14, \\dots$",
+     "answer": "No",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "choice",
+       "label": "Geometric?",
+       "options": [
+        "Yes",
+        "No"
+       ]
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": 1
+      }
+     }
+    },
+    {
+     "id": "q1b",
+     "label": "b",
+     "prompt": "$7, 21, 63, 189, \\dots$",
+     "answer": "$3, 15309$",
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "r ="
+      },
+      {
+       "id": "u8",
+       "kind": "number",
+       "label": "eighth term ="
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "3"
+      },
+      "u8": {
+       "value": "15309"
+      }
+     }
+    },
+    {
+     "id": "q1c",
+     "label": "c",
+     "prompt": "$81, -27, 9, -3, \\dots$",
+     "answer": "$-\\dfrac{1}{3}, -\\dfrac{1}{27}$",
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "r ="
+      },
+      {
+       "id": "u8",
+       "kind": "number",
+       "label": "eighth term ="
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "-1/3"
+      },
+      "u8": {
+       "value": "-1/27"
+      }
+     }
+    },
+    {
+     "id": "q1d",
+     "label": "d",
+     "prompt": "$\\dfrac{1}{9}, \\dfrac{2}{9}, \\dfrac{4}{9}, \\dfrac{7}{9}, \\dots$",
+     "answer": "No",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "choice",
+       "label": "Geometric?",
+       "options": [
+        "Yes",
+        "No"
+       ]
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": 1
+      }
+     }
+    },
+    {
+     "id": "q1e",
+     "label": "e",
+     "prompt": "$1, 0.4, 0.16, 0.64, \\dots$",
+     "answer": "No",
+     "inputs": [
+      {
+       "id": "ans",
+       "kind": "choice",
+       "label": "Geometric?",
+       "options": [
+        "Yes",
+        "No"
+       ]
+      }
+     ],
+     "key": {
+      "ans": {
+       "value": 1
+      }
+     }
+    },
+    {
+     "id": "q1f",
+     "label": "f",
+     "prompt": "$1, -1, 1, -1, \\dots$",
+     "answer": "$-1, -1$",
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "r ="
+      },
+      {
+       "id": "u8",
+       "kind": "number",
+       "label": "eighth term ="
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "-1"
+      },
+      "u8": {
+       "value": "-1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "number": 2,
+   "tag": null,
+   "stem": "The first term in a geometric progression is $a$ and the common ratio is $r$. Write down expressions, in terms of $a$ and $r$, for the sixth term and the 15th term.",
+   "parts": [
+    {
+     "id": "q2a",
+     "label": "",
+     "prompt": "",
+     "answer": "$ar^5, ar^{14}$",
+     "inputs": [
+      {
+       "id": "u6",
+       "kind": "expression",
+       "label": "sixth term ="
+      },
+      {
+       "id": "u15",
+       "kind": "expression",
+       "label": "15th term ="
+      }
+     ],
+     "key": {
+      "u6": {
+       "value": "a*r^5"
+      },
+      "u15": {
+       "value": "a*r^14"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "number": 3,
+   "tag": null,
+   "stem": "The first term of a geometric progression is $270$ and the fourth term is $80$. Find the common ratio.",
+   "parts": [
+    {
+     "id": "q3a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\dfrac{2}{3}$",
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "r ="
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "2/3"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q4",
+   "number": 4,
+   "tag": null,
+   "stem": "The first term of a geometric progression is $50$ and the second term is $-30$. Find the fourth term.",
+   "parts": [
+    {
+     "id": "q4a",
+     "label": "",
+     "prompt": "",
+     "answer": "$-10.8$",
+     "inputs": [
+      {
+       "id": "u4",
+       "kind": "number",
+       "label": "fourth term ="
+      }
+     ],
+     "key": {
+      "u4": {
+       "value": "-10.8",
+       "sf": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q5",
+   "number": 5,
+   "tag": null,
+   "stem": "The second term of a geometric progression is $12$ and the fourth term is $27$. Given that all the terms are positive, find the common ratio and the first term.",
+   "parts": [
+    {
+     "id": "q5a",
+     "label": "",
+     "prompt": "",
+     "answer": "$\\dfrac{3}{2}, 8$",
+     "inputs": [
+      {
+       "id": "r",
+       "kind": "number",
+       "label": "r ="
+      },
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "a ="
+      }
+     ],
+     "key": {
+      "r": {
+       "value": "3/2"
+      },
+      "a": {
+       "value": "8"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q6",
+   "number": 6,
+   "tag": null,
+   "stem": "The sum of the second and third terms in a geometric progression is $84$. The second term is $16$ less than the first term. Given that all the terms in the progression are positive, find the first term.",
+   "parts": [
+    {
+     "id": "q6a",
+     "label": "",
+     "prompt": "",
+     "answer": "$64$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "number",
+       "label": "first term ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "64"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q7",
+   "number": 7,
+   "tag": null,
+   "stem": "Three consecutive terms of a geometric progression are $x$, $4$ and $x + 6$. Find the possible values of $x$.",
+   "parts": [
+    {
+     "id": "q7a",
+     "label": "",
+     "prompt": "",
+     "answer": "$-8, 2$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "-8",
+        "2"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "number": 8,
+   "tag": null,
+   "stem": "Find the sum of the first eight terms of each of these geometric series.",
+   "parts": [
+    {
+     "id": "q8a",
+     "label": "a",
+     "prompt": "$3 + 6 + 12 + 24 + \\dots$",
+     "answer": "$765$",
+     "inputs": [
+      {
+       "id": "S8",
+       "kind": "number",
+       "label": "S_8 ="
+      }
+     ],
+     "key": {
+      "S8": {
+       "value": "765"
+      }
+     }
+    },
+    {
+     "id": "q8b",
+     "label": "b",
+     "prompt": "$128 + 64 + 32 + 16 + \\dots$",
+     "answer": "$255$",
+     "inputs": [
+      {
+       "id": "S8",
+       "kind": "number",
+       "label": "S_8 ="
+      }
+     ],
+     "key": {
+      "S8": {
+       "value": "255"
+      }
+     }
+    },
+    {
+     "id": "q8c",
+     "label": "c",
+     "prompt": "$1 - 2 + 4 - 8 + \\dots$",
+     "answer": "$-85$",
+     "inputs": [
+      {
+       "id": "S8",
+       "kind": "number",
+       "label": "S_8 ="
+      }
+     ],
+     "key": {
+      "S8": {
+       "value": "-85"
+      }
+     }
+    },
+    {
+     "id": "q8d",
+     "label": "d",
+     "prompt": "$243 + 162 + 108 + 72 + \\dots$",
+     "answer": "$700\\frac{5}{9}$",
+     "inputs": [
+      {
+       "id": "S8",
+       "kind": "number",
+       "label": "S_8 ="
+      }
+     ],
+     "key": {
+      "S8": {
+       "value": "6305/9"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q9",
+   "number": 9,
+   "tag": null,
+   "stem": "The first four terms of a geometric progression are $0.5$, $1$, $2$ and $4$. Find the smallest number of terms that will give a sum greater than $1000\\,000$.",
+   "parts": [
+    {
+     "id": "q9a",
+     "label": "",
+     "prompt": "",
+     "answer": "$21$",
+     "inputs": [
+      {
+       "id": "n",
+       "kind": "number",
+       "label": "n ="
+      }
+     ],
+     "key": {
+      "n": {
+       "value": "21"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q10",
+   "number": 10,
+   "tag": null,
+   "stem": "A ball is thrown vertically upwards from the ground. The ball rises to a height of $8\\text{ m}$ and then falls and bounces. After each bounce it rises to $\\dfrac{3}{4}$ of the height of the previous bounce.",
+   "parts": [
+    {
+     "id": "q10a",
+     "label": "a",
+     "prompt": "Write down an expression for the height that the ball rises after the $n$th impact with the ground.",
+     "answer": "$8\\left(\\frac{3}{4}\\right)^n$",
+     "inputs": [
+      {
+       "id": "h",
+       "kind": "expression",
+       "label": "h_n ="
+      }
+     ],
+     "key": {
+      "h": {
+       "value": "8*(3/4)^n"
+      }
+     }
+    },
+    {
+     "id": "q10b",
+     "label": "b",
+     "prompt": "Find the total distance that the ball travels from the first throw to the fifth impact with the ground.",
+     "answer": "$48.8125\\text{ m}$",
+     "inputs": [
+      {
+       "id": "d",
+       "kind": "number",
+       "label": "distance ="
+      }
+     ],
+     "key": {
+      "d": {
+       "value": "48.8125"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q11",
+   "number": 11,
+   "tag": null,
+   "stem": "The second term of a geometric progression is $24$ and the third term is $12(x + 1)$.",
+   "parts": [
+    {
+     "id": "q11a",
+     "label": "a",
+     "prompt": "Find, in terms of $x$, the first term of the progression.",
+     "answer": "$\\dfrac{48}{x + 1}$",
+     "inputs": [
+      {
+       "id": "a",
+       "kind": "expression",
+       "label": "first term ="
+      }
+     ],
+     "key": {
+      "a": {
+       "value": "48/(x+1)"
+      }
+     }
+    },
+    {
+     "id": "q11b",
+     "label": "b",
+     "prompt": "Given that the sum of the first three terms is $76$, find the possible values of $x$.",
+     "answer": "$2, \\dfrac{1}{3}$",
+     "inputs": [
+      {
+       "id": "x",
+       "kind": "numbers",
+       "label": "x ="
+      }
+     ],
+     "key": {
+      "x": {
+       "values": [
+        "2",
+        "1/3"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q12",
+   "number": 12,
+   "tag": null,
+   "stem": "The third term of a geometric progression is nine times the first term. The sum of the first four terms is $k$ times the first term. Find the possible values of $k$.",
+   "parts": [
+    {
+     "id": "q12a",
+     "label": "",
+     "prompt": "",
+     "answer": "$40, -20$",
+     "inputs": [
+      {
+       "id": "k",
+       "kind": "numbers",
+       "label": "k ="
+      }
+     ],
+     "key": {
+      "k": {
+       "values": [
+        "40",
+        "-20"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q13",
+   "number": 13,
+   "tag": null,
+   "stem": "A company makes a donation to charity each year. The value of the donation increases exponentially by $10\\%$ each year. The value of the donation in $2010$ was $\\$10\\,000$.",
+   "parts": [
+    {
+     "id": "q13a",
+     "label": "a",
+     "prompt": "Find the value of the donation in $2016$.",
+     "answer": "$\\$17715.61$",
+     "inputs": [
+      {
+       "id": "val",
+       "kind": "number",
+       "label": "Value () ="
+      }
+     ],
+     "key": {
+      "val": {
+       "value": "17715.61"
+      }
+     }
+    },
+    {
+     "id": "q13b",
+     "label": "b",
+     "prompt": "Find the total value of the donations made during the years $2010$ to $2016$, inclusive.",
+     "answer": "$\\$94\\,871.71$",
+     "inputs": [
+      {
+       "id": "total",
+       "kind": "number",
+       "label": "Total () ="
+      }
+     ],
+     "key": {
+      "total": {
+       "value": "94871.71"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "q14",
+   "number": 14,
+   "tag": "P",
+   "stem": "A geometric progression has first term $a$, common ratio $r$ and sum to $n$ terms $S_n$.",
+   "parts": [
+    {
+     "id": "q14a",
+     "label": "",
+     "prompt": "Show that $\\dfrac{S_{3n} - S_{2n}}{S_n} = r^{2n}$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q15",
+   "number": 15,
+   "tag": "P",
+   "stem": "Consider the sequence $1, 1, 3, \\dfrac{1}{3}, 9, \\dfrac{1}{9}, 27, \\dfrac{1}{27}, 81, \\dfrac{1}{81}, \\dots$.",
+   "parts": [
+    {
+     "id": "q15a",
+     "label": "",
+     "prompt": "Show that the sum of the first $2n$ terms of the sequence is $\\dfrac{1}{2}(2 + 3^n - 3^{1 - n})$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  },
+  {
+   "id": "q16",
+   "number": 16,
+   "tag": "P",
+   "stem": "Let $S_n = 1 + 11 + 111 + 1111 + 11111 + \\dots$ to $n$ terms.",
+   "parts": [
+    {
+     "id": "q16a",
+     "label": "",
+     "prompt": "Show that $S_n = \\dfrac{10^{n + 1} - 10 - 9n}{81}$.",
+     "answer": "Proof",
+     "inputs": [],
+     "key": {}
+    }
+   ]
+  }
+ ]
+}

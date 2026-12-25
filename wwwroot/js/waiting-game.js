@@ -29,6 +29,9 @@
 (function () {
   'use strict';
 
+  // tr('Your turn'): the text in the user's language (window.t, set by the layout), English otherwise.
+  function tr(s) { var a = arguments; return window.t ? window.t.apply(null, a) : String(s).replace(/\{(\d+)\}/g, function (m, i) { return a[+i + 1]; }); }
+
   var GAMES = ['tictactoe', 'rps', 'sequence'];
   var lastGame = null;   // never repeat the previous game on this page
   var forcedNext = null; // set by tests (and only by them) through WaitingGame.setNextGame()
@@ -75,7 +78,7 @@
       cell.type = 'button';
       cell.className = 'wg-cell';
       cell.dataset.i = i;
-      cell.setAttribute('aria-label', 'Square ' + (i + 1));
+      cell.setAttribute('aria-label', tr('Square {0}', i + 1));
       cell.addEventListener('click', onCellClick);
       boardEl.appendChild(cell);
     }
@@ -83,7 +86,7 @@
     // The computer opens at once, on the board, before the student has touched anything.
     var openings = [0, 2, 4, 6, 8];
     place(openings[randomInt(openings.length)], CPU);
-    ctx.status('Computer played O — your turn, place an X');
+    ctx.status(tr('Computer played O — your turn, place an X'));
 
     function onCellClick(e) {
       var i = parseInt(e.currentTarget.dataset.i, 10);
@@ -93,7 +96,7 @@
       if (endIfOver()) return;
 
       locked = true;
-      ctx.status('Computer is thinking…');
+      ctx.status(tr('Computer is thinking…'));
       ctx.later(cpuMove, 380);   // a short beat so moves feel taken
     }
 
@@ -103,7 +106,7 @@
       if (endIfOver()) return;
 
       locked = false;
-      ctx.status('Your turn');
+      ctx.status(tr('Your turn'));
     }
 
     function endIfOver() {
@@ -111,12 +114,12 @@
       if (win) {
         win.forEach(function (i) { cellAt(i).classList.add('wg-win'); });
         locked = true;
-        ctx.status(board[win[0]] === PLAYER ? 'You win! 🎉' : 'Computer wins — try again', true);
+        ctx.status(tr(board[win[0]] === PLAYER ? 'You win! 🎉' : 'Computer wins — try again'), true);
         return true;
       }
       if (board.every(Boolean)) {
         locked = true;
-        ctx.status("It's a draw", true);
+        ctx.status(tr("It's a draw"), true);
         return true;
       }
       return false;
@@ -163,9 +166,9 @@
 
   // ── Rock, paper, scissors ──────────────────────────────────────────────────
   var MOVES = {
-    rock:     { label: 'Rock',     icon: '✊', beats: 'scissors' },
-    paper:    { label: 'Paper',    icon: '✋', beats: 'rock' },
-    scissors: { label: 'Scissors', icon: '✌️', beats: 'paper' }
+    rock:     { label: tr('Rock'),     icon: '✊', beats: 'scissors' },
+    paper:    { label: tr('Paper'),    icon: '✋', beats: 'rock' },
+    scissors: { label: tr('Scissors'), icon: '✌️', beats: 'paper' }
   };
 
   function rockPaperScissors(ctx) {
@@ -193,7 +196,7 @@
       choices.appendChild(b);
     });
     ctx.board.appendChild(wrap);
-    ctx.status('Computer has chosen — pick rock, paper or scissors');
+    ctx.status(tr('Computer has chosen — pick rock, paper or scissors'));
 
     function answer(move) {
       pickEl.textContent = MOVES[computer].icon + ' ' + MOVES[computer].label;
@@ -203,9 +206,9 @@
         if (b.dataset.move === move) b.classList.add('wg-chosen');
       });
 
-      if (move === computer) ctx.status("It's a tie — press New game to play again", true);
-      else if (MOVES[move].beats === computer) ctx.status('You win! 🎉', true);
-      else ctx.status('Computer wins — press New game to try again', true);
+      if (move === computer) ctx.status(tr("It's a tie — press New game to play again"), true);
+      else if (MOVES[move].beats === computer) ctx.status(tr('You win! 🎉'), true);
+      else ctx.status(tr('Computer wins — press New game to try again'), true);
     }
   }
 
@@ -235,14 +238,14 @@
     var position = 0;   // how much of the sequence the student has repeated
     var listening = false;
 
-    ctx.status('Watch the sequence…');
+    ctx.status(tr('Watch the sequence…'));
     sequence.forEach(function (padIndex, k) {
       ctx.later(function () { flash(padIndex); }, FLASH_GAP_MS * (k + 1));
     });
     ctx.later(function () {
       listening = true;
       pads.forEach(function (p) { p.disabled = false; });
-      ctx.status('Your turn — repeat it (0/' + SEQUENCE_LENGTH + ')');
+      ctx.status(tr('Your turn — repeat it ({0}/{1})', 0, SEQUENCE_LENGTH));
     }, FLASH_GAP_MS * SEQUENCE_LENGTH + FLASH_MS + 150);
 
     function flash(padIndex) {
@@ -257,7 +260,7 @@
       if (index !== sequence[position]) {
         listening = false;
         pads.forEach(function (p) { p.disabled = true; });
-        ctx.status('Not quite — press New game to try again', true);
+        ctx.status(tr('Not quite — press New game to try again'), true);
         return;
       }
 
@@ -265,9 +268,9 @@
       if (position === sequence.length) {
         listening = false;
         pads.forEach(function (p) { p.disabled = true; });
-        ctx.status('You remembered it all! 🎉', true);
+        ctx.status(tr('You remembered it all! 🎉'), true);
       } else {
-        ctx.status('Your turn — repeat it (' + position + '/' + SEQUENCE_LENGTH + ')');
+        ctx.status(tr('Your turn — repeat it ({0}/{1})', position, SEQUENCE_LENGTH));
       }
     }
   }
