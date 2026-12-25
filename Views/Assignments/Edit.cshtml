@@ -789,6 +789,7 @@
                 <p class="text-muted small mb-3">@T["Review the questions the AI found. Uncheck any you don't want to add."]</p>
                 <div id="pdfQuestionList" class="list-group mb-2"></div>
                 <p class="text-muted small mt-2" id="pdfCountLabel"></p>
+                <div id="pdfAddError" class="d-none alert alert-danger py-2 small mb-0" role="alert"></div>
             </div>
 
             <div class="modal-footer">
@@ -1430,6 +1431,7 @@ function eqRenderOptions(opts) {
   const container = document.getElementById('eq_optionsList');
   container.innerHTML = '';
   opts.forEach((o, i) => {
+    o = o ?? '';   // an option field left empty in the question form is stored as null
     const letter = String.fromCharCode(65 + i);
     const row = document.createElement('div');
     row.className = 'input-group mb-2';
@@ -1466,6 +1468,24 @@ function eqRelabelOptions() {
     row.querySelector('.input-group-text').textContent = letter;
     row.querySelector('.eq-option').placeholder = tr('Option {0}', letter);
   });
+}
+
+// UpdateQuestion and AddQuestion answer in JSON. An HTML page instead (whatever its status) comes from a firewall in front of the
+// site that refused the request: say so, with the firewall's event number if it gives one, never the page itself.
+// Returns null when the save went through. A redirect is the app's own (the session ended); the reload shows it.
+async function eqSaveFailure(res) {
+  const isHtml = (res.headers.get('content-type') ?? '').includes('text/html');
+  if (res.ok && (!isHtml || res.redirected)) return null;
+  const body = await res.text();
+  if (!isHtml) return tr('Save failed: {0}', body || 'HTTP ' + res.status);
+  if ([502, 503, 504].includes(res.status)) return tr('Save failed: {0}', 'HTTP ' + res.status);   // the server is down or restarting
+
+  const doc = new DOMParser().parseFromString(body, 'text/html');
+  doc.querySelectorAll('style, script').forEach(el => el.remove());
+  doc.querySelectorAll('*').forEach(el => el.append(' '));   // keeps the texts of neighbouring elements apart
+  const eventId = (doc.body?.textContent ?? '').match(/\b(?:attack|event|message|incident|reference|support)\s+id\s*[:#]?\s*([\w-]*\d[\w-]*)/i)?.[1];
+  const blocked = tr('Your changes were not saved: a network firewall most likely blocked them. Please contact your administrator.');
+  return eventId ? blocked + ' ' + tr('Event number: {0}', eventId) : blocked;
 }
 
 async function eqSave() {
@@ -1528,14 +1548,19 @@ async function eqSave() {
   btn.disabled = true;
   btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>' + tr('Saving…');
 
+  let failure;
   try {
     const res = await fetch('/Assignments/UpdateQuestion/@a.Id', { method: 'POST', body: fd });
-    if (!res.ok) throw new Error(await res.text());
+    failure = await eqSaveFailure(res);
+  } catch (err) {
+    failure = tr('Save failed: {0}', err.message);
+  }
+  if (!failure) {
     closeEditDrawer();
     location.reload();
-  } catch (err) {
+  } else {
     const errEl = document.getElementById('eq_saveError');
-    errEl.textContent = tr('Save failed: {0}', err.message);
+    errEl.textContent = failure;
     errEl.classList.remove('d-none');
     btn.disabled = false;
     btn.innerHTML = '<i class="bx bx-save me-1"></i>' + tr('Save changes');
@@ -1567,6 +1592,8 @@ window.addEventListener('message', function(ev) {
 let pdfFile = null;
 let pdfParsedQuestions = [];
 let pdfModalInstance = null;
+let pdfSharedParents = {};      // groupKey -> id of the shared question already added for it (kept for a retry)
+let pdfReloadOnClose = false;   // some questions were added before others failed: show them once the dialog closes
 let importMode = 'pdf'; // 'pdf' | 'image'
 
 // Accepts mode: 'pdf' or 'image'
@@ -1576,6 +1603,7 @@ function openImportModal(mode) {
   pdfModalInstance = new bootstrap.Modal(document.getElementById('pdfImportModal'));
   pdfModalInstance.show();
   document.getElementById('pdfImportModal').addEventListener('hidden.bs.modal', _stopPolling);
+  document.getElementById('pdfImportModal').addEventListener('hidden.bs.modal', pdfReloadIfAdded);
   document.getElementById('pdfImportModal').addEventListener('shown.bs.modal', function onShown() {
     this.removeEventListener('shown.bs.modal', onShown);
     pdfReset();
@@ -1848,6 +1876,8 @@ const IMPORT_TYPE_NAMES = { MultipleChoice: 'Multiple choice', SingleChoice: 'Si
 function pdfBuildReviewList() {
   const list = document.getElementById('pdfQuestionList');
   list.innerHTML = '';
+  pdfSharedParents = {};
+  document.getElementById('pdfAddError').classList.add('d-none');
   pdfParsedQuestions.forEach((q, i) => {
     const badge = { MultipleChoice: 'primary', SingleChoice: 'success', ShortAnswer: 'info', OpenText: 'secondary' }[q.type] ?? 'dark';
     const item = document.createElement('label');
@@ -1885,12 +1915,15 @@ function pdfBuildReviewList() {
 
 function pdfBackToStep1() { pdfShowStep(1); }
 
+function pdfReloadIfAdded() { if (pdfReloadOnClose) location.reload(); }
+
 async function pdfAddSelected() {
   const list    = document.getElementById('pdfQuestionList');
   const checked = Array.from(list.querySelectorAll('input:checked')).map(cb => +cb.value);
   const toAdd   = checked.map(i => pdfParsedQuestions[i]);
   if (!toAdd.length) return;
 
+  document.getElementById('pdfAddError').classList.add('d-none');
   document.getElementById('pdfAddBtn').disabled = true;
   document.getElementById('pdfAddBtn').innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>' + tr('Adding…');
 
@@ -1898,26 +1931,39 @@ async function pdfAddSelected() {
   const typeMap = { MultipleChoice: 1, SingleChoice: 4, ShortAnswer: 0, OpenText: 3 };
   const token   = document.querySelector('input[name="__RequestVerificationToken"]')?.value ?? '';
 
-  const sharedParents = {};   // groupKey -> id of the shared question already added for it
+  const reasons = new Set();   // why questions were not added, each reason once
+  let added = 0;
 
+  // True once the server has stored the question.
   async function addQuestionJson(obj) {
     const fd = new FormData();
     fd.append('questionJson', JSON.stringify(obj));
     fd.append('__RequestVerificationToken', token);
-    await fetch('/Assignments/AddQuestion/@a.Id', { method: 'POST', body: fd });
+    let failure;
+    try {
+      const res = await fetch('/Assignments/AddQuestion/@a.Id', { method: 'POST', body: fd });
+      failure = res.redirected
+        ? tr('Your session has ended. Sign in again in another tab, then try again here.')
+        : await eqSaveFailure(res);
+    } catch (err) {
+      failure = tr('Network error: {0}', err.message);
+    }
+    if (failure) reasons.add(failure);
+    return !failure;
   }
 
-  for (const q of toAdd) {
+  for (const i of checked) {
+    const q = pdfParsedQuestions[i];
     // Parts the import clearly identified share one parent question (the stem and its diagram), added once
     // before the first part. Questions the import was unsure about were not grouped and are added as listed.
     // A question that goes straight into "(a)" has no stem; its parent then carries no text of its own.
     let groupId = null;
     if (q.groupKey) {
-      if (!sharedParents[q.groupKey]) {
+      if (!pdfSharedParents[q.groupKey]) {
         const sharedHint = toAdd.filter(p => p.groupKey === q.groupKey && p.hasDiagram).map(p => p.diagramHint).find(Boolean) ?? '';
-        sharedParents[q.groupKey] = genUUID();
-        await addQuestionJson({
-          id:         sharedParents[q.groupKey],
+        const parentId = genUUID();
+        const parentAdded = await addQuestionJson({
+          id:         parentId,
           title:      q.stem ?? '',
           type:       0,
           difficulty: q.difficulty ?? 'Medium',
@@ -1925,8 +1971,11 @@ async function pdfAddSelected() {
           options:    [],
           diagramHint: toAdd.some(p => p.groupKey === q.groupKey && p.hasDiagram) ? sharedHint : null
         });
+        if (!parentAdded) continue;   // a part makes no sense without its shared question; both stay in the list
+        pdfSharedParents[q.groupKey] = parentId;
+        pdfReloadOnClose = true;
       }
-      groupId = sharedParents[q.groupKey];
+      groupId = pdfSharedParents[q.groupKey];
     }
 
     // Controller expects a single "questionJson" field with a JSON string
@@ -1943,10 +1992,23 @@ async function pdfAddSelected() {
       diagramHint:       (q.hasDiagram && !groupId) ? (q.diagramHint ?? '') : null,   // a shared diagram belongs to the shared question
       validationWarning: q.validationWarning ?? null
     };
-    const fd = new FormData();
-    fd.append('questionJson', JSON.stringify(questionObj));
-    fd.append('__RequestVerificationToken', token);
-    await fetch('/Assignments/AddQuestion/@a.Id', { method: 'POST', body: fd });
+    if (await addQuestionJson(questionObj)) {
+      added++;
+      pdfReloadOnClose = true;
+      list.querySelector(`input[value="${i}"]`)?.closest('.list-group-item').remove();   // a retry must not add it twice
+    }
+  }
+
+  if (reasons.size) {
+    const left = toAdd.length - added;
+    const errEl = document.getElementById('pdfAddError');
+    errEl.textContent = [tr('Questions added: {0}, not added: {1}. The ones not added are still in the list.', added, left), ...reasons].join(' ');
+    errEl.classList.remove('d-none');
+    errEl.scrollIntoView({ block: 'nearest' });
+    document.getElementById('pdfCountLabel').textContent = '';
+    document.getElementById('pdfAddBtn').disabled = false;
+    document.getElementById('pdfAddBtn').textContent = tr('Add selected') + ' (' + left + ')';
+    return;
   }
 
   pdfModalInstance?.hide();
