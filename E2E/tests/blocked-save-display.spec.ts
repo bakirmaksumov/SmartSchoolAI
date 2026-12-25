@@ -48,9 +48,14 @@ test("a save blocked by a firewall is explained and the edit is kept", async ({ 
   await expect(page.locator("#eq_title")).toHaveValue("What is 3 + 3?");
 
   // Once the request gets through, the same edit is saved.
+  // It goes as a plain form: a firewall's file filter took the text in a multipart form for an uploaded file.
   await page.unroute("**/Assignments/UpdateQuestion/**");
-  await save.click();
-  await expect(page.locator("#questionsList")).toContainText("What is 3 + 3?");
+  const tricky = "What is 3 + 3 & 50% of x=4; “да”, o‘n?";
+  await setMathText(page.locator("#eq_title"), tricky);
+  const [sent] = await Promise.all([page.waitForRequest("**/Assignments/UpdateQuestion/**"), save.click()]);
+  expect(sent.headers()["content-type"]).toContain("application/x-www-form-urlencoded");
+  await expect(page.locator("#questionsList")).toContainText("What is 3 + 3");
+  await expect.poll(() => page.evaluate(() => ((0, eval)("QUESTIONS_DATA") as { title: string }[])[0].title).catch(() => "")).toBe(tricky);
 });
 
 test("a question made in the form with its option fields left empty can be edited", async ({ page }) => {
@@ -82,7 +87,7 @@ test("imported questions that were not added are reported, stay in the list and 
   }));
   // The firewall refuses one plain question, one part, and one shared question.
   await page.route("**/Assignments/AddQuestion/**", r =>
-    /Alone two|Part two|Stem H/.test(r.request().postData() ?? "")
+    /Alone two|Part two|Stem H/.test(new URLSearchParams(r.request().postData() ?? "").get("questionJson") ?? "")
       ? r.fulfill({ status: 403, contentType: "text/html", body: blockPage })
       : r.continue());
 
@@ -105,7 +110,8 @@ test("imported questions that were not added are reported, stay in the list and 
 
   // Closing the dialog shows what was added; here the teacher retries first, and nothing is added twice.
   await page.unroute("**/Assignments/AddQuestion/**");
-  await Promise.all([page.waitForEvent("load"), page.locator("#pdfAddBtn").click()]);
+  const [sent] = await Promise.all([page.waitForRequest("**/Assignments/AddQuestion/**"), page.waitForEvent("load"), page.locator("#pdfAddBtn").click()]);
+  expect(sent.headers()["content-type"]).toContain("application/x-www-form-urlencoded");
   await page.goto(`/Assignments/Edit/${assignmentId}`);
   const stored = await page.evaluate(() => (0, eval)("QUESTIONS_DATA") as { id: string; groupId?: string | null; title: string }[]);
   expect(stored.map(q => q.title).sort()).toEqual(["Alone one", "Alone two", "Part one", "Part three", "Part two", "Stem G", "Stem H"]);

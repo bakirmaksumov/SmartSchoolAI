@@ -1539,7 +1539,8 @@ async function eqSave() {
   };
 
   const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value ?? '';
-  const fd = new FormData();
+  // A plain form, not FormData: a firewall's file filter takes the parts of a multipart form for uploaded files.
+  const fd = new URLSearchParams();
   fd.append('index', eqCurrentIndex);
   fd.append('questionJson', JSON.stringify(questionObj));
   fd.append('__RequestVerificationToken', token);
@@ -1936,7 +1937,7 @@ async function pdfAddSelected() {
 
   // True once the server has stored the question.
   async function addQuestionJson(obj) {
-    const fd = new FormData();
+    const fd = new URLSearchParams();   // not FormData, see eqSave
     fd.append('questionJson', JSON.stringify(obj));
     fd.append('__RequestVerificationToken', token);
     let failure;
