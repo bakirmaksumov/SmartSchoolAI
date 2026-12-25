@@ -47,7 +47,41 @@ export const aiEnabled = Boolean(process.env.E2E_OPENROUTER_API_KEY);
 
 export const unique = (prefix: string) => `${prefix} ${Date.now().toString(36)}${Math.floor(Math.random() * 1000)}`;
 
+const filteredContexts = new WeakSet<object>();
+
+/**
+ * The site stands behind a firewall whose file filter takes every part of a multipart form for an uploaded file and
+ * refuses some of them, so text must never be sent that way. Here every script request that sends a FormData without
+ * a file gets the firewall's answer; signIn turns this on, so any test that signs in notices such a request.
+ */
+export async function simulateFileFilter(page: Page): Promise<void> {
+  const context = page.context();
+  if (filteredContexts.has(context)) return;
+  filteredContexts.add(context);
+  await context.addInitScript(() => {
+    const textOnly = (body: unknown): body is FormData =>
+      body instanceof FormData && ![...body.values()].some(v => v instanceof File);
+    const refuse = (url: string, body: FormData) => {
+      const field = [...body.keys()][0] ?? "";
+      console.error(`FILE FILTER blocked ${url}: text sent as multipart/form-data`);
+      return `<!DOCTYPE html><html><head><title>Attention</title></head><body><h1>Attention</h1><p>The file "${field}" has been blocked due to its file type and/or properties.</p></body></html>`;
+    };
+    const realFetch = window.fetch;
+    window.fetch = function (input: RequestInfo | URL, init?: RequestInit) {
+      if (!textOnly(init?.body)) return realFetch.call(window, input, init);
+      const url = input instanceof Request ? input.url : String(input);
+      return Promise.resolve(new Response(refuse(url, init.body), { status: 403, headers: { "Content-Type": "text/html" } }));
+    };
+    const realSend = XMLHttpRequest.prototype.send;
+    XMLHttpRequest.prototype.send = function (body?: Document | XMLHttpRequestBodyInit | null) {
+      if (textOnly(body)) { refuse("XMLHttpRequest", body); this.dispatchEvent(new ProgressEvent("error")); return; }
+      realSend.call(this, body);
+    };
+  });
+}
+
 export async function signIn(page: Page, email: string, password: string): Promise<void> {
+  await simulateFileFilter(page);
   await page.goto("/Auth/Login");
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password").fill(password);

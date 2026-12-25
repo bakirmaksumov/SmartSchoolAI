@@ -514,7 +514,7 @@
     if (window.PhotoStatus && savedPaths.length) PhotoStatus.saving(qi);
     startProgress(tr('AI is checking your steps…'));
 
-    const fd = new FormData();
+    const fd = new URLSearchParams();   // text only: a plain form, never FormData (a firewall's file filter blocks it as an upload)
     fd.append('assignmentId', assignmentId);
     fd.append('questionIndex', questionIndex);
     fd.append('imagePathsJson', JSON.stringify(imagePaths));

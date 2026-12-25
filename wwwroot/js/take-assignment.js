@@ -273,7 +273,7 @@
     };
 
     try {
-      var fd = new FormData();
+      var fd = new URLSearchParams();   // text only: a plain form, never FormData (a firewall's file filter blocks it as an upload)
       fd.append('assignmentId', document.getElementById('assignmentId').value);
       fd.append('questionIndex', idx);
       fd.append('answer', answer);
@@ -763,7 +763,7 @@
     if (serverSaving || submittingNow || !serverDirty) return;
     serverSaving = true;
     serverDirty = false;
-    var fd = new FormData();
+    var fd = new URLSearchParams();   // text only: a plain form, never FormData (a firewall's file filter blocks it as an upload)
     fd.append('assignmentId', document.getElementById('assignmentId').value);
     fd.append('attempt', document.getElementById('attemptNumber').value);
     var token = document.querySelector('input[name="__RequestVerificationToken"]');
@@ -1050,7 +1050,7 @@
     try {
       var response = await fetch(form.action, {
         method: 'POST',
-        body: new FormData(form),
+        body: new URLSearchParams(new FormData(form)),   // text only: a plain form, never FormData (a firewall's file filter blocks it as an upload)
         headers: { 'X-Requested-With': 'fetch', 'Accept': 'application/json' },
         credentials: 'same-origin',
         signal: controller ? controller.signal : undefined

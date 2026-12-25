@@ -1848,7 +1848,7 @@ async function genStartGeneration() {
   if (types.length === 0) types.push('MultipleChoice', 'ShortAnswer');
 
   const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value;
-  const fd = new FormData();
+  const fd = new URLSearchParams();   // not FormData, see eqSave
   if (token) fd.append('__RequestVerificationToken', token);
   fd.append('topic',      topic);
   fd.append('count',      document.getElementById('genCount').value || '5');
@@ -2305,7 +2305,7 @@ async function libAddSelected() {
   addBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>' + tr('Adding…');
 
   const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value ?? '';
-  const fd = new FormData();
+  const fd = new URLSearchParams();   // not FormData, see eqSave
   fd.append('questionIds', JSON.stringify(questionIds));
   fd.append('__RequestVerificationToken', token);
 

@@ -197,7 +197,7 @@
     };
 
     try {
-      var fd = new FormData();
+      var fd = new URLSearchParams();   // text only: a plain form, never FormData (a firewall's file filter blocks it as an upload)
       fd.append('assignmentId', document.getElementById('assignmentId').value);
       fd.append('questionIndex', qIndex);
       fd.append('stepsJson', JSON.stringify(steps));
@@ -339,7 +339,7 @@
 
         sendBtn.disabled = true;
         try {
-          var fd = new FormData();
+          var fd = new URLSearchParams();   // text only: a plain form, never FormData (a firewall's file filter blocks it as an upload)
           fd.append('assignmentId', document.getElementById('assignmentId').value);
           fd.append('questionIndex', qIndex);
           fd.append('message', message);

@@ -51,7 +51,7 @@
         target.classList.remove('d-none');
         target.innerHTML = '<span class="text-muted small"><i class="bx bx-loader-alt bx-spin me-1"></i>' + tr('Translating…') + '</span>';
 
-        var fd = new FormData();
+        var fd = new URLSearchParams();   // text only: a plain form, never FormData (a firewall's file filter blocks it as an upload)
         fd.append('__RequestVerificationToken', csrfToken());
         fd.append('assignmentId', btn.dataset.assignment);
         fd.append('text', source.textContent.trim());
