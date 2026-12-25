@@ -1790,8 +1790,20 @@ public class AssignmentsController : Controller
             return RedirectToAction(nameof(Details), new { id = assignmentId });
         }
 
+        // The page always sends a list ("[]" when only the bonus changed). Nothing at all means its script had not
+        // collected the grades: saving would lose them and still mark the work as reviewed.
+        if (string.IsNullOrWhiteSpace(gradesJson))
+        {
+            TempData["Error"] = UiText.L("Your grades were not saved because the page had not finished loading. Please enter them again.");
+            return RedirectToAction(nameof(SubmissionDetail), new
+            {
+                resultId,
+                returnUrl = !string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl) ? returnUrl : null
+            });
+        }
+
         var overrides = JsonSerializer.Deserialize<List<GradeOverrideDto>>(
-                            gradesJson ?? "[]",
+                            gradesJson,
                             new JsonSerializerOptions { PropertyNameCaseInsensitive = true })
                         ?? new();
 

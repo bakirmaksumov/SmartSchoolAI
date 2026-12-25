@@ -471,7 +471,8 @@ else if (result.GradingPending)
       <a href="/Assignments/Details/@result.AssignmentId" class="btn btn-outline-secondary">
         <i class="bx bx-arrow-back me-1"></i> @T["Back"]
       </a>
-      <button type="submit" class="btn btn-primary">
+      @* Enabled by the script below: without it the form would post no grades at all. *@
+      <button type="submit" class="btn btn-primary" id="saveGrades" disabled>
         <i class="bx bx-save me-1"></i> @T["Save grades"]
       </button>
     </div>
@@ -558,5 +559,6 @@ else if (result.GradingPending)
     });
     document.getElementById('gradesJson').value = JSON.stringify(Object.values(rows));
   });
+  document.getElementById('saveGrades')?.removeAttribute('disabled');
 </script>
 }

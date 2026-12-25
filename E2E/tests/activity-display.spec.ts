@@ -196,6 +196,30 @@ test("the Activity tab has no grading form and no script error; grades still sav
   teacher.off("pageerror", onError);
 });
 
+test("grades are never lost by saving before the page has loaded", async () => {
+  const url = `/Assignments/SubmissionDetail?resultId=${resultId}`;
+  const save = teacher.getByRole("button", { name: "Save grades" });
+
+  // One of the page's scripts is slow: Save waits until the grades can be collected.
+  let release = () => {};
+  const held = new Promise<void>(r => { release = r; });
+  await teacher.route("**/js/math-display.js*", async r => { await held; await r.continue(); });
+  await teacher.goto(url, { waitUntil: "commit" });
+  await expect(save).toBeVisible();
+  await expect(save).toBeDisabled();
+  release();
+  await expect(save).toBeEnabled();
+  await teacher.unroute("**/js/math-display.js*");
+
+  // A form that arrives without grades is refused: nothing changes, and the teacher is told.
+  await teacher.locator('#gradeForm input[name="bonusPoints"]').fill("7");
+  await teacher.evaluate(() => (document.getElementById("gradeForm") as HTMLFormElement).submit());   // skips the submit handler
+  await expect(teacher.getByText("Your grades were not saved because the page had not finished loading.")).toBeVisible();
+  await expect(teacher.getByText("Grades saved.")).toHaveCount(0);
+  await expect(teacher.locator('#gradeForm input[name="bonusPoints"]')).not.toHaveValue("7");
+  await expect(teacher.locator("#q0 .grade-points")).toHaveValue("1");
+});
+
 test("another teacher cannot read the attempt's activity", async () => {
   const other = await (await browserRef.newContext()).newPage();
   await register(other, "Other Teacher", `${stamp}.other@example.test`);
